@@ -7,12 +7,22 @@ public sealed class InsideAttributeAssets
     private readonly Dictionary<string, int> _byEnum = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<int, bool> _permyriad = [];
 
-    public InsideAttributeAssets(IReadOnlyDictionary<string, PInsideAttributeTable> rows)
+    public InsideAttributeAssets(
+        IReadOnlyDictionary<string, PInsideAttributeTable> rows,
+        IReadOnlyDictionary<string, CBattleAttributeTable> battleAttributes)
     {
         foreach (var row in rows.Values)
         {
             _permyriad[(int)row.Id] = row.AllowPermyriad;
             _byEnum[row.AttrEnum] = (int)row.Id;
+        }
+
+        foreach (var row in battleAttributes.Values)
+        {
+            var name = Enum.GetName(row.AttrEnum)
+                ?? throw new ResourceException("C_BattleAttributeTable.json", $"unknown attribute {row.AttrEnum}");
+            _permyriad[(int)row.AttrEnum] = row.AllowPermyriad;
+            _byEnum[name] = (int)row.AttrEnum;
         }
 
         Attr = new AttributeIds(

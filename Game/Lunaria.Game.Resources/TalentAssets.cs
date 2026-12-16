@@ -1,42 +1,83 @@
-using System.Collections.Frozen;
 using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
+public sealed record TalentUpgrade(uint BreakLevel, SkillCost Cost);
+
 public sealed class TalentAssets
 {
-    public const uint MaxNodeId = 127;
+    private readonly Dictionary<uint, uint> _templates;
+    private readonly Dictionary<(uint Template, uint Node), PTalentNodeTable> _nodes;
+    private readonly Dictionary<(uint Character, uint Node, uint Level), TalentUpgrade> _upgrades = [];
+    private readonly Dictionary<(uint Character, uint Node), uint> _maxLevels = [];
+    private readonly Dictionary<(uint Character, uint Node), AttributeModifier> _attributes = [];
 
-    private readonly FrozenDictionary<uint, PTalentNodeTable> _nodes;
-
-    public TalentAssets(IReadOnlyDictionary<string, PTalentNodeTable> rows)
+    public TalentAssets(
+        IReadOnlyDictionary<string, PTalentTemplateTable> templates,
+        IReadOnlyDictionary<string, PTalentNodeTable> nodes,
+        IReadOnlyDictionary<string, PTalentSkillContentTable> skills,
+        IReadOnlyDictionary<string, PTalentAttributeContentTable> attributes,
+        InsideAttributeAssets inside)
     {
-        var nodes = new Dictionary<uint, PTalentNodeTable>();
-
-        foreach (var row in rows.Values)
+        _templates = templates.Values.ToDictionary(row => row.CharacterId, row => row.TemplateId);
+        _nodes = nodes.Values.ToDictionary(row => (row.TemplateId, row.NodeId));
+        if (_templates.Count == 0 || _nodes.Count == 0)
+            throw new ResourceException("P_TalentNodeTable.json", "talent templates and nodes must not be empty");
+        foreach (var row in skills.Values)
+            AddUpgrade(row.CharacterId, row.NodeId, row.Level, row.BreakLevel,
+                Cost(row.ItemIdList, row.ItemCountList, row.MoneyCount));
+        foreach (var row in attributes.Values)
         {
-            if (row.Id > MaxNodeId)
-                throw new ResourceException("P_TalentNodeTable.json",
-                    $"p_talentnodetable node {row.Id} exceeds the {MaxNodeId}-bit unlock mask");
-
-            nodes[row.Id] = row;
+            AddUpgrade(row.CharacterId, row.NodeId, 1, 0, Cost(row.ItemIdList, row.ItemCountList, row.MoneyCount));
+            var multiplier = row.AttributeType.EndsWith("_Multi", StringComparison.Ordinal);
+            var name = multiplier ? row.AttributeType[..^"_Multi".Length] : row.AttributeType;
+            var id = inside.Id(name);
+            var value = checked((int)row.AttributeValue);
+            _attributes.Add((row.CharacterId, row.NodeId), multiplier
+                ? new AttributeModifier(id, 0, value) : new AttributeModifier(id, value, 0));
         }
-
-        if (nodes.Count == 0)
-            throw new ResourceException("P_TalentNodeTable.json", "p_talentnodetable has no rows");
-
-        _nodes = nodes.ToFrozenDictionary();
+        ValidateNodes();
     }
 
-    public int Count => _nodes.Count;
+    public PTalentNodeTable? Node(uint characterId, uint nodeId) =>
+        _templates.TryGetValue(characterId, out var template) ? _nodes.GetValueOrDefault((template, nodeId)) : null;
 
-    public IReadOnlyList<uint> All => _nodes.Keys.Order().ToList();
+    public uint MaxLevel(uint characterId, uint nodeId) => _maxLevels.GetValueOrDefault((characterId, nodeId));
 
-    public bool NodeExists(uint nodeId) => _nodes.ContainsKey(nodeId);
+    public bool IsAttributeNode(uint characterId, uint nodeId) => _attributes.ContainsKey((characterId, nodeId));
 
-    public PTalentNodeTable? Node(uint nodeId) => _nodes.GetValueOrDefault(nodeId);
+    public TalentUpgrade? Upgrade(uint characterId, uint nodeId, uint level) =>
+        _upgrades.GetValueOrDefault((characterId, nodeId, level));
 
-    public IReadOnlyList<uint> Prerequisites(uint nodeId) => _nodes.GetValueOrDefault(nodeId)?.ParentIdList ?? [];
+    public IEnumerable<AttributeModifier> Modifiers(uint characterId, IEnumerable<uint> unlockedNodes) =>
+        unlockedNodes.Where(node => _attributes.ContainsKey((characterId, node)))
+            .Select(node => _attributes[(characterId, node)]);
 
-    public uint UnlockLevel(uint nodeId) => Math.Max(_nodes.GetValueOrDefault(nodeId)?.UnlockLevel ?? 1, val2: 1);
+    private void AddUpgrade(uint character, uint node, uint level, uint breakLevel, SkillCost cost)
+    {
+        if (Node(character, node) is null || level == 0)
+            throw new ResourceException("P_TalentNodeTable.json", $"invalid talent {character}/{node} level {level}");
+        _upgrades.Add((character, node, level), new TalentUpgrade(breakLevel, cost));
+        _maxLevels[(character, node)] = Math.Max(_maxLevels.GetValueOrDefault((character, node)), level);
+    }
+
+    private void ValidateNodes()
+    {
+        foreach (var ((character, node), maxLevel) in _maxLevels)
+        {
+            for (uint level = 1; level <= maxLevel; level++)
+                if (Upgrade(character, node, level) is null)
+                    throw new ResourceException("P_TalentSkillContentTable.json", $"missing talent {character}/{node} level {level}");
+            if (Node(character, node)!.ParentIdList.Any(parent => MaxLevel(character, parent) == 0))
+                throw new ResourceException("P_TalentNodeTable.json", $"talent {character}/{node} has an unknown parent");
+        }
+    }
+
+    private static SkillCost Cost(IReadOnlyList<uint> ids, IReadOnlyList<uint> counts, uint coins)
+    {
+        if (ids.Count != counts.Count)
+            throw new ResourceException("P_TalentSkillContentTable.json", "talent cost item/count lengths differ");
+        return new SkillCost(ids.Select((id, index) => new ItemGrant(id, counts[index]))
+            .Where(item => item.ItemId != 0 && item.Count > 0).ToArray(), coins);
+    }
 }

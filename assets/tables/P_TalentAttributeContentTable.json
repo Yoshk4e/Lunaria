@@ -1,0 +1,3868 @@
+{
+  "P_TalentAttributeContentTable": {
+    "100101": {
+      "id": 100101,
+      "characterId": 1001,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100102": {
+      "id": 100102,
+      "characterId": 1001,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100103": {
+      "id": 100103,
+      "characterId": 1001,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100104": {
+      "id": 100104,
+      "characterId": 1001,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100105": {
+      "id": 100105,
+      "characterId": 1001,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100106": {
+      "id": 100106,
+      "characterId": 1001,
+      "nodeId": 11,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100107": {
+      "id": 100107,
+      "characterId": 1001,
+      "nodeId": 12,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100108": {
+      "id": 100108,
+      "characterId": 1001,
+      "nodeId": 13,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100109": {
+      "id": 100109,
+      "characterId": 1001,
+      "nodeId": 14,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100110": {
+      "id": 100110,
+      "characterId": 1001,
+      "nodeId": 15,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100111": {
+      "id": 100111,
+      "characterId": 1001,
+      "nodeId": 16,
+      "attributeType": "ATK_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100112": {
+      "id": 100112,
+      "characterId": 1001,
+      "nodeId": 17,
+      "attributeType": "ATK_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100301": {
+      "id": 100301,
+      "characterId": 1003,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100302": {
+      "id": 100302,
+      "characterId": 1003,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100303": {
+      "id": 100303,
+      "characterId": 1003,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100304": {
+      "id": 100304,
+      "characterId": 1003,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100305": {
+      "id": 100305,
+      "characterId": 1003,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100306": {
+      "id": 100306,
+      "characterId": 1003,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100307": {
+      "id": 100307,
+      "characterId": 1003,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100308": {
+      "id": 100308,
+      "characterId": 1003,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100309": {
+      "id": 100309,
+      "characterId": 1003,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100310": {
+      "id": 100310,
+      "characterId": 1003,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100311": {
+      "id": 100311,
+      "characterId": 1003,
+      "nodeId": 16,
+      "attributeType": "ATK_Heal_Add_Rate",
+      "attributeValue": 240,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100312": {
+      "id": 100312,
+      "characterId": 1003,
+      "nodeId": 17,
+      "attributeType": "ATK_Heal_Add_Rate",
+      "attributeValue": 240,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100401": {
+      "id": 100401,
+      "characterId": 1004,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100402": {
+      "id": 100402,
+      "characterId": 1004,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100403": {
+      "id": 100403,
+      "characterId": 1004,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100404": {
+      "id": 100404,
+      "characterId": 1004,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100405": {
+      "id": 100405,
+      "characterId": 1004,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100406": {
+      "id": 100406,
+      "characterId": 1004,
+      "nodeId": 11,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100407": {
+      "id": 100407,
+      "characterId": 1004,
+      "nodeId": 12,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100408": {
+      "id": 100408,
+      "characterId": 1004,
+      "nodeId": 13,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100409": {
+      "id": 100409,
+      "characterId": 1004,
+      "nodeId": 14,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100410": {
+      "id": 100410,
+      "characterId": 1004,
+      "nodeId": 15,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100411": {
+      "id": 100411,
+      "characterId": 1004,
+      "nodeId": 16,
+      "attributeType": "ATK_Abn_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100412": {
+      "id": 100412,
+      "characterId": 1004,
+      "nodeId": 17,
+      "attributeType": "ATK_Abn_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100601": {
+      "id": 100601,
+      "characterId": 1006,
+      "nodeId": 6,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100602": {
+      "id": 100602,
+      "characterId": 1006,
+      "nodeId": 7,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100603": {
+      "id": 100603,
+      "characterId": 1006,
+      "nodeId": 8,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100604": {
+      "id": 100604,
+      "characterId": 1006,
+      "nodeId": 9,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100605": {
+      "id": 100605,
+      "characterId": 1006,
+      "nodeId": 10,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100606": {
+      "id": 100606,
+      "characterId": 1006,
+      "nodeId": 11,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100607": {
+      "id": 100607,
+      "characterId": 1006,
+      "nodeId": 12,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100608": {
+      "id": 100608,
+      "characterId": 1006,
+      "nodeId": 13,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100609": {
+      "id": 100609,
+      "characterId": 1006,
+      "nodeId": 14,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100610": {
+      "id": 100610,
+      "characterId": 1006,
+      "nodeId": 15,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100611": {
+      "id": 100611,
+      "characterId": 1006,
+      "nodeId": 16,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100612": {
+      "id": 100612,
+      "characterId": 1006,
+      "nodeId": 17,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100701": {
+      "id": 100701,
+      "characterId": 1007,
+      "nodeId": 6,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100702": {
+      "id": 100702,
+      "characterId": 1007,
+      "nodeId": 7,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100703": {
+      "id": 100703,
+      "characterId": 1007,
+      "nodeId": 8,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100704": {
+      "id": 100704,
+      "characterId": 1007,
+      "nodeId": 9,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100705": {
+      "id": 100705,
+      "characterId": 1007,
+      "nodeId": 10,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100706": {
+      "id": 100706,
+      "characterId": 1007,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100707": {
+      "id": 100707,
+      "characterId": 1007,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100708": {
+      "id": 100708,
+      "characterId": 1007,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100709": {
+      "id": 100709,
+      "characterId": 1007,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100710": {
+      "id": 100710,
+      "characterId": 1007,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100711": {
+      "id": 100711,
+      "characterId": 1007,
+      "nodeId": 16,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100712": {
+      "id": 100712,
+      "characterId": 1007,
+      "nodeId": 17,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150101": {
+      "id": 150101,
+      "characterId": 1501,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150102": {
+      "id": 150102,
+      "characterId": 1501,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150103": {
+      "id": 150103,
+      "characterId": 1501,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150104": {
+      "id": 150104,
+      "characterId": 1501,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150105": {
+      "id": 150105,
+      "characterId": 1501,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150106": {
+      "id": 150106,
+      "characterId": 1501,
+      "nodeId": 11,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150107": {
+      "id": 150107,
+      "characterId": 1501,
+      "nodeId": 12,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150108": {
+      "id": 150108,
+      "characterId": 1501,
+      "nodeId": 13,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150109": {
+      "id": 150109,
+      "characterId": 1501,
+      "nodeId": 14,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150110": {
+      "id": 150110,
+      "characterId": 1501,
+      "nodeId": 15,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150111": {
+      "id": 150111,
+      "characterId": 1501,
+      "nodeId": 16,
+      "attributeType": "ATK_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150112": {
+      "id": 150112,
+      "characterId": 1501,
+      "nodeId": 17,
+      "attributeType": "ATK_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150201": {
+      "id": 150201,
+      "characterId": 1502,
+      "nodeId": 6,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150202": {
+      "id": 150202,
+      "characterId": 1502,
+      "nodeId": 7,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150203": {
+      "id": 150203,
+      "characterId": 1502,
+      "nodeId": 8,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150204": {
+      "id": 150204,
+      "characterId": 1502,
+      "nodeId": 9,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150205": {
+      "id": 150205,
+      "characterId": 1502,
+      "nodeId": 10,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150206": {
+      "id": 150206,
+      "characterId": 1502,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150207": {
+      "id": 150207,
+      "characterId": 1502,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150208": {
+      "id": 150208,
+      "characterId": 1502,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150209": {
+      "id": 150209,
+      "characterId": 1502,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150210": {
+      "id": 150210,
+      "characterId": 1502,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150211": {
+      "id": 150211,
+      "characterId": 1502,
+      "nodeId": 16,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150212": {
+      "id": 150212,
+      "characterId": 1502,
+      "nodeId": 17,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150401": {
+      "id": 150401,
+      "characterId": 1504,
+      "nodeId": 6,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150402": {
+      "id": 150402,
+      "characterId": 1504,
+      "nodeId": 7,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150403": {
+      "id": 150403,
+      "characterId": 1504,
+      "nodeId": 8,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150404": {
+      "id": 150404,
+      "characterId": 1504,
+      "nodeId": 9,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150405": {
+      "id": 150405,
+      "characterId": 1504,
+      "nodeId": 10,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150406": {
+      "id": 150406,
+      "characterId": 1504,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150407": {
+      "id": 150407,
+      "characterId": 1504,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150408": {
+      "id": 150408,
+      "characterId": 1504,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150409": {
+      "id": 150409,
+      "characterId": 1504,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150410": {
+      "id": 150410,
+      "characterId": 1504,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150411": {
+      "id": 150411,
+      "characterId": 1504,
+      "nodeId": 16,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150412": {
+      "id": 150412,
+      "characterId": 1504,
+      "nodeId": 17,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150501": {
+      "id": 150501,
+      "characterId": 1505,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150502": {
+      "id": 150502,
+      "characterId": 1505,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150503": {
+      "id": 150503,
+      "characterId": 1505,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150504": {
+      "id": 150504,
+      "characterId": 1505,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150505": {
+      "id": 150505,
+      "characterId": 1505,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150506": {
+      "id": 150506,
+      "characterId": 1505,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150507": {
+      "id": 150507,
+      "characterId": 1505,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150508": {
+      "id": 150508,
+      "characterId": 1505,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150509": {
+      "id": 150509,
+      "characterId": 1505,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150510": {
+      "id": 150510,
+      "characterId": 1505,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150511": {
+      "id": 150511,
+      "characterId": 1505,
+      "nodeId": 16,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150512": {
+      "id": 150512,
+      "characterId": 1505,
+      "nodeId": 17,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150301": {
+      "id": 150301,
+      "characterId": 1503,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150302": {
+      "id": 150302,
+      "characterId": 1503,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150303": {
+      "id": 150303,
+      "characterId": 1503,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150304": {
+      "id": 150304,
+      "characterId": 1503,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150305": {
+      "id": 150305,
+      "characterId": 1503,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150306": {
+      "id": 150306,
+      "characterId": 1503,
+      "nodeId": 11,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150307": {
+      "id": 150307,
+      "characterId": 1503,
+      "nodeId": 12,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150308": {
+      "id": 150308,
+      "characterId": 1503,
+      "nodeId": 13,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150309": {
+      "id": 150309,
+      "characterId": 1503,
+      "nodeId": 14,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150310": {
+      "id": 150310,
+      "characterId": 1503,
+      "nodeId": 15,
+      "attributeType": "ATK_ThunderDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150311": {
+      "id": 150311,
+      "characterId": 1503,
+      "nodeId": 16,
+      "attributeType": "ATK_Abn_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150312": {
+      "id": 150312,
+      "characterId": 1503,
+      "nodeId": 17,
+      "attributeType": "ATK_Abn_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100201": {
+      "id": 100201,
+      "characterId": 1002,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100202": {
+      "id": 100202,
+      "characterId": 1002,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100203": {
+      "id": 100203,
+      "characterId": 1002,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100204": {
+      "id": 100204,
+      "characterId": 1002,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100205": {
+      "id": 100205,
+      "characterId": 1002,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100206": {
+      "id": 100206,
+      "characterId": 1002,
+      "nodeId": 11,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100207": {
+      "id": 100207,
+      "characterId": 1002,
+      "nodeId": 12,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100208": {
+      "id": 100208,
+      "characterId": 1002,
+      "nodeId": 13,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100209": {
+      "id": 100209,
+      "characterId": 1002,
+      "nodeId": 14,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100210": {
+      "id": 100210,
+      "characterId": 1002,
+      "nodeId": 15,
+      "attributeType": "ATK_GravityDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100211": {
+      "id": 100211,
+      "characterId": 1002,
+      "nodeId": 16,
+      "attributeType": "ATK_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100212": {
+      "id": 100212,
+      "characterId": 1002,
+      "nodeId": 17,
+      "attributeType": "ATK_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11401004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100901": {
+      "id": 100901,
+      "characterId": 1009,
+      "nodeId": 6,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11405001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100902": {
+      "id": 100902,
+      "characterId": 1009,
+      "nodeId": 7,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11405001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100903": {
+      "id": 100903,
+      "characterId": 1009,
+      "nodeId": 8,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11405002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100904": {
+      "id": 100904,
+      "characterId": 1009,
+      "nodeId": 9,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11405002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100905": {
+      "id": 100905,
+      "characterId": 1009,
+      "nodeId": 10,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100906": {
+      "id": 100906,
+      "characterId": 1009,
+      "nodeId": 11,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100907": {
+      "id": 100907,
+      "characterId": 1009,
+      "nodeId": 12,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100908": {
+      "id": 100908,
+      "characterId": 1009,
+      "nodeId": 13,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100909": {
+      "id": 100909,
+      "characterId": 1009,
+      "nodeId": 14,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100910": {
+      "id": 100910,
+      "characterId": 1009,
+      "nodeId": 15,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100911": {
+      "id": 100911,
+      "characterId": 1009,
+      "nodeId": 16,
+      "attributeType": "ATK_RadiationDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100912": {
+      "id": 100912,
+      "characterId": 1009,
+      "nodeId": 17,
+      "attributeType": "ATK_RadiationDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "101601": {
+      "id": 101601,
+      "characterId": 1016,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "101602": {
+      "id": 101602,
+      "characterId": 1016,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "101603": {
+      "id": 101603,
+      "characterId": 1016,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "101604": {
+      "id": 101604,
+      "characterId": 1016,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "101605": {
+      "id": 101605,
+      "characterId": 1016,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "101606": {
+      "id": 101606,
+      "characterId": 1016,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "101607": {
+      "id": 101607,
+      "characterId": 1016,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "101608": {
+      "id": 101608,
+      "characterId": 1016,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "101609": {
+      "id": 101609,
+      "characterId": 1016,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "101610": {
+      "id": 101610,
+      "characterId": 1016,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "101611": {
+      "id": 101611,
+      "characterId": 1016,
+      "nodeId": 16,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "101612": {
+      "id": 101612,
+      "characterId": 1016,
+      "nodeId": 17,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11405004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100801": {
+      "id": 100801,
+      "characterId": 1008,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100802": {
+      "id": 100802,
+      "characterId": 1008,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100803": {
+      "id": 100803,
+      "characterId": 1008,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100804": {
+      "id": 100804,
+      "characterId": 1008,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100805": {
+      "id": 100805,
+      "characterId": 1008,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100806": {
+      "id": 100806,
+      "characterId": 1008,
+      "nodeId": 11,
+      "attributeType": "ATK_IceDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100807": {
+      "id": 100807,
+      "characterId": 1008,
+      "nodeId": 12,
+      "attributeType": "ATK_IceDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100808": {
+      "id": 100808,
+      "characterId": 1008,
+      "nodeId": 13,
+      "attributeType": "ATK_IceDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100809": {
+      "id": 100809,
+      "characterId": 1008,
+      "nodeId": 14,
+      "attributeType": "ATK_IceDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100810": {
+      "id": 100810,
+      "characterId": 1008,
+      "nodeId": 15,
+      "attributeType": "ATK_IceDamage_Add_Rate",
+      "attributeValue": 200,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100811": {
+      "id": 100811,
+      "characterId": 1008,
+      "nodeId": 16,
+      "attributeType": "ATK_Abn_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100812": {
+      "id": 100812,
+      "characterId": 1008,
+      "nodeId": 17,
+      "attributeType": "ATK_Abn_CriticalChance",
+      "attributeValue": 360,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "100501": {
+      "id": 100501,
+      "characterId": 1005,
+      "nodeId": 6,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "100502": {
+      "id": 100502,
+      "characterId": 1005,
+      "nodeId": 7,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "100503": {
+      "id": 100503,
+      "characterId": 1005,
+      "nodeId": 8,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "100504": {
+      "id": 100504,
+      "characterId": 1005,
+      "nodeId": 9,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "100505": {
+      "id": 100505,
+      "characterId": 1005,
+      "nodeId": 10,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "100506": {
+      "id": 100506,
+      "characterId": 1005,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "100507": {
+      "id": 100507,
+      "characterId": 1005,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "100508": {
+      "id": 100508,
+      "characterId": 1005,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "100509": {
+      "id": 100509,
+      "characterId": 1005,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "100510": {
+      "id": 100510,
+      "characterId": 1005,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "100511": {
+      "id": 100511,
+      "characterId": 1005,
+      "nodeId": 16,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "100512": {
+      "id": 100512,
+      "characterId": 1005,
+      "nodeId": 17,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11406004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "101101": {
+      "id": 101101,
+      "characterId": 1011,
+      "nodeId": 6,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11404001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "101102": {
+      "id": 101102,
+      "characterId": 1011,
+      "nodeId": 7,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11404001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "101103": {
+      "id": 101103,
+      "characterId": 1011,
+      "nodeId": 8,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11404002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "101104": {
+      "id": 101104,
+      "characterId": 1011,
+      "nodeId": 9,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11404002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "101105": {
+      "id": 101105,
+      "characterId": 1011,
+      "nodeId": 10,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "101106": {
+      "id": 101106,
+      "characterId": 1011,
+      "nodeId": 11,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "101107": {
+      "id": 101107,
+      "characterId": 1011,
+      "nodeId": 12,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "101108": {
+      "id": 101108,
+      "characterId": 1011,
+      "nodeId": 13,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "101109": {
+      "id": 101109,
+      "characterId": 1011,
+      "nodeId": 14,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "101110": {
+      "id": 101110,
+      "characterId": 1011,
+      "nodeId": 15,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "101111": {
+      "id": 101111,
+      "characterId": 1011,
+      "nodeId": 16,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "101112": {
+      "id": 101112,
+      "characterId": 1011,
+      "nodeId": 17,
+      "attributeType": "ATK_FireDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "101301": {
+      "id": 101301,
+      "characterId": 1013,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "101302": {
+      "id": 101302,
+      "characterId": 1013,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "101303": {
+      "id": 101303,
+      "characterId": 1013,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "101304": {
+      "id": 101304,
+      "characterId": 1013,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "101305": {
+      "id": 101305,
+      "characterId": 1013,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "101306": {
+      "id": 101306,
+      "characterId": 1013,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "101307": {
+      "id": 101307,
+      "characterId": 1013,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "101308": {
+      "id": 101308,
+      "characterId": 1013,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "101309": {
+      "id": 101309,
+      "characterId": 1013,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "101310": {
+      "id": 101310,
+      "characterId": 1013,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "101311": {
+      "id": 101311,
+      "characterId": 1013,
+      "nodeId": 16,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "101312": {
+      "id": 101312,
+      "characterId": 1013,
+      "nodeId": 17,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "101401": {
+      "id": 101401,
+      "characterId": 1014,
+      "nodeId": 6,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "101402": {
+      "id": 101402,
+      "characterId": 1014,
+      "nodeId": 7,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "101403": {
+      "id": 101403,
+      "characterId": 1014,
+      "nodeId": 8,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "101404": {
+      "id": 101404,
+      "characterId": 1014,
+      "nodeId": 9,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "101405": {
+      "id": 101405,
+      "characterId": 1014,
+      "nodeId": 10,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "101406": {
+      "id": 101406,
+      "characterId": 1014,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "101407": {
+      "id": 101407,
+      "characterId": 1014,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "101408": {
+      "id": 101408,
+      "characterId": 1014,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "101409": {
+      "id": 101409,
+      "characterId": 1014,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "101410": {
+      "id": 101410,
+      "characterId": 1014,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "101411": {
+      "id": 101411,
+      "characterId": 1014,
+      "nodeId": 16,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "101412": {
+      "id": 101412,
+      "characterId": 1014,
+      "nodeId": 17,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150701": {
+      "id": 150701,
+      "characterId": 1507,
+      "nodeId": 6,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11404001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150702": {
+      "id": 150702,
+      "characterId": 1507,
+      "nodeId": 7,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11404001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150703": {
+      "id": 150703,
+      "characterId": 1507,
+      "nodeId": 8,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11404002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150704": {
+      "id": 150704,
+      "characterId": 1507,
+      "nodeId": 9,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11404002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150705": {
+      "id": 150705,
+      "characterId": 1507,
+      "nodeId": 10,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150706": {
+      "id": 150706,
+      "characterId": 1507,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150707": {
+      "id": 150707,
+      "characterId": 1507,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150708": {
+      "id": 150708,
+      "characterId": 1507,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404003,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150709": {
+      "id": 150709,
+      "characterId": 1507,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150710": {
+      "id": 150710,
+      "characterId": 1507,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150711": {
+      "id": 150711,
+      "characterId": 1507,
+      "nodeId": 16,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150712": {
+      "id": 150712,
+      "characterId": 1507,
+      "nodeId": 17,
+      "attributeType": "DEF_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11404004,
+        11300002
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "150901": {
+      "id": 150901,
+      "characterId": 1509,
+      "nodeId": 6,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "150902": {
+      "id": 150902,
+      "characterId": 1509,
+      "nodeId": 7,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "150903": {
+      "id": 150903,
+      "characterId": 1509,
+      "nodeId": 8,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "150904": {
+      "id": 150904,
+      "characterId": 1509,
+      "nodeId": 9,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "150905": {
+      "id": 150905,
+      "characterId": 1509,
+      "nodeId": 10,
+      "attributeType": "ATK_Pursue_BreakDEF",
+      "attributeValue": 50,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "150906": {
+      "id": 150906,
+      "characterId": 1509,
+      "nodeId": 11,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "150907": {
+      "id": 150907,
+      "characterId": 1509,
+      "nodeId": 12,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "150908": {
+      "id": 150908,
+      "characterId": 1509,
+      "nodeId": 13,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "150909": {
+      "id": 150909,
+      "characterId": 1509,
+      "nodeId": 14,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "150910": {
+      "id": 150910,
+      "characterId": 1509,
+      "nodeId": 15,
+      "attributeType": "ATK_NonBreakDamage",
+      "attributeValue": 280,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "150911": {
+      "id": 150911,
+      "characterId": 1509,
+      "nodeId": 16,
+      "attributeType": "ATK_SilverDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "150912": {
+      "id": 150912,
+      "characterId": 1509,
+      "nodeId": 17,
+      "attributeType": "ATK_SilverDamage_Add_Rate",
+      "attributeValue": 400,
+      "itemIdList": [
+        11402004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    },
+    "101001": {
+      "id": 101001,
+      "characterId": 1010,
+      "nodeId": 6,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403001
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 4500
+    },
+    "101002": {
+      "id": 101002,
+      "characterId": 1010,
+      "nodeId": 7,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403001
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 6750
+    },
+    "101003": {
+      "id": 101003,
+      "characterId": 1010,
+      "nodeId": 8,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403002
+      ],
+      "itemCountList": [
+        2
+      ],
+      "moneyCount": 9000
+    },
+    "101004": {
+      "id": 101004,
+      "characterId": 1010,
+      "nodeId": 9,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403002
+      ],
+      "itemCountList": [
+        4
+      ],
+      "moneyCount": 12500
+    },
+    "101005": {
+      "id": 101005,
+      "characterId": 1010,
+      "nodeId": 10,
+      "attributeType": "ATK_Multi",
+      "attributeValue": 160,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        1
+      ],
+      "moneyCount": 16000
+    },
+    "101006": {
+      "id": 101006,
+      "characterId": 1010,
+      "nodeId": 11,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        1
+      ],
+      "moneyCount": 21500
+    },
+    "101007": {
+      "id": 101007,
+      "characterId": 1010,
+      "nodeId": 12,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        1
+      ],
+      "moneyCount": 27000
+    },
+    "101008": {
+      "id": 101008,
+      "characterId": 1010,
+      "nodeId": 13,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403003,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        1
+      ],
+      "moneyCount": 33500
+    },
+    "101009": {
+      "id": 101009,
+      "characterId": 1010,
+      "nodeId": 14,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        2,
+        2
+      ],
+      "moneyCount": 40000
+    },
+    "101010": {
+      "id": 101010,
+      "characterId": 1010,
+      "nodeId": 15,
+      "attributeType": "Liquid_AbsorbRate",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        3,
+        2
+      ],
+      "moneyCount": 47500
+    },
+    "101011": {
+      "id": 101011,
+      "characterId": 1010,
+      "nodeId": 16,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        4,
+        3
+      ],
+      "moneyCount": 55000
+    },
+    "101012": {
+      "id": 101012,
+      "characterId": 1010,
+      "nodeId": 17,
+      "attributeType": "MAXHP_Multi",
+      "attributeValue": 300,
+      "itemIdList": [
+        11403004,
+        11300001
+      ],
+      "itemCountList": [
+        5,
+        3
+      ],
+      "moneyCount": 62500
+    }
+  }
+}

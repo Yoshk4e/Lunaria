@@ -309,6 +309,17 @@
       "holdLimit": 99999,
       "useLimit": 0
     },
+    "11300000": {
+      "id": 11300000,
+      "showType": 4,
+      "autoUse": false,
+      "rare": 5,
+      "holdLimit": 99999,
+      "useLimit": 0,
+      "limitDiscard": 0,
+      "redPointType": 0,
+      "expireTimeType": false
+    },
     "11300001": {
       "id": 11300001,
       "showType": 4,
@@ -316,6 +327,17 @@
       "rare": 5,
       "holdLimit": 99999,
       "useLimit": 0
+    },
+    "11300002": {
+      "id": 11300002,
+      "showType": 4,
+      "autoUse": false,
+      "rare": 5,
+      "holdLimit": 99999,
+      "useLimit": 0,
+      "limitDiscard": 0,
+      "redPointType": 0,
+      "expireTimeType": false
     },
     "11301001": {
       "id": 11301001,

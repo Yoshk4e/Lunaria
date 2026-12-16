@@ -98,7 +98,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PSkillGrowthTable> PSkillGrowthTable = [];
     internal readonly Dictionary<string, PSubRegionNPCGroup> PSubRegionNPCGroup = [];
     internal readonly Dictionary<string, PSubRegionTable> PSubRegionTable = [];
-    internal readonly Dictionary<string, PTalentContentTable> PTalentContentTable = [];
+    internal readonly Dictionary<string, PTalentTemplateTable> PTalentTemplateTable = [];
+    internal readonly Dictionary<string, PTalentSkillContentTable> PTalentSkillContentTable = [];
+    internal readonly Dictionary<string, PTalentAttributeContentTable> PTalentAttributeContentTable = [];
+    internal readonly Dictionary<string, CBattleAttributeTable> CBattleAttributeTable = [];
     internal readonly Dictionary<string, PTalentNodeTable> PTalentNodeTable = [];
     internal readonly Dictionary<string, PTaskActionsDailyTask> PTaskActionsDailyTask = [];
     internal readonly Dictionary<string, PTaskActionsPOIQuest> PTaskActionsPOIQuest = [];
@@ -202,7 +205,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         TableLoader.Initialize(this);
         Policy = GameplayPolicy.Load(Path.Combine(assetsDir, "gameplay-policy.json"));
 
-        Inside = new InsideAttributeAssets(PInsideAttributeTable);
+        Inside = new InsideAttributeAssets(PInsideAttributeTable, CBattleAttributeTable);
 
         Characters = new CharacterAssets(
             PCharacterTable, PCharacterSkillGroupTable, PSkillGrowthTable, PBreakTemplateTable, PLevelUpTemplateTable);
@@ -216,7 +219,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Maps = new MapAssets(PMapDataTable, PFunctionalNPCTable, PSavePointTemplateTable, PTeleportPointTemplateTable);
         Expose = new ExposeAssets(PSubRegionNPCGroup, PNPCGroupEnterBattle, CNPCGroupTable);
         Skills = new SkillAssets(PSkillGrowthTable, PSkillGrowthCostTable, Items, Policy.SkillCostItemOverrides);
-        Talents = new TalentAssets(PTalentNodeTable);
+        Talents = new TalentAssets(PTalentTemplateTable, PTalentNodeTable,
+            PTalentSkillContentTable, PTalentAttributeContentTable, Inside);
         Guides = new GuideAssets(PGraphicGuideTable);
 
         Drops = new DropAssets(PFixedDropTable);
@@ -229,7 +233,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Motives = new MotiveAssets(
             PMotiveTable, PMotiveLevelCostTable, PMotiveLevelTemplateTable,
             PMotiveBreakTemplateTable, PMotiveAttributeTable);
-        Bonuses = new CharacterBonusAssets(PMotiveAttributeTable, PTalentContentTable, columns, Inside, Motives);
+        Bonuses = new CharacterBonusAssets(PMotiveAttributeTable, columns, Motives);
 
         Gacha = new GachaAssets(
             PGachaTable, PGachaRebateTable, Characters, Motives, Items,

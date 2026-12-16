@@ -1,0 +1,3054 @@
+{
+  "C_BattleAttributeTable": {
+    "101": {
+      "id": 101,
+      "attrEnum": 101,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "102": {
+      "id": 102,
+      "attrEnum": 102,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "103": {
+      "id": 103,
+      "attrEnum": 103,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "104": {
+      "id": 104,
+      "attrEnum": 104,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "105": {
+      "id": 105,
+      "attrEnum": 105,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "106": {
+      "id": 106,
+      "attrEnum": 106,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "107": {
+      "id": 107,
+      "attrEnum": 107,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 100,
+      "default": 0
+    },
+    "108": {
+      "id": 108,
+      "attrEnum": 108,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "109": {
+      "id": 109,
+      "attrEnum": 109,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "110": {
+      "id": 110,
+      "attrEnum": 110,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 10000,
+      "minimum": 0,
+      "default": 0
+    },
+    "111": {
+      "id": 111,
+      "attrEnum": 111,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 100,
+      "minimum": 0,
+      "default": 0
+    },
+    "112": {
+      "id": 112,
+      "attrEnum": 112,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 100,
+      "minimum": 0,
+      "default": 0
+    },
+    "113": {
+      "id": 113,
+      "attrEnum": 113,
+      "allowCharacterOnly": true,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "121": {
+      "id": 121,
+      "attrEnum": 121,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "122": {
+      "id": 122,
+      "attrEnum": 122,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "123": {
+      "id": 123,
+      "attrEnum": 123,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "131": {
+      "id": 131,
+      "attrEnum": 131,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "132": {
+      "id": 132,
+      "attrEnum": 132,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "133": {
+      "id": 133,
+      "attrEnum": 133,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "134": {
+      "id": 134,
+      "attrEnum": 134,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "135": {
+      "id": 135,
+      "attrEnum": 135,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "136": {
+      "id": 136,
+      "attrEnum": 136,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "137": {
+      "id": 137,
+      "attrEnum": 137,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "138": {
+      "id": 138,
+      "attrEnum": 138,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "141": {
+      "id": 141,
+      "attrEnum": 141,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "151": {
+      "id": 151,
+      "attrEnum": 151,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "152": {
+      "id": 152,
+      "attrEnum": 152,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "153": {
+      "id": 153,
+      "attrEnum": 153,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "161": {
+      "id": 161,
+      "attrEnum": 161,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "162": {
+      "id": 162,
+      "attrEnum": 162,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "163": {
+      "id": 163,
+      "attrEnum": 163,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "164": {
+      "id": 164,
+      "attrEnum": 164,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "165": {
+      "id": 165,
+      "attrEnum": 165,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "166": {
+      "id": 166,
+      "attrEnum": 166,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "167": {
+      "id": 167,
+      "attrEnum": 167,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "168": {
+      "id": 168,
+      "attrEnum": 168,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "171": {
+      "id": 171,
+      "attrEnum": 171,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "172": {
+      "id": 172,
+      "attrEnum": 172,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "173": {
+      "id": 173,
+      "attrEnum": 173,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "174": {
+      "id": 174,
+      "attrEnum": 174,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "175": {
+      "id": 175,
+      "attrEnum": 175,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "176": {
+      "id": 176,
+      "attrEnum": 176,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "177": {
+      "id": 177,
+      "attrEnum": 177,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "201": {
+      "id": 201,
+      "attrEnum": 201,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "202": {
+      "id": 202,
+      "attrEnum": 202,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "203": {
+      "id": 203,
+      "attrEnum": 203,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "204": {
+      "id": 204,
+      "attrEnum": 204,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "205": {
+      "id": 205,
+      "attrEnum": 205,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "206": {
+      "id": 206,
+      "attrEnum": 206,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "207": {
+      "id": 207,
+      "attrEnum": 207,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "208": {
+      "id": 208,
+      "attrEnum": 208,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "209": {
+      "id": 209,
+      "attrEnum": 209,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "210": {
+      "id": 210,
+      "attrEnum": 210,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "211": {
+      "id": 211,
+      "attrEnum": 211,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "212": {
+      "id": 212,
+      "attrEnum": 212,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "213": {
+      "id": 213,
+      "attrEnum": 213,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "214": {
+      "id": 214,
+      "attrEnum": 214,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "301": {
+      "id": 301,
+      "attrEnum": 301,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "302": {
+      "id": 302,
+      "attrEnum": 302,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "303": {
+      "id": 303,
+      "attrEnum": 303,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "304": {
+      "id": 304,
+      "attrEnum": 304,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "305": {
+      "id": 305,
+      "attrEnum": 305,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "306": {
+      "id": 306,
+      "attrEnum": 306,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "311": {
+      "id": 311,
+      "attrEnum": 311,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "312": {
+      "id": 312,
+      "attrEnum": 312,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "313": {
+      "id": 313,
+      "attrEnum": 313,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "314": {
+      "id": 314,
+      "attrEnum": 314,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "315": {
+      "id": 315,
+      "attrEnum": 315,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "316": {
+      "id": 316,
+      "attrEnum": 316,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "317": {
+      "id": 317,
+      "attrEnum": 317,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "318": {
+      "id": 318,
+      "attrEnum": 318,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "319": {
+      "id": 319,
+      "attrEnum": 319,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "320": {
+      "id": 320,
+      "attrEnum": 320,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "321": {
+      "id": 321,
+      "attrEnum": 321,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "322": {
+      "id": 322,
+      "attrEnum": 322,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "323": {
+      "id": 323,
+      "attrEnum": 323,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "324": {
+      "id": 324,
+      "attrEnum": 324,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "325": {
+      "id": 325,
+      "attrEnum": 325,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "326": {
+      "id": 326,
+      "attrEnum": 326,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "327": {
+      "id": 327,
+      "attrEnum": 327,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "328": {
+      "id": 328,
+      "attrEnum": 328,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "329": {
+      "id": 329,
+      "attrEnum": 329,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "330": {
+      "id": 330,
+      "attrEnum": 330,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "331": {
+      "id": 331,
+      "attrEnum": 331,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "332": {
+      "id": 332,
+      "attrEnum": 332,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "333": {
+      "id": 333,
+      "attrEnum": 333,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "334": {
+      "id": 334,
+      "attrEnum": 334,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "335": {
+      "id": 335,
+      "attrEnum": 335,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "336": {
+      "id": 336,
+      "attrEnum": 336,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "337": {
+      "id": 337,
+      "attrEnum": 337,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "338": {
+      "id": 338,
+      "attrEnum": 338,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "339": {
+      "id": 339,
+      "attrEnum": 339,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "340": {
+      "id": 340,
+      "attrEnum": 340,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "341": {
+      "id": 341,
+      "attrEnum": 341,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "342": {
+      "id": 342,
+      "attrEnum": 342,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "343": {
+      "id": 343,
+      "attrEnum": 343,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "344": {
+      "id": 344,
+      "attrEnum": 344,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "351": {
+      "id": 351,
+      "attrEnum": 351,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "352": {
+      "id": 352,
+      "attrEnum": 352,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "353": {
+      "id": 353,
+      "attrEnum": 353,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "354": {
+      "id": 354,
+      "attrEnum": 354,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "361": {
+      "id": 361,
+      "attrEnum": 361,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "362": {
+      "id": 362,
+      "attrEnum": 362,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "401": {
+      "id": 401,
+      "attrEnum": 401,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "402": {
+      "id": 402,
+      "attrEnum": 402,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "403": {
+      "id": 403,
+      "attrEnum": 403,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "404": {
+      "id": 404,
+      "attrEnum": 404,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "405": {
+      "id": 405,
+      "attrEnum": 405,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "501": {
+      "id": 501,
+      "attrEnum": 501,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "502": {
+      "id": 502,
+      "attrEnum": 502,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "503": {
+      "id": 503,
+      "attrEnum": 503,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "504": {
+      "id": 504,
+      "attrEnum": 504,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "505": {
+      "id": 505,
+      "attrEnum": 505,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 15000,
+      "minimum": 5000,
+      "default": 10000
+    },
+    "506": {
+      "id": 506,
+      "attrEnum": 506,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 15000,
+      "minimum": 5000,
+      "default": 10000
+    },
+    "507": {
+      "id": 507,
+      "attrEnum": 507,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 2,
+      "minimum": 0,
+      "default": 0
+    },
+    "508": {
+      "id": 508,
+      "attrEnum": 508,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "509": {
+      "id": 509,
+      "attrEnum": 509,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 2,
+      "minimum": 0,
+      "default": 0
+    },
+    "510": {
+      "id": 510,
+      "attrEnum": 510,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "511": {
+      "id": 511,
+      "attrEnum": 511,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 2,
+      "minimum": 0,
+      "default": 0
+    },
+    "512": {
+      "id": 512,
+      "attrEnum": 512,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "513": {
+      "id": 513,
+      "attrEnum": 513,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "514": {
+      "id": 514,
+      "attrEnum": 514,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "515": {
+      "id": 515,
+      "attrEnum": 515,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "516": {
+      "id": 516,
+      "attrEnum": 516,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "517": {
+      "id": 517,
+      "attrEnum": 517,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "518": {
+      "id": 518,
+      "attrEnum": 518,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "519": {
+      "id": 519,
+      "attrEnum": 519,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "520": {
+      "id": 520,
+      "attrEnum": 520,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "521": {
+      "id": 521,
+      "attrEnum": 521,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "522": {
+      "id": 522,
+      "attrEnum": 522,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "523": {
+      "id": 523,
+      "attrEnum": 523,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "524": {
+      "id": 524,
+      "attrEnum": 524,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1001": {
+      "id": 1001,
+      "attrEnum": 1001,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1002": {
+      "id": 1002,
+      "attrEnum": 1002,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1003": {
+      "id": 1003,
+      "attrEnum": 1003,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1004": {
+      "id": 1004,
+      "attrEnum": 1004,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1005": {
+      "id": 1005,
+      "attrEnum": 1005,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1006": {
+      "id": 1006,
+      "attrEnum": 1006,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1007": {
+      "id": 1007,
+      "attrEnum": 1007,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1008": {
+      "id": 1008,
+      "attrEnum": 1008,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1009": {
+      "id": 1009,
+      "attrEnum": 1009,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1010": {
+      "id": 1010,
+      "attrEnum": 1010,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1011": {
+      "id": 1011,
+      "attrEnum": 1011,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1012": {
+      "id": 1012,
+      "attrEnum": 1012,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1101": {
+      "id": 1101,
+      "attrEnum": 1101,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1102": {
+      "id": 1102,
+      "attrEnum": 1102,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1103": {
+      "id": 1103,
+      "attrEnum": 1103,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1104": {
+      "id": 1104,
+      "attrEnum": 1104,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1105": {
+      "id": 1105,
+      "attrEnum": 1105,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1106": {
+      "id": 1106,
+      "attrEnum": 1106,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1107": {
+      "id": 1107,
+      "attrEnum": 1107,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1108": {
+      "id": 1108,
+      "attrEnum": 1108,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1109": {
+      "id": 1109,
+      "attrEnum": 1109,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1110": {
+      "id": 1110,
+      "attrEnum": 1110,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1111": {
+      "id": 1111,
+      "attrEnum": 1111,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1112": {
+      "id": 1112,
+      "attrEnum": 1112,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1113": {
+      "id": 1113,
+      "attrEnum": 1113,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1114": {
+      "id": 1114,
+      "attrEnum": 1114,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1115": {
+      "id": 1115,
+      "attrEnum": 1115,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1116": {
+      "id": 1116,
+      "attrEnum": 1116,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1117": {
+      "id": 1117,
+      "attrEnum": 1117,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1118": {
+      "id": 1118,
+      "attrEnum": 1118,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1119": {
+      "id": 1119,
+      "attrEnum": 1119,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1120": {
+      "id": 1120,
+      "attrEnum": 1120,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1121": {
+      "id": 1121,
+      "attrEnum": 1121,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1122": {
+      "id": 1122,
+      "attrEnum": 1122,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1123": {
+      "id": 1123,
+      "attrEnum": 1123,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1124": {
+      "id": 1124,
+      "attrEnum": 1124,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1125": {
+      "id": 1125,
+      "attrEnum": 1125,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1126": {
+      "id": 1126,
+      "attrEnum": 1126,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1127": {
+      "id": 1127,
+      "attrEnum": 1127,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1128": {
+      "id": 1128,
+      "attrEnum": 1128,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1129": {
+      "id": 1129,
+      "attrEnum": 1129,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1130": {
+      "id": 1130,
+      "attrEnum": 1130,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1131": {
+      "id": 1131,
+      "attrEnum": 1131,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1132": {
+      "id": 1132,
+      "attrEnum": 1132,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1133": {
+      "id": 1133,
+      "attrEnum": 1133,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1134": {
+      "id": 1134,
+      "attrEnum": 1134,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1135": {
+      "id": 1135,
+      "attrEnum": 1135,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1136": {
+      "id": 1136,
+      "attrEnum": 1136,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1137": {
+      "id": 1137,
+      "attrEnum": 1137,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1138": {
+      "id": 1138,
+      "attrEnum": 1138,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1139": {
+      "id": 1139,
+      "attrEnum": 1139,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 100000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1140": {
+      "id": 1140,
+      "attrEnum": 1140,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1141": {
+      "id": 1141,
+      "attrEnum": 1141,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1142": {
+      "id": 1142,
+      "attrEnum": 1142,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1143": {
+      "id": 1143,
+      "attrEnum": 1143,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1144": {
+      "id": 1144,
+      "attrEnum": 1144,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1145": {
+      "id": 1145,
+      "attrEnum": 1145,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1146": {
+      "id": 1146,
+      "attrEnum": 1146,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1147": {
+      "id": 1147,
+      "attrEnum": 1147,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1148": {
+      "id": 1148,
+      "attrEnum": 1148,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1149": {
+      "id": 1149,
+      "attrEnum": 1149,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1150": {
+      "id": 1150,
+      "attrEnum": 1150,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1151": {
+      "id": 1151,
+      "attrEnum": 1151,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1152": {
+      "id": 1152,
+      "attrEnum": 1152,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 1000,
+      "default": 1000
+    },
+    "1153": {
+      "id": 1153,
+      "attrEnum": 1153,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 10000
+    },
+    "1154": {
+      "id": 1154,
+      "attrEnum": 1154,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1155": {
+      "id": 1155,
+      "attrEnum": 1155,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1156": {
+      "id": 1156,
+      "attrEnum": 1156,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1157": {
+      "id": 1157,
+      "attrEnum": 1157,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1158": {
+      "id": 1158,
+      "attrEnum": 1158,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1159": {
+      "id": 1159,
+      "attrEnum": 1159,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1160": {
+      "id": 1160,
+      "attrEnum": 1160,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1161": {
+      "id": 1161,
+      "attrEnum": 1161,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1162": {
+      "id": 1162,
+      "attrEnum": 1162,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1163": {
+      "id": 1163,
+      "attrEnum": 1163,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 10000,
+      "minimum": 0,
+      "default": 10000
+    },
+    "1164": {
+      "id": 1164,
+      "attrEnum": 1164,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1165": {
+      "id": 1165,
+      "attrEnum": 1165,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1166": {
+      "id": 1166,
+      "attrEnum": 1166,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1167": {
+      "id": 1167,
+      "attrEnum": 1167,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1168": {
+      "id": 1168,
+      "attrEnum": 1168,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 15000,
+      "minimum": 10000,
+      "default": 10000
+    },
+    "1169": {
+      "id": 1169,
+      "attrEnum": 1169,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 15000,
+      "minimum": 10000,
+      "default": 10000
+    },
+    "1170": {
+      "id": 1170,
+      "attrEnum": 1170,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 2,
+      "minimum": 0,
+      "default": 0
+    },
+    "1171": {
+      "id": 1171,
+      "attrEnum": 1171,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 10000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1172": {
+      "id": 1172,
+      "attrEnum": 1172,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1173": {
+      "id": 1173,
+      "attrEnum": 1173,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1174": {
+      "id": 1174,
+      "attrEnum": 1174,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1175": {
+      "id": 1175,
+      "attrEnum": 1175,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1176": {
+      "id": 1176,
+      "attrEnum": 1176,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1177": {
+      "id": 1177,
+      "attrEnum": 1177,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1178": {
+      "id": 1178,
+      "attrEnum": 1178,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 5,
+      "minimum": 0,
+      "default": 0
+    },
+    "1179": {
+      "id": 1179,
+      "attrEnum": 1179,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1180": {
+      "id": 1180,
+      "attrEnum": 1180,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1181": {
+      "id": 1181,
+      "attrEnum": 1181,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1182": {
+      "id": 1182,
+      "attrEnum": 1182,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1183": {
+      "id": 1183,
+      "attrEnum": 1183,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1184": {
+      "id": 1184,
+      "attrEnum": 1184,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1185": {
+      "id": 1185,
+      "attrEnum": 1185,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1186": {
+      "id": 1186,
+      "attrEnum": 1186,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1187": {
+      "id": 1187,
+      "attrEnum": 1187,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1188": {
+      "id": 1188,
+      "attrEnum": 1188,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1189": {
+      "id": 1189,
+      "attrEnum": 1189,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1190": {
+      "id": 1190,
+      "attrEnum": 1190,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1191": {
+      "id": 1191,
+      "attrEnum": 1191,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1192": {
+      "id": 1192,
+      "attrEnum": 1192,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1193": {
+      "id": 1193,
+      "attrEnum": 1193,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1194": {
+      "id": 1194,
+      "attrEnum": 1194,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1195": {
+      "id": 1195,
+      "attrEnum": 1195,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1196": {
+      "id": 1196,
+      "attrEnum": 1196,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1197": {
+      "id": 1197,
+      "attrEnum": 1197,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1198": {
+      "id": 1198,
+      "attrEnum": 1198,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1199": {
+      "id": 1199,
+      "attrEnum": 1199,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1200": {
+      "id": 1200,
+      "attrEnum": 1200,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1201": {
+      "id": 1201,
+      "attrEnum": 1201,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1202": {
+      "id": 1202,
+      "attrEnum": 1202,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1203": {
+      "id": 1203,
+      "attrEnum": 1203,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1204": {
+      "id": 1204,
+      "attrEnum": 1204,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1205": {
+      "id": 1205,
+      "attrEnum": 1205,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1206": {
+      "id": 1206,
+      "attrEnum": 1206,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1207": {
+      "id": 1207,
+      "attrEnum": 1207,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1208": {
+      "id": 1208,
+      "attrEnum": 1208,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1209": {
+      "id": 1209,
+      "attrEnum": 1209,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1210": {
+      "id": 1210,
+      "attrEnum": 1210,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1211": {
+      "id": 1211,
+      "attrEnum": 1211,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1212": {
+      "id": 1212,
+      "attrEnum": 1212,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1213": {
+      "id": 1213,
+      "attrEnum": 1213,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1214": {
+      "id": 1214,
+      "attrEnum": 1214,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1215": {
+      "id": 1215,
+      "attrEnum": 1215,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1216": {
+      "id": 1216,
+      "attrEnum": 1216,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1217": {
+      "id": 1217,
+      "attrEnum": 1217,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1218": {
+      "id": 1218,
+      "attrEnum": 1218,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 1
+    },
+    "1219": {
+      "id": 1219,
+      "attrEnum": 1219,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1220": {
+      "id": 1220,
+      "attrEnum": 1220,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 10000
+    },
+    "1221": {
+      "id": 1221,
+      "attrEnum": 1221,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1222": {
+      "id": 1222,
+      "attrEnum": 1222,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1223": {
+      "id": 1223,
+      "attrEnum": 1223,
+      "allowCharacterOnly": true,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 100
+    },
+    "1224": {
+      "id": 1224,
+      "attrEnum": 1224,
+      "allowCharacterOnly": true,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 1000
+    },
+    "1225": {
+      "id": 1225,
+      "attrEnum": 1225,
+      "allowCharacterOnly": true,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 100
+    },
+    "1226": {
+      "id": 1226,
+      "attrEnum": 1226,
+      "allowCharacterOnly": true,
+      "allowMonsterOnly": false,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 2100
+    },
+    "1227": {
+      "id": 1227,
+      "attrEnum": 1227,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": true,
+      "allowPermyriad": false,
+      "maximum": 1000000000,
+      "minimum": 0,
+      "default": 0
+    },
+    "1228": {
+      "id": 1228,
+      "attrEnum": 1228,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1229": {
+      "id": 1229,
+      "attrEnum": 1229,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1230": {
+      "id": 1230,
+      "attrEnum": 1230,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1231": {
+      "id": 1231,
+      "attrEnum": 1231,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1232": {
+      "id": 1232,
+      "attrEnum": 1232,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1233": {
+      "id": 1233,
+      "attrEnum": 1233,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1234": {
+      "id": 1234,
+      "attrEnum": 1234,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1235": {
+      "id": 1235,
+      "attrEnum": 1235,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1236": {
+      "id": 1236,
+      "attrEnum": 1236,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1237": {
+      "id": 1237,
+      "attrEnum": 1237,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1238": {
+      "id": 1238,
+      "attrEnum": 1238,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1239": {
+      "id": 1239,
+      "attrEnum": 1239,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1240": {
+      "id": 1240,
+      "attrEnum": 1240,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1241": {
+      "id": 1241,
+      "attrEnum": 1241,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1242": {
+      "id": 1242,
+      "attrEnum": 1242,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1243": {
+      "id": 1243,
+      "attrEnum": 1243,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1244": {
+      "id": 1244,
+      "attrEnum": 1244,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1245": {
+      "id": 1245,
+      "attrEnum": 1245,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1246": {
+      "id": 1246,
+      "attrEnum": 1246,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1247": {
+      "id": 1247,
+      "attrEnum": 1247,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1248": {
+      "id": 1248,
+      "attrEnum": 1248,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1249": {
+      "id": 1249,
+      "attrEnum": 1249,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1250": {
+      "id": 1250,
+      "attrEnum": 1250,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1251": {
+      "id": 1251,
+      "attrEnum": 1251,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1252": {
+      "id": 1252,
+      "attrEnum": 1252,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1253": {
+      "id": 1253,
+      "attrEnum": 1253,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1254": {
+      "id": 1254,
+      "attrEnum": 1254,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1255": {
+      "id": 1255,
+      "attrEnum": 1255,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1256": {
+      "id": 1256,
+      "attrEnum": 1256,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1257": {
+      "id": 1257,
+      "attrEnum": 1257,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1258": {
+      "id": 1258,
+      "attrEnum": 1258,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1259": {
+      "id": 1259,
+      "attrEnum": 1259,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1260": {
+      "id": 1260,
+      "attrEnum": 1260,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    },
+    "1261": {
+      "id": 1261,
+      "attrEnum": 1261,
+      "allowCharacterOnly": false,
+      "allowMonsterOnly": false,
+      "allowPermyriad": true,
+      "maximum": 1000000000,
+      "minimum": -1000000000,
+      "default": 0
+    }
+  }
+}
