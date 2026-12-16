@@ -15,12 +15,22 @@ public sealed class SdkAccountController(UserRepository users, PasswordHasher ha
     private const string PagePath = "/account/sdk-account.html";
     private const string RegisterResultPath = "/account/register-result.html";
     private const string RetrievePath = "/account/retrieve";
+    public const string PlatformPath = "/login-platform/index.html";
+    private const string PlatformResetPath = "/login-platform/reset-password";
 
     public static string RegisterResultUrl(string appId, string email) =>
         $"{RegisterResultPath}?appId={Uri.EscapeDataString(appId)}&account={Uri.EscapeDataString(email)}";
 
     public static string RetrieveResultUrl(string appId, string email) =>
         $"{PagePath}#/retrieve-result?appId={Uri.EscapeDataString(appId)}&account={Uri.EscapeDataString(email)}";
+
+    public static string PlatformResultUrl(string appId, string email, bool registered) =>
+        $"{PlatformPath}?app_id={Uri.EscapeDataString(appId)}&account={Uri.EscapeDataString(email)}" +
+        (registered ? "#/register-result" : "#/reset-password-result");
+
+    [HttpGet(PlatformPath)]
+    public IActionResult Platform([FromQuery(Name = "app_id")] string? appId) =>
+        View(nameof(Index), new RetrieveViewModel { AppId = appId ?? "", IsPlatform = true });
 
     [HttpGet(PagePath)]
     public IActionResult Index() => View(new RetrieveViewModel());
@@ -33,10 +43,12 @@ public sealed class SdkAccountController(UserRepository users, PasswordHasher ha
     /// this machine reaches it.
     /// </summary>
     [HttpPost(RetrievePath)]
+    [HttpPost(PlatformResetPath)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Retrieve(RetrieveViewModel model)
     {
         model.ShowForm = true;
+        model.IsPlatform = Request.Path == PlatformResetPath;
 
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(model.Email))
         {
@@ -72,7 +84,9 @@ public sealed class SdkAccountController(UserRepository users, PasswordHasher ha
         }
 
         logger.LogInformation("password reset for {Email}", model.Email);
-        return Redirect(RetrieveResultUrl(model.AppId, model.Email));
+        return Redirect(model.IsPlatform
+            ? PlatformResultUrl(model.AppId, model.Email, registered: false)
+            : RetrieveResultUrl(model.AppId, model.Email));
     }
 }
 
@@ -92,4 +106,5 @@ public sealed class RetrieveViewModel
 
     /// <summary>Set after a failed reset, so the page shows the form whatever its hash route.</summary>
     public bool ShowForm { get; set; }
+    public bool IsPlatform { get; set; }
 }

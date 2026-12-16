@@ -9,6 +9,7 @@ public sealed class SignupController(UserRepository users, PasswordHasher hasher
 {
     /// <summary>The HappyElements SDK register button opens this page in its WebView.</summary>
     private const string SdkRegisterPath = "/account/register.html";
+    private const string PlatformRegisterPath = "/login-platform/register";
 
     [HttpGet("/signup")]
     [HttpGet("/signup/{*rest}")]
@@ -19,22 +20,26 @@ public sealed class SignupController(UserRepository users, PasswordHasher hasher
         View(nameof(Index), new SignupViewModel { Action = SdkRegisterPath, AppId = appId ?? "" });
 
     [HttpPost(SdkRegisterPath)]
+    [HttpPost(PlatformRegisterPath)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SdkRegister(SignupViewModel model)
     {
-        model.Action = SdkRegisterPath;
+        var platform = Request.Path == PlatformRegisterPath;
+        model.Action = platform ? PlatformRegisterPath : SdkRegisterPath;
 
-        if (await RegisterAsync(model).ConfigureAwait(false) is {} failed)
+        if (await RegisterAsync(model).ConfigureAwait(false) is { } failed)
             return View(nameof(Index), failed);
 
-        return Redirect(SdkAccountController.RegisterResultUrl(model.AppId, model.Email));
+        return Redirect(platform
+            ? SdkAccountController.PlatformResultUrl(model.AppId, model.Email, registered: true)
+            : SdkAccountController.RegisterResultUrl(model.AppId, model.Email));
     }
 
     [HttpPost("/signup")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Index(SignupViewModel model)
     {
-        if (await RegisterAsync(model).ConfigureAwait(false) is {} failed)
+        if (await RegisterAsync(model).ConfigureAwait(false) is { } failed)
             return View(failed);
 
         return View(new SignupViewModel {
