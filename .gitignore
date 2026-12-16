@@ -444,6 +444,8 @@ riderModule.iml
 .vscode
 
 # Run artifacts (local dev data, never commit)
+*.proto
+!/Protocol/Lunaria.Proto/
 data/
 config.json
 *.db
