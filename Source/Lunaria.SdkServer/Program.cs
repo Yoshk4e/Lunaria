@@ -8,7 +8,17 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
-var builder = WebApplication.CreateBuilder(args);
+var exportSdkKey = args.Contains("--export-sdk-key", StringComparer.Ordinal);
+var builder = WebApplication.CreateBuilder(args.Where(arg => arg != "--export-sdk-key").ToArray());
+var identitySettings = builder.Configuration.GetSection("SdkServer").Get<SdkServerOptions>() ?? new();
+var identityPath = Path.GetFullPath(identitySettings.CryptoPrivateKeyPath, builder.Environment.ContentRootPath);
+var sdkIdentity = new SdkServerIdentity(identityPath);
+if (exportSdkKey)
+{
+    Console.WriteLine($"SDK public key exported to {sdkIdentity.PublicKeyPath}");
+    sdkIdentity.Dispose();
+    return;
+}
 
 builder.Services
     .AddOptions<SdkServerOptions>()
@@ -42,7 +52,10 @@ builder.Services.AddDbContextFactory<SdkDbContext>((sp, dbOptions) => {
         .UseLoggerFactory(loggerFactory);
 });
 
-builder.Services.AddSingleton<SdkCrypto>();
+builder.Services.AddSingleton(sdkIdentity);
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped(sp => new SdkCrypto(
+    SdkV3Middleware.SessionFor(sp.GetRequiredService<IHttpContextAccessor>().HttpContext!)));
 builder.Services.AddSingleton<UserRepository>();
 builder.Services.AddSingleton<PasswordHasher>();
 builder.Services.AddSingleton<SessionStore>();
@@ -134,6 +147,7 @@ using (var scope = app.Services.CreateScope())
     logger.LogInformation("SDK database ready ({Provider})", db.Database.ProviderName);
 }
 
+app.UseMiddleware<SdkV3Middleware>();
 app.UseRateLimiter();
 
 var hotupdate = app.Services.GetRequiredService<HotupdateStore>();

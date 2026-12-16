@@ -8,6 +8,8 @@ public sealed class SdkServerOptions
 
     public int TokenTtlSeconds { get; set; } = 3600;
 
+    public string CryptoPrivateKeyPath { get; set; } = "sdk-keys/sdk-private.pem";
+
     public string HotupdateManifestPath { get; set; } = "hotupdate_manifest.json";
 
     public string HotupdateDir { get; set; } = "hotupdate";

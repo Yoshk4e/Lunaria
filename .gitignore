@@ -451,4 +451,5 @@ game_server.db
 *.db-wal
 *.db-shm
 hotupdate/
+**/sdk-keys/
 docs/*
