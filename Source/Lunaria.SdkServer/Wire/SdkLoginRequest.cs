@@ -36,4 +36,13 @@ public sealed record SdkLoginRequest
 
     [JsonPropertyName("deviceBrand")]
     public string DeviceBrand { get; init; } = "";
+
+    [JsonPropertyName("phone")]
+    public string Phone { get; init; } = "";
+
+    [JsonPropertyName("code")]
+    public string Code { get; init; } = "";
+
+    [JsonPropertyName("account")]
+    public string Account { get; init; } = "";
 }

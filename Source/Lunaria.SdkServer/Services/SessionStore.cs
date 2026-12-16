@@ -4,14 +4,20 @@ using System.Security.Cryptography;
 namespace Lunaria.SdkServer.Services;
 
 
-public sealed class SessionStore
+public sealed class SessionStore(TimeProvider? timeProvider = null)
 {
+    private readonly TimeProvider _time = timeProvider ?? TimeProvider.System;
     private readonly ConcurrentDictionary<string, SessionEntry> _sessions = [];
+    private readonly ConcurrentDictionary<string, SessionEntry> _channels = [];
+    private readonly ConcurrentDictionary<string, SessionEntry> _sdkUids = [];
+    private readonly ConcurrentDictionary<DeviceBinding, byte> _devices = [];
 
-    public (string HeiToken, string ChannelToken, string SdkUid, string ChannelUid) CreateSession(
+    public SessionEntry CreateSession(
         Guid userId,
         string email,
-        long ttlSeconds
+        long ttlSeconds,
+        string channelName,
+        string subChannelName
     )
     {
         var heiToken = RandomToken(33);
@@ -20,27 +26,62 @@ public sealed class SessionStore
         // Stable per account: the game server keys its accounts by channel uid, the client sends no userid.
         var channelUid = userId.ToString("N");
 
-        _sessions[heiToken] = new SessionEntry(
+        var entry = new SessionEntry(
             userId,
             email,
             sdkUid,
             channelUid,
-            DateTimeOffset.UtcNow.ToUnixTimeSeconds() + ttlSeconds);
+            _time.GetUtcNow().ToUnixTimeSeconds() + ttlSeconds) {
+            HeiToken = heiToken,
+            ChannelToken = channelToken,
+            ChannelName = channelName,
+            SubChannelName = subChannelName
+        };
 
-        return (heiToken, channelToken, sdkUid, channelUid);
+        _sessions[heiToken] = entry;
+        _channels[channelToken] = entry;
+        _sdkUids[sdkUid] = entry;
+        return entry;
     }
 
     public SessionEntry? Get(string heiToken) =>
-        _sessions.TryGetValue(heiToken, out var entry) ? entry : null;
+        FindActive(_sessions, heiToken);
+
+    public SessionEntry? GetByChannelToken(string channelToken) => FindActive(_channels, channelToken);
+
+    public SessionEntry? GetBySdkUid(string sdkUid) => FindActive(_sdkUids, sdkUid);
+
+    public bool IsDeviceBound(SessionEntry entry, string udid, string boardUuid) =>
+        _devices.ContainsKey(new DeviceBinding(entry.UserId, udid, boardUuid));
+
+    public void BindDevice(SessionEntry entry, string udid, string boardUuid) =>
+        _devices[new DeviceBinding(entry.UserId, udid, boardUuid)] = 0;
+
+    private SessionEntry? FindActive(ConcurrentDictionary<string, SessionEntry> index, string key)
+    {
+        if (string.IsNullOrEmpty(key) || !index.TryGetValue(key, out var entry))
+            return null;
+        if (entry.ExpiresAtUnixSeconds > _time.GetUtcNow().ToUnixTimeSeconds())
+            return entry;
+        Remove(entry);
+        return null;
+    }
+
+    private void Remove(SessionEntry entry)
+    {
+        _sessions.TryRemove(entry.HeiToken, out _);
+        _channels.TryRemove(entry.ChannelToken, out _);
+        _sdkUids.TryRemove(entry.SdkUid, out _);
+    }
 
     public int RemoveExpired()
     {
-        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        var expired = _sessions.Where(kv => kv.Value.ExpiresAtUnixSeconds < now).Select(kv => kv.Key).ToList();
+        var now = _time.GetUtcNow().ToUnixTimeSeconds();
+        var expired = _sessions.Values.Where(entry => entry.ExpiresAtUnixSeconds <= now).ToList();
 
-        foreach (var key in expired)
+        foreach (var entry in expired)
         {
-            _sessions.TryRemove(key, out _);
+            Remove(entry);
         }
         return expired.Count;
     }
@@ -57,5 +98,13 @@ public sealed class SessionStore
         string SdkUid,
         string ChannelUid,
         long ExpiresAtUnixSeconds
-    );
+    )
+    {
+        public required string HeiToken { get; init; }
+        public required string ChannelToken { get; init; }
+        public required string ChannelName { get; init; }
+        public required string SubChannelName { get; init; }
+    }
+
+    private sealed record DeviceBinding(Guid UserId, string Udid, string BoardUuid);
 }

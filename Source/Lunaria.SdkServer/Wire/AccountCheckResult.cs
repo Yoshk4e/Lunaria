@@ -12,4 +12,10 @@ public sealed record AccountCheckResult
 
     [JsonPropertyName("matching")]
     public bool Matching { get; init; }
+
+    [JsonPropertyName("area")]
+    public string Area { get; init; } = "";
+
+    [JsonPropertyName("whiteServerList")]
+    public string WhiteServerList { get; init; } = "";
 }

@@ -1,0 +1,194 @@
+using System.Text.Json;
+using Lunaria.SdkServer.Persistence;
+using Lunaria.SdkServer.Wire;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace Lunaria.Tests;
+
+public sealed partial class SdkHttpTests
+{
+    private readonly SdkClock _clock = new();
+
+    [Fact]
+    public async Task HistoricalLoginUsesCachedChannelToken()
+    {
+        var original = await SignInAsync();
+        var reply = await SendV3Async("/api/v3/historicalSafeLogin", Historical(original));
+        Assert.Equal(0, reply.Code);
+        using var response = JsonDocument.Parse(reply.Plaintext!);
+        AssertLoginFields(response.RootElement);
+        var renewed = JsonSerializer.Deserialize<LoginData>(reply.Plaintext!)!;
+        Assert.True(renewed.CacheHistory);
+        Assert.Equal(original.ChannelUid, renewed.ChannelUid);
+        Assert.Equal(original.PassportId, renewed.PassportId);
+        Assert.NotEqual(original.HeiToken, renewed.HeiToken);
+    }
+
+    [Theory]
+    [InlineData("channelToken")]
+    [InlineData("channelUid")]
+    [InlineData("channelName")]
+    public async Task HistoricalLoginRejectsChangedCredentials(string field)
+    {
+        var login = await SignInAsync();
+        var request = JsonSerializer.Deserialize<Dictionary<string, string>>(JsonSerializer.Serialize(Historical(login)))!;
+        request[field] = "invalid";
+        var reply = await SendV3Async("/api/v3/historicalSafeLogin", request);
+        Assert.Equal(SdkErrorCodes.InvalidCredentials, reply.Code);
+        Assert.Null(reply.Plaintext);
+    }
+
+    [Fact]
+    public async Task FetchCurrentTokenPreservesActiveSession()
+    {
+        var login = await SignInAsync();
+        var reply = await SendV3Async("/api/v3/fetchCurrentToken", CurrentToken(login));
+        Assert.Equal(0, reply.Code);
+        var current = JsonSerializer.Deserialize<LoginData>(reply.Plaintext!)!;
+        Assert.Equal(login.HeiToken, current.HeiToken);
+        Assert.Equal(login.ChannelToken, current.ChannelToken);
+        Assert.Equal(login.ExpireTime, current.ExpireTime);
+    }
+
+    [Fact]
+    public async Task FetchRejectsTokensFromDifferentSessions()
+    {
+        var first = await SignInAsync();
+        var second = await SignInAsync();
+        var reply = await SendV3Async("/api/v3/fetchCurrentToken", CurrentToken(first with {
+            ChannelToken = second.ChannelToken
+        }));
+        Assert.Equal(SdkErrorCodes.InvalidCredentials, reply.Code);
+        Assert.Null(reply.Plaintext);
+    }
+
+    [Theory]
+    [InlineData("/api/v3/historicalSafeLogin")]
+    [InlineData("/api/v3/fetchCurrentToken")]
+    [InlineData("/api/v3/risk/bindDevice")]
+    public async Task LoginContinuationRejectsExpiredSessions(string route)
+    {
+        var login = await SignInAsync();
+        _clock.Advance(TimeSpan.FromHours(2));
+        var request = route switch {
+            "/api/v3/historicalSafeLogin" => Historical(login),
+            "/api/v3/fetchCurrentToken" => CurrentToken(login),
+            _ => Device(login)
+        };
+        var reply = await SendV3Async(route, request);
+        Assert.Equal(SdkErrorCodes.InvalidCredentials, reply.Code);
+        Assert.Null(reply.Plaintext);
+    }
+
+    [Theory]
+    [InlineData("/api/v3/historicalSafeLogin")]
+    [InlineData("/api/v3/fetchCurrentToken")]
+    public async Task CachedLoginRejectsAnAccountLockedLater(string route)
+    {
+        var login = await SignInAsync();
+        var factory = _app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>();
+        await using var database = await factory.CreateDbContextAsync();
+        var user = await database.Users.SingleAsync(user => user.Email == Email);
+        user.Locked = true;
+        await database.SaveChangesAsync();
+        var request = route.EndsWith("historicalSafeLogin", StringComparison.Ordinal) ? Historical(login) : CurrentToken(login);
+        var reply = await SendV3Async(route, request);
+        Assert.Equal(SdkErrorCodes.InvalidCredentials, reply.Code);
+    }
+
+    [Fact]
+    public async Task DeviceBindingCompletesTheRiskFlow()
+    {
+        var login = await SignInAsync();
+        var risk = Risk(login.Unionid, login.PassportId, login.SdkUid);
+        var before = await SendV3Async("/api/v3/risk/checkAccount", risk);
+        using var first = JsonDocument.Parse(before.Plaintext!);
+        Assert.True(first.RootElement.GetProperty("firstBinding").GetBoolean());
+
+        var bound = await SendV3Async("/api/v3/risk/bindDevice", Device(login));
+        Assert.Equal(0, bound.Code);
+        Assert.Equal("{}", bound.Plaintext);
+
+        var after = await SendV3Async("/api/v3/risk/checkAccount", risk);
+        using var next = JsonDocument.Parse(after.Plaintext!);
+        Assert.Equal(1, next.RootElement.GetProperty("accountStatus").GetInt32());
+        Assert.False(next.RootElement.GetProperty("firstBinding").GetBoolean());
+
+        var renewed = await SendV3Async("/api/v3/historicalSafeLogin", Historical(login));
+        var cached = JsonSerializer.Deserialize<LoginData>(renewed.Plaintext!)!;
+        var repeat = await SendV3Async("/api/v3/risk/checkAccount", Risk(cached.Unionid, cached.PassportId, cached.SdkUid));
+        using var repeated = JsonDocument.Parse(repeat.Plaintext!);
+        Assert.False(repeated.RootElement.GetProperty("firstBinding").GetBoolean());
+    }
+
+    [Fact]
+    public async Task DeviceBindingRejectsMismatchedAccountIds()
+    {
+        var login = await SignInAsync();
+        var reply = await SendV3Async("/api/v3/risk/bindDevice", Device(login with { PassportId = "another-account" }));
+        Assert.Equal(SdkErrorCodes.InvalidCredentials, reply.Code);
+        var risk = await SendV3Async("/api/v3/risk/checkAccount", Risk(login.Unionid, login.PassportId, login.SdkUid));
+        using var result = JsonDocument.Parse(risk.Plaintext!);
+        Assert.True(result.RootElement.GetProperty("firstBinding").GetBoolean());
+    }
+
+    private async Task<LoginData> SignInAsync()
+    {
+        var reply = await SendV3Async("/api/v3/safeLogin", Login(Password));
+        Assert.Equal(0, reply.Code);
+        return JsonSerializer.Deserialize<LoginData>(reply.Plaintext!)!;
+    }
+
+    private static object Historical(LoginData login) => new {
+        platform = "pc",
+        appId = "local-test-app",
+        serverNode = "CN",
+        channelName = login.ChannelName,
+        subChannelName = login.SubChannelName,
+        channelUid = login.ChannelUid,
+        channelToken = login.ChannelToken,
+        udid = "local-test-device",
+        deviceModel = "local-test-pc",
+        deviceBrand = "Windows"
+    };
+
+    private static object CurrentToken(LoginData login) => new {
+        platform = "pc",
+        appId = "local-test-app",
+        serverNode = "CN",
+        channelName = login.ChannelName,
+        subChannelName = login.SubChannelName,
+        heiToken = login.HeiToken,
+        channelToken = login.ChannelToken,
+        udid = "local-test-device",
+        avatarPermission = "false"
+    };
+
+    private static object Device(LoginData login) => new {
+        appId = "local-test-app",
+        serverNode = "CN",
+        account = login.Unionid,
+        udid = "local-test-device",
+        deviceBoardUuid = "local-test-board",
+        deviceType = "windows",
+        channelName = login.ChannelName,
+        subChannelName = login.SubChannelName,
+        channelUid = login.ChannelUid,
+        sdkUid = login.SdkUid,
+        passportId = login.PassportId,
+        platform = "pc",
+        version = "local-test",
+        versionCode = "1",
+        gameHotfixVersion = "1",
+        extra = "{}"
+    };
+
+    private sealed class SdkClock : TimeProvider
+    {
+        private DateTimeOffset _now = DateTimeOffset.UtcNow;
+        public override DateTimeOffset GetUtcNow() => _now;
+        public void Advance(TimeSpan duration) => _now += duration;
+    }
+}

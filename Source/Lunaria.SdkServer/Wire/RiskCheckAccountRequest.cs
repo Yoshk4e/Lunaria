@@ -39,4 +39,13 @@ public sealed record RiskCheckAccountRequest
 
     [JsonPropertyName("extra")]
     public string Extra { get; init; } = "";
+
+    [JsonPropertyName("passportId")]
+    public string PassportId { get; init; } = "";
+
+    [JsonPropertyName("sdkUid")]
+    public string SdkUid { get; init; } = "";
+
+    [JsonPropertyName("deviceBoardUuid")]
+    public string DeviceBoardUuid { get; init; } = "";
 }

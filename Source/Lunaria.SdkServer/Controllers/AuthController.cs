@@ -10,7 +10,7 @@ namespace Lunaria.SdkServer.Controllers;
 
 
 [ApiController]
-public sealed class AuthController(
+public sealed partial class AuthController(
     SdkCrypto crypto,
     UserRepository users,
     SessionStore sessions,
@@ -23,6 +23,7 @@ public sealed class AuthController(
     private const int LoginFailureLockThreshold = 5;
 
     [HttpPost("/api/safeLogin")]
+    [HttpPost("/api/v3/safeLogin")]
     [EnableRateLimiting("login")]
     public async Task<IActionResult> SafeLogin()
     {
@@ -30,7 +31,7 @@ public sealed class AuthController(
         var parse = await ParseEnvelope<SdkLoginRequest>(body).ConfigureAwait(false);
 
 
-        if (parse.Error is {} envelopeError)
+        if (parse.Error is { } envelopeError)
             return AuthFailure(SdkErrorCodes.InvalidExtraParams, envelopeError);
 
         var payload = parse.Value!;
@@ -38,7 +39,7 @@ public sealed class AuthController(
         logger.LogInformation("SDK login request: platform {Platform}, channel {Channel}, sub {Sub}, app {AppId}, node {Node}",
             payload.Platform, payload.ChannelName, payload.SubChannelName, payload.AppId, payload.ServerNode);
 
-        if (WireJson.Deserialize<ExtraParamsEmail>(payload.ExtraParams) is not {} extraParams)
+        if (WireJson.Deserialize<ExtraParamsEmail>(payload.ExtraParams) is not { } extraParams)
             return AuthFailure(SdkErrorCodes.InvalidExtraParams, "Failed to parse extraParams");
 
         if (!IsChannelSupported(payload.ChannelName, payload.SubChannelName))
@@ -86,33 +87,18 @@ public sealed class AuthController(
             logger.LogError(ex, "failed to update last login");
         }
 
-        long ttl = options.Value.TokenTtlSeconds;
-        var (heiToken, channelToken, sdkUid, channelUid) = sessions.CreateSession(user.Id, extraParams.Account, ttl);
-        lastLogin.Record(extraParams.Account);
-        logger.LogInformation("login successful: sdk_uid {SdkUid}, channel_uid {ChannelUid}", sdkUid, channelUid);
-
-        var loginData = new LoginData {
-            ChannelToken = channelToken,
-            ChannelUid = channelUid,
-            ExpireTime = (DateTimeOffset.UtcNow.ToUnixTimeSeconds() + ttl) * 1000,
-            HeiToken = heiToken,
-            SdkUid = sdkUid,
-            SubChannelName = payload.SubChannelName,
-            Unionid = extraParams.Account
-        };
-
-        var encrypted = crypto.Encrypt(WireJson.Serialize(loginData));
-        return Ok(new SafeLoginResponse(Code: 0, "", encrypted));
+        return IssueLogin(user, payload.ChannelName, payload.SubChannelName);
     }
 
     [HttpPost("/api/risk/checkAccount")]
+    [HttpPost("/api/v3/risk/checkAccount")]
     [EnableRateLimiting("risk")]
     public async Task<IActionResult> CheckRiskAccount()
     {
         var body = await ReadBodyAsync().ConfigureAwait(false);
         var parse = await ParseEnvelope<RiskCheckAccountRequest>(body).ConfigureAwait(false);
 
-        if (parse.Error is {} error)
+        if (parse.Error is { } error)
         {
             return Ok(new RiskCheckAccountResponse(parse.Code ?? 0, error,
                 EncryptedResult(new AccountCheckResult())));
@@ -142,7 +128,7 @@ public sealed class AuthController(
 
         var result = new AccountCheckResult {
             AccountStatus = accountStatus,
-            FirstBinding = false,
+            FirstBinding = accountStatus == 1 && NeedsDeviceBinding(request),
             Matching = accountStatus == 1
         };
 
@@ -191,7 +177,7 @@ public sealed class AuthController(
             {
                 var decrypted = crypto.Decrypt(dataField);
 
-                if (WireJson.Deserialize<T>(decrypted) is {} parsed)
+                if (WireJson.Deserialize<T>(decrypted) is { } parsed)
                     return new Envelope<T>(parsed, Code: null, Error: null);
 
                 return new Envelope<T>(Value: null, Code: 2, "Invalid payload");
@@ -203,7 +189,7 @@ public sealed class AuthController(
             }
         }
 
-        if (WireJson.Deserialize<T>(body) is {} direct)
+        if (WireJson.Deserialize<T>(body) is { } direct)
             return new Envelope<T>(direct, Code: null, Error: null);
 
         return new Envelope<T>(Value: null, Code: 4, "Invalid request");
@@ -237,7 +223,9 @@ public sealed class AuthController(
     }
 
     private IActionResult AuthFailure(int code, string message) =>
-        Unauthorized(new SafeLoginResponse(code, message));
+        SdkV3Middleware.SessionFor(HttpContext) is not null
+            ? Ok(new SafeLoginResponse(code, message))
+            : Unauthorized(new SafeLoginResponse(code, message));
 
     private async Task CountFailureAsync(string account)
     {
