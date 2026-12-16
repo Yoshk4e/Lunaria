@@ -15,10 +15,11 @@ Request a refund immediately and report the seller with any relevant proof.
 
 - `SdkServer`
   - HTTP APIs for signup, login, queue status, and hot-update manifests
+  - SDK v3 request encryption (P-256 and AES-GCM)
   - Argon2id password hashing, per-account rate limiting, hour-long session tokens
   - Postgres with automatic SQLite fallback, so a single machine works out of the box
 - `GameServer`
-  - TCP + UDP game connections over the SilverNet protocol (DH handshake, AES-128-ECB framing, UDP establish channel)
+  - TCP + UDP game connections over SilverNet v2 (X25519 and AES-GCM)
   - The full gameplay loop and SQLite (WAL) save persistence via EF Core migrations
 - `QueryGateway`
   - Instance registry: game servers register, heartbeat, and get allocated round-robin
@@ -47,7 +48,15 @@ dotnet run -c Release --project Source/Lunaria.GameServer
 
 ### Connecting with the client
 
-(placeholder)
+For the 1.0 client, export the SDK public key:
+
+```powershell
+dotnet run --project Source/Lunaria.SdkServer -- --export-sdk-key
+```
+
+Copy `Source/Lunaria.SdkServer/sdk-keys/seele_sdk_public_key.txt` beside
+`seele.dll`, then load the patcher with the client. Keep `sdk-keys/sdk-private.pem`
+on the server, including when moving it.
 
 ```bash
 LUNARIA_GameServer__Port=30000
