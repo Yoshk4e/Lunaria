@@ -44,10 +44,10 @@ internal static class LoginRejection
         CSCaseCluePut req => new SCCaseCluePut { ClueId = req.ClueId },
         CSCaseEvidenceDecrypted req => new SCCaseEvidenceDecrypted { EvidenceId = req.EvidenceId },
         CSCharacterLevelBreak req => new SCCharacterLevelBreak {
-            CurrentData = ctx.Player.Characters.Get(req.InstId) is {} before ? ctx.Player.Characters.ToCharacterData(before) : null
+            CurrentData = ctx.Player.Characters.Get(req.InstId) is { } before ? ctx.Player.Characters.ToCharacterData(before) : null
         },
         CSCharacterLevelUp req => new SCCharacterLevelUp {
-            CurrentData = ctx.Player.Characters.Get(req.InstId) is {} before ? ctx.Player.Characters.ToCharacterData(before) : null
+            CurrentData = ctx.Player.Characters.Get(req.InstId) is { } before ? ctx.Player.Characters.ToCharacterData(before) : null
         },
         CSCharacterTmpTeamQuery req => new SCCharacterTmpTeamQuery { TeamType = req.TeamType, TeamSrc = req.TeamSrc },
         CSCharacterUpdateTmpTeam req => new SCCharacterUpdateTmpTeam { TeamType = req.TeamType, TeamSrc = req.TeamSrc },
@@ -97,7 +97,10 @@ internal static class LoginRejection
         CSSignInActivityReward req => new SCSignInActivityReward { ActivityId = req.ActivityId, Day = req.Day },
         CSReqSilverCreatureInBattle req => new SCResSilverCreatureInBattleResult { UniqId = req.UniqId },
         CSReqSilverCreatureLeaveBattle req => new SCResSilverCreatureLeaveBattleResult { UniqId = req.UniqId },
-        CSTalentUnlock req => new SCTalentUnlock { InstId = req.InstId, TalentNode = req.TalentNode },
+        CSTalentLevelUp req => new SCTalentLevelUp {
+            InstId = req.InstId,
+            NodeInfo = new TalentNodeInfo { NodeId = req.NodeId, Level = 0, ExtraLevel = 0 }
+        },
         CSTaskActionUpdate req => new SCTaskActionUpdate { ActionId = req.ActionId, TaskType = req.TaskType, MaxProgress = 1 },
         CSWantedResetPoint req => new SCWantedResetPoint { Id = req.Id },
         _ => null
