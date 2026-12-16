@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Security.Cryptography;
 using System.Threading.Channels;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Persistence;
@@ -46,7 +47,7 @@ public sealed partial class ClientSession(
             var localPort = (client.Client.LocalEndPoint as IPEndPoint)?.Port ?? 0;
 
             var stream = client.GetStream();
-            using var reader = new FrameReader(stream);
+            using var reader = new FrameReader(stream, gateV2: true);
 
             EstablishedSession established;
 
@@ -56,17 +57,18 @@ public sealed partial class ClientSession(
 
                 try
                 {
-                    established = await ServerHandshake
+                    established = await GateHandshake
                         .EstablishAsync(reader, stream, (ushort)localPort, handshakeCts.Token)
                         .ConfigureAwait(false);
                 }
-                catch (Exception ex) when (ex is SilverProtocolException or IOException or OperationCanceledException)
+                catch (Exception ex) when (ex is SilverProtocolException or IOException or OperationCanceledException or CryptographicException)
                 {
                     logger.LogDebug("handshake failed, dropping client {Peer}: {Message}", peer, ex.Message);
                     return;
                 }
             }
 
+            using var gateSession = established.Gate;
             if (!gate.TryPromote())
             {
                 logger.LogDebug("dropping established client {Peer}: instance at capacity", peer);
@@ -106,7 +108,8 @@ public sealed partial class ClientSession(
         var stream = reader.Stream;
         var writeTask = WriteLoopAsync(stream, outbound, stopped);
 
-        var udp = runtime.UdpSessions.Bind(established.NotifySessionId, established.HelloSessionId, established.UdpPort);
+        var udp = runtime.UdpSessions.Bind(
+            established.NotifySessionId, established.HelloSessionId, established.UdpPort, established.Gate);
 
         try
         {
@@ -125,7 +128,7 @@ public sealed partial class ClientSession(
             }
             catch (IOException)
             {
-               
+
             }
         }
     }

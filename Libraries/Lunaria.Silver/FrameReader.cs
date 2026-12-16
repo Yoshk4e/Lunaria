@@ -10,14 +10,16 @@ public sealed class FrameReader : IDisposable
 
     private bool _disposed;
     private int _end;
+    private readonly bool _gateV2;
 
     private byte[] _pending = ArrayPool<byte>.Shared.Rent(InitialPendingSize);
     private byte[] _readChunk = ArrayPool<byte>.Shared.Rent(ChunkSize);
     private int _start;
 
-    public FrameReader(Stream stream)
+    public FrameReader(Stream stream, bool gateV2 = false)
     {
         Stream = stream;
+        _gateV2 = gateV2;
     }
 
     public Stream Stream { get; }
@@ -44,7 +46,10 @@ public sealed class FrameReader : IDisposable
                 .ConfigureAwait(false);
 
             if (read == 0)
+            {
+                if (_gateV2 && _end != _start) throw new IOException("truncated gate packet");
                 return null;
+            }
 
             Append(_readChunk.AsSpan(start: 0, read));
         }
@@ -79,18 +84,22 @@ public sealed class FrameReader : IDisposable
     {
         frame = null;
         var buffered = _pending.AsSpan(_start, _end - _start);
-        var total = Frame.FrameLengthOf(buffered);
+        var total = _gateV2 ? GatePacket.FrameLengthOf(buffered) : Frame.FrameLengthOf(buffered);
 
         if (total is null)
             return false;
 
-        if (total.Value > Frame.MaxFrameLength)
+        var maximum = _gateV2 ? GatePacket.HeaderLength + GatePacket.MaxBodyLength : Frame.MaxFrameLength;
+        if (total.Value > maximum)
             throw new IOException("frame exceeds maximum size, dropping peer");
 
         if (buffered.Length < total.Value)
             return false;
 
-        if (!Frame.TryDecode(buffered.Slice(start: 0, total.Value), out frame))
+        if (_gateV2)
+            frame = Frame.CreateRaw(buffered[0], 0, 0, 0,
+                buffered.Slice(GatePacket.HeaderLength, total.Value - GatePacket.HeaderLength).ToArray());
+        else if (!Frame.TryDecode(buffered.Slice(start: 0, total.Value), out frame))
             throw new IOException("frame failed to decode, dropping peer");
 
         _start += total.Value;

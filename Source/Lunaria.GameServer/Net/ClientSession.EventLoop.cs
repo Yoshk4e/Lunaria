@@ -24,7 +24,7 @@ public sealed partial class ClientSession
             new BoundedChannelOptions(options.SessionQueueDepth) { FullMode = BoundedChannelFullMode.Wait });
 
         var player = new Player(sessionId, assets, timeProvider);
-        var codec = new SessionCodec(established.Aes);
+        var codec = new SessionCodec(established);
         var handle = new PlayerHandle(notifications);
         var ctx = new NetContext(player, runtime, codec, outbound.Writer, assets, metrics);
         using var logScope = logger.BeginPlayerScope(sessionId, () => ctx.Player.Roles.Active()?.Id);
@@ -51,48 +51,50 @@ public sealed partial class ClientSession
             {
                 switch (kind)
                 {
-                    case SessionEventKind.Frame: {
-                        lastActivityTick = clock.Tick;
-                        var keepGoing = await OnFrameAsync(ctx, codec, (Frame)payload!).ConfigureAwait(false);
-
-                        if (!keepGoing)
-                            return; 
-
-                        break;
-                    }
-
-                    case SessionEventKind.Udp when payload is UdpInbound inbound: {
-                        lastActivityTick = clock.Tick;
-                        metrics.PacketReceived();
-                        var plain = codec.Aes.Decrypt(inbound.Ciphertext);
-
-                        if (inbound.PlaintextLength is 0 || inbound.PlaintextLength > (uint)plain.Length)
+                    case SessionEventKind.Frame:
                         {
-                            logger.LogDebug(
-                                "UDP payload length {Length} out of range for {Cipher} bytes, dropping",
-                                inbound.PlaintextLength, plain.Length);
+                            lastActivityTick = clock.Tick;
+                            var keepGoing = await OnFrameAsync(ctx, codec, (Frame)payload!).ConfigureAwait(false);
+
+                            if (!keepGoing)
+                                return;
+
                             break;
                         }
 
-                        ctx.EnterUdp(udp);
+                    case SessionEventKind.Udp when payload is UdpInbound inbound:
+                        {
+                            lastActivityTick = clock.Tick;
+                            metrics.PacketReceived();
+                            var plain = codec.Gate is not null ? inbound.Ciphertext : codec.Aes.Decrypt(inbound.Ciphertext);
 
-                        try
-                        {
-                            await router
-                                .DispatchAsync(ctx, plain.AsSpan(start: 0, (int)inbound.PlaintextLength).ToArray())
-                                .ConfigureAwait(false);
+                            if (inbound.PlaintextLength is 0 || inbound.PlaintextLength > (uint)plain.Length)
+                            {
+                                logger.LogDebug(
+                                    "UDP payload length {Length} out of range for {Cipher} bytes, dropping",
+                                    inbound.PlaintextLength, plain.Length);
+                                break;
+                            }
+
+                            ctx.EnterUdp(udp);
+
+                            try
+                            {
+                                await router
+                                    .DispatchAsync(ctx, plain.AsSpan(start: 0, (int)inbound.PlaintextLength).ToArray())
+                                    .ConfigureAwait(false);
+                            }
+                            catch (IOException ex)
+                            {
+                                logger.LogDebug("UDP handler io error: {Message}", ex.Message);
+                                return;
+                            }
+                            finally
+                            {
+                                ctx.ExitUdp();
+                            }
+                            break;
                         }
-                        catch (IOException ex)
-                        {
-                            logger.LogDebug("UDP handler io error: {Message}", ex.Message);
-                            return;
-                        }
-                        finally
-                        {
-                            ctx.ExitUdp();
-                        }
-                        break;
-                    }
 
                     case SessionEventKind.Notification when payload is PlayerNotification.TakeOver:
                         try
@@ -106,29 +108,30 @@ public sealed partial class ClientSession
                         }
                         return;
 
-                    case SessionEventKind.Tick: {
-                        var tick = clock.Tick;
-
-                        if (tick - lastActivityTick >= IdleLimitTicks)
+                    case SessionEventKind.Tick:
                         {
-                            logger.LogDebug("peer went quiet ({Ticks}s), closing", tick - lastActivityTick);
-                            return;
+                            var tick = clock.Tick;
+
+                            if (tick - lastActivityTick >= IdleLimitTicks)
+                            {
+                                logger.LogDebug("peer went quiet ({Ticks}s), closing", tick - lastActivityTick);
+                                return;
+                            }
+
+                            if ((tick + stagger) % HeartbeatTicks == 0)
+                                await outbound.Writer.WriteAsync(codec.HeartbeatFrame(), shutdown).ConfigureAwait(false);
+
+                            if ((tick + stagger) % IncomeTicks == 0 && ctx.Player.HasActiveRole)
+                            {
+                                await ctx.RunCommittedAsync(
+                                    async () => await ctx.NotifyAsync(ctx.Player.AdvanceTime(ctx.Player.UtcNow)).ConfigureAwait(false),
+                                    player => roleStore.SaveAsync(player)).ConfigureAwait(false);
+                            }
+
+                            if ((tick + stagger) % PersistTicks == 0)
+                                await FlushAsync(ctx.Player).ConfigureAwait(false);
+                            break;
                         }
-
-                        if ((tick + stagger) % HeartbeatTicks == 0)
-                            await outbound.Writer.WriteAsync(codec.HeartbeatFrame(), shutdown).ConfigureAwait(false);
-
-                        if ((tick + stagger) % IncomeTicks == 0 && ctx.Player.HasActiveRole)
-                        {
-                            await ctx.RunCommittedAsync(
-                                async () => await ctx.NotifyAsync(ctx.Player.AdvanceTime(ctx.Player.UtcNow)).ConfigureAwait(false),
-                                player => roleStore.SaveAsync(player)).ConfigureAwait(false);
-                        }
-
-                        if ((tick + stagger) % PersistTicks == 0)
-                            await FlushAsync(ctx.Player).ConfigureAwait(false);
-                        break;
-                    }
                 }
 
                 if (kind is SessionEventKind.Frame or SessionEventKind.Udp && !registered && ctx.Player.IsLoggedIn)

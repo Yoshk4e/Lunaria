@@ -4,4 +4,8 @@
     <Description>SilverNet TCP framing, key exchange, session encryption, and UDP establishment.</Description>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+  </ItemGroup>
+
 </Project>

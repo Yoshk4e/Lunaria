@@ -72,6 +72,8 @@ public sealed class NetContext
 
     internal void ExitUdp() => _udpChannel = null;
 
+    internal ValueTask SendTransportAsync(byte[] bytes) => _outbound.WriteAsync(bytes);
+
     public ValueTask SendAsync<T>(T message) where T : IMessage<T> => WriteAppAsync(message);
 
     public ValueTask NotifyAsync<T>(T message) where T : IMessage<T> => WriteAppAsync(message);
@@ -120,7 +122,7 @@ public sealed class NetContext
         if (body.Length > ushort.MaxValue / 16 * 16)
             throw new IOException("application response exceeds the encrypted frame limit");
 
-        if (_pendingMessages is {} pending)
+        if (_pendingMessages is { } pending)
         {
             pending.Add(body);
             return;
@@ -132,9 +134,11 @@ public sealed class NetContext
     private async ValueTask WriteBodyAsync(byte[] body)
     {
 
-        if (_udpChannel is {} udp)
+        if (_udpChannel is { } udp)
         {
-            var datagram = UdpDataMessage.Encode(_codec.Aes, udp.SessionId, body);
+            var datagram = _codec.Gate is { } gate
+                ? gate.EncodeUdp(GateMessageType.Data, body)
+                : UdpDataMessage.Encode(_codec.Aes, udp.SessionId, body);
             await udp.SendAsync(datagram).ConfigureAwait(false);
             _metrics.PacketSent();
             return;

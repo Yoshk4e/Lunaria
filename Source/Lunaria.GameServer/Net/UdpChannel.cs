@@ -1,5 +1,6 @@
 using System.Net;
 using System.Threading.Channels;
+using Lunaria.Silver;
 
 namespace Lunaria.GameServer.Net;
 
@@ -9,10 +10,11 @@ public sealed class UdpChannel
     private volatile IPEndPoint? _peer;
     private volatile UdpSender? _sender;
 
-    internal UdpChannel(ulong sessionId, UdpSender? sender)
+    internal UdpChannel(ulong sessionId, UdpSender? sender, GateSession? gate = null)
     {
         SessionId = sessionId;
         _sender = sender;
+        Gate = gate;
 
         _inbound = Channel.CreateBounded<UdpInbound>(new BoundedChannelOptions(64) {
             FullMode = BoundedChannelFullMode.DropOldest
@@ -20,6 +22,7 @@ public sealed class UdpChannel
     }
 
     public ulong SessionId { get; }
+    public GateSession? Gate { get; }
 
     public ChannelReader<UdpInbound> Inbound => _inbound.Reader;
 
