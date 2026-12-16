@@ -13,7 +13,6 @@ internal sealed class SyncHooks :
     IGameplayHook<CooldownStarted>,
     IGameplayHook<VitalsChanged>,
     IGameplayHook<LiquidChanged>,
-    IGameplayHook<SkillGroupsChanged>,
     IGameplayHook<BuffsChanged>,
     IGameplayHook<CharactersChanged>,
     IGameplayHook<TaskProgressed>,
@@ -88,15 +87,6 @@ internal sealed class SyncHooks :
     public void Handle(Player p, LiquidChanged e, PlayerChanges changes) =>
         changes.Add(p.CurrentLiquidNotification());
 
-    public void Handle(Player p, SkillGroupsChanged e, PlayerChanges changes)
-    {
-        foreach (var group in e.Groups.Distinct())
-        {
-            if (p.Skills.GroupLevel(group) is {} level)
-                changes.Add(new SCSkillUpdate { Result = 0, InstId = e.InstId, Groupid = group, Level = level });
-        }
-    }
-
     public void Handle(Player p, BuffsChanged e, PlayerChanges changes)
     {
         foreach (var buffId in e.Removed)
@@ -122,7 +112,7 @@ internal sealed class SyncHooks :
     {
         var update = new SCCharacterUpdateNtf();
         foreach (var id in e.InstIds.Distinct())
-            if (p.Characters.Get(id) is {} character)
+            if (p.Characters.Get(id) is { } character)
                 update.Characters.Add(p.Characters.ToCharacterData(character));
         if (update.Characters.Count > 0) changes.Add(update);
     }
@@ -132,7 +122,7 @@ internal sealed class SyncHooks :
         var progress = e.Progress;
         var tasks = progress.StartedTasks.Select(id => (progress.TaskType, id)).Append((progress.TaskType, progress.TaskId));
 
-        if (p.TaskCollectionChanges(tasks) is {} ntf)
+        if (p.TaskCollectionChanges(tasks) is { } ntf)
             changes.Add(ntf);
     }
 
@@ -154,7 +144,7 @@ internal sealed class SyncHooks :
 
     public void Handle(Player p, BattlePassChanged e, PlayerChanges changes)
     {
-        if (p.BattlePasses.NotificationOf(e.PassId) is {} data)
+        if (p.BattlePasses.NotificationOf(e.PassId) is { } data)
             changes.Add(new SCBattlePassNtf { Data = data });
     }
 

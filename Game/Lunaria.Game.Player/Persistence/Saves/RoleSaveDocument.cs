@@ -268,11 +268,20 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("inst_id")]
         public ulong InstId { get; init; }
 
-        [JsonPropertyName("mask0")]
-        public ulong Mask0 { get; init; }
+        [JsonPropertyName("nodes")]
+        public IReadOnlyList<TalentNodeSave> Nodes { get; init; } = [];
+    }
 
-        [JsonPropertyName("mask1")]
-        public ulong Mask1 { get; init; }
+    public sealed record TalentNodeSave
+    {
+        [JsonPropertyName("node_id")]
+        public uint NodeId { get; init; }
+
+        [JsonPropertyName("level")]
+        public uint Level { get; init; }
+
+        [JsonPropertyName("extra_level")]
+        public uint ExtraLevel { get; init; }
     }
 
     public sealed record ItemSave

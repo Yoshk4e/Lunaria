@@ -9,7 +9,7 @@ public sealed partial class Player
     public Player CreateRoleSession()
     {
         var next = new Player(SessionId, Assets, Time, RandomSources);
-        if (Account.Id is {} accountId)
+        if (Account.Id is { } accountId)
         {
             next.Account.Bind(accountId, Account.AccountKey, Account.Userid, Account.BoundAt);
             next.Account.SetOrigin(Account.ChannelName, Account.Udid);
@@ -45,7 +45,6 @@ public sealed partial class Player
             Teams.GrantStarter(Characters);
             Skills.GrantStarter(Characters);
         }
-        ApplyUnlockedTalentSkills();
         Mails.SweepExpired(now.ToUnixTimeSeconds());
         Progress.Regenerate(now);
         RetryStoredCreatures();

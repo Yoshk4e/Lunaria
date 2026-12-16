@@ -219,8 +219,11 @@ internal static class RoleSaveMapper
         player.Skills.Talents()
             .Select(pair => new RoleSaveDocument.TalentSave {
                 InstId = pair.InstId,
-                Mask0 = pair.Masks.Mask0,
-                Mask1 = pair.Masks.Mask1
+                Nodes = pair.State.Nodes.Values.Select(node => new RoleSaveDocument.TalentNodeSave {
+                    NodeId = node.NodeId,
+                    Level = node.Level,
+                    ExtraLevel = node.ExtraLevel
+                }).ToList()
             })
             .ToList();
 
@@ -295,10 +298,8 @@ internal static class RoleSaveMapper
 
     internal static RoleSaveDocument.QuestsSave? CaptureQuests(Player player) =>
         new RoleSaveDocument.QuestsSave {
-            AppliedEffects = player.Tasks.AppliedEffects.Select(e => new RoleSaveDocument.TaskTargetRefSave
-                { TaskType = e.Type, Action = e.Action }).ToArray(),
-            ReportedTargets = player.Tasks.ReportedTargets.Select(e => new RoleSaveDocument.TaskTargetRefSave
-                { TaskType = e.Type, Action = e.Action }).ToArray(),
+            AppliedEffects = player.Tasks.AppliedEffects.Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
+            ReportedTargets = player.Tasks.ReportedTargets.Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
             Processing = player.Tasks.Processing.Values
                 .OrderBy(state => state.Type).ThenBy(state => state.TaskId)
                 .Select(state => new RoleSaveDocument.QuestSave {
@@ -499,7 +500,7 @@ internal static class RoleSaveMapper
                     StarAward = horde.StarAward
                 })
                 .ToList(),
-            Current = player.Dungeons.Current is {} current ?
+            Current = player.Dungeons.Current is { } current ?
                 new RoleSaveDocument.DungeonCurrentSave {
                     DungeonId = current.DungeonId,
                     BattleId = current.BattleId
@@ -529,7 +530,7 @@ internal static class RoleSaveMapper
     /// <summary>Load the roster before resolving saved team and talent instance IDs.</summary>
     public static void Apply(Player player, RoleSaveDocument document)
     {
-        if (document.Progress is {} progress)
+        if (document.Progress is { } progress)
         {
             player.Progress.Load(
                 progress.TeamLevel,
@@ -540,7 +541,7 @@ internal static class RoleSaveMapper
                 progress.WorldLevelSelection);
         }
 
-        if (document.Map is {} map)
+        if (document.Map is { } map)
         {
             player.Map.Load(
                 map.MapId,
@@ -563,7 +564,8 @@ internal static class RoleSaveMapper
 
         player.Skills.Load(
             document.SkillGroups.Select(row => (row.Group, row.Level)),
-            document.Talents.Select(row => (row.InstId, new TalentMasks { Mask0 = row.Mask0, Mask1 = row.Mask1 })),
+            document.Talents.Select(row => (row.InstId, new TalentState(
+                row.Nodes.Select(node => new TalentNodeState(node.NodeId, node.Level, node.ExtraLevel))))),
             player.Characters);
 
         player.Bag.Load(document.Bag.Select(row => new ItemStack {
@@ -632,7 +634,7 @@ internal static class RoleSaveMapper
             document.DailyMissions?.ActivePoint ?? 0,
             document.DailyMissions?.ClaimedRewards ?? []);
 
-        if (document.SignIn?.Activities is {} calendars)
+        if (document.SignIn?.Activities is { } calendars)
             player.SignIn.LoadActivities(calendars.Select(a => new Managers.SignInManager.ActivityState(
                 a.ActivityId, a.SignedDays, a.ClaimedDays, a.LastSignInDay, a.AttendanceDays)));
         else
@@ -678,7 +680,7 @@ internal static class RoleSaveMapper
             document.Dungeons?.Finishes.Select(row => (row.DungeonId, row.Count)) ?? [],
             document.Dungeons?.Types.Select(row => (row.TypeId, row.UsedDay, row.UsedWeek, row.Anchor)) ?? [],
             document.Dungeons?.Hordes.Select(row => (row.HordeId, row.KillCount, row.StarAward)) ?? [],
-            document.Dungeons?.Current is {} current ? (current.DungeonId, current.BattleId) : null,
+            document.Dungeons?.Current is { } current ? (current.DungeonId, current.BattleId) : null,
             player.UtcNow);
         player.DropHordeRunOnLogin();
         player.LeaveStrandedDungeonMap();
@@ -734,7 +736,7 @@ internal static class RoleSaveMapper
                 RedeemedSteps = run.RedeemedSteps ?? [],
                 CoinsTotal = run.CoinsTotal,
                 ReviveCount = run.ReviveCount,
-                ResetPoint = run.ResetPoint is {} point ?
+                ResetPoint = run.ResetPoint is { } point ?
                     new RoleSaveDocument.WantedResetPointSave {
                         Id = point.Id,
                         X = point.X,
@@ -782,7 +784,7 @@ internal static class RoleSaveMapper
                 run.Relics.ToList(),
                 run.CoinsTotal,
                 run.ReviveCount,
-                run.ResetPoint is {} point ? (point.Id, point.X, point.Y, point.Z) : null,
+                run.ResetPoint is { } point ? (point.Id, point.X, point.Y, point.Z) : null,
                 run.Adventures
                     .Select(adventure => new WantedAdventure(
                         adventure.AdventureId, adventure.ContentId, adventure.DialogId, adventure.OptionResult))

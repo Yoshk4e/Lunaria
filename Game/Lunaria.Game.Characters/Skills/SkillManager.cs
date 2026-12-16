@@ -13,9 +13,9 @@ public sealed partial class SkillManager(GameData assets) : TrackedObject
     private readonly TrackedSortedDictionary<uint, uint> __tracked_groups = [];
     [Tracked]
     private partial TrackedSortedDictionary<uint, uint> _groups { get; }
-    private readonly TrackedSortedDictionary<ulong, TalentMasks> __tracked_talents = [];
+    private readonly TrackedSortedDictionary<ulong, TalentState> __tracked_talents = [];
     [Tracked]
-    private partial TrackedSortedDictionary<ulong, TalentMasks> _talents { get; }
+    private partial TrackedSortedDictionary<ulong, TalentState> _talents { get; }
 
     public bool GrantStarter(CharacterManager characters)
     {
@@ -23,7 +23,7 @@ public sealed partial class SkillManager(GameData assets) : TrackedObject
 
         foreach (var character in characters.All)
         {
-            if (_talents.TryAdd(character.InstId, new TalentMasks()))
+            if (_talents.TryAdd(character.InstId, new TalentState()))
                 added = true;
 
             foreach (var (group, level) in assets.Characters.StartingSkillGroups(character.CharacterId))
@@ -38,7 +38,7 @@ public sealed partial class SkillManager(GameData assets) : TrackedObject
 
     public void Load(
         IEnumerable<(uint Group, uint Level)> groups,
-        IEnumerable<(ulong InstId, TalentMasks Masks)> talents,
+        IEnumerable<(ulong InstId, TalentState State)> talents,
         CharacterManager characters
     )
     {
@@ -54,10 +54,10 @@ public sealed partial class SkillManager(GameData assets) : TrackedObject
 
         _talents.Clear();
 
-        foreach (var (instId, masks) in talents)
+        foreach (var (instId, state) in talents)
         {
             if (characters.Owns(instId))
-                _talents[instId] = masks;
+                _talents[instId] = state;
         }
 
         AcceptLoadedState();
@@ -66,16 +66,12 @@ public sealed partial class SkillManager(GameData assets) : TrackedObject
     public IReadOnlyList<(uint Group, uint Level)> SkillGroups() =>
         _groups.Select(kv => (kv.Key, kv.Value)).ToList();
 
-    public IReadOnlyList<(ulong InstId, TalentMasks Masks)> Talents() =>
+    public IReadOnlyList<(ulong InstId, TalentState State)> Talents() =>
         _talents.Select(kv => (kv.Key, kv.Value)).ToList();
-
-    public IReadOnlyList<SkillGrowthInfo> GrowthInfos() =>
-        _groups.Select(kv => new SkillGrowthInfo { Id = kv.Key, Level = kv.Value }).ToList();
 
     public IReadOnlyList<TalentInfo> TalentInfos() =>
         _talents.Select(kv => new TalentInfo {
             InstId = kv.Key,
-            UnlockMask0 = kv.Value.Mask0,
-            UnlockMask1 = kv.Value.Mask1
+            Nodes = { kv.Value.Nodes.Values.Select(node => node.ToProto()) }
         }).ToList();
 }
