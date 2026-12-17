@@ -9,7 +9,7 @@ public sealed partial class Player
 {
     private void RetryStoredMotives(DateTimeOffset now)
     {
-        if (Motives.Count >= MotiveManager.MaxMotives) return;
+        if (Motives.Count >= Motives.Capacity) return;
         var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is { AutoUse: true, UseType: (int)ItemUseType.AddMotive, Param.Count: > 0 })
             .Select(stack => new ItemGrant(stack.ItemId, stack.Count)).ToArray();
         var changed = false;

@@ -11,7 +11,7 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
 {
     private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Motives");
 
-    public const int MaxMotives = (int)EnmSizeLimit.MaxMotiveElemNum;
+    public int Capacity => checked((int)assets.Inventory.Capacity(BagType.Motive));
 
     private readonly TrackedSortedDictionary<ulong, MotiveState> __tracked_motives = [];
     [Tracked]
@@ -31,7 +31,7 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
                      .Where(m => m.UniqId != 0 && assets.Motives.Exists(m.MotiveId))
                      .DistinctBy(m => m.UniqId)
                      .OrderBy(m => m.UniqId)
-                     .Take(MaxMotives)
+                     .Take(Capacity)
                      .Select(Clamp))
         {
             _motives[motive.UniqId] = motive;
@@ -44,7 +44,7 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
         if (!assets.Motives.Exists(motiveId))
             return MotiveGrant.Rejected((int)EnmTextCode.EnmTextMotiveConfInvalid);
 
-        if (_motives.Count >= MaxMotives)
+        if (_motives.Count >= Capacity)
             return MotiveGrant.Rejected((int)EnmTextCode.EnmTextCountGroupLimit);
 
         var uniqId = guid.Next();
@@ -86,7 +86,7 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
 
     public IReadOnlyList<CmdMotiveData> ListData() =>
         _motives.Values
-            .Take(MaxMotives)
+            .Take(Capacity)
             .Select(ToCmdMotiveData)
             .ToList();
 
