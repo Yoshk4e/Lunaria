@@ -32,7 +32,7 @@ public sealed partial class Player
             .Where(buff => buff is { TargetType: 1 })
             .SelectMany(buff => new[] { buff!.TempAttribute1, buff.TempAttribute2 })
             .Where(column => column.Count >= 3)
-            .Select(column => new AttributeModifier(column[0], column[1], column[2]));
+            .Select(column => new AttributeModifier(column[0], column[1], 0, column[2]));
 
     public int LevelUpTalent(ulong instanceId, uint nodeId)
     {

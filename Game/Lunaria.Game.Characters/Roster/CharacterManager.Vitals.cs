@@ -8,31 +8,29 @@ public sealed partial class CharacterManager : TrackedObject
     /// <summary>MAXHP in table units, with the break, Motive and talent bonuses the client shows.</summary>
     public int MaxHp(ulong instId)
     {
-        if (Get(instId) is not {} character)
+        if (Get(instId) is not { } character)
             return 0;
 
         var maxHp = assets.Inside.Attr.Maxhp;
         var unit = assets.Inside.Scale(maxHp, 1);
-        var baseMaxHp = assets.Attribs.MaxHp(
-            character.CharacterId,
-            assets.Characters.DevelopAttributeId(character.CharacterId, character.Level),
-            assets.Characters.BreakDevelopAttributeId(character.CharacterId, character.BreakLevel));
-        var (_, final) = WithBonus(maxHp, baseMaxHp * unit, Bonuses(instId).GetValueOrDefault(maxHp));
+        var baseMaxHp = assets.Attribs.Totals(
+            assets.Characters.AttributeProfile(character.CharacterId, character.Level, character.BreakLevel), maxHp);
+        var final = (Bonuses(instId).GetValueOrDefault(maxHp) + baseMaxHp).Value;
         return Math.Max(final / unit, 0);
     }
 
     public int PermanentLiquidMax(ulong instId) =>
-        Get(instId) is {} character ? assets.Attribs.PermanentLiquidMax(assets.Characters.FixedAttributeId(character.CharacterId)) : 0;
+        Get(instId) is { } character ? assets.Attribs.PermanentLiquidMax(assets.Characters.FixedAttributeId(character.CharacterId)) : 0;
 
     public int Hp(ulong instId) =>
-        Get(instId) is {} character ? character.Hp ?? MaxHp(instId) : 0;
+        Get(instId) is { } character ? character.Hp ?? MaxHp(instId) : 0;
 
     public int PermanentLiquid(ulong instId) =>
-        Get(instId) is {} character ? character.PermanentLiquid ?? PermanentLiquidMax(instId) : 0;
+        Get(instId) is { } character ? character.PermanentLiquid ?? PermanentLiquidMax(instId) : 0;
 
     public int SetHp(ulong instId, int value)
     {
-        if (Get(instId) is not {} character)
+        if (Get(instId) is not { } character)
             return (int)EnmTextCode.EnmTextCharacterNotExist;
 
         var max = MaxHp(instId);
@@ -48,7 +46,7 @@ public sealed partial class CharacterManager : TrackedObject
 
     public int SetPermanentLiquid(ulong instId, int value)
     {
-        if (Get(instId) is not {} character)
+        if (Get(instId) is not { } character)
             return (int)EnmTextCode.EnmTextCharacterNotExist;
 
         var max = PermanentLiquidMax(instId);
@@ -79,7 +77,7 @@ public sealed partial class CharacterManager : TrackedObject
     {
         foreach (var (instId, hp, permanentLiquid) in persisted)
         {
-            if (Get(instId) is not {} character)
+            if (Get(instId) is not { } character)
                 continue;
 
             var maxHp = MaxHp(instId);

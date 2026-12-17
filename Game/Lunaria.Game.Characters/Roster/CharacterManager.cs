@@ -105,25 +105,21 @@ public sealed partial class CharacterManager(GameData assets) : TrackedObject
     };
 
     /// <summary>Attributes of an owned character, optionally with run-scoped vitals instead of its own.</summary>
-    public IReadOnlyList<(int Id, int Value)> Attribs(ulong instId, int? hp = null, int? liquid = null) =>
-        Get(instId) is {} character ?
+    public IReadOnlyDictionary<int, AttributeTotals> Attribs(ulong instId, int? hp = null, int? liquid = null) =>
+        Get(instId) is { } character ?
             assets.Attribs.ForCharacter(
-                character.CharacterId,
-                assets.Characters.DevelopAttributeId(character.CharacterId, character.Level),
+                assets.Characters.AttributeProfile(character.CharacterId, character.Level, character.BreakLevel),
                 hp ?? character.Hp,
                 liquid ?? character.PermanentLiquid,
-                assets.Characters.FixedAttributeId(character.CharacterId),
-                MaxHp(instId),
-                assets.Characters.BreakDevelopAttributeId(character.CharacterId, character.BreakLevel)) :
-            [];
+                MaxHp(instId)) :
+            new Dictionary<int, AttributeTotals>();
 
     /// <summary>Equipped Motive and talent bonuses of a character, supplied by the player.</summary>
     [Untracked]
     public Func<ulong, IEnumerable<AttributeModifier>>? Modifiers { get; set; }
 
     /// <summary>
-    /// The client displays the extra attribute column as final minus base, and fights with the final value. Its
-    /// formula counts Motive and talent flat bonuses in the base, then adds the Motive rates on top as extra.
+    /// Keep the base, additive and multiplier totals separate for the client's attribute calculation.
     /// </summary>
     public PBCharacterAttribData AttribData(ulong instId, int? hp = null, int? liquid = null)
     {
@@ -134,30 +130,20 @@ public sealed partial class CharacterManager(GameData assets) : TrackedObject
         {
             var bonus = bonuses.GetValueOrDefault(id);
             bonuses.Remove(id);
-            var (baseValue, final) = WithBonus(id, value, bonus);
-            data.AttribData.Add(new PBAttribDataElem { AttribType = id, BaseValue = baseValue, FinalValue = final });
+            data.AttribData.Add((bonus + value).ToProto(id));
         }
 
         if (Get(instId) is not null)
             foreach (var (id, bonus) in bonuses)
             {
-                var (baseValue, final) = WithBonus(id, 0, bonus);
-                data.AttribData.Add(new PBAttribDataElem { AttribType = id, BaseValue = baseValue, FinalValue = final });
+                data.AttribData.Add(bonus.ToProto(id));
             }
 
         return data;
     }
 
-    private Dictionary<int, (long Add, long Multi)> Bonuses(ulong instId) =>
+    private Dictionary<int, AttributeTotals> Bonuses(ulong instId) =>
         (Modifiers?.Invoke(instId) ?? [])
             .GroupBy(m => m.AttrId)
-            .ToDictionary(g => g.Key, g => (Add: g.Sum(m => (long)m.Add), Multi: g.Sum(m => (long)m.Multi)));
-
-    /// <summary>OutsideAttributeData: base = level + flat bonuses, extra = floor(base * Motive rate).</summary>
-    private (int Base, int Final) WithBonus(int id, int value, (long Add, long Multi) bonus)
-    {
-        var baseValue = value + (long)assets.Inside.Scale(id, 1) * bonus.Add;
-        var final = baseValue + baseValue * bonus.Multi / 10_000;
-        return ((int)Math.Clamp(baseValue, int.MinValue, int.MaxValue), (int)Math.Clamp(final, int.MinValue, int.MaxValue));
-    }
+            .ToDictionary(group => group.Key, group => AttributeTotals.Sum(group, assets.Inside.Scale(group.Key, 1)));
 }
