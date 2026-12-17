@@ -12,6 +12,8 @@ public sealed class AttributeColumns
 {
     private readonly Dictionary<string, int> _flat;
     private readonly Dictionary<string, int> _increase;
+    private readonly Dictionary<string, int> _additive;
+    private readonly Dictionary<string, int> _multipliers;
     private readonly Dictionary<Type, (PropertyInfo Property, string Key)[]> _columns = [];
 
     public AttributeColumns(InsideAttributeAssets inside, IReadOnlyDictionary<string, POutsideAttributeTable> outside)
@@ -22,6 +24,8 @@ public sealed class AttributeColumns
         _increase = outside.Values.Where(row => !string.IsNullOrEmpty(row.AttrIncreaseEnum))
             .GroupBy(row => Normalize(row.AttrIncreaseEnum))
             .ToDictionary(group => group.Key, group => group.First().AttrEnum);
+        _additive = _flat.ToDictionary(pair => pair.Key + "add", pair => pair.Value);
+        _multipliers = _flat.ToDictionary(pair => pair.Key + "multi", pair => pair.Value);
     }
 
     public AttributeModifier[] Of<T>(T row) where T : class
@@ -43,9 +47,13 @@ public sealed class AttributeColumns
                 continue;
 
             if (_flat.TryGetValue(key, out var id))
-                modifiers.Add(new AttributeModifier(id, value, 0));
+                modifiers.Add(new AttributeModifier(id, value, 0, 0));
             else if (_increase.TryGetValue(key, out var raised))
-                modifiers.Add(new AttributeModifier(raised, 0, value));
+                modifiers.Add(new AttributeModifier(raised, 0, 0, value));
+            else if (_additive.TryGetValue(key, out var added))
+                modifiers.Add(new AttributeModifier(added, 0, value, 0));
+            else if (_multipliers.TryGetValue(key, out var multiplied))
+                modifiers.Add(new AttributeModifier(multiplied, 0, 0, value));
         }
 
         return [.. modifiers];

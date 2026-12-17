@@ -29,12 +29,8 @@ public sealed class TalentAssets
         foreach (var row in attributes.Values)
         {
             AddUpgrade(row.CharacterId, row.NodeId, 1, 0, Cost(row.ItemIdList, row.ItemCountList, row.MoneyCount));
-            var multiplier = row.AttributeType.EndsWith("_Multi", StringComparison.Ordinal);
-            var name = multiplier ? row.AttributeType[..^"_Multi".Length] : row.AttributeType;
-            var id = inside.Id(name);
             var value = checked((int)row.AttributeValue);
-            _attributes.Add((row.CharacterId, row.NodeId), multiplier
-                ? new AttributeModifier(id, 0, value) : new AttributeModifier(id, value, 0));
+            _attributes.Add((row.CharacterId, row.NodeId), inside.Modifier(row.AttributeType, value));
         }
         ValidateNodes();
     }

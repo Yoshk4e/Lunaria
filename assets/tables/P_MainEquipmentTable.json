@@ -1,0 +1,3394 @@
+{
+  "P_MainEquipmentTable": {
+    "72205015": {
+      "id": 72205015,
+      "equipmentLevel": 20,
+      "mainAttributeType1": "ATK_Damage_Add_Rate",
+      "mainAttributeValue1": 1500,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeType2": "ATK_CriticalChance",
+      "subAttributeBaseValue2": 1000,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ],
+      "affixId": 9011,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_CriticalChance",
+      "affixAttributeValue": 1500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72205025": {
+      "id": 72205025,
+      "equipmentLevel": 20,
+      "mainAttributeType1": "ATK_Pursue_BreakDEF",
+      "mainAttributeValue1": 100,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 1250,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ],
+      "affixId": 9021,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Pursue_BreakDEF",
+      "affixAttributeValue": 60,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72205035": {
+      "id": 72205035,
+      "equipmentLevel": 20,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 2500,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 800,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ],
+      "affixId": 9031,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72205045": {
+      "id": 72205045,
+      "equipmentLevel": 20,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 2000,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 800,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ],
+      "affixId": 9041,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "MAXHP_Multi",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72405055": {
+      "id": 72405055,
+      "equipmentLevel": 40,
+      "mainAttributeType1": "ATK_Damage_Add_Rate",
+      "mainAttributeValue1": 1500,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 1500,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 3750,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ],
+      "affixId": 9051,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Abn_CriticalChance",
+      "affixAttributeValue": 1500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72405065": {
+      "id": 72405065,
+      "equipmentLevel": 40,
+      "mainAttributeType1": "ATK_Pursue_BreakDEF",
+      "mainAttributeValue1": 100,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 1875,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 900,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ],
+      "affixId": 9061,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Pursue_BreakDEF",
+      "affixAttributeValue": 60,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72405075": {
+      "id": 72405075,
+      "equipmentLevel": 40,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 2500,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 1500,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ],
+      "affixId": 9071,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72405085": {
+      "id": 72405085,
+      "equipmentLevel": 40,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 2000,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 3750,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ],
+      "affixId": 9081,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "MAXHP_Multi",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72605095": {
+      "id": 72605095,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Damage_Add_Rate",
+      "mainAttributeValue1": 1800,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_CriticalChance",
+      "subAttributeBaseValue2": 2000,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 5000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9091,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_CriticalChance",
+      "affixAttributeValue": 1500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72605105": {
+      "id": 72605105,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Pursue_BreakDEF",
+      "mainAttributeValue1": 120,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 2500,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1200,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9101,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Pursue_BreakDEF",
+      "affixAttributeValue": 60,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72605115": {
+      "id": 72605115,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3000,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1600,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 2000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9111,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72605125": {
+      "id": 72605125,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2000,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1600,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 5000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9121,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Heal_Add_Rate",
+      "affixAttributeValue": 1600,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72705135": {
+      "id": 72705135,
+      "equipmentLevel": 70,
+      "mainAttributeType1": "ATK_Damage_Add_Rate",
+      "mainAttributeValue1": 1950,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 2250,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 5625,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ],
+      "affixId": 9131,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Abn_CriticalChance",
+      "affixAttributeValue": 1500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72705145": {
+      "id": 72705145,
+      "equipmentLevel": 70,
+      "mainAttributeType1": "ATK_Pursue_BreakDEF",
+      "mainAttributeValue1": 130,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 2813,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1350,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ],
+      "affixId": 9141,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_NonBreakDamage",
+      "affixAttributeValue": 2500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72705155": {
+      "id": 72705155,
+      "equipmentLevel": 70,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3250,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1800,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 2250,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ],
+      "affixId": 9151,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72705165": {
+      "id": 72705165,
+      "equipmentLevel": 70,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 2600,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1800,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 5625,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ],
+      "affixId": 9161,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Heal_Add_Rate",
+      "affixAttributeValue": 1600,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805175": {
+      "id": 72805175,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 2000,
+      "subAttributeType2": "ATK_CriticalDamage",
+      "subAttributeBaseValue2": 5000,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1200,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9171,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_BasicAttackDamage_Add_Rate",
+      "affixAttributeValue": 8000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805185": {
+      "id": 72805185,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 5000,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 2000,
+      "subAttributeType3": "ATK_NonBreakDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9181,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_FireDamage_Add_Rate",
+      "affixAttributeValue": 1000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805195": {
+      "id": 72805195,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 2000,
+      "subAttributeType2": "ATK_CriticalDamage",
+      "subAttributeBaseValue2": 5000,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1200,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9191,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_GravityDamage_Add_Rate",
+      "affixAttributeValue": 1500,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805205": {
+      "id": 72805205,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue1": 80,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 2500,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 2000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9201,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_RadiationDamage_Add_Rate",
+      "affixAttributeValue": 1000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805215": {
+      "id": 72805215,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Damage_Add_Rate",
+      "mainAttributeValue1": 1800,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue2": 5000,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 2000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9211,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Multi",
+      "affixAttributeValue": 2400,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805225": {
+      "id": 72805225,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue2": 80,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1200,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9221,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_Pursue_BreakDEF",
+      "affixAttributeValue": 100,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805235": {
+      "id": 72805235,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 2000,
+      "subAttributeType2": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue2": 5000,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1200,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9231,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "ATK_IceDamage_Add_Rate",
+      "affixAttributeValue": 1000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805245": {
+      "id": 72805245,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 1280,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 2000,
+      "subAttributeType3": "ATK_Multi",
+      "subAttributeBaseValue3": 1600,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9241,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "MAXHP_Multi",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805255": {
+      "id": 72805255,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3000,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1600,
+      "subAttributeType3": "ATK_NonBreakDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9251,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805265": {
+      "id": 72805265,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3000,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 2000,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 5000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9261,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805275": {
+      "id": 72805275,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3000,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 1200,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9271,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805285": {
+      "id": 72805285,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3000,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1600,
+      "subAttributeType3": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue3": 1280,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9281,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805295": {
+      "id": 72805295,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 3000,
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1600,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 1600,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 2000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9291,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72805305": {
+      "id": 72805305,
+      "equipmentLevel": 60,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 2400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2000,
+      "subAttributeType2": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue2": 80,
+      "subAttributeType3": "ATK_Multi",
+      "subAttributeBaseValue3": 1600,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ],
+      "affixId": 9301,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "affixAttributeType": "Liquid_AbsorbRate",
+      "affixAttributeValue": 2000,
+      "enchantPools": [
+        201
+      ]
+    },
+    "72100001": {
+      "id": 72100001,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9011,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72200001": {
+      "id": 72200001,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9011,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72300001": {
+      "id": 72300001,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9011,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72400001": {
+      "id": 72400001,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9011,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72500001": {
+      "id": 72500001,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9011,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72100002": {
+      "id": 72100002,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9021,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200002": {
+      "id": 72200002,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9021,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300002": {
+      "id": 72300002,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9021,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400002": {
+      "id": 72400002,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9021,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500002": {
+      "id": 72500002,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9021,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100003": {
+      "id": 72100003,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9031,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200003": {
+      "id": 72200003,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9031,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300003": {
+      "id": 72300003,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9031,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400003": {
+      "id": 72400003,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9031,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500003": {
+      "id": 72500003,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9031,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100004": {
+      "id": 72100004,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9041,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200004": {
+      "id": 72200004,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9041,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300004": {
+      "id": 72300004,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9041,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400004": {
+      "id": 72400004,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9041,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500004": {
+      "id": 72500004,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9041,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100005": {
+      "id": 72100005,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9051,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72200005": {
+      "id": 72200005,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9051,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72300005": {
+      "id": 72300005,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9051,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72400005": {
+      "id": 72400005,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9051,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72500005": {
+      "id": 72500005,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9051,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72100006": {
+      "id": 72100006,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9061,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200006": {
+      "id": 72200006,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9061,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300006": {
+      "id": 72300006,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9061,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400006": {
+      "id": 72400006,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9061,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500006": {
+      "id": 72500006,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9061,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100007": {
+      "id": 72100007,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 787,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9071,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200007": {
+      "id": 72200007,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 945,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9071,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300007": {
+      "id": 72300007,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1102,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9071,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400007": {
+      "id": 72400007,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1338,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9071,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500007": {
+      "id": 72500007,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1575,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9071,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100008": {
+      "id": 72100008,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 525,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 180,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9081,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200008": {
+      "id": 72200008,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 630,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 216,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9081,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300008": {
+      "id": 72300008,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 735,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 270,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9081,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400008": {
+      "id": 72400008,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 892,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 324,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9081,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500008": {
+      "id": 72500008,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9081,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100009": {
+      "id": 72100009,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9091,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200009": {
+      "id": 72200009,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9091,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300009": {
+      "id": 72300009,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9091,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400009": {
+      "id": 72400009,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9091,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500009": {
+      "id": 72500009,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9091,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100010": {
+      "id": 72100010,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9101,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200010": {
+      "id": 72200010,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9101,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300010": {
+      "id": 72300010,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9101,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400010": {
+      "id": 72400010,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9101,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500010": {
+      "id": 72500010,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9101,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100011": {
+      "id": 72100011,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9151,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200011": {
+      "id": 72200011,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1260,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9151,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300011": {
+      "id": 72300011,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1470,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9151,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400011": {
+      "id": 72400011,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1785,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9151,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500011": {
+      "id": 72500011,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 2100,
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9151,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100012": {
+      "id": 72100012,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "DEF_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9121,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200012": {
+      "id": 72200012,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "DEF_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9121,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300012": {
+      "id": 72300012,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "DEF_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9121,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400012": {
+      "id": 72400012,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "DEF_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9121,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500012": {
+      "id": 72500012,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "DEF_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9121,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100013": {
+      "id": 72100013,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_NonBreakDamage",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9131,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200013": {
+      "id": 72200013,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_NonBreakDamage",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9131,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300013": {
+      "id": 72300013,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_NonBreakDamage",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9131,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400013": {
+      "id": 72400013,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_NonBreakDamage",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9131,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500013": {
+      "id": 72500013,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_NonBreakDamage",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9131,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100014": {
+      "id": 72100014,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9141,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200014": {
+      "id": 72200014,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9141,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300014": {
+      "id": 72300014,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9141,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400014": {
+      "id": 72400014,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9141,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500014": {
+      "id": 72500014,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9141,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100015": {
+      "id": 72100015,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9112,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200015": {
+      "id": 72200015,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9112,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300015": {
+      "id": 72300015,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9112,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400015": {
+      "id": 72400015,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9112,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500015": {
+      "id": 72500015,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9112,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100017": {
+      "id": 72100017,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9171,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72200017": {
+      "id": 72200017,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9171,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72300017": {
+      "id": 72300017,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9171,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72400017": {
+      "id": 72400017,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9171,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72500017": {
+      "id": 72500017,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9171,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72100018": {
+      "id": 72100018,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9181,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72200018": {
+      "id": 72200018,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9181,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72300018": {
+      "id": 72300018,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9181,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72400018": {
+      "id": 72400018,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9181,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72500018": {
+      "id": 72500018,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9181,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72100019": {
+      "id": 72100019,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9191,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72200019": {
+      "id": 72200019,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9191,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72300019": {
+      "id": 72300019,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9191,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72400019": {
+      "id": 72400019,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9191,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72500019": {
+      "id": 72500019,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9191,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        201
+      ]
+    },
+    "72100020": {
+      "id": 72100020,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_RadiationDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9201,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200020": {
+      "id": 72200020,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_RadiationDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9201,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300020": {
+      "id": 72300020,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_RadiationDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9201,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400020": {
+      "id": 72400020,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_RadiationDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9201,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500020": {
+      "id": 72500020,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_RadiationDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9201,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100021": {
+      "id": 72100021,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9211,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72200021": {
+      "id": 72200021,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9211,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72300021": {
+      "id": 72300021,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9211,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72400021": {
+      "id": 72400021,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9211,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72500021": {
+      "id": 72500021,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9211,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72100022": {
+      "id": 72100022,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9221,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72200022": {
+      "id": 72200022,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9221,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72300022": {
+      "id": 72300022,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9221,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72400022": {
+      "id": 72400022,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9221,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72500022": {
+      "id": 72500022,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9221,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        401
+      ]
+    },
+    "72100023": {
+      "id": 72100023,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9231,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72200023": {
+      "id": 72200023,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9231,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72300023": {
+      "id": 72300023,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9231,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72400023": {
+      "id": 72400023,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9231,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72500023": {
+      "id": 72500023,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9231,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        301
+      ]
+    },
+    "72100024": {
+      "id": 72100024,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9241,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200024": {
+      "id": 72200024,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9241,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300024": {
+      "id": 72300024,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9241,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400024": {
+      "id": 72400024,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9241,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500024": {
+      "id": 72500024,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9241,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100025": {
+      "id": 72100025,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9251,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200025": {
+      "id": 72200025,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9251,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300025": {
+      "id": 72300025,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9251,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400025": {
+      "id": 72400025,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9251,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500025": {
+      "id": 72500025,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9251,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100026": {
+      "id": 72100026,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1050,
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 160,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9261,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200026": {
+      "id": 72200026,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1260,
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 192,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9261,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300026": {
+      "id": 72300026,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1470,
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9261,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400026": {
+      "id": 72400026,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 1785,
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9261,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500026": {
+      "id": 72500026,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "Liquid_AbsorbRate",
+      "mainAttributeValue1": 2100,
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 400,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9261,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100027": {
+      "id": 72100027,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9271,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200027": {
+      "id": 72200027,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9271,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300027": {
+      "id": 72300027,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9271,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400027": {
+      "id": 72400027,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9271,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500027": {
+      "id": 72500027,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9271,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100028": {
+      "id": 72100028,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9281,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200028": {
+      "id": 72200028,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9281,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300028": {
+      "id": 72300028,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9281,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400028": {
+      "id": 72400028,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9281,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500028": {
+      "id": 72500028,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9281,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100029": {
+      "id": 72100029,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9291,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200029": {
+      "id": 72200029,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9291,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300029": {
+      "id": 72300029,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9291,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400029": {
+      "id": 72400029,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9291,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500029": {
+      "id": 72500029,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "ATK_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9291,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72100030": {
+      "id": 72100030,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 700,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9301,
+      "decomposeItems": [
+        "13000005=3"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72200030": {
+      "id": 72200030,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 840,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 288,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9301,
+      "decomposeItems": [
+        "13000005=4"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72300030": {
+      "id": 72300030,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 980,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9301,
+      "decomposeItems": [
+        "13000005=5"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72400030": {
+      "id": 72400030,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1190,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 432,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9301,
+      "decomposeItems": [
+        "13000005=6"
+      ],
+      "enchantPools": [
+        501
+      ]
+    },
+    "72500030": {
+      "id": 72500030,
+      "equipmentLevel": 1,
+      "mainAttributeType1": "MAXHP_Multi",
+      "mainAttributeValue1": 1400,
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        11010
+      ],
+      "affixId": 9301,
+      "decomposeItems": [
+        "13000005=10"
+      ],
+      "enchantPools": [
+        501
+      ]
+    }
+  }
+}

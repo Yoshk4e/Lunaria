@@ -4,936 +4,2248 @@
       "id": 10010,
       "templateId": 1001,
       "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
       "costItemId": [
-        11730001
+        11740004,
+        41030001,
+        14020001
       ],
       "costItemCount": [
-        5
+        1,
+        3,
+        3
       ],
-      "costCurrency": 7500
+      "costCurrency": 6000
     },
     "10011": {
       "id": 10011,
       "templateId": 1001,
       "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
       "costItemId": [
-        11730001,
-        14020002,
-        41030001
+        11740004,
+        41030001,
+        14030001
       ],
       "costItemCount": [
-        10,
+        2,
         5,
-        4
+        3
       ],
-      "costCurrency": 12500,
-      "developAttributeId": 1001201
+      "costCurrency": 18000,
+      "audioId": 16620
     },
     "10012": {
       "id": 10012,
       "templateId": 1001,
       "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
       "costItemId": [
-        11730001,
-        14020002,
-        41030001
+        11740004,
+        41030001,
+        14030001
       ],
       "costItemCount": [
-        15,
+        4,
         10,
-        8
+        5
       ],
-      "costCurrency": 25000,
-      "developAttributeId": 1001202
+      "costCurrency": 30000,
+      "audioId": 16620
     },
     "10013": {
       "id": 10013,
       "templateId": 1001,
       "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
       "costItemId": [
-        11730001,
-        14020002,
-        41030001
+        11740004,
+        41030001,
+        14040001
       ],
       "costItemCount": [
-        25,
-        20,
-        16
+        8,
+        15,
+        5
       ],
-      "costCurrency": 62500,
-      "developAttributeId": 1001203
+      "costCurrency": 60000,
+      "audioId": 16620
     },
     "10014": {
       "id": 10014,
       "templateId": 1001,
       "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
       "costItemId": [
-        11730001,
-        14020002,
-        41030001
+        11740004,
+        41030001,
+        14040001
       ],
       "costItemCount": [
-        30,
+        12,
         25,
-        20
+        8
       ],
-      "costCurrency": 125000,
-      "developAttributeId": 1001204
+      "costCurrency": 96000,
+      "audioId": 16620
     },
     "10015": {
       "id": 10015,
       "templateId": 1001,
       "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
       "costItemId": [
-        11730001,
-        14020002,
-        41030001
+        11740004,
+        41030001,
+        14050001
       ],
       "costItemCount": [
+        20,
         35,
-        30,
-        24
+        5
       ],
-      "costCurrency": 250000,
-      "developAttributeId": 1001205
+      "costCurrency": 144000,
+      "audioId": 16620
     },
     "10016": {
       "id": 10016,
       "templateId": 1001,
       "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1001206
-    },
-    "10030": {
-      "id": 10030,
-      "templateId": 1003,
-      "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
-      "costItemId": [
-        11730001
-      ],
-      "costItemCount": [
-        5
-      ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
-    },
-    "10031": {
-      "id": 10031,
-      "templateId": 1003,
-      "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030004
-      ],
-      "costItemCount": [
-        10,
-        5,
-        4
-      ],
-      "costCurrency": 12500,
-      "developAttributeId": 1003201
-    },
-    "10032": {
-      "id": 10032,
-      "templateId": 1003,
-      "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030004
-      ],
-      "costItemCount": [
-        15,
-        10,
-        8
-      ],
-      "costCurrency": 25000,
-      "developAttributeId": 1003202
-    },
-    "10033": {
-      "id": 10033,
-      "templateId": 1003,
-      "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030004
-      ],
-      "costItemCount": [
-        25,
-        20,
-        16
-      ],
-      "costCurrency": 62500,
-      "developAttributeId": 1003203
-    },
-    "10034": {
-      "id": 10034,
-      "templateId": 1003,
-      "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030004
-      ],
-      "costItemCount": [
-        30,
-        25,
-        20
-      ],
-      "costCurrency": 125000,
-      "developAttributeId": 1003204
-    },
-    "10035": {
-      "id": 10035,
-      "templateId": 1003,
-      "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030004
-      ],
-      "costItemCount": [
-        35,
-        30,
-        24
-      ],
-      "costCurrency": 250000,
-      "developAttributeId": 1003205
-    },
-    "10036": {
-      "id": 10036,
-      "templateId": 1003,
-      "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1003206
-    },
-    "10040": {
-      "id": 10040,
-      "templateId": 1004,
-      "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
-      "costItemId": [
-        11730001
-      ],
-      "costItemCount": [
-        5
-      ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
-    },
-    "10041": {
-      "id": 10041,
-      "templateId": 1004,
-      "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
-      "costItemId": [
-        11730001,
-        14020002,
-        41030003
-      ],
-      "costItemCount": [
-        10,
-        5,
-        4
-      ],
-      "costCurrency": 12500,
-      "developAttributeId": 1004201
-    },
-    "10042": {
-      "id": 10042,
-      "templateId": 1004,
-      "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
-      "costItemId": [
-        11730001,
-        14020002,
-        41030003
-      ],
-      "costItemCount": [
-        15,
-        10,
-        8
-      ],
-      "costCurrency": 25000,
-      "developAttributeId": 1004202
-    },
-    "10043": {
-      "id": 10043,
-      "templateId": 1004,
-      "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
-      "costItemId": [
-        11730001,
-        14020002,
-        41030003
-      ],
-      "costItemCount": [
-        25,
-        20,
-        16
-      ],
-      "costCurrency": 62500,
-      "developAttributeId": 1004203
-    },
-    "10044": {
-      "id": 10044,
-      "templateId": 1004,
-      "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
-      "costItemId": [
-        11730001,
-        14020002,
-        41030003
-      ],
-      "costItemCount": [
-        30,
-        25,
-        20
-      ],
-      "costCurrency": 125000,
-      "developAttributeId": 1004204
-    },
-    "10045": {
-      "id": 10045,
-      "templateId": 1004,
-      "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
-      "costItemId": [
-        11730001,
-        14020002,
-        41030003
-      ],
-      "costItemCount": [
-        35,
-        30,
-        24
-      ],
-      "costCurrency": 250000,
-      "developAttributeId": 1004205
-    },
-    "10046": {
-      "id": 10046,
-      "templateId": 1004,
-      "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1004206
-    },
-    "10060": {
-      "id": 10060,
-      "templateId": 1006,
-      "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
-      "costItemId": [
-        11730001
-      ],
-      "costItemCount": [
-        5
-      ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
-    },
-    "10061": {
-      "id": 10061,
-      "templateId": 1006,
-      "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030003
-      ],
-      "costItemCount": [
-        10,
-        5,
-        4
-      ],
-      "costCurrency": 12500,
-      "developAttributeId": 1006201
-    },
-    "10062": {
-      "id": 10062,
-      "templateId": 1006,
-      "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030003
-      ],
-      "costItemCount": [
-        15,
-        10,
-        8
-      ],
-      "costCurrency": 25000,
-      "developAttributeId": 1006202
-    },
-    "10063": {
-      "id": 10063,
-      "templateId": 1006,
-      "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030003
-      ],
-      "costItemCount": [
-        25,
-        20,
-        16
-      ],
-      "costCurrency": 62500,
-      "developAttributeId": 1006203
-    },
-    "10064": {
-      "id": 10064,
-      "templateId": 1006,
-      "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030003
-      ],
-      "costItemCount": [
-        30,
-        25,
-        20
-      ],
-      "costCurrency": 125000,
-      "developAttributeId": 1006204
-    },
-    "10065": {
-      "id": 10065,
-      "templateId": 1006,
-      "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
-      "costItemId": [
-        11730001,
-        14020001,
-        41030003
-      ],
-      "costItemCount": [
-        35,
-        30,
-        24
-      ],
-      "costCurrency": 250000,
-      "developAttributeId": 1006205
-    },
-    "10066": {
-      "id": 10066,
-      "templateId": 1006,
-      "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1006206
-    },
-    "10070": {
-      "id": 10070,
-      "templateId": 1007,
-      "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
-      "costItemId": [
-        11730001
-      ],
-      "costItemCount": [
-        5
-      ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
-    },
-    "10071": {
-      "id": 10071,
-      "templateId": 1007,
-      "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
-      "costItemId": [
-        11730001,
-        14020004,
-        41030002
-      ],
-      "costItemCount": [
-        10,
-        5,
-        4
-      ],
-      "costCurrency": 12500,
-      "developAttributeId": 1007201
-    },
-    "10072": {
-      "id": 10072,
-      "templateId": 1007,
-      "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
-      "costItemId": [
-        11730001,
-        14020004,
-        41030002
-      ],
-      "costItemCount": [
-        15,
-        10,
-        8
-      ],
-      "costCurrency": 25000,
-      "developAttributeId": 1007202
-    },
-    "10073": {
-      "id": 10073,
-      "templateId": 1007,
-      "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
-      "costItemId": [
-        11730001,
-        14020004,
-        41030002
-      ],
-      "costItemCount": [
-        25,
-        20,
-        16
-      ],
-      "costCurrency": 62500,
-      "developAttributeId": 1007203
-    },
-    "10074": {
-      "id": 10074,
-      "templateId": 1007,
-      "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
-      "costItemId": [
-        11730001,
-        14020004,
-        41030002
-      ],
-      "costItemCount": [
-        30,
-        25,
-        20
-      ],
-      "costCurrency": 125000,
-      "developAttributeId": 1007204
-    },
-    "10075": {
-      "id": 10075,
-      "templateId": 1007,
-      "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
-      "costItemId": [
-        11730001,
-        14020004,
-        41030002
-      ],
-      "costItemCount": [
-        35,
-        30,
-        24
-      ],
-      "costCurrency": 250000,
-      "developAttributeId": 1007205
-    },
-    "10076": {
-      "id": 10076,
-      "templateId": 1007,
-      "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1007206
-    },
-    "15010": {
-      "id": 15010,
-      "templateId": 1501,
-      "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
-      "costItemId": [
-        11730001
-      ],
-      "costItemCount": [
-        5
-      ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
-    },
-    "15011": {
-      "id": 15011,
-      "templateId": 1501,
-      "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
-      "costItemId": [
-        11730001,
-        14020003,
-        41030003
-      ],
-      "costItemCount": [
-        10,
-        5,
-        4
-      ],
-      "costCurrency": 12500,
-      "developAttributeId": 1501201
-    },
-    "15012": {
-      "id": 15012,
-      "templateId": 1501,
-      "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
-      "costItemId": [
-        11730001,
-        14020003,
-        41030003
-      ],
-      "costItemCount": [
-        15,
-        10,
-        8
-      ],
-      "costCurrency": 25000,
-      "developAttributeId": 1501202
-    },
-    "15013": {
-      "id": 15013,
-      "templateId": 1501,
-      "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
-      "costItemId": [
-        11730001,
-        14020003,
-        41030003
-      ],
-      "costItemCount": [
-        25,
-        20,
-        16
-      ],
-      "costCurrency": 62500,
-      "developAttributeId": 1501203
-    },
-    "15014": {
-      "id": 15014,
-      "templateId": 1501,
-      "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
-      "costItemId": [
-        11730001,
-        14020003,
-        41030003
-      ],
-      "costItemCount": [
-        30,
-        25,
-        20
-      ],
-      "costCurrency": 125000,
-      "developAttributeId": 1501204
-    },
-    "15015": {
-      "id": 15015,
-      "templateId": 1501,
-      "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
-      "costItemId": [
-        11730001,
-        14020003,
-        41030003
-      ],
-      "costItemCount": [
-        35,
-        30,
-        24
-      ],
-      "costCurrency": 250000,
-      "developAttributeId": 1501205
-    },
-    "15016": {
-      "id": 15016,
-      "templateId": 1501,
-      "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1501206
+      "audioId": 16621
     },
     "15020": {
       "id": 15020,
       "templateId": 1502,
       "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
       "costItemId": [
-        11730001
+        11740002,
+        41030003,
+        14020004
       ],
       "costItemCount": [
-        5
+        1,
+        3,
+        3
       ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
+      "costCurrency": 6000
     },
     "15021": {
       "id": 15021,
       "templateId": 1502,
       "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
       "costItemId": [
-        11730001,
-        14020001,
-        41030002
+        11740002,
+        41030003,
+        14030004
       ],
       "costItemCount": [
-        10,
+        2,
         5,
-        4
+        3
       ],
-      "costCurrency": 12500,
-      "developAttributeId": 1502201
+      "costCurrency": 18000,
+      "audioId": 16648
     },
     "15022": {
       "id": 15022,
       "templateId": 1502,
       "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
       "costItemId": [
-        11730001,
-        14020001,
-        41030002
+        11740002,
+        41030003,
+        14030004
       ],
       "costItemCount": [
-        15,
+        4,
         10,
-        8
+        5
       ],
-      "costCurrency": 25000,
-      "developAttributeId": 1502202
+      "costCurrency": 30000,
+      "audioId": 16648
     },
     "15023": {
       "id": 15023,
       "templateId": 1502,
       "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
       "costItemId": [
-        11730001,
-        14020001,
-        41030002
+        11740002,
+        41030003,
+        14040004
       ],
       "costItemCount": [
-        25,
-        20,
-        16
+        8,
+        15,
+        5
       ],
-      "costCurrency": 62500,
-      "developAttributeId": 1502203
+      "costCurrency": 60000,
+      "audioId": 16648
     },
     "15024": {
       "id": 15024,
       "templateId": 1502,
       "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
       "costItemId": [
-        11730001,
-        14020001,
-        41030002
+        11740002,
+        41030003,
+        14040004
       ],
       "costItemCount": [
-        30,
+        12,
         25,
-        20
+        8
       ],
-      "costCurrency": 125000,
-      "developAttributeId": 1502204
+      "costCurrency": 96000,
+      "audioId": 16648
     },
     "15025": {
       "id": 15025,
       "templateId": 1502,
       "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
       "costItemId": [
-        11730001,
-        14020001,
-        41030002
+        11740002,
+        41030003,
+        14050004
       ],
       "costItemCount": [
+        20,
         35,
-        30,
-        24
+        5
       ],
-      "costCurrency": 250000,
-      "developAttributeId": 1502205
+      "costCurrency": 144000,
+      "audioId": 16648
     },
     "15026": {
       "id": 15026,
       "templateId": 1502,
       "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1502206
+      "audioId": 16649
+    },
+    "10040": {
+      "id": 10040,
+      "templateId": 1004,
+      "breakLevel": 0,
+      "costItemId": [
+        11740001,
+        41030003,
+        14020001
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10041": {
+      "id": 10041,
+      "templateId": 1004,
+      "breakLevel": 1,
+      "costItemId": [
+        11740001,
+        41030003,
+        14030001
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16644
+    },
+    "10042": {
+      "id": 10042,
+      "templateId": 1004,
+      "breakLevel": 2,
+      "costItemId": [
+        11740001,
+        41030003,
+        14030001
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16644
+    },
+    "10043": {
+      "id": 10043,
+      "templateId": 1004,
+      "breakLevel": 3,
+      "costItemId": [
+        11740001,
+        41030003,
+        14040001
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16644
+    },
+    "10044": {
+      "id": 10044,
+      "templateId": 1004,
+      "breakLevel": 4,
+      "costItemId": [
+        11740001,
+        41030003,
+        14040001
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16644
+    },
+    "10045": {
+      "id": 10045,
+      "templateId": 1004,
+      "breakLevel": 5,
+      "costItemId": [
+        11740001,
+        41030003,
+        14050001
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16644
+    },
+    "10046": {
+      "id": 10046,
+      "templateId": 1004,
+      "breakLevel": 6,
+      "audioId": 16645
+    },
+    "15010": {
+      "id": 15010,
+      "templateId": 1501,
+      "breakLevel": 0,
+      "costItemId": [
+        11740001,
+        41030001,
+        14020001
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "15011": {
+      "id": 15011,
+      "templateId": 1501,
+      "breakLevel": 1,
+      "costItemId": [
+        11740001,
+        41030001,
+        14030001
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16628
+    },
+    "15012": {
+      "id": 15012,
+      "templateId": 1501,
+      "breakLevel": 2,
+      "costItemId": [
+        11740001,
+        41030001,
+        14030001
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16628
+    },
+    "15013": {
+      "id": 15013,
+      "templateId": 1501,
+      "breakLevel": 3,
+      "costItemId": [
+        11740001,
+        41030001,
+        14040001
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16628
+    },
+    "15014": {
+      "id": 15014,
+      "templateId": 1501,
+      "breakLevel": 4,
+      "costItemId": [
+        11740001,
+        41030001,
+        14040001
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16628
+    },
+    "15015": {
+      "id": 15015,
+      "templateId": 1501,
+      "breakLevel": 5,
+      "costItemId": [
+        11740001,
+        41030001,
+        14050001
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16628
+    },
+    "15016": {
+      "id": 15016,
+      "templateId": 1501,
+      "breakLevel": 6,
+      "audioId": 16629
+    },
+    "10030": {
+      "id": 10030,
+      "templateId": 1003,
+      "breakLevel": 0,
+      "costItemId": [
+        11740005,
+        41030003,
+        14020004
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10031": {
+      "id": 10031,
+      "templateId": 1003,
+      "breakLevel": 1,
+      "costItemId": [
+        11740005,
+        41030003,
+        14030004
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16624
+    },
+    "10032": {
+      "id": 10032,
+      "templateId": 1003,
+      "breakLevel": 2,
+      "costItemId": [
+        11740005,
+        41030003,
+        14030004
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16624
+    },
+    "10033": {
+      "id": 10033,
+      "templateId": 1003,
+      "breakLevel": 3,
+      "costItemId": [
+        11740005,
+        41030003,
+        14040004
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16624
+    },
+    "10034": {
+      "id": 10034,
+      "templateId": 1003,
+      "breakLevel": 4,
+      "costItemId": [
+        11740005,
+        41030003,
+        14040004
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16624
+    },
+    "10035": {
+      "id": 10035,
+      "templateId": 1003,
+      "breakLevel": 5,
+      "costItemId": [
+        11740005,
+        41030003,
+        14050004
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16624
+    },
+    "10036": {
+      "id": 10036,
+      "templateId": 1003,
+      "breakLevel": 6,
+      "audioId": 16625
     },
     "15050": {
       "id": 15050,
       "templateId": 1505,
       "breakLevel": 0,
-      "maxLevel": 20,
-      "needWorldLevel": 2,
       "costItemId": [
-        11730001
+        11740006,
+        41030004,
+        14020002
       ],
       "costItemCount": [
-        5
+        1,
+        3,
+        3
       ],
-      "costCurrency": 7500,
-      "developAttributeId": 0
+      "costCurrency": 6000
     },
     "15051": {
       "id": 15051,
       "templateId": 1505,
       "breakLevel": 1,
-      "maxLevel": 30,
-      "needWorldLevel": 3,
       "costItemId": [
-        11730001,
-        14020004,
-        41030003
+        11740006,
+        41030004,
+        14030002
       ],
       "costItemCount": [
-        10,
+        2,
         5,
-        4
+        3
       ],
-      "costCurrency": 12500,
-      "developAttributeId": 1505201
+      "costCurrency": 18000,
+      "audioId": 16640
     },
     "15052": {
       "id": 15052,
       "templateId": 1505,
       "breakLevel": 2,
-      "maxLevel": 40,
-      "needWorldLevel": 4,
       "costItemId": [
-        11730001,
-        14020004,
-        41030003
+        11740006,
+        41030004,
+        14030002
       ],
       "costItemCount": [
-        15,
+        4,
         10,
-        8
+        5
       ],
-      "costCurrency": 25000,
-      "developAttributeId": 1505202
+      "costCurrency": 30000,
+      "audioId": 16640
     },
     "15053": {
       "id": 15053,
       "templateId": 1505,
       "breakLevel": 3,
-      "maxLevel": 50,
-      "needWorldLevel": 5,
       "costItemId": [
-        11730001,
-        14020004,
-        41030003
+        11740006,
+        41030004,
+        14040002
       ],
       "costItemCount": [
-        25,
-        20,
-        16
+        8,
+        15,
+        5
       ],
-      "costCurrency": 62500,
-      "developAttributeId": 1505203
+      "costCurrency": 60000,
+      "audioId": 16640
     },
     "15054": {
       "id": 15054,
       "templateId": 1505,
       "breakLevel": 4,
-      "maxLevel": 60,
-      "needWorldLevel": 6,
       "costItemId": [
-        11730001,
-        14020004,
-        41030003
+        11740006,
+        41030004,
+        14040002
       ],
       "costItemCount": [
-        30,
+        12,
         25,
-        20
+        8
       ],
-      "costCurrency": 125000,
-      "developAttributeId": 1505204
+      "costCurrency": 96000,
+      "audioId": 16640
     },
     "15055": {
       "id": 15055,
       "templateId": 1505,
       "breakLevel": 5,
-      "maxLevel": 70,
-      "needWorldLevel": 7,
       "costItemId": [
-        11730001,
-        14020004,
-        41030003
+        11740006,
+        41030004,
+        14050002
       ],
       "costItemCount": [
+        20,
         35,
-        30,
-        24
+        5
       ],
-      "costCurrency": 250000,
-      "developAttributeId": 1505205
+      "costCurrency": 144000,
+      "audioId": 16640
     },
     "15056": {
       "id": 15056,
       "templateId": 1505,
       "breakLevel": 6,
-      "maxLevel": 80,
-      "developAttributeId": 1505206
+      "audioId": 16641
+    },
+    "10060": {
+      "id": 10060,
+      "templateId": 1006,
+      "breakLevel": 0,
+      "costItemId": [
+        11740003,
+        41030002,
+        14020003
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10061": {
+      "id": 10061,
+      "templateId": 1006,
+      "breakLevel": 1,
+      "costItemId": [
+        11740003,
+        41030002,
+        14030003
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16632
+    },
+    "10062": {
+      "id": 10062,
+      "templateId": 1006,
+      "breakLevel": 2,
+      "costItemId": [
+        11740003,
+        41030002,
+        14030003
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16632
+    },
+    "10063": {
+      "id": 10063,
+      "templateId": 1006,
+      "breakLevel": 3,
+      "costItemId": [
+        11740003,
+        41030002,
+        14040003
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16632
+    },
+    "10064": {
+      "id": 10064,
+      "templateId": 1006,
+      "breakLevel": 4,
+      "costItemId": [
+        11740003,
+        41030002,
+        14040003
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16632
+    },
+    "10065": {
+      "id": 10065,
+      "templateId": 1006,
+      "breakLevel": 5,
+      "costItemId": [
+        11740003,
+        41030002,
+        14050003
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16632
+    },
+    "10066": {
+      "id": 10066,
+      "templateId": 1006,
+      "breakLevel": 6,
+      "audioId": 16633
+    },
+    "10070": {
+      "id": 10070,
+      "templateId": 1007,
+      "breakLevel": 0,
+      "costItemId": [
+        11740002,
+        41030004,
+        14020005
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10071": {
+      "id": 10071,
+      "templateId": 1007,
+      "breakLevel": 1,
+      "costItemId": [
+        11740002,
+        41030004,
+        14030005
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16636
+    },
+    "10072": {
+      "id": 10072,
+      "templateId": 1007,
+      "breakLevel": 2,
+      "costItemId": [
+        11740002,
+        41030004,
+        14030005
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16636
+    },
+    "10073": {
+      "id": 10073,
+      "templateId": 1007,
+      "breakLevel": 3,
+      "costItemId": [
+        11740002,
+        41030004,
+        14040005
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16636
+    },
+    "10074": {
+      "id": 10074,
+      "templateId": 1007,
+      "breakLevel": 4,
+      "costItemId": [
+        11740002,
+        41030004,
+        14040005
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16636
+    },
+    "10075": {
+      "id": 10075,
+      "templateId": 1007,
+      "breakLevel": 5,
+      "costItemId": [
+        11740002,
+        41030004,
+        14050005
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16636
+    },
+    "10076": {
+      "id": 10076,
+      "templateId": 1007,
+      "breakLevel": 6,
+      "audioId": 16637
+    },
+    "15030": {
+      "id": 15030,
+      "templateId": 1503,
+      "breakLevel": 0,
+      "costItemId": [
+        11740003,
+        41030001,
+        14020001
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "15031": {
+      "id": 15031,
+      "templateId": 1503,
+      "breakLevel": 1,
+      "costItemId": [
+        11740003,
+        41030001,
+        14030001
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16652
+    },
+    "15032": {
+      "id": 15032,
+      "templateId": 1503,
+      "breakLevel": 2,
+      "costItemId": [
+        11740003,
+        41030001,
+        14030001
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16652
+    },
+    "15033": {
+      "id": 15033,
+      "templateId": 1503,
+      "breakLevel": 3,
+      "costItemId": [
+        11740003,
+        41030001,
+        14040001
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16652
+    },
+    "15034": {
+      "id": 15034,
+      "templateId": 1503,
+      "breakLevel": 4,
+      "costItemId": [
+        11740003,
+        41030001,
+        14040001
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16652
+    },
+    "15035": {
+      "id": 15035,
+      "templateId": 1503,
+      "breakLevel": 5,
+      "costItemId": [
+        11740003,
+        41030001,
+        14050001
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16652
+    },
+    "15036": {
+      "id": 15036,
+      "templateId": 1503,
+      "breakLevel": 6,
+      "audioId": 16653
+    },
+    "10050": {
+      "id": 10050,
+      "templateId": 1005,
+      "breakLevel": 0,
+      "costItemId": [
+        11740003,
+        41030004,
+        14020002
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10051": {
+      "id": 10051,
+      "templateId": 1005,
+      "breakLevel": 1,
+      "costItemId": [
+        11740003,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16656
+    },
+    "10052": {
+      "id": 10052,
+      "templateId": 1005,
+      "breakLevel": 2,
+      "costItemId": [
+        11740003,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16656
+    },
+    "10053": {
+      "id": 10053,
+      "templateId": 1005,
+      "breakLevel": 3,
+      "costItemId": [
+        11740003,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16656
+    },
+    "10054": {
+      "id": 10054,
+      "templateId": 1005,
+      "breakLevel": 4,
+      "costItemId": [
+        11740003,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16656
+    },
+    "10055": {
+      "id": 10055,
+      "templateId": 1005,
+      "breakLevel": 5,
+      "costItemId": [
+        11740003,
+        41030004,
+        14050002
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16656
+    },
+    "10056": {
+      "id": 10056,
+      "templateId": 1005,
+      "breakLevel": 6,
+      "audioId": 16657
+    },
+    "15040": {
+      "id": 15040,
+      "templateId": 1504,
+      "breakLevel": 0,
+      "costItemId": [
+        11740001,
+        41030004,
+        14020002
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "15041": {
+      "id": 15041,
+      "templateId": 1504,
+      "breakLevel": 1,
+      "costItemId": [
+        11740001,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16660
+    },
+    "15042": {
+      "id": 15042,
+      "templateId": 1504,
+      "breakLevel": 2,
+      "costItemId": [
+        11740001,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16660
+    },
+    "15043": {
+      "id": 15043,
+      "templateId": 1504,
+      "breakLevel": 3,
+      "costItemId": [
+        11740001,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16660
+    },
+    "15044": {
+      "id": 15044,
+      "templateId": 1504,
+      "breakLevel": 4,
+      "costItemId": [
+        11740001,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16660
+    },
+    "15045": {
+      "id": 15045,
+      "templateId": 1504,
+      "breakLevel": 5,
+      "costItemId": [
+        11740001,
+        41030004,
+        14050002
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16660
+    },
+    "15046": {
+      "id": 15046,
+      "templateId": 1504,
+      "breakLevel": 6,
+      "audioId": 16661
+    },
+    "10020": {
+      "id": 10020,
+      "templateId": 1002,
+      "breakLevel": 0,
+      "costItemId": [
+        11740004,
+        41030001,
+        14020001
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10021": {
+      "id": 10021,
+      "templateId": 1002,
+      "breakLevel": 1,
+      "costItemId": [
+        11740004,
+        41030001,
+        14030001
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16664
+    },
+    "10022": {
+      "id": 10022,
+      "templateId": 1002,
+      "breakLevel": 2,
+      "costItemId": [
+        11740004,
+        41030001,
+        14030001
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16664
+    },
+    "10023": {
+      "id": 10023,
+      "templateId": 1002,
+      "breakLevel": 3,
+      "costItemId": [
+        11740004,
+        41030001,
+        14040001
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16664
+    },
+    "10024": {
+      "id": 10024,
+      "templateId": 1002,
+      "breakLevel": 4,
+      "costItemId": [
+        11740004,
+        41030001,
+        14040001
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16664
+    },
+    "10025": {
+      "id": 10025,
+      "templateId": 1002,
+      "breakLevel": 5,
+      "costItemId": [
+        11740004,
+        41030001,
+        14050001
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16664
+    },
+    "10026": {
+      "id": 10026,
+      "templateId": 1002,
+      "breakLevel": 6,
+      "audioId": 16665
+    },
+    "10090": {
+      "id": 10090,
+      "templateId": 1009,
+      "breakLevel": 0,
+      "costItemId": [
+        11740005,
+        41030002,
+        14020004
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10091": {
+      "id": 10091,
+      "templateId": 1009,
+      "breakLevel": 1,
+      "costItemId": [
+        11740005,
+        41030002,
+        14030004
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16672
+    },
+    "10092": {
+      "id": 10092,
+      "templateId": 1009,
+      "breakLevel": 2,
+      "costItemId": [
+        11740005,
+        41030002,
+        14030004
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16672
+    },
+    "10093": {
+      "id": 10093,
+      "templateId": 1009,
+      "breakLevel": 3,
+      "costItemId": [
+        11740005,
+        41030002,
+        14040004
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16672
+    },
+    "10094": {
+      "id": 10094,
+      "templateId": 1009,
+      "breakLevel": 4,
+      "costItemId": [
+        11740005,
+        41030002,
+        14040004
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16672
+    },
+    "10095": {
+      "id": 10095,
+      "templateId": 1009,
+      "breakLevel": 5,
+      "costItemId": [
+        11740005,
+        41030002,
+        14050004
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16672
+    },
+    "10096": {
+      "id": 10096,
+      "templateId": 1009,
+      "breakLevel": 6,
+      "audioId": 16673
+    },
+    "10160": {
+      "id": 10160,
+      "templateId": 1016,
+      "breakLevel": 0,
+      "costItemId": [
+        11740006,
+        41030004,
+        14020005
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10161": {
+      "id": 10161,
+      "templateId": 1016,
+      "breakLevel": 1,
+      "costItemId": [
+        11740006,
+        41030004,
+        14030005
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16676
+    },
+    "10162": {
+      "id": 10162,
+      "templateId": 1016,
+      "breakLevel": 2,
+      "costItemId": [
+        11740006,
+        41030004,
+        14030005
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16676
+    },
+    "10163": {
+      "id": 10163,
+      "templateId": 1016,
+      "breakLevel": 3,
+      "costItemId": [
+        11740006,
+        41030004,
+        14040005
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16676
+    },
+    "10164": {
+      "id": 10164,
+      "templateId": 1016,
+      "breakLevel": 4,
+      "costItemId": [
+        11740006,
+        41030004,
+        14040005
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16676
+    },
+    "10165": {
+      "id": 10165,
+      "templateId": 1016,
+      "breakLevel": 5,
+      "costItemId": [
+        11740006,
+        41030004,
+        14050005
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16676
+    },
+    "10166": {
+      "id": 10166,
+      "templateId": 1016,
+      "breakLevel": 6,
+      "audioId": 16677
+    },
+    "10080": {
+      "id": 10080,
+      "templateId": 1008,
+      "breakLevel": 0,
+      "costItemId": [
+        11740002,
+        41030003,
+        14020001
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10081": {
+      "id": 10081,
+      "templateId": 1008,
+      "breakLevel": 1,
+      "costItemId": [
+        11740002,
+        41030003,
+        14030001
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 16668
+    },
+    "10082": {
+      "id": 10082,
+      "templateId": 1008,
+      "breakLevel": 2,
+      "costItemId": [
+        11740002,
+        41030003,
+        14030001
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 16668
+    },
+    "10083": {
+      "id": 10083,
+      "templateId": 1008,
+      "breakLevel": 3,
+      "costItemId": [
+        11740002,
+        41030003,
+        14040001
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 16668
+    },
+    "10084": {
+      "id": 10084,
+      "templateId": 1008,
+      "breakLevel": 4,
+      "costItemId": [
+        11740002,
+        41030003,
+        14040001
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 16668
+    },
+    "10085": {
+      "id": 10085,
+      "templateId": 1008,
+      "breakLevel": 5,
+      "costItemId": [
+        11740002,
+        41030003,
+        14050001
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 16668
+    },
+    "10086": {
+      "id": 10086,
+      "templateId": 1008,
+      "breakLevel": 6,
+      "audioId": 16669
+    },
+    "10110": {
+      "id": 10110,
+      "templateId": 1011,
+      "breakLevel": 0,
+      "costItemId": [
+        11740001,
+        41030002,
+        14020003
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10111": {
+      "id": 10111,
+      "templateId": 1011,
+      "breakLevel": 1,
+      "costItemId": [
+        11740001,
+        41030002,
+        14030003
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 18796
+    },
+    "10112": {
+      "id": 10112,
+      "templateId": 1011,
+      "breakLevel": 2,
+      "costItemId": [
+        11740001,
+        41030002,
+        14030003
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 18796
+    },
+    "10113": {
+      "id": 10113,
+      "templateId": 1011,
+      "breakLevel": 3,
+      "costItemId": [
+        11740001,
+        41030002,
+        14040003
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 18796
+    },
+    "10114": {
+      "id": 10114,
+      "templateId": 1011,
+      "breakLevel": 4,
+      "costItemId": [
+        11740001,
+        41030002,
+        14040003
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 18796
+    },
+    "10115": {
+      "id": 10115,
+      "templateId": 1011,
+      "breakLevel": 5,
+      "costItemId": [
+        11740001,
+        41030002,
+        14050003
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 18796
+    },
+    "10116": {
+      "id": 10116,
+      "templateId": 1011,
+      "breakLevel": 6,
+      "audioId": 18797
+    },
+    "10130": {
+      "id": 10130,
+      "templateId": 1013,
+      "breakLevel": 0,
+      "costItemId": [
+        11740004,
+        41030003,
+        14020004
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10131": {
+      "id": 10131,
+      "templateId": 1013,
+      "breakLevel": 1,
+      "costItemId": [
+        11740004,
+        41030003,
+        14030004
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 19256
+    },
+    "10132": {
+      "id": 10132,
+      "templateId": 1013,
+      "breakLevel": 2,
+      "costItemId": [
+        11740004,
+        41030003,
+        14030004
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 19256
+    },
+    "10133": {
+      "id": 10133,
+      "templateId": 1013,
+      "breakLevel": 3,
+      "costItemId": [
+        11740004,
+        41030003,
+        14040004
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 19256
+    },
+    "10134": {
+      "id": 10134,
+      "templateId": 1013,
+      "breakLevel": 4,
+      "costItemId": [
+        11740004,
+        41030003,
+        14040004
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 19256
+    },
+    "10135": {
+      "id": 10135,
+      "templateId": 1013,
+      "breakLevel": 5,
+      "costItemId": [
+        11740004,
+        41030003,
+        14050004
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 19256
+    },
+    "10136": {
+      "id": 10136,
+      "templateId": 1013,
+      "breakLevel": 6,
+      "audioId": 19257
+    },
+    "10140": {
+      "id": 10140,
+      "templateId": 1014,
+      "breakLevel": 0,
+      "costItemId": [
+        11740004,
+        41030003,
+        14020004
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10141": {
+      "id": 10141,
+      "templateId": 1014,
+      "breakLevel": 1,
+      "costItemId": [
+        11740004,
+        41030003,
+        14030004
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 19263
+    },
+    "10142": {
+      "id": 10142,
+      "templateId": 1014,
+      "breakLevel": 2,
+      "costItemId": [
+        11740004,
+        41030003,
+        14030004
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 19263
+    },
+    "10143": {
+      "id": 10143,
+      "templateId": 1014,
+      "breakLevel": 3,
+      "costItemId": [
+        11740004,
+        41030003,
+        14040004
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 19263
+    },
+    "10144": {
+      "id": 10144,
+      "templateId": 1014,
+      "breakLevel": 4,
+      "costItemId": [
+        11740004,
+        41030003,
+        14040004
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 19263
+    },
+    "10145": {
+      "id": 10145,
+      "templateId": 1014,
+      "breakLevel": 5,
+      "costItemId": [
+        11740004,
+        41030003,
+        14050004
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 19263
+    },
+    "10146": {
+      "id": 10146,
+      "templateId": 1014,
+      "breakLevel": 6,
+      "audioId": 19264
+    },
+    "15070": {
+      "id": 15070,
+      "templateId": 1507,
+      "breakLevel": 0,
+      "costItemId": [
+        11740007,
+        41030004,
+        14020002
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "15071": {
+      "id": 15071,
+      "templateId": 1507,
+      "breakLevel": 1,
+      "costItemId": [
+        11740007,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 19235
+    },
+    "15072": {
+      "id": 15072,
+      "templateId": 1507,
+      "breakLevel": 2,
+      "costItemId": [
+        11740007,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 19235
+    },
+    "15073": {
+      "id": 15073,
+      "templateId": 1507,
+      "breakLevel": 3,
+      "costItemId": [
+        11740007,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 19235
+    },
+    "15074": {
+      "id": 15074,
+      "templateId": 1507,
+      "breakLevel": 4,
+      "costItemId": [
+        11740007,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 19235
+    },
+    "15075": {
+      "id": 15075,
+      "templateId": 1507,
+      "breakLevel": 5,
+      "costItemId": [
+        11740007,
+        41030004,
+        14050002
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 19235
+    },
+    "15076": {
+      "id": 15076,
+      "templateId": 1507,
+      "breakLevel": 6,
+      "audioId": 19236
+    },
+    "10100": {
+      "id": 10100,
+      "templateId": 1010,
+      "breakLevel": 0,
+      "costItemId": [
+        11740005,
+        41030004,
+        14020002
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "10101": {
+      "id": 10101,
+      "templateId": 1010,
+      "breakLevel": 1,
+      "costItemId": [
+        11740005,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 19242
+    },
+    "10102": {
+      "id": 10102,
+      "templateId": 1010,
+      "breakLevel": 2,
+      "costItemId": [
+        11740005,
+        41030004,
+        14030002
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 19242
+    },
+    "10103": {
+      "id": 10103,
+      "templateId": 1010,
+      "breakLevel": 3,
+      "costItemId": [
+        11740005,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 19242
+    },
+    "10104": {
+      "id": 10104,
+      "templateId": 1010,
+      "breakLevel": 4,
+      "costItemId": [
+        11740005,
+        41030004,
+        14040002
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 19242
+    },
+    "10105": {
+      "id": 10105,
+      "templateId": 1010,
+      "breakLevel": 5,
+      "costItemId": [
+        11740005,
+        41030004,
+        14050002
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 19242
+    },
+    "10106": {
+      "id": 10106,
+      "templateId": 1010,
+      "breakLevel": 6,
+      "audioId": 19243
+    },
+    "15090": {
+      "id": 15090,
+      "templateId": 1509,
+      "breakLevel": 0,
+      "costItemId": [
+        11740006,
+        41030002,
+        14020003
+      ],
+      "costItemCount": [
+        1,
+        3,
+        3
+      ],
+      "costCurrency": 6000
+    },
+    "15091": {
+      "id": 15091,
+      "templateId": 1509,
+      "breakLevel": 1,
+      "costItemId": [
+        11740006,
+        41030002,
+        14030003
+      ],
+      "costItemCount": [
+        2,
+        5,
+        3
+      ],
+      "costCurrency": 18000,
+      "audioId": 19269
+    },
+    "15092": {
+      "id": 15092,
+      "templateId": 1509,
+      "breakLevel": 2,
+      "costItemId": [
+        11740006,
+        41030002,
+        14030003
+      ],
+      "costItemCount": [
+        4,
+        10,
+        5
+      ],
+      "costCurrency": 30000,
+      "audioId": 19269
+    },
+    "15093": {
+      "id": 15093,
+      "templateId": 1509,
+      "breakLevel": 3,
+      "costItemId": [
+        11740006,
+        41030002,
+        14040003
+      ],
+      "costItemCount": [
+        8,
+        15,
+        5
+      ],
+      "costCurrency": 60000,
+      "audioId": 19269
+    },
+    "15094": {
+      "id": 15094,
+      "templateId": 1509,
+      "breakLevel": 4,
+      "costItemId": [
+        11740006,
+        41030002,
+        14040003
+      ],
+      "costItemCount": [
+        12,
+        25,
+        8
+      ],
+      "costCurrency": 96000,
+      "audioId": 19269
+    },
+    "15095": {
+      "id": 15095,
+      "templateId": 1509,
+      "breakLevel": 5,
+      "costItemId": [
+        11740006,
+        41030002,
+        14050003
+      ],
+      "costItemCount": [
+        20,
+        35,
+        5
+      ],
+      "costCurrency": 144000,
+      "audioId": 19269
+    },
+    "15096": {
+      "id": 15096,
+      "templateId": 1509,
+      "breakLevel": 6,
+      "audioId": 19270
     }
   }
 }

@@ -1,0 +1,38 @@
+{
+  "P_BreakLimitTable": {
+    "1": {
+      "id": 1,
+      "breakLevel": 0,
+      "needWorldLevel": 1
+    },
+    "2": {
+      "id": 2,
+      "breakLevel": 1,
+      "needWorldLevel": 2
+    },
+    "3": {
+      "id": 3,
+      "breakLevel": 2,
+      "needWorldLevel": 3
+    },
+    "4": {
+      "id": 4,
+      "breakLevel": 3,
+      "needWorldLevel": 4
+    },
+    "5": {
+      "id": 5,
+      "breakLevel": 4,
+      "needWorldLevel": 5
+    },
+    "6": {
+      "id": 6,
+      "breakLevel": 5,
+      "needWorldLevel": 6
+    },
+    "7": {
+      "id": 7,
+      "breakLevel": 6
+    }
+  }
+}

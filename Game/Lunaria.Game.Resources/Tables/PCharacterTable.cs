@@ -8,8 +8,11 @@ public record PCharacterTable : TableRow
     public int ElementType { get; init; }
     public int RareType { get; init; }
     public uint FixedAttributeId { get; init; }
-    public uint LevelUpTemplateId { get; init; }
+    public uint DevelopAttributeId { get; init; }
     public uint BreakUpTemplateId { get; init; }
     public uint AwakenItemId { get; init; }
     public uint InitSilverCreature { get; init; }
+    public List<uint> UnlockGainItems { get; init; } = [];
+    public int GenderType { get; init; }
+    public uint DefaultSkinId { get; init; }
 }

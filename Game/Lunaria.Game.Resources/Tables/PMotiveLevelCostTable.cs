@@ -7,4 +7,5 @@ public record PMotiveLevelCostTable : TableRow
     public uint Rare { get; init; }
     public uint Level { get; init; }
     public uint MaxExp { get; init; }
+    public uint Money { get; init; }
 }

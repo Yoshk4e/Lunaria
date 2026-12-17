@@ -1,0 +1,6344 @@
+{
+  "P_SubEquipmentAttrGroupTable": {
+    "101": {
+      "id": 101,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ]
+    },
+    "201": {
+      "id": 201,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ]
+    },
+    "301": {
+      "id": 301,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ]
+    },
+    "401": {
+      "id": 401,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        1,
+        1,
+        1
+      ]
+    },
+    "102": {
+      "id": 102,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ]
+    },
+    "202": {
+      "id": 202,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 3125,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ]
+    },
+    "302": {
+      "id": 302,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 500,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ]
+    },
+    "402": {
+      "id": 402,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue2": 3750,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        2,
+        2,
+        2
+      ]
+    },
+    "103": {
+      "id": 103,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "203": {
+      "id": 203,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "303": {
+      "id": 303,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "403": {
+      "id": 403,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "104": {
+      "id": 104,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "204": {
+      "id": 204,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "304": {
+      "id": 304,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "404": {
+      "id": 404,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "105": {
+      "id": 105,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "205": {
+      "id": 205,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "305": {
+      "id": 305,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "405": {
+      "id": 405,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "106": {
+      "id": 106,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "206": {
+      "id": 206,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1562,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "306": {
+      "id": 306,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue3": 20,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "406": {
+      "id": 406,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue1": 100,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 1875,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "107": {
+      "id": 107,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "207": {
+      "id": 207,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 3125,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "307": {
+      "id": 307,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 500,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "407": {
+      "id": 407,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue2": 3750,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "108": {
+      "id": 108,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "208": {
+      "id": 208,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1562,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        3,
+        3,
+        3
+      ]
+    },
+    "308": {
+      "id": 308,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue3": 20,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "408": {
+      "id": 408,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue1": 100,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 1875,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "109": {
+      "id": 109,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "209": {
+      "id": 209,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "309": {
+      "id": 309,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "409": {
+      "id": 409,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "110": {
+      "id": 110,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "210": {
+      "id": 210,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1562,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "310": {
+      "id": 310,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue3": 20,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "410": {
+      "id": 410,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Pursue_BreakDEF",
+      "subAttributeBaseValue1": 100,
+      "subAttributeType2": "ATK_NonBreakDamage",
+      "subAttributeBaseValue2": 1875,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "111": {
+      "id": 111,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "211": {
+      "id": 211,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 3125,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "311": {
+      "id": 311,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 500,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "411": {
+      "id": 411,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "ATK_CriticalDamage",
+      "subAttributeBaseValue2": 3750,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "112": {
+      "id": 112,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "212": {
+      "id": 212,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "312": {
+      "id": 312,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "412": {
+      "id": 412,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        4,
+        4,
+        4
+      ]
+    },
+    "113": {
+      "id": 113,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 600,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "213": {
+      "id": 213,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 3125,
+      "subAttributeType2": "Liquid_AbsorbRate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "MAXHP_Multi",
+      "subAttributeBaseValue3": 400,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "313": {
+      "id": 313,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue1": 750,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 500,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "413": {
+      "id": 413,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "ATK_CriticalDamage",
+      "subAttributeBaseValue2": 3750,
+      "subAttributeType3": "Liquid_AbsorbRate",
+      "subAttributeBaseValue3": 1000,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "114": {
+      "id": 114,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeScaleId": [
+        1
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "214": {
+      "id": 214,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 166,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 3528,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "314": {
+      "id": 314,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 166,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 353,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "414": {
+      "id": 414,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeScaleId": [
+        1
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "115": {
+      "id": 115,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeScaleId": [
+        1
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "215": {
+      "id": 215,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 166,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 3528,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "315": {
+      "id": 315,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 166,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 353,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "415": {
+      "id": 415,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeScaleId": [
+        1
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1,
+      "subAttributeRefineId": [
+        5
+      ]
+    },
+    "116": {
+      "id": 116,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 132,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 2646,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeType2": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalChance",
+      "subAttributeBaseValue3": 750,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "216": {
+      "id": 216,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "MAXHP_Add",
+      "mainAttributeValue2": 882,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeType2": "ATK_CriticalChance",
+      "subAttributeBaseValue2": 750,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 1250,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "316": {
+      "id": 316,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 165,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 88,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1250,
+      "subAttributeType2": "ATK_Multi",
+      "subAttributeBaseValue2": 600,
+      "subAttributeType3": "ATK_Damage_Add_Rate",
+      "subAttributeBaseValue3": 300,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "416": {
+      "id": 416,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 66,
+      "mainAttributeType2": "ATK_Add",
+      "mainAttributeValue2": 264,
+      "mainAttributeScaleId": [
+        1,
+        2
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2500,
+      "subAttributeType2": "MAXHP_Multi",
+      "subAttributeBaseValue2": 1200,
+      "subAttributeType3": "ATK_CriticalDamage",
+      "subAttributeBaseValue3": 2500,
+      "subAttributeRefineId": [
+        5,
+        5,
+        5
+      ]
+    },
+    "11101": {
+      "id": 11101,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12101": {
+      "id": 12101,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13101": {
+      "id": 13101,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14101": {
+      "id": 14101,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11201": {
+      "id": 11201,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12201": {
+      "id": 12201,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13201": {
+      "id": 13201,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14201": {
+      "id": 14201,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11301": {
+      "id": 11301,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12301": {
+      "id": 12301,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13301": {
+      "id": 13301,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14301": {
+      "id": 14301,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11401": {
+      "id": 11401,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12401": {
+      "id": 12401,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13401": {
+      "id": 13401,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14401": {
+      "id": 14401,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11501": {
+      "id": 11501,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12501": {
+      "id": 12501,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13501": {
+      "id": 13501,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14501": {
+      "id": 14501,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11102": {
+      "id": 11102,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12102": {
+      "id": 12102,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13102": {
+      "id": 13102,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14102": {
+      "id": 14102,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11202": {
+      "id": 11202,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12202": {
+      "id": 12202,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13202": {
+      "id": 13202,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14202": {
+      "id": 14202,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 540,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11302": {
+      "id": 11302,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12302": {
+      "id": 12302,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13302": {
+      "id": 13302,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14302": {
+      "id": 14302,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 720,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11402": {
+      "id": 11402,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12402": {
+      "id": 12402,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13402": {
+      "id": 13402,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14402": {
+      "id": 14402,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 960,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11502": {
+      "id": 11502,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12502": {
+      "id": 12502,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13502": {
+      "id": 13502,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14502": {
+      "id": 14502,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11103": {
+      "id": 11103,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12103": {
+      "id": 12103,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13103": {
+      "id": 13103,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14103": {
+      "id": 14103,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11203": {
+      "id": 11203,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12203": {
+      "id": 12203,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13203": {
+      "id": 13203,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14203": {
+      "id": 14203,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11303": {
+      "id": 11303,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12303": {
+      "id": 12303,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13303": {
+      "id": 13303,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14303": {
+      "id": 14303,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11403": {
+      "id": 11403,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12403": {
+      "id": 12403,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13403": {
+      "id": 13403,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14403": {
+      "id": 14403,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11503": {
+      "id": 11503,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12503": {
+      "id": 12503,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13503": {
+      "id": 13503,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14503": {
+      "id": 14503,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11104": {
+      "id": 11104,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12104": {
+      "id": 12104,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13104": {
+      "id": 13104,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14104": {
+      "id": 14104,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11204": {
+      "id": 11204,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12204": {
+      "id": 12204,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13204": {
+      "id": 13204,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14204": {
+      "id": 14204,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11304": {
+      "id": 11304,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12304": {
+      "id": 12304,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13304": {
+      "id": 13304,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14304": {
+      "id": 14304,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11404": {
+      "id": 11404,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12404": {
+      "id": 12404,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13404": {
+      "id": 13404,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14404": {
+      "id": 14404,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11504": {
+      "id": 11504,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12504": {
+      "id": 12504,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13504": {
+      "id": 13504,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14504": {
+      "id": 14504,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11105": {
+      "id": 11105,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12105": {
+      "id": 12105,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13105": {
+      "id": 13105,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14105": {
+      "id": 14105,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 240,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11205": {
+      "id": 11205,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12205": {
+      "id": 12205,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13205": {
+      "id": 13205,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14205": {
+      "id": 14205,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11305": {
+      "id": 11305,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12305": {
+      "id": 12305,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13305": {
+      "id": 13305,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14305": {
+      "id": 14305,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 480,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11405": {
+      "id": 11405,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12405": {
+      "id": 12405,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13405": {
+      "id": 13405,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14405": {
+      "id": 14405,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 640,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11505": {
+      "id": 11505,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12505": {
+      "id": 12505,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13505": {
+      "id": 13505,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14505": {
+      "id": 14505,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11106": {
+      "id": 11106,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12106": {
+      "id": 12106,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13106": {
+      "id": 13106,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14106": {
+      "id": 14106,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11206": {
+      "id": 11206,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12206": {
+      "id": 12206,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13206": {
+      "id": 13206,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14206": {
+      "id": 14206,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 540,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11306": {
+      "id": 11306,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12306": {
+      "id": 12306,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13306": {
+      "id": 13306,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14306": {
+      "id": 14306,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 720,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11406": {
+      "id": 11406,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12406": {
+      "id": 12406,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13406": {
+      "id": 13406,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14406": {
+      "id": 14406,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 960,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11506": {
+      "id": 11506,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12506": {
+      "id": 12506,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13506": {
+      "id": 13506,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14506": {
+      "id": 14506,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11107": {
+      "id": 11107,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12107": {
+      "id": 12107,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13107": {
+      "id": 13107,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14107": {
+      "id": 14107,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 720,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11207": {
+      "id": 11207,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12207": {
+      "id": 12207,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13207": {
+      "id": 13207,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14207": {
+      "id": 14207,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 1080,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11307": {
+      "id": 11307,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12307": {
+      "id": 12307,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13307": {
+      "id": 13307,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14307": {
+      "id": 14307,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 1440,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11407": {
+      "id": 11407,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12407": {
+      "id": 12407,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13407": {
+      "id": 13407,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14407": {
+      "id": 14407,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 1920,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11507": {
+      "id": 11507,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12507": {
+      "id": 12507,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13507": {
+      "id": 13507,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14507": {
+      "id": 14507,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 2400,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11108": {
+      "id": 11108,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12108": {
+      "id": 12108,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13108": {
+      "id": 13108,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14108": {
+      "id": 14108,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 720,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11208": {
+      "id": 11208,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12208": {
+      "id": 12208,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13208": {
+      "id": 13208,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14208": {
+      "id": 14208,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 1080,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11308": {
+      "id": 11308,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12308": {
+      "id": 12308,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13308": {
+      "id": 13308,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14308": {
+      "id": 14308,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 1440,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11408": {
+      "id": 11408,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12408": {
+      "id": 12408,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13408": {
+      "id": 13408,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14408": {
+      "id": 14408,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 1920,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11508": {
+      "id": 11508,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12508": {
+      "id": 12508,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13508": {
+      "id": 13508,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14508": {
+      "id": 14508,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 2400,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11109": {
+      "id": 11109,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12109": {
+      "id": 12109,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13109": {
+      "id": 13109,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14109": {
+      "id": 14109,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11209": {
+      "id": 11209,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12209": {
+      "id": 12209,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13209": {
+      "id": 13209,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14209": {
+      "id": 14209,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11309": {
+      "id": 11309,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12309": {
+      "id": 12309,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13309": {
+      "id": 13309,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14309": {
+      "id": 14309,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11409": {
+      "id": 11409,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12409": {
+      "id": 12409,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13409": {
+      "id": 13409,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14409": {
+      "id": 14409,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11509": {
+      "id": 11509,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12509": {
+      "id": 12509,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13509": {
+      "id": 13509,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14509": {
+      "id": 14509,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11110": {
+      "id": 11110,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12110": {
+      "id": 12110,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13110": {
+      "id": 13110,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14110": {
+      "id": 14110,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11210": {
+      "id": 11210,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12210": {
+      "id": 12210,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13210": {
+      "id": 13210,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14210": {
+      "id": 14210,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11310": {
+      "id": 11310,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12310": {
+      "id": 12310,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13310": {
+      "id": 13310,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14310": {
+      "id": 14310,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11410": {
+      "id": 11410,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12410": {
+      "id": 12410,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13410": {
+      "id": 13410,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14410": {
+      "id": 14410,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11510": {
+      "id": 11510,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12510": {
+      "id": 12510,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13510": {
+      "id": 13510,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14510": {
+      "id": 14510,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11111": {
+      "id": 11111,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12111": {
+      "id": 12111,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13111": {
+      "id": 13111,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14111": {
+      "id": 14111,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11211": {
+      "id": 11211,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12211": {
+      "id": 12211,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13211": {
+      "id": 13211,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14211": {
+      "id": 14211,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11311": {
+      "id": 11311,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12311": {
+      "id": 12311,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13311": {
+      "id": 13311,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14311": {
+      "id": 14311,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11411": {
+      "id": 11411,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12411": {
+      "id": 12411,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13411": {
+      "id": 13411,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14411": {
+      "id": 14411,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11511": {
+      "id": 11511,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12511": {
+      "id": 12511,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13511": {
+      "id": 13511,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14511": {
+      "id": 14511,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11112": {
+      "id": 11112,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12112": {
+      "id": 12112,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13112": {
+      "id": 13112,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14112": {
+      "id": 14112,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11212": {
+      "id": 11212,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12212": {
+      "id": 12212,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13212": {
+      "id": 13212,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14212": {
+      "id": 14212,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11312": {
+      "id": 11312,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12312": {
+      "id": 12312,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13312": {
+      "id": 13312,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14312": {
+      "id": 14312,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11412": {
+      "id": 11412,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12412": {
+      "id": 12412,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13412": {
+      "id": 13412,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14412": {
+      "id": 14412,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11512": {
+      "id": 11512,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12512": {
+      "id": 12512,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13512": {
+      "id": 13512,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14512": {
+      "id": 14512,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11113": {
+      "id": 11113,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12113": {
+      "id": 12113,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13113": {
+      "id": 13113,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14113": {
+      "id": 14113,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 360,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11213": {
+      "id": 11213,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12213": {
+      "id": 12213,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13213": {
+      "id": 13213,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14213": {
+      "id": 14213,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 540,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11313": {
+      "id": 11313,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12313": {
+      "id": 12313,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13313": {
+      "id": 13313,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14313": {
+      "id": 14313,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 720,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11413": {
+      "id": 11413,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12413": {
+      "id": 12413,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13413": {
+      "id": 13413,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14413": {
+      "id": 14413,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 960,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11513": {
+      "id": 11513,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12513": {
+      "id": 12513,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13513": {
+      "id": 13513,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14513": {
+      "id": 14513,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11114": {
+      "id": 11114,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12114": {
+      "id": 12114,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13114": {
+      "id": 13114,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14114": {
+      "id": 14114,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11214": {
+      "id": 11214,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12214": {
+      "id": 12214,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13214": {
+      "id": 13214,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14214": {
+      "id": 14214,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11314": {
+      "id": 11314,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12314": {
+      "id": 12314,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13314": {
+      "id": 13314,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14314": {
+      "id": 14314,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11414": {
+      "id": 11414,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12414": {
+      "id": 12414,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13414": {
+      "id": 13414,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14414": {
+      "id": 14414,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11514": {
+      "id": 11514,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12514": {
+      "id": 12514,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13514": {
+      "id": 13514,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14514": {
+      "id": 14514,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11115": {
+      "id": 11115,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12115": {
+      "id": 12115,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13115": {
+      "id": 13115,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14115": {
+      "id": 14115,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11215": {
+      "id": 11215,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12215": {
+      "id": 12215,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13215": {
+      "id": 13215,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14215": {
+      "id": 14215,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11315": {
+      "id": 11315,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12315": {
+      "id": 12315,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13315": {
+      "id": 13315,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14315": {
+      "id": 14315,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11415": {
+      "id": 11415,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12415": {
+      "id": 12415,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13415": {
+      "id": 13415,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14415": {
+      "id": 14415,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11515": {
+      "id": 11515,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12515": {
+      "id": 12515,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13515": {
+      "id": 13515,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14515": {
+      "id": 14515,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11116": {
+      "id": 11116,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 48,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12116": {
+      "id": 12116,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13116": {
+      "id": 13116,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14116": {
+      "id": 14116,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 300,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11216": {
+      "id": 11216,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 73,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12216": {
+      "id": 12216,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 675,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13216": {
+      "id": 13216,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1012,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14216": {
+      "id": 14216,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 450,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11316": {
+      "id": 11316,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 97,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12316": {
+      "id": 12316,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 900,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13316": {
+      "id": 13316,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1350,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14316": {
+      "id": 14316,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 600,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11416": {
+      "id": 11416,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 130,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12416": {
+      "id": 12416,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13416": {
+      "id": 13416,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 1800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14416": {
+      "id": 14416,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "11516": {
+      "id": 11516,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "12516": {
+      "id": 12516,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "13516": {
+      "id": 13516,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "14516": {
+      "id": 14516,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1101": {
+      "id": 1101,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1201": {
+      "id": 1201,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1301": {
+      "id": 1301,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1401": {
+      "id": 1401,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1102": {
+      "id": 1102,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1202": {
+      "id": 1202,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1302": {
+      "id": 1302,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1402": {
+      "id": 1402,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalChance",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1103": {
+      "id": 1103,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1203": {
+      "id": 1203,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1303": {
+      "id": 1303,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1403": {
+      "id": 1403,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1104": {
+      "id": 1104,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1204": {
+      "id": 1204,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1304": {
+      "id": 1304,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1404": {
+      "id": 1404,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1105": {
+      "id": 1105,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1205": {
+      "id": 1205,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1305": {
+      "id": 1305,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1405": {
+      "id": 1405,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Heal_Add_Rate",
+      "subAttributeBaseValue1": 800,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1106": {
+      "id": 1106,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1206": {
+      "id": 1206,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1306": {
+      "id": 1306,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1406": {
+      "id": 1406,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1107": {
+      "id": 1107,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1207": {
+      "id": 1207,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1307": {
+      "id": 1307,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1407": {
+      "id": 1407,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 2400,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1108": {
+      "id": 1108,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1208": {
+      "id": 1208,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1308": {
+      "id": 1308,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1408": {
+      "id": 1408,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Abn_CriticalDamage",
+      "subAttributeBaseValue1": 2400,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1109": {
+      "id": 1109,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1209": {
+      "id": 1209,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1309": {
+      "id": 1309,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1409": {
+      "id": 1409,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1110": {
+      "id": 1110,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1210": {
+      "id": 1210,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1310": {
+      "id": 1310,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_NonBreakDamage",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1410": {
+      "id": 1410,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1111": {
+      "id": 1111,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1211": {
+      "id": 1211,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1311": {
+      "id": 1311,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1411": {
+      "id": 1411,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalDamage",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1112": {
+      "id": 1112,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1212": {
+      "id": 1212,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1312": {
+      "id": 1312,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1412": {
+      "id": 1412,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1113": {
+      "id": 1113,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1213": {
+      "id": 1213,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1313": {
+      "id": 1313,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_FireDamage_Add_Rate",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1413": {
+      "id": 1413,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_CriticalChance",
+      "subAttributeBaseValue1": 1200,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1114": {
+      "id": 1114,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1214": {
+      "id": 1214,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1314": {
+      "id": 1314,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1414": {
+      "id": 1414,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "MAXHP_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1115": {
+      "id": 1115,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1215": {
+      "id": 1215,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "DEF_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1315": {
+      "id": 1315,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1415": {
+      "id": 1415,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_SilverDamage_Add_Rate",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1116": {
+      "id": 1116,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Add",
+      "subAttributeBaseValue1": 162,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1216": {
+      "id": 1216,
+      "mainAttributeType1": "ATK_Add",
+      "mainAttributeValue1": 3255,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1500,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1316": {
+      "id": 1316,
+      "mainAttributeType1": "MAXHP_Add",
+      "mainAttributeValue1": 17640,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "Liquid_AbsorbRate",
+      "subAttributeBaseValue1": 2250,
+      "subAttributeRefineId": [
+        12010
+      ]
+    },
+    "1416": {
+      "id": 1416,
+      "mainAttributeType1": "DEF_Add",
+      "mainAttributeValue1": 2480,
+      "mainAttributeScaleId": [
+        10101
+      ],
+      "subAttributeType1": "ATK_Multi",
+      "subAttributeBaseValue1": 1000,
+      "subAttributeRefineId": [
+        12010
+      ]
+    }
+  }
+}

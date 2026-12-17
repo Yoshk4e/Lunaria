@@ -1,0 +1,820 @@
+{
+  "P_TmpTalentTable": {
+    "1": {
+      "id": 1,
+      "dataId": 1001,
+      "nodeId": 1,
+      "level": 1
+    },
+    "2": {
+      "id": 2,
+      "dataId": 1001,
+      "nodeId": 2,
+      "level": 1
+    },
+    "3": {
+      "id": 3,
+      "dataId": 1001,
+      "nodeId": 3,
+      "level": 1
+    },
+    "4": {
+      "id": 4,
+      "dataId": 1001,
+      "nodeId": 4,
+      "level": 1
+    },
+    "5": {
+      "id": 5,
+      "dataId": 1001,
+      "nodeId": 5,
+      "level": 1
+    },
+    "6": {
+      "id": 6,
+      "dataId": 1001,
+      "nodeId": 6,
+      "level": 1
+    },
+    "7": {
+      "id": 7,
+      "dataId": 1001,
+      "nodeId": 7,
+      "level": 1
+    },
+    "8": {
+      "id": 8,
+      "dataId": 1001,
+      "nodeId": 8,
+      "level": 1
+    },
+    "9": {
+      "id": 9,
+      "dataId": 1001,
+      "nodeId": 9,
+      "level": 1
+    },
+    "10": {
+      "id": 10,
+      "dataId": 1001,
+      "nodeId": 10,
+      "level": 1
+    },
+    "11": {
+      "id": 11,
+      "dataId": 1001,
+      "nodeId": 11,
+      "level": 1
+    },
+    "12": {
+      "id": 12,
+      "dataId": 1001,
+      "nodeId": 12,
+      "level": 1
+    },
+    "13": {
+      "id": 13,
+      "dataId": 1001,
+      "nodeId": 13,
+      "level": 1
+    },
+    "14": {
+      "id": 14,
+      "dataId": 1001,
+      "nodeId": 14,
+      "level": 1
+    },
+    "15": {
+      "id": 15,
+      "dataId": 1001,
+      "nodeId": 15,
+      "level": 1
+    },
+    "16": {
+      "id": 16,
+      "dataId": 1001,
+      "nodeId": 16,
+      "level": 1
+    },
+    "17": {
+      "id": 17,
+      "dataId": 1001,
+      "nodeId": 17,
+      "level": 1
+    },
+    "18": {
+      "id": 18,
+      "dataId": 1020,
+      "nodeId": 1,
+      "level": 1
+    },
+    "19": {
+      "id": 19,
+      "dataId": 1020,
+      "nodeId": 2,
+      "level": 1
+    },
+    "20": {
+      "id": 20,
+      "dataId": 1020,
+      "nodeId": 3,
+      "level": 1
+    },
+    "21": {
+      "id": 21,
+      "dataId": 1020,
+      "nodeId": 4,
+      "level": 1
+    },
+    "22": {
+      "id": 22,
+      "dataId": 1020,
+      "nodeId": 5,
+      "level": 0
+    },
+    "23": {
+      "id": 23,
+      "dataId": 1020,
+      "nodeId": 6,
+      "level": 1
+    },
+    "24": {
+      "id": 24,
+      "dataId": 1020,
+      "nodeId": 7,
+      "level": 1
+    },
+    "25": {
+      "id": 25,
+      "dataId": 1020,
+      "nodeId": 8,
+      "level": 1
+    },
+    "26": {
+      "id": 26,
+      "dataId": 1020,
+      "nodeId": 9,
+      "level": 0
+    },
+    "27": {
+      "id": 27,
+      "dataId": 1020,
+      "nodeId": 10,
+      "level": 0
+    },
+    "28": {
+      "id": 28,
+      "dataId": 1020,
+      "nodeId": 11,
+      "level": 0
+    },
+    "29": {
+      "id": 29,
+      "dataId": 1020,
+      "nodeId": 12,
+      "level": 0
+    },
+    "30": {
+      "id": 30,
+      "dataId": 1020,
+      "nodeId": 13,
+      "level": 0
+    },
+    "31": {
+      "id": 31,
+      "dataId": 1020,
+      "nodeId": 14,
+      "level": 0
+    },
+    "32": {
+      "id": 32,
+      "dataId": 1020,
+      "nodeId": 15,
+      "level": 0
+    },
+    "33": {
+      "id": 33,
+      "dataId": 1020,
+      "nodeId": 16,
+      "level": 0
+    },
+    "34": {
+      "id": 34,
+      "dataId": 1020,
+      "nodeId": 17,
+      "level": 0
+    },
+    "35": {
+      "id": 35,
+      "dataId": 1030,
+      "nodeId": 1,
+      "level": 2
+    },
+    "36": {
+      "id": 36,
+      "dataId": 1030,
+      "nodeId": 2,
+      "level": 2
+    },
+    "37": {
+      "id": 37,
+      "dataId": 1030,
+      "nodeId": 3,
+      "level": 2
+    },
+    "38": {
+      "id": 38,
+      "dataId": 1030,
+      "nodeId": 4,
+      "level": 2
+    },
+    "39": {
+      "id": 39,
+      "dataId": 1030,
+      "nodeId": 5,
+      "level": 0
+    },
+    "40": {
+      "id": 40,
+      "dataId": 1030,
+      "nodeId": 6,
+      "level": 1
+    },
+    "41": {
+      "id": 41,
+      "dataId": 1030,
+      "nodeId": 7,
+      "level": 1
+    },
+    "42": {
+      "id": 42,
+      "dataId": 1030,
+      "nodeId": 8,
+      "level": 1
+    },
+    "43": {
+      "id": 43,
+      "dataId": 1030,
+      "nodeId": 9,
+      "level": 1
+    },
+    "44": {
+      "id": 44,
+      "dataId": 1030,
+      "nodeId": 10,
+      "level": 1
+    },
+    "45": {
+      "id": 45,
+      "dataId": 1030,
+      "nodeId": 11,
+      "level": 0
+    },
+    "46": {
+      "id": 46,
+      "dataId": 1030,
+      "nodeId": 12,
+      "level": 0
+    },
+    "47": {
+      "id": 47,
+      "dataId": 1030,
+      "nodeId": 13,
+      "level": 0
+    },
+    "48": {
+      "id": 48,
+      "dataId": 1030,
+      "nodeId": 14,
+      "level": 0
+    },
+    "49": {
+      "id": 49,
+      "dataId": 1030,
+      "nodeId": 15,
+      "level": 0
+    },
+    "50": {
+      "id": 50,
+      "dataId": 1030,
+      "nodeId": 16,
+      "level": 0
+    },
+    "51": {
+      "id": 51,
+      "dataId": 1030,
+      "nodeId": 17,
+      "level": 0
+    },
+    "52": {
+      "id": 52,
+      "dataId": 1040,
+      "nodeId": 1,
+      "level": 3
+    },
+    "53": {
+      "id": 53,
+      "dataId": 1040,
+      "nodeId": 2,
+      "level": 3
+    },
+    "54": {
+      "id": 54,
+      "dataId": 1040,
+      "nodeId": 3,
+      "level": 3
+    },
+    "55": {
+      "id": 55,
+      "dataId": 1040,
+      "nodeId": 4,
+      "level": 3
+    },
+    "56": {
+      "id": 56,
+      "dataId": 1040,
+      "nodeId": 5,
+      "level": 1
+    },
+    "57": {
+      "id": 57,
+      "dataId": 1040,
+      "nodeId": 6,
+      "level": 1
+    },
+    "58": {
+      "id": 58,
+      "dataId": 1040,
+      "nodeId": 7,
+      "level": 1
+    },
+    "59": {
+      "id": 59,
+      "dataId": 1040,
+      "nodeId": 8,
+      "level": 1
+    },
+    "60": {
+      "id": 60,
+      "dataId": 1040,
+      "nodeId": 9,
+      "level": 1
+    },
+    "61": {
+      "id": 61,
+      "dataId": 1040,
+      "nodeId": 10,
+      "level": 1
+    },
+    "62": {
+      "id": 62,
+      "dataId": 1040,
+      "nodeId": 11,
+      "level": 1
+    },
+    "63": {
+      "id": 63,
+      "dataId": 1040,
+      "nodeId": 12,
+      "level": 0
+    },
+    "64": {
+      "id": 64,
+      "dataId": 1040,
+      "nodeId": 13,
+      "level": 0
+    },
+    "65": {
+      "id": 65,
+      "dataId": 1040,
+      "nodeId": 14,
+      "level": 0
+    },
+    "66": {
+      "id": 66,
+      "dataId": 1040,
+      "nodeId": 15,
+      "level": 0
+    },
+    "67": {
+      "id": 67,
+      "dataId": 1040,
+      "nodeId": 16,
+      "level": 0
+    },
+    "68": {
+      "id": 68,
+      "dataId": 1040,
+      "nodeId": 17,
+      "level": 0
+    },
+    "69": {
+      "id": 69,
+      "dataId": 1050,
+      "nodeId": 1,
+      "level": 5
+    },
+    "70": {
+      "id": 70,
+      "dataId": 1050,
+      "nodeId": 2,
+      "level": 5
+    },
+    "71": {
+      "id": 71,
+      "dataId": 1050,
+      "nodeId": 3,
+      "level": 5
+    },
+    "72": {
+      "id": 72,
+      "dataId": 1050,
+      "nodeId": 4,
+      "level": 5
+    },
+    "73": {
+      "id": 73,
+      "dataId": 1050,
+      "nodeId": 5,
+      "level": 1
+    },
+    "74": {
+      "id": 74,
+      "dataId": 1050,
+      "nodeId": 6,
+      "level": 1
+    },
+    "75": {
+      "id": 75,
+      "dataId": 1050,
+      "nodeId": 7,
+      "level": 1
+    },
+    "76": {
+      "id": 76,
+      "dataId": 1050,
+      "nodeId": 8,
+      "level": 1
+    },
+    "77": {
+      "id": 77,
+      "dataId": 1050,
+      "nodeId": 9,
+      "level": 1
+    },
+    "78": {
+      "id": 78,
+      "dataId": 1050,
+      "nodeId": 10,
+      "level": 1
+    },
+    "79": {
+      "id": 79,
+      "dataId": 1050,
+      "nodeId": 11,
+      "level": 1
+    },
+    "80": {
+      "id": 80,
+      "dataId": 1050,
+      "nodeId": 12,
+      "level": 1
+    },
+    "81": {
+      "id": 81,
+      "dataId": 1050,
+      "nodeId": 13,
+      "level": 0
+    },
+    "82": {
+      "id": 82,
+      "dataId": 1050,
+      "nodeId": 14,
+      "level": 0
+    },
+    "83": {
+      "id": 83,
+      "dataId": 1050,
+      "nodeId": 15,
+      "level": 0
+    },
+    "84": {
+      "id": 84,
+      "dataId": 1050,
+      "nodeId": 16,
+      "level": 0
+    },
+    "85": {
+      "id": 85,
+      "dataId": 1050,
+      "nodeId": 17,
+      "level": 0
+    },
+    "86": {
+      "id": 86,
+      "dataId": 1060,
+      "nodeId": 1,
+      "level": 7
+    },
+    "87": {
+      "id": 87,
+      "dataId": 1060,
+      "nodeId": 2,
+      "level": 7
+    },
+    "88": {
+      "id": 88,
+      "dataId": 1060,
+      "nodeId": 3,
+      "level": 7
+    },
+    "89": {
+      "id": 89,
+      "dataId": 1060,
+      "nodeId": 4,
+      "level": 7
+    },
+    "90": {
+      "id": 90,
+      "dataId": 1060,
+      "nodeId": 5,
+      "level": 1
+    },
+    "91": {
+      "id": 91,
+      "dataId": 1060,
+      "nodeId": 6,
+      "level": 1
+    },
+    "92": {
+      "id": 92,
+      "dataId": 1060,
+      "nodeId": 7,
+      "level": 1
+    },
+    "93": {
+      "id": 93,
+      "dataId": 1060,
+      "nodeId": 8,
+      "level": 1
+    },
+    "94": {
+      "id": 94,
+      "dataId": 1060,
+      "nodeId": 9,
+      "level": 1
+    },
+    "95": {
+      "id": 95,
+      "dataId": 1060,
+      "nodeId": 10,
+      "level": 1
+    },
+    "96": {
+      "id": 96,
+      "dataId": 1060,
+      "nodeId": 11,
+      "level": 1
+    },
+    "97": {
+      "id": 97,
+      "dataId": 1060,
+      "nodeId": 12,
+      "level": 1
+    },
+    "98": {
+      "id": 98,
+      "dataId": 1060,
+      "nodeId": 13,
+      "level": 1
+    },
+    "99": {
+      "id": 99,
+      "dataId": 1060,
+      "nodeId": 14,
+      "level": 1
+    },
+    "100": {
+      "id": 100,
+      "dataId": 1060,
+      "nodeId": 15,
+      "level": 0
+    },
+    "101": {
+      "id": 101,
+      "dataId": 1060,
+      "nodeId": 16,
+      "level": 0
+    },
+    "102": {
+      "id": 102,
+      "dataId": 1060,
+      "nodeId": 17,
+      "level": 0
+    },
+    "103": {
+      "id": 103,
+      "dataId": 1070,
+      "nodeId": 1,
+      "level": 8
+    },
+    "104": {
+      "id": 104,
+      "dataId": 1070,
+      "nodeId": 2,
+      "level": 8
+    },
+    "105": {
+      "id": 105,
+      "dataId": 1070,
+      "nodeId": 3,
+      "level": 8
+    },
+    "106": {
+      "id": 106,
+      "dataId": 1070,
+      "nodeId": 4,
+      "level": 8
+    },
+    "107": {
+      "id": 107,
+      "dataId": 1070,
+      "nodeId": 5,
+      "level": 1
+    },
+    "108": {
+      "id": 108,
+      "dataId": 1070,
+      "nodeId": 6,
+      "level": 1
+    },
+    "109": {
+      "id": 109,
+      "dataId": 1070,
+      "nodeId": 7,
+      "level": 1
+    },
+    "110": {
+      "id": 110,
+      "dataId": 1070,
+      "nodeId": 8,
+      "level": 1
+    },
+    "111": {
+      "id": 111,
+      "dataId": 1070,
+      "nodeId": 9,
+      "level": 1
+    },
+    "112": {
+      "id": 112,
+      "dataId": 1070,
+      "nodeId": 10,
+      "level": 1
+    },
+    "113": {
+      "id": 113,
+      "dataId": 1070,
+      "nodeId": 11,
+      "level": 1
+    },
+    "114": {
+      "id": 114,
+      "dataId": 1070,
+      "nodeId": 12,
+      "level": 1
+    },
+    "115": {
+      "id": 115,
+      "dataId": 1070,
+      "nodeId": 13,
+      "level": 1
+    },
+    "116": {
+      "id": 116,
+      "dataId": 1070,
+      "nodeId": 14,
+      "level": 1
+    },
+    "117": {
+      "id": 117,
+      "dataId": 1070,
+      "nodeId": 15,
+      "level": 1
+    },
+    "118": {
+      "id": 118,
+      "dataId": 1070,
+      "nodeId": 16,
+      "level": 0
+    },
+    "119": {
+      "id": 119,
+      "dataId": 1070,
+      "nodeId": 17,
+      "level": 0
+    },
+    "120": {
+      "id": 120,
+      "dataId": 1080,
+      "nodeId": 1,
+      "level": 9
+    },
+    "121": {
+      "id": 121,
+      "dataId": 1080,
+      "nodeId": 2,
+      "level": 9
+    },
+    "122": {
+      "id": 122,
+      "dataId": 1080,
+      "nodeId": 3,
+      "level": 9
+    },
+    "123": {
+      "id": 123,
+      "dataId": 1080,
+      "nodeId": 4,
+      "level": 9
+    },
+    "124": {
+      "id": 124,
+      "dataId": 1080,
+      "nodeId": 5,
+      "level": 1
+    },
+    "125": {
+      "id": 125,
+      "dataId": 1080,
+      "nodeId": 6,
+      "level": 1
+    },
+    "126": {
+      "id": 126,
+      "dataId": 1080,
+      "nodeId": 7,
+      "level": 1
+    },
+    "127": {
+      "id": 127,
+      "dataId": 1080,
+      "nodeId": 8,
+      "level": 1
+    },
+    "128": {
+      "id": 128,
+      "dataId": 1080,
+      "nodeId": 9,
+      "level": 1
+    },
+    "129": {
+      "id": 129,
+      "dataId": 1080,
+      "nodeId": 10,
+      "level": 1
+    },
+    "130": {
+      "id": 130,
+      "dataId": 1080,
+      "nodeId": 11,
+      "level": 1
+    },
+    "131": {
+      "id": 131,
+      "dataId": 1080,
+      "nodeId": 12,
+      "level": 1
+    },
+    "132": {
+      "id": 132,
+      "dataId": 1080,
+      "nodeId": 13,
+      "level": 1
+    },
+    "133": {
+      "id": 133,
+      "dataId": 1080,
+      "nodeId": 14,
+      "level": 1
+    },
+    "134": {
+      "id": 134,
+      "dataId": 1080,
+      "nodeId": 15,
+      "level": 1
+    },
+    "135": {
+      "id": 135,
+      "dataId": 1080,
+      "nodeId": 16,
+      "level": 1
+    },
+    "136": {
+      "id": 136,
+      "dataId": 1080,
+      "nodeId": 17,
+      "level": 1
+    }
+  }
+}

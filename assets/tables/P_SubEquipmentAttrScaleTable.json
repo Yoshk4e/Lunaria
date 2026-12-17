@@ -1,0 +1,529 @@
+{
+  "P_SubEquipmentAttrScaleTable": {
+    "1": {
+      "id": 1,
+      "scaleId": 1,
+      "rare": 1,
+      "equipmentLevel": 20,
+      "attributeScale": 660
+    },
+    "2": {
+      "id": 2,
+      "scaleId": 1,
+      "rare": 1,
+      "equipmentLevel": 40,
+      "attributeScale": 1185
+    },
+    "3": {
+      "id": 3,
+      "scaleId": 1,
+      "rare": 1,
+      "equipmentLevel": 60,
+      "attributeScale": 1842
+    },
+    "4": {
+      "id": 4,
+      "scaleId": 1,
+      "rare": 1,
+      "equipmentLevel": 70,
+      "attributeScale": 2171
+    },
+    "5": {
+      "id": 5,
+      "scaleId": 1,
+      "rare": 1,
+      "equipmentLevel": 80,
+      "attributeScale": 2500
+    },
+    "6": {
+      "id": 6,
+      "scaleId": 1,
+      "rare": 2,
+      "equipmentLevel": 20,
+      "attributeScale": 924
+    },
+    "7": {
+      "id": 7,
+      "scaleId": 1,
+      "rare": 2,
+      "equipmentLevel": 40,
+      "attributeScale": 1659
+    },
+    "8": {
+      "id": 8,
+      "scaleId": 1,
+      "rare": 2,
+      "equipmentLevel": 60,
+      "attributeScale": 2579
+    },
+    "9": {
+      "id": 9,
+      "scaleId": 1,
+      "rare": 2,
+      "equipmentLevel": 70,
+      "attributeScale": 3040
+    },
+    "10": {
+      "id": 10,
+      "scaleId": 1,
+      "rare": 2,
+      "equipmentLevel": 80,
+      "attributeScale": 3500
+    },
+    "11": {
+      "id": 11,
+      "scaleId": 1,
+      "rare": 3,
+      "equipmentLevel": 20,
+      "attributeScale": 1293
+    },
+    "12": {
+      "id": 12,
+      "scaleId": 1,
+      "rare": 3,
+      "equipmentLevel": 40,
+      "attributeScale": 2323
+    },
+    "13": {
+      "id": 13,
+      "scaleId": 1,
+      "rare": 3,
+      "equipmentLevel": 60,
+      "attributeScale": 3611
+    },
+    "14": {
+      "id": 14,
+      "scaleId": 1,
+      "rare": 3,
+      "equipmentLevel": 70,
+      "attributeScale": 4256
+    },
+    "15": {
+      "id": 15,
+      "scaleId": 1,
+      "rare": 3,
+      "equipmentLevel": 80,
+      "attributeScale": 4900
+    },
+    "16": {
+      "id": 16,
+      "scaleId": 1,
+      "rare": 4,
+      "equipmentLevel": 20,
+      "attributeScale": 1848
+    },
+    "17": {
+      "id": 17,
+      "scaleId": 1,
+      "rare": 4,
+      "equipmentLevel": 40,
+      "attributeScale": 3318
+    },
+    "18": {
+      "id": 18,
+      "scaleId": 1,
+      "rare": 4,
+      "equipmentLevel": 60,
+      "attributeScale": 5158
+    },
+    "19": {
+      "id": 19,
+      "scaleId": 1,
+      "rare": 4,
+      "equipmentLevel": 70,
+      "attributeScale": 6080
+    },
+    "20": {
+      "id": 20,
+      "scaleId": 1,
+      "rare": 4,
+      "equipmentLevel": 80,
+      "attributeScale": 7000
+    },
+    "21": {
+      "id": 21,
+      "scaleId": 1,
+      "rare": 5,
+      "equipmentLevel": 20,
+      "attributeScale": 2639
+    },
+    "22": {
+      "id": 22,
+      "scaleId": 1,
+      "rare": 5,
+      "equipmentLevel": 40,
+      "attributeScale": 4740
+    },
+    "23": {
+      "id": 23,
+      "scaleId": 1,
+      "rare": 5,
+      "equipmentLevel": 60,
+      "attributeScale": 7369
+    },
+    "24": {
+      "id": 24,
+      "scaleId": 1,
+      "rare": 5,
+      "equipmentLevel": 70,
+      "attributeScale": 8686
+    },
+    "25": {
+      "id": 25,
+      "scaleId": 1,
+      "rare": 5,
+      "equipmentLevel": 80,
+      "attributeScale": 10000
+    },
+    "26": {
+      "id": 26,
+      "scaleId": 2,
+      "rare": 1,
+      "equipmentLevel": 20,
+      "attributeScale": 720
+    },
+    "27": {
+      "id": 27,
+      "scaleId": 2,
+      "rare": 1,
+      "equipmentLevel": 40,
+      "attributeScale": 1067
+    },
+    "28": {
+      "id": 28,
+      "scaleId": 2,
+      "rare": 1,
+      "equipmentLevel": 60,
+      "attributeScale": 1842
+    },
+    "29": {
+      "id": 29,
+      "scaleId": 2,
+      "rare": 1,
+      "equipmentLevel": 70,
+      "attributeScale": 2171
+    },
+    "30": {
+      "id": 30,
+      "scaleId": 2,
+      "rare": 1,
+      "equipmentLevel": 80,
+      "attributeScale": 2500
+    },
+    "31": {
+      "id": 31,
+      "scaleId": 2,
+      "rare": 2,
+      "equipmentLevel": 20,
+      "attributeScale": 835
+    },
+    "32": {
+      "id": 32,
+      "scaleId": 2,
+      "rare": 2,
+      "equipmentLevel": 40,
+      "attributeScale": 1493
+    },
+    "33": {
+      "id": 33,
+      "scaleId": 2,
+      "rare": 2,
+      "equipmentLevel": 60,
+      "attributeScale": 2579
+    },
+    "34": {
+      "id": 34,
+      "scaleId": 2,
+      "rare": 2,
+      "equipmentLevel": 70,
+      "attributeScale": 3040
+    },
+    "35": {
+      "id": 35,
+      "scaleId": 2,
+      "rare": 2,
+      "equipmentLevel": 80,
+      "attributeScale": 3500
+    },
+    "36": {
+      "id": 36,
+      "scaleId": 2,
+      "rare": 3,
+      "equipmentLevel": 20,
+      "attributeScale": 1035
+    },
+    "37": {
+      "id": 37,
+      "scaleId": 2,
+      "rare": 3,
+      "equipmentLevel": 40,
+      "attributeScale": 2090
+    },
+    "38": {
+      "id": 38,
+      "scaleId": 2,
+      "rare": 3,
+      "equipmentLevel": 60,
+      "attributeScale": 3611
+    },
+    "39": {
+      "id": 39,
+      "scaleId": 2,
+      "rare": 3,
+      "equipmentLevel": 70,
+      "attributeScale": 4256
+    },
+    "40": {
+      "id": 40,
+      "scaleId": 2,
+      "rare": 3,
+      "equipmentLevel": 80,
+      "attributeScale": 4900
+    },
+    "41": {
+      "id": 41,
+      "scaleId": 2,
+      "rare": 4,
+      "equipmentLevel": 20,
+      "attributeScale": 1478
+    },
+    "42": {
+      "id": 42,
+      "scaleId": 2,
+      "rare": 4,
+      "equipmentLevel": 40,
+      "attributeScale": 2986
+    },
+    "43": {
+      "id": 43,
+      "scaleId": 2,
+      "rare": 4,
+      "equipmentLevel": 60,
+      "attributeScale": 5158
+    },
+    "44": {
+      "id": 44,
+      "scaleId": 2,
+      "rare": 4,
+      "equipmentLevel": 70,
+      "attributeScale": 6080
+    },
+    "45": {
+      "id": 45,
+      "scaleId": 2,
+      "rare": 4,
+      "equipmentLevel": 80,
+      "attributeScale": 7000
+    },
+    "46": {
+      "id": 46,
+      "scaleId": 2,
+      "rare": 5,
+      "equipmentLevel": 20,
+      "attributeScale": 2112
+    },
+    "47": {
+      "id": 47,
+      "scaleId": 2,
+      "rare": 5,
+      "equipmentLevel": 40,
+      "attributeScale": 4266
+    },
+    "48": {
+      "id": 48,
+      "scaleId": 2,
+      "rare": 5,
+      "equipmentLevel": 60,
+      "attributeScale": 7369
+    },
+    "49": {
+      "id": 49,
+      "scaleId": 2,
+      "rare": 5,
+      "equipmentLevel": 70,
+      "attributeScale": 8686
+    },
+    "50": {
+      "id": 50,
+      "scaleId": 2,
+      "rare": 5,
+      "equipmentLevel": 80,
+      "attributeScale": 10000
+    },
+    "10101": {
+      "id": 10101,
+      "scaleId": 10101,
+      "rare": 1,
+      "equipmentLevel": 20,
+      "attributeScale": 100
+    },
+    "10102": {
+      "id": 10102,
+      "scaleId": 10101,
+      "rare": 1,
+      "equipmentLevel": 40,
+      "attributeScale": 200
+    },
+    "10103": {
+      "id": 10103,
+      "scaleId": 10101,
+      "rare": 1,
+      "equipmentLevel": 60,
+      "attributeScale": 300
+    },
+    "10104": {
+      "id": 10104,
+      "scaleId": 10101,
+      "rare": 1,
+      "equipmentLevel": 70,
+      "attributeScale": 350
+    },
+    "10105": {
+      "id": 10105,
+      "scaleId": 10101,
+      "rare": 1,
+      "equipmentLevel": 80,
+      "attributeScale": 350
+    },
+    "10106": {
+      "id": 10106,
+      "scaleId": 10101,
+      "rare": 2,
+      "equipmentLevel": 20,
+      "attributeScale": 150
+    },
+    "10107": {
+      "id": 10107,
+      "scaleId": 10101,
+      "rare": 2,
+      "equipmentLevel": 40,
+      "attributeScale": 250
+    },
+    "10108": {
+      "id": 10108,
+      "scaleId": 10101,
+      "rare": 2,
+      "equipmentLevel": 60,
+      "attributeScale": 350
+    },
+    "10109": {
+      "id": 10109,
+      "scaleId": 10101,
+      "rare": 2,
+      "equipmentLevel": 70,
+      "attributeScale": 500
+    },
+    "10110": {
+      "id": 10110,
+      "scaleId": 10101,
+      "rare": 2,
+      "equipmentLevel": 80,
+      "attributeScale": 500
+    },
+    "10111": {
+      "id": 10111,
+      "scaleId": 10101,
+      "rare": 3,
+      "equipmentLevel": 20,
+      "attributeScale": 200
+    },
+    "10112": {
+      "id": 10112,
+      "scaleId": 10101,
+      "rare": 3,
+      "equipmentLevel": 40,
+      "attributeScale": 300
+    },
+    "10113": {
+      "id": 10113,
+      "scaleId": 10101,
+      "rare": 3,
+      "equipmentLevel": 60,
+      "attributeScale": 400
+    },
+    "10114": {
+      "id": 10114,
+      "scaleId": 10101,
+      "rare": 3,
+      "equipmentLevel": 70,
+      "attributeScale": 600
+    },
+    "10115": {
+      "id": 10115,
+      "scaleId": 10101,
+      "rare": 3,
+      "equipmentLevel": 80,
+      "attributeScale": 600
+    },
+    "10116": {
+      "id": 10116,
+      "scaleId": 10101,
+      "rare": 4,
+      "equipmentLevel": 20,
+      "attributeScale": 250
+    },
+    "10117": {
+      "id": 10117,
+      "scaleId": 10101,
+      "rare": 4,
+      "equipmentLevel": 40,
+      "attributeScale": 350
+    },
+    "10118": {
+      "id": 10118,
+      "scaleId": 10101,
+      "rare": 4,
+      "equipmentLevel": 60,
+      "attributeScale": 500
+    },
+    "10119": {
+      "id": 10119,
+      "scaleId": 10101,
+      "rare": 4,
+      "equipmentLevel": 70,
+      "attributeScale": 750
+    },
+    "10120": {
+      "id": 10120,
+      "scaleId": 10101,
+      "rare": 4,
+      "equipmentLevel": 80,
+      "attributeScale": 750
+    },
+    "10121": {
+      "id": 10121,
+      "scaleId": 10101,
+      "rare": 5,
+      "equipmentLevel": 20,
+      "attributeScale": 300
+    },
+    "10122": {
+      "id": 10122,
+      "scaleId": 10101,
+      "rare": 5,
+      "equipmentLevel": 40,
+      "attributeScale": 400
+    },
+    "10123": {
+      "id": 10123,
+      "scaleId": 10101,
+      "rare": 5,
+      "equipmentLevel": 60,
+      "attributeScale": 550
+    },
+    "10124": {
+      "id": 10124,
+      "scaleId": 10101,
+      "rare": 5,
+      "equipmentLevel": 70,
+      "attributeScale": 1000
+    },
+    "10125": {
+      "id": 10125,
+      "scaleId": 10101,
+      "rare": 5,
+      "equipmentLevel": 80,
+      "attributeScale": 1000
+    }
+  }
+}

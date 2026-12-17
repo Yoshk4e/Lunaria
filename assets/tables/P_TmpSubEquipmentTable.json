@@ -1,0 +1,4120 @@
+{
+  "P_TmpSubEquipmentTable": {
+    "10010120": {
+      "id": 10010120,
+      "equipmentId": 71201011,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10010220": {
+      "id": 10010220,
+      "equipmentId": 71201012,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10010320": {
+      "id": 10010320,
+      "equipmentId": 71201013,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10010420": {
+      "id": 10010420,
+      "equipmentId": 71201014,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10010130": {
+      "id": 10010130,
+      "equipmentId": 71202011,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10010230": {
+      "id": 10010230,
+      "equipmentId": 71202012,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10010330": {
+      "id": 10010330,
+      "equipmentId": 71202013,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10010430": {
+      "id": 10010430,
+      "equipmentId": 71202014,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10010140": {
+      "id": 10010140,
+      "equipmentId": 71403011,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010240": {
+      "id": 10010240,
+      "equipmentId": 71403012,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010340": {
+      "id": 10010340,
+      "equipmentId": 71403013,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010440": {
+      "id": 10010440,
+      "equipmentId": 71403014,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010150": {
+      "id": 10010150,
+      "equipmentId": 71403011,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010250": {
+      "id": 10010250,
+      "equipmentId": 71403012,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010350": {
+      "id": 10010350,
+      "equipmentId": 71403013,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010450": {
+      "id": 10010450,
+      "equipmentId": 71403014,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10010160": {
+      "id": 10010160,
+      "equipmentId": 71605011,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10010260": {
+      "id": 10010260,
+      "equipmentId": 71605012,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10010360": {
+      "id": 10010360,
+      "equipmentId": 71605013,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10010460": {
+      "id": 10010460,
+      "equipmentId": 71605014,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10010170": {
+      "id": 10010170,
+      "equipmentId": 71705011,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10010270": {
+      "id": 10010270,
+      "equipmentId": 71705012,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10010370": {
+      "id": 10010370,
+      "equipmentId": 71705013,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10010470": {
+      "id": 10010470,
+      "equipmentId": 71705014,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10010180": {
+      "id": 10010180,
+      "equipmentId": 71705011,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10010280": {
+      "id": 10010280,
+      "equipmentId": 71705012,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10010380": {
+      "id": 10010380,
+      "equipmentId": 71705013,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10010480": {
+      "id": 10010480,
+      "equipmentId": 71705014,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10020120": {
+      "id": 10020120,
+      "equipmentId": 71201011,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10020220": {
+      "id": 10020220,
+      "equipmentId": 71201012,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10020320": {
+      "id": 10020320,
+      "equipmentId": 71201013,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10020420": {
+      "id": 10020420,
+      "equipmentId": 71201014,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10020130": {
+      "id": 10020130,
+      "equipmentId": 71202011,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10020230": {
+      "id": 10020230,
+      "equipmentId": 71202012,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10020330": {
+      "id": 10020330,
+      "equipmentId": 71202013,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10020430": {
+      "id": 10020430,
+      "equipmentId": 71202014,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10020140": {
+      "id": 10020140,
+      "equipmentId": 71403011,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020240": {
+      "id": 10020240,
+      "equipmentId": 71403012,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020340": {
+      "id": 10020340,
+      "equipmentId": 71403013,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020440": {
+      "id": 10020440,
+      "equipmentId": 71403014,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020150": {
+      "id": 10020150,
+      "equipmentId": 71403011,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020250": {
+      "id": 10020250,
+      "equipmentId": 71403012,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020350": {
+      "id": 10020350,
+      "equipmentId": 71403013,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020450": {
+      "id": 10020450,
+      "equipmentId": 71403014,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10020160": {
+      "id": 10020160,
+      "equipmentId": 71605011,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10020260": {
+      "id": 10020260,
+      "equipmentId": 71605012,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10020360": {
+      "id": 10020360,
+      "equipmentId": 71605013,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10020460": {
+      "id": 10020460,
+      "equipmentId": 71605014,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10020170": {
+      "id": 10020170,
+      "equipmentId": 71705011,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10020270": {
+      "id": 10020270,
+      "equipmentId": 71705012,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10020370": {
+      "id": 10020370,
+      "equipmentId": 71705013,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10020470": {
+      "id": 10020470,
+      "equipmentId": 71705014,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10020180": {
+      "id": 10020180,
+      "equipmentId": 71705011,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10020280": {
+      "id": 10020280,
+      "equipmentId": 71705012,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10020380": {
+      "id": 10020380,
+      "equipmentId": 71705013,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10020480": {
+      "id": 10020480,
+      "equipmentId": 71705014,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10030120": {
+      "id": 10030120,
+      "equipmentId": 71201051,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10030220": {
+      "id": 10030220,
+      "equipmentId": 71201052,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10030320": {
+      "id": 10030320,
+      "equipmentId": 71201053,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10030420": {
+      "id": 10030420,
+      "equipmentId": 71201054,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10030130": {
+      "id": 10030130,
+      "equipmentId": 71202051,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10030230": {
+      "id": 10030230,
+      "equipmentId": 71202052,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10030330": {
+      "id": 10030330,
+      "equipmentId": 71202053,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10030430": {
+      "id": 10030430,
+      "equipmentId": 71202054,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10030140": {
+      "id": 10030140,
+      "equipmentId": 71403051,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030240": {
+      "id": 10030240,
+      "equipmentId": 71403052,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030340": {
+      "id": 10030340,
+      "equipmentId": 71403053,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030440": {
+      "id": 10030440,
+      "equipmentId": 71403054,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030150": {
+      "id": 10030150,
+      "equipmentId": 71403051,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030250": {
+      "id": 10030250,
+      "equipmentId": 71403052,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030350": {
+      "id": 10030350,
+      "equipmentId": 71403053,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030450": {
+      "id": 10030450,
+      "equipmentId": 71403054,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10030160": {
+      "id": 10030160,
+      "equipmentId": 71605051,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10030260": {
+      "id": 10030260,
+      "equipmentId": 71605052,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10030360": {
+      "id": 10030360,
+      "equipmentId": 71605053,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10030460": {
+      "id": 10030460,
+      "equipmentId": 71605054,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10030170": {
+      "id": 10030170,
+      "equipmentId": 71705051,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10030270": {
+      "id": 10030270,
+      "equipmentId": 71705052,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10030370": {
+      "id": 10030370,
+      "equipmentId": 71705053,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10030470": {
+      "id": 10030470,
+      "equipmentId": 71705054,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10030180": {
+      "id": 10030180,
+      "equipmentId": 71705051,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10030280": {
+      "id": 10030280,
+      "equipmentId": 71705052,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10030380": {
+      "id": 10030380,
+      "equipmentId": 71705053,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10030480": {
+      "id": 10030480,
+      "equipmentId": 71705054,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10040120": {
+      "id": 10040120,
+      "equipmentId": 71201071,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10040220": {
+      "id": 10040220,
+      "equipmentId": 71201072,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10040320": {
+      "id": 10040320,
+      "equipmentId": 71201073,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10040420": {
+      "id": 10040420,
+      "equipmentId": 71201074,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10040130": {
+      "id": 10040130,
+      "equipmentId": 71202071,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10040230": {
+      "id": 10040230,
+      "equipmentId": 71202072,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10040330": {
+      "id": 10040330,
+      "equipmentId": 71202073,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10040430": {
+      "id": 10040430,
+      "equipmentId": 71202074,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10040140": {
+      "id": 10040140,
+      "equipmentId": 71403071,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040240": {
+      "id": 10040240,
+      "equipmentId": 71403072,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040340": {
+      "id": 10040340,
+      "equipmentId": 71403073,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040440": {
+      "id": 10040440,
+      "equipmentId": 71403074,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040150": {
+      "id": 10040150,
+      "equipmentId": 71403071,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040250": {
+      "id": 10040250,
+      "equipmentId": 71403072,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040350": {
+      "id": 10040350,
+      "equipmentId": 71403073,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040450": {
+      "id": 10040450,
+      "equipmentId": 71403074,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10040160": {
+      "id": 10040160,
+      "equipmentId": 71605071,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10040260": {
+      "id": 10040260,
+      "equipmentId": 71605072,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10040360": {
+      "id": 10040360,
+      "equipmentId": 71605073,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10040460": {
+      "id": 10040460,
+      "equipmentId": 71605074,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10040170": {
+      "id": 10040170,
+      "equipmentId": 71705071,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10040270": {
+      "id": 10040270,
+      "equipmentId": 71705072,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10040370": {
+      "id": 10040370,
+      "equipmentId": 71705073,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10040470": {
+      "id": 10040470,
+      "equipmentId": 71705074,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10040180": {
+      "id": 10040180,
+      "equipmentId": 71705071,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10040280": {
+      "id": 10040280,
+      "equipmentId": 71705072,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10040380": {
+      "id": 10040380,
+      "equipmentId": 71705073,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10040480": {
+      "id": 10040480,
+      "equipmentId": 71705074,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10050120": {
+      "id": 10050120,
+      "equipmentId": 71201121,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10050220": {
+      "id": 10050220,
+      "equipmentId": 71201122,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10050320": {
+      "id": 10050320,
+      "equipmentId": 71201123,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10050420": {
+      "id": 10050420,
+      "equipmentId": 71201124,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10050130": {
+      "id": 10050130,
+      "equipmentId": 71202121,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10050230": {
+      "id": 10050230,
+      "equipmentId": 71202122,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10050330": {
+      "id": 10050330,
+      "equipmentId": 71202123,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10050430": {
+      "id": 10050430,
+      "equipmentId": 71202124,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10050140": {
+      "id": 10050140,
+      "equipmentId": 71403121,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050240": {
+      "id": 10050240,
+      "equipmentId": 71403122,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050340": {
+      "id": 10050340,
+      "equipmentId": 71403123,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050440": {
+      "id": 10050440,
+      "equipmentId": 71403124,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050150": {
+      "id": 10050150,
+      "equipmentId": 71403121,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050250": {
+      "id": 10050250,
+      "equipmentId": 71403122,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050350": {
+      "id": 10050350,
+      "equipmentId": 71403123,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050450": {
+      "id": 10050450,
+      "equipmentId": 71403124,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10050160": {
+      "id": 10050160,
+      "equipmentId": 71605121,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10050260": {
+      "id": 10050260,
+      "equipmentId": 71605122,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10050360": {
+      "id": 10050360,
+      "equipmentId": 71605123,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10050460": {
+      "id": 10050460,
+      "equipmentId": 71605124,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10050170": {
+      "id": 10050170,
+      "equipmentId": 71705121,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10050270": {
+      "id": 10050270,
+      "equipmentId": 71705122,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10050370": {
+      "id": 10050370,
+      "equipmentId": 71705123,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10050470": {
+      "id": 10050470,
+      "equipmentId": 71705124,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10050180": {
+      "id": 10050180,
+      "equipmentId": 71705121,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10050280": {
+      "id": 10050280,
+      "equipmentId": 71705122,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10050380": {
+      "id": 10050380,
+      "equipmentId": 71705123,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10050480": {
+      "id": 10050480,
+      "equipmentId": 71705124,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10060120": {
+      "id": 10060120,
+      "equipmentId": 71201081,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10060220": {
+      "id": 10060220,
+      "equipmentId": 71201082,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10060320": {
+      "id": 10060320,
+      "equipmentId": 71201083,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10060420": {
+      "id": 10060420,
+      "equipmentId": 71201084,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10060130": {
+      "id": 10060130,
+      "equipmentId": 71202081,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10060230": {
+      "id": 10060230,
+      "equipmentId": 71202082,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10060330": {
+      "id": 10060330,
+      "equipmentId": 71202083,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10060430": {
+      "id": 10060430,
+      "equipmentId": 71202084,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10060140": {
+      "id": 10060140,
+      "equipmentId": 71403081,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060240": {
+      "id": 10060240,
+      "equipmentId": 71403082,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060340": {
+      "id": 10060340,
+      "equipmentId": 71403083,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060440": {
+      "id": 10060440,
+      "equipmentId": 71403084,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060150": {
+      "id": 10060150,
+      "equipmentId": 71403081,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060250": {
+      "id": 10060250,
+      "equipmentId": 71403082,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060350": {
+      "id": 10060350,
+      "equipmentId": 71403083,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060450": {
+      "id": 10060450,
+      "equipmentId": 71403084,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10060160": {
+      "id": 10060160,
+      "equipmentId": 71605081,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10060260": {
+      "id": 10060260,
+      "equipmentId": 71605082,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10060360": {
+      "id": 10060360,
+      "equipmentId": 71605083,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10060460": {
+      "id": 10060460,
+      "equipmentId": 71605084,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10060170": {
+      "id": 10060170,
+      "equipmentId": 71705081,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10060270": {
+      "id": 10060270,
+      "equipmentId": 71705082,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10060370": {
+      "id": 10060370,
+      "equipmentId": 71705083,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10060470": {
+      "id": 10060470,
+      "equipmentId": 71705084,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10060180": {
+      "id": 10060180,
+      "equipmentId": 71705081,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10060280": {
+      "id": 10060280,
+      "equipmentId": 71705082,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10060380": {
+      "id": 10060380,
+      "equipmentId": 71705083,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10060480": {
+      "id": 10060480,
+      "equipmentId": 71705084,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10070120": {
+      "id": 10070120,
+      "equipmentId": 71201041,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10070220": {
+      "id": 10070220,
+      "equipmentId": 71201042,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10070320": {
+      "id": 10070320,
+      "equipmentId": 71201043,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10070420": {
+      "id": 10070420,
+      "equipmentId": 71201044,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10070130": {
+      "id": 10070130,
+      "equipmentId": 71202041,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10070230": {
+      "id": 10070230,
+      "equipmentId": 71202042,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10070330": {
+      "id": 10070330,
+      "equipmentId": 71202043,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10070430": {
+      "id": 10070430,
+      "equipmentId": 71202044,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10070140": {
+      "id": 10070140,
+      "equipmentId": 71403041,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070240": {
+      "id": 10070240,
+      "equipmentId": 71403042,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070340": {
+      "id": 10070340,
+      "equipmentId": 71403043,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070440": {
+      "id": 10070440,
+      "equipmentId": 71403044,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070150": {
+      "id": 10070150,
+      "equipmentId": 71403041,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070250": {
+      "id": 10070250,
+      "equipmentId": 71403042,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070350": {
+      "id": 10070350,
+      "equipmentId": 71403043,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070450": {
+      "id": 10070450,
+      "equipmentId": 71403044,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10070160": {
+      "id": 10070160,
+      "equipmentId": 71605041,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10070260": {
+      "id": 10070260,
+      "equipmentId": 71605042,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10070360": {
+      "id": 10070360,
+      "equipmentId": 71605043,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10070460": {
+      "id": 10070460,
+      "equipmentId": 71605044,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10070170": {
+      "id": 10070170,
+      "equipmentId": 71705041,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10070270": {
+      "id": 10070270,
+      "equipmentId": 71705042,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10070370": {
+      "id": 10070370,
+      "equipmentId": 71705043,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10070470": {
+      "id": 10070470,
+      "equipmentId": 71705044,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10070180": {
+      "id": 10070180,
+      "equipmentId": 71705041,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10070280": {
+      "id": 10070280,
+      "equipmentId": 71705042,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10070380": {
+      "id": 10070380,
+      "equipmentId": 71705043,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10070480": {
+      "id": 10070480,
+      "equipmentId": 71705044,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10080120": {
+      "id": 10080120,
+      "equipmentId": 71201071,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10080220": {
+      "id": 10080220,
+      "equipmentId": 71201072,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10080320": {
+      "id": 10080320,
+      "equipmentId": 71201073,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10080420": {
+      "id": 10080420,
+      "equipmentId": 71201074,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10080130": {
+      "id": 10080130,
+      "equipmentId": 71202071,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10080230": {
+      "id": 10080230,
+      "equipmentId": 71202072,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10080330": {
+      "id": 10080330,
+      "equipmentId": 71202073,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10080430": {
+      "id": 10080430,
+      "equipmentId": 71202074,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10080140": {
+      "id": 10080140,
+      "equipmentId": 71403071,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080240": {
+      "id": 10080240,
+      "equipmentId": 71403072,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080340": {
+      "id": 10080340,
+      "equipmentId": 71403073,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080440": {
+      "id": 10080440,
+      "equipmentId": 71403074,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080150": {
+      "id": 10080150,
+      "equipmentId": 71403071,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080250": {
+      "id": 10080250,
+      "equipmentId": 71403072,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080350": {
+      "id": 10080350,
+      "equipmentId": 71403073,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080450": {
+      "id": 10080450,
+      "equipmentId": 71403074,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10080160": {
+      "id": 10080160,
+      "equipmentId": 71605071,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10080260": {
+      "id": 10080260,
+      "equipmentId": 71605072,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10080360": {
+      "id": 10080360,
+      "equipmentId": 71605073,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10080460": {
+      "id": 10080460,
+      "equipmentId": 71605074,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10080170": {
+      "id": 10080170,
+      "equipmentId": 71705071,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10080270": {
+      "id": 10080270,
+      "equipmentId": 71705072,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10080370": {
+      "id": 10080370,
+      "equipmentId": 71705073,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10080470": {
+      "id": 10080470,
+      "equipmentId": 71705074,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10080180": {
+      "id": 10080180,
+      "equipmentId": 71705071,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10080280": {
+      "id": 10080280,
+      "equipmentId": 71705072,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10080380": {
+      "id": 10080380,
+      "equipmentId": 71705073,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10080480": {
+      "id": 10080480,
+      "equipmentId": 71705074,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10090120": {
+      "id": 10090120,
+      "equipmentId": 71201061,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10090220": {
+      "id": 10090220,
+      "equipmentId": 71201062,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10090320": {
+      "id": 10090320,
+      "equipmentId": 71201063,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10090420": {
+      "id": 10090420,
+      "equipmentId": 71201064,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10090130": {
+      "id": 10090130,
+      "equipmentId": 71202061,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10090230": {
+      "id": 10090230,
+      "equipmentId": 71202062,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10090330": {
+      "id": 10090330,
+      "equipmentId": 71202063,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10090430": {
+      "id": 10090430,
+      "equipmentId": 71202064,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10090140": {
+      "id": 10090140,
+      "equipmentId": 71403061,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090240": {
+      "id": 10090240,
+      "equipmentId": 71403062,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090340": {
+      "id": 10090340,
+      "equipmentId": 71403063,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090440": {
+      "id": 10090440,
+      "equipmentId": 71403064,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090150": {
+      "id": 10090150,
+      "equipmentId": 71403061,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090250": {
+      "id": 10090250,
+      "equipmentId": 71403062,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090350": {
+      "id": 10090350,
+      "equipmentId": 71403063,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090450": {
+      "id": 10090450,
+      "equipmentId": 71403064,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10090160": {
+      "id": 10090160,
+      "equipmentId": 71605061,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10090260": {
+      "id": 10090260,
+      "equipmentId": 71605062,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10090360": {
+      "id": 10090360,
+      "equipmentId": 71605063,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10090460": {
+      "id": 10090460,
+      "equipmentId": 71605064,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10090170": {
+      "id": 10090170,
+      "equipmentId": 71705061,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10090270": {
+      "id": 10090270,
+      "equipmentId": 71705062,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10090370": {
+      "id": 10090370,
+      "equipmentId": 71705063,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10090470": {
+      "id": 10090470,
+      "equipmentId": 71705064,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10090180": {
+      "id": 10090180,
+      "equipmentId": 71705061,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10090280": {
+      "id": 10090280,
+      "equipmentId": 71705062,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10090380": {
+      "id": 10090380,
+      "equipmentId": 71705063,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10090480": {
+      "id": 10090480,
+      "equipmentId": 71705064,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10160120": {
+      "id": 10160120,
+      "equipmentId": 71201121,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10160220": {
+      "id": 10160220,
+      "equipmentId": 71201122,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10160320": {
+      "id": 10160320,
+      "equipmentId": 71201123,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10160420": {
+      "id": 10160420,
+      "equipmentId": 71201124,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10160130": {
+      "id": 10160130,
+      "equipmentId": 71202121,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10160230": {
+      "id": 10160230,
+      "equipmentId": 71202122,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10160330": {
+      "id": 10160330,
+      "equipmentId": 71202123,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10160430": {
+      "id": 10160430,
+      "equipmentId": 71202124,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10160140": {
+      "id": 10160140,
+      "equipmentId": 71403121,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160240": {
+      "id": 10160240,
+      "equipmentId": 71403122,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160340": {
+      "id": 10160340,
+      "equipmentId": 71403123,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160440": {
+      "id": 10160440,
+      "equipmentId": 71403124,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160150": {
+      "id": 10160150,
+      "equipmentId": 71403121,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160250": {
+      "id": 10160250,
+      "equipmentId": 71403122,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160350": {
+      "id": 10160350,
+      "equipmentId": 71403123,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160450": {
+      "id": 10160450,
+      "equipmentId": 71403124,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10160160": {
+      "id": 10160160,
+      "equipmentId": 71605121,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10160260": {
+      "id": 10160260,
+      "equipmentId": 71605122,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10160360": {
+      "id": 10160360,
+      "equipmentId": 71605123,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10160460": {
+      "id": 10160460,
+      "equipmentId": 71605124,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10160170": {
+      "id": 10160170,
+      "equipmentId": 71705121,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10160270": {
+      "id": 10160270,
+      "equipmentId": 71705122,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10160370": {
+      "id": 10160370,
+      "equipmentId": 71705123,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10160470": {
+      "id": 10160470,
+      "equipmentId": 71705124,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10160180": {
+      "id": 10160180,
+      "equipmentId": 71705121,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10160280": {
+      "id": 10160280,
+      "equipmentId": 71705122,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10160380": {
+      "id": 10160380,
+      "equipmentId": 71705123,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10160480": {
+      "id": 10160480,
+      "equipmentId": 71705124,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15010120": {
+      "id": 15010120,
+      "equipmentId": 71201131,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15010220": {
+      "id": 15010220,
+      "equipmentId": 71201132,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15010320": {
+      "id": 15010320,
+      "equipmentId": 71201133,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15010420": {
+      "id": 15010420,
+      "equipmentId": 71201134,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15010130": {
+      "id": 15010130,
+      "equipmentId": 71202131,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15010230": {
+      "id": 15010230,
+      "equipmentId": 71202132,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15010330": {
+      "id": 15010330,
+      "equipmentId": 71202133,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15010430": {
+      "id": 15010430,
+      "equipmentId": 71202134,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15010140": {
+      "id": 15010140,
+      "equipmentId": 71403131,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010240": {
+      "id": 15010240,
+      "equipmentId": 71403132,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010340": {
+      "id": 15010340,
+      "equipmentId": 71403133,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010440": {
+      "id": 15010440,
+      "equipmentId": 71403134,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010150": {
+      "id": 15010150,
+      "equipmentId": 71403131,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010250": {
+      "id": 15010250,
+      "equipmentId": 71403132,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010350": {
+      "id": 15010350,
+      "equipmentId": 71403133,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010450": {
+      "id": 15010450,
+      "equipmentId": 71403134,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15010160": {
+      "id": 15010160,
+      "equipmentId": 71605131,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15010260": {
+      "id": 15010260,
+      "equipmentId": 71605132,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15010360": {
+      "id": 15010360,
+      "equipmentId": 71605133,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15010460": {
+      "id": 15010460,
+      "equipmentId": 71605134,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15010170": {
+      "id": 15010170,
+      "equipmentId": 71705131,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15010270": {
+      "id": 15010270,
+      "equipmentId": 71705132,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15010370": {
+      "id": 15010370,
+      "equipmentId": 71705133,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15010470": {
+      "id": 15010470,
+      "equipmentId": 71705134,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15010180": {
+      "id": 15010180,
+      "equipmentId": 71705131,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15010280": {
+      "id": 15010280,
+      "equipmentId": 71705132,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15010380": {
+      "id": 15010380,
+      "equipmentId": 71705133,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15010480": {
+      "id": 15010480,
+      "equipmentId": 71705134,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15020120": {
+      "id": 15020120,
+      "equipmentId": 71201141,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15020220": {
+      "id": 15020220,
+      "equipmentId": 71201142,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15020320": {
+      "id": 15020320,
+      "equipmentId": 71201143,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15020420": {
+      "id": 15020420,
+      "equipmentId": 71201144,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15020130": {
+      "id": 15020130,
+      "equipmentId": 71202141,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15020230": {
+      "id": 15020230,
+      "equipmentId": 71202142,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15020330": {
+      "id": 15020330,
+      "equipmentId": 71202143,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15020430": {
+      "id": 15020430,
+      "equipmentId": 71202144,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15020140": {
+      "id": 15020140,
+      "equipmentId": 71403141,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020240": {
+      "id": 15020240,
+      "equipmentId": 71403142,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020340": {
+      "id": 15020340,
+      "equipmentId": 71403143,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020440": {
+      "id": 15020440,
+      "equipmentId": 71403144,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020150": {
+      "id": 15020150,
+      "equipmentId": 71403141,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020250": {
+      "id": 15020250,
+      "equipmentId": 71403142,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020350": {
+      "id": 15020350,
+      "equipmentId": 71403143,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020450": {
+      "id": 15020450,
+      "equipmentId": 71403144,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15020160": {
+      "id": 15020160,
+      "equipmentId": 71605141,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15020260": {
+      "id": 15020260,
+      "equipmentId": 71605142,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15020360": {
+      "id": 15020360,
+      "equipmentId": 71605143,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15020460": {
+      "id": 15020460,
+      "equipmentId": 71605144,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15020170": {
+      "id": 15020170,
+      "equipmentId": 71705141,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15020270": {
+      "id": 15020270,
+      "equipmentId": 71705142,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15020370": {
+      "id": 15020370,
+      "equipmentId": 71705143,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15020470": {
+      "id": 15020470,
+      "equipmentId": 71705144,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15020180": {
+      "id": 15020180,
+      "equipmentId": 71705141,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15020280": {
+      "id": 15020280,
+      "equipmentId": 71705142,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15020380": {
+      "id": 15020380,
+      "equipmentId": 71705143,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15020480": {
+      "id": 15020480,
+      "equipmentId": 71705144,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15030120": {
+      "id": 15030120,
+      "equipmentId": 71201021,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15030220": {
+      "id": 15030220,
+      "equipmentId": 71201022,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15030320": {
+      "id": 15030320,
+      "equipmentId": 71201023,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15030420": {
+      "id": 15030420,
+      "equipmentId": 71201024,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15030130": {
+      "id": 15030130,
+      "equipmentId": 71202021,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15030230": {
+      "id": 15030230,
+      "equipmentId": 71202022,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15030330": {
+      "id": 15030330,
+      "equipmentId": 71202023,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15030430": {
+      "id": 15030430,
+      "equipmentId": 71202024,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15030140": {
+      "id": 15030140,
+      "equipmentId": 71403021,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030240": {
+      "id": 15030240,
+      "equipmentId": 71403022,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030340": {
+      "id": 15030340,
+      "equipmentId": 71403023,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030440": {
+      "id": 15030440,
+      "equipmentId": 71403024,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030150": {
+      "id": 15030150,
+      "equipmentId": 71403021,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030250": {
+      "id": 15030250,
+      "equipmentId": 71403022,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030350": {
+      "id": 15030350,
+      "equipmentId": 71403023,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030450": {
+      "id": 15030450,
+      "equipmentId": 71403024,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15030160": {
+      "id": 15030160,
+      "equipmentId": 71605021,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15030260": {
+      "id": 15030260,
+      "equipmentId": 71605022,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15030360": {
+      "id": 15030360,
+      "equipmentId": 71605023,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15030460": {
+      "id": 15030460,
+      "equipmentId": 71605024,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15030170": {
+      "id": 15030170,
+      "equipmentId": 71705021,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15030270": {
+      "id": 15030270,
+      "equipmentId": 71705022,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15030370": {
+      "id": 15030370,
+      "equipmentId": 71705023,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15030470": {
+      "id": 15030470,
+      "equipmentId": 71705024,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15030180": {
+      "id": 15030180,
+      "equipmentId": 71705021,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15030280": {
+      "id": 15030280,
+      "equipmentId": 71705022,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15030380": {
+      "id": 15030380,
+      "equipmentId": 71705023,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15030480": {
+      "id": 15030480,
+      "equipmentId": 71705024,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15040120": {
+      "id": 15040120,
+      "equipmentId": 71201161,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15040220": {
+      "id": 15040220,
+      "equipmentId": 71201162,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15040320": {
+      "id": 15040320,
+      "equipmentId": 71201163,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15040420": {
+      "id": 15040420,
+      "equipmentId": 71201164,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15040130": {
+      "id": 15040130,
+      "equipmentId": 71202161,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15040230": {
+      "id": 15040230,
+      "equipmentId": 71202162,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15040330": {
+      "id": 15040330,
+      "equipmentId": 71202163,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15040430": {
+      "id": 15040430,
+      "equipmentId": 71202164,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15040140": {
+      "id": 15040140,
+      "equipmentId": 71403161,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040240": {
+      "id": 15040240,
+      "equipmentId": 71403162,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040340": {
+      "id": 15040340,
+      "equipmentId": 71403163,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040440": {
+      "id": 15040440,
+      "equipmentId": 71403164,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040150": {
+      "id": 15040150,
+      "equipmentId": 71403161,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040250": {
+      "id": 15040250,
+      "equipmentId": 71403162,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040350": {
+      "id": 15040350,
+      "equipmentId": 71403163,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040450": {
+      "id": 15040450,
+      "equipmentId": 71403164,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15040160": {
+      "id": 15040160,
+      "equipmentId": 71605161,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15040260": {
+      "id": 15040260,
+      "equipmentId": 71605162,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15040360": {
+      "id": 15040360,
+      "equipmentId": 71605163,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15040460": {
+      "id": 15040460,
+      "equipmentId": 71605164,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15040170": {
+      "id": 15040170,
+      "equipmentId": 71705161,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15040270": {
+      "id": 15040270,
+      "equipmentId": 71705162,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15040370": {
+      "id": 15040370,
+      "equipmentId": 71705163,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15040470": {
+      "id": 15040470,
+      "equipmentId": 71705164,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15040180": {
+      "id": 15040180,
+      "equipmentId": 71705161,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15040280": {
+      "id": 15040280,
+      "equipmentId": 71705162,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15040380": {
+      "id": 15040380,
+      "equipmentId": 71705163,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15040480": {
+      "id": 15040480,
+      "equipmentId": 71705164,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15050120": {
+      "id": 15050120,
+      "equipmentId": 71201151,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15050220": {
+      "id": 15050220,
+      "equipmentId": 71201152,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15050320": {
+      "id": 15050320,
+      "equipmentId": 71201153,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15050420": {
+      "id": 15050420,
+      "equipmentId": 71201154,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15050130": {
+      "id": 15050130,
+      "equipmentId": 71202151,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15050230": {
+      "id": 15050230,
+      "equipmentId": 71202152,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15050330": {
+      "id": 15050330,
+      "equipmentId": 71202153,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15050430": {
+      "id": 15050430,
+      "equipmentId": 71202154,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15050140": {
+      "id": 15050140,
+      "equipmentId": 71403151,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050240": {
+      "id": 15050240,
+      "equipmentId": 71403152,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050340": {
+      "id": 15050340,
+      "equipmentId": 71403153,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050440": {
+      "id": 15050440,
+      "equipmentId": 71403154,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050150": {
+      "id": 15050150,
+      "equipmentId": 71403151,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050250": {
+      "id": 15050250,
+      "equipmentId": 71403152,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050350": {
+      "id": 15050350,
+      "equipmentId": 71403153,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050450": {
+      "id": 15050450,
+      "equipmentId": 71403154,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15050160": {
+      "id": 15050160,
+      "equipmentId": 71605151,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15050260": {
+      "id": 15050260,
+      "equipmentId": 71605152,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15050360": {
+      "id": 15050360,
+      "equipmentId": 71605153,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15050460": {
+      "id": 15050460,
+      "equipmentId": 71605154,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15050170": {
+      "id": 15050170,
+      "equipmentId": 71705151,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15050270": {
+      "id": 15050270,
+      "equipmentId": 71705152,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15050370": {
+      "id": 15050370,
+      "equipmentId": 71705153,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15050470": {
+      "id": 15050470,
+      "equipmentId": 71705154,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15050180": {
+      "id": 15050180,
+      "equipmentId": 71705151,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15050280": {
+      "id": 15050280,
+      "equipmentId": 71705152,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15050380": {
+      "id": 15050380,
+      "equipmentId": 71705153,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15050480": {
+      "id": 15050480,
+      "equipmentId": 71705154,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15070120": {
+      "id": 15070120,
+      "equipmentId": 71201121,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15070220": {
+      "id": 15070220,
+      "equipmentId": 71201122,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15070320": {
+      "id": 15070320,
+      "equipmentId": 71201123,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15070420": {
+      "id": 15070420,
+      "equipmentId": 71201124,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15070130": {
+      "id": 15070130,
+      "equipmentId": 71202121,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15070230": {
+      "id": 15070230,
+      "equipmentId": 71202122,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15070330": {
+      "id": 15070330,
+      "equipmentId": 71202123,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15070430": {
+      "id": 15070430,
+      "equipmentId": 71202124,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15070140": {
+      "id": 15070140,
+      "equipmentId": 71403121,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070240": {
+      "id": 15070240,
+      "equipmentId": 71403122,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070340": {
+      "id": 15070340,
+      "equipmentId": 71403123,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070440": {
+      "id": 15070440,
+      "equipmentId": 71403124,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070150": {
+      "id": 15070150,
+      "equipmentId": 71403121,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070250": {
+      "id": 15070250,
+      "equipmentId": 71403122,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070350": {
+      "id": 15070350,
+      "equipmentId": 71403123,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070450": {
+      "id": 15070450,
+      "equipmentId": 71403124,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15070160": {
+      "id": 15070160,
+      "equipmentId": 71605121,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15070260": {
+      "id": 15070260,
+      "equipmentId": 71605122,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15070360": {
+      "id": 15070360,
+      "equipmentId": 71605123,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15070460": {
+      "id": 15070460,
+      "equipmentId": 71605124,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15070170": {
+      "id": 15070170,
+      "equipmentId": 71705121,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15070270": {
+      "id": 15070270,
+      "equipmentId": 71705122,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15070370": {
+      "id": 15070370,
+      "equipmentId": 71705123,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15070470": {
+      "id": 15070470,
+      "equipmentId": 71705124,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15070180": {
+      "id": 15070180,
+      "equipmentId": 71705121,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15070280": {
+      "id": 15070280,
+      "equipmentId": 71705122,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15070380": {
+      "id": 15070380,
+      "equipmentId": 71705123,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15070480": {
+      "id": 15070480,
+      "equipmentId": 71705124,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10130120": {
+      "id": 10130120,
+      "equipmentId": 71201041,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10130220": {
+      "id": 10130220,
+      "equipmentId": 71201042,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10130320": {
+      "id": 10130320,
+      "equipmentId": 71201043,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10130420": {
+      "id": 10130420,
+      "equipmentId": 71201044,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10130130": {
+      "id": 10130130,
+      "equipmentId": 71202041,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10130230": {
+      "id": 10130230,
+      "equipmentId": 71202042,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10130330": {
+      "id": 10130330,
+      "equipmentId": 71202043,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10130430": {
+      "id": 10130430,
+      "equipmentId": 71202044,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10130140": {
+      "id": 10130140,
+      "equipmentId": 71403041,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130240": {
+      "id": 10130240,
+      "equipmentId": 71403042,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130340": {
+      "id": 10130340,
+      "equipmentId": 71403043,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130440": {
+      "id": 10130440,
+      "equipmentId": 71403044,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130150": {
+      "id": 10130150,
+      "equipmentId": 71403041,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130250": {
+      "id": 10130250,
+      "equipmentId": 71403042,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130350": {
+      "id": 10130350,
+      "equipmentId": 71403043,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130450": {
+      "id": 10130450,
+      "equipmentId": 71403044,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10130160": {
+      "id": 10130160,
+      "equipmentId": 71605041,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10130260": {
+      "id": 10130260,
+      "equipmentId": 71605042,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10130360": {
+      "id": 10130360,
+      "equipmentId": 71605043,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10130460": {
+      "id": 10130460,
+      "equipmentId": 71605044,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10130170": {
+      "id": 10130170,
+      "equipmentId": 71705041,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10130270": {
+      "id": 10130270,
+      "equipmentId": 71705042,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10130370": {
+      "id": 10130370,
+      "equipmentId": 71705043,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10130470": {
+      "id": 10130470,
+      "equipmentId": 71705044,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10130180": {
+      "id": 10130180,
+      "equipmentId": 71705041,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10130280": {
+      "id": 10130280,
+      "equipmentId": 71705042,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10130380": {
+      "id": 10130380,
+      "equipmentId": 71705043,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10130480": {
+      "id": 10130480,
+      "equipmentId": 71705044,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10140120": {
+      "id": 10140120,
+      "equipmentId": 71201051,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10140220": {
+      "id": 10140220,
+      "equipmentId": 71201052,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10140320": {
+      "id": 10140320,
+      "equipmentId": 71201053,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10140420": {
+      "id": 10140420,
+      "equipmentId": 71201054,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10140130": {
+      "id": 10140130,
+      "equipmentId": 71202051,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10140230": {
+      "id": 10140230,
+      "equipmentId": 71202052,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10140330": {
+      "id": 10140330,
+      "equipmentId": 71202053,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10140430": {
+      "id": 10140430,
+      "equipmentId": 71202054,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10140140": {
+      "id": 10140140,
+      "equipmentId": 71403051,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140240": {
+      "id": 10140240,
+      "equipmentId": 71403052,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140340": {
+      "id": 10140340,
+      "equipmentId": 71403053,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140440": {
+      "id": 10140440,
+      "equipmentId": 71403054,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140150": {
+      "id": 10140150,
+      "equipmentId": 71403051,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140250": {
+      "id": 10140250,
+      "equipmentId": 71403052,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140350": {
+      "id": 10140350,
+      "equipmentId": 71403053,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140450": {
+      "id": 10140450,
+      "equipmentId": 71403054,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10140160": {
+      "id": 10140160,
+      "equipmentId": 71605051,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10140260": {
+      "id": 10140260,
+      "equipmentId": 71605052,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10140360": {
+      "id": 10140360,
+      "equipmentId": 71605053,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10140460": {
+      "id": 10140460,
+      "equipmentId": 71605054,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10140170": {
+      "id": 10140170,
+      "equipmentId": 71705051,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10140270": {
+      "id": 10140270,
+      "equipmentId": 71705052,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10140370": {
+      "id": 10140370,
+      "equipmentId": 71705053,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10140470": {
+      "id": 10140470,
+      "equipmentId": 71705054,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10140180": {
+      "id": 10140180,
+      "equipmentId": 71705051,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10140280": {
+      "id": 10140280,
+      "equipmentId": 71705052,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10140380": {
+      "id": 10140380,
+      "equipmentId": 71705053,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10140480": {
+      "id": 10140480,
+      "equipmentId": 71705054,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10110120": {
+      "id": 10110120,
+      "equipmentId": 71201061,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10110220": {
+      "id": 10110220,
+      "equipmentId": 71201062,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10110320": {
+      "id": 10110320,
+      "equipmentId": 71201063,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10110420": {
+      "id": 10110420,
+      "equipmentId": 71201064,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10110130": {
+      "id": 10110130,
+      "equipmentId": 71202061,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10110230": {
+      "id": 10110230,
+      "equipmentId": 71202062,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10110330": {
+      "id": 10110330,
+      "equipmentId": 71202063,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10110430": {
+      "id": 10110430,
+      "equipmentId": 71202064,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10110140": {
+      "id": 10110140,
+      "equipmentId": 71403061,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110240": {
+      "id": 10110240,
+      "equipmentId": 71403062,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110340": {
+      "id": 10110340,
+      "equipmentId": 71403063,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110440": {
+      "id": 10110440,
+      "equipmentId": 71403064,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110150": {
+      "id": 10110150,
+      "equipmentId": 71403061,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110250": {
+      "id": 10110250,
+      "equipmentId": 71403062,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110350": {
+      "id": 10110350,
+      "equipmentId": 71403063,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110450": {
+      "id": 10110450,
+      "equipmentId": 71403064,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10110160": {
+      "id": 10110160,
+      "equipmentId": 71605061,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10110260": {
+      "id": 10110260,
+      "equipmentId": 71605062,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10110360": {
+      "id": 10110360,
+      "equipmentId": 71605063,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10110460": {
+      "id": 10110460,
+      "equipmentId": 71605064,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10110170": {
+      "id": 10110170,
+      "equipmentId": 71705061,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10110270": {
+      "id": 10110270,
+      "equipmentId": 71705062,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10110370": {
+      "id": 10110370,
+      "equipmentId": 71705063,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10110470": {
+      "id": 10110470,
+      "equipmentId": 71705064,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10110180": {
+      "id": 10110180,
+      "equipmentId": 71705061,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10110280": {
+      "id": 10110280,
+      "equipmentId": 71705062,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10110380": {
+      "id": 10110380,
+      "equipmentId": 71705063,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10110480": {
+      "id": 10110480,
+      "equipmentId": 71705064,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15090120": {
+      "id": 15090120,
+      "equipmentId": 71201091,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15090220": {
+      "id": 15090220,
+      "equipmentId": 71201092,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15090320": {
+      "id": 15090320,
+      "equipmentId": 71201093,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15090420": {
+      "id": 15090420,
+      "equipmentId": 71201094,
+      "refineLevel": [
+        0
+      ]
+    },
+    "15090130": {
+      "id": 15090130,
+      "equipmentId": 71202091,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15090230": {
+      "id": 15090230,
+      "equipmentId": 71202092,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15090330": {
+      "id": 15090330,
+      "equipmentId": 71202093,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15090430": {
+      "id": 15090430,
+      "equipmentId": 71202094,
+      "refineLevel": [
+        1
+      ]
+    },
+    "15090140": {
+      "id": 15090140,
+      "equipmentId": 71403091,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090240": {
+      "id": 15090240,
+      "equipmentId": 71403092,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090340": {
+      "id": 15090340,
+      "equipmentId": 71403093,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090440": {
+      "id": 15090440,
+      "equipmentId": 71403094,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090150": {
+      "id": 15090150,
+      "equipmentId": 71403091,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090250": {
+      "id": 15090250,
+      "equipmentId": 71403092,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090350": {
+      "id": 15090350,
+      "equipmentId": 71403093,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090450": {
+      "id": 15090450,
+      "equipmentId": 71403094,
+      "refineLevel": [
+        2
+      ]
+    },
+    "15090160": {
+      "id": 15090160,
+      "equipmentId": 71605091,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15090260": {
+      "id": 15090260,
+      "equipmentId": 71605092,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15090360": {
+      "id": 15090360,
+      "equipmentId": 71605093,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15090460": {
+      "id": 15090460,
+      "equipmentId": 71605094,
+      "refineLevel": [
+        3
+      ]
+    },
+    "15090170": {
+      "id": 15090170,
+      "equipmentId": 71705091,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15090270": {
+      "id": 15090270,
+      "equipmentId": 71705092,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15090370": {
+      "id": 15090370,
+      "equipmentId": 71705093,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15090470": {
+      "id": 15090470,
+      "equipmentId": 71705094,
+      "refineLevel": [
+        4
+      ]
+    },
+    "15090180": {
+      "id": 15090180,
+      "equipmentId": 71705091,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15090280": {
+      "id": 15090280,
+      "equipmentId": 71705092,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15090380": {
+      "id": 15090380,
+      "equipmentId": 71705093,
+      "refineLevel": [
+        5
+      ]
+    },
+    "15090480": {
+      "id": 15090480,
+      "equipmentId": 71705094,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10100120": {
+      "id": 10100120,
+      "equipmentId": 71201041,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10100220": {
+      "id": 10100220,
+      "equipmentId": 71201042,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10100320": {
+      "id": 10100320,
+      "equipmentId": 71201043,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10100420": {
+      "id": 10100420,
+      "equipmentId": 71201044,
+      "refineLevel": [
+        0
+      ]
+    },
+    "10100130": {
+      "id": 10100130,
+      "equipmentId": 71202041,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10100230": {
+      "id": 10100230,
+      "equipmentId": 71202042,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10100330": {
+      "id": 10100330,
+      "equipmentId": 71202043,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10100430": {
+      "id": 10100430,
+      "equipmentId": 71202044,
+      "refineLevel": [
+        1
+      ]
+    },
+    "10100140": {
+      "id": 10100140,
+      "equipmentId": 71403041,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100240": {
+      "id": 10100240,
+      "equipmentId": 71403042,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100340": {
+      "id": 10100340,
+      "equipmentId": 71403043,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100440": {
+      "id": 10100440,
+      "equipmentId": 71403044,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100150": {
+      "id": 10100150,
+      "equipmentId": 71403041,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100250": {
+      "id": 10100250,
+      "equipmentId": 71403042,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100350": {
+      "id": 10100350,
+      "equipmentId": 71403043,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100450": {
+      "id": 10100450,
+      "equipmentId": 71403044,
+      "refineLevel": [
+        2
+      ]
+    },
+    "10100160": {
+      "id": 10100160,
+      "equipmentId": 71605041,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10100260": {
+      "id": 10100260,
+      "equipmentId": 71605042,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10100360": {
+      "id": 10100360,
+      "equipmentId": 71605043,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10100460": {
+      "id": 10100460,
+      "equipmentId": 71605044,
+      "refineLevel": [
+        3
+      ]
+    },
+    "10100170": {
+      "id": 10100170,
+      "equipmentId": 71705041,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10100270": {
+      "id": 10100270,
+      "equipmentId": 71705042,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10100370": {
+      "id": 10100370,
+      "equipmentId": 71705043,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10100470": {
+      "id": 10100470,
+      "equipmentId": 71705044,
+      "refineLevel": [
+        4
+      ]
+    },
+    "10100180": {
+      "id": 10100180,
+      "equipmentId": 71705041,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10100280": {
+      "id": 10100280,
+      "equipmentId": 71705042,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10100380": {
+      "id": 10100380,
+      "equipmentId": 71705043,
+      "refineLevel": [
+        5
+      ]
+    },
+    "10100480": {
+      "id": 10100480,
+      "equipmentId": 71705044,
+      "refineLevel": [
+        5
+      ]
+    }
+  }
+}

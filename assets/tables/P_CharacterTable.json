@@ -1,112 +1,432 @@
 {
   "P_CharacterTable": {
+    "101": {
+      "id": 101,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 2,
+      "defaultSkinId": 101001000
+    },
+    "102": {
+      "id": 102,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 2,
+      "defaultSkinId": 101001000
+    },
+    "103": {
+      "id": 103,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 2,
+      "defaultSkinId": 101001000
+    },
+    "104": {
+      "id": 104,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 1,
+      "defaultSkinId": 101001000
+    },
+    "105": {
+      "id": 105,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 1,
+      "defaultSkinId": 101001000
+    },
+    "106": {
+      "id": 106,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 1,
+      "defaultSkinId": 101001000
+    },
+    "107": {
+      "id": 107,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 1,
+      "defaultSkinId": 101001000
+    },
+    "108": {
+      "id": 108,
+      "identityType": 1,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1001,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "genderType": 1,
+      "defaultSkinId": 101001000
+    },
     "1001": {
       "id": 1001,
       "identityType": 1,
       "elementType": 4,
       "rareType": 5,
+      "developAttributeId": 1001,
       "fixedAttributeId": 1001,
-      "levelUpTemplateId": 1001,
-      "breakUpTemplateId": 1001
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801001,
+      "unlockGainItems": [
+        22210001,
+        22210012
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101001000
     },
     "1502": {
       "id": 1502,
       "identityType": 2,
       "elementType": 2,
       "rareType": 5,
+      "developAttributeId": 1502,
       "fixedAttributeId": 1502,
-      "levelUpTemplateId": 1502,
-      "breakUpTemplateId": 1502
+      "breakUpTemplateId": 1502,
+      "awakenItemId": 11801502,
+      "unlockGainItems": [
+        22210002
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101502000
     },
     "1004": {
       "id": 1004,
       "identityType": 1,
       "elementType": 1,
       "rareType": 4,
+      "developAttributeId": 1004,
       "fixedAttributeId": 1004,
-      "levelUpTemplateId": 1004,
-      "breakUpTemplateId": 1004
+      "breakUpTemplateId": 1004,
+      "awakenItemId": 11801004,
+      "unlockGainItems": [
+        22210003
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101004000
     },
     "1501": {
       "id": 1501,
-      "identityType": 1,
+      "identityType": 3,
       "elementType": 1,
       "rareType": 5,
+      "developAttributeId": 1501,
       "fixedAttributeId": 1501,
-      "levelUpTemplateId": 1501,
-      "breakUpTemplateId": 1501
+      "breakUpTemplateId": 1501,
+      "awakenItemId": 11801501,
+      "unlockGainItems": [
+        22210004
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101501000
     },
     "1003": {
       "id": 1003,
       "identityType": 2,
       "elementType": 5,
       "rareType": 4,
+      "developAttributeId": 1003,
       "fixedAttributeId": 1003,
-      "levelUpTemplateId": 1003,
-      "breakUpTemplateId": 1003
+      "breakUpTemplateId": 1003,
+      "awakenItemId": 11801003,
+      "unlockGainItems": [
+        22210005
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101003000
     },
     "1505": {
       "id": 1505,
       "identityType": 6,
-      "elementType": 1,
+      "elementType": 6,
       "rareType": 5,
+      "developAttributeId": 1505,
       "fixedAttributeId": 1505,
-      "levelUpTemplateId": 1505,
-      "breakUpTemplateId": 1505
+      "breakUpTemplateId": 1505,
+      "awakenItemId": 11801505,
+      "unlockGainItems": [
+        22210006
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101505000
     },
     "1006": {
       "id": 1006,
       "identityType": 2,
       "elementType": 3,
       "rareType": 4,
+      "developAttributeId": 1006,
       "fixedAttributeId": 1006,
-      "levelUpTemplateId": 1006,
-      "breakUpTemplateId": 1006
+      "breakUpTemplateId": 1006,
+      "awakenItemId": 11801006,
+      "unlockGainItems": [
+        22210007
+      ],
+      "genderType": 2,
+      "defaultSkinId": 101006000
     },
     "1007": {
       "id": 1007,
       "identityType": 6,
       "elementType": 2,
       "rareType": 4,
+      "developAttributeId": 1007,
       "fixedAttributeId": 1007,
-      "levelUpTemplateId": 1007,
-      "breakUpTemplateId": 1007
+      "breakUpTemplateId": 1007,
+      "awakenItemId": 11801007,
+      "unlockGainItems": [
+        22210008
+      ],
+      "genderType": 2,
+      "defaultSkinId": 101007000
     },
     "1503": {
       "id": 1503,
       "identityType": 1,
       "elementType": 3,
       "rareType": 5,
-      "fixedAttributeId": 1007,
-      "levelUpTemplateId": 1007,
-      "breakUpTemplateId": 1001
+      "developAttributeId": 1503,
+      "fixedAttributeId": 1503,
+      "breakUpTemplateId": 1503,
+      "awakenItemId": 11801503,
+      "unlockGainItems": [
+        22210009
+      ],
+      "genderType": 2,
+      "defaultSkinId": 101503000
     },
     "1005": {
       "id": 1005,
-      "identityType": 4,
+      "identityType": 6,
       "elementType": 3,
       "rareType": 4,
-      "fixedAttributeId": 1006,
-      "levelUpTemplateId": 1006,
-      "breakUpTemplateId": 1001
+      "developAttributeId": 1005,
+      "fixedAttributeId": 1005,
+      "breakUpTemplateId": 1005,
+      "awakenItemId": 11801005,
+      "unlockGainItems": [
+        22210010
+      ],
+      "genderType": 2,
+      "defaultSkinId": 101005000
     },
     "1504": {
       "id": 1504,
-      "identityType": 2,
+      "identityType": 5,
       "elementType": 1,
       "rareType": 5,
-      "fixedAttributeId": 1001,
-      "levelUpTemplateId": 1001,
-      "breakUpTemplateId": 1001
+      "developAttributeId": 1504,
+      "fixedAttributeId": 1504,
+      "breakUpTemplateId": 1504,
+      "awakenItemId": 11801504,
+      "unlockGainItems": [
+        22210011
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101504000
     },
-    "1101": {
-      "id": 1101,
+    "1002": {
+      "id": 1002,
       "identityType": 1,
       "elementType": 4,
       "rareType": 5,
-      "fixedAttributeId": 1001,
-      "levelUpTemplateId": 1001,
-      "breakUpTemplateId": 1001
+      "developAttributeId": 1002,
+      "fixedAttributeId": 1002,
+      "breakUpTemplateId": 1002,
+      "awakenItemId": 11801001,
+      "unlockGainItems": [
+        22210012,
+        22210001
+      ],
+      "genderType": 2,
+      "defaultSkinId": 101002000
+    },
+    "1009": {
+      "id": 1009,
+      "identityType": 5,
+      "elementType": 5,
+      "rareType": 4,
+      "developAttributeId": 1009,
+      "fixedAttributeId": 1009,
+      "breakUpTemplateId": 1009,
+      "awakenItemId": 11801009,
+      "unlockGainItems": [
+        22210013
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101009000
+    },
+    "1016": {
+      "id": 1016,
+      "identityType": 5,
+      "elementType": 6,
+      "rareType": 4,
+      "developAttributeId": 1016,
+      "fixedAttributeId": 1016,
+      "breakUpTemplateId": 1016,
+      "awakenItemId": 11801016,
+      "unlockGainItems": [
+        22210014
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101016000
+    },
+    "1008": {
+      "id": 1008,
+      "identityType": 3,
+      "elementType": 2,
+      "rareType": 4,
+      "developAttributeId": 1008,
+      "fixedAttributeId": 1008,
+      "breakUpTemplateId": 1008,
+      "awakenItemId": 11801008,
+      "unlockGainItems": [
+        22210015
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101008000
+    },
+    "15011": {
+      "id": 15011,
+      "identityType": 1,
+      "elementType": 1,
+      "rareType": 5,
+      "developAttributeId": 1001,
+      "fixedAttributeId": 1501,
+      "breakUpTemplateId": 1001,
+      "awakenItemId": 11801501,
+      "unlockGainItems": [
+        22210017
+      ],
+      "genderType": 1,
+      "defaultSkinId": 1015011000
+    },
+    "1011": {
+      "id": 1011,
+      "identityType": 4,
+      "elementType": 1,
+      "rareType": 4,
+      "developAttributeId": 1011,
+      "fixedAttributeId": 1011,
+      "breakUpTemplateId": 1011,
+      "awakenItemId": 11801011,
+      "unlockGainItems": [
+        22210018
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101011000
+    },
+    "1010": {
+      "id": 1010,
+      "identityType": 3,
+      "elementType": 5,
+      "rareType": 4,
+      "developAttributeId": 1010,
+      "fixedAttributeId": 1010,
+      "breakUpTemplateId": 1010,
+      "awakenItemId": 11801010,
+      "unlockGainItems": [
+        22210019
+      ],
+      "genderType": 2,
+      "defaultSkinId": 101010000
+    },
+    "1509": {
+      "id": 1509,
+      "identityType": 2,
+      "elementType": 6,
+      "rareType": 5,
+      "developAttributeId": 1509,
+      "fixedAttributeId": 1509,
+      "breakUpTemplateId": 1509,
+      "awakenItemId": 11801509,
+      "unlockGainItems": [
+        22210020
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101509000
+    },
+    "1013": {
+      "id": 1013,
+      "identityType": 2,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1013,
+      "fixedAttributeId": 1013,
+      "breakUpTemplateId": 1013,
+      "awakenItemId": 11801013,
+      "unlockGainItems": [
+        22210021
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101013000
+    },
+    "1014": {
+      "id": 1014,
+      "identityType": 2,
+      "elementType": 4,
+      "rareType": 4,
+      "developAttributeId": 1014,
+      "fixedAttributeId": 1014,
+      "breakUpTemplateId": 1014,
+      "awakenItemId": 11801014,
+      "unlockGainItems": [
+        22210022
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101014000
+    },
+    "1507": {
+      "id": 1507,
+      "identityType": 4,
+      "elementType": 7,
+      "rareType": 5,
+      "developAttributeId": 1507,
+      "fixedAttributeId": 1507,
+      "breakUpTemplateId": 1507,
+      "awakenItemId": 11801507,
+      "unlockGainItems": [
+        22210023
+      ],
+      "genderType": 1,
+      "defaultSkinId": 101507000
     }
   }
 }

@@ -28,6 +28,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PCaseStageTable> PCaseStageTable = [];
     internal readonly Dictionary<string, PCaseTable> PCaseTable = [];
     internal readonly Dictionary<string, PCharacterConstTable> PCharacterConstTable = [];
+    internal readonly Dictionary<string, PCharacterConstConfig> PCharacterConstConfig = [];
     internal readonly Dictionary<string, PCharacterSkillGroupTable> PCharacterSkillGroupTable = [];
     internal readonly Dictionary<string, PCharacterTable> PCharacterTable = [];
     internal readonly Dictionary<string, PChargeAwardTable> PChargeAwardTable = [];
@@ -39,7 +40,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PDailyMissionTable> PDailyMissionTable = [];
     internal readonly Dictionary<string, PDevelopAttributeTable> PDevelopAttributeTable = [];
     internal readonly Dictionary<string, PDungeonsTypeTable> PDungeonsTypeTable = [];
-    internal readonly Dictionary<string, PFixedAttributeTable> PFixedAttributeTable = [];
+    internal readonly Dictionary<string, CFixedAttributeTable> CFixedAttributeTable = [];
+    internal readonly Dictionary<string, PBreakLimitTable> PBreakLimitTable = [];
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
     internal readonly Dictionary<string, PFunctionalNPCTable> PFunctionalNPCTable = [];
     internal readonly Dictionary<string, PGachaRebateTable> PGachaRebateTable = [];
@@ -64,7 +66,12 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PMapDataTable> PMapDataTable = [];
     internal readonly Dictionary<string, PMoneyTable> PMoneyTable = [];
     internal readonly Dictionary<string, PMonthCardTable> PMonthCardTable = [];
-    internal readonly Dictionary<string, PMotiveAttributeTable> PMotiveAttributeTable = [];
+    internal readonly Dictionary<string, PMotiveBreakLimitTable> PMotiveBreakLimitTable = [];
+    internal readonly Dictionary<string, PMotiveRefineTemplateTable> PMotiveRefineTemplateTable = [];
+    internal readonly Dictionary<string, PMotiveConstConfig> PMotiveConstConfig = [];
+    internal readonly Dictionary<string, PMotiveSkinTable> PMotiveSkinTable = [];
+    internal readonly Dictionary<string, PDecomposeMotiveTable> PDecomposeMotiveTable = [];
+    internal readonly Dictionary<string, PDecomposeConstTable> PDecomposeConstTable = [];
     internal readonly Dictionary<string, PMotiveBreakTemplateTable> PMotiveBreakTemplateTable = [];
     internal readonly Dictionary<string, PMotiveLevelCostTable> PMotiveLevelCostTable = [];
     internal readonly Dictionary<string, PMotiveLevelTemplateTable> PMotiveLevelTemplateTable = [];
@@ -121,6 +128,22 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PTemplateMailTable> PTemplateMailTable = [];
     internal readonly Dictionary<string, PTmpCharacterTable> PTmpCharacterTable = [];
     internal readonly Dictionary<string, PTmpTeamTable> PTmpTeamTable = [];
+    internal readonly Dictionary<string, PTmpTrainingGroupTable> PTmpTrainingGroupTable = [];
+    internal readonly Dictionary<string, PTmpTalentTable> PTmpTalentTable = [];
+    internal readonly Dictionary<string, PTmpMotiveTable> PTmpMotiveTable = [];
+    internal readonly Dictionary<string, PTmpMainEquipmentTable> PTmpMainEquipmentTable = [];
+    internal readonly Dictionary<string, PTmpSubEquipmentTable> PTmpSubEquipmentTable = [];
+    internal readonly Dictionary<string, PMainEquipmentTable> PMainEquipmentTable = [];
+    internal readonly Dictionary<string, PSubEquipmentTable> PSubEquipmentTable = [];
+    internal readonly Dictionary<string, PSubEquipmentAttrGroupTable> PSubEquipmentAttrGroupTable = [];
+    internal readonly Dictionary<string, PMainEquipmentRefineTable> PMainEquipmentRefineTable = [];
+    internal readonly Dictionary<string, PSubEquipmentAttrScaleTable> PSubEquipmentAttrScaleTable = [];
+    internal readonly Dictionary<string, PMainEquipmentEnchantTable> PMainEquipmentEnchantTable = [];
+    internal readonly Dictionary<string, PMainEquipmentEnchantLvTable> PMainEquipmentEnchantLvTable = [];
+    internal readonly Dictionary<string, PSubEquipmentSuitTable> PSubEquipmentSuitTable = [];
+    internal readonly Dictionary<string, PEquipmentConstConfig> PEquipmentConstConfig = [];
+    internal readonly Dictionary<string, PConstellationTable> PConstellationTable = [];
+    internal readonly Dictionary<string, PMapTeamTable> PMapTeamTable = [];
     internal readonly Dictionary<string, PUnlockConditionTable> PUnlockConditionTable = [];
     internal readonly Dictionary<string, PUnlockFeatureTable> PUnlockFeatureTable = [];
     internal readonly Dictionary<string, PWPAdvContentTable> PWPAdvContentTable = [];
@@ -164,7 +187,6 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public MapAssets Maps { get; private set; } = null!;
     public SkillAssets Skills { get; private set; } = null!;
     public TalentAssets Talents { get; private set; } = null!;
-    public CharacterBonusAssets Bonuses { get; private set; } = null!;
     public GuideAssets Guides { get; private set; } = null!;
     public DropAssets Drops { get; private set; } = null!;
     public MailAssets Mail { get; private set; } = null!;
@@ -188,6 +210,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public RegionProgressAssets RegionProgress { get; private set; } = null!;
     public SilverCreatureAssets SilverCreatures { get; private set; } = null!;
     public TmpTeamAssets TmpTeams { get; private set; } = null!;
+    public TrialLoadoutAssets TrialLoadouts { get; private set; } = null!;
+    public ConstellationAssets Constellations { get; private set; } = null!;
     public ChargeAssets Charge { get; private set; } = null!;
     public DropTableAssets DropTable { get; private set; } = null!;
     public BattleRewardAssets BattleRewards { get; private set; } = null!;
@@ -208,9 +232,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Inside = new InsideAttributeAssets(PInsideAttributeTable, CBattleAttributeTable);
 
         Characters = new CharacterAssets(
-            PCharacterTable, PCharacterSkillGroupTable, PSkillGrowthTable, PBreakTemplateTable, PLevelUpTemplateTable);
+            PCharacterTable, PCharacterSkillGroupTable, PSkillGrowthTable, PBreakTemplateTable,
+            PLevelUpTemplateTable, PBreakLimitTable);
         var columns = new AttributeColumns(Inside, POutsideAttributeTable);
-        Attribs = new AttribAssets(PDevelopAttributeTable, PFixedAttributeTable, POutsideAttributeTable, Inside, columns);
+        Attribs = new AttribAssets(PDevelopAttributeTable, CFixedAttributeTable, POutsideAttributeTable, Inside, columns);
         GlobalConfig = new GlobalConfigAssets(SServerGlobalConfig);
         Progression = new ProgressionAssets(PLevelUpExpTable, PTeamLevelTable, PWorldLevelTable);
         TeamExpAwards = new TeamExpAssets(PTeamExpAwardTable);
@@ -230,10 +255,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Mail = new MailAssets(PTemplateMailTable);
         Shops = new ShopAssets(PShopTable, PShopGoodsTable, PShopBuffTable);
 
-        Motives = new MotiveAssets(
-            PMotiveTable, PMotiveLevelCostTable, PMotiveLevelTemplateTable,
-            PMotiveBreakTemplateTable, PMotiveAttributeTable);
-        Bonuses = new CharacterBonusAssets(PMotiveAttributeTable, columns, Motives);
+        Motives = new MotiveAssets(this);
 
         Gacha = new GachaAssets(
             PGachaTable, PGachaRebateTable, Characters, Motives, Items,
@@ -269,7 +291,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PCollectionSubRegionMapping, Drops);
         SilverCreatures = new SilverCreatureAssets(PSilverCreatureCombineTable, PSilverCreatureGrowthTable,
             CSilverCreatureFightAttribute, columns);
-        TmpTeams = new TmpTeamAssets(PTmpTeamTable, PTmpCharacterTable, Characters);
+        TmpTeams = new TmpTeamAssets(PTmpTeamTable, PTmpCharacterTable, PTmpTrainingGroupTable,
+            PMapTeamTable, Maps, PCharacterConstConfig);
+        Constellations = new ConstellationAssets(PConstellationTable, PCharacterTable, Inside);
+        TrialLoadouts = new TrialLoadoutAssets(this);
         Charge = new ChargeAssets(PChargeAwardTable, PChargeMoneyTable, PMonthCardTable, Items);
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable, CRepeatableDungeonsBattleTable, DropTable);
 

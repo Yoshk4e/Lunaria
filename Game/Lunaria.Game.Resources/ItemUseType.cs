@@ -31,5 +31,7 @@ public enum ItemUseType
     AddTeamExp = 10,
 
     /// <summary>Param[0] names the battle pass. Each item gives one XP.</summary>
-    AddBpExp = 11
+    AddBpExp = 11,
+
+    AddEquipment = 13
 }

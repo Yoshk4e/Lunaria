@@ -1,0 +1,52 @@
+{
+  "P_MainEquipmentEnchantLvTable": {
+    "1": {
+      "id": 1,
+      "upgradeId": 1,
+      "level": 0,
+      "factor": 10000
+    },
+    "2": {
+      "id": 2,
+      "upgradeId": 1,
+      "level": 1,
+      "factor": 20000
+    },
+    "3": {
+      "id": 3,
+      "upgradeId": 1,
+      "level": 2,
+      "factor": 30000
+    },
+    "4": {
+      "id": 4,
+      "upgradeId": 1,
+      "level": 3,
+      "factor": 40000
+    },
+    "5": {
+      "id": 5,
+      "upgradeId": 1,
+      "level": 4,
+      "factor": 50000
+    },
+    "6": {
+      "id": 6,
+      "upgradeId": 2,
+      "level": 0,
+      "factor": 10000
+    },
+    "7": {
+      "id": 7,
+      "upgradeId": 2,
+      "level": 1,
+      "factor": 20000
+    },
+    "8": {
+      "id": 8,
+      "upgradeId": 2,
+      "level": 2,
+      "factor": 30000
+    }
+  }
+}

@@ -49,6 +49,15 @@ public sealed class InsideAttributeAssets
             id :
             throw new ResourceException("P_InsideAttributeTable.json", $"p_insideattributetable: missing attribute {enumName}");
 
+    public AttributeModifier Modifier(string name, decimal value)
+    {
+        if (name.EndsWith("_Add", StringComparison.Ordinal))
+            return new(Id(name[..^"_Add".Length]), 0, value, 0);
+        if (name.EndsWith("_Multi", StringComparison.Ordinal))
+            return new(Id(name[..^"_Multi".Length]), 0, 0, value);
+        return new(Id(name), value, 0, 0);
+    }
+
     private int RequireId(string name) => Id(name);
 
     /// <summary>GetValueForBattle divides flat stats by 10000 but uses permyriad rates directly.</summary>

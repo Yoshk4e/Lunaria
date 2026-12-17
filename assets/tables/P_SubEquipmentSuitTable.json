@@ -1,0 +1,148 @@
+{
+  "P_SubEquipmentSuitTable": {
+    "1": {
+      "id": 1,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9084
+      ]
+    },
+    "2": {
+      "id": 2,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9054
+      ]
+    },
+    "3": {
+      "id": 3,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9104
+      ]
+    },
+    "4": {
+      "id": 4,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9114
+      ]
+    },
+    "5": {
+      "id": 5,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9124
+      ]
+    },
+    "6": {
+      "id": 6,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9024
+      ]
+    },
+    "7": {
+      "id": 7,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9074
+      ]
+    },
+    "8": {
+      "id": 8,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9064
+      ]
+    },
+    "9": {
+      "id": 9,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9174
+      ]
+    },
+    "10": {
+      "id": 10,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9044
+      ]
+    },
+    "11": {
+      "id": 11,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9034
+      ]
+    },
+    "12": {
+      "id": 12,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9095
+      ]
+    },
+    "13": {
+      "id": 13,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9014
+      ]
+    },
+    "14": {
+      "id": 14,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9311
+      ]
+    },
+    "15": {
+      "id": 15,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9154
+      ]
+    },
+    "16": {
+      "id": 16,
+      "pieceCount": [
+        4
+      ],
+      "affixId": [
+        9094
+      ]
+    }
+  }
+}

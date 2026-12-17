@@ -16,7 +16,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "101001001001": {
       "id": 101001001001,
@@ -34,7 +35,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "101001001002": {
       "id": 101001001002,
@@ -52,7 +54,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "901001001001": {
       "id": 901001001001,
@@ -70,7 +73,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30019,
-      "presetTod": 1
+      "presetTod": 1,
+      "mapTeamId": 16
     },
     "999001001001": {
       "id": 999001001001,
@@ -88,7 +92,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "998001001001": {
       "id": 998001001001,
@@ -106,7 +111,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "997001001001": {
       "id": 997001001001,
@@ -124,7 +130,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "300001001001": {
       "id": 300001001001,
@@ -142,7 +149,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30023,
-      "presetTod": 1
+      "presetTod": 1,
+      "mapTeamId": 0
     },
     "301001001001": {
       "id": 301001001001,
@@ -160,7 +168,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30047,
-      "presetTod": 2
+      "presetTod": 2,
+      "mapTeamId": 1
     },
     "302001001001": {
       "id": 302001001001,
@@ -178,7 +187,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30046,
-      "presetTod": 1
+      "presetTod": 1,
+      "mapTeamId": 0
     },
     "200001001001": {
       "id": 200001001001,
@@ -196,7 +206,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30046,
-      "presetTod": 1
+      "presetTod": 1,
+      "mapTeamId": 0
     },
     "201001001001": {
       "id": 201001001001,
@@ -214,7 +225,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30046,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "201001001002": {
       "id": 201001001002,
@@ -232,7 +244,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30046,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "201001001003": {
       "id": 201001001003,
@@ -250,7 +263,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30110,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "201001001004": {
       "id": 201001001004,
@@ -268,7 +282,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30110,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "201001001005": {
       "id": 201001001005,
@@ -286,7 +301,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30110,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "202001001001": {
       "id": 202001001001,
@@ -304,7 +320,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30111,
-      "presetTod": 1
+      "presetTod": 1,
+      "mapTeamId": 0
     },
     "203001001001": {
       "id": 203001001001,
@@ -322,7 +339,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30046,
-      "presetTod": 4
+      "presetTod": 4,
+      "mapTeamId": 0
     },
     "205001001001": {
       "id": 205001001001,
@@ -340,7 +358,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "206001001001": {
       "id": 206001001001,
@@ -358,7 +377,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30018,
-      "presetTod": 13
+      "presetTod": 13,
+      "mapTeamId": 0
     },
     "207001001001": {
       "id": 207001001001,
@@ -376,7 +396,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30109,
-      "presetTod": 9
+      "presetTod": 9,
+      "mapTeamId": 10
     },
     "209001001001": {
       "id": 209001001001,
@@ -394,7 +415,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30104,
-      "presetTod": 5
+      "presetTod": 5,
+      "mapTeamId": 2
     },
     "210001001001": {
       "id": 210001001001,
@@ -412,7 +434,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 0,
-      "presetTod": 4
+      "presetTod": 4,
+      "mapTeamId": 0
     },
     "100001001001": {
       "id": 100001001001,
@@ -430,7 +453,8 @@
       "npcFlowDistributeId": 9,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001001002": {
       "id": 100001001002,
@@ -448,7 +472,8 @@
       "npcFlowDistributeId": 8,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001001003": {
       "id": 100001001003,
@@ -466,7 +491,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001001004": {
       "id": 100001001004,
@@ -484,7 +510,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001002001": {
       "id": 100001002001,
@@ -502,7 +529,8 @@
       "npcFlowDistributeId": 7,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001002002": {
       "id": 100001002002,
@@ -520,7 +548,8 @@
       "npcFlowDistributeId": 6,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001002003": {
       "id": 100001002003,
@@ -538,7 +567,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001002004": {
       "id": 100001002004,
@@ -556,7 +586,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001002005": {
       "id": 100001002005,
@@ -574,7 +605,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001002006": {
       "id": 100001002006,
@@ -592,7 +624,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001003001": {
       "id": 100001003001,
@@ -610,7 +643,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001004001": {
       "id": 100001004001,
@@ -628,7 +662,8 @@
       "npcFlowDistributeId": 4,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001004002": {
       "id": 100001004002,
@@ -646,7 +681,8 @@
       "npcFlowDistributeId": 5,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "100001005001": {
       "id": 100001005001,
@@ -664,7 +700,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 30018,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "303001001001": {
       "id": 303001001001,
@@ -682,7 +719,8 @@
       "npcFlowDistributeId": 1000,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "500001001001": {
       "id": 500001001001,
@@ -700,7 +738,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "500001001002": {
       "id": 500001001002,
@@ -718,7 +757,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "304001001001": {
       "id": 304001001001,
@@ -736,7 +776,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 1
+      "presetTod": 1,
+      "mapTeamId": 0
     },
     "501001001001": {
       "id": 501001001001,
@@ -754,7 +795,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "502001001001": {
       "id": 502001001001,
@@ -772,7 +814,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "503001001001": {
       "id": 503001001001,
@@ -790,7 +833,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 1,
       "backgroundMusicId": 0,
-      "presetTod": 0
+      "presetTod": 0,
+      "mapTeamId": 0
     },
     "211001001001": {
       "id": 211001001001,
@@ -811,7 +855,8 @@
       "presetTod": 6,
       "subLevelIds": [
         1002
-      ]
+      ],
+      "mapTeamId": 0
     },
     "212001001001": {
       "id": 212001001001,
@@ -829,7 +874,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30047,
-      "presetTod": 2
+      "presetTod": 2,
+      "mapTeamId": 3
     },
     "213001001001": {
       "id": 213001001001,
@@ -850,7 +896,8 @@
       "presetTod": 8,
       "subLevelIds": [
         1003
-      ]
+      ],
+      "mapTeamId": 7
     },
     "214001001001": {
       "id": 214001001001,
@@ -868,7 +915,8 @@
       "npcFlowDistributeId": 1,
       "worldType": 2,
       "backgroundMusicId": 30047,
-      "presetTod": 2
+      "presetTod": 2,
+      "mapTeamId": 18
     }
   }
 }

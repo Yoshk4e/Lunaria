@@ -1,0 +1,827 @@
+{
+  "P_MotiveSkinTable": {
+    "1": {
+      "id": 1,
+      "motiveId": 12051001,
+      "backgroundDesc": 1112051001,
+      "icon": "T_Icon_CharacterWeapon_12052001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12052001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12052001"
+    },
+    "2": {
+      "id": 2,
+      "motiveId": 12052001,
+      "backgroundDesc": 1112052001,
+      "icon": "T_Icon_CharacterWeapon_12053001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12053001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12053001"
+    },
+    "3": {
+      "id": 3,
+      "motiveId": 12053001,
+      "backgroundDesc": 1112053001,
+      "icon": "T_Icon_CharacterWeapon_12054001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12054001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12054001"
+    },
+    "4": {
+      "id": 4,
+      "motiveId": 12054001,
+      "backgroundDesc": 1112054001,
+      "icon": "T_Icon_CharacterWeapon_12055001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12055001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12055001"
+    },
+    "5": {
+      "id": 5,
+      "motiveId": 12055001,
+      "backgroundDesc": 1112055001,
+      "icon": "T_Icon_CharacterWeapon_12056001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12056001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12056001"
+    },
+    "6": {
+      "id": 6,
+      "motiveId": 12056001,
+      "backgroundDesc": 1112056001,
+      "icon": "T_Icon_CharacterWeapon_12051002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12051002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12051002"
+    },
+    "7": {
+      "id": 7,
+      "motiveId": 12051002,
+      "backgroundDesc": 1112051002,
+      "icon": "T_Icon_CharacterWeapon_12052002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12052002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12052002_Back"
+    },
+    "8": {
+      "id": 8,
+      "motiveId": 12052002,
+      "backgroundDesc": 1112052002,
+      "icon": "T_Icon_CharacterWeapon_12053002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12053002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12053002"
+    },
+    "9": {
+      "id": 9,
+      "motiveId": 12053002,
+      "backgroundDesc": 1112053002,
+      "icon": "T_Icon_CharacterWeapon_12054002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12054002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12054002"
+    },
+    "11": {
+      "id": 11,
+      "motiveId": 12055002,
+      "backgroundDesc": 1112055002,
+      "icon": "T_Icon_CharacterWeapon_12056002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12056002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12056002"
+    },
+    "12": {
+      "id": 12,
+      "motiveId": 12056002,
+      "backgroundDesc": 1112056002,
+      "icon": "T_Icon_CharacterWeapon_12041001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041001"
+    },
+    "13": {
+      "id": 13,
+      "motiveId": 12041001,
+      "backgroundDesc": 1112041001,
+      "icon": "T_Icon_CharacterWeapon_12042001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042001"
+    },
+    "14": {
+      "id": 14,
+      "motiveId": 12042001,
+      "backgroundDesc": 1112042001,
+      "icon": "T_Icon_CharacterWeapon_12043001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043001"
+    },
+    "15": {
+      "id": 15,
+      "motiveId": 12043001,
+      "backgroundDesc": 1112043001,
+      "icon": "T_Icon_CharacterWeapon_12044001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044001"
+    },
+    "16": {
+      "id": 16,
+      "motiveId": 12044001,
+      "backgroundDesc": 1112044001,
+      "icon": "T_Icon_CharacterWeapon_12045001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045001"
+    },
+    "17": {
+      "id": 17,
+      "motiveId": 12045001,
+      "backgroundDesc": 1112045001,
+      "icon": "T_Icon_CharacterWeapon_12046001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046001"
+    },
+    "18": {
+      "id": 18,
+      "motiveId": 12046001,
+      "backgroundDesc": 1112046001,
+      "icon": "T_Icon_CharacterWeapon_12041002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041002"
+    },
+    "19": {
+      "id": 19,
+      "motiveId": 12041002,
+      "backgroundDesc": 1112041002,
+      "icon": "T_Icon_CharacterWeapon_12042002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042002"
+    },
+    "20": {
+      "id": 20,
+      "motiveId": 12042002,
+      "backgroundDesc": 1112042002,
+      "icon": "T_Icon_CharacterWeapon_12043002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043002"
+    },
+    "21": {
+      "id": 21,
+      "motiveId": 12043002,
+      "backgroundDesc": 1112043002,
+      "icon": "T_Icon_CharacterWeapon_12044002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044002"
+    },
+    "22": {
+      "id": 22,
+      "motiveId": 12044002,
+      "backgroundDesc": 1112044002,
+      "icon": "T_Icon_CharacterWeapon_12045002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045002"
+    },
+    "23": {
+      "id": 23,
+      "motiveId": 12045002,
+      "backgroundDesc": 1112045002,
+      "icon": "T_Icon_CharacterWeapon_12046002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046002"
+    },
+    "24": {
+      "id": 24,
+      "motiveId": 12046002,
+      "backgroundDesc": 1112046002,
+      "icon": "T_Icon_CharacterWeapon_12041003",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041003",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041003"
+    },
+    "25": {
+      "id": 25,
+      "motiveId": 12041003,
+      "backgroundDesc": 1112041003,
+      "icon": "T_Icon_CharacterWeapon_12041004",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041004",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041004"
+    },
+    "27": {
+      "id": 27,
+      "motiveId": 12041005,
+      "backgroundDesc": 1112041005,
+      "icon": "T_Icon_CharacterWeapon_12041006",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041006",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041006"
+    },
+    "29": {
+      "id": 29,
+      "motiveId": 12042003,
+      "backgroundDesc": 1112042003,
+      "icon": "T_Icon_CharacterWeapon_12045003",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045003",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045003"
+    },
+    "30": {
+      "id": 30,
+      "motiveId": 12045003,
+      "backgroundDesc": 1112045003,
+      "icon": "T_Icon_CharacterWeapon_12046003",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046003",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046003"
+    },
+    "31": {
+      "id": 31,
+      "motiveId": 12046003,
+      "backgroundDesc": 1112046003,
+      "icon": "T_Icon_CharacterWeapon_12042004",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042004",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042004"
+    },
+    "32": {
+      "id": 32,
+      "motiveId": 12042004,
+      "backgroundDesc": 1112042004,
+      "icon": "T_Icon_CharacterWeapon_12031001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12031001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12031001"
+    },
+    "33": {
+      "id": 33,
+      "motiveId": 12031001,
+      "backgroundDesc": 1112031001,
+      "icon": "T_Icon_CharacterWeapon_12032001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12032001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12032001"
+    },
+    "34": {
+      "id": 34,
+      "motiveId": 12032001,
+      "backgroundDesc": 1112032001,
+      "icon": "T_Icon_CharacterWeapon_12033001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12033001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12033001"
+    },
+    "35": {
+      "id": 35,
+      "motiveId": 12033001,
+      "backgroundDesc": 1112033001,
+      "icon": "T_Icon_CharacterWeapon_12034001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12034001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12034001"
+    },
+    "36": {
+      "id": 36,
+      "motiveId": 12034001,
+      "backgroundDesc": 1112034001,
+      "icon": "T_Icon_CharacterWeapon_12035001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12035001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12035001"
+    },
+    "37": {
+      "id": 37,
+      "motiveId": 12035001,
+      "backgroundDesc": 1112035001,
+      "icon": "T_Icon_CharacterWeapon_12036001",
+      "surface": "T_Icon_CharacterWeapon_Middle_12036001",
+      "artwork": "T_Icon_CharacterWeapon_BG_12036001"
+    },
+    "38": {
+      "id": 38,
+      "motiveId": 12036001,
+      "backgroundDesc": 1112036001,
+      "icon": "T_Icon_CharacterWeapon_12031002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12031002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12031002"
+    },
+    "39": {
+      "id": 39,
+      "motiveId": 12031002,
+      "backgroundDesc": 1112031002,
+      "icon": "T_Icon_CharacterWeapon_12032002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12032002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12032002"
+    },
+    "40": {
+      "id": 40,
+      "motiveId": 12032002,
+      "backgroundDesc": 1112032002,
+      "icon": "T_Icon_CharacterWeapon_12033002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12033002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12033002"
+    },
+    "41": {
+      "id": 41,
+      "motiveId": 12033002,
+      "backgroundDesc": 1112033002,
+      "icon": "T_Icon_CharacterWeapon_12034002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12034002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12034002"
+    },
+    "42": {
+      "id": 42,
+      "motiveId": 12034002,
+      "backgroundDesc": 1112034002,
+      "icon": "T_Icon_CharacterWeapon_12035002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12035002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12035002"
+    },
+    "43": {
+      "id": 43,
+      "motiveId": 12035002,
+      "backgroundDesc": 1112035002,
+      "icon": "T_Icon_CharacterWeapon_12036002",
+      "surface": "T_Icon_CharacterWeapon_Middle_12036002",
+      "artwork": "T_Icon_CharacterWeapon_BG_12036002"
+    },
+    "44": {
+      "id": 44,
+      "motiveId": 12036002,
+      "backgroundDesc": 1112036002,
+      "icon": "T_Icon_CharacterWeapon_12033003",
+      "surface": "T_Icon_CharacterWeapon_Middle_12033003",
+      "artwork": "T_Icon_CharacterWeapon_BG_12033003"
+    },
+    "45": {
+      "id": 45,
+      "motiveId": 12033003,
+      "backgroundDesc": 1112033003
+    },
+    "120560010": {
+      "id": 120560010,
+      "motiveId": 12056001,
+      "backgroundDesc": 1512056001,
+      "icon": "T_Icon_CharacterWeapon_12056001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12056001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12056001_Back"
+    },
+    "120510010": {
+      "id": 120510010,
+      "motiveId": 12051001,
+      "backgroundDesc": 1512051001,
+      "icon": "T_Icon_CharacterWeapon_12051001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12051001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12051001_Back"
+    },
+    "120530010": {
+      "id": 120530010,
+      "motiveId": 12053001,
+      "backgroundDesc": 1512053001,
+      "icon": "T_Icon_CharacterWeapon_12053001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12053001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12053001_Back"
+    },
+    "120520010": {
+      "id": 120520010,
+      "motiveId": 12052001,
+      "backgroundDesc": 1512052001,
+      "icon": "T_Icon_CharacterWeapon_12052001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12052001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12052001_Back"
+    },
+    "120510020": {
+      "id": 120510020,
+      "motiveId": 12051002,
+      "backgroundDesc": 1512051002,
+      "icon": "T_Icon_CharacterWeapon_12051002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12051002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12051002_Back"
+    },
+    "120550010": {
+      "id": 120550010,
+      "motiveId": 12055001,
+      "backgroundDesc": 1512055001,
+      "icon": "T_Icon_CharacterWeapon_12055001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12055001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12055001_Back"
+    },
+    "120550020": {
+      "id": 120550020,
+      "motiveId": 12055002,
+      "backgroundDesc": 1512055002,
+      "icon": "T_Icon_CharacterWeapon_12055002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12055002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12055002_Back"
+    },
+    "120540010": {
+      "id": 120540010,
+      "motiveId": 12054001,
+      "backgroundDesc": 1512054001,
+      "icon": "T_Icon_CharacterWeapon_12054001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12054001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12054001_Back"
+    },
+    "120530020": {
+      "id": 120530020,
+      "motiveId": 12053002,
+      "backgroundDesc": 1512053002,
+      "icon": "T_Icon_CharacterWeapon_12053002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12053002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12053002_Back"
+    },
+    "120550030": {
+      "id": 120550030,
+      "motiveId": 12055003,
+      "backgroundDesc": 1512055003,
+      "icon": "T_Icon_CharacterWeapon_12055003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12055003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12055003_Back"
+    },
+    "120560020": {
+      "id": 120560020,
+      "motiveId": 12056002,
+      "backgroundDesc": 1512056002,
+      "icon": "T_Icon_CharacterWeapon_12056002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12056002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12056002_Back"
+    },
+    "120510030": {
+      "id": 120510030,
+      "motiveId": 12051003,
+      "backgroundDesc": 1512051003,
+      "icon": "T_Icon_CharacterWeapon_12051003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12051003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12051003_Back"
+    },
+    "120520020": {
+      "id": 120520020,
+      "motiveId": 12052002,
+      "backgroundDesc": 1512052002,
+      "icon": "T_Icon_CharacterWeapon_12052002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12052002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12052002_Back"
+    },
+    "120530030": {
+      "id": 120530030,
+      "motiveId": 12053003,
+      "backgroundDesc": 1512053003,
+      "icon": "T_Icon_CharacterWeapon_12053003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12053003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12053003_Back"
+    },
+    "120540020": {
+      "id": 120540020,
+      "motiveId": 12054002,
+      "backgroundDesc": 1512054002,
+      "icon": "T_Icon_CharacterWeapon_12054002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12054002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12054002_Back"
+    },
+    "120460010": {
+      "id": 120460010,
+      "motiveId": 12046001,
+      "icon": "T_Icon_CharacterWeapon_12046001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046001_Back"
+    },
+    "120410010": {
+      "id": 120410010,
+      "motiveId": 12041001,
+      "icon": "T_Icon_CharacterWeapon_12041001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041001_Back"
+    },
+    "120420030": {
+      "id": 120420030,
+      "motiveId": 12042003,
+      "icon": "T_Icon_CharacterWeapon_12042003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042003_Back"
+    },
+    "120420010": {
+      "id": 120420010,
+      "motiveId": 12042001,
+      "icon": "T_Icon_CharacterWeapon_12042001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042001_Back"
+    },
+    "120420020": {
+      "id": 120420020,
+      "motiveId": 12042002,
+      "icon": "T_Icon_CharacterWeapon_12042002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042002_Back"
+    },
+    "120440010": {
+      "id": 120440010,
+      "motiveId": 12044001,
+      "icon": "T_Icon_CharacterWeapon_12044001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044001_Back"
+    },
+    "120420040": {
+      "id": 120420040,
+      "motiveId": 12042004,
+      "icon": "T_Icon_CharacterWeapon_12042004_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042004_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042004_Back"
+    },
+    "120450030": {
+      "id": 120450030,
+      "motiveId": 12045003,
+      "icon": "T_Icon_CharacterWeapon_12045003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045003_Back"
+    },
+    "120450010": {
+      "id": 120450010,
+      "motiveId": 12045001,
+      "icon": "T_Icon_CharacterWeapon_12045001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045001_Back"
+    },
+    "120460020": {
+      "id": 120460020,
+      "motiveId": 12046002,
+      "icon": "T_Icon_CharacterWeapon_12046002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046002_Back"
+    },
+    "120460030": {
+      "id": 120460030,
+      "motiveId": 12046003,
+      "icon": "T_Icon_CharacterWeapon_12046003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046003_Back"
+    },
+    "120430020": {
+      "id": 120430020,
+      "motiveId": 12043002,
+      "icon": "T_Icon_CharacterWeapon_12043002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043002_Back"
+    },
+    "120430010": {
+      "id": 120430010,
+      "motiveId": 12043001,
+      "icon": "T_Icon_CharacterWeapon_12043001_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043001_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043001_Back"
+    },
+    "120450020": {
+      "id": 120450020,
+      "motiveId": 12045002,
+      "icon": "T_Icon_CharacterWeapon_12045002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045002_Back"
+    },
+    "120420060": {
+      "id": 120420060,
+      "motiveId": 12042006,
+      "icon": "T_Icon_CharacterWeapon_12042006_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042006_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042006_Back"
+    },
+    "120420090": {
+      "id": 120420090,
+      "motiveId": 12042009,
+      "icon": "T_Icon_CharacterWeapon_12042009_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042009_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042009_Back"
+    },
+    "120440020": {
+      "id": 120440020,
+      "motiveId": 12044002,
+      "icon": "T_Icon_CharacterWeapon_12044002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044002_Back"
+    },
+    "120460040": {
+      "id": 120460040,
+      "motiveId": 12046004,
+      "icon": "T_Icon_CharacterWeapon_12046004_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046004_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046004_Back"
+    },
+    "120420050": {
+      "id": 120420050,
+      "motiveId": 12042005,
+      "icon": "T_Icon_CharacterWeapon_12042005_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042005_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042005_Back"
+    },
+    "120450040": {
+      "id": 120450040,
+      "motiveId": 12045004,
+      "icon": "T_Icon_CharacterWeapon_12045004_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045004_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045004_Back"
+    },
+    "120450060": {
+      "id": 120450060,
+      "motiveId": 12045006,
+      "icon": "T_Icon_CharacterWeapon_12043006_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043006_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043006_Back"
+    },
+    "120440030": {
+      "id": 120440030,
+      "motiveId": 12044003,
+      "icon": "T_Icon_CharacterWeapon_12044003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044003_Back"
+    },
+    "120430050": {
+      "id": 120430050,
+      "motiveId": 12043005,
+      "icon": "T_Icon_CharacterWeapon_12043005_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043005_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043005_Back"
+    },
+    "120440060": {
+      "id": 120440060,
+      "motiveId": 12044006,
+      "icon": "T_Icon_CharacterWeapon_12044006_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044006_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044006_Back"
+    },
+    "120430030": {
+      "id": 120430030,
+      "motiveId": 12043003,
+      "icon": "T_Icon_CharacterWeapon_12043003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043003_Back"
+    },
+    "120430070": {
+      "id": 120430070,
+      "motiveId": 12043007,
+      "icon": "T_Icon_CharacterWeapon_12043007_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043007_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043007_Back"
+    },
+    "120410020": {
+      "id": 120410020,
+      "motiveId": 12041002,
+      "icon": "T_Icon_CharacterWeapon_12041002_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041002_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041002_Back"
+    },
+    "120410030": {
+      "id": 120410030,
+      "motiveId": 12041003,
+      "icon": "T_Icon_CharacterWeapon_12041003_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041003_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041003_Back"
+    },
+    "120410070": {
+      "id": 120410070,
+      "motiveId": 12041007,
+      "icon": "T_Icon_CharacterWeapon_12041009_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041009_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041009_Back"
+    },
+    "120410080": {
+      "id": 120410080,
+      "motiveId": 12041008,
+      "icon": "T_Icon_CharacterWeapon_12041008_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041008_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041008_Back"
+    },
+    "120410090": {
+      "id": 120410090,
+      "motiveId": 12041009,
+      "icon": "T_Icon_CharacterWeapon_12041010_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041010_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041010_Back"
+    },
+    "120460050": {
+      "id": 120460050,
+      "motiveId": 12046005,
+      "icon": "T_Icon_CharacterWeapon_12046005_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046005_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046005_Back"
+    },
+    "120460080": {
+      "id": 120460080,
+      "motiveId": 12046008,
+      "icon": "T_Icon_CharacterWeapon_12046008_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12046008_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12046008_Back"
+    },
+    "120320010": {
+      "id": 120320010,
+      "motiveId": 12032001,
+      "icon": "T_Icon_CharacterWeapon_12032001_Back"
+    },
+    "120320020": {
+      "id": 120320020,
+      "motiveId": 12032002,
+      "icon": "T_Icon_CharacterWeapon_12032002_Back"
+    },
+    "120320030": {
+      "id": 120320030,
+      "motiveId": 12032003,
+      "icon": "T_Icon_CharacterWeapon_12032003_Back"
+    },
+    "120350010": {
+      "id": 120350010,
+      "motiveId": 12035001,
+      "icon": "T_Icon_CharacterWeapon_12035001_Back"
+    },
+    "120350020": {
+      "id": 120350020,
+      "motiveId": 12035002,
+      "icon": "T_Icon_CharacterWeapon_12035002_Back"
+    },
+    "120350030": {
+      "id": 120350030,
+      "motiveId": 12035003,
+      "icon": "T_Icon_CharacterWeapon_12035003_Back"
+    },
+    "120340010": {
+      "id": 120340010,
+      "motiveId": 12034001,
+      "icon": "T_Icon_CharacterWeapon_12034001_Back"
+    },
+    "120340020": {
+      "id": 120340020,
+      "motiveId": 12034002,
+      "icon": "T_Icon_CharacterWeapon_12034002_Back"
+    },
+    "120340030": {
+      "id": 120340030,
+      "motiveId": 12034003,
+      "icon": "T_Icon_CharacterWeapon_12034003_Back"
+    },
+    "120330010": {
+      "id": 120330010,
+      "motiveId": 12033001,
+      "icon": "T_Icon_CharacterWeapon_12033001_Back"
+    },
+    "120330020": {
+      "id": 120330020,
+      "motiveId": 12033002,
+      "icon": "T_Icon_CharacterWeapon_12033002_Back"
+    },
+    "120330030": {
+      "id": 120330030,
+      "motiveId": 12033003,
+      "icon": "T_Icon_CharacterWeapon_12033003_Back"
+    },
+    "120310010": {
+      "id": 120310010,
+      "motiveId": 12031001,
+      "icon": "T_Icon_CharacterWeapon_12031001_Back"
+    },
+    "120310020": {
+      "id": 120310020,
+      "motiveId": 12031002,
+      "icon": "T_Icon_CharacterWeapon_12031002_Back"
+    },
+    "120310030": {
+      "id": 120310030,
+      "motiveId": 12031003,
+      "icon": "T_Icon_CharacterWeapon_12031003_Back"
+    },
+    "120360010": {
+      "id": 120360010,
+      "motiveId": 12036001,
+      "icon": "T_Icon_CharacterWeapon_12036001_Back"
+    },
+    "120360020": {
+      "id": 120360020,
+      "motiveId": 12036002,
+      "icon": "T_Icon_CharacterWeapon_12036002_Back"
+    },
+    "120360030": {
+      "id": 120360030,
+      "motiveId": 12036003,
+      "icon": "T_Icon_CharacterWeapon_12036003_Back"
+    },
+    "120440080": {
+      "id": 120440080,
+      "motiveId": 12044008,
+      "icon": "T_Icon_CharacterWeapon_12044008_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044008_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044008_Back"
+    },
+    "120450070": {
+      "id": 120450070,
+      "motiveId": 12045007,
+      "icon": "T_Icon_CharacterWeapon_12045007_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045007_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045007_Back"
+    },
+    "120450050": {
+      "id": 120450050,
+      "motiveId": 12045005,
+      "icon": "T_Icon_CharacterWeapon_12045005_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12045005_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12045005_Back"
+    },
+    "120440050": {
+      "id": 120440050,
+      "motiveId": 12044005,
+      "icon": "T_Icon_CharacterWeapon_12044005_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12044005_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12044005_Back"
+    },
+    "120430040": {
+      "id": 120430040,
+      "motiveId": 12043004,
+      "icon": "T_Icon_CharacterWeapon_12043004_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12043004_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12043004_Back"
+    },
+    "120420080": {
+      "id": 120420080,
+      "motiveId": 12042008,
+      "icon": "T_Icon_CharacterWeapon_12042008_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12042008_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12042008_Back"
+    },
+    "120410050": {
+      "id": 120410050,
+      "motiveId": 12041005,
+      "icon": "T_Icon_CharacterWeapon_12041005_Back",
+      "surface": "T_Icon_CharacterWeapon_Middle_12041005_Back",
+      "artwork": "T_Icon_CharacterWeapon_BG_12041005_Back"
+    }
+  }
+}

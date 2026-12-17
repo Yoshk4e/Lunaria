@@ -2,138 +2,67 @@ using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
-public sealed class MotiveAssets
+public sealed partial class MotiveAssets
 {
-    private readonly Dictionary<uint, PMotiveAttributeTable> _attributes = [];
+    private readonly Dictionary<uint, PMotiveTable> _motives;
+    private readonly Dictionary<uint, BreakStep[]> _breaks;
+    private readonly Dictionary<(uint Rare, uint Level), PMotiveLevelCostTable> _costs;
+    private readonly Dictionary<(uint Level, uint Break), PMotiveLevelTemplateTable> _levels;
+    private readonly Dictionary<(uint Template, uint Refine), uint> _refinements;
+    private readonly Dictionary<uint, uint> _refineCaps;
+    private readonly InsideAttributeAssets _inside;
 
-    private readonly Dictionary<uint, BreakStep[]> _breaks = [];
-
-    private readonly Dictionary<(uint Template, uint Level), uint> _levelAttributes = [];
-    private readonly Dictionary<(uint Template, uint BreakLevel), uint> _breakAttributes = [];
-
-    private readonly Dictionary<(uint Rare, uint Level), uint> _levelCosts = [];
-    private readonly Dictionary<uint, PMotiveTable> _motives = [];
-
-    private readonly Dictionary<uint, uint> _rarityCeilings = [];
-
-    public MotiveAssets(
-        IReadOnlyDictionary<string, PMotiveTable> motives,
-        IReadOnlyDictionary<string, PMotiveLevelCostTable> levelCosts,
-        IReadOnlyDictionary<string, PMotiveLevelTemplateTable> levelTemplates,
-        IReadOnlyDictionary<string, PMotiveBreakTemplateTable> breaks,
-        IReadOnlyDictionary<string, PMotiveAttributeTable> attributes
-    )
+    public MotiveAssets(GameData data)
     {
-        foreach (var row in motives.Values)
+        _inside = data.Inside;
+        _motives = data.PMotiveTable.Values.ToDictionary(row => row.Id);
+        _levels = data.PMotiveLevelTemplateTable.Values.ToDictionary(row => (row.Level, row.BreakLevel));
+        _costs = data.PMotiveLevelCostTable.Values.ToDictionary(row => (row.Rare, row.Level));
+        _refinements = data.PMotiveRefineTemplateTable.Values
+            .ToDictionary(row => (row.TemplateId, row.RefineLevel), row => row.SubAttributeScale);
+        _refineCaps = data.PMotiveRefineTemplateTable.Values.GroupBy(row => row.TemplateId)
+            .ToDictionary(group => group.Key, group => group.Max(row => row.RefineLevel));
+        var caps = _levels.Values.GroupBy(row => row.BreakLevel)
+            .ToDictionary(group => group.Key, group => group.Max(row => row.Level));
+        var limits = data.PMotiveBreakLimitTable.Values.ToDictionary(row => row.BreakLevel);
+        _breaks = data.PMotiveBreakTemplateTable.Values.GroupBy(row => row.TemplateId)
+            .ToDictionary(group => group.Key, group => group.OrderBy(row => row.BreakLevel)
+                .Select(row => new BreakStep(row.BreakLevel, caps[row.BreakLevel], limits[row.BreakLevel].NeedWorldLevel,
+                    Pair(row.CostItemId, row.CostItemCount), row.CostCurrency)).ToArray());
+        InitializeRules(data);
+        foreach (var motive in _motives.Values)
         {
-            _motives[row.Id] = row;
+            if (!_breaks.ContainsKey(motive.BreakTemplateId) || !_refineCaps.ContainsKey(motive.RefineTemplateId)
+                || motive.SubAttributeType.Count != motive.SubAttributeValue.Count)
+                throw new ResourceException("P_MotiveTable.json", $"Motive {motive.Id} has invalid growth references");
         }
-
-        foreach (var row in attributes.Values)
-        {
-            _attributes[row.Id] = row;
-        }
-
-        foreach (var row in levelCosts.Values)
-        {
-            _levelCosts[(row.Rare, row.Level)] = row.MaxExp;
-
-            if (row.Level > _rarityCeilings.GetValueOrDefault(row.Rare))
-                _rarityCeilings[row.Rare] = row.Level;
-        }
-
-        foreach (var row in levelTemplates.Values)
-        {
-            _levelAttributes[(row.TemplateId, row.Level)] = row.AddAttributeId;
-        }
-
-        foreach (var row in breaks.Values.Where(r => r.AddAttributeId != 0))
-        {
-            _breakAttributes[(row.TemplateId, row.BreakLevel)] = row.AddAttributeId;
-        }
-
-        foreach (var group in breaks.Values.GroupBy(r => r.TemplateId))
-        {
-            _breaks[group.Key] = group
-                .OrderBy(r => r.BreakLevel)
-                .Select(r => new BreakStep(
-                    r.BreakLevel,
-                    r.MaxLevel,
-                    r.NeedWorldLevel,
-                    Pair(r.CostItemId, r.CostItemCount),
-                    r.CostCurrency))
-                .ToArray();
-        }
-
-        if (_motives.Count == 0)
-            throw new ResourceException("P_MotiveTable.json", "p_motivetable has no rows");
-
-        if (_breaks.Count == 0)
-            throw new ResourceException("P_MotiveBreakTemplateTable.json", "p_motivebreaktemplatetable has no rows");
     }
 
     public int Count => _motives.Count;
+    public bool Exists(uint id) => _motives.ContainsKey(id);
+    public uint Rarity(uint id) => Row(id).Rare;
+    public uint Identity(uint id) => Row(id).Identity;
+    public bool IsSouvenir(uint id) => Row(id).MotiveType == MotiveType.Souvenir;
+    public uint MaxRefine(uint id) => _refineCaps[Row(id).RefineTemplateId];
+    public uint MaxLevel(uint id) => Ladder(id)[^1].MaxLevel;
+    public uint MaxBreak(uint id) => Ladder(id)[^1].BreakLevel;
+    public uint BreakLevelFor(uint level) => _levels.Values.Where(row => level <= row.Level).Min(row => row.BreakLevel);
+    public uint LevelCap(uint id, uint stage) => Ladder(id).Single(row => row.BreakLevel == stage).MaxLevel;
+    public BreakStep? NextBreak(uint id, uint stage) => BreakStep.Next(Ladder(id), stage);
+    public bool IsFullyBroken(uint id, uint stage) => stage >= MaxBreak(id);
+    public uint? ExpToAdvance(uint id, uint level) => Cost(id, level).MaxExp is > 0 and var exp ? exp : null;
+    public uint LevelMoney(uint id, uint level) => Cost(id, level).Money;
 
-    public bool Exists(uint motiveId) => _motives.ContainsKey(motiveId);
+    private PMotiveLevelCostTable Cost(uint id, uint level) => _costs.GetValueOrDefault((Rarity(id), level))
+        ?? throw new ResourceException("P_MotiveLevelCostTable.json", $"missing cost for Motive {id}, level {level}");
+    private PMotiveTable Row(uint id) => _motives.GetValueOrDefault(id)
+        ?? throw new ResourceException("P_MotiveTable.json", $"unknown Motive {id}");
+    private BreakStep[] Ladder(uint id) => _breaks[Row(id).BreakTemplateId];
 
-    public uint Rarity(uint motiveId) => _motives.GetValueOrDefault(motiveId)?.Rare ?? 0;
-
-    public uint Identity(uint motiveId) => _motives.GetValueOrDefault(motiveId)?.Identity ?? 0;
-
-    public uint? ExpToAdvance(uint motiveId, uint level) =>
-        _motives.GetValueOrDefault(motiveId) is {} motive
-        && _levelCosts.TryGetValue((motive.Rare, level), out var cost)
-        && cost > 0 ?
-            cost :
-            null;
-
-    public uint LevelCap(uint motiveId, uint breakLevel)
+    private static IReadOnlyList<ItemGrant> Pair(List<uint> ids, List<uint> counts)
     {
-        var ladder = Ladder(motiveId);
-
-        if (ladder.Length == 0)
-            return 1;
-
-        foreach (var step in ladder)
-        {
-            if (step.BreakLevel == breakLevel)
-                return step.MaxLevel;
-        }
-
-        return breakLevel > ladder[^1].BreakLevel ? ladder[^1].MaxLevel : ladder[0].MaxLevel;
+        if (ids.Count != counts.Count)
+            throw new ResourceException("P_MotiveBreakTemplateTable.json", "cost item/count lengths differ");
+        return ids.Select((id, index) => new ItemGrant(id, counts[index])).ToArray();
     }
-
-    public uint MaxLevel(uint motiveId)
-    {
-        var ladder = Ladder(motiveId);
-        var breakCap = ladder.Length == 0 ? 1 : ladder.Max(step => step.MaxLevel);
-        var priced = _rarityCeilings.GetValueOrDefault(Rarity(motiveId));
-        return priced == 0 ? breakCap : Math.Min(breakCap, priced);
-    }
-
-    public BreakStep? NextBreak(uint motiveId, uint breakLevel) => BreakStep.Next(Ladder(motiveId), breakLevel);
-
-    public bool IsFullyBroken(uint motiveId, uint breakLevel)
-    {
-        var ladder = Ladder(motiveId);
-        return ladder.Length == 0 || breakLevel >= ladder[^1].BreakLevel;
-    }
-
-    public uint AddAttributeId(uint motiveId, uint level) =>
-        _motives.GetValueOrDefault(motiveId) is {} motive ? _levelAttributes.GetValueOrDefault((motive.LevelTemplateId, level)) : 0;
-
-    public uint BreakAddAttributeId(uint motiveId, uint breakLevel) =>
-        _motives.GetValueOrDefault(motiveId) is {} motive ? _breakAttributes.GetValueOrDefault((motive.BreakTemplateId, breakLevel)) : 0;
-
-    public PMotiveAttributeTable? Attributes(uint addAttributeId) =>
-        _attributes.GetValueOrDefault(addAttributeId);
-
-    private BreakStep[] Ladder(uint motiveId) =>
-        _motives.GetValueOrDefault(motiveId) is {} motive ? _breaks.GetValueOrDefault(motive.BreakTemplateId) ?? [] : [];
-
-    private static IReadOnlyList<ItemGrant> Pair(List<uint> ids, List<uint> counts) =>
-        ids.Take(Math.Min(ids.Count, counts.Count))
-            .Select((id, index) => new ItemGrant(id, counts[index]))
-            .Where(grant => grant.ItemId != 0 && grant.Count > 0)
-            .ToList();
 }

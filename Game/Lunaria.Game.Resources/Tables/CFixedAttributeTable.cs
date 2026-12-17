@@ -1,7 +1,7 @@
 namespace Lunaria.Game.Resources.Tables;
 
-[GameTable("P_FixedAttributeTable.json", Root = "P_FixedAttributeTable")]
-public record PFixedAttributeTable : TableRow
+[GameTable("C_FixedAttributeTable.json", Root = "C_FixedAttributeTable")]
+public record CFixedAttributeTable : TableRow
 {
     public uint Id { get; init; }
     public uint TeamId { get; init; }

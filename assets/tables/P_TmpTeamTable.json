@@ -1,5 +1,118 @@
 {
   "P_TmpTeamTable": {
+    "1001001": {
+      "id": 1001001,
+      "tmpCharacters": [
+        1001101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001003": {
+      "id": 1001003,
+      "tmpCharacters": [
+        1003101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001004": {
+      "id": 1001004,
+      "tmpCharacters": [
+        1004101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001006": {
+      "id": 1001006,
+      "tmpCharacters": [
+        1006101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001007": {
+      "id": 1001007,
+      "tmpCharacters": [
+        1007101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001501": {
+      "id": 1001501,
+      "tmpCharacters": [
+        1501101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001502": {
+      "id": 1001502,
+      "tmpCharacters": [
+        1502101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001505": {
+      "id": 1001505,
+      "tmpCharacters": [
+        1505101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001016": {
+      "id": 1001016,
+      "tmpCharacters": [
+        1016101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001005": {
+      "id": 1001005,
+      "tmpCharacters": [
+        100580,
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1001504": {
+      "id": 1001504,
+      "tmpCharacters": [
+        1504101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001503": {
+      "id": 1001503,
+      "tmpCharacters": [
+        1503101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001008": {
+      "id": 1001008,
+      "tmpCharacters": [
+        1008101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1001009": {
+      "id": 1001009,
+      "tmpCharacters": [
+        1009101
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
     "1": {
       "id": 1,
       "tmpCharacters": [
@@ -33,52 +146,16 @@
         1004001
       ],
       "taskType": 1,
-      "stepId": [
-        11005053,
-        11005051,
-        11005052,
-        11005061,
-        11005062,
-        1100507,
-        1100508,
-        1100509,
-        1100510,
-        1100511,
-        1100525,
-        1100512,
-        1100513,
-        1100526,
-        1100527,
-        11005271,
-        1100514,
-        1100515,
-        1100528,
-        1100516,
-        1100517,
-        11005171,
-        1100520,
-        11005201,
-        11005202,
-        11005203,
-        1100521,
-        1100522,
-        9100401
-      ],
       "temporaryLiquidRatio": 0
     },
     "5": {
       "id": 5,
       "tmpCharacters": [
         1005001,
-        1005003,
         1005002,
         1005004
       ],
       "taskType": 1,
-      "stepId": [
-        1100518,
-        1100519
-      ],
       "temporaryLiquidRatio": 0
     },
     "6": {
@@ -87,10 +164,6 @@
         1006001
       ],
       "taskType": 1,
-      "stepId": [
-        1100206,
-        11002061
-      ],
       "temporaryLiquidRatio": 0
     },
     "7": {
@@ -99,36 +172,16 @@
         1007001
       ],
       "taskType": 1,
-      "stepId": [
-        11002302,
-        11002301
-      ],
       "temporaryLiquidRatio": 0
     },
     "8": {
       "id": 8,
       "tmpCharacters": [
         1008001,
-        1008003,
-        1008002
+        1008002,
+        1008003
       ],
       "taskType": 1,
-      "stepId": [
-        11004095,
-        11004100,
-        11004110,
-        11004115,
-        11004120,
-        11004123,
-        11004124,
-        11004125,
-        11004130,
-        11004132,
-        11004133,
-        11004134,
-        11004135,
-        11004137
-      ],
       "temporaryLiquidRatio": 0
     },
     "9": {
@@ -163,80 +216,1002 @@
     "10": {
       "id": 10,
       "tmpCharacters": [
-        1008001
+        1004001
       ],
       "taskType": 1,
-      "stepId": [
-        11004008,
-        11004007,
-        11004010,
-        11004020,
-        11004025,
-        11004030,
-        11004033,
-        11004035,
-        11004037,
-        11004038,
-        11004039,
-        11004040,
-        11004041,
-        11004043,
-        11004047,
-        11004050,
-        11004060,
-        11004063,
-        11004065,
-        11004066,
-        11004070,
-        11004073,
-        11004075,
-        11004080,
-        11004083,
-        11004090,
-        11004138,
-        11004139,
-        11004140,
-        11004145,
-        11004147,
-        11004150,
-        11004153,
-        11004155,
-        11004160,
-        11004161,
-        11004162,
-        11004163,
-        11004230,
-        11004164,
-        11004165,
-        11004166,
-        11004167,
-        11004168,
-        11004169,
-        11004170,
-        11004180,
-        11004182,
-        11004183,
-        11004185,
-        11004190,
-        11004200,
-        11004210,
-        11004215
-      ],
       "temporaryLiquidRatio": 0
     },
     "11": {
       "id": 11,
       "tmpCharacters": [
-        1011001
+        1006001
       ],
       "taskType": 1,
-      "stepId": [
-        3100139,
-        3100120,
-        3100144,
-        3100123,
-        3100124
-      ]
+      "temporaryLiquidRatio": 0
+    },
+    "12": {
+      "id": 12,
+      "tmpCharacters": [
+        1009001
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "13": {
+      "id": 13,
+      "tmpCharacters": [
+        1011001,
+        1011002
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "14": {
+      "id": 14,
+      "tmpCharacters": [
+        15011001
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "15": {
+      "id": 15,
+      "tmpCharacters": [
+        100140,
+        1502001
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "16": {
+      "id": 16,
+      "tmpCharacters": [
+        100120,
+        100620
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "17": {
+      "id": 17,
+      "tmpCharacters": [
+        1003001
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1002": {
+      "id": 1002,
+      "tmpCharacters": [
+        100101,
+        100601
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1012": {
+      "id": 1012,
+      "tmpCharacters": [
+        100140
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1031": {
+      "id": 1031,
+      "tmpCharacters": [
+        100130,
+        150330,
+        100730,
+        100330
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1033": {
+      "id": 1033,
+      "tmpCharacters": [
+        100130
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1041": {
+      "id": 1041,
+      "tmpCharacters": [
+        150430
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1042": {
+      "id": 1042,
+      "tmpCharacters": [
+        100130
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1043": {
+      "id": 1043,
+      "tmpCharacters": [
+        100140,
+        100640,
+        150440,
+        100340
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10010": {
+      "id": 10010,
+      "tmpCharacters": [
+        10010
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10011": {
+      "id": 10011,
+      "tmpCharacters": [
+        10010,
+        10030,
+        10040
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10012": {
+      "id": 10012,
+      "tmpCharacters": [
+        10010,
+        10030
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10030": {
+      "id": 10030,
+      "tmpCharacters": [
+        10030
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10040": {
+      "id": 10040,
+      "tmpCharacters": [
+        10040
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10050": {
+      "id": 10050,
+      "tmpCharacters": [
+        10050
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10060": {
+      "id": 10060,
+      "tmpCharacters": [
+        10060
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10070": {
+      "id": 10070,
+      "tmpCharacters": [
+        10070
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10080": {
+      "id": 10080,
+      "tmpCharacters": [
+        10080
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10090": {
+      "id": 10090,
+      "tmpCharacters": [
+        10090
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "10160": {
+      "id": 10160,
+      "tmpCharacters": [
+        10160
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "15010": {
+      "id": 15010,
+      "tmpCharacters": [
+        15010
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "15020": {
+      "id": 15020,
+      "tmpCharacters": [
+        15020
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "15030": {
+      "id": 15030,
+      "tmpCharacters": [
+        15030
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "15040": {
+      "id": 15040,
+      "tmpCharacters": [
+        15040
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "15050": {
+      "id": 15050,
+      "tmpCharacters": [
+        15050
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "2001501": {
+      "id": 2001501,
+      "tmpCharacters": [
+        150180,
+        101180,
+        150580,
+        100380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001502": {
+      "id": 2001502,
+      "tmpCharacters": [
+        150280
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "2001505": {
+      "id": 2001505,
+      "tmpCharacters": [
+        150580,
+        100880,
+        100980,
+        100380
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "2001503": {
+      "id": 2001503,
+      "tmpCharacters": [
+        150380,
+        100680,
+        100580,
+        100380
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "100901": {
+      "id": 100901,
+      "tmpCharacters": [
+        10090,
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "100801": {
+      "id": 100801,
+      "tmpCharacters": [
+        10010,
+        10080
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "100802": {
+      "id": 100802,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1053": {
+      "id": 1053,
+      "tmpCharacters": [
+        100160
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1054": {
+      "id": 1054,
+      "tmpCharacters": [
+        100160,
+        100260
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1061": {
+      "id": 1061,
+      "tmpCharacters": [
+        100170,
+        150170
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20011": {
+      "id": 20011,
+      "tmpCharacters": [
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20012": {
+      "id": 20012,
+      "tmpCharacters": [
+        10010,
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20013": {
+      "id": 20013,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20014": {
+      "id": 20014,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20015": {
+      "id": 20015,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20016": {
+      "id": 20016,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "150401": {
+      "id": 150401,
+      "tmpCharacters": [
+        10010,
+        15040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "150402": {
+      "id": 150402,
+      "tmpCharacters": [
+        10010,
+        15040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "101601": {
+      "id": 101601,
+      "tmpCharacters": [
+        10010,
+        10160
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "101602": {
+      "id": 101602,
+      "tmpCharacters": [
+        10010,
+        10160,
+        15030,
+        10080
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1111001": {
+      "id": 1111001,
+      "tmpCharacters": [
+        10010
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1111002": {
+      "id": 1111002,
+      "tmpCharacters": [
+        15040
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "1111003": {
+      "id": 1111003,
+      "tmpCharacters": [
+        15050
+      ],
+      "taskType": 1,
+      "temporaryLiquidRatio": 0
+    },
+    "2011": {
+      "id": 2011,
+      "tmpCharacters": [
+        100480,
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2021": {
+      "id": 2021,
+      "tmpCharacters": [
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2022": {
+      "id": 2022,
+      "tmpCharacters": [
+        100180,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2031": {
+      "id": 2031,
+      "tmpCharacters": [
+        100480,
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "150901": {
+      "id": 150901,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "101401": {
+      "id": 101401,
+      "tmpCharacters": [
+        10010,
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20101": {
+      "id": 20101,
+      "tmpCharacters": [
+        10010,
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20102": {
+      "id": 20102,
+      "tmpCharacters": [
+        10040,
+        10010,
+        10060
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "3011": {
+      "id": 3011,
+      "tmpCharacters": [
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "3012": {
+      "id": 3012,
+      "tmpCharacters": [
+        100180,
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "3021": {
+      "id": 3021,
+      "tmpCharacters": [
+        100180,
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "3022": {
+      "id": 3022,
+      "tmpCharacters": [
+        100180,
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "151401": {
+      "id": 151401,
+      "tmpCharacters": [
+        10010,
+        10060
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "151402": {
+      "id": 151402,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4011": {
+      "id": 4011,
+      "tmpCharacters": [
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4021": {
+      "id": 4021,
+      "tmpCharacters": [
+        100180,
+        150380,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4022": {
+      "id": 4022,
+      "tmpCharacters": [
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4023": {
+      "id": 4023,
+      "tmpCharacters": [
+        100180,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4031": {
+      "id": 4031,
+      "tmpCharacters": [
+        100180,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4032": {
+      "id": 4032,
+      "tmpCharacters": [
+        100180,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "4033": {
+      "id": 4033,
+      "tmpCharacters": [
+        100180,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "101101": {
+      "id": 101101,
+      "tmpCharacters": [
+        10010,
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "101102": {
+      "id": 101102,
+      "tmpCharacters": [
+        10010,
+        10040,
+        10060
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20201": {
+      "id": 20201,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20202": {
+      "id": 20202,
+      "tmpCharacters": [
+        10010,
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20017": {
+      "id": 20017,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20018": {
+      "id": 20018,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "20019": {
+      "id": 20019,
+      "tmpCharacters": [
+        10010
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "100701": {
+      "id": 100701,
+      "tmpCharacters": [
+        10010,
+        10070
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001009": {
+      "id": 2001009,
+      "tmpCharacters": [
+        100980,
+        100180,
+        101680,
+        100380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001007": {
+      "id": 2001007,
+      "tmpCharacters": [
+        100780,
+        100880,
+        100680,
+        100380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001016": {
+      "id": 2001016,
+      "tmpCharacters": [
+        101680,
+        100180,
+        100980,
+        150280
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001504": {
+      "id": 2001504,
+      "tmpCharacters": [
+        150480,
+        101180,
+        100480,
+        150280
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001013": {
+      "id": 2001013,
+      "tmpCharacters": [
+        101380,
+        100180,
+        100680,
+        101480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001014": {
+      "id": 2001014,
+      "tmpCharacters": [
+        101480,
+        100180,
+        101380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001011": {
+      "id": 2001011,
+      "tmpCharacters": [
+        101180,
+        100480,
+        150480,
+        101480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001010": {
+      "id": 2001010,
+      "tmpCharacters": [
+        101080,
+        100980,
+        100180,
+        100380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000001": {
+      "id": 1000001,
+      "tmpCharacters": [
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000002": {
+      "id": 1000002,
+      "tmpCharacters": [
+        100180,
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000003": {
+      "id": 1000003,
+      "tmpCharacters": [
+        100180,
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000004": {
+      "id": 1000004,
+      "tmpCharacters": [
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000005": {
+      "id": 1000005,
+      "tmpCharacters": [
+        100180,
+        100480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000006": {
+      "id": 1000006,
+      "tmpCharacters": [
+        100180,
+        100680,
+        100780,
+        100380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1000007": {
+      "id": 1000007,
+      "tmpCharacters": [
+        100180,
+        100680
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1508101": {
+      "id": 1508101,
+      "tmpCharacters": [
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1507101": {
+      "id": 1507101,
+      "tmpCharacters": [
+        150780,
+        100180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1013101": {
+      "id": 1013101,
+      "tmpCharacters": [
+        101380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1011101": {
+      "id": 1011101,
+      "tmpCharacters": [
+        101180
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1014101": {
+      "id": 1014101,
+      "tmpCharacters": [
+        101480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001008": {
+      "id": 2001008,
+      "tmpCharacters": [
+        100880,
+        100680,
+        100780,
+        150280
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001003": {
+      "id": 2001003,
+      "tmpCharacters": [
+        100380,
+        100180,
+        100980,
+        101080
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001004": {
+      "id": 2001004,
+      "tmpCharacters": [
+        100480,
+        101180,
+        150580,
+        101480
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "150902": {
+      "id": 150902,
+      "tmpCharacters": [
+        10010,
+        10040
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "1010101": {
+      "id": 1010101,
+      "tmpCharacters": [
+        101080
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "2001006": {
+      "id": 2001006,
+      "tmpCharacters": [
+        100680,
+        150380,
+        100580,
+        100380
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "150980": {
+      "id": 150980,
+      "tmpCharacters": [
+        150980
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "100101": {
+      "id": 100101,
+      "tmpCharacters": [
+        100101
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
+    },
+    "100601": {
+      "id": 100601,
+      "tmpCharacters": [
+        10010,
+        10090,
+        10130,
+        15020
+      ],
+      "temporaryLiquidRatio": 0,
+      "selectMainCharacter": 1
     }
   }
 }

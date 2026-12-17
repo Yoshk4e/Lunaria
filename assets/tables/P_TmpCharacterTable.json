@@ -3,316 +3,1412 @@
     "1001001": {
       "id": 1001001,
       "characterId": 1001,
-      "level": 1,
-      "affixParams": [
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1001001,
+      "affixes": [
         20002
       ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        1,
-        1,
-        1,
-        1,
-        0
-      ]
+      "showId": 1
     },
     "1002001": {
       "id": 1002001,
       "characterId": 1001,
-      "level": 1,
-      "affixParams": [
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1002001,
+      "affixes": [
         20002
       ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        1,
-        1,
-        1,
-        1,
-        0
-      ]
+      "showId": 1
     },
     "1004001": {
       "id": 1004001,
       "characterId": 1001,
-      "level": 20,
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1004001,
+      "showId": 1
     },
     "1005001": {
       "id": 1005001,
       "characterId": 1001,
-      "level": 20,
-      "motiveParams": [
-        12031001,
-        10
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1005001,
+      "showId": 1
     },
     "1005002": {
       "id": 1005002,
       "characterId": 1004,
-      "level": 20,
-      "motiveParams": [
-        12031001,
-        10
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10041,
-        10042,
-        10043,
-        10044,
-        10045
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "trainingGroupId": 1005002,
+      "showId": 1
     },
     "1005003": {
       "id": 1005003,
       "characterId": 1006,
-      "level": 20,
-      "motiveParams": [
-        12032001,
-        10
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10061,
-        10062,
-        10063,
-        10064,
-        10065
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "trainingGroupId": 1005003,
+      "showId": 1
     },
     "1005004": {
       "id": 1005004,
       "characterId": 1007,
-      "level": 20,
-      "motiveParams": [
-        12036001,
-        10
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10071,
-        10072,
-        10073,
-        10074,
-        10075
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "trainingGroupId": 1005004,
+      "showId": 1
     },
     "1006001": {
       "id": 1006001,
       "characterId": 1001,
-      "level": 5,
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        1,
-        1,
-        1,
-        1,
-        0
-      ]
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1006001,
+      "showId": 1
     },
     "1007001": {
       "id": 1007001,
       "characterId": 1001,
-      "level": 5,
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        1,
-        1,
-        1,
-        1,
-        0
-      ]
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1007001,
+      "showId": 1
     },
     "1008001": {
       "id": 1008001,
-      "characterId": 1101,
-      "level": 15,
-      "motiveParams": [
-        12031001,
-        5
-      ],
-      "affixParams": [
-        206
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10011,
-        10012,
-        10013,
-        10014,
-        10015
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1008001,
+      "showId": 1
     },
     "1008002": {
       "id": 1008002,
       "characterId": 1004,
-      "level": 15,
-      "motiveParams": [
-        12031001,
-        5
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10041,
-        10042,
-        10043,
-        10044,
-        10045
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "trainingGroupId": 1008002,
+      "showId": 1
     },
     "1008003": {
       "id": 1008003,
       "characterId": 1006,
-      "level": 15,
-      "motiveParams": [
-        12032001,
-        5
-      ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10061,
-        10062,
-        10063,
-        10064,
-        10065
-      ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "trainingGroupId": 1008003,
+      "showId": 1
+    },
+    "1009001": {
+      "id": 1009001,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 1009001,
+      "showId": 1
     },
     "1011001": {
       "id": 1011001,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1011001,
+      "affixes": [
+        20002
+      ],
+      "showId": 1
+    },
+    "1011002": {
+      "id": 1011002,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 1011002,
+      "affixes": [
+        20002
+      ],
+      "showId": 1
+    },
+    "15011001": {
+      "id": 15011001,
+      "characterId": 1501,
+      "trainingGroupId": 150101,
+      "showId": 1,
+      "skinId": 101501002
+    },
+    "1502001": {
+      "id": 1502001,
+      "characterId": 1502,
+      "trainingGroupId": 1502001,
+      "showId": 1
+    },
+    "1003001": {
+      "id": 1003001,
+      "characterId": 1003,
+      "trainingGroupId": 1003001,
+      "showId": 1
+    },
+    "100130": {
+      "id": 100130,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100130,
+      "showId": 1
+    },
+    "100140": {
+      "id": 100140,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100140,
+      "showId": 1
+    },
+    "150430": {
+      "id": 150430,
+      "characterId": 1504,
+      "trainingGroupId": 150430,
+      "showId": 1
+    },
+    "1001101": {
+      "id": 1001101,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 1001101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1003101": {
+      "id": 1003101,
+      "characterId": 1003,
+      "trainingGroupId": 1003101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1004101": {
+      "id": 1004101,
       "characterId": 1004,
-      "level": 22,
-      "motiveParams": [
-        12031001,
-        12
+      "trainingGroupId": 1004101,
+      "affixes": [
+        1002
       ],
-      "characterHpRatio": 10000,
-      "characterPermanentLiquidRatio": 0,
-      "characterSkillGrowth": [
-        10041,
-        10042,
-        10043,
-        10044,
-        10045
+      "showId": 1
+    },
+    "1006101": {
+      "id": 1006101,
+      "characterId": 1006,
+      "trainingGroupId": 1006101,
+      "affixes": [
+        1002
       ],
-      "characterSkillGrowthLv": [
-        2,
-        2,
-        2,
-        2,
-        0
-      ]
+      "showId": 1
+    },
+    "1007101": {
+      "id": 1007101,
+      "characterId": 1007,
+      "trainingGroupId": 1007101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1501101": {
+      "id": 1501101,
+      "characterId": 1501,
+      "trainingGroupId": 1501101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1502101": {
+      "id": 1502101,
+      "characterId": 1502,
+      "trainingGroupId": 1502101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1505101": {
+      "id": 1505101,
+      "characterId": 1505,
+      "trainingGroupId": 1505101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1016101": {
+      "id": 1016101,
+      "characterId": 1016,
+      "trainingGroupId": 1016101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1005101": {
+      "id": 1005101,
+      "characterId": 1005,
+      "trainingGroupId": 1005101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1504101": {
+      "id": 1504101,
+      "characterId": 1504,
+      "trainingGroupId": 1504101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1503101": {
+      "id": 1503101,
+      "characterId": 1503,
+      "trainingGroupId": 1503101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1008101": {
+      "id": 1008101,
+      "characterId": 1008,
+      "trainingGroupId": 1008101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "1009101": {
+      "id": 1009101,
+      "characterId": 1009,
+      "trainingGroupId": 1009101,
+      "affixes": [
+        1002
+      ],
+      "showId": 1
+    },
+    "100101": {
+      "id": 100101,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100101,
+      "showId": 1
+    },
+    "100120": {
+      "id": 100120,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100120,
+      "showId": 1
+    },
+    "100150": {
+      "id": 100150,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100150,
+      "showId": 1
+    },
+    "100160": {
+      "id": 100160,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100160,
+      "showId": 1
+    },
+    "100170": {
+      "id": 100170,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100170,
+      "showId": 1
+    },
+    "100180": {
+      "id": 100180,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 100180,
+      "showId": 1
+    },
+    "100201": {
+      "id": 100201,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100201,
+      "showId": 1
+    },
+    "100220": {
+      "id": 100220,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100220,
+      "showId": 1
+    },
+    "100230": {
+      "id": 100230,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100230,
+      "showId": 1
+    },
+    "100240": {
+      "id": 100240,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100240,
+      "showId": 1
+    },
+    "100250": {
+      "id": 100250,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100250,
+      "showId": 1
+    },
+    "100260": {
+      "id": 100260,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100260,
+      "showId": 1
+    },
+    "100270": {
+      "id": 100270,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100270,
+      "showId": 1
+    },
+    "100280": {
+      "id": 100280,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 100280,
+      "showId": 1
+    },
+    "100301": {
+      "id": 100301,
+      "characterId": 1003,
+      "trainingGroupId": 100301,
+      "showId": 1
+    },
+    "100320": {
+      "id": 100320,
+      "characterId": 1003,
+      "trainingGroupId": 100320,
+      "showId": 1
+    },
+    "100330": {
+      "id": 100330,
+      "characterId": 1003,
+      "trainingGroupId": 100330,
+      "showId": 1
+    },
+    "100340": {
+      "id": 100340,
+      "characterId": 1003,
+      "trainingGroupId": 100340,
+      "showId": 1
+    },
+    "100350": {
+      "id": 100350,
+      "characterId": 1003,
+      "trainingGroupId": 100350,
+      "showId": 1
+    },
+    "100360": {
+      "id": 100360,
+      "characterId": 1003,
+      "trainingGroupId": 100360,
+      "showId": 1
+    },
+    "100370": {
+      "id": 100370,
+      "characterId": 1003,
+      "trainingGroupId": 100370,
+      "showId": 1
+    },
+    "100380": {
+      "id": 100380,
+      "characterId": 1003,
+      "trainingGroupId": 100380,
+      "showId": 1
+    },
+    "100401": {
+      "id": 100401,
+      "characterId": 1004,
+      "trainingGroupId": 100401,
+      "showId": 1
+    },
+    "100420": {
+      "id": 100420,
+      "characterId": 1004,
+      "trainingGroupId": 100420,
+      "showId": 1
+    },
+    "100430": {
+      "id": 100430,
+      "characterId": 1004,
+      "trainingGroupId": 100430,
+      "showId": 1
+    },
+    "100440": {
+      "id": 100440,
+      "characterId": 1004,
+      "trainingGroupId": 100440,
+      "showId": 1
+    },
+    "100450": {
+      "id": 100450,
+      "characterId": 1004,
+      "trainingGroupId": 100450,
+      "showId": 1
+    },
+    "100460": {
+      "id": 100460,
+      "characterId": 1004,
+      "trainingGroupId": 100460,
+      "showId": 1
+    },
+    "100470": {
+      "id": 100470,
+      "characterId": 1004,
+      "trainingGroupId": 100470,
+      "showId": 1
+    },
+    "100480": {
+      "id": 100480,
+      "characterId": 1004,
+      "trainingGroupId": 100480,
+      "showId": 1
+    },
+    "100501": {
+      "id": 100501,
+      "characterId": 1005,
+      "trainingGroupId": 100501,
+      "showId": 1
+    },
+    "100520": {
+      "id": 100520,
+      "characterId": 1005,
+      "trainingGroupId": 100520,
+      "showId": 1
+    },
+    "100530": {
+      "id": 100530,
+      "characterId": 1005,
+      "trainingGroupId": 100530,
+      "showId": 1
+    },
+    "100540": {
+      "id": 100540,
+      "characterId": 1005,
+      "trainingGroupId": 100540,
+      "showId": 1
+    },
+    "100550": {
+      "id": 100550,
+      "characterId": 1005,
+      "trainingGroupId": 100550,
+      "showId": 1
+    },
+    "100560": {
+      "id": 100560,
+      "characterId": 1005,
+      "trainingGroupId": 100560,
+      "showId": 1
+    },
+    "100570": {
+      "id": 100570,
+      "characterId": 1005,
+      "trainingGroupId": 100570,
+      "showId": 1
+    },
+    "100580": {
+      "id": 100580,
+      "characterId": 1005,
+      "trainingGroupId": 100580,
+      "showId": 1
+    },
+    "100601": {
+      "id": 100601,
+      "characterId": 1006,
+      "trainingGroupId": 100601,
+      "showId": 1
+    },
+    "100620": {
+      "id": 100620,
+      "characterId": 1006,
+      "trainingGroupId": 100620,
+      "showId": 1
+    },
+    "100630": {
+      "id": 100630,
+      "characterId": 1006,
+      "trainingGroupId": 100630,
+      "showId": 1
+    },
+    "100640": {
+      "id": 100640,
+      "characterId": 1006,
+      "trainingGroupId": 100640,
+      "showId": 1
+    },
+    "100650": {
+      "id": 100650,
+      "characterId": 1006,
+      "trainingGroupId": 100650,
+      "showId": 1
+    },
+    "100660": {
+      "id": 100660,
+      "characterId": 1006,
+      "trainingGroupId": 100660,
+      "showId": 1
+    },
+    "100670": {
+      "id": 100670,
+      "characterId": 1006,
+      "trainingGroupId": 100670,
+      "showId": 1
+    },
+    "100680": {
+      "id": 100680,
+      "characterId": 1006,
+      "trainingGroupId": 100680,
+      "showId": 1
+    },
+    "100701": {
+      "id": 100701,
+      "characterId": 1007,
+      "trainingGroupId": 100701,
+      "showId": 1
+    },
+    "100720": {
+      "id": 100720,
+      "characterId": 1007,
+      "trainingGroupId": 100720,
+      "showId": 1
+    },
+    "100730": {
+      "id": 100730,
+      "characterId": 1007,
+      "trainingGroupId": 100730,
+      "showId": 1
+    },
+    "100740": {
+      "id": 100740,
+      "characterId": 1007,
+      "trainingGroupId": 100740,
+      "showId": 1
+    },
+    "100750": {
+      "id": 100750,
+      "characterId": 1007,
+      "trainingGroupId": 100750,
+      "showId": 1
+    },
+    "100760": {
+      "id": 100760,
+      "characterId": 1007,
+      "trainingGroupId": 100760,
+      "showId": 1
+    },
+    "100770": {
+      "id": 100770,
+      "characterId": 1007,
+      "trainingGroupId": 100770,
+      "showId": 1
+    },
+    "100780": {
+      "id": 100780,
+      "characterId": 1007,
+      "trainingGroupId": 100780,
+      "showId": 1
+    },
+    "100801": {
+      "id": 100801,
+      "characterId": 1008,
+      "trainingGroupId": 100801,
+      "showId": 1
+    },
+    "100820": {
+      "id": 100820,
+      "characterId": 1008,
+      "trainingGroupId": 100820,
+      "showId": 1
+    },
+    "100830": {
+      "id": 100830,
+      "characterId": 1008,
+      "trainingGroupId": 100830,
+      "showId": 1
+    },
+    "100840": {
+      "id": 100840,
+      "characterId": 1008,
+      "trainingGroupId": 100840,
+      "showId": 1
+    },
+    "100850": {
+      "id": 100850,
+      "characterId": 1008,
+      "trainingGroupId": 100850,
+      "showId": 1
+    },
+    "100860": {
+      "id": 100860,
+      "characterId": 1008,
+      "trainingGroupId": 100860,
+      "showId": 1
+    },
+    "100870": {
+      "id": 100870,
+      "characterId": 1008,
+      "trainingGroupId": 100870,
+      "showId": 1
+    },
+    "100880": {
+      "id": 100880,
+      "characterId": 1008,
+      "trainingGroupId": 100880,
+      "showId": 1
+    },
+    "100901": {
+      "id": 100901,
+      "characterId": 1009,
+      "trainingGroupId": 100901,
+      "showId": 1
+    },
+    "100920": {
+      "id": 100920,
+      "characterId": 1009,
+      "trainingGroupId": 100920,
+      "showId": 1
+    },
+    "100930": {
+      "id": 100930,
+      "characterId": 1009,
+      "trainingGroupId": 100930,
+      "showId": 1
+    },
+    "100940": {
+      "id": 100940,
+      "characterId": 1009,
+      "trainingGroupId": 100940,
+      "showId": 1
+    },
+    "100950": {
+      "id": 100950,
+      "characterId": 1009,
+      "trainingGroupId": 100950,
+      "showId": 1
+    },
+    "100960": {
+      "id": 100960,
+      "characterId": 1009,
+      "trainingGroupId": 100960,
+      "showId": 1
+    },
+    "100970": {
+      "id": 100970,
+      "characterId": 1009,
+      "trainingGroupId": 100970,
+      "showId": 1
+    },
+    "100980": {
+      "id": 100980,
+      "characterId": 1009,
+      "trainingGroupId": 100980,
+      "showId": 1
+    },
+    "101601": {
+      "id": 101601,
+      "characterId": 1016,
+      "trainingGroupId": 101601,
+      "showId": 1
+    },
+    "101620": {
+      "id": 101620,
+      "characterId": 1016,
+      "trainingGroupId": 101620,
+      "showId": 1
+    },
+    "101630": {
+      "id": 101630,
+      "characterId": 1016,
+      "trainingGroupId": 101630,
+      "showId": 1
+    },
+    "101640": {
+      "id": 101640,
+      "characterId": 1016,
+      "trainingGroupId": 101640,
+      "showId": 1
+    },
+    "101650": {
+      "id": 101650,
+      "characterId": 1016,
+      "trainingGroupId": 101650,
+      "showId": 1
+    },
+    "101660": {
+      "id": 101660,
+      "characterId": 1016,
+      "trainingGroupId": 101660,
+      "showId": 1
+    },
+    "101670": {
+      "id": 101670,
+      "characterId": 1016,
+      "trainingGroupId": 101670,
+      "showId": 1
+    },
+    "101680": {
+      "id": 101680,
+      "characterId": 1016,
+      "trainingGroupId": 101680,
+      "showId": 1
+    },
+    "150101": {
+      "id": 150101,
+      "characterId": 1501,
+      "trainingGroupId": 150101,
+      "showId": 1
+    },
+    "150120": {
+      "id": 150120,
+      "characterId": 1501,
+      "trainingGroupId": 150120,
+      "showId": 1
+    },
+    "150130": {
+      "id": 150130,
+      "characterId": 1501,
+      "trainingGroupId": 150130,
+      "showId": 1
+    },
+    "150140": {
+      "id": 150140,
+      "characterId": 1501,
+      "trainingGroupId": 150140,
+      "showId": 1
+    },
+    "150150": {
+      "id": 150150,
+      "characterId": 1501,
+      "trainingGroupId": 150150,
+      "showId": 1
+    },
+    "150160": {
+      "id": 150160,
+      "characterId": 1501,
+      "trainingGroupId": 150160,
+      "showId": 1
+    },
+    "150170": {
+      "id": 150170,
+      "characterId": 1501,
+      "trainingGroupId": 150170,
+      "showId": 1
+    },
+    "150180": {
+      "id": 150180,
+      "characterId": 1501,
+      "trainingGroupId": 150180,
+      "showId": 1
+    },
+    "150201": {
+      "id": 150201,
+      "characterId": 1502,
+      "trainingGroupId": 150201,
+      "showId": 1
+    },
+    "150220": {
+      "id": 150220,
+      "characterId": 1502,
+      "trainingGroupId": 150220,
+      "showId": 1
+    },
+    "150230": {
+      "id": 150230,
+      "characterId": 1502,
+      "trainingGroupId": 150230,
+      "showId": 1
+    },
+    "150240": {
+      "id": 150240,
+      "characterId": 1502,
+      "trainingGroupId": 150240,
+      "showId": 1
+    },
+    "150250": {
+      "id": 150250,
+      "characterId": 1502,
+      "trainingGroupId": 150250,
+      "showId": 1
+    },
+    "150260": {
+      "id": 150260,
+      "characterId": 1502,
+      "trainingGroupId": 150260,
+      "showId": 1
+    },
+    "150270": {
+      "id": 150270,
+      "characterId": 1502,
+      "trainingGroupId": 150270,
+      "showId": 1
+    },
+    "150280": {
+      "id": 150280,
+      "characterId": 1502,
+      "trainingGroupId": 150280,
+      "showId": 1
+    },
+    "150301": {
+      "id": 150301,
+      "characterId": 1503,
+      "trainingGroupId": 150301,
+      "showId": 1
+    },
+    "150320": {
+      "id": 150320,
+      "characterId": 1503,
+      "trainingGroupId": 150320,
+      "showId": 1
+    },
+    "150330": {
+      "id": 150330,
+      "characterId": 1503,
+      "trainingGroupId": 150330,
+      "showId": 1
+    },
+    "150340": {
+      "id": 150340,
+      "characterId": 1503,
+      "trainingGroupId": 150340,
+      "showId": 1
+    },
+    "150350": {
+      "id": 150350,
+      "characterId": 1503,
+      "trainingGroupId": 150350,
+      "showId": 1
+    },
+    "150360": {
+      "id": 150360,
+      "characterId": 1503,
+      "trainingGroupId": 150360,
+      "showId": 1
+    },
+    "150370": {
+      "id": 150370,
+      "characterId": 1503,
+      "trainingGroupId": 150370,
+      "showId": 1
+    },
+    "150380": {
+      "id": 150380,
+      "characterId": 1503,
+      "trainingGroupId": 150380,
+      "showId": 1
+    },
+    "150401": {
+      "id": 150401,
+      "characterId": 1504,
+      "trainingGroupId": 150401,
+      "showId": 1
+    },
+    "150420": {
+      "id": 150420,
+      "characterId": 1504,
+      "trainingGroupId": 150420,
+      "showId": 1
+    },
+    "150440": {
+      "id": 150440,
+      "characterId": 1504,
+      "trainingGroupId": 150440,
+      "showId": 1
+    },
+    "150450": {
+      "id": 150450,
+      "characterId": 1504,
+      "trainingGroupId": 150450,
+      "showId": 1
+    },
+    "150460": {
+      "id": 150460,
+      "characterId": 1504,
+      "trainingGroupId": 150460,
+      "showId": 1
+    },
+    "150470": {
+      "id": 150470,
+      "characterId": 1504,
+      "trainingGroupId": 150470,
+      "showId": 1
+    },
+    "150480": {
+      "id": 150480,
+      "characterId": 1504,
+      "trainingGroupId": 150480,
+      "showId": 1
+    },
+    "150501": {
+      "id": 150501,
+      "characterId": 1505,
+      "trainingGroupId": 150501,
+      "showId": 1
+    },
+    "150520": {
+      "id": 150520,
+      "characterId": 1505,
+      "trainingGroupId": 150520,
+      "showId": 1
+    },
+    "150530": {
+      "id": 150530,
+      "characterId": 1505,
+      "trainingGroupId": 150530,
+      "showId": 1
+    },
+    "150540": {
+      "id": 150540,
+      "characterId": 1505,
+      "trainingGroupId": 150540,
+      "showId": 1
+    },
+    "150550": {
+      "id": 150550,
+      "characterId": 1505,
+      "trainingGroupId": 150550,
+      "showId": 1
+    },
+    "150560": {
+      "id": 150560,
+      "characterId": 1505,
+      "trainingGroupId": 150560,
+      "showId": 1
+    },
+    "150570": {
+      "id": 150570,
+      "characterId": 1505,
+      "trainingGroupId": 150570,
+      "showId": 1
+    },
+    "150580": {
+      "id": 150580,
+      "characterId": 1505,
+      "trainingGroupId": 150580,
+      "showId": 1
+    },
+    "10010": {
+      "id": 10010,
+      "characterId": 1001,
+      "genderAdaptiveType": 1,
+      "trainingGroupId": 10010,
+      "showId": 1
+    },
+    "10020": {
+      "id": 10020,
+      "characterId": 1002,
+      "genderAdaptiveType": 2,
+      "trainingGroupId": 10020,
+      "showId": 1
+    },
+    "10030": {
+      "id": 10030,
+      "characterId": 1003,
+      "trainingGroupId": 10030,
+      "showId": 1
+    },
+    "10040": {
+      "id": 10040,
+      "characterId": 1004,
+      "trainingGroupId": 10040,
+      "showId": 1
+    },
+    "10050": {
+      "id": 10050,
+      "characterId": 1005,
+      "trainingGroupId": 10050,
+      "showId": 1
+    },
+    "10060": {
+      "id": 10060,
+      "characterId": 1006,
+      "trainingGroupId": 10060,
+      "showId": 1
+    },
+    "10070": {
+      "id": 10070,
+      "characterId": 1007,
+      "trainingGroupId": 10070,
+      "showId": 1
+    },
+    "10080": {
+      "id": 10080,
+      "characterId": 1008,
+      "trainingGroupId": 10080,
+      "showId": 1
+    },
+    "10090": {
+      "id": 10090,
+      "characterId": 1009,
+      "trainingGroupId": 10090,
+      "showId": 1
+    },
+    "10160": {
+      "id": 10160,
+      "characterId": 1016,
+      "trainingGroupId": 10160,
+      "showId": 1
+    },
+    "15010": {
+      "id": 15010,
+      "characterId": 1501,
+      "trainingGroupId": 15010,
+      "showId": 1
+    },
+    "15020": {
+      "id": 15020,
+      "characterId": 1502,
+      "trainingGroupId": 15020,
+      "showId": 1
+    },
+    "15030": {
+      "id": 15030,
+      "characterId": 1503,
+      "trainingGroupId": 15030,
+      "showId": 1
+    },
+    "15040": {
+      "id": 15040,
+      "characterId": 1504,
+      "trainingGroupId": 15040,
+      "showId": 1
+    },
+    "15050": {
+      "id": 15050,
+      "characterId": 1505,
+      "trainingGroupId": 15050,
+      "showId": 1
+    },
+    "150701": {
+      "id": 150701,
+      "characterId": 1507,
+      "trainingGroupId": 150701,
+      "showId": 1
+    },
+    "150720": {
+      "id": 150720,
+      "characterId": 1507,
+      "trainingGroupId": 150720,
+      "showId": 1
+    },
+    "150730": {
+      "id": 150730,
+      "characterId": 1507,
+      "trainingGroupId": 150730,
+      "showId": 1
+    },
+    "150740": {
+      "id": 150740,
+      "characterId": 1507,
+      "trainingGroupId": 150740,
+      "showId": 1
+    },
+    "150750": {
+      "id": 150750,
+      "characterId": 1507,
+      "trainingGroupId": 150750,
+      "showId": 1
+    },
+    "150760": {
+      "id": 150760,
+      "characterId": 1507,
+      "trainingGroupId": 150760,
+      "showId": 1
+    },
+    "150770": {
+      "id": 150770,
+      "characterId": 1507,
+      "trainingGroupId": 150770,
+      "showId": 1
+    },
+    "150780": {
+      "id": 150780,
+      "characterId": 1507,
+      "trainingGroupId": 150780,
+      "showId": 1
+    },
+    "101301": {
+      "id": 101301,
+      "characterId": 1013,
+      "trainingGroupId": 101301,
+      "showId": 1
+    },
+    "101320": {
+      "id": 101320,
+      "characterId": 1013,
+      "trainingGroupId": 101320,
+      "showId": 1
+    },
+    "101330": {
+      "id": 101330,
+      "characterId": 1013,
+      "trainingGroupId": 101330,
+      "showId": 1
+    },
+    "101340": {
+      "id": 101340,
+      "characterId": 1013,
+      "trainingGroupId": 101340,
+      "showId": 1
+    },
+    "101350": {
+      "id": 101350,
+      "characterId": 1013,
+      "trainingGroupId": 101350,
+      "showId": 1
+    },
+    "101360": {
+      "id": 101360,
+      "characterId": 1013,
+      "trainingGroupId": 101360,
+      "showId": 1
+    },
+    "101370": {
+      "id": 101370,
+      "characterId": 1013,
+      "trainingGroupId": 101370,
+      "showId": 1
+    },
+    "101380": {
+      "id": 101380,
+      "characterId": 1013,
+      "trainingGroupId": 101380,
+      "showId": 1
+    },
+    "101401": {
+      "id": 101401,
+      "characterId": 1014,
+      "trainingGroupId": 101401,
+      "showId": 1
+    },
+    "101420": {
+      "id": 101420,
+      "characterId": 1014,
+      "trainingGroupId": 101420,
+      "showId": 1
+    },
+    "101430": {
+      "id": 101430,
+      "characterId": 1014,
+      "trainingGroupId": 101430,
+      "showId": 1
+    },
+    "101440": {
+      "id": 101440,
+      "characterId": 1014,
+      "trainingGroupId": 101440,
+      "showId": 1
+    },
+    "101450": {
+      "id": 101450,
+      "characterId": 1014,
+      "trainingGroupId": 101450,
+      "showId": 1
+    },
+    "101460": {
+      "id": 101460,
+      "characterId": 1014,
+      "trainingGroupId": 101460,
+      "showId": 1
+    },
+    "101470": {
+      "id": 101470,
+      "characterId": 1014,
+      "trainingGroupId": 101470,
+      "showId": 1
+    },
+    "101480": {
+      "id": 101480,
+      "characterId": 1014,
+      "trainingGroupId": 101480,
+      "showId": 1
+    },
+    "101101": {
+      "id": 101101,
+      "characterId": 1011,
+      "trainingGroupId": 101101,
+      "showId": 1
+    },
+    "101120": {
+      "id": 101120,
+      "characterId": 1011,
+      "trainingGroupId": 101120,
+      "showId": 1
+    },
+    "101130": {
+      "id": 101130,
+      "characterId": 1011,
+      "trainingGroupId": 101130,
+      "showId": 1
+    },
+    "101140": {
+      "id": 101140,
+      "characterId": 1011,
+      "trainingGroupId": 101140,
+      "showId": 1
+    },
+    "101150": {
+      "id": 101150,
+      "characterId": 1011,
+      "trainingGroupId": 101150,
+      "showId": 1
+    },
+    "101160": {
+      "id": 101160,
+      "characterId": 1011,
+      "trainingGroupId": 101160,
+      "showId": 1
+    },
+    "101170": {
+      "id": 101170,
+      "characterId": 1011,
+      "trainingGroupId": 101170,
+      "showId": 1
+    },
+    "101180": {
+      "id": 101180,
+      "characterId": 1011,
+      "trainingGroupId": 101180,
+      "showId": 1
+    },
+    "101001": {
+      "id": 101001,
+      "characterId": 1010,
+      "trainingGroupId": 101001,
+      "showId": 1
+    },
+    "101020": {
+      "id": 101020,
+      "characterId": 1010,
+      "trainingGroupId": 101020,
+      "showId": 1
+    },
+    "101030": {
+      "id": 101030,
+      "characterId": 1010,
+      "trainingGroupId": 101030,
+      "showId": 1
+    },
+    "101040": {
+      "id": 101040,
+      "characterId": 1010,
+      "trainingGroupId": 101040,
+      "showId": 1
+    },
+    "101050": {
+      "id": 101050,
+      "characterId": 1010,
+      "trainingGroupId": 101050,
+      "showId": 1
+    },
+    "101060": {
+      "id": 101060,
+      "characterId": 1010,
+      "trainingGroupId": 101060,
+      "showId": 1
+    },
+    "101070": {
+      "id": 101070,
+      "characterId": 1010,
+      "trainingGroupId": 101070,
+      "showId": 1
+    },
+    "101080": {
+      "id": 101080,
+      "characterId": 1010,
+      "trainingGroupId": 101080,
+      "showId": 1
+    },
+    "15070": {
+      "id": 15070,
+      "characterId": 1507,
+      "trainingGroupId": 15070,
+      "showId": 1
+    },
+    "10130": {
+      "id": 10130,
+      "characterId": 1013,
+      "trainingGroupId": 10130,
+      "showId": 1
+    },
+    "10140": {
+      "id": 10140,
+      "characterId": 1014,
+      "trainingGroupId": 10140,
+      "showId": 1
+    },
+    "10110": {
+      "id": 10110,
+      "characterId": 1011,
+      "trainingGroupId": 10110,
+      "showId": 1
+    },
+    "10100": {
+      "id": 10100,
+      "characterId": 1010,
+      "trainingGroupId": 10100,
+      "showId": 1
+    },
+    "150901": {
+      "id": 150901,
+      "characterId": 1509,
+      "trainingGroupId": 150901,
+      "showId": 1
+    },
+    "150920": {
+      "id": 150920,
+      "characterId": 1509,
+      "trainingGroupId": 150920,
+      "showId": 1
+    },
+    "150930": {
+      "id": 150930,
+      "characterId": 1509,
+      "trainingGroupId": 150930,
+      "showId": 1
+    },
+    "150940": {
+      "id": 150940,
+      "characterId": 1509,
+      "trainingGroupId": 150940,
+      "showId": 1
+    },
+    "150950": {
+      "id": 150950,
+      "characterId": 1509,
+      "trainingGroupId": 150950,
+      "showId": 1
+    },
+    "150960": {
+      "id": 150960,
+      "characterId": 1509,
+      "trainingGroupId": 150960,
+      "showId": 1
+    },
+    "150970": {
+      "id": 150970,
+      "characterId": 1509,
+      "trainingGroupId": 150970,
+      "showId": 1
+    },
+    "150980": {
+      "id": 150980,
+      "characterId": 1509,
+      "trainingGroupId": 150980,
+      "showId": 1
+    },
+    "15090": {
+      "id": 15090,
+      "characterId": 1509,
+      "trainingGroupId": 15090,
+      "showId": 1
     }
   }
 }

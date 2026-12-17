@@ -196,6 +196,7 @@ public record PSilverCreatureGrowthTable : TableRow
 [GameTable("P_TmpTeamTable.json", Root = "P_TmpTeamTable")]
 public record PTmpTeamTable : TableRow
 {
+    public ulong SelectMainCharacter { get; init; }
     public uint Id { get; init; }
     public List<uint> TmpCharacters { get; init; } = [];
     public uint TaskType { get; init; }

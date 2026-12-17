@@ -7,15 +7,16 @@ namespace Lunaria.Game.Resources;
 /// </summary>
 public sealed class AttribAssets
 {
+    private const uint AttributeScale = 10_000;
     private readonly Dictionary<uint, PDevelopAttributeTable> _develop = [];
     private readonly Dictionary<uint, AttributeModifier[]> _developStats = [];
-    private readonly Dictionary<uint, PFixedAttributeTable> _fixed = [];
+    private readonly Dictionary<uint, CFixedAttributeTable> _fixed = [];
     private readonly InsideAttributeAssets _inside;
     private readonly (int Id, int Value)[] _outsideDefaults;
 
     public AttribAssets(
         IReadOnlyDictionary<string, PDevelopAttributeTable> develop,
-        IReadOnlyDictionary<string, PFixedAttributeTable> fixedTable,
+        IReadOnlyDictionary<string, CFixedAttributeTable> fixedTable,
         IReadOnlyDictionary<string, POutsideAttributeTable> outside,
         InsideAttributeAssets inside,
         AttributeColumns columns
@@ -43,84 +44,58 @@ public sealed class AttribAssets
 
     public IReadOnlyList<(int Id, int Value)> OutsideDefaults => _outsideDefaults;
 
-    private PDevelopAttributeTable? DevelopRow(uint characterId, uint developAttributeId) =>
-        _develop.GetValueOrDefault(developAttributeId)
-        ?? _develop.GetValueOrDefault(characterId * 100u + 1u)
-        ?? _develop.GetValueOrDefault(characterId * 100);
+    private PDevelopAttributeTable DevelopRow(CharacterAttributeProfile profile) =>
+        _develop.GetValueOrDefault(profile.DevelopAttributeId)
+        ?? throw new ResourceException("P_DevelopAttributeTable.json", $"missing attribute group {profile.DevelopAttributeId}");
 
     /// <summary>Multiply flat stats by 10000 for the wire. Permyriad rates are already scaled.</summary>
     private int Scale(int attrId, int value) => _inside.Scale(attrId, value);
 
-    /// <summary>MAXHP in table units: the level row plus the cumulative row of the current break level.</summary>
-    public int MaxHp(uint characterId, uint developAttributeId, uint breakDevelopAttributeId = 0) =>
-        DevelopRow(characterId, developAttributeId) is {} row ?
-            Stats(row, breakDevelopAttributeId).GetValueOrDefault(_inside.Attr.Maxhp) / Scale(_inside.Attr.Maxhp, 1) :
-            0;
+    public int MaxHp(CharacterAttributeProfile profile) =>
+        Totals(profile, _inside.Attr.Maxhp).Value / Scale(_inside.Attr.Maxhp, 1);
+
+    public AttributeTotals Totals(CharacterAttributeProfile profile, int attribute) =>
+        Stats(DevelopRow(profile), profile.Level).GetValueOrDefault(attribute);
 
     public int PermanentLiquidMax(uint characterId) =>
-        (int)((_fixed.GetValueOrDefault(characterId) ?? _fixed.GetValueOrDefault(1001u))?.PermanentLiquidMax ?? 100);
+        (int)(_fixed.GetValueOrDefault(characterId)?.PermanentLiquidMax
+            ?? throw new ResourceException("C_FixedAttributeTable.json", $"missing fixed attribute group {characterId}"));
 
     /// <summary>
-    /// Base attributes on the wire, as the client's GetAttributesWhenLevelUp builds them: every attribute column of
-    /// the level row plus the break row of the current break level (cumulative, one row only).
+    /// Base attributes use the character's attribute group and the level/break multipliers.
     /// </summary>
-    public IReadOnlyList<(int Id, int Value)> ForCharacter(
-        uint characterId,
-        uint developAttributeId,
+    public IReadOnlyDictionary<int, AttributeTotals> ForCharacter(
+        CharacterAttributeProfile profile,
         int? currentHp = null,
         int? currentPermanentLiquid = null,
-        uint? fixedAttributeId = null,
-        int? maxHpCeiling = null,
-        uint breakDevelopAttributeId = 0
+        int? maxHpCeiling = null
     )
     {
-        var output = new List<(int Id, int Value)>(16 + _outsideDefaults.Length);
+        var output = Stats(DevelopRow(profile), profile.Level);
         var attr = _inside.Attr;
-
-        if (DevelopRow(characterId, developAttributeId) is {} row)
-        {
-            var stats = Stats(row, breakDevelopAttributeId);
-
-            // Send current HP explicitly. The default of 0 makes the client spawn the character dead.
-            // maxHpCeiling is MAXHP with the Motive and talent bonuses, which current HP may fill.
-            var maxHp = maxHpCeiling ?? stats.GetValueOrDefault(attr.Maxhp) / Scale(attr.Maxhp, 1);
-            var permanentLiquidMax = PermanentLiquidMax(fixedAttributeId ?? characterId);
-            var hp = Math.Clamp(currentHp ?? maxHp, min: 0, maxHp);
-            var permanentLiquid = Math.Clamp(currentPermanentLiquid ?? permanentLiquidMax, min: 0, permanentLiquidMax);
-
-            output.Add((attr.Maxhp, stats.GetValueOrDefault(attr.Maxhp)));
-            output.Add((attr.Hp, Scale(attr.Hp, hp)));
-            output.Add((attr.Atk, stats.GetValueOrDefault(attr.Atk)));
-            output.Add((attr.Def, stats.GetValueOrDefault(attr.Def)));
-            output.Add((attr.AtkCriticalChance, stats.GetValueOrDefault(attr.AtkCriticalChance)));
-            output.Add((attr.AtkCriticalDamage, stats.GetValueOrDefault(attr.AtkCriticalDamage)));
-            output.Add((attr.AtkBodyPartBreakAddRate, stats.GetValueOrDefault(attr.AtkBodyPartBreakAddRate)));
-            output.Add((attr.Shield, 0));
-            output.Add((attr.PermanentLiquid, Scale(attr.PermanentLiquid, permanentLiquid)));
-            output.Add((attr.PermanentLiquidMax, Scale(attr.PermanentLiquidMax, permanentLiquidMax)));
-
-            // Liquid_AbsorbRate and the element damage rates only come from these rows.
-            var sent = output.Select(pair => pair.Id).ToHashSet();
-            output.AddRange(stats.Where(pair => !sent.Contains(pair.Key)).OrderBy(pair => pair.Key)
-                .Select(pair => (pair.Key, pair.Value)));
-        }
-
-        output.AddRange(_outsideDefaults.Select(d => (d.Id, Scale(d.Id, d.Value))));
+        var maxHp = maxHpCeiling ?? output.GetValueOrDefault(attr.Maxhp).Value / Scale(attr.Maxhp, 1);
+        var permanentLiquidMax = PermanentLiquidMax(profile.FixedAttributeId);
+        var hp = Math.Clamp(currentHp ?? maxHp, min: 0, maxHp);
+        var permanentLiquid = Math.Clamp(currentPermanentLiquid ?? permanentLiquidMax, min: 0, permanentLiquidMax);
+        output[attr.Hp] = AttributeTotals.FromBase(Scale(attr.Hp, hp));
+        output[attr.PermanentLiquid] = AttributeTotals.FromBase(Scale(attr.PermanentLiquid, permanentLiquid));
+        output[attr.PermanentLiquidMax] = AttributeTotals.FromBase(Scale(attr.PermanentLiquidMax, permanentLiquidMax));
+        foreach (var (id, value) in _outsideDefaults)
+            output.TryAdd(id, AttributeTotals.FromBase(Scale(id, value)));
         return output;
     }
 
-    /// <summary>Wire values of the summed rows: floor(add * (1 + rate)), the client's base attribute formula.</summary>
-    private Dictionary<int, int> Stats(PDevelopAttributeTable row, uint breakDevelopAttributeId)
+    private Dictionary<int, AttributeTotals> Stats(PDevelopAttributeTable row, PLevelUpTemplateTable level)
     {
         var modifiers = _developStats[row.Id].AsEnumerable();
 
-        if (breakDevelopAttributeId != 0 && _developStats.TryGetValue(breakDevelopAttributeId, out var broken))
-            modifiers = modifiers.Concat(broken);
-
         return modifiers.GroupBy(m => m.AttrId).ToDictionary(group => group.Key, group => {
-            var add = (long)Scale(group.Key, 1) * group.Sum(m => (long)m.Add);
-            var raw = add * (10_000 + group.Sum(m => (long)m.Multi)) / 10_000;
-            return (int)Math.Clamp(raw, int.MinValue, int.MaxValue);
+            var multiplier = group.Key == _inside.Attr.Maxhp ? level.ScaleMaxhp
+                : group.Key == _inside.Attr.Atk ? level.ScaleAtk
+                : group.Key == _inside.Attr.Def ? level.ScaleDef : AttributeScale;
+            var totals = AttributeTotals.Sum(group, Scale(group.Key, 1));
+            return new AttributeTotals(totals.Base * multiplier / AttributeScale,
+                totals.Add * multiplier / AttributeScale, totals.Multi * multiplier / AttributeScale);
         });
     }
 }

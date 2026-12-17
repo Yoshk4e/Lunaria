@@ -1,0 +1,1038 @@
+{
+  "P_ConstellationTable": {
+    "100101": {
+      "id": 100101,
+      "characterId": 1001,
+      "point": 1,
+      "affixId": [
+        510011
+      ]
+    },
+    "100102": {
+      "id": 100102,
+      "characterId": 1001,
+      "point": 2,
+      "affixId": [
+        510012
+      ]
+    },
+    "100103": {
+      "id": 100103,
+      "characterId": 1001,
+      "point": 3,
+      "affixId": [
+        510013
+      ]
+    },
+    "100104": {
+      "id": 100104,
+      "characterId": 1001,
+      "point": 4,
+      "affixId": [
+        510014
+      ]
+    },
+    "100105": {
+      "id": 100105,
+      "characterId": 1001,
+      "point": 5,
+      "affixId": [
+        510015
+      ]
+    },
+    "100106": {
+      "id": 100106,
+      "characterId": 1001,
+      "point": 6,
+      "affixId": [
+        510016
+      ]
+    },
+    "150201": {
+      "id": 150201,
+      "characterId": 1502,
+      "point": 1,
+      "affixId": [
+        515021
+      ]
+    },
+    "150202": {
+      "id": 150202,
+      "characterId": 1502,
+      "point": 2,
+      "affixId": [
+        515022
+      ]
+    },
+    "150203": {
+      "id": 150203,
+      "characterId": 1502,
+      "point": 3,
+      "affixId": [
+        515023
+      ]
+    },
+    "150204": {
+      "id": 150204,
+      "characterId": 1502,
+      "point": 4,
+      "affixId": [
+        515024
+      ]
+    },
+    "150205": {
+      "id": 150205,
+      "characterId": 1502,
+      "point": 5,
+      "affixId": [
+        515025
+      ]
+    },
+    "150206": {
+      "id": 150206,
+      "characterId": 1502,
+      "point": 6,
+      "affixId": [
+        515026
+      ]
+    },
+    "100401": {
+      "id": 100401,
+      "characterId": 1004,
+      "point": 1,
+      "affixId": [
+        510041
+      ]
+    },
+    "100402": {
+      "id": 100402,
+      "characterId": 1004,
+      "point": 2,
+      "affixId": [
+        510042
+      ]
+    },
+    "100403": {
+      "id": 100403,
+      "characterId": 1004,
+      "point": 3,
+      "affixId": [
+        510043
+      ]
+    },
+    "100404": {
+      "id": 100404,
+      "characterId": 1004,
+      "point": 4,
+      "affixId": [
+        510044
+      ]
+    },
+    "100405": {
+      "id": 100405,
+      "characterId": 1004,
+      "point": 5,
+      "affixId": [
+        510045
+      ]
+    },
+    "100406": {
+      "id": 100406,
+      "characterId": 1004,
+      "point": 6,
+      "affixId": [
+        510046
+      ]
+    },
+    "150101": {
+      "id": 150101,
+      "characterId": 1501,
+      "point": 1,
+      "affixId": [
+        515011
+      ]
+    },
+    "150102": {
+      "id": 150102,
+      "characterId": 1501,
+      "point": 2,
+      "affixId": [
+        515012
+      ]
+    },
+    "150103": {
+      "id": 150103,
+      "characterId": 1501,
+      "point": 3,
+      "affixId": [
+        515013
+      ]
+    },
+    "150104": {
+      "id": 150104,
+      "characterId": 1501,
+      "point": 4,
+      "affixId": [
+        515014
+      ]
+    },
+    "150105": {
+      "id": 150105,
+      "characterId": 1501,
+      "point": 5,
+      "affixId": [
+        515015
+      ]
+    },
+    "150106": {
+      "id": 150106,
+      "characterId": 1501,
+      "point": 6,
+      "affixId": [
+        515016,
+        99
+      ]
+    },
+    "100301": {
+      "id": 100301,
+      "characterId": 1003,
+      "point": 1,
+      "affixId": [
+        510031
+      ]
+    },
+    "100302": {
+      "id": 100302,
+      "characterId": 1003,
+      "point": 2,
+      "affixId": [
+        510032
+      ]
+    },
+    "100303": {
+      "id": 100303,
+      "characterId": 1003,
+      "point": 3,
+      "affixId": [
+        510033
+      ]
+    },
+    "100304": {
+      "id": 100304,
+      "characterId": 1003,
+      "point": 4,
+      "affixId": [
+        510034
+      ]
+    },
+    "100305": {
+      "id": 100305,
+      "characterId": 1003,
+      "point": 5,
+      "affixId": [
+        510035
+      ]
+    },
+    "100306": {
+      "id": 100306,
+      "characterId": 1003,
+      "point": 6,
+      "affixId": [
+        510036
+      ]
+    },
+    "150501": {
+      "id": 150501,
+      "characterId": 1505,
+      "point": 1,
+      "affixId": [
+        515051
+      ]
+    },
+    "150502": {
+      "id": 150502,
+      "characterId": 1505,
+      "point": 2,
+      "attributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "attributeValue": [
+        3000
+      ],
+      "affixId": [
+        515052
+      ]
+    },
+    "150503": {
+      "id": 150503,
+      "characterId": 1505,
+      "point": 3,
+      "affixId": [
+        515053
+      ]
+    },
+    "150504": {
+      "id": 150504,
+      "characterId": 1505,
+      "point": 4,
+      "attributeType": [
+        "ATK_UltimateDamage_Add_Rate"
+      ],
+      "attributeValue": [
+        3000
+      ],
+      "affixId": [
+        515054
+      ]
+    },
+    "150505": {
+      "id": 150505,
+      "characterId": 1505,
+      "point": 5,
+      "affixId": [
+        515055
+      ]
+    },
+    "150506": {
+      "id": 150506,
+      "characterId": 1505,
+      "point": 6,
+      "affixId": [
+        515056
+      ]
+    },
+    "100601": {
+      "id": 100601,
+      "characterId": 1006,
+      "point": 1,
+      "affixId": [
+        510061
+      ]
+    },
+    "100602": {
+      "id": 100602,
+      "characterId": 1006,
+      "point": 2,
+      "affixId": [
+        510062
+      ]
+    },
+    "100603": {
+      "id": 100603,
+      "characterId": 1006,
+      "point": 3,
+      "affixId": [
+        510063
+      ]
+    },
+    "100604": {
+      "id": 100604,
+      "characterId": 1006,
+      "point": 4,
+      "affixId": [
+        510064
+      ]
+    },
+    "100605": {
+      "id": 100605,
+      "characterId": 1006,
+      "point": 5,
+      "affixId": [
+        510065
+      ]
+    },
+    "100606": {
+      "id": 100606,
+      "characterId": 1006,
+      "point": 6,
+      "affixId": [
+        510066
+      ]
+    },
+    "100701": {
+      "id": 100701,
+      "characterId": 1007,
+      "point": 1,
+      "affixId": [
+        510071
+      ]
+    },
+    "100702": {
+      "id": 100702,
+      "characterId": 1007,
+      "point": 2,
+      "affixId": [
+        510072
+      ]
+    },
+    "100703": {
+      "id": 100703,
+      "characterId": 1007,
+      "point": 3,
+      "affixId": [
+        510073
+      ]
+    },
+    "100704": {
+      "id": 100704,
+      "characterId": 1007,
+      "point": 4,
+      "affixId": [
+        510074
+      ]
+    },
+    "100705": {
+      "id": 100705,
+      "characterId": 1007,
+      "point": 5,
+      "affixId": [
+        510075
+      ]
+    },
+    "100706": {
+      "id": 100706,
+      "characterId": 1007,
+      "point": 6,
+      "affixId": [
+        510076
+      ]
+    },
+    "150301": {
+      "id": 150301,
+      "characterId": 1503,
+      "point": 1,
+      "affixId": [
+        515031
+      ]
+    },
+    "150302": {
+      "id": 150302,
+      "characterId": 1503,
+      "point": 2,
+      "attributeType": [
+        "ATK_ElementDamage_Spec"
+      ],
+      "attributeValue": [
+        800
+      ],
+      "affixId": [
+        515032
+      ]
+    },
+    "150303": {
+      "id": 150303,
+      "characterId": 1503,
+      "point": 3,
+      "affixId": [
+        515033
+      ]
+    },
+    "150304": {
+      "id": 150304,
+      "characterId": 1503,
+      "point": 4,
+      "affixId": [
+        515034
+      ]
+    },
+    "150305": {
+      "id": 150305,
+      "characterId": 1503,
+      "point": 5,
+      "affixId": [
+        515035
+      ]
+    },
+    "150306": {
+      "id": 150306,
+      "characterId": 1503,
+      "point": 6,
+      "attributeType": [
+        "ATK_ElementDamage_Spec"
+      ],
+      "attributeValue": [
+        1500
+      ],
+      "affixId": [
+        515036
+      ]
+    },
+    "100501": {
+      "id": 100501,
+      "characterId": 1005,
+      "point": 1,
+      "affixId": [
+        510051
+      ]
+    },
+    "100502": {
+      "id": 100502,
+      "characterId": 1005,
+      "point": 2,
+      "affixId": [
+        510052
+      ]
+    },
+    "100503": {
+      "id": 100503,
+      "characterId": 1005,
+      "point": 3,
+      "affixId": [
+        510053
+      ]
+    },
+    "100504": {
+      "id": 100504,
+      "characterId": 1005,
+      "point": 4,
+      "affixId": [
+        510054
+      ]
+    },
+    "100505": {
+      "id": 100505,
+      "characterId": 1005,
+      "point": 5,
+      "affixId": [
+        510055
+      ]
+    },
+    "100506": {
+      "id": 100506,
+      "characterId": 1005,
+      "point": 6,
+      "affixId": [
+        510056
+      ]
+    },
+    "150401": {
+      "id": 150401,
+      "characterId": 1504,
+      "point": 1,
+      "affixId": [
+        515041
+      ]
+    },
+    "150402": {
+      "id": 150402,
+      "characterId": 1504,
+      "point": 2,
+      "affixId": [
+        515042
+      ]
+    },
+    "150403": {
+      "id": 150403,
+      "characterId": 1504,
+      "point": 3,
+      "affixId": [
+        515043
+      ]
+    },
+    "150404": {
+      "id": 150404,
+      "characterId": 1504,
+      "point": 4,
+      "affixId": [
+        515044
+      ]
+    },
+    "150405": {
+      "id": 150405,
+      "characterId": 1504,
+      "point": 5,
+      "affixId": [
+        515045
+      ]
+    },
+    "150406": {
+      "id": 150406,
+      "characterId": 1504,
+      "point": 6,
+      "affixId": [
+        515046,
+        99
+      ]
+    },
+    "100201": {
+      "id": 100201,
+      "characterId": 1002,
+      "point": 1,
+      "affixId": [
+        510021
+      ]
+    },
+    "100202": {
+      "id": 100202,
+      "characterId": 1002,
+      "point": 2,
+      "affixId": [
+        510022
+      ]
+    },
+    "100203": {
+      "id": 100203,
+      "characterId": 1002,
+      "point": 3,
+      "affixId": [
+        510023
+      ]
+    },
+    "100204": {
+      "id": 100204,
+      "characterId": 1002,
+      "point": 4,
+      "affixId": [
+        510024
+      ]
+    },
+    "100205": {
+      "id": 100205,
+      "characterId": 1002,
+      "point": 5,
+      "affixId": [
+        510025
+      ]
+    },
+    "100206": {
+      "id": 100206,
+      "characterId": 1002,
+      "point": 6,
+      "affixId": [
+        510026
+      ]
+    },
+    "100901": {
+      "id": 100901,
+      "characterId": 1009,
+      "point": 1,
+      "affixId": [
+        510091
+      ]
+    },
+    "100902": {
+      "id": 100902,
+      "characterId": 1009,
+      "point": 2,
+      "affixId": [
+        510092
+      ]
+    },
+    "100903": {
+      "id": 100903,
+      "characterId": 1009,
+      "point": 3,
+      "affixId": [
+        510093
+      ]
+    },
+    "100904": {
+      "id": 100904,
+      "characterId": 1009,
+      "point": 4,
+      "affixId": [
+        510094
+      ]
+    },
+    "100905": {
+      "id": 100905,
+      "characterId": 1009,
+      "point": 5,
+      "affixId": [
+        510095
+      ]
+    },
+    "100906": {
+      "id": 100906,
+      "characterId": 1009,
+      "point": 6,
+      "affixId": [
+        510096
+      ]
+    },
+    "101601": {
+      "id": 101601,
+      "characterId": 1016,
+      "point": 1,
+      "affixId": [
+        510161
+      ]
+    },
+    "101602": {
+      "id": 101602,
+      "characterId": 1016,
+      "point": 2,
+      "affixId": [
+        510162
+      ]
+    },
+    "101603": {
+      "id": 101603,
+      "characterId": 1016,
+      "point": 3,
+      "affixId": [
+        510163
+      ]
+    },
+    "101604": {
+      "id": 101604,
+      "characterId": 1016,
+      "point": 4,
+      "affixId": [
+        510164
+      ]
+    },
+    "101605": {
+      "id": 101605,
+      "characterId": 1016,
+      "point": 5,
+      "affixId": [
+        510165
+      ]
+    },
+    "101606": {
+      "id": 101606,
+      "characterId": 1016,
+      "point": 6,
+      "affixId": [
+        510166
+      ]
+    },
+    "100801": {
+      "id": 100801,
+      "characterId": 1008,
+      "point": 1,
+      "affixId": [
+        510081
+      ]
+    },
+    "100802": {
+      "id": 100802,
+      "characterId": 1008,
+      "point": 2,
+      "affixId": [
+        510082
+      ]
+    },
+    "100803": {
+      "id": 100803,
+      "characterId": 1008,
+      "point": 3,
+      "affixId": [
+        510083
+      ]
+    },
+    "100804": {
+      "id": 100804,
+      "characterId": 1008,
+      "point": 4,
+      "affixId": [
+        510084
+      ]
+    },
+    "100805": {
+      "id": 100805,
+      "characterId": 1008,
+      "point": 5,
+      "affixId": [
+        510085
+      ]
+    },
+    "100806": {
+      "id": 100806,
+      "characterId": 1008,
+      "point": 6,
+      "affixId": [
+        510086
+      ]
+    },
+    "150701": {
+      "id": 150701,
+      "characterId": 1507,
+      "point": 1,
+      "affixId": [
+        515071
+      ]
+    },
+    "150702": {
+      "id": 150702,
+      "characterId": 1507,
+      "point": 2,
+      "affixId": [
+        515072
+      ]
+    },
+    "150703": {
+      "id": 150703,
+      "characterId": 1507,
+      "point": 3,
+      "affixId": [
+        515073
+      ]
+    },
+    "150704": {
+      "id": 150704,
+      "characterId": 1507,
+      "point": 4,
+      "affixId": [
+        515074
+      ]
+    },
+    "150705": {
+      "id": 150705,
+      "characterId": 1507,
+      "point": 5,
+      "affixId": [
+        515075
+      ]
+    },
+    "150706": {
+      "id": 150706,
+      "characterId": 1507,
+      "point": 6,
+      "affixId": [
+        515076
+      ]
+    },
+    "101301": {
+      "id": 101301,
+      "characterId": 1013,
+      "point": 1,
+      "affixId": [
+        510131
+      ]
+    },
+    "101302": {
+      "id": 101302,
+      "characterId": 1013,
+      "point": 2,
+      "affixId": [
+        510132
+      ]
+    },
+    "101303": {
+      "id": 101303,
+      "characterId": 1013,
+      "point": 3,
+      "affixId": [
+        510133
+      ]
+    },
+    "101304": {
+      "id": 101304,
+      "characterId": 1013,
+      "point": 4,
+      "affixId": [
+        510134
+      ]
+    },
+    "101305": {
+      "id": 101305,
+      "characterId": 1013,
+      "point": 5,
+      "affixId": [
+        510135
+      ]
+    },
+    "101306": {
+      "id": 101306,
+      "characterId": 1013,
+      "point": 6,
+      "affixId": [
+        510136
+      ]
+    },
+    "101401": {
+      "id": 101401,
+      "characterId": 1014,
+      "point": 1,
+      "affixId": [
+        510141
+      ]
+    },
+    "101402": {
+      "id": 101402,
+      "characterId": 1014,
+      "point": 2,
+      "affixId": [
+        510142
+      ]
+    },
+    "101403": {
+      "id": 101403,
+      "characterId": 1014,
+      "point": 3,
+      "affixId": [
+        510143
+      ]
+    },
+    "101404": {
+      "id": 101404,
+      "characterId": 1014,
+      "point": 4,
+      "affixId": [
+        510144
+      ]
+    },
+    "101405": {
+      "id": 101405,
+      "characterId": 1014,
+      "point": 5,
+      "affixId": [
+        510145
+      ]
+    },
+    "101406": {
+      "id": 101406,
+      "characterId": 1014,
+      "point": 6,
+      "affixId": [
+        510146
+      ]
+    },
+    "101101": {
+      "id": 101101,
+      "characterId": 1011,
+      "point": 1,
+      "affixId": [
+        510111
+      ]
+    },
+    "101102": {
+      "id": 101102,
+      "characterId": 1011,
+      "point": 2,
+      "affixId": [
+        510112
+      ]
+    },
+    "101103": {
+      "id": 101103,
+      "characterId": 1011,
+      "point": 3,
+      "affixId": [
+        510113
+      ]
+    },
+    "101104": {
+      "id": 101104,
+      "characterId": 1011,
+      "point": 4,
+      "affixId": [
+        510114
+      ]
+    },
+    "101105": {
+      "id": 101105,
+      "characterId": 1011,
+      "point": 5,
+      "affixId": [
+        510115
+      ]
+    },
+    "101106": {
+      "id": 101106,
+      "characterId": 1011,
+      "point": 6,
+      "affixId": [
+        510116
+      ]
+    },
+    "150901": {
+      "id": 150901,
+      "characterId": 1509,
+      "point": 1,
+      "affixId": [
+        515091
+      ]
+    },
+    "150902": {
+      "id": 150902,
+      "characterId": 1509,
+      "point": 2,
+      "affixId": [
+        515092
+      ]
+    },
+    "150903": {
+      "id": 150903,
+      "characterId": 1509,
+      "point": 3,
+      "affixId": [
+        515093
+      ]
+    },
+    "150904": {
+      "id": 150904,
+      "characterId": 1509,
+      "point": 4,
+      "affixId": [
+        515094
+      ]
+    },
+    "150905": {
+      "id": 150905,
+      "characterId": 1509,
+      "point": 5,
+      "affixId": [
+        515095
+      ]
+    },
+    "150906": {
+      "id": 150906,
+      "characterId": 1509,
+      "point": 6,
+      "affixId": [
+        515096
+      ]
+    },
+    "101001": {
+      "id": 101001,
+      "characterId": 1010,
+      "point": 1,
+      "affixId": [
+        510101
+      ]
+    },
+    "101002": {
+      "id": 101002,
+      "characterId": 1010,
+      "point": 2,
+      "affixId": [
+        510102
+      ]
+    },
+    "101003": {
+      "id": 101003,
+      "characterId": 1010,
+      "point": 3,
+      "affixId": [
+        510103
+      ]
+    },
+    "101004": {
+      "id": 101004,
+      "characterId": 1010,
+      "point": 4,
+      "affixId": [
+        510104
+      ]
+    },
+    "101005": {
+      "id": 101005,
+      "characterId": 1010,
+      "point": 5,
+      "affixId": [
+        510105
+      ]
+    },
+    "101006": {
+      "id": 101006,
+      "characterId": 1010,
+      "point": 6,
+      "affixId": [
+        510106
+      ]
+    }
+  }
+}

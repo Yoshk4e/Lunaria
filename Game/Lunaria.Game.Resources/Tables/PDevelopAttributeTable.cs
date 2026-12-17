@@ -39,4 +39,7 @@ public record PDevelopAttributeTable : TableRow
     public int AtkSilverDamageAddRate { get; init; }
     public int AtkBlackIronDamageAddRate { get; init; }
     public int LiquidAbsorbRate { get; init; }
+    public int AtkNonBreakDamage { get; init; }
+    public int AtkAbnCriticalChance { get; init; }
+    public int AtkAbnCriticalDamage { get; init; }
 }

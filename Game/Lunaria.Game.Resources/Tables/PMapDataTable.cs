@@ -4,6 +4,7 @@ namespace Lunaria.Game.Resources.Tables;
 public record PMapDataTable : TableRow
 {
     public ulong Id { get; init; }
+    public uint MapTeamId { get; init; }
     public uint WorldId { get; init; }
     public uint ZoneId { get; init; }
     public uint RegionId { get; init; }

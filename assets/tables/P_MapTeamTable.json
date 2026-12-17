@@ -1,0 +1,133 @@
+{
+  "P_MapTeamTable": {
+    "1": {
+      "id": 1,
+      "initTmpTeam": 1,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "10001001001=1"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "initTmpTeam": 4,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "91004026=5",
+        "91004028=4",
+        "91004025=4"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "initTmpTeam": 6,
+      "taskType": 1
+    },
+    "4": {
+      "id": 4,
+      "initTmpTeam": 7,
+      "taskType": 1
+    },
+    "5": {
+      "id": 5,
+      "initTmpTeam": 7,
+      "taskType": 1
+    },
+    "7": {
+      "id": 7,
+      "initTmpTeam": 10,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "11004029=8",
+        "11004048=10"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "initTmpTeam": 1033,
+      "taskType": 1
+    },
+    "9": {
+      "id": 9,
+      "initTmpTeam": 1041,
+      "taskType": 1
+    },
+    "10": {
+      "id": 10,
+      "initTmpTeam": 1012,
+      "taskType": 1
+    },
+    "11": {
+      "id": 11,
+      "initTmpTeam": 10010,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "70112008=17",
+        "70113007=10010"
+      ]
+    },
+    "12": {
+      "id": 12,
+      "initTmpTeam": 1042,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "11025017=1042",
+        "11025041=1043",
+        "11025043=1042"
+      ]
+    },
+    "13": {
+      "id": 13,
+      "initTmpTeam": 1042,
+      "taskType": 1
+    },
+    "14": {
+      "id": 14,
+      "initTmpTeam": 10010,
+      "taskType": 1
+    },
+    "15": {
+      "id": 15,
+      "initTmpTeam": 10,
+      "taskType": 1
+    },
+    "16": {
+      "id": 16,
+      "initTmpTeam": 1053,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "11030003=1053",
+        "11030011=1054"
+      ]
+    },
+    "17": {
+      "id": 17,
+      "initTmpTeam": 1054,
+      "taskType": 1
+    },
+    "18": {
+      "id": 18,
+      "initTmpTeam": 10,
+      "taskType": 1
+    },
+    "19": {
+      "id": 19,
+      "initTmpTeam": 10010,
+      "taskType": 1,
+      "stepTmpTeam": [
+        "21136015=150401",
+        "21136018=10010"
+      ]
+    },
+    "20": {
+      "id": 20,
+      "initTmpTeam": 4,
+      "taskType": 2
+    },
+    "21": {
+      "id": 21,
+      "initTmpTeam": 100101,
+      "taskType": 1
+    }
+  }
+}

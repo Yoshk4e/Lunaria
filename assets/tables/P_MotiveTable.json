@@ -2,91 +2,1233 @@
   "P_MotiveTable": {
     "12051001": {
       "id": 12051001,
+      "motiveType": 1,
       "rare": 5,
       "identity": 1,
-      "mainAttribute": 101,
-      "levelTemplateId": 12051001,
-      "breakTemplateId": 12051001
+      "maxhp": 2280,
+      "atk": 441,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1600
+      ],
+      "breakTemplateId": 101,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120510010
     },
-    "12041001": {
-      "id": 12041001,
-      "rare": 4,
-      "identity": 1,
-      "mainAttribute": 101,
-      "levelTemplateId": 12041001,
-      "breakTemplateId": 12041001
-    },
-    "12042001": {
-      "id": 12042001,
-      "rare": 4,
+    "12052001": {
+      "id": 12052001,
+      "motiveType": 1,
+      "rare": 5,
       "identity": 2,
-      "mainAttribute": 101,
-      "levelTemplateId": 12042001,
-      "breakTemplateId": 12042001
+      "maxhp": 2520,
+      "atk": 420,
+      "subAttributeType": [
+        "MAXHP_Multi"
+      ],
+      "subAttributeValue": [
+        1600
+      ],
+      "breakTemplateId": 102,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120520010
     },
-    "12034001": {
-      "id": 12034001,
-      "rare": 3,
+    "12053001": {
+      "id": 12053001,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 3,
+      "maxhp": 2400,
+      "atk": 420,
+      "subAttributeType": [
+        "ATK_CriticalChance"
+      ],
+      "subAttributeValue": [
+        2400
+      ],
+      "breakTemplateId": 103,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120530010
+    },
+    "12054001": {
+      "id": 12054001,
+      "motiveType": 1,
+      "rare": 5,
       "identity": 4,
-      "mainAttribute": 101,
-      "levelTemplateId": 12033001,
-      "breakTemplateId": 12034001
+      "maxhp": 2280,
+      "atk": 399,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 104,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120540010,
+      "refineCostId": 1
     },
-    "12035001": {
-      "id": 12035001,
-      "rare": 3,
+    "12055001": {
+      "id": 12055001,
+      "motiveType": 1,
+      "rare": 5,
       "identity": 5,
-      "mainAttribute": 101,
-      "levelTemplateId": 12033001,
-      "breakTemplateId": 12035001
+      "maxhp": 2400,
+      "atk": 420,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        2200
+      ],
+      "breakTemplateId": 105,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120550010
     },
     "12056001": {
       "id": 12056001,
+      "motiveType": 1,
       "rare": 5,
       "identity": 6,
-      "mainAttribute": 101,
-      "levelTemplateId": 12056001,
-      "breakTemplateId": 12056001
+      "maxhp": 2400,
+      "atk": 420,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        3000
+      ],
+      "breakTemplateId": 106,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120560010
+    },
+    "12051002": {
+      "id": 12051002,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 1,
+      "maxhp": 2400,
+      "atk": 420,
+      "subAttributeType": [
+        "ATK_Abn_CriticalChance"
+      ],
+      "subAttributeValue": [
+        2400
+      ],
+      "breakTemplateId": 101,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120510020
+    },
+    "12052002": {
+      "id": 12052002,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 2,
+      "maxhp": 2280,
+      "atk": 399,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 102,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120520020,
+      "refineCostId": 1
+    },
+    "12053002": {
+      "id": 12053002,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 3,
+      "maxhp": 2280,
+      "atk": 399,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 103,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120530020,
+      "refineCostId": 1
+    },
+    "12055002": {
+      "id": 12055002,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 4,
+      "maxhp": 2400,
+      "atk": 420,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        3000
+      ],
+      "breakTemplateId": 104,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120550020
+    },
+    "12056002": {
+      "id": 12056002,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 6,
+      "maxhp": 2280,
+      "atk": 399,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 106,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120560020,
+      "refineCostId": 1
+    },
+    "12041001": {
+      "id": 12041001,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410010
+    },
+    "12042001": {
+      "id": 12042001,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "MAXHP_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420010
+    },
+    "12043001": {
+      "id": 12043001,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 203,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120430010
+    },
+    "12044001": {
+      "id": 12044001,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 4,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 204,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120440010
+    },
+    "12045001": {
+      "id": 12045001,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450010
     },
     "12046001": {
       "id": 12046001,
+      "motiveType": 1,
       "rare": 4,
       "identity": 6,
-      "mainAttribute": 101,
-      "levelTemplateId": 12046001,
-      "breakTemplateId": 12046001
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 206,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120460010
+    },
+    "12041002": {
+      "id": 12041002,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1440,
+      "atk": 252,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        1500
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410020
+    },
+    "12042002": {
+      "id": 12042002,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_NonBreakDamage"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420020
+    },
+    "12043002": {
+      "id": 12043002,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 203,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120430020
+    },
+    "12044002": {
+      "id": 12044002,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 4,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 204,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120440020
+    },
+    "12045002": {
+      "id": 12045002,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_NonBreakDamage"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450020
+    },
+    "12046002": {
+      "id": 12046002,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 6,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 206,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120460020
+    },
+    "12041003": {
+      "id": 12041003,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1440,
+      "atk": 252,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        1500
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410030
+    },
+    "12041005": {
+      "id": 12041005,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410050
+    },
+    "12042003": {
+      "id": 12042003,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420030
+    },
+    "12045003": {
+      "id": 12045003,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450030
+    },
+    "12046003": {
+      "id": 12046003,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 6,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 206,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120460030
+    },
+    "12042004": {
+      "id": 12042004,
+      "motiveType": 2,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        1200
+      ],
+      "breakTemplateId": 212,
+      "refineTemplateId": 999,
+      "breakSkinId": 120420040
     },
     "12031001": {
       "id": 12031001,
+      "motiveType": 1,
       "rare": 3,
       "identity": 1,
-      "mainAttribute": 101,
-      "levelTemplateId": 12033001,
-      "breakTemplateId": 12031001
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 301,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120310010
     },
     "12032001": {
       "id": 12032001,
+      "motiveType": 1,
       "rare": 3,
       "identity": 2,
-      "mainAttribute": 101,
-      "levelTemplateId": 12033001,
-      "breakTemplateId": 12032001
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        1200
+      ],
+      "breakTemplateId": 302,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120320010
     },
     "12033001": {
       "id": 12033001,
+      "motiveType": 1,
       "rare": 3,
       "identity": 3,
-      "mainAttribute": 101,
-      "levelTemplateId": 12033001,
-      "breakTemplateId": 12033001
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 303,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120330010
+    },
+    "12034001": {
+      "id": 12034001,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 4,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        1200
+      ],
+      "breakTemplateId": 304,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120340010
+    },
+    "12035001": {
+      "id": 12035001,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 5,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        1200
+      ],
+      "breakTemplateId": 305,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120350010
     },
     "12036001": {
       "id": 12036001,
+      "motiveType": 1,
       "rare": 3,
       "identity": 6,
-      "mainAttribute": 101,
-      "levelTemplateId": 12033001,
-      "breakTemplateId": 12036001
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 306,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120360010
+    },
+    "12031002": {
+      "id": 12031002,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 1,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 301,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120310020
+    },
+    "12032002": {
+      "id": 12032002,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 2,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 302,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120320020
+    },
+    "12033002": {
+      "id": 12033002,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 3,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 303,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120330020
+    },
+    "12034002": {
+      "id": 12034002,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 4,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 304,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120340020
+    },
+    "12035002": {
+      "id": 12035002,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 5,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 305,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120350020
+    },
+    "12036002": {
+      "id": 12036002,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 6,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 306,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120360020
+    },
+    "12033003": {
+      "id": 12033003,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 3,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 303,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120330030
+    },
+    "12055003": {
+      "id": 12055003,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 5,
+      "maxhp": 2280,
+      "atk": 399,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 105,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120550030,
+      "refineCostId": 1
+    },
+    "12051003": {
+      "id": 12051003,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 1,
+      "maxhp": 2280,
+      "atk": 399,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 101,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120510030,
+      "refineCostId": 1
+    },
+    "12053003": {
+      "id": 12053003,
+      "motiveType": 1,
+      "rare": 5,
+      "identity": 2,
+      "maxhp": 2400,
+      "atk": 420,
+      "subAttributeType": [
+        "ATK_NonBreakDamage"
+      ],
+      "subAttributeValue": [
+        2000
+      ],
+      "breakTemplateId": 102,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120530030
+    },
+    "12042006": {
+      "id": 12042006,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420060
+    },
+    "12042009": {
+      "id": 12042009,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420090
+    },
+    "12046004": {
+      "id": 12046004,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "DEF_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120460040
+    },
+    "12042005": {
+      "id": 12042005,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420050
+    },
+    "12045004": {
+      "id": 12045004,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450040
+    },
+    "12045006": {
+      "id": 12045006,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450060
+    },
+    "12044003": {
+      "id": 12044003,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 4,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 204,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120440030
+    },
+    "12043005": {
+      "id": 12043005,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 203,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120430050
+    },
+    "12044006": {
+      "id": 12044006,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 4,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 204,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120440060
+    },
+    "12043003": {
+      "id": 12043003,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 203,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120430030
+    },
+    "12043007": {
+      "id": 12043007,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 203,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120430070
+    },
+    "12041007": {
+      "id": 12041007,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410070
+    },
+    "12041008": {
+      "id": 12041008,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410080
+    },
+    "12041009": {
+      "id": 12041009,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 1,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 201,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120410090
+    },
+    "12046005": {
+      "id": 12046005,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 6,
+      "maxhp": 1680,
+      "atk": 294,
+      "subAttributeType": [
+        "Liquid_AbsorbRate"
+      ],
+      "subAttributeValue": [
+        2100
+      ],
+      "breakTemplateId": 206,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120460050
+    },
+    "12046008": {
+      "id": 12046008,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 6,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 206,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120460080
+    },
+    "12032003": {
+      "id": 12032003,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 2,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 302,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120320030
+    },
+    "12035003": {
+      "id": 12035003,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 5,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 305,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120350030
+    },
+    "12034003": {
+      "id": 12034003,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 4,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 304,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120340030
+    },
+    "12031003": {
+      "id": 12031003,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 1,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 301,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120310030
+    },
+    "12036003": {
+      "id": 12036003,
+      "motiveType": 1,
+      "rare": 3,
+      "identity": 6,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 306,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120360030
+    },
+    "12044008": {
+      "id": 12044008,
+      "motiveType": 2,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1320,
+      "atk": 231,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        800
+      ],
+      "breakTemplateId": 213,
+      "refineTemplateId": 999,
+      "breakSkinId": 120440080
+    },
+    "12045007": {
+      "id": 12045007,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450070
+    },
+    "12045005": {
+      "id": 12045005,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 5,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 205,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120450050
+    },
+    "12044005": {
+      "id": 12044005,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 4,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 204,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120440050
+    },
+    "12043004": {
+      "id": 12043004,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 3,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 203,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120430040
+    },
+    "12042008": {
+      "id": 12042008,
+      "motiveType": 1,
+      "rare": 4,
+      "identity": 2,
+      "maxhp": 1560,
+      "atk": 273,
+      "subAttributeType": [
+        "ATK_Multi"
+      ],
+      "subAttributeValue": [
+        1400
+      ],
+      "breakTemplateId": 202,
+      "refineTemplateId": 11001,
+      "breakSkinId": 120420080
     }
   }
 }

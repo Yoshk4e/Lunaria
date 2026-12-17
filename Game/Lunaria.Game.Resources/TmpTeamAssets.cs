@@ -1,79 +1,80 @@
 using Lunaria.Game.Resources.Tables;
+using Msg;
 
 namespace Lunaria.Game.Resources;
 
 public sealed class TmpTeamAssets
 {
-    private readonly HashSet<uint> _droppedMembers = [];
-    private readonly Dictionary<uint, PTmpCharacterTable> _members = [];
-    private readonly Dictionary<uint, PTmpTeamTable> _teams = [];
-    private readonly Dictionary<(uint TaskType, ulong Step), List<PTmpTeamTable>> _teamsOfStep = [];
+    private readonly Dictionary<uint, PTmpTeamTable> _teams;
+    private readonly Dictionary<uint, PTmpCharacterTable> _members;
+    private readonly Dictionary<uint, PMapTeamTable> _mapTeams;
+    private readonly Dictionary<uint, PTmpTrainingGroupTable[]> _training;
+    private readonly MapAssets _maps;
+    private readonly uint _femaleMainCharacter;
+    private readonly uint _maleMainCharacter;
 
-    public TmpTeamAssets(
-        IReadOnlyDictionary<string, PTmpTeamTable> teams,
+    public TmpTeamAssets(IReadOnlyDictionary<string, PTmpTeamTable> teams,
         IReadOnlyDictionary<string, PTmpCharacterTable> members,
-        CharacterAssets characters
-    )
+        IReadOnlyDictionary<string, PTmpTrainingGroupTable> training,
+        IReadOnlyDictionary<string, PMapTeamTable> mapTeams, MapAssets maps,
+        IReadOnlyDictionary<string, PCharacterConstConfig> constants)
     {
-        foreach (var row in teams.Values)
-        {
-            _teams[row.Id] = row;
-
-            foreach (var stepId in row.StepId)
-            {
-                var key = (row.TaskType, stepId);
-                (_teamsOfStep.TryGetValue(key, out var list) ? list : _teamsOfStep[key] = []).Add(row);
-            }
-        }
-
-        foreach (var row in members.Values)
-        {
-            _members[row.Id] = row;
-        }
-
-        if (_teams.Count == 0)
-            throw new ResourceException("P_TmpTeamTable.json", "p_tmpteamtable has no rows");
-
-        if (_members.Count == 0)
-            throw new ResourceException("P_TmpCharacterTable.json", "p_tmpcharactertable has no rows");
-
-        foreach (var row in _teams.Values)
-        {
-            foreach (var memberId in row.TmpCharacters)
-            {
-                if (!_members.ContainsKey(memberId))
-                    throw new ResourceException(
-                        "P_TmpTeamTable.json", $"tmp team {row.Id} references missing tmp character {memberId}");
-            }
-        }
-
-        foreach (var member in _members.Values)
-        {
-            if (!characters.Exists(member.CharacterId))
-                _droppedMembers.Add(member.Id);
-        }
-
-        if (_teams.Values.All(team => MembersOf(team).Count == 0))
-            throw new ResourceException(
-                "P_TmpCharacterTable.json", "every tmp team member references a missing character");
+        _teams = teams.Values.ToDictionary(row => row.Id);
+        _members = members.Values.ToDictionary(row => row.Id);
+        _training = training.Values.GroupBy(row => row.GroupId)
+            .ToDictionary(group => group.Key, group => group.OrderBy(row => row.WorldLevel).ToArray());
+        _mapTeams = mapTeams.Values.ToDictionary(row => row.Id);
+        _maps = maps;
+        _femaleMainCharacter = constants.Values.Single(row => row.Key == "FemaleMainCharacterID").Value;
+        _maleMainCharacter = constants.Values.Single(row => row.Key == "MaleMainCharacterID").Value;
+        foreach (var team in _teams.Values)
+            if (team.TmpCharacters.Any(id => !_members.ContainsKey(id)))
+                throw new ResourceException("P_TmpTeamTable.json", $"team {team.Id} has an unknown temporary character");
     }
 
-    public PTmpTeamTable? Get(int teamType, uint teamSrc) =>
-        teamType == (int)Msg.EnmTmpTeamType.Task ? _teams.GetValueOrDefault(teamSrc) : null;
+    public PTmpCharacterTable? Member(uint id) => _members.GetValueOrDefault(id);
+    public uint CharacterId(PTmpCharacterTable member, EnmGender gender)
+    {
+        if (member.CharacterId != _femaleMainCharacter && member.CharacterId != _maleMainCharacter)
+            return member.CharacterId;
+        var current = gender == EnmGender.Male ? _maleMainCharacter : _femaleMainCharacter;
+        var family = gender == EnmGender.Male ? _femaleMainCharacter : _maleMainCharacter;
+        return (GenderAdaptiveType)member.GenderAdaptiveType switch {
+            GenderAdaptiveType.GenderSame => current,
+            GenderAdaptiveType.GenderRevert => family,
+            _ => member.CharacterId
+        };
+    }
+    public PTmpTeamTable? GetBySrc(uint id) => _teams.GetValueOrDefault(id);
 
-    /// <summary>Saved teams use src alone because row IDs are unique across types.</summary>
-    public PTmpTeamTable? GetBySrc(uint teamSrc) => _teams.GetValueOrDefault(teamSrc);
+    public PTmpTeamTable? Resolve(EnmTmpTeamType type, ulong source, ulong extension)
+    {
+        if (type == EnmTmpTeamType.World && source <= uint.MaxValue)
+            return _teams.GetValueOrDefault((uint)source) is { } team && team.TaskType == extension
+                && Enum.IsDefined((EGameTaskType)extension) ? team : null;
+        if (type != EnmTmpTeamType.Map || _maps.Map(source) is not { } map
+            || !_mapTeams.TryGetValue(map.MapTeamId, out var config))
+            return null;
+        var id = config.InitTmpTeam;
+        if (extension != 0)
+        {
+            var mapping = config.StepTmpTeam.Select(entry => entry.Split('='))
+                .FirstOrDefault(parts => parts.Length == 2 && ulong.TryParse(parts[0], out var step) && step == extension);
+            if (mapping is null || !uint.TryParse(mapping[1], out id))
+                return null;
+        }
+        return _teams.GetValueOrDefault(id);
+    }
 
-    public IReadOnlyList<PTmpTeamTable> TeamsOfStep(uint taskType, ulong stepId) =>
-        _teamsOfStep.GetValueOrDefault((taskType, stepId)) ?? [];
-
-    public PTmpCharacterTable? Member(uint memberId) =>
-        _members.GetValueOrDefault(memberId) is {} member && !_droppedMembers.Contains(memberId) ? member : null;
+    public PTmpTrainingGroupTable Training(uint template, uint worldLevel)
+    {
+        var group = _members[template].TrainingGroupId;
+        if (!_training.TryGetValue(group, out var rows))
+            throw new ResourceException("P_TmpTrainingGroupTable.json", $"missing training group {group}");
+        return rows.LastOrDefault(row => row.WorldLevel <= Math.Max(worldLevel, 1))
+            ?? throw new ResourceException("P_TmpTrainingGroupTable.json", $"training group {group} has no row for world level {worldLevel}");
+    }
 
     public IReadOnlyList<PTmpCharacterTable> MembersOf(PTmpTeamTable team) =>
-        team.TmpCharacters
-            .Select(Member)
-            .Where(member => member is not null)
-            .Select(member => member!)
-            .ToList();
+        team.TmpCharacters.Select(id => _members[id]).ToArray();
 }

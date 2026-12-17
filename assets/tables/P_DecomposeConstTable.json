@@ -1,0 +1,19 @@
+{
+  "P_DecomposeConstTable": {
+    "1": {
+      "id": 1,
+      "key": "EquipExpItems",
+      "value": "12230001#12220001"
+    },
+    "2": {
+      "id": 2,
+      "key": "EquipCoinItem",
+      "value": "1.0"
+    },
+    "3": {
+      "id": 3,
+      "key": "MaxDecomposeCount",
+      "value": "500.0"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "P_CharacterConstConfig": {
+    "1": {
+      "id": 1,
+      "key": "CurrencyID",
+      "value": 1
+    },
+    "2": {
+      "id": 2,
+      "key": "LevelUpItemID1",
+      "value": 11201001
+    },
+    "3": {
+      "id": 3,
+      "key": "LevelUpItemID2",
+      "value": 11201002
+    },
+    "4": {
+      "id": 4,
+      "key": "LevelUpItemID3",
+      "value": 11201003
+    },
+    "5": {
+      "id": 5,
+      "key": "LevelUpItemID4",
+      "value": 11201004
+    },
+    "6": {
+      "id": 6,
+      "key": "MaxConstellationLevel",
+      "value": 6
+    },
+    "7": {
+      "id": 7,
+      "key": "FemaleMainCharacterID",
+      "value": 1001
+    },
+    "8": {
+      "id": 8,
+      "key": "MaleMainCharacterID",
+      "value": 1002
+    }
+  }
+}
