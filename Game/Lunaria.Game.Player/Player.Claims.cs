@@ -61,11 +61,16 @@ public sealed partial class Player
         return (0, values, GrantRewards(grants, EnmItemReason.EnmItemChangeRegionProgress));
     }
 
-    public (int Code, IReadOnlyList<ItemGrant> Items, RewardDelivery Delivery) ClaimSignInReward(uint activityId, uint day)
+    public (SCSignInActivityReward Response, RewardDelivery Delivery) ClaimSignInReward(uint activityId)
     {
         using var operationTime = BeginOperation();
-        var (code, items) = SignIn.Claim(activityId, day);
-        return (code, items, code == 0 ? GrantRewards(items, EnmItemReason.EnmItemChangeSigninActivity) : RewardDelivery.Empty);
+        var code = SignInAccessCode(activityId);
+        if (code != 0) return (Managers.SignInManager.Response(code, activityId, 0, []).Response, RewardDelivery.Empty);
+        RefreshSignInAttendance();
+        var claim = SignIn.Claim(activityId);
+        var delivery = claim.Response.Result == 0 ? GrantRewards(claim.Items, EnmItemReason.EnmItemChangeSigninActivity) : RewardDelivery.Empty;
+        RefreshActivitySnapshot();
+        return (claim.Response, delivery);
     }
 
     public (int Code, IReadOnlyList<uint> Changed, RewardDelivery Delivery) ReadGuides(IReadOnlyList<uint> ids)

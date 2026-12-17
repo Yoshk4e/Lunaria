@@ -65,7 +65,8 @@ public sealed partial class Player : TrackedObject
         Achievements = new(assets.Achievements);
         Houses = new(assets);
         DailyMissions = new(assets.DailyMissions, _time);
-        SignIn = new(assets, _time);
+        Activities = new(assets.Activities);
+        SignIn = new(assets.SignIn);
         BattlePasses = new(assets);
         RegionProgress = new(assets);
         SilverCreatures = new(assets);
@@ -138,6 +139,7 @@ public sealed partial class Player : TrackedObject
     public DailyMissionManager DailyMissions { get; }
 
     public SignInManager SignIn { get; }
+    public ActivityManager Activities { get; }
 
     public BattlePassManager BattlePasses { get; }
 
@@ -157,9 +159,6 @@ public sealed partial class Player : TrackedObject
     public DungeonManager Dungeons { get; }
 
     public WantedManager Wanted { get; }
-
-    [Untracked]
-    public bool SignInPopSent { get; set; }
 
     public GameplayRandom RandomSources { get; }
     public TimeProvider Time => _time;

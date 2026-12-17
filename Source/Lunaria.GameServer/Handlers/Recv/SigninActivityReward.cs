@@ -9,20 +9,10 @@ public sealed class HandleSigninActivityReward
     [GameHandler(EClientServerCmds.CsSigninActivityReward)]
     public async Task<SCSignInActivityReward> OnPacket(NetContext ctx, CSSignInActivityReward req)
     {
-        var (result, items, delivery) = ctx.Player.ClaimSignInReward(req.ActivityId, req.Day);
-        if (result == 0)
+        var (response, delivery) = ctx.Player.ClaimSignInReward(req.ActivityId);
+        if (response.Result == 0)
             await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
 
-        var reply = new SCSignInActivityReward {
-            Result = result,
-            ActivityId = req.ActivityId,
-            Day = req.Day
-        };
-
-        reply.RewardItems.AddRange(items.Select(item => new SignInRewardItem {
-            ItemId = item.ItemId,
-            ItemCount = item.Count
-        }));
-        return reply;
+        return response;
     }
 }

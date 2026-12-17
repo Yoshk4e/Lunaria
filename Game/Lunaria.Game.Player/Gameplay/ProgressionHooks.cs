@@ -93,6 +93,7 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, RoleLoggedIn e, PlayerChanges changes)
     {
+        p.RefreshSignInAttendance();
         // Count every login even after the lifetime login goal is complete.
         p.RecordProgress(p.Assets.Unlocks.LoginEvents(), count: 1);
         ReconcileLevels(p, changes);
@@ -165,7 +166,7 @@ internal sealed class ProgressionHooks :
 
     private static void ReconcileAttendance(Player p, PlayerChanges changes)
     {
-        foreach (var id in p.Assets.Unlocks.EventsOfSubType(GlobalEventSub.PassDay))
+        foreach (var id in p.Assets.Unlocks.EventsOfSubType(GlobalEventSub.PlayerLoginDays))
         {
             EnsureAtLeast(p, changes, id, p.SignIn.AttendanceDays);
         }

@@ -92,12 +92,4 @@ public sealed partial class Player
         return code;
     }
 
-    public (int Result, SignInActivityData? Data) QuerySignIn(uint activityId)
-    {
-        using var operationTime = BeginOperation();
-        var result = SignIn.Query(activityId);
-        if (result.Result == 0) Gameplay.Publish(new AttendanceChanged());
-        return result;
-    }
-
 }

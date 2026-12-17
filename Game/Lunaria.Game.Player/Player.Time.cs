@@ -39,6 +39,9 @@ public sealed partial class Player
         if (TasksBootstrapped)
             foreach (var outcome in SettleServerTargets())
                 messages.AddRange(outcome.AllNotifications);
+        RefreshSignInAttendance();
+        RefreshActivitySnapshot();
+        RefreshGlobalUnlocks();
         return messages;
     }
 }

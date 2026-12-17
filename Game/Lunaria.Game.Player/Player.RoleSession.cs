@@ -22,6 +22,7 @@ public sealed partial class Player
     public void InitializeRoleState(DateTimeOffset now, bool hasSave = false)
     {
         using var operationTime = BeginOperation(now);
+        ClearActivitySession();
         ExpireInventory(now);
         foreach (var motive in Motives.All.ToArray())
             if (motive.EquipedTarget != 0 && Characters.Get(motive.EquipedTarget)?.MotiveUniqId != motive.UniqId)
