@@ -91,6 +91,7 @@ public sealed partial class Player
         }
 
         Houses.MarkIncomeClaimed(claimable.Where(info => Houses.IncomeDrop(info.Income).Count > 0).Select(info => info.HouseId).ToList(), now);
+        if (grants.Count > 0) RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.ClaimHouseIncome), 1);
         return grants.Count > 0 ? GrantRewards(grants, EnmItemReason.EnmItemChangeHouseIncome) : RewardDelivery.Empty;
     }
 

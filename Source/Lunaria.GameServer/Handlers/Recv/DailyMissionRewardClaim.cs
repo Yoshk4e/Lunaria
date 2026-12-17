@@ -13,8 +13,6 @@ public sealed class HandleDailyMissionRewardClaim
         var delivery = ctx.Player.ClaimDailyMissionRewards();
         await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
 
-        var data = new DailyMissionRewardData();
-        data.ClaimedRewardids.AddRange(ctx.Player.DailyMissions.ClaimedRewards);
-        return new SCDailyMissionRewardClaim { Result = 0, RewardData = data };
+        return new SCDailyMissionRewardClaim { Result = 0, RewardData = ctx.Player.DailyMissions.RewardData() };
     }
 }

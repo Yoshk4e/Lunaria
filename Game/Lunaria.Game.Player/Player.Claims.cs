@@ -38,13 +38,14 @@ public sealed partial class Player
     public RewardDelivery ClaimDailyMissionRewards()
     {
         using var operationTime = BeginOperation();
+        ResetDailyMissionsIfDue();
         var deliveries = new List<RewardDelivery>();
-        foreach (var reward in DailyMissions.EligibleRewards())
+        foreach (var reward in DailyMissions.ClaimRewards())
         {
-            DailyMissions.MarkRewardClaimed(reward.Id);
             // Keep the team XP from each newly claimed reward.
             deliveries.Add(GrantRewards(Assets.DailyMissions.RewardItems(reward.Id), EnmItemReason.EnmItemChangeDailyMissionReward));
         }
+        RefreshGlobalUnlocks();
         return RewardDelivery.Combine(deliveries);
     }
 

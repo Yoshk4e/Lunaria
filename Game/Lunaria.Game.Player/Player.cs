@@ -64,7 +64,7 @@ public sealed partial class Player : TrackedObject
         Cases = new(assets);
         Achievements = new(assets.Achievements);
         Houses = new(assets);
-        DailyMissions = new(assets, _time);
+        DailyMissions = new(assets.DailyMissions, _time);
         SignIn = new(assets, _time);
         BattlePasses = new(assets);
         RegionProgress = new(assets);

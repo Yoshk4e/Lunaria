@@ -12,7 +12,7 @@ public sealed class HandleDailyMissionQuery
     {
         return Task.FromResult(new SCDailyMissionQuery {
             Result = 0,
-            Data = ctx.Player.DailyMissions.ToDailyMissionData()
+            Data = ctx.Player.DailyMissionData()
         });
     }
 }
