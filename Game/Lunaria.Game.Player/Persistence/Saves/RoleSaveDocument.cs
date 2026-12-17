@@ -41,6 +41,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("talents")]
     public IReadOnlyList<TalentSave> Talents { get; init; } = [];
 
+    [JsonPropertyName("constellations")]
+    public IReadOnlyDictionary<ulong, uint> Constellations { get; init; } = new Dictionary<ulong, uint>();
+
     [JsonPropertyName("bag")]
     public IReadOnlyList<ItemSave> Bag { get; init; } = [];
 

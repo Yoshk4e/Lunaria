@@ -18,7 +18,8 @@ public sealed partial class Player
         if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId) is { } motive)
             modifiers = modifiers.Concat(assets.Motives.Modifiers(motive.MotiveId, motive.Level, motive.BreakLevel, motive.RefineLevel));
 
-        return modifiers.Concat(BuffModifiers());
+        return modifiers.Concat(assets.Constellations.Modifiers(character.CharacterId, Skills.ConstellationLevel(instId)))
+            .Concat(BuffModifiers());
     }
 
     /// <summary>

@@ -51,6 +51,7 @@ internal static class LoginRejection
         },
         CSCharacterTmpTeamQuery req => new SCCharacterTmpTeamQuery { TeamType = req.TeamType, TeamSrc = req.TeamSrc },
         CSCharacterUpdateTmpTeam req => new SCCharacterUpdateTmpTeam { TeamType = req.TeamType, TeamSrc = req.TeamSrc },
+        CSConstellationActiveReq => new SCConstellationActiveRsp(),
         CSChargeGoodsOrder req => new SCChargeGoodsOrder { GoodsId = req.GoodsId },
         CSCollectionOperate req => new SCCollectionOperate { CollectionItem = new OneCollectionData { UniqId = req.UniqId } },
         CSDailyMissionActivePointClaim req => new SCDailyMissionActivePointClaim {

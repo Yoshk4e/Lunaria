@@ -23,6 +23,7 @@ internal static class RoleSaveMapper
         UsingMemberSlot = CaptureUsingMemberSlot(player),
         SkillGroups = CaptureSkillGroups(player),
         Talents = CaptureTalents(player),
+        Constellations = player.Skills.Constellations.ToDictionary(pair => pair.Key, pair => pair.Value),
         Bag = CaptureBag(player),
         ItemCds = CaptureItemCds(player),
         Wallet = CaptureWallet(player),
@@ -81,6 +82,8 @@ internal static class RoleSaveMapper
         new("skill_groups", player => System.Text.Json.JsonSerializer.Serialize(CaptureSkillGroups(player), SaveJson.Options),
             player => player.Changes.IsChanged("Skills")),
         new("talents", player => System.Text.Json.JsonSerializer.Serialize(CaptureTalents(player), SaveJson.Options),
+            player => player.Changes.IsChanged("Skills")),
+        new("constellations", player => System.Text.Json.JsonSerializer.Serialize(player.Skills.Constellations, SaveJson.Options),
             player => player.Changes.IsChanged("Skills")),
         new("bag", player => System.Text.Json.JsonSerializer.Serialize(CaptureBag(player), SaveJson.Options),
             player => player.Changes.IsChanged("Bag")),
@@ -534,6 +537,7 @@ internal static class RoleSaveMapper
     public static void Apply(Player player, RoleSaveDocument document)
     {
         player.Motives.LoadAppearance(document.MotiveAppearance);
+        player.Skills.LoadConstellations(document.Constellations, player.Characters);
         if (document.Progress is { } progress)
         {
             player.Progress.Load(
