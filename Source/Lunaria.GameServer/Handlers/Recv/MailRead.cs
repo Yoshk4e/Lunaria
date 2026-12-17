@@ -11,9 +11,10 @@ public sealed class HandleMailRead(ILogger<HandleMailRead> logger)
     [GameHandler(EClientServerCmds.CsMailRead)]
     public Task<SCMailRead> OnPacket(NetContext ctx, CSMailRead req)
     {
-        if (!ctx.Player.Mails.MarkRead(req.MailId))
+        var code = ctx.Player.ReadMail(req.MailId);
+        if (code != 0)
             return Task.FromResult(new SCMailRead {
-                Result = (int)EnmTextCode.EnmTextWrongParam,
+                Result = code,
                 MailId = req.MailId
             });
 

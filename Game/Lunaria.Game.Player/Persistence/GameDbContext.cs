@@ -122,6 +122,7 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.Property(m => m.Items).HasColumnName("items");
             entity.Property(m => m.TemplateContentParams).HasColumnName("template_content_params").HasDefaultValue("[]");
             entity.Property(m => m.Contents).HasColumnName("contents").HasDefaultValue("[]");
+            entity.Property(m => m.Questionnaires).HasColumnName("questionnaires").HasDefaultValue("[]");
             entity.Property(m => m.Time).HasColumnName("time");
             entity.Property(m => m.ExpireTime).HasColumnName("expire_time");
             entity.HasIndex(m => m.RoleId);

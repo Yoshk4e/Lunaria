@@ -46,6 +46,7 @@ public sealed class MailRepository(
                 Items = ParseItems(row, roleId),
                 TemplateContentParams = ParseText<string>(row.TemplateContentParams, row.MailId, roleId),
                 Contents = ParseText<MailText>(row.Contents, row.MailId, roleId),
+                Questionnaires = ParseText<MailSurvey>(row.Questionnaires, row.MailId, roleId),
                 Time = unchecked((uint)row.Time),
                 ExpireTime = unchecked((uint)row.ExpireTime)
             });
@@ -123,6 +124,7 @@ public sealed class MailRepository(
         row.Items = JsonSerializer.Serialize(entry.Items, SaveJson.Options);
         row.TemplateContentParams = JsonSerializer.Serialize(entry.TemplateContentParams, SaveJson.Options);
         row.Contents = JsonSerializer.Serialize(entry.Contents, SaveJson.Options);
+        row.Questionnaires = JsonSerializer.Serialize(entry.Questionnaires, SaveJson.Options);
         row.Time = unchecked(entry.Time);
         row.ExpireTime = unchecked(entry.ExpireTime);
     }

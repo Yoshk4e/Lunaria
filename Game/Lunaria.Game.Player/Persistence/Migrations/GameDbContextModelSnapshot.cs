@@ -206,6 +206,13 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                         .HasDefaultValue("[]")
                         .HasColumnName("contents");
 
+                    b.Property<string>("Questionnaires")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("[]")
+                        .HasColumnName("questionnaires");
+
                     b.Property<long>("ExpireTime")
                         .HasColumnType("INTEGER")
                         .HasColumnName("expire_time");

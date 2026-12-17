@@ -59,7 +59,8 @@ public sealed partial class MailManager : TrackedObject
         bool important,
         long nowUnixSec,
         IReadOnlyList<MailText> contents,
-        uint expireTime = 0
+        uint expireTime = 0,
+        IReadOnlyList<MailSurvey>? questionnaires = null
     )
     {
         if (contents.Count == 0) return (null, null);
@@ -70,7 +71,7 @@ public sealed partial class MailManager : TrackedObject
             important,
             attachments,
             nowUnixSec,
-            expireTime, contents: contents);
+            expireTime, contents: contents, questionnaires: questionnaires);
     }
 
     public IReadOnlyList<uint> SweepExpired(long nowUnixSec)
@@ -102,9 +103,14 @@ public sealed partial class MailManager : TrackedObject
         long nowUnixSec,
         uint expireTime,
         IReadOnlyList<string>? templateContentParams = null,
-        IReadOnlyList<MailText>? contents = null
+        IReadOnlyList<MailText>? contents = null,
+        IReadOnlyList<MailSurvey>? questionnaires = null
     )
     {
+        if (attachments.Count > (int)EnmSizeLimit.MaxMailAttachmentsLen)
+            throw new ArgumentException("Mail has too many attachment lines", nameof(attachments));
+        if (questionnaires?.Any(survey => survey.SurveyId == 0 || !Uri.TryCreate(survey.Url, UriKind.Absolute, out _)) == true)
+            throw new ArgumentException("Mail questionnaires require a survey ID and an absolute URL", nameof(questionnaires));
         uint? evicted = null;
 
         if (_mails.Count >= BoxCap)
@@ -133,9 +139,11 @@ public sealed partial class MailManager : TrackedObject
             Time = unchecked((uint)nowUnixSec),
             ExpireTime = expireTime,
             TemplateContentParams = templateContentParams?.ToArray() ?? [],
-            Contents = contents?.ToArray() ?? []
+            Contents = contents?.ToArray() ?? [],
+            Questionnaires = questionnaires?.ToArray() ?? []
         };
         _mails[mailId] = added;
+        foreach (var survey in added.Questionnaires.Where(survey => survey.Completed)) _completedSurveys.Add(survey.SurveyId);
 
         Log.Stage("mail {MailId} inserted with template {TemplateId} type {MailType}, attachment lines {AttachmentCount}, evicted mail {EvictedMailId}",
             mailId, templateId, type, added.Items.Count, evicted);
@@ -144,7 +152,7 @@ public sealed partial class MailManager : TrackedObject
 
     private bool TryEvictOldest(out uint evictedMailId)
     {
-        var victim = _mails.Values.FirstOrDefault(mail => mail.Open && !mail.HasUnclaimed);
+        var victim = _mails.Values.FirstOrDefault(mail => mail.Open && !mail.Important && !mail.HasUnclaimed);
 
         if (victim is null)
         {

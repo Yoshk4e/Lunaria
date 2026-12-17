@@ -11,7 +11,7 @@ public readonly record struct MailClaim(int Code, uint MailId, IReadOnlyList<Ite
         new(Code: 0, mailId, attachments);
 
     public static MailClaim Unknown(uint mailId) =>
-        new((int)EnmTextCode.EnmTextWrongParam, mailId, []);
+        new((int)EnmTextCode.EnmTextMailNotFound, mailId, []);
 
     public static MailClaim AlreadyReceived(uint mailId) =>
         new((int)EnmTextCode.EnmTextMailAttachmentAlreadyRecv, mailId, []);

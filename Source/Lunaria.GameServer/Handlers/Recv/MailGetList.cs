@@ -14,7 +14,7 @@ public sealed class HandleMailGetList
             Count = req.Count
         };
 
-        reply.Mails.AddRange(ctx.Player.Mails.ListData(req.FromMailId, req.Count));
+        reply.Mails.AddRange(ctx.Player.MailData(req.FromMailId, req.Count));
 
         return Task.FromResult(reply);
     }

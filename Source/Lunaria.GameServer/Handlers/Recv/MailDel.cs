@@ -11,9 +11,10 @@ public sealed class HandleMailDel(ILogger<HandleMailDel> logger)
     [GameHandler(EClientServerCmds.CsMailDel)]
     public Task<SCMailDel> OnPacket(NetContext ctx, CSMailDel req)
     {
-        if (!ctx.Player.Mails.TryDelete(req.MailId))
+        var code = ctx.Player.DeleteMail(req.MailId);
+        if (code != 0)
             return Task.FromResult(new SCMailDel {
-                Result = (int)EnmTextCode.EnmTextWrongParam,
+                Result = code,
                 MailId = req.MailId
             });
 

@@ -13,6 +13,7 @@ public sealed class RoleMail
     public string Items { get; set; } = "[]";
     public string TemplateContentParams { get; set; } = "[]";
     public string Contents { get; set; } = "[]";
+    public string Questionnaires { get; set; } = "[]";
     public long Time { get; set; }
     public long ExpireTime { get; set; }
 

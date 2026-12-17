@@ -10,7 +10,7 @@ public sealed class HandleMailDelAllReaded(ILogger<HandleMailDelAllReaded> logge
     [GameHandler(EClientServerCmds.CsMailDelAllReaded)]
     public Task<SCMailDelAllReaded> OnPacket(NetContext ctx, CSMailDelAllReaded req)
     {
-        var removed = ctx.Player.Mails.DeleteAllRead();
+        var removed = ctx.Player.DeleteReadMail();
 
         if (removed.Count > 0)
             logger.LogDebug("mails deleted all read: {Count} mails", removed.Count);

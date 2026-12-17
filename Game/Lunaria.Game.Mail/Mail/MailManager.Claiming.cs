@@ -1,6 +1,7 @@
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Resources;
+using Msg;
 
 namespace Lunaria.Game.Mail;
 
@@ -28,6 +29,8 @@ public sealed partial class MailManager : TrackedObject
             return MailClaim.Unknown(mailId);
         }
 
+        if (!entry.Open)
+            return new MailClaim((int)EnmTextCode.EnmTextMailNotOpen, mailId, []);
         if (!entry.HasUnclaimed)
         {
             Log.Stage("mail claim ignored for mail {MailId} with no remaining attachments", mailId);
@@ -62,18 +65,20 @@ public sealed partial class MailManager : TrackedObject
         return true;
     }
 
-    public bool TryDelete(uint mailId)
+    public int Delete(uint mailId)
     {
-        if (!_mails.Remove(mailId))
-            return false;
-
-        return true;
+        if (!_mails.TryGetValue(mailId, out var mail))
+            return (int)EnmTextCode.EnmTextMailNotFound;
+        if (!mail.Open || mail.HasUnclaimed)
+            return (int)EnmTextCode.EnmTextMailDelProtected;
+        _mails.Remove(mailId);
+        return 0;
     }
 
     public IReadOnlyList<uint> DeleteAllRead()
     {
         var doomed = _mails.Values
-            .Where(mail => mail.Open && !mail.HasUnclaimed)
+            .Where(mail => mail.Open && !mail.Important && !mail.HasUnclaimed)
             .Select(mail => mail.MailId)
             .Order()
             .ToList();
@@ -90,5 +95,12 @@ public sealed partial class MailManager : TrackedObject
     }
 
     public IReadOnlyList<MailEntry> Claimable() =>
-        _mails.Values.Where(mail => mail.HasUnclaimed).OrderBy(mail => mail.MailId).ToList();
+        _mails.Values.Where(mail => mail.HasUnclaimed).OrderBy(mail => mail.MailId)
+            .Take((int)EnmSizeLimit.MaxMailClaimGuardLen).ToList();
+
+    public void MarkAllRead()
+    {
+        foreach (var mail in _mails.Values.Where(mail => !mail.Open).ToArray())
+            _mails[mail.MailId] = mail with { Open = true };
+    }
 }

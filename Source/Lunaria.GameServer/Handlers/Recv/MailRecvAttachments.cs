@@ -12,7 +12,7 @@ public sealed class HandleMailRecvAttachments(ILogger<HandleMailRecvAttachments>
     {
         var (code, delivery) = ctx.Player.ClaimMailAttachments(req.MailId);
 
-        if (code != 0 || delivery is null)
+        if (delivery is null)
             return new SCMailRecvAttachments {
                 Result = code,
                 MailId = req.MailId
@@ -22,7 +22,7 @@ public sealed class HandleMailRecvAttachments(ILogger<HandleMailRecvAttachments>
         logger.LogDebug("mail {MailId} attachments claimed", req.MailId);
 
         return new SCMailRecvAttachments {
-            Result = 0,
+            Result = code,
             MailId = req.MailId
         };
     }

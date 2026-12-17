@@ -10,11 +10,11 @@ public sealed class HandleMailRecvAllAttachments(ILogger<HandleMailRecvAllAttach
     [GameHandler(EClientServerCmds.CsMailRecvAllAttachments)]
     public async Task<SCMailRecvAllAttachments> OnPacket(NetContext ctx, CSMailRecvAllAttachments req)
     {
-        var (claimedIds, delivery) = ctx.Player.ClaimAllMailAttachments();
+        var (code, claimedIds, delivery) = ctx.Player.ClaimAllMailAttachments();
         await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
 
         var reply = new SCMailRecvAllAttachments {
-            Result = 0
+            Result = code
         };
         reply.MailIds.AddRange(claimedIds);
 

@@ -21,7 +21,10 @@ public sealed partial class MailManager(GameData assets) : TrackedObject
     public int Count => _mails.Count;
     public bool IsEmpty => _mails.Count == 0;
 
-    public int BoxCap => assets.GlobalConfig.MailMaxSaveCount;
+    public int BoxCap => Math.Min(assets.GlobalConfig.MailMaxSaveCount, (int)EnmSizeLimit.MaxMailboxSaveLen);
+
+    public bool CanSend(int count) => count > 0 && count <= BoxCap - Count
+        + _mails.Values.Count(mail => mail.Open && !mail.Important && !mail.HasUnclaimed);
 
     public void Load(IEnumerable<MailEntry> persisted)
     {
@@ -38,6 +41,8 @@ public sealed partial class MailManager(GameData assets) : TrackedObject
             _mails[mail.MailId] = mail with {
                 Items = mail.Items.Where(grant => grant.ItemId != 0 && grant.Count != 0).ToList()
             };
+            foreach (var survey in mail.Questionnaires.Where(survey => survey.Completed && survey.SurveyId != 0))
+                _completedSurveys.Add(survey.SurveyId);
         }
 
         AcceptLoadedState();
@@ -45,12 +50,14 @@ public sealed partial class MailManager(GameData assets) : TrackedObject
 
     public MailEntry? Get(uint mailId) => _mails.GetValueOrDefault(mailId);
 
-    /// <summary>A count of 0 or less requests all remaining mail, up to MAX_MAIL_LEN.</summary>
+    /// <summary>Negative counts pull newer mail; nonnegative counts pull older mail from the cursor.</summary>
     public IReadOnlyList<MailEntry> List(uint fromMailId, int count)
     {
-        var take = count <= 0 ? int.MaxValue : count;
-        take = Math.Min(take, (int)EnmSizeLimit.MaxMailLen);
-        return _mails.Values.Where(mail => mail.MailId > fromMailId).Take(take).ToList();
+        if (count < 0)
+            return _mails.Values.Where(mail => mail.MailId > fromMailId).OrderBy(mail => mail.MailId).Take(BoxCap).ToList();
+        var take = count == 0 ? BoxCap : Math.Min(count, BoxCap);
+        return _mails.Values.Where(mail => fromMailId == 0 || mail.MailId < fromMailId)
+            .OrderByDescending(mail => mail.MailId).Take(take).ToList();
     }
 
     public IReadOnlyList<MailData> ListData(uint fromMailId, int count) =>
@@ -69,6 +76,11 @@ public sealed partial class MailManager(GameData assets) : TrackedObject
             ExpireTime = entry.ExpireTime,
             TemplateContentParams = { entry.TemplateContentParams.Select(param => new MailTemplateContentParam {
                 Param = ByteString.CopyFromUtf8(param)
+            }) },
+            Questionnaires = { entry.Questionnaires.Select(survey => new MailQuestionnaire {
+                SurveyId = survey.SurveyId, Language = ByteString.CopyFromUtf8(survey.Language),
+                Title = ByteString.CopyFromUtf8(survey.Title), Url = ByteString.CopyFromUtf8(survey.Url),
+                Completed = survey.Completed || _completedSurveys.Contains(survey.SurveyId)
             }) },
             Contents = { entry.Contents.Select(content => new MailContent {
                 Language = ByteString.CopyFromUtf8(content.Language),

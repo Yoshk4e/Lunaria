@@ -15,6 +15,43 @@ public sealed partial class Player
     /// <summary>Save rewards with the operation that earned them while they wait for mailbox space.</summary>
     public IReadOnlyList<IReadOnlyList<ItemGrant>> PendingRewardMail => _pendingRewardMail;
 
+    public IReadOnlyList<MailData> MailData(uint from, int count)
+    {
+        using var operationTime = BeginOperation();
+        ExpireMailBeforeClaim();
+        return Mails.ListData(from, count);
+    }
+
+    public int ReadMail(uint id)
+    {
+        using var operationTime = BeginOperation();
+        ExpireMailBeforeClaim();
+        return Mails.MarkRead(id) ? 0 : (int)EnmTextCode.EnmTextMailNotFound;
+    }
+
+    public int DeleteMail(uint id)
+    {
+        using var operationTime = BeginOperation();
+        ExpireMailBeforeClaim();
+        return Mails.Delete(id);
+    }
+
+    public IReadOnlyList<uint> DeleteReadMail()
+    {
+        using var operationTime = BeginOperation();
+        ExpireMailBeforeClaim();
+        return Mails.DeleteAllRead();
+    }
+
+    public SCWjCompletionQueryRsp MailSurveyData(IReadOnlyList<uint> ids) => Mails.QuerySurveys(ids);
+
+    public void CompleteMailSurveys(IEnumerable<uint> ids)
+    {
+        using var operationTime = BeginOperation();
+        var changed = Mails.CompleteSurveys(ids);
+        if (changed.Count > 0) _changes.Add(new SCWjCompletionNtf { SurveyIds = { changed } });
+    }
+
     internal void LoadPendingRewardMail(IEnumerable<IReadOnlyList<ItemGrant>> pending)
     {
         _pendingRewardMail.Clear();
@@ -33,24 +70,29 @@ public sealed partial class Player
 
         var delivery = GrantWithoutOverflowMail(claim.Attachments, EnmItemReason.EnmItemChangeMail);
         Mails.ResolveClaim(mailId, delivery.Undelivered);
-        return (0, PresentRewards(delivery));
+        return (delivery.Undelivered.Count == 0 ? 0 : (int)EnmTextCode.EnmTextMailPartialClaimed, PresentRewards(delivery));
     }
 
-    public (IReadOnlyList<uint> ClaimedIds, RewardDelivery Delivery) ClaimAllMailAttachments()
+    public (int Code, IReadOnlyList<uint> ClaimedIds, RewardDelivery Delivery) ClaimAllMailAttachments()
     {
         using var operationTime = BeginOperation();
         ExpireMailBeforeClaim();
+        Mails.MarkAllRead();
+        var claimable = Mails.Claimable();
+        if (claimable.Count == 0)
+            return ((int)EnmTextCode.EnmTextMailAttachmentEmpty, [], RewardDelivery.Empty);
         var claimed = new List<uint>();
         var deliveries = new List<RewardDelivery>();
 
-        foreach (var entry in Mails.Claimable())
+        foreach (var entry in claimable)
         {
             var delivery = GrantWithoutOverflowMail(entry.Items, EnmItemReason.EnmItemChangeMail);
             Mails.ResolveClaim(entry.MailId, delivery.Undelivered);
             deliveries.Add(PresentRewards(delivery));
             if (delivery.Undelivered.Count == 0) claimed.Add(entry.MailId);
         }
-        return (claimed, RewardDelivery.Combine(deliveries));
+        var combined = RewardDelivery.Combine(deliveries);
+        return (combined.Undelivered.Count == 0 ? 0 : (int)EnmTextCode.EnmTextMailPartialClaimed, claimed, combined);
     }
 
     private void ExpireMailBeforeClaim()
@@ -110,11 +152,16 @@ public sealed partial class Player
 
     private bool TrySendOverflowMail(IReadOnlyList<ItemGrant> grants, DateTimeOffset now)
     {
-        var (added, evicted) = Mails.SendFromTemplate(Guid, assets.GlobalConfig.BagFullMailId, grants, now.ToUnixTimeSeconds());
-        var update = new SCMailAddDelNft();
-        if (added is not null) update.AddMails.Add(Mails.ToMailData(added));
-        if (evicted is {} id) update.DelMailIds.Add(id);
-        if (update.AddMails.Count + update.DelMailIds.Count > 0) _changes.Add(update);
-        return added is not null;
+        var batches = grants.Chunk((int)EnmSizeLimit.MaxMailAttachmentsLen).ToArray();
+        if (!Mails.CanSend(batches.Length) || !assets.Mail.Exists(assets.GlobalConfig.BagFullMailId)) return false;
+        foreach (var batch in batches)
+        {
+            var (added, evicted) = Mails.SendFromTemplate(Guid, assets.GlobalConfig.BagFullMailId, batch, now.ToUnixTimeSeconds());
+            if (added is null) throw new InvalidOperationException("Reserved overflow mail could not be delivered");
+            var update = new SCMailAddDelNft { AddMails = { Mails.ToMailData(added) } };
+            if (evicted is { } id) update.DelMailIds.Add(id);
+            _changes.Add(update);
+        }
+        return true;
     }
 }
