@@ -14,7 +14,7 @@ public sealed partial class TeamManager : TrackedObject
         IReadOnlyDictionary<uint, IReadOnlyList<uint>>? gems = null
     )
     {
-        if (GetOrOpen(teamId) is not {} team)
+        if (GetOrOpen(teamId) is not { } team)
             return (int)EnmTextCode.EnmTextCharacterInvalidTeamid;
 
         if (members.Count == 0)
@@ -38,7 +38,7 @@ public sealed partial class TeamManager : TrackedObject
 
         foreach (var (slot, instId, characterId) in members.OrderBy(m => m.Slot))
         {
-            if (characters.Get(instId) is not {} character)
+            if (characters.Get(instId) is not { } character)
                 return (int)EnmTextCode.EnmTextCharacterNotExist;
 
             if (characterId != character.CharacterId)
@@ -48,6 +48,7 @@ public sealed partial class TeamManager : TrackedObject
                 Slot = slot,
                 InstId = instId,
                 CharacterId = character.CharacterId,
+                TemporaryLiquid = team.Members.FirstOrDefault(m => m.InstId == instId)?.TemporaryLiquid ?? 0,
                 Gems = gems?.GetValueOrDefault(slot) ?? []
             });
         }
@@ -112,7 +113,7 @@ public sealed partial class TeamManager : TrackedObject
     /// <summary>MAX_TEAM_NAME_LEN limits bytes, not characters.</summary>
     public int Rename(uint teamId, string name)
     {
-        if (GetOrOpen(teamId) is not {} team)
+        if (GetOrOpen(teamId) is not { } team)
             return (int)EnmTextCode.EnmTextCharacterInvalidTeamid;
 
         if (string.IsNullOrWhiteSpace(name))
@@ -130,7 +131,7 @@ public sealed partial class TeamManager : TrackedObject
 
     public int SetCurrent(uint teamId)
     {
-        if (Get(teamId) is not {} team)
+        if (Get(teamId) is not { } team)
             return (int)EnmTextCode.EnmTextCharacterInvalidTeamid;
 
         if (team.Members.Count == 0)
@@ -148,7 +149,7 @@ public sealed partial class TeamManager : TrackedObject
 
     public int SetUsingMemberSlot(uint slot)
     {
-        if (CurrentTeam() is not {} team)
+        if (CurrentTeam() is not { } team)
             return (int)EnmTextCode.EnmTextCharacterInvalidTeamid;
 
         if (!team.Members.Any(m => m.Slot == slot))
@@ -188,9 +189,7 @@ public sealed partial class TeamManager : TrackedObject
             new TeamState {
                 TeamId = teamId,
                 Name = "",
-                Members = [],
-                TemporaryLiquid = TeamLiquid.Empty,
-                TemporaryLiquidLv2 = TeamLiquid.Empty
+                Members = []
             } :
             null);
 

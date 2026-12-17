@@ -7,15 +7,23 @@ public sealed class HandleCharacterTmpTeamQuery
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsCharacterTmpTeamQuery)]
-    public Task<SCCharacterTmpTeamQuery> OnPacket(NetContext ctx, CSCharacterTmpTeamQuery req)
+    public async Task<SCCharacterTmpTeamQuery> OnPacket(NetContext ctx, CSCharacterTmpTeamQuery req)
     {
-        var team = ctx.Player.QueryTemporaryTeam(req.TeamType, req.TeamSrc);
-
-        return Task.FromResult(new SCCharacterTmpTeamQuery {
-            Result = team is null ? (int)EnmTextCode.EnmTextWrongParam : 0,
-            TeamType = req.TeamType,
-            TeamSrc = req.TeamSrc,
-            TeamData = team
-        });
+        var reply = new SCCharacterTmpTeamQuery { Result = 0, TeamType = req.TeamType };
+        if (req.TeamSrc.Count > (int)EnmSizeLimit.MaxTmpTeamLen)
+            return new SCCharacterTmpTeamQuery { Result = (int)EnmTextCode.EnmTextWrongParam, TeamType = req.TeamType };
+        foreach (var source in req.TeamSrc)
+        {
+            var team = ctx.Player.QueryTemporaryTeam(req.TeamType, source.Src, source.SrcExt);
+            if (team is null)
+            {
+                reply.Result = (int)EnmTextCode.EnmTextWrongParam;
+                reply.TmpTeamData.Clear();
+                break;
+            }
+            reply.TmpTeamData.Add(new TmpTeamData { TeamSrc = source.Clone(), TeamData = team });
+        }
+        await ctx.FlushGameplayChangesAsync().ConfigureAwait(false);
+        return reply;
     }
 }

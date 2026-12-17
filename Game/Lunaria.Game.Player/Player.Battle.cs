@@ -52,10 +52,10 @@ public sealed partial class Player
             return Wanted.MatchesBattle(fieldId) ? null : $"not a battle of wanted entry {Wanted.CurrentEntryId} step {Wanted.CurrentStep}";
         if (InWantedRun) return $"wanted entry {Wanted.CurrentEntryId} in progress";
         if (type is EBattleType.EnmBattleTypeRepeatDungeon or EBattleType.EnmBattleTypeWeekDungeon or EBattleType.EnmBattleTypeHorde)
-            return Dungeons.Current is not {} dungeon ? "no dungeon in progress"
+            return Dungeons.Current is not { } dungeon ? "no dungeon in progress"
                 : assets.Dungeons.FightsOn(dungeon.DungeonId, fieldId) ? null
                 : $"not a battle of dungeon {dungeon.DungeonId}";
-        return Dungeons.Current is {} current ? $"dungeon {current.DungeonId} in progress" : null;
+        return Dungeons.Current is { } current ? $"dungeon {current.DungeonId} in progress" : null;
     }
 
     public BattleLeaveOutcome LeaveBattle(CSLeaveBattle report)
@@ -65,7 +65,7 @@ public sealed partial class Player
         // so only identifiers sent at entry are checked.
         if (!Enum.IsDefined(report.BattleResult)
             || !Enum.IsDefined(report.MonsterFromType)
-            || Battles.Current is {} running
+            || Battles.Current is { } running
             && (running.BattleInstId != 0 && running.BattleInstId != report.BattleInstId
                 || running.MonsterFrom != default && running.MonsterFrom != report.MonsterFromType))
         {
@@ -109,7 +109,7 @@ public sealed partial class Player
                 changed.Add(character.InstId);
         }
 
-        var changedLiquid = ApplyCurrentTeamLiquid(report.TemporaryLiquid, report.TemporaryLiquidLv2);
+        var changedLiquid = ApplyCurrentCharacterLiquid(report.CharacterTemporaryLiquid);
 
         // battle_inst_id names the static patrol cluster (its TemplateID). Quest-spawned groups do not cool down.
         var notifications = new List<IMessage>();

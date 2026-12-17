@@ -108,6 +108,7 @@ internal sealed class SyncHooks :
         {
             changes.Add(new SCOutsideAttribNtf { Data = p.OutsideAttributes(character.InstId) });
         }
+        p.RefreshTrialAttributes();
     }
 
     public void Handle(Player p, CharactersChanged e, PlayerChanges changes)
@@ -158,8 +159,11 @@ internal sealed class SyncHooks :
         changes.Add(new SCSilverCreatureChangeNtf { Change = change });
     }
 
-    public void Handle(Player p, LevelDataChanged e, PlayerChanges changes) =>
+    public void Handle(Player p, LevelDataChanged e, PlayerChanges changes)
+    {
         changes.Add(new SCPlayerLevelDataNtf { BeforeList = e.Before, UpdateList = e.After });
+        p.RefreshTrialAttributes();
+    }
 
     public void Handle(Player p, WantedResourcesChanged e, PlayerChanges changes)
     {

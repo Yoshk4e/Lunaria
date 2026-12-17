@@ -33,6 +33,7 @@ public sealed partial class Player
             Result = code,
             TeamData = team is null ? null : Teams.ToTeamData(team),
             UsingMemberSlot = ActiveTemporaryTeam?.Slot ?? Teams.UsingMemberSlot,
+            CharacterTemporaryLiquid = { Teams.CharacterLiquid(teamId) },
             AttribData = { team?.Members.Select(m => Characters.AttribData(m.InstId)) ?? [] }
         };
     }
@@ -41,12 +42,13 @@ public sealed partial class Player
         Result = ActiveTemporaryTeam is not null || Battles.Current is not null ? (int)EnmTextCode.EnmTextWrongParam : Teams.SetCurrent(teamId),
         TeamId = Teams.Current,
         UsingMemberSlot = ActiveTemporaryTeam?.Slot ?? Teams.UsingMemberSlot,
+        CharacterTemporaryLiquid = { Teams.CharacterLiquid(Teams.Current) },
         AttribData = { Teams.CurrentMemberInstIds().Select(id => Characters.AttribData(id)) }
     };
 
     public SCCharacterSwitchMember SwitchTeamMember(uint slot) => new() {
         Result = SetCurrentTeamSlot(slot),
-        UsingMemberSlot = ActiveTemporaryTeam?.Slot ?? Teams.UsingMemberSlot
+        MemberSlot = ActiveTemporaryTeam?.Slot ?? Teams.UsingMemberSlot
     };
 
     public SCSwitchMainCharacter SwitchMainCharacter(TeamData? proposed, uint slot)

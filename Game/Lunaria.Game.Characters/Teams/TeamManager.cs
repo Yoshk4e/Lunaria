@@ -53,16 +53,14 @@ public sealed partial class TeamManager(GameData assets) : TrackedObject
 
         if (members.Count == 0)
         {
-            if (characters.All.FirstOrDefault() is not {} owned) return false;
+            if (characters.All.FirstOrDefault() is not { } owned) return false;
             members.Add(new TeamMemberState { Slot = 1, InstId = owned.InstId, CharacterId = owned.CharacterId });
         }
 
         var starter = new TeamState {
             TeamId = BigWorldTeamId,
             Name = DefaultTeamName,
-            Members = members,
-            TemporaryLiquid = TeamLiquid.Empty,
-            TemporaryLiquidLv2 = TeamLiquid.Empty
+            Members = members
         };
         var index = _teams.FindIndex(t => t.TeamId == BigWorldTeamId);
         if (index >= 0) _teams[index] = starter;
@@ -91,16 +89,13 @@ public sealed partial class TeamManager(GameData assets) : TrackedObject
                     Slot = pair.Slot,
                     InstId = pair.Character!.InstId,
                     CharacterId = pair.Character.CharacterId,
+                    TemporaryLiquid = Math.Min(team.Members.First(m => m.InstId == pair.Character.InstId).TemporaryLiquid, (uint)TeamLiquid.MaxBasisPoints),
                     Gems = pair.Gems.Take(assets.Gems.MaxPerCharacter)
                         .Select(id => assets.Gems.Exists(id) ? id : 0).ToArray()
                 })
                 .ToList();
 
-            _teams.Add(team with {
-                Members = members,
-                TemporaryLiquid = team.TemporaryLiquid.Normalized(),
-                TemporaryLiquidLv2 = team.TemporaryLiquidLv2.Normalized()
-            });
+            _teams.Add(team with { Members = members });
         }
 
         Current = _teams.FirstOrDefault(t => t.TeamId == current && t.Members.Count > 0)?.TeamId
@@ -160,18 +155,18 @@ public sealed partial class TeamManager(GameData assets) : TrackedObject
         }
     };
 
-    /// <summary>Loading requires team_data and numeric team_src and team_type values.</summary>
+    /// <summary>Current lineup and per-character switching energy.</summary>
     public CurTeamData? CurTeamData(CharacterManager characters)
     {
-        if (CurrentTeam() is not {} team)
+        if (CurrentTeam() is not { } team)
             return null;
 
         return new CurTeamData {
             TeamType = 0,
-            TeamSrc = team.TeamId,
+            TeamSrc = new TeamSrc { Src = team.TeamId, SrcExt = 0 },
             UsingMemberSlot = UsingMemberSlot,
             TeamData = ToTeamData(team),
-            TemporaryLiquid = team.TemporaryLiquid.ToProto(),
+            CharacterTemporaryLiquid = { CharacterLiquid(team.TeamId) },
             AttribData = { team.Members.Select(m => characters.AttribData(m.InstId)) }
         };
     }

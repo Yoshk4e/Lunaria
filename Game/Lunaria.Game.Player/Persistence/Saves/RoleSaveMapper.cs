@@ -44,7 +44,6 @@ internal static class RoleSaveMapper
         TemporarySelections = CaptureTemporarySelections(player),
         ActiveTemporaryTeam = CaptureActiveTemporaryTeam(player),
         SuspendedStoryTeam = CaptureSuspendedStoryTeam(player),
-        TempTeams = CaptureTempTeams(player),
         RedPoint = CaptureRedPoint(player),
         MonthCards = CaptureMonthCards(player),
         ChargePurchases = CaptureChargePurchases(player),
@@ -125,8 +124,6 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("ActiveTemporaryTeam")),
         new("SuspendedStoryTeam", player => System.Text.Json.JsonSerializer.Serialize(CaptureSuspendedStoryTeam(player), SaveJson.Options),
             player => player.Changes.IsChanged("SuspendedStoryTeam")),
-        new("temp_teams", player => System.Text.Json.JsonSerializer.Serialize(CaptureTempTeams(player), SaveJson.Options),
-            player => player.Changes.IsChanged("TempTeams")),
         new("red_point", player => System.Text.Json.JsonSerializer.Serialize(CaptureRedPoint(player), SaveJson.Options),
             player => player.Changes.IsChanged("RedPoints")),
         new("month_cards", player => System.Text.Json.JsonSerializer.Serialize(CaptureMonthCards(player), SaveJson.Options),
@@ -203,10 +200,10 @@ internal static class RoleSaveMapper
                 TeamId = team.TeamId,
                 Name = team.Name,
                 Members = team.Members
-                    .Select(m => new RoleSaveDocument.TeamMemberSave { Slot = m.Slot, InstId = m.InstId, Gems = m.Gems.ToList() })
-                    .ToList(),
-                TemporaryLiquid = ToTeamLiquidSave(team.TemporaryLiquid),
-                TemporaryLiquidLv2 = ToTeamLiquidSave(team.TemporaryLiquidLv2)
+                    .Select(m => new RoleSaveDocument.TeamMemberSave {
+                        Slot = m.Slot, InstId = m.InstId, Gems = m.Gems.ToList(), TemporaryLiquid = m.TemporaryLiquid
+                    })
+                    .ToList()
             })
             .ToList();
 
@@ -452,20 +449,6 @@ internal static class RoleSaveMapper
     internal static ActiveTemporaryTeam? CaptureSuspendedStoryTeam(Player player) =>
         player.SuspendedStoryTeam;
 
-    internal static IReadOnlyList<RoleSaveDocument.TempTeamSave> CaptureTempTeams(Player player) =>
-        player.TempTeams.Teams.Values
-            .Select(team => new RoleSaveDocument.TempTeamSave {
-                TeamSrc = team.TeamSrc,
-                Members = team.Members
-                    .Select(member => new RoleSaveDocument.TempTeamMemberSave {
-                        Slot = member.Slot,
-                        CharacterId = member.CharacterId,
-                        Gems = member.Gems.ToArray()
-                    })
-                    .ToList()
-            })
-            .ToList();
-
     internal static RoleSaveDocument.RedPointSave? CaptureRedPoint(Player player) =>
         new RoleSaveDocument.RedPointSave {
             ExchangeActivityRead = player.RedPoints.ExchangeActivityRead
@@ -671,12 +654,6 @@ internal static class RoleSaveMapper
             document.Buffs.Select(row => (row.BuffId, row.AttachUnix, row.LeftBattle)),
             player.UtcNow);
 
-        player.TempTeams.Load(
-            document.TempTeams.Select(row =>
-                (row.TeamSrc, row.Members.Select(member => new TeamMemberState {
-                    Slot = member.Slot, InstId = member.CharacterId, CharacterId = member.CharacterId, Gems = member.Gems
-                }))));
-
         player.RedPoints.Load(document.RedPoint?.ExchangeActivityRead ?? false);
 
         player.MonthCards.Load(
@@ -804,29 +781,9 @@ internal static class RoleSaveMapper
         TeamId = team.TeamId,
         Name = team.Name,
         Members = team.Members
-            .Select(m => new TeamMemberState { Slot = m.Slot, InstId = m.InstId, CharacterId = 0, Gems = m.Gems })
-            .ToList(),
-        TemporaryLiquid = ToTeamLiquid(team.TemporaryLiquid),
-        TemporaryLiquidLv2 = ToTeamLiquid(team.TemporaryLiquidLv2)
-    };
-
-    private static RoleSaveDocument.TeamLiquidSave ToTeamLiquidSave(TeamLiquid liquid) => new() {
-        Fire = liquid.Fire,
-        Ice = liquid.Ice,
-        Thunder = liquid.Thunder,
-        Gravity = liquid.Gravity,
-        Radiate = liquid.Radiate,
-        Silver = liquid.Silver,
-        Blackiron = liquid.Blackiron
-    };
-
-    private static TeamLiquid ToTeamLiquid(RoleSaveDocument.TeamLiquidSave? liquid) => new() {
-        Fire = liquid?.Fire ?? 0,
-        Ice = liquid?.Ice ?? 0,
-        Thunder = liquid?.Thunder ?? 0,
-        Gravity = liquid?.Gravity ?? 0,
-        Radiate = liquid?.Radiate ?? 0,
-        Silver = liquid?.Silver ?? 0,
-        Blackiron = liquid?.Blackiron ?? 0
+            .Select(m => new TeamMemberState {
+                Slot = m.Slot, InstId = m.InstId, CharacterId = 0, Gems = m.Gems, TemporaryLiquid = m.TemporaryLiquid
+            })
+            .ToList()
     };
 }

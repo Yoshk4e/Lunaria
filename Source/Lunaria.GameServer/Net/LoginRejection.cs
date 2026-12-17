@@ -49,8 +49,11 @@ internal static class LoginRejection
         CSCharacterLevelUp req => new SCCharacterLevelUp {
             CurrentData = ctx.Player.Characters.Get(req.InstId) is { } before ? ctx.Player.Characters.ToCharacterData(before) : null
         },
-        CSCharacterTmpTeamQuery req => new SCCharacterTmpTeamQuery { TeamType = req.TeamType, TeamSrc = req.TeamSrc },
-        CSCharacterUpdateTmpTeam req => new SCCharacterUpdateTmpTeam { TeamType = req.TeamType, TeamSrc = req.TeamSrc },
+        CSCharacterTmpTeamQuery req => new SCCharacterTmpTeamQuery { TeamType = req.TeamType },
+        CSCharacterUpdateTmpTeam req => new SCCharacterUpdateTmpTeam { TeamType = req.TeamType },
+        CSSetTmpTeamReq req => new SCSetTmpTeamRsp { TeamType = req.TeamType, TeamSrc = req.TeamSrc?.Clone() },
+        CSTmpTeamUpdateGemReq req => new SCTmpTeamUpdateGemRsp { TeamType = req.TeamType },
+        CSTmpCharacterListReq => new SCTmpCharacterListRsp(),
         CSConstellationActiveReq => new SCConstellationActiveRsp(),
         CSChargeGoodsOrder req => new SCChargeGoodsOrder { GoodsId = req.GoodsId },
         CSCollectionOperate req => new SCCollectionOperate { CollectionItem = new OneCollectionData { UniqId = req.UniqId } },

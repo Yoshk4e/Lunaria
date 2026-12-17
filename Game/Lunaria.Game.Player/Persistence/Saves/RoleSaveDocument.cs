@@ -100,8 +100,6 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("buffs")]
     public IReadOnlyList<BuffSave> Buffs { get; init; } = [];
 
-    [JsonPropertyName("temp_teams")]
-    public IReadOnlyList<TempTeamSave> TempTeams { get; init; } = [];
 
     public IReadOnlyList<TemporaryTeamSelection> TemporarySelections { get; init; } = [];
     public ActiveTemporaryTeam? ActiveTemporaryTeam { get; init; }
@@ -216,39 +214,13 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("members")]
         public IReadOnlyList<TeamMemberSave> Members { get; init; } = [];
 
-        [JsonPropertyName("temporary_liquid")]
-        public TeamLiquidSave? TemporaryLiquid { get; init; }
-
-        [JsonPropertyName("temporary_liquid_lv2")]
-        public TeamLiquidSave? TemporaryLiquidLv2 { get; init; }
-    }
-
-    public sealed record TeamLiquidSave
-    {
-        [JsonPropertyName("fire")]
-        public int Fire { get; init; }
-
-        [JsonPropertyName("ice")]
-        public int Ice { get; init; }
-
-        [JsonPropertyName("thunder")]
-        public int Thunder { get; init; }
-
-        [JsonPropertyName("gravity")]
-        public int Gravity { get; init; }
-
-        [JsonPropertyName("radiate")]
-        public int Radiate { get; init; }
-
-        [JsonPropertyName("silver")]
-        public int Silver { get; init; }
-
-        [JsonPropertyName("blackiron")]
-        public int Blackiron { get; init; }
     }
 
     public sealed record TeamMemberSave
     {
+        [JsonPropertyName("temporary_liquid")]
+        public uint TemporaryLiquid { get; init; }
+
         [JsonPropertyName("slot")]
         public uint Slot { get; init; }
 
@@ -667,26 +639,6 @@ public sealed record RoleSaveDocument
         /// <summary>Battles left, or -1 when the buff is not battle-counted.</summary>
         [JsonPropertyName("left_battle")]
         public int LeftBattle { get; init; }
-    }
-
-    public sealed record TempTeamSave
-    {
-        [JsonPropertyName("team_src")]
-        public uint TeamSrc { get; init; }
-
-        [JsonPropertyName("members")]
-        public IReadOnlyList<TempTeamMemberSave> Members { get; init; } = [];
-    }
-
-    public sealed record TempTeamMemberSave
-    {
-        [JsonPropertyName("slot")]
-        public uint Slot { get; init; }
-
-        [JsonPropertyName("character_id")]
-        public uint CharacterId { get; init; }
-
-        public IReadOnlyList<uint> Gems { get; init; } = [];
     }
 
     public sealed record RedPointSave

@@ -27,7 +27,7 @@ public sealed partial class Player
         // The entry request carries the main team (s_CSM_WPE_WantedPosterEnter.RequestEnterWP sends
         // TeamData:GetCurrentTeam().characters), while the lineup picked on the wanted screen arrives earlier through the
         // temporary team update. Use the request only when no lineup was picked for this entry.
-        var picked = _temporarySelections.ContainsKey((EnmTmpTeamType.Wanted, entryId));
+        var picked = _temporarySelections.ContainsKey((EnmTmpTeamType.Wanted, (ulong)entryId, 0UL));
         if (characterIds is { Count: > 0 } && !picked)
         {
             if (characterIds.Count > Lunaria.Game.Characters.TeamManager.MaxMembers)
@@ -37,7 +37,7 @@ public sealed partial class Player
             for (var index = 0; index < characterIds.Count; index++)
             {
                 if (characterIds[index] == 0) continue;
-                if (Characters.Get(characterIds[index]) is not {} character) return (int)EnmTextCode.EnmTextWrongParam;
+                if (Characters.Get(characterIds[index]) is not { } character) return (int)EnmTextCode.EnmTextWrongParam;
                 var member = previous?.MemberData.FirstOrDefault(m => m.InstId == character.InstId)?.Clone()
                     ?? new TeamMemberData { InstId = character.InstId, CharacterId = character.CharacterId };
                 member.MemberSlotId = (uint)index + 1;
@@ -114,7 +114,7 @@ public sealed partial class Player
         var owned = Wanted.ToResource().Bionics.Select(b => (b.UniqId, b.BionicsId)).ToHashSet();
         var price = before.Bionics.Where(b => !owned.Contains((b.UniqId, b.BionicsId)))
             .Sum(b => (long)(assets.Wanted.Creature(b.BionicsId)?.Price ?? 0));
-        if (price == 0 || assets.Items.CurrencyItemFor((int)MoneyType.ThoughtSand) is not {} currency) return;
+        if (price == 0 || assets.Items.CurrencyItemFor((int)MoneyType.ThoughtSand) is not { } currency) return;
         GrantRewards([new ItemGrant(currency, checked((uint)price))], EnmItemReason.EnmItemChangeNormal);
     }
 
@@ -159,7 +159,7 @@ public sealed partial class Player
     public int BuyWantedRevive(IReadOnlyList<ulong> characterIds)
     {
         using var operationTime = BeginOperation();
-        if (Wanted.NextReviveCost() is not {} cost)
+        if (Wanted.NextReviveCost() is not { } cost)
             return (int)EnmTextCode.EnmTextWantedReviveAllFailed;
 
         var team = CurrentTeamMembers();
@@ -246,7 +246,7 @@ public sealed partial class Player
     public (int Result, RewardDelivery Delivery, uint SpentStamina) WantedStaminaExchange()
     {
         using var operationTime = BeginOperation();
-        if (!Wanted.IsRunning || assets.Wanted.Entry(Wanted.CurrentEntryId) is not {} entry)
+        if (!Wanted.IsRunning || assets.Wanted.Entry(Wanted.CurrentEntryId) is not { } entry)
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, RewardDelivery.Empty, 0);
         if (!Wanted.CanRedeem)
             return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0);

@@ -5,36 +5,23 @@ namespace Lunaria.Game.Characters;
 
 public sealed partial class TeamManager : TrackedObject
 {
-    /// <summary>Save both liquid levels even though the team packet only carries level 1.</summary>
-    public bool ApplyBattleLiquid(ElementParamMap? temporaryLiquid, ElementParamMap? temporaryLiquidLv2)
+    public IReadOnlyList<CharacterTemporaryLiquid> CharacterLiquid(uint teamId) =>
+        Get(teamId)?.Members.Select(member => new CharacterTemporaryLiquid {
+            CharaUid = member.InstId,
+            Value = member.TemporaryLiquid
+        }).ToArray() ?? [];
+
+    public bool ApplyCharacterLiquid(IEnumerable<CharacterTemporaryLiquid> values)
     {
-        if (CurrentTeam() is not {} team)
+        if (CurrentTeam() is not { } team)
             return false;
-
-        var level1 = TeamLiquid.FromProto(temporaryLiquid);
-        var level2 = TeamLiquid.FromProto(temporaryLiquidLv2);
-
-        if (level1 == team.TemporaryLiquid && level2 == team.TemporaryLiquidLv2)
+        var updates = values.DistinctBy(value => value.CharaUid)
+            .ToDictionary(value => value.CharaUid, value => Math.Min(value.Value, (uint)TeamLiquid.MaxBasisPoints));
+        var members = team.Members.Select(member => updates.TryGetValue(member.InstId, out var value)
+            ? member with { TemporaryLiquid = value } : member).ToArray();
+        if (members.SequenceEqual(team.Members))
             return false;
-
-        Replace(team with {
-            TemporaryLiquid = level1,
-            TemporaryLiquidLv2 = level2
-        });
-        return true;
-    }
-
-    public bool AddTemporaryLiquid(int element, int basisPoints)
-    {
-        if (CurrentTeam() is not {} team || element is < 1 or > 7 || basisPoints <= 0)
-            return false;
-
-        var next = team.TemporaryLiquid.Add(element, basisPoints);
-
-        if (next == team.TemporaryLiquid)
-            return false;
-
-        Replace(team with { TemporaryLiquid = next });
+        Replace(team with { Members = members });
         return true;
     }
 
@@ -45,8 +32,8 @@ public sealed partial class TeamManager : TrackedObject
 
         return new SCTemporaryLiquidPoolNtf {
             TeamType = 0,
-            TeamSrc = team?.TeamId ?? Current,
-            TemporaryLiquid = (team?.TemporaryLiquid ?? TeamLiquid.Empty).ToProto()
+            TeamSrc = new TeamSrc { Src = team?.TeamId ?? Current, SrcExt = 0 },
+            CharacterTemporaryLiquid = { CharacterLiquid(team?.TeamId ?? Current) }
         };
     }
 }

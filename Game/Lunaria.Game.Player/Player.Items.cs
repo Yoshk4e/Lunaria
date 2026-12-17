@@ -27,7 +27,7 @@ public sealed partial class Player
                 Gameplay.Publish(new VitalsChanged(result.ChangedCharacters));
             if (result.ChangedTemporaryLiquid)
                 Gameplay.Publish(new LiquidChanged());
-            if (result.ChangedSatiety is {} satiety)
+            if (result.ChangedSatiety is { } satiety)
                 Gameplay.Publish(new SatietyChanged(satiety));
             if (result.ChangedBattlePass != 0)
                 Gameplay.Publish(new BattlePassChanged(result.ChangedBattlePass));
@@ -49,11 +49,11 @@ public sealed partial class Player
         if (count == 0)
             return reject with { Code = (int)EnmTextCode.EnmTextItemUseZero };
 
-        if (assets.Items.Get(itemId) is not {} item)
+        if (assets.Items.Get(itemId) is not { } item)
             return reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
 
         // Battle-pass XP items have no effect row. Each gives one XP, and UseLimit 0 means unlimited.
-        if (assets.Items.BattlePassOf(itemId) is {} passId)
+        if (assets.Items.BattlePassOf(itemId) is { } passId)
         {
             if (held < count)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
@@ -66,7 +66,7 @@ public sealed partial class Player
         }
 
         // Stamina items have no effect row and can exceed the natural regeneration cap.
-        if (assets.Items.StaminaOf(itemId) is {} staminaPerUse)
+        if (assets.Items.StaminaOf(itemId) is { } staminaPerUse)
         {
             if (staminaPerUse <= 0)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
@@ -96,7 +96,7 @@ public sealed partial class Player
         if (held < count)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
-        if (assets.ItemEffects.Effect(itemId) is not {} effect)
+        if (assets.ItemEffects.Effect(itemId) is not { } effect)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
 
         var now = UtcNow;
@@ -104,7 +104,7 @@ public sealed partial class Player
         uint cdSeconds = 0;
         uint cdReadyUnix = 0;
 
-        if (assets.ItemEffects.Cooldown(itemId) is {} cooldown)
+        if (assets.ItemEffects.Cooldown(itemId) is { } cooldown)
         {
             if (Cooldowns.ReadyAt(cooldown.TypeId) > now)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemCd };
@@ -201,7 +201,7 @@ public sealed partial class Player
         targets = targetType switch {
             1 or 2 => CurrentTeamMembers(),
             3 => parameters.Count == 1 && (Characters.Owns(parameters[0]) || Trial(parameters[0]) is not null) ? [parameters[0]] : [],
-            4 => parameters.Count == 1 && Characters.InstanceOf((uint)parameters[0]) is {} character ? [character.InstId] : [],
+            4 => parameters.Count == 1 && Characters.InstanceOf((uint)parameters[0]) is { } character ? [character.InstId] : [],
             _ => []
         };
 
@@ -312,18 +312,9 @@ public sealed partial class Player
         if (plan.Value <= 0)
             return 0;
 
-        var liquid = CurrentTeamLiquid;
-
-        var current = plan.Element switch {
-            1 => liquid.Fire,
-            2 => liquid.Ice,
-            3 => liquid.Thunder,
-            4 => liquid.Gravity,
-            5 => liquid.Radiate,
-            6 => liquid.Silver,
-            7 => liquid.Blackiron,
-            _ => TeamLiquid.MaxBasisPoints
-        };
+        var members = ActiveTemporaryTeam?.Members ?? Teams.CurrentTeam()?.Members ?? [];
+        var current = members.Where(member => assets.Characters.ElementOf(member.CharacterId) == plan.Element)
+            .Select(member => (int)member.TemporaryLiquid).DefaultIfEmpty(TeamLiquid.MaxBasisPoints).Min();
         var missing = TeamLiquid.MaxBasisPoints - current;
         return missing <= 0 ? 0 : (uint)Math.Ceiling((double)missing / plan.Value);
     }

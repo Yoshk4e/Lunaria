@@ -29,5 +29,7 @@ public sealed partial class Player
         _changes.Add(new SCConstellationActiveRsp {
             Result = code, ConstellationElem = Skills.ConstellationData(id, character.CharacterId)
         });
+        if (code == 0)
+            RefreshTrialAttributes(character.CharacterId);
     }
 }
