@@ -29,6 +29,7 @@
     <ProjectReference Include="..\Lunaria.Game.Wanted\Lunaria.Game.Wanted.csproj" />
     <ProjectReference Include="..\Lunaria.Game.Gacha\Lunaria.Game.Gacha.csproj" />
     <ProjectReference Include="..\Lunaria.Game.Motives\Lunaria.Game.Motives.csproj" />
+    <ProjectReference Include="..\Lunaria.Game.Equipment\Lunaria.Game.Equipment.csproj" />
     <ProjectReference Include="..\Lunaria.Game.World\Lunaria.Game.World.csproj" />
   </ItemGroup>
 

@@ -5,7 +5,7 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    /// <summary>Attribute bonuses of the equipped Motive, of the unlocked talent nodes and of the active team buffs.</summary>
+    /// <summary>Attribute bonuses from character progression, equipped items, and active team buffs.</summary>
     private IEnumerable<AttributeModifier> BonusModifiers(ulong instId)
     {
         if (Characters.Get(instId) is not { } character)
@@ -13,7 +13,7 @@ public sealed partial class Player
 
         var unlockedNodes = Skills.TalentsOf(instId).Nodes.Values
             .Where(node => node.Level > 0 || node.ExtraLevel > 0).Select(node => node.NodeId);
-        var modifiers = assets.Talents.Modifiers(character.CharacterId, unlockedNodes);
+        var modifiers = assets.Talents.Modifiers(character.CharacterId, unlockedNodes).Concat(Equipment.Modifiers(instId));
 
         if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId) is { } motive)
             modifiers = modifiers.Concat(assets.Motives.Modifiers(motive.MotiveId, motive.Level, motive.BreakLevel, motive.RefineLevel));

@@ -40,6 +40,8 @@ internal sealed class SyncHooks :
     {
         foreach (var notification in p.Motives.DrainChanges(e.Reason))
             changes.Add(notification);
+        foreach (var notification in p.Equipment.DrainChanges())
+            changes.Add(notification);
         var items = p.DrainInventoryChanges();
 
         if (items.Count == 0)

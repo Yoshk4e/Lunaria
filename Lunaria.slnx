@@ -15,6 +15,7 @@
     <Project Path="Game/Lunaria.Game.Shop/Lunaria.Game.Shop.csproj" />
     <Project Path="Game/Lunaria.Game.Gacha/Lunaria.Game.Gacha.csproj" />
     <Project Path="Game/Lunaria.Game.Motives/Lunaria.Game.Motives.csproj" />
+    <Project Path="Game/Lunaria.Game.Equipment/Lunaria.Game.Equipment.csproj" />
     <Project Path="Game/Lunaria.Game.Resources/Lunaria.Game.Resources.csproj" />
     <Project Path="Game/Lunaria.Game.World/Lunaria.Game.World.csproj" />
     <Project Path="Game/Lunaria.Game.Collections/Lunaria.Game.Collections.csproj" />

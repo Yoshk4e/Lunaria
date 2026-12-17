@@ -87,6 +87,21 @@ public sealed partial class Player
                         break;
                     }
 
+                case ItemUseType.AddEquipment when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
+                    {
+                        uint added = 0;
+                        var tid = assets.Items.Get(grant.ItemId)!.Param[0];
+                        while (added < grant.Count && Equipment.Add(Guid, tid)) added++;
+                        if (added > 0)
+                        {
+                            enrolled.Add(new ItemGrant(grant.ItemId, added));
+                            Acquired(grant.ItemId, added);
+                        }
+                        if (added == grant.Count) continue;
+                        undelivered.Add(grant with { Count = grant.Count - added });
+                        continue;
+                    }
+
                 case ItemUseType.AddMotive when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
                     {
                         uint added = 0;

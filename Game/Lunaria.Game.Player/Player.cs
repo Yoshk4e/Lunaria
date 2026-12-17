@@ -14,6 +14,7 @@ using Lunaria.Game.Inventory;
 using Lunaria.Game.Limits;
 using Lunaria.Game.Mail;
 using Lunaria.Game.Motives;
+using Lunaria.Game.Equipment;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Progression;
 using Lunaria.Game.Resources;
@@ -54,6 +55,7 @@ public sealed partial class Player : TrackedObject
         Mails = new(assets);
         Shop = new(assets);
         Motives = new(assets);
+        Equipment = new(assets.Equipment, RandomSources.Equipment);
         Characters.Modifiers = BonusModifiers;
         Gacha = new(assets);
         Tasks = new(assets);
@@ -114,6 +116,7 @@ public sealed partial class Player : TrackedObject
     public ShopManager Shop { get; }
 
     internal MotiveManager Motives { get; }
+    internal EquipmentManager Equipment { get; }
 
     public GachaManager Gacha { get; }
 
