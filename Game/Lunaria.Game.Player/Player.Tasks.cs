@@ -139,7 +139,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         Progress.QuestGate = taskId => Tasks.IsFinished(TaskAssets.QuestMain, taskId);
-        Wanted.IsConditionMet = id => assets.Unlocks.IsConditionMet(id, Achievements.IsEventFinished);
+        Wanted.IsConditionMet = IsGlobalConditionMet;
     }
 
     public bool IsQuestMainFinished(uint taskId) => Tasks.IsFinished(TaskAssets.QuestMain, taskId);

@@ -40,7 +40,7 @@ internal sealed class ProgressionHooks :
     public void Handle(Player p, CollectionGathered e, PlayerChanges changes)
     {
         if (e.CollectionType >= 0)
-            Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.CollectItemType, (ulong)e.CollectionType), count: 1);
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.CollectItemType, (ulong)e.CollectionType), count: 1);
         RefreshExploration(p, changes, p.RegionProgress.RecordGather(e.Block, e.Cfg));
     }
 
@@ -48,44 +48,53 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, DungeonCleared e, PlayerChanges changes)
     {
-        Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, e.DungeonId), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, e.DungeonId), count: 1);
 
-        if (p.Assets.Dungeons.Dungeon(e.DungeonId) is {} dungeon)
-            Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonTypeCount, dungeon.DungeonType), count: 1);
+        if (p.Assets.Dungeons.Dungeon(e.DungeonId) is { } dungeon)
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonTypeCount, dungeon.DungeonType), count: 1);
     }
 
     public void Handle(Player p, HousePurchased e, PlayerChanges changes)
     {
-        Increment(p, changes, p.Assets.Unlocks.CountEvents(GlobalEventSub.AddHouseAny), count: 1);
-        Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddHouse, e.HouseId), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.AddHouseAny), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddHouse, e.HouseId), count: 1);
     }
 
     public void Handle(Player p, HouseUpgraded e, PlayerChanges changes) =>
-        Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddHouse, e.HouseId), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddHouse, e.HouseId), count: 1);
 
     public void Handle(Player p, ItemAcquired e, PlayerChanges changes)
     {
-        if (e.Count == 0 || p.Assets.Items.Get(e.ItemId) is not {} item) return;
+        if (e.Count == 0 || p.Assets.Items.Get(e.ItemId) is not { } item) return;
 
-        Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemType, (ulong)item.ShowType), e.Count);
+        if (p.Assets.Items.ItemTypeOf(e.ItemId) is { } itemType)
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemType, (ulong)itemType), e.Count);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemShowType, (ulong)item.ShowType), e.Count);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemCount, e.ItemId), e.Count);
+        if ((ItemUseType)item.UseType == ItemUseType.AddEquipment && item.Param.Count > 0)
+        {
+            var tid = item.Param[0];
+            var type = p.Assets.Equipment.IsMain(tid) ? GlobalEventSub.GainMainEquip : GlobalEventSub.GainSubEquip;
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(type, p.Assets.Equipment.Level(tid)), e.Count);
+        }
     }
 
     public void Handle(Player p, ItemUsed e, PlayerChanges changes)
     {
-        if (p.Assets.Items.Get(e.ItemId) is {} item)
-            Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.UseItemType, (ulong)item.ShowType), e.Count);
+        if (p.Assets.Items.ItemTypeOf(e.ItemId) is { } itemType)
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.UseItemType, (ulong)itemType), e.Count);
     }
 
     public void Handle(Player p, MotiveAcquired e, PlayerChanges changes)
     {
-        Increment(p, changes, p.Assets.Unlocks.MotiveTypeEvents(p.Assets.Motives.Identity(e.MotiveId)), e.Count);
-        Increment(p, changes, p.Assets.Unlocks.MotiveRareEvents(p.Assets.Motives.Rarity(e.MotiveId)), e.Count);
+        p.RecordProgress(p.Assets.Unlocks.MotiveTypeEvents(p.Assets.Motives.Identity(e.MotiveId)), e.Count);
+        p.RecordProgress(p.Assets.Unlocks.MotiveRareEvents(p.Assets.Motives.Rarity(e.MotiveId)), e.Count);
     }
 
     public void Handle(Player p, RoleLoggedIn e, PlayerChanges changes)
     {
         // Count every login even after the lifetime login goal is complete.
-        Increment(p, changes, p.Assets.Unlocks.LoginEvents(), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.LoginEvents(), count: 1);
         ReconcileLevels(p, changes);
         ReconcileCharacters(p, changes);
         ReconcileAttendance(p, changes);
@@ -93,7 +102,7 @@ internal sealed class ProgressionHooks :
     }
 
     public void Handle(Player p, StaminaSpent e, PlayerChanges changes) =>
-        Increment(p, changes, p.Assets.Unlocks.CountEvents(GlobalEventSub.StaminaCost), e.Amount);
+        p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.StaminaCost), e.Amount);
 
     public void Handle(Player p, TaskProgressed e, PlayerChanges changes)
     {
@@ -102,11 +111,11 @@ internal sealed class ProgressionHooks :
 
         foreach (var step in progress.PassedSteps)
         {
-            Increment(p, changes, p.Assets.Unlocks.StepEvents(step), count: 1);
+            p.RecordProgress(p.Assets.Unlocks.StepEvents(step), count: 1);
         }
 
         if (progress.TaskCompleted)
-            Increment(p, changes, p.Assets.Unlocks.TaskEvents(progress.TaskId), count: 1);
+            p.RecordProgress(p.Assets.Unlocks.TaskEvents(progress.TaskId), count: 1);
         ReconcileLevels(p, changes);
         if (progress.PassedSteps.Count > 0) RefreshExploration(p, changes);
     }
@@ -115,44 +124,21 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, TeleportUnlocked e, PlayerChanges changes)
     {
-        Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.TeleportPoint, e.PointId), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.TeleportPoint, e.PointId), count: 1);
         RefreshExploration(p, changes);
     }
 
     public void Handle(Player p, WantedCleared e, PlayerChanges changes)
     {
-        Increment(p, changes, p.Assets.Unlocks.CountEvents(GlobalEventSub.WantedFinish), count: 1);
-        Increment(p, changes, p.Assets.Unlocks.ArgEvents(GlobalEventSub.WantedFinish, e.EntryId), count: 1);
-    }
-
-    internal static void Increment(Player p, PlayerChanges changes, IEnumerable<uint> events, uint count)
-    {
-        if (count == 0) return;
-
-        var dailyChanged = false;
-
-        foreach (var eventId in events)
-        {
-            dailyChanged |= p.DailyMissions.AddEventProgress(eventId, count);
-            var (code, moved, _) = p.Achievements.AddProgress(eventId, count);
-
-            if (code == 0 && moved && p.Achievements.EventNotificationOf(eventId) is {} state)
-                changes.Add(new SCFinishEventUpdate { FinishEvent = state });
-        }
-
-        if (dailyChanged)
-            changes.Add(new SCDailyMissionNtf { Data = p.DailyMissions.ToDailyMissionData() });
+        p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.WantedPosterFinish), count: 1);
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.WantedPosterFinish, e.EntryId), count: 1);
     }
 
     // Do not add lifetime totals to daily counters during reconciliation.
-    private static void EnsureAtLeast(Player p, PlayerChanges changes, uint eventId, uint target)
+    private static void EnsureAtLeast(Player p, PlayerChanges changes, EventRequirement rule, uint target)
     {
-        target = Math.Min(target, p.Assets.Achievements.NeedCount(eventId));
-        var current = p.Achievements.ProgressOf(eventId);
-        if (current >= target) return;
-
-        p.Achievements.AddProgress(eventId, (uint)(target - current));
-        changes.Add(new SCFinishEventUpdate { FinishEvent = p.Achievements.EventNotificationOf(eventId) });
+        p.GlobalEvents.SetAtLeast(rule.SubType, rule.Args, target);
+        p.RefreshGlobalUnlocks();
     }
 
     private static void ReconcileLevels(Player p, PlayerChanges changes)
@@ -172,7 +158,7 @@ internal sealed class ProgressionHooks :
     {
         foreach (var id in p.Assets.Unlocks.EventsOfSubType(GlobalEventSub.RoleLvUp))
         {
-            if (p.Assets.Unlocks.FirstNumericArg(id) is > 0 and var level)
+            if (UnlockAssets.FirstNumericArg(id) is > 0 and var level)
                 EnsureAtLeast(p, changes, id, (uint)p.Characters.All.Count(c => c.Level >= level));
         }
     }
@@ -196,12 +182,12 @@ internal sealed class ProgressionHooks :
 
         foreach (var id in moved)
         {
-            if (p.RegionProgress.ToSubRegionUpdate(id) is {} update) changes.Add(update);
+            if (p.RegionProgress.ToSubRegionUpdate(id) is { } update) changes.Add(update);
         }
 
         foreach (var id in p.Assets.Unlocks.EventsOfSubType(GlobalEventSub.SubRegionProgress))
         {
-            if (p.Assets.Unlocks.FirstNumericArg(id) is > 0 and <= uint.MaxValue and var percent)
+            if (UnlockAssets.FirstNumericArg(id) is > 0 and <= uint.MaxValue and var percent)
                 EnsureAtLeast(p, changes, id, p.RegionProgress.SubRegionsAtPercent((uint)percent));
         }
     }

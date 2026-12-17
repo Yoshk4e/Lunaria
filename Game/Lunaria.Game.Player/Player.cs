@@ -51,6 +51,7 @@ public sealed partial class Player : TrackedObject
         Wallet = new(assets);
         Progress = new(assets);
         Guides = new(assets);
+        GlobalEvents = new(assets.Unlocks);
         Limits = new(assets);
         Mails = new(assets);
         Shop = new(assets);
@@ -108,6 +109,7 @@ public sealed partial class Player : TrackedObject
     public ProgressManager Progress { get; }
 
     public GuideManager Guides { get; }
+    public GlobalEventManager GlobalEvents { get; }
 
     public LimitGroupManager Limits { get; }
 

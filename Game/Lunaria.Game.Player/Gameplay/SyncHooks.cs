@@ -38,6 +38,7 @@ internal sealed class SyncHooks :
 
     public void Handle(Player p, BagChanged e, PlayerChanges changes)
     {
+        p.RefreshGlobalUnlocks();
         foreach (var notification in p.Motives.DrainChanges(e.Reason))
             changes.Add(notification);
         foreach (var notification in p.Equipment.DrainChanges())
@@ -115,6 +116,7 @@ internal sealed class SyncHooks :
 
     public void Handle(Player p, CharactersChanged e, PlayerChanges changes)
     {
+        p.RefreshGlobalUnlocks();
         var update = new SCCharacterUpdateNtf();
         foreach (var id in e.InstIds.Distinct())
             if (p.Characters.Get(id) is { } character)

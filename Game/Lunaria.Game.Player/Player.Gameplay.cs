@@ -101,13 +101,4 @@ public sealed partial class Player
         return result;
     }
 
-    public int ReportClientProgress(uint eventId, uint count)
-    {
-        using var operationTime = BeginOperation();
-        if (!assets.Unlocks.IsClientReportable(eventId) || count == 0)
-            return (int)EnmTextCode.EnmTextAchievementInvalidEvent;
-
-        ProgressionHooks.Increment(this, _changes, [eventId], count);
-        return 0;
-    }
 }
