@@ -41,12 +41,6 @@ internal static class RewardPresentation
             });
         }
 
-        if (delivery.CreatureFailures.Count > 0)
-        {
-            var failed = new SCSilverCreatureCollectFail();
-            failed.Items.AddRange(delivery.CreatureFailures.Select(g => new ItemIdCount { ItemId = g.ItemId, Count = g.Count }));
-            messages.Add(failed);
-        }
         return messages;
     }
 }

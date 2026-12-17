@@ -17,9 +17,7 @@ public sealed record RewardDelivery
     public IReadOnlyList<ItemGrant> Mailed { get; init; } = [];
     /// <summary>Overflow retained in the role save until mailbox space is available.</summary>
     public IReadOnlyList<ItemGrant> Deferred { get; init; } = [];
-    public IReadOnlyList<CmdSilverCreatureItem> CollectedCreatures { get; init; } = [];
-    public IReadOnlyList<ItemGrant> CreatureFailures { get; init; } = [];
-    public IReadOnlyList<uint> UnlockedGuides { get; init; } = [];
+    public IReadOnlyList<SilverCreatureInfo> CollectedCreatures { get; init; } = [];
     public ulong TeamExpFromItems { get; init; }
     public ulong TeamExpFromReason { get; init; }
     public ulong TeamExpAwarded => checked(TeamExpFromItems + TeamExpFromReason);
@@ -36,8 +34,8 @@ public sealed record RewardDelivery
     public static RewardDelivery Empty { get; } = new();
 
     public bool HasChanges => Credited.Count + Stored.Count + Undelivered.Count + Mailed.Count + Deferred.Count
-                              + CollectedCreatures.Count + CreatureFailures.Count + UnlockedGuides.Count
-                              + Newcomers.Count + NewMotives.Count + ChangedBattlePasses.Count > 0
+                              + CollectedCreatures.Count
+                              + Newcomers.Count + NewMotives.Count + Enrolled.Count + ChangedBattlePasses.Count > 0
                               || TeamExpAwarded > 0 || Stamina is not null;
 
     public static RewardDelivery Combine(IEnumerable<RewardDelivery> deliveries)
@@ -57,8 +55,6 @@ public sealed record RewardDelivery
             Mailed = parts.SelectMany(p => p.Mailed).ToArray(),
             Deferred = parts.SelectMany(p => p.Deferred).ToArray(),
             CollectedCreatures = parts.SelectMany(p => p.CollectedCreatures).ToArray(),
-            CreatureFailures = parts.SelectMany(p => p.CreatureFailures).ToArray(),
-            UnlockedGuides = parts.SelectMany(p => p.UnlockedGuides).Distinct().ToArray(),
             Newcomers = parts.SelectMany(p => p.Newcomers).ToArray(),
             NewMotives = parts.SelectMany(p => p.NewMotives).ToArray(),
             Enrolled = parts.SelectMany(p => p.Enrolled).ToArray(),

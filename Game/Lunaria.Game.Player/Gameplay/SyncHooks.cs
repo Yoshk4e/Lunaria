@@ -150,9 +150,7 @@ internal sealed class SyncHooks :
     public void Handle(Player p, CreatureRosterChanged e, PlayerChanges changes)
     {
         if (e.Added.Count == 0) return;
-        var change = new SilverCreatureChange();
-        change.AddList.AddRange(e.Added);
-        changes.Add(new SCSilverCreatureChangeNtf { Change = change });
+        changes.Add(new SCSilverCreatureAddNtf { AddList = { e.Added } });
     }
 
     public void Handle(Player p, LevelDataChanged e, PlayerChanges changes)

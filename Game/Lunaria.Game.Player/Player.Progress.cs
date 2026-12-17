@@ -17,6 +17,7 @@ public sealed partial class Player
         var after = LevelData();
         var before = _syncedLevelData ?? after;
         _syncedLevelData = after;
+        RefreshSilverCreatureLevels();
         if (before.Equals(after)) return;
         Gameplay.Publish(new LevelDataChanged(before, after));
         if (before.TeamLevel != after.TeamLevel || before.WorldLevelMax != after.WorldLevelMax)

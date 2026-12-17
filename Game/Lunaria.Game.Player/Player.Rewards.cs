@@ -33,7 +33,7 @@ public sealed partial class Player
             Gameplay.Publish(new ItemAcquired(id, count));
         }
 
-        foreach (var group in delivery.CollectedCreatures.GroupBy(creature => creature.ItemId))
+        foreach (var group in delivery.CollectedCreatures.GroupBy(creature => SilverCreatures.Creatures[creature.UniqId].ItemId))
         {
             Gameplay.Publish(new CreatureAcquired(group.Key, (uint)group.Count()));
         }
@@ -42,7 +42,7 @@ public sealed partial class Player
 
         Gameplay.Publish(new BagChanged(delivery.Reason));
 
-        if (delivery.Stamina is {} grantedStamina)
+        if (delivery.Stamina is { } grantedStamina)
             Gameplay.Publish(new StaminaChanged(grantedStamina));
 
         if (delivery.Newcomers.Count > 0) Gameplay.Publish(new CharactersAcquired(delivery.Newcomers));

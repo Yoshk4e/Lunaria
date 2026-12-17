@@ -6,66 +6,56 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    /// <summary>
-    /// The client reads the combine result's add_list as the single fused creature (anything else is "invalid
-    /// addList") and ignores add_list on release, so creatures collected from the bag afterwards are sent in their own
-    /// SC_SILVER_CREATURE_CHANGE_NTF.
-    /// </summary>
-    public (int Result, SilverCreatureChange? Change) CombineSilverCreatures(IReadOnlyList<uint> ids)
+    public SCSilverCreatureRsp SilverCreatureData()
     {
         using var operationTime = BeginOperation();
-        var result = SilverCreatures.Combine(ids);
-        if (result.Result == 0 && result.Change is {} change)
-        {
-            foreach (var added in change.AddList)
-                Gameplay.Publish(new CreatureAcquired(added.ItemId, 1));
-            RetryStoredCreatures();
-        }
-        return result;
+        RefreshSilverCreatureLevels();
+        return SilverCreatures.Query();
     }
 
-    public (int Result, SilverCreatureChange? Change) ReleaseSilverCreatures(IReadOnlyList<uint> ids)
+    public (SCSilverCreatureRewardRsp Response, RewardDelivery Delivery) ClaimSilverCreatureInstituteRewards()
     {
         using var operationTime = BeginOperation();
-        var result = SilverCreatures.Release(ids);
-        if (result.Result == 0)
-            RetryStoredCreatures();
-        return result;
+        if (SilverCreatures.ClaimedLevel >= SilverCreatures.InstituteLevel)
+            return (new SCSilverCreatureRewardRsp {
+                Result = (int)EnmTextCode.EnmTextSilverCreatureNoCanClaimReward, ClaimedLevel = SilverCreatures.ClaimedLevel
+            }, RewardDelivery.Empty);
+        var rewards = SilverCreatures.ClaimRewards();
+        var response = new SCSilverCreatureRewardRsp { Result = 0, ClaimedLevel = SilverCreatures.ClaimedLevel };
+        var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeSilverCreatureInstituteLevelReward);
+        NotifySilverCreatureInstitute();
+        return (response, delivery);
+    }
+
+    private void NotifySilverCreatureInstitute() => _changes.Add(new SCSilverCreatureInstituteChangeNtf {
+        InstituteInfo = SilverCreatures.InstituteInfo()
+    });
+
+    private void RefreshSilverCreatureLevels()
+    {
+        var updated = SilverCreatures.RefreshLevels(Progress.WorldLevel);
+        if (updated.Count > 0)
+            _changes.Add(new SCSilverCreatureLevelUpNtf { SilverCreatureList = { updated } });
     }
 
     private void RetryStoredCreatures()
     {
-        var collected = CollectStoredCreatures();
-        if (collected.Count > 0) Gameplay.Publish(new CreatureRosterChanged(collected));
-    }
-
-    private IReadOnlyList<CmdSilverCreatureItem> CollectStoredCreatures()
-    {
-        var collected = new List<CmdSilverCreatureItem>();
-        var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is
-                { AutoUse: true, UseType: (int)ItemUseType.AddSilverCreature })
-            .Select(stack => new ItemGrant(stack.ItemId, stack.Count)).ToArray();
-        foreach (var grant in stored)
+        var collected = new List<SilverCreatureInfo>();
+        var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is { AutoUse: true, UseType: (int)ItemUseType.AddSilverCreature }).ToArray();
+        foreach (var stack in stored)
         {
             uint added = 0;
-            while (added < grant.Count)
+            while (added < stack.Count && SilverCreatures.TryCollect(stack.ItemId, Guid, Progress.WorldLevel) is { } creature)
             {
-                var (ok, creature) = SilverCreatures.TryCollect(grant.ItemId);
-                if (!ok || creature is null) break;
                 collected.Add(creature);
                 added++;
             }
-            if (added > 0) Bag.Remove(grant.ItemId, added);
+            if (added == 0) continue;
+            Bag.Remove(stack.ItemId, added, stack.ExpireTime);
+            Gameplay.Publish(new CreatureAcquired(stack.ItemId, added));
         }
-
-        if (collected.Count > 0)
-        {
-            // Acquisition was already counted when the reward entered the bag.
-            // Update the roster without granting reward XP or publishing ItemAcquired again.
-            Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeNormal));
-            foreach (var group in collected.GroupBy(creature => creature.ItemId))
-                Gameplay.Publish(new CreatureAcquired(group.Key, (uint)group.Count()));
-        }
-        return collected;
+        if (collected.Count == 0) return;
+        Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeNormal));
+        Gameplay.Publish(new CreatureRosterChanged(collected));
     }
 }

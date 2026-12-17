@@ -12,8 +12,7 @@ public sealed partial class Player
         var credited = new List<ItemGrant>();
         var stored = new List<ItemGrant>();
         var undelivered = new List<ItemGrant>(resolution.Unresolved);
-        var collectedCreatures = new List<CmdSilverCreatureItem>();
-        var creatureFailures = new List<ItemGrant>();
+        var collectedCreatures = new List<SilverCreatureInfo>();
         var newcomers = new List<CharacterData>();
         var newMotives = new List<CmdMotiveData>();
         var enrolled = new List<ItemGrant>();
@@ -145,15 +144,19 @@ public sealed partial class Player
                         undelivered.Add(grant);
                     continue;
 
+                case ItemUseType.AddSilverCreatureInstituteExp when assets.SilverCreatures.InstituteExpOf(grant.ItemId) is { } instituteExp:
+                    if (SilverCreatures.AddInstituteExp((ulong)instituteExp * grant.Count)) NotifySilverCreatureInstitute();
+                    Acquired(grant.ItemId, grant.Count);
+                    continue;
+
                 case ItemUseType.AddSilverCreature:
                     {
                         uint added = 0;
 
                         while (added < grant.Count)
                         {
-                            var (collected, creature) = SilverCreatures.TryCollect(grant.ItemId);
-
-                            if (!collected || creature is null)
+                            var creature = SilverCreatures.TryCollect(grant.ItemId, Guid, Progress.WorldLevel);
+                            if (creature is null)
                                 break;
 
                             collectedCreatures.Add(creature);
@@ -167,7 +170,6 @@ public sealed partial class Player
 
                         grant = grant with { Count = grant.Count - added };
 
-                        creatureFailures.Add(grant);
                         break;
                     }
             }
@@ -189,7 +191,7 @@ public sealed partial class Player
             Reason = reason,
             Credited = credited.ToArray(), Stored = stored.ToArray(), Undelivered = undelivered.ToArray(),
             DirectFailures = undelivered.ToArray(),
-            CollectedCreatures = collectedCreatures, CreatureFailures = creatureFailures,
+            CollectedCreatures = collectedCreatures,
             TeamExpFromItems = teamExpFromItems, Newcomers = newcomers, NewMotives = newMotives, Enrolled = enrolled,
             TeamExpFromReason = TeamExpFor(reason),
             ChangedBattlePasses = changedPasses, Stamina = stamina

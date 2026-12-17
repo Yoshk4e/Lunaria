@@ -53,6 +53,14 @@ public sealed partial class Player
         if (assets.Items.Get(itemId) is not { } item)
             return reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
 
+        if (assets.SilverCreatures.InstituteExpOf(itemId) is { } instituteExp)
+        {
+            if (held < count || Bag.Remove(itemId, count, expireTime) != 0)
+                return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            if (SilverCreatures.AddInstituteExp((ulong)instituteExp * count)) NotifySilverCreatureInstitute();
+            return new ItemUseEffects(Code: 0, count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
         // Battle-pass XP items have no effect row. Each gives one XP, and UseLimit 0 means unlimited.
         if (assets.Items.BattlePassOf(itemId) is { } passId)
         {
