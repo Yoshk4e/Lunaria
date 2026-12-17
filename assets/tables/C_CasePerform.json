@@ -1,0 +1,251 @@
+{
+  "C_CasePerform": {
+    "1001100": {
+      "id": 1001100,
+      "path": "Clue/Main/1001/Clue_1001100",
+      "audioIdList": [
+        "14584"
+      ],
+      "nameId": 1750801001
+    },
+    "1002106": {
+      "id": 1002106,
+      "path": "Clue/Main/1002/Clue_1002106",
+      "audioIdList": [
+        "14588"
+      ],
+      "nameId": 1750802001
+    },
+    "1003101": {
+      "id": 1003101,
+      "path": "Clue/Main/1003/Clue_1003101",
+      "audioIdList": [
+        "14580"
+      ],
+      "nameId": 1750803001
+    },
+    "1003104": {
+      "id": 1003104,
+      "path": "Clue/Main/1003/Clue_1003104",
+      "audioIdList": [
+        "14581"
+      ],
+      "nameId": 1750803002
+    },
+    "1004103": {
+      "id": 1004103,
+      "path": "Clue/Main/1004/Clue_1004103",
+      "audioIdList": [
+        "14582"
+      ],
+      "nameId": 1750804001
+    },
+    "1005104": {
+      "id": 1005104,
+      "path": "Clue/Main/1005/Clue_1005104",
+      "audioIdList": [
+        "14583"
+      ],
+      "nameId": 1750805001
+    },
+    "1006100": {
+      "id": 1006100,
+      "path": "Clue/Main/1006/Clue_1006100",
+      "audioIdList": [
+        "14585"
+      ],
+      "nameId": 1750806001
+    },
+    "10061082": {
+      "id": 10061082,
+      "path": "Clue/Main/1006/Clue_10061082",
+      "audioIdList": [
+        "14587"
+      ],
+      "nameId": 1750806002
+    },
+    "2001102": {
+      "id": 2001102,
+      "path": "Clue/Branch/2001/Clue_2001102",
+      "audioIdList": [
+        "14586"
+      ],
+      "nameId": 1750807001
+    },
+    "2002107": {
+      "id": 2002107,
+      "path": "Clue/Branch/2002/Clue_2002107",
+      "audioIdList": [
+        "250833"
+      ],
+      "nameId": 1750810001
+    },
+    "2003104": {
+      "id": 2003104,
+      "path": "Clue/Branch/2003/Clue_2003104",
+      "audioIdList": [
+        "250837"
+      ],
+      "nameId": 1750811001
+    },
+    "20041051": {
+      "id": 20041051,
+      "path": "Clue/Branch/2004/Clue_20041051",
+      "audioIdList": [
+        "250835"
+      ],
+      "nameId": 1750812001
+    },
+    "2005107": {
+      "id": 2005107,
+      "path": "Clue/Branch/2005/Clue_2005107",
+      "audioIdList": [
+        "250836"
+      ],
+      "nameId": 1750813001
+    },
+    "20061051": {
+      "id": 20061051,
+      "path": "Clue/Branch/2006/Clue_20061051",
+      "audioIdList": [
+        "250834"
+      ],
+      "nameId": 1750814001
+    },
+    "2007105": {
+      "id": 2007105,
+      "path": "Clue/Branch/2007/Clue_2007105",
+      "audioIdList": [
+        "250838"
+      ],
+      "nameId": 1750815001
+    },
+    "2008107": {
+      "id": 2008107,
+      "path": "Clue/Branch/2008/Clue_2008107",
+      "audioIdList": [
+        "250839"
+      ],
+      "nameId": 1750816001
+    },
+    "2009105": {
+      "id": 2009105,
+      "path": "Clue/Branch/2009/Clue_2009105",
+      "audioIdList": [
+        "250840"
+      ],
+      "nameId": 1750818001
+    },
+    "2010106": {
+      "id": 2010106,
+      "path": "Clue/Branch/2010/Clue_2010106",
+      "audioIdList": [
+        "250841"
+      ],
+      "nameId": 1750819001
+    },
+    "2011105": {
+      "id": 2011105,
+      "path": "Clue/Branch/2011/Clue_2011105",
+      "audioIdList": [
+        "250842"
+      ],
+      "nameId": 1750820001
+    },
+    "2012106": {
+      "id": 2012106,
+      "path": "Clue/Branch/2012/Clue_2012106",
+      "audioIdList": [
+        "250843"
+      ],
+      "nameId": 1750821001
+    },
+    "2013107": {
+      "id": 2013107,
+      "path": "Clue/Branch/2013/Clue_2013107",
+      "audioIdList": [
+        "250844"
+      ],
+      "nameId": 1750822001
+    },
+    "2014106": {
+      "id": 2014106,
+      "path": "Clue/Branch/2014/Clue_2014106",
+      "audioIdList": [
+        "250845"
+      ],
+      "nameId": 1750823001
+    },
+    "2015106": {
+      "id": 2015106,
+      "path": "Clue/Branch/2015/Clue_2015106",
+      "audioIdList": [
+        "250846"
+      ],
+      "nameId": 1750824001
+    },
+    "2016105": {
+      "id": 2016105,
+      "path": "Clue/Branch/2016/Clue_2016105",
+      "audioIdList": [
+        "250847"
+      ],
+      "nameId": 1750825001
+    },
+    "2017105": {
+      "id": 2017105,
+      "path": "Clue/Branch/2017/Clue_2017105",
+      "audioIdList": [
+        "250848"
+      ],
+      "nameId": 1750826001
+    },
+    "2018106": {
+      "id": 2018106,
+      "path": "Clue/Branch/2018/Clue_2018106",
+      "audioIdList": [
+        "250849"
+      ],
+      "nameId": 1750827001
+    },
+    "3001114": {
+      "id": 3001114,
+      "path": "Clue/Deduction/3001/Clue_3001114",
+      "audioIdList": [
+        "250831"
+      ],
+      "nameId": 1750828001
+    },
+    "3001999": {
+      "id": 3001999,
+      "path": "Clue/Deduction/TraceBack",
+      "audioIdList": [
+        "14579"
+      ]
+    },
+    "4001105": {
+      "id": 4001105,
+      "path": "Clue/Region/4001/Clue_4001105",
+      "audioIdList": [
+        "14589"
+      ],
+      "nameId": 1750808001
+    },
+    "4002104": {
+      "id": 4002104,
+      "path": "Clue/Region/4002/Clue_4002104",
+      "audioIdList": [
+        "14590"
+      ],
+      "nameId": 1750809001
+    },
+    "4003105": {
+      "id": 4003105,
+      "path": "Clue/Region/4003/Clue_4003105",
+      "audioIdList": [
+        "250832"
+      ],
+      "nameId": 1750817001
+    }
+  }
+}

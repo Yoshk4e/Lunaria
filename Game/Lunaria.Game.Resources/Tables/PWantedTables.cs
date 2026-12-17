@@ -199,7 +199,7 @@ public record PWPAdvOptionTable : TableRow
 public record PWantedPosterConfig : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
+    public WantedConstant Key { get; init; }
     public string Value { get; init; } = "";
 }
 

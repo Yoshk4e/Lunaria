@@ -31,7 +31,7 @@
       "id": 13,
       "category": 3,
       "systemFunctionType": 13,
-      "subModuleName": "CharacterShow",
+      "subModuleName": "CharacterTraining",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -148,7 +148,7 @@
       "id": 42,
       "category": 3,
       "systemFunctionType": 42,
-      "subModuleName": "DetectiveGuideUIModule",
+      "subModuleName": "DetectiveGuide",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -196,7 +196,7 @@
       "subModuleName": "RouletteUI",
       "defaultUnlock": 1,
       "defaultEnable": true,
-      "showCursor": 1
+      "showCursor": 0
     },
     "61": {
       "id": 61,
@@ -212,14 +212,15 @@
       "category": 3,
       "systemFunctionType": 62,
       "subModuleName": "StoreUIModule",
-      "defaultUnlock": 0,
-      "defaultEnable": false,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
       "showCursor": 1
     },
     "1": {
       "id": 1,
       "category": 2,
       "systemFunctionType": 1,
+      "subModuleName": "FocusSubModule",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 0
@@ -228,6 +229,7 @@
       "id": 2,
       "category": 2,
       "systemFunctionType": 2,
+      "subModuleName": "FocusSubModule",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 0
@@ -273,7 +275,7 @@
       "systemFunctionType": 24,
       "defaultUnlock": 1,
       "defaultEnable": true,
-      "showCursor": 0
+      "showCursor": 1
     },
     "29": {
       "id": 29,
@@ -345,7 +347,7 @@
     },
     "52": {
       "id": 52,
-      "category": 3,
+      "category": 4,
       "systemFunctionType": 52,
       "subModuleName": "MobileOperation",
       "defaultUnlock": 1,
@@ -381,17 +383,19 @@
     },
     "16": {
       "id": 16,
-      "category": 3,
+      "category": 4,
       "systemFunctionType": 16,
+      "subModuleName": "ObtainRareItemsPopup",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
     },
     "17": {
       "id": 17,
-      "category": 3,
+      "category": 4,
       "systemFunctionType": 17,
-      "defaultUnlock": 0,
+      "subModuleName": "GachaResult",
+      "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
     },
@@ -400,7 +404,7 @@
       "category": 3,
       "systemFunctionType": 64,
       "subModuleName": "GachaUI",
-      "defaultUnlock": 0,
+      "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
     },
@@ -444,7 +448,7 @@
       "id": 43,
       "category": 3,
       "systemFunctionType": 43,
-      "subModuleName": "DetectiveGuideUIModule",
+      "subModuleName": "DetectiveGuide",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -453,14 +457,14 @@
       "id": 44,
       "category": 3,
       "systemFunctionType": 44,
-      "subModuleName": "DungeonUIModule",
+      "subModuleName": "DungeonLevelSelectUI",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
     },
     "45": {
       "id": 45,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 45,
       "subModuleName": "DungeonUIModule",
       "defaultUnlock": 1,
@@ -469,7 +473,7 @@
     },
     "46": {
       "id": 46,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 46,
       "subModuleName": "DungeonUIModule",
       "defaultUnlock": 1,
@@ -498,7 +502,7 @@
       "id": 58,
       "category": 3,
       "systemFunctionType": 58,
-      "subModuleName": "Popup",
+      "subModuleName": "StaminaExchangeUI",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -516,7 +520,7 @@
       "id": 65,
       "category": 3,
       "systemFunctionType": 65,
-      "subModuleName": "FullScreenNotice",
+      "subModuleName": "WantedPosterFullScreenNotice",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 0
@@ -550,7 +554,7 @@
     },
     "69": {
       "id": 69,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 69,
       "subModuleName": "WantedPosterPauseFail",
       "defaultUnlock": 1,
@@ -559,7 +563,7 @@
     },
     "70": {
       "id": 70,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 70,
       "subModuleName": "WantedPosterPauseFail",
       "defaultUnlock": 1,
@@ -577,7 +581,7 @@
     },
     "71": {
       "id": 71,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 71,
       "subModuleName": "DeathUI",
       "defaultUnlock": 1,
@@ -604,7 +608,7 @@
     },
     "74": {
       "id": 74,
-      "category": 3,
+      "category": 2,
       "systemFunctionType": 74,
       "defaultUnlock": 1,
       "defaultEnable": true,
@@ -612,7 +616,7 @@
     },
     "75": {
       "id": 75,
-      "category": 3,
+      "category": 2,
       "systemFunctionType": 75,
       "defaultUnlock": 1,
       "defaultEnable": true,
@@ -658,7 +662,7 @@
       "id": 80,
       "category": 3,
       "systemFunctionType": 80,
-      "subModuleName": "Activity",
+      "subModuleName": "ActivityUI",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -667,7 +671,7 @@
       "id": 81,
       "category": 3,
       "systemFunctionType": 81,
-      "subModuleName": "7DaySign",
+      "subModuleName": "SignInActivityUI",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -791,7 +795,7 @@
     },
     "95": {
       "id": 95,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 95,
       "subModuleName": "ZombieWaveUI",
       "defaultUnlock": 1,
@@ -800,7 +804,7 @@
     },
     "96": {
       "id": 96,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 96,
       "subModuleName": "ZombieWaveUI",
       "defaultUnlock": 1,
@@ -809,7 +813,7 @@
     },
     "97": {
       "id": 97,
-      "category": 3,
+      "category": 5,
       "systemFunctionType": 97,
       "subModuleName": "ZombieWaveUI",
       "defaultUnlock": 1,
@@ -943,7 +947,7 @@
       "id": 109,
       "category": 3,
       "systemFunctionType": 109,
-      "subModuleName": "DetectiveGuideUIModule",
+      "subModuleName": "DetectiveGuide",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -952,7 +956,7 @@
       "id": 110,
       "category": 3,
       "systemFunctionType": 110,
-      "subModuleName": "DetectiveGuideUIModule",
+      "subModuleName": "DetectiveGuide",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -1002,37 +1006,10 @@
       "defaultEnable": true,
       "showCursor": 0
     },
-    "116": {
-      "id": 116,
-      "category": 4,
-      "systemFunctionType": 116,
-      "subModuleName": "ItemsidePanel",
-      "defaultUnlock": 1,
-      "defaultEnable": true,
-      "showCursor": 0
-    },
     "117": {
       "id": 117,
       "category": 4,
       "systemFunctionType": 117,
-      "subModuleName": "ItemsidePanel",
-      "defaultUnlock": 1,
-      "defaultEnable": true,
-      "showCursor": 0
-    },
-    "118": {
-      "id": 118,
-      "category": 4,
-      "systemFunctionType": 118,
-      "subModuleName": "ItemsidePanel",
-      "defaultUnlock": 1,
-      "defaultEnable": true,
-      "showCursor": 0
-    },
-    "119": {
-      "id": 119,
-      "category": 4,
-      "systemFunctionType": 119,
       "subModuleName": "ItemsidePanel",
       "defaultUnlock": 1,
       "defaultEnable": true,
@@ -1058,7 +1035,7 @@
     },
     "122": {
       "id": 122,
-      "category": 3,
+      "category": 4,
       "systemFunctionType": 122,
       "subModuleName": "DungeonUIModule",
       "defaultUnlock": 1,
@@ -1150,7 +1127,7 @@
       "id": 132,
       "category": 3,
       "systemFunctionType": 132,
-      "subModuleName": "DetectiveGuideUIModule",
+      "subModuleName": "DetectiveGuide",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 1
@@ -1166,7 +1143,7 @@
     },
     "134": {
       "id": 134,
-      "category": 3,
+      "category": 2,
       "systemFunctionType": 134,
       "subModuleName": "GameplaySystemDispatcher",
       "defaultUnlock": 1,
@@ -1310,17 +1287,2430 @@
     },
     "153": {
       "id": 153,
-      "category": 4,
+      "category": 3,
       "systemFunctionType": 153,
+      "subModuleName": "ItemComposeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "154": {
+      "id": 154,
+      "category": 4,
+      "systemFunctionType": 154,
       "subModuleName": "CommonUISubModule",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 0
     },
-    "154": {
-      "id": 154,
+    "155": {
+      "id": 155,
+      "category": 5,
+      "systemFunctionType": 155,
+      "subModuleName": "ConfirmAndPauseUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "156": {
+      "id": 156,
+      "category": 3,
+      "systemFunctionType": 156,
+      "subModuleName": "OutsideAttributeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "157": {
+      "id": 157,
       "category": 1,
-      "systemFunctionType": 154,
+      "systemFunctionType": 157,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "158": {
+      "id": 158,
+      "category": 3,
+      "systemFunctionType": 158,
+      "subModuleName": "CommonActivityUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "159": {
+      "id": 159,
+      "category": 2,
+      "systemFunctionType": 159,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "160": {
+      "id": 160,
+      "category": 2,
+      "systemFunctionType": 160,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "161": {
+      "id": 161,
+      "category": 3,
+      "systemFunctionType": 161,
+      "subModuleName": "AffinityMainUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "162": {
+      "id": 162,
+      "category": 3,
+      "systemFunctionType": 162,
+      "subModuleName": "AffinityGiftUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "163": {
+      "id": 163,
+      "category": 4,
+      "systemFunctionType": 163,
+      "subModuleName": "BattleRadarUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "164": {
+      "id": 164,
+      "category": 3,
+      "systemFunctionType": 164,
+      "subModuleName": "UrbanMemoryUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "165": {
+      "id": 165,
+      "category": 3,
+      "systemFunctionType": 165,
+      "subModuleName": "UrbanMemoryBookUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "166": {
+      "id": 166,
+      "category": 3,
+      "systemFunctionType": 166,
+      "subModuleName": "DetectiveGuide",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "167": {
+      "id": 167,
+      "category": 3,
+      "systemFunctionType": 167,
+      "subModuleName": "CompendiumUIMain",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "168": {
+      "id": 168,
+      "category": 3,
+      "systemFunctionType": 168,
+      "subModuleName": "CompendiumUIEquipment",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "169": {
+      "id": 169,
+      "category": 3,
+      "systemFunctionType": 169,
+      "subModuleName": "CompendiumUIBook",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "170": {
+      "id": 170,
+      "category": 3,
+      "systemFunctionType": 170,
+      "subModuleName": "CompendiumUIInformation",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "171": {
+      "id": 171,
+      "category": 3,
+      "systemFunctionType": 171,
+      "subModuleName": "StreetRestorationUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "172": {
+      "id": 172,
+      "category": 3,
+      "systemFunctionType": 172,
+      "subModuleName": "DecomposeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "173": {
+      "id": 173,
+      "category": 3,
+      "systemFunctionType": 173,
+      "subModuleName": "HorseRaceUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "174": {
+      "id": 174,
+      "category": 3,
+      "systemFunctionType": 174,
+      "subModuleName": "HorseRaceUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "175": {
+      "id": 175,
+      "category": 3,
+      "systemFunctionType": 175,
+      "subModuleName": "MotiveAcquisitionUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "176": {
+      "id": 176,
+      "category": 3,
+      "systemFunctionType": 176,
+      "subModuleName": "PhotoUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "177": {
+      "id": 177,
+      "category": 3,
+      "systemFunctionType": 177,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "178": {
+      "id": 178,
+      "category": 3,
+      "systemFunctionType": 178,
+      "subModuleName": "AbyssEntranceModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "179": {
+      "id": 179,
+      "category": 3,
+      "systemFunctionType": 179,
+      "subModuleName": "AbyssTeamModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "180": {
+      "id": 180,
+      "category": 2,
+      "systemFunctionType": 180,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "181": {
+      "id": 181,
+      "category": 2,
+      "systemFunctionType": 181,
+      "subModuleName": "PlayerDetailDataModule",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 1
+    },
+    "182": {
+      "id": 182,
+      "category": 3,
+      "systemFunctionType": 182,
+      "subModuleName": "DetectiveGuide",
+      "defaultUnlock": 0,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "183": {
+      "id": 183,
+      "category": 5,
+      "systemFunctionType": 183,
+      "subModuleName": "AbyssSettlementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "184": {
+      "id": 184,
+      "category": 3,
+      "systemFunctionType": 184,
+      "subModuleName": "SilverCreatureCompendiumUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "185": {
+      "id": 185,
+      "category": 5,
+      "systemFunctionType": 185,
+      "subModuleName": "DungeonUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "186": {
+      "id": 186,
+      "category": 3,
+      "systemFunctionType": 186,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "187": {
+      "id": 187,
+      "category": 3,
+      "systemFunctionType": 187,
+      "subModuleName": "EquipmentFilterModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "188": {
+      "id": 188,
+      "category": 3,
+      "systemFunctionType": 188,
+      "subModuleName": "AchievementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "189": {
+      "id": 189,
+      "category": 3,
+      "systemFunctionType": 189,
+      "subModuleName": "AchievementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "190": {
+      "id": 190,
+      "category": 3,
+      "systemFunctionType": 190,
+      "subModuleName": "HorseRaceBeginningUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "191": {
+      "id": 191,
+      "category": 3,
+      "systemFunctionType": 191,
+      "subModuleName": "HorseRaceEndUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "192": {
+      "id": 192,
+      "category": 3,
+      "systemFunctionType": 192,
+      "subModuleName": "HorseRaceBigCountdown",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "193": {
+      "id": 193,
+      "category": 3,
+      "systemFunctionType": 193,
+      "subModuleName": "HorseRaceSettlementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "194": {
+      "id": 194,
+      "category": 4,
+      "systemFunctionType": 194,
+      "subModuleName": "HorseRaceHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "195": {
+      "id": 195,
+      "category": 4,
+      "systemFunctionType": 195,
+      "subModuleName": "HorseRaceHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "196": {
+      "id": 196,
+      "category": 4,
+      "systemFunctionType": 196,
+      "subModuleName": "HorseRaceHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "197": {
+      "id": 197,
+      "category": 3,
+      "systemFunctionType": 197,
+      "subModuleName": "SkipUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "199": {
+      "id": 199,
+      "category": 3,
+      "systemFunctionType": 199,
+      "subModuleName": "WantedPosterEntranceUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "200": {
+      "id": 200,
+      "category": 1,
+      "systemFunctionType": 200,
+      "subModuleName": "LiquidSilverRadarModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "201": {
+      "id": 201,
+      "category": 5,
+      "systemFunctionType": 201,
+      "subModuleName": "DungeonUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "202": {
+      "id": 202,
+      "category": 3,
+      "systemFunctionType": 202,
+      "subModuleName": "WantedPosterGemRewardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "203": {
+      "id": 203,
+      "category": 4,
+      "systemFunctionType": 203,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "204": {
+      "id": 204,
+      "category": 4,
+      "systemFunctionType": 204,
+      "subModuleName": "WantedPosterHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "205": {
+      "id": 205,
+      "category": 1,
+      "systemFunctionType": 205,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "206": {
+      "id": 206,
+      "category": 1,
+      "systemFunctionType": 206,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "207": {
+      "id": 207,
+      "category": 1,
+      "systemFunctionType": 207,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "208": {
+      "id": 208,
+      "category": 3,
+      "systemFunctionType": 208,
+      "subModuleName": "HuntProcessBoardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "209": {
+      "id": 209,
+      "category": 3,
+      "systemFunctionType": 209,
+      "subModuleName": "HilbertActivatorBag",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "210": {
+      "id": 210,
+      "category": 3,
+      "systemFunctionType": 210,
+      "subModuleName": "WantedPosterTalentUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "211": {
+      "id": 211,
+      "category": 3,
+      "systemFunctionType": 211,
+      "subModuleName": "RealtySystem",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "212": {
+      "id": 212,
+      "category": 3,
+      "systemFunctionType": 212,
+      "subModuleName": "HuntBillboardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "213": {
+      "id": 213,
+      "category": 3,
+      "systemFunctionType": 213,
+      "subModuleName": "HuntDetailUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "214": {
+      "id": 214,
+      "category": 3,
+      "systemFunctionType": 214,
+      "subModuleName": "WantedPosterGemShopUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "215": {
+      "id": 215,
+      "category": 3,
+      "systemFunctionType": 215,
+      "subModuleName": "HilbertHotel",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "216": {
+      "id": 216,
+      "category": 3,
+      "systemFunctionType": 216,
+      "subModuleName": "RealtySystem",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "217": {
+      "id": 217,
+      "category": 3,
+      "systemFunctionType": 217,
+      "subModuleName": "RealtySystemShopUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "218": {
+      "id": 218,
+      "category": 3,
+      "systemFunctionType": 218,
+      "subModuleName": "ActivityTaskUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "219": {
+      "id": 219,
+      "category": 3,
+      "systemFunctionType": 219,
+      "subModuleName": "RealtySystem",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "220": {
+      "id": 220,
+      "category": 1,
+      "systemFunctionType": 220,
+      "subModuleName": "WantedPosterGemSystem",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "221": {
+      "id": 221,
+      "category": 3,
+      "systemFunctionType": 221,
+      "subModuleName": "UrbanMemoryUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "222": {
+      "id": 222,
+      "category": 4,
+      "systemFunctionType": 226,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "223": {
+      "id": 223,
+      "category": 2,
+      "systemFunctionType": 227,
+      "subModuleName": "RoleManager",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "224": {
+      "id": 224,
+      "category": 2,
+      "systemFunctionType": 228,
+      "subModuleName": "RoleManager",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "225": {
+      "id": 225,
+      "category": 3,
+      "systemFunctionType": 229,
+      "subModuleName": "ActivityLevelUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "226": {
+      "id": 226,
+      "category": 1,
+      "systemFunctionType": 230,
+      "subModuleName": "PlayerDetailDataModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "227": {
+      "id": 227,
+      "category": 3,
+      "systemFunctionType": 231,
+      "subModuleName": "ActivityExposure",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "228": {
+      "id": 228,
+      "category": 2,
+      "systemFunctionType": 222,
+      "subModuleName": "PreInteractive",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "229": {
+      "id": 229,
+      "category": 3,
+      "systemFunctionType": 233,
+      "subModuleName": "WantedPosterCreditUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "230": {
+      "id": 230,
+      "category": 3,
+      "systemFunctionType": 234,
+      "subModuleName": "EquipmentFilterModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "231": {
+      "id": 231,
+      "category": 3,
+      "systemFunctionType": 235,
+      "subModuleName": "IntelCenterUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "232": {
+      "id": 232,
+      "category": 3,
+      "systemFunctionType": 236,
+      "subModuleName": "GameplayEntryUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "233": {
+      "id": 233,
+      "category": 3,
+      "systemFunctionType": 237,
+      "subModuleName": "CharacterNetworkUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "234": {
+      "id": 234,
+      "category": 3,
+      "systemFunctionType": 238,
+      "subModuleName": "IntelRealtyUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "235": {
+      "id": 235,
+      "category": 3,
+      "systemFunctionType": 239,
+      "subModuleName": "IntelShopUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "236": {
+      "id": 236,
+      "category": 3,
+      "systemFunctionType": 240,
+      "subModuleName": "Balatro",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "237": {
+      "id": 237,
+      "category": 3,
+      "systemFunctionType": 241,
+      "subModuleName": "CoffeeMakeEntranceUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "238": {
+      "id": 238,
+      "category": 3,
+      "systemFunctionType": 242,
+      "subModuleName": "CutBread",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "239": {
+      "id": 239,
+      "category": 3,
+      "systemFunctionType": 243,
+      "subModuleName": "DetectiveGuide",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "240": {
+      "id": 240,
+      "category": 3,
+      "systemFunctionType": 244,
+      "subModuleName": "FilterCharacterMotive",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "241": {
+      "id": 241,
+      "category": 3,
+      "systemFunctionType": 245,
+      "subModuleName": "TeleportLoadUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "242": {
+      "id": 242,
+      "category": 3,
+      "systemFunctionType": 246,
+      "subModuleName": "LetterUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "243": {
+      "id": 243,
+      "category": 3,
+      "systemFunctionType": 247,
+      "subModuleName": "CharacterTalentSkill",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "244": {
+      "id": 244,
+      "category": 3,
+      "systemFunctionType": 248,
+      "subModuleName": "CharacterMotive",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "245": {
+      "id": 245,
+      "category": 3,
+      "systemFunctionType": 249,
+      "subModuleName": "CharacterEquipment",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "246": {
+      "id": 246,
+      "category": 3,
+      "systemFunctionType": 250,
+      "subModuleName": "CharacterConstellation",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "247": {
+      "id": 247,
+      "category": 3,
+      "systemFunctionType": 251,
+      "subModuleName": "WantedPosterTeamRecommendUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "248": {
+      "id": 248,
+      "category": 2,
+      "systemFunctionType": 252,
+      "subModuleName": "RoleManager",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "249": {
+      "id": 249,
+      "category": 3,
+      "systemFunctionType": 253,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "250": {
+      "id": 250,
+      "category": 4,
+      "systemFunctionType": 254,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "251": {
+      "id": 251,
+      "category": 2,
+      "systemFunctionType": 255,
+      "subModuleName": "SafeSubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "252": {
+      "id": 252,
+      "category": 3,
+      "systemFunctionType": 256,
+      "subModuleName": "IntelligenceCenterDispatchUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "253": {
+      "id": 253,
+      "category": 3,
+      "systemFunctionType": 258,
+      "subModuleName": "CharacterMotivePreviewUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "254": {
+      "id": 254,
+      "category": 3,
+      "systemFunctionType": 257,
+      "subModuleName": "BalatroEntranceUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "255": {
+      "id": 255,
+      "category": 4,
+      "systemFunctionType": 259,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "256": {
+      "id": 256,
+      "category": 1,
+      "systemFunctionType": 260,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "257": {
+      "id": 257,
+      "category": 3,
+      "systemFunctionType": 261,
+      "subModuleName": "SubModule_SafeDepositBoxUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "259": {
+      "id": 259,
+      "category": 3,
+      "systemFunctionType": 263,
+      "subModuleName": "IntelSettlementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "260": {
+      "id": 260,
+      "category": 2,
+      "systemFunctionType": 264,
+      "subModuleName": "CoffeeMake",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "261": {
+      "id": 261,
+      "category": 4,
+      "systemFunctionType": 265,
+      "subModuleName": "HorseRaceHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "262": {
+      "id": 262,
+      "category": 4,
+      "systemFunctionType": 266,
+      "subModuleName": "CharacterTutorialUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "263": {
+      "id": 263,
+      "category": 4,
+      "systemFunctionType": 267,
+      "subModuleName": "CharacterTutorialUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "264": {
+      "id": 264,
+      "category": 2,
+      "systemFunctionType": 269,
+      "subModuleName": "RomanticDate",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "265": {
+      "id": 265,
+      "category": 4,
+      "systemFunctionType": 270,
+      "subModuleName": "RomanticDateUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "266": {
+      "id": 266,
+      "category": 3,
+      "systemFunctionType": 271,
+      "subModuleName": "AffinityInteractionUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "267": {
+      "id": 267,
+      "category": 3,
+      "systemFunctionType": 272,
+      "subModuleName": "WantedPosterBackground",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "268": {
+      "id": 268,
+      "category": 3,
+      "systemFunctionType": 273,
+      "subModuleName": "RedeemRewardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "269": {
+      "id": 269,
+      "category": 3,
+      "systemFunctionType": 274,
+      "subModuleName": "SpecialTopSkipUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "270": {
+      "id": 270,
+      "category": 4,
+      "systemFunctionType": 275,
+      "subModuleName": "UITrackableGameplay",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "271": {
+      "id": 271,
+      "category": 4,
+      "systemFunctionType": 276,
+      "subModuleName": "UITrackableGameplay",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "272": {
+      "id": 272,
+      "category": 4,
+      "systemFunctionType": 277,
+      "subModuleName": "UITrackableGameplay",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "273": {
+      "id": 273,
+      "category": 2,
+      "systemFunctionType": 278,
+      "subModuleName": "SneakAbility",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "274": {
+      "id": 274,
+      "category": 4,
+      "systemFunctionType": 279,
+      "subModuleName": "WantedPosterHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "275": {
+      "id": 275,
+      "category": 4,
+      "systemFunctionType": 280,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "281": {
+      "id": 281,
+      "category": 2,
+      "systemFunctionType": 281,
+      "subModuleName": "POITaskModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "282": {
+      "id": 282,
+      "category": 2,
+      "systemFunctionType": 282,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "283": {
+      "id": 283,
+      "category": 4,
+      "systemFunctionType": 283,
+      "subModuleName": "StreetRestorationPopup",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "284": {
+      "id": 284,
+      "category": 2,
+      "systemFunctionType": 284,
+      "subModuleName": "WorldEnemyEncounter",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "285": {
+      "id": 285,
+      "category": 2,
+      "systemFunctionType": 285,
+      "subModuleName": "TaskNavModule",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "286": {
+      "id": 286,
+      "category": 2,
+      "systemFunctionType": 286,
+      "subModuleName": "POITaskModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "287": {
+      "id": 287,
+      "category": 2,
+      "systemFunctionType": 287,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "288": {
+      "id": 288,
+      "category": 3,
+      "systemFunctionType": 288,
+      "subModuleName": "DungeonTestUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "289": {
+      "id": 289,
+      "category": 3,
+      "systemFunctionType": 289,
+      "subModuleName": "DungeonTestUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "290": {
+      "id": 290,
+      "category": 3,
+      "systemFunctionType": 290,
+      "subModuleName": "DungeonTestUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "291": {
+      "id": 291,
+      "category": 3,
+      "systemFunctionType": 291,
+      "subModuleName": "DungeonTestUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "292": {
+      "id": 292,
+      "category": 4,
+      "systemFunctionType": 292,
+      "subModuleName": "TrainCarBattleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "293": {
+      "id": 293,
+      "category": 4,
+      "systemFunctionType": 293,
+      "subModuleName": "TrainCarBattleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "294": {
+      "id": 294,
+      "category": 2,
+      "systemFunctionType": 294,
+      "subModuleName": "RoleManager",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "295": {
+      "id": 295,
+      "category": 2,
+      "systemFunctionType": 295,
+      "subModuleName": "RomanticDate",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "296": {
+      "id": 296,
+      "category": 3,
+      "systemFunctionType": 296,
+      "subModuleName": "BigMonthCardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "297": {
+      "id": 297,
+      "category": 2,
+      "systemFunctionType": 297,
+      "subModuleName": "InteractingObjectSubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "298": {
+      "id": 298,
+      "category": 2,
+      "systemFunctionType": 298,
+      "subModuleName": "InteractingObjectSubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "299": {
+      "id": 299,
+      "category": 3,
+      "systemFunctionType": 299,
+      "subModuleName": "Friend",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "300": {
+      "id": 300,
+      "category": 3,
+      "systemFunctionType": 300,
+      "subModuleName": "GoodsClickPopupUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "301": {
+      "id": 301,
+      "category": 2,
+      "systemFunctionType": 301,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "302": {
+      "id": 302,
+      "category": 2,
+      "systemFunctionType": 302,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "303": {
+      "id": 303,
+      "category": 2,
+      "systemFunctionType": 303,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "304": {
+      "id": 304,
+      "category": 2,
+      "systemFunctionType": 304,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "305": {
+      "id": 305,
+      "category": 2,
+      "systemFunctionType": 305,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "306": {
+      "id": 306,
+      "category": 2,
+      "systemFunctionType": 306,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "307": {
+      "id": 307,
+      "category": 2,
+      "systemFunctionType": 307,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "308": {
+      "id": 308,
+      "category": 2,
+      "systemFunctionType": 308,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "309": {
+      "id": 309,
+      "category": 2,
+      "systemFunctionType": 309,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "310": {
+      "id": 310,
+      "category": 2,
+      "systemFunctionType": 310,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "311": {
+      "id": 311,
+      "category": 2,
+      "systemFunctionType": 311,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "312": {
+      "id": 312,
+      "category": 3,
+      "systemFunctionType": 312,
+      "subModuleName": "ProfileUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "313": {
+      "id": 313,
+      "category": 3,
+      "systemFunctionType": 313,
+      "subModuleName": "ProfileUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "314": {
+      "id": 314,
+      "category": 3,
+      "systemFunctionType": 314,
+      "subModuleName": "ProfileUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "315": {
+      "id": 315,
+      "category": 3,
+      "systemFunctionType": 315,
+      "subModuleName": "ProfileUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "316": {
+      "id": 316,
+      "category": 3,
+      "systemFunctionType": 316,
+      "subModuleName": "SocializationUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "317": {
+      "id": 317,
+      "category": 3,
+      "systemFunctionType": 317,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "318": {
+      "id": 318,
+      "category": 3,
+      "systemFunctionType": 318,
+      "subModuleName": "ActivityCharacterTrialUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "319": {
+      "id": 319,
+      "category": 5,
+      "systemFunctionType": 319,
+      "subModuleName": "GameDungeonSettlementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "320": {
+      "id": 320,
+      "category": 3,
+      "systemFunctionType": 320,
+      "subModuleName": "FilterCharacter",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "321": {
+      "id": 321,
+      "category": 3,
+      "systemFunctionType": 321,
+      "subModuleName": "FilterGem",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "322": {
+      "id": 322,
+      "category": 3,
+      "systemFunctionType": 322,
+      "subModuleName": "SelectGiftUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "323": {
+      "id": 323,
+      "category": 3,
+      "systemFunctionType": 323,
+      "subModuleName": "ChatUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "324": {
+      "id": 324,
+      "category": 3,
+      "systemFunctionType": 324,
+      "subModuleName": "FilterConsumable",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "325": {
+      "id": 325,
+      "category": 3,
+      "systemFunctionType": 325,
+      "subModuleName": "BigMonthCardGradeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "326": {
+      "id": 326,
+      "category": 3,
+      "systemFunctionType": 326,
+      "subModuleName": "CharacterGuideBook",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "327": {
+      "id": 327,
+      "category": 4,
+      "systemFunctionType": 327,
+      "subModuleName": "TrainCarBattleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "328": {
+      "id": 328,
+      "category": 3,
+      "systemFunctionType": 328,
+      "subModuleName": "ChatUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "329": {
+      "id": 329,
+      "category": 5,
+      "systemFunctionType": 329,
+      "subModuleName": "CharacterTrialUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "330": {
+      "id": 330,
+      "category": 3,
+      "systemFunctionType": 331,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "331": {
+      "id": 331,
+      "category": 2,
+      "systemFunctionType": 332,
+      "subModuleName": "Action_LockTOD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "332": {
+      "id": 332,
+      "category": 2,
+      "systemFunctionType": 333,
+      "subModuleName": "StoreModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "333": {
+      "id": 333,
+      "category": 3,
+      "systemFunctionType": 334,
+      "subModuleName": "Friend",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "334": {
+      "id": 334,
+      "category": 3,
+      "systemFunctionType": 335,
+      "subModuleName": "Friend",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "335": {
+      "id": 335,
+      "category": 3,
+      "systemFunctionType": 336,
+      "subModuleName": "Friend",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "336": {
+      "id": 336,
+      "category": 3,
+      "systemFunctionType": 337,
+      "subModuleName": "WantedPosterGemUpgradeLinkUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "337": {
+      "id": 337,
+      "category": 2,
+      "systemFunctionType": 338,
+      "subModuleName": "SpotLight",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "338": {
+      "id": 338,
+      "category": 3,
+      "systemFunctionType": 339,
+      "subModuleName": "LockpickingUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "339": {
+      "id": 339,
+      "category": 2,
+      "systemFunctionType": 340,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "340": {
+      "id": 340,
+      "category": 2,
+      "systemFunctionType": 341,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "341": {
+      "id": 341,
+      "category": 2,
+      "systemFunctionType": 342,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "342": {
+      "id": 342,
+      "category": 2,
+      "systemFunctionType": 343,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "343": {
+      "id": 343,
+      "category": 2,
+      "systemFunctionType": 344,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "344": {
+      "id": 344,
+      "category": 2,
+      "systemFunctionType": 345,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "345": {
+      "id": 345,
+      "category": 2,
+      "systemFunctionType": 346,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "346": {
+      "id": 346,
+      "category": 2,
+      "systemFunctionType": 347,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "347": {
+      "id": 347,
+      "category": 2,
+      "systemFunctionType": 348,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "348": {
+      "id": 348,
+      "category": 2,
+      "systemFunctionType": 349,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "349": {
+      "id": 349,
+      "category": 2,
+      "systemFunctionType": 350,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "350": {
+      "id": 350,
+      "category": 2,
+      "systemFunctionType": 351,
+      "subModuleName": "SpecialMove",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "351": {
+      "id": 351,
+      "category": 3,
+      "systemFunctionType": 352,
+      "subModuleName": "BeginnerGameStage",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "354": {
+      "id": 354,
+      "category": 3,
+      "systemFunctionType": 354,
+      "subModuleName": "VehicleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "355": {
+      "id": 355,
+      "category": 3,
+      "systemFunctionType": 355,
+      "subModuleName": "HorseSkinUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "356": {
+      "id": 356,
+      "category": 2,
+      "systemFunctionType": 356,
+      "subModuleName": "InteractingObjectSubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "357": {
+      "id": 357,
+      "category": 3,
+      "systemFunctionType": 357,
+      "subModuleName": "BattleTutorialInfoUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "358": {
+      "id": 358,
+      "category": 3,
+      "systemFunctionType": 358,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "359": {
+      "id": 359,
+      "category": 1,
+      "systemFunctionType": 359,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "360": {
+      "id": 360,
+      "category": 3,
+      "systemFunctionType": 360,
+      "subModuleName": "ItemExchangeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "361": {
+      "id": 361,
+      "category": 3,
+      "systemFunctionType": 361,
+      "subModuleName": "LevelDetailInfo",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "362": {
+      "id": 362,
+      "category": 3,
+      "systemFunctionType": 362,
+      "subModuleName": "HorseSkillTreeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "363": {
+      "id": 363,
+      "category": 3,
+      "systemFunctionType": 363,
+      "subModuleName": "Friend",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "364": {
+      "id": 364,
+      "category": 4,
+      "systemFunctionType": 364,
+      "subModuleName": "DungeonUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "365": {
+      "id": 365,
+      "category": 3,
+      "systemFunctionType": 365,
+      "subModuleName": "CharacterSkin",
+      "defaultUnlock": 0,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "366": {
+      "id": 366,
+      "category": 3,
+      "systemFunctionType": 366,
+      "subModuleName": "DungeonUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "367": {
+      "id": 367,
+      "category": 3,
+      "systemFunctionType": 367,
+      "subModuleName": "AccessPathUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "368": {
+      "id": 368,
+      "category": 3,
+      "systemFunctionType": 368,
+      "subModuleName": "ExplorationAbilityUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "369": {
+      "id": 369,
+      "category": 3,
+      "systemFunctionType": 369,
+      "subModuleName": "HorseDataUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "370": {
+      "id": 370,
+      "category": 3,
+      "systemFunctionType": 370,
+      "subModuleName": "Friend",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "374": {
+      "id": 374,
+      "category": 2,
+      "systemFunctionType": 374,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "375": {
+      "id": 375,
+      "category": 4,
+      "systemFunctionType": 375,
+      "subModuleName": "ProjectionPuzzleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "376": {
+      "id": 376,
+      "category": 4,
+      "systemFunctionType": 376,
+      "subModuleName": "ProjectionPuzzleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "377": {
+      "id": 377,
+      "category": 3,
+      "systemFunctionType": 377,
+      "subModuleName": "HomesteadHandbookUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "378": {
+      "id": 378,
+      "category": 3,
+      "systemFunctionType": 378,
+      "subModuleName": "HomesteadButlerUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "379": {
+      "id": 379,
+      "category": 3,
+      "systemFunctionType": 379,
+      "subModuleName": "ActivityAbyssGlimpseUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "380": {
+      "id": 380,
+      "category": 3,
+      "systemFunctionType": 380,
+      "subModuleName": "CommonMaskingUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "381": {
+      "id": 381,
+      "category": 2,
+      "systemFunctionType": 381,
+      "subModuleName": "Debt",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "382": {
+      "id": 382,
+      "category": 3,
+      "systemFunctionType": 382,
+      "subModuleName": "ProjectionPuzzleUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "384": {
+      "id": 384,
+      "category": 3,
+      "systemFunctionType": 385,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "385": {
+      "id": 385,
+      "category": 3,
+      "systemFunctionType": 386,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "386": {
+      "id": 386,
+      "category": 3,
+      "systemFunctionType": 387,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "387": {
+      "id": 387,
+      "category": 3,
+      "systemFunctionType": 388,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "388": {
+      "id": 388,
+      "category": 3,
+      "systemFunctionType": 389,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "389": {
+      "id": 389,
+      "category": 3,
+      "systemFunctionType": 390,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "390": {
+      "id": 390,
+      "category": 3,
+      "systemFunctionType": 391,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "391": {
+      "id": 391,
+      "category": 3,
+      "systemFunctionType": 392,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "392": {
+      "id": 392,
+      "category": 3,
+      "systemFunctionType": 393,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "393": {
+      "id": 393,
+      "category": 3,
+      "systemFunctionType": 394,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "394": {
+      "id": 394,
+      "category": 3,
+      "systemFunctionType": 395,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "395": {
+      "id": 395,
+      "category": 3,
+      "systemFunctionType": 396,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "396": {
+      "id": 396,
+      "category": 3,
+      "systemFunctionType": 397,
+      "subModuleName": "StoreUIModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "397": {
+      "id": 397,
+      "category": 2,
+      "systemFunctionType": 398,
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "398": {
+      "id": 398,
+      "category": 3,
+      "systemFunctionType": 399,
+      "subModuleName": "NameReveal",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "399": {
+      "id": 399,
+      "category": 2,
+      "systemFunctionType": 400,
+      "subModuleName": "RoleManager",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "400": {
+      "id": 400,
+      "category": 3,
+      "systemFunctionType": 401,
+      "subModuleName": "RealtySystem",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "401": {
+      "id": 401,
+      "category": 3,
+      "systemFunctionType": 402,
+      "subModuleName": "MultiRewardActivityUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "402": {
+      "id": 402,
+      "category": 3,
+      "systemFunctionType": 403,
+      "subModuleName": "HomesteadButlerSkillUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "403": {
+      "id": 403,
+      "category": 3,
+      "systemFunctionType": 404,
+      "subModuleName": "HomesteadButlerSkillRewardGainUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "404": {
+      "id": 404,
+      "category": 2,
+      "systemFunctionType": 405,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "405": {
+      "id": 405,
+      "category": 3,
+      "systemFunctionType": 406,
+      "subModuleName": "HuntNodeMonsterDetailUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "406": {
+      "id": 406,
+      "category": 3,
+      "systemFunctionType": 407,
+      "subModuleName": "CompendiumUIGossip",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "407": {
+      "id": 407,
+      "category": 5,
+      "systemFunctionType": 408,
+      "subModuleName": "HuntSettlementUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "408": {
+      "id": 408,
+      "category": 3,
+      "systemFunctionType": 409,
+      "subModuleName": "HomesteadDecorationUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "409": {
+      "id": 409,
+      "category": 3,
+      "systemFunctionType": 410,
+      "subModuleName": "LevelRewardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "410": {
+      "id": 410,
+      "category": 3,
+      "systemFunctionType": 411,
+      "subModuleName": "SkinBlindBoxShowUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "411": {
+      "id": 411,
+      "category": 3,
+      "systemFunctionType": 412,
+      "subModuleName": "ItemUseUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "412": {
+      "id": 412,
+      "category": 3,
+      "systemFunctionType": 413,
+      "subModuleName": "ChooseReward",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "413": {
+      "id": 413,
+      "category": 2,
+      "systemFunctionType": 414,
+      "subModuleName": "Debt",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "414": {
+      "id": 414,
+      "category": 2,
+      "systemFunctionType": 415,
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "415": {
+      "id": 415,
+      "category": 3,
+      "systemFunctionType": 416,
+      "subModuleName": "BigMonthCardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "416": {
+      "id": 416,
+      "category": 3,
+      "systemFunctionType": 417,
+      "subModuleName": "HomesteadInteractSelectCharUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "417": {
+      "id": 417,
+      "category": 4,
+      "systemFunctionType": 418,
+      "subModuleName": "WantedPosterHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "418": {
+      "id": 418,
+      "category": 3,
+      "systemFunctionType": 419,
+      "subModuleName": "FollowRewardUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "419": {
+      "id": 419,
+      "category": 4,
+      "systemFunctionType": 421,
+      "subModuleName": "CharacterTutorialUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "420": {
+      "id": 420,
+      "category": 3,
+      "systemFunctionType": 420,
+      "subModuleName": "ActivitySkinBlindBoxUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "421": {
+      "id": 421,
+      "category": 3,
+      "systemFunctionType": 423,
+      "subModuleName": "NewspaperUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "422": {
+      "id": 422,
+      "category": 3,
+      "systemFunctionType": 424,
+      "subModuleName": "NewspaperUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "423": {
+      "id": 423,
+      "category": 2,
+      "systemFunctionType": 425,
+      "subModuleName": "AffinityInvite",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "424": {
+      "id": 424,
+      "category": 3,
+      "systemFunctionType": 426,
+      "subModuleName": "WantedPosterHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "425": {
+      "id": 425,
+      "category": 3,
+      "systemFunctionType": 427,
+      "subModuleName": "DuctUnlockUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "426": {
+      "id": 426,
+      "category": 3,
+      "systemFunctionType": 428,
+      "subModuleName": "AniPopUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "427": {
+      "id": 427,
+      "category": 4,
+      "systemFunctionType": 429,
+      "subModuleName": "CommonUISubModule",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "428": {
+      "id": 428,
+      "category": 1,
+      "systemFunctionType": 430,
+      "subModuleName": "Fireworks",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "429": {
+      "id": 429,
+      "category": 3,
+      "systemFunctionType": 431,
+      "subModuleName": "FireworksUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "430": {
+      "id": 430,
+      "category": 1,
+      "systemFunctionType": 432,
+      "subModuleName": "FireworksTube",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "431": {
+      "id": 431,
+      "category": 3,
+      "systemFunctionType": 433,
+      "subModuleName": "FireworksTubeUI",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "432": {
+      "id": 432,
+      "category": 2,
+      "systemFunctionType": 434,
+      "subModuleName": "LanternAbility",
+      "defaultUnlock": 1,
+      "defaultEnable": false,
+      "showCursor": 0
+    },
+    "433": {
+      "id": 433,
+      "category": 3,
+      "systemFunctionType": 435,
+      "subModuleName": "WantedPosterHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "434": {
+      "id": 434,
+      "category": 2,
+      "systemFunctionType": 436,
+      "subModuleName": "Payment",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 1
+    },
+    "438": {
+      "id": 438,
+      "category": 4,
+      "systemFunctionType": 438,
+      "subModuleName": "WantedPosterHUD",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "439": {
+      "id": 439,
+      "category": 2,
+      "systemFunctionType": 439,
+      "subModuleName": "CharacterSkin",
+      "defaultUnlock": 1,
+      "defaultEnable": true,
+      "showCursor": 0
+    },
+    "440": {
+      "id": 440,
+      "category": 2,
+      "systemFunctionType": 440,
+      "subModuleName": "SystemFunctionController",
       "defaultUnlock": 1,
       "defaultEnable": true,
       "showCursor": 0

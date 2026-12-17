@@ -1,9 +1,8 @@
-using System.Globalization;
 using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
-public sealed partial class TrialLoadoutAssets
+public sealed partial class EquipmentAssets
 {
     private Dictionary<uint, PMainEquipmentTable> _main = [];
     private Dictionary<uint, PSubEquipmentTable> _sub = [];
@@ -33,30 +32,28 @@ public sealed partial class TrialLoadoutAssets
         _suits = _assets.PSubEquipmentSuitTable.Values.ToDictionary(row => row.Id);
         _rarities = _assets.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.AddEquipment && row.Param.Count > 0)
             .GroupBy(row => row.Param[0]).ToDictionary(group => group.Key, group => checked((uint)group.First().Rare));
-        _mainAttributeCount = int.Parse(_assets.PEquipmentConstConfig.Values.Single(row => row.Key == "MainAttributeCountMax").Value, CultureInfo.InvariantCulture);
-        _subAttributeCount = int.Parse(_assets.PEquipmentConstConfig.Values.Single(row => row.Key == "SubAttributeCountMax").Value, CultureInfo.InvariantCulture);
-        _enchantSlotCount = int.Parse(_assets.PEquipmentConstConfig.Values.Single(row => row.Key == "MainEquipmentEnchantSlotCountMax").Value, CultureInfo.InvariantCulture);
+        _mainAttributeCount = checked((int)_constants[EquipmentConstant.MainAttributeCountMax]);
+        _subAttributeCount = checked((int)_constants[EquipmentConstant.SubAttributeCountMax]);
+        _enchantSlotCount = checked((int)_constants[EquipmentConstant.MainEquipmentEnchantSlotCountMax]);
     }
 
-    private IEnumerable<AttributeModifier> EquipmentModifiers(PTmpTrainingGroupTable training)
+    public IEnumerable<AttributeModifier> Modifiers(IEnumerable<EquipmentLoadout> loadouts)
     {
         var result = new List<AttributeModifier>();
-        if (training.MainEquipmentDataId != 0)
-        {
-            var loadout = Require(_mainLoadouts, training.MainEquipmentDataId, "P_TmpMainEquipmentTable.json");
-            var equipment = Require(_main, loadout.EquipmentId, "P_MainEquipmentTable.json");
-            result.AddRange(Attributes(equipment, loadout.RefineLevel));
-            result.AddRange(EnchantModifiers(loadout));
-            if (equipment.AffixAttributeType.Length > 0)
-                result.Add(_assets.Inside.Modifier(equipment.AffixAttributeType, equipment.AffixAttributeValue));
-        }
         var suits = new Dictionary<uint, int>();
-        foreach (var id in new[] { training.SubEquipmentId1, training.SubEquipmentId2, training.SubEquipmentId3, training.SubEquipmentId4 }.Where(id => id != 0))
+        foreach (var loadout in loadouts)
         {
-            var loadout = Require(_subLoadouts, id, "P_TmpSubEquipmentTable.json");
+            if (_main.TryGetValue(loadout.EquipmentId, out var main))
+            {
+                result.AddRange(Attributes(main, loadout.Refinements));
+                result.AddRange(EnchantModifiers(loadout.Enchants));
+                if (main.AffixAttributeType.Length > 0)
+                    result.Add(_assets.Inside.Modifier(main.AffixAttributeType, main.AffixAttributeValue));
+                continue;
+            }
             var equipment = Require(_sub, loadout.EquipmentId, "P_SubEquipmentTable.json");
             var group = Require(_groups, equipment.AttributeGroupId, "P_SubEquipmentAttrGroupTable.json");
-            result.AddRange(Attributes(group, loadout.RefineLevel, equipment));
+            result.AddRange(Attributes(group, loadout.Refinements, equipment));
             if (equipment.SuitId != 0)
                 suits[equipment.SuitId] = suits.GetValueOrDefault(equipment.SuitId) + 1;
         }
@@ -93,16 +90,16 @@ public sealed partial class TrialLoadoutAssets
         }
     }
 
-    private IEnumerable<AttributeModifier> EnchantModifiers(PTmpMainEquipmentTable loadout)
+    private IEnumerable<AttributeModifier> EnchantModifiers(IReadOnlyList<EquipmentEnchant> slots)
     {
         var seen = new HashSet<uint>();
-        for (var index = 0; index < Math.Min(loadout.EnchantId.Count, _enchantSlotCount); index++)
+        for (var index = 0; index < Math.Min(slots.Count, _enchantSlotCount); index++)
         {
-            var id = loadout.EnchantId[index];
+            var id = slots[index].Id;
             if (id == 0 || !seen.Add(id))
                 continue;
             var enchant = Require(_enchants, id, "P_MainEquipmentEnchantTable.json");
-            var level = index < loadout.EnchantLevel.Count ? loadout.EnchantLevel[index] : 0u;
+            var level = slots[index].Level;
             var factor = _enchantFactors.GetValueOrDefault((enchant.UpgradeId, level), BasisPoints);
             foreach (var modifier in NamedModifiers(enchant.AttributeType, enchant.AttributeValue, factor))
                 yield return modifier;

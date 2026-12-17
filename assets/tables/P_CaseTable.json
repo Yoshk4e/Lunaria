@@ -1,29 +1,214 @@
 {
   "P_CaseTable": {
     "1001": {
-      "id": 1001
+      "id": 1001,
+      "caseType": 1
     },
     "1002": {
       "id": 1002,
-      "stageIdList": [
-        1002101
-      ]
+      "caseType": 1,
+      "startStage": 1002101
     },
     "1003": {
       "id": 1003,
-      "stageIdList": [
-        1003101,
-        1003102,
-        1003103,
-        1003104
-      ]
+      "caseType": 1,
+      "startStage": 1003101
+    },
+    "1004": {
+      "id": 1004,
+      "caseType": 1,
+      "startStage": 1004101
+    },
+    "1005": {
+      "id": 1005,
+      "caseType": 1,
+      "startStage": 1005101
+    },
+    "1006": {
+      "id": 1006,
+      "caseType": 1,
+      "startStage": 1006101
     },
     "2001": {
       "id": 2001,
-      "stageIdList": [
-        2001101,
-        2001102
+      "caseType": 2,
+      "startStage": 2001101
+    },
+    "2002": {
+      "id": 2002,
+      "caseType": 2,
+      "startStage": 2002101,
+      "multiEnding": 1,
+      "saveStage": [
+        2002104
       ]
+    },
+    "2003": {
+      "id": 2003,
+      "caseType": 2,
+      "startStage": 2003101,
+      "multiEnding": 1,
+      "saveStage": [
+        20031010
+      ]
+    },
+    "2004": {
+      "id": 2004,
+      "caseType": 2,
+      "startStage": 2004101,
+      "multiEnding": 1,
+      "saveStage": [
+        2004103
+      ]
+    },
+    "2005": {
+      "id": 2005,
+      "caseType": 2,
+      "startStage": 2005101
+    },
+    "2006": {
+      "id": 2006,
+      "caseType": 2,
+      "startStage": 2006101,
+      "multiEnding": 1,
+      "saveStage": [
+        2006103
+      ]
+    },
+    "2007": {
+      "id": 2007,
+      "caseType": 2,
+      "startStage": 2007101,
+      "multiEnding": 1,
+      "saveStage": [
+        20071020
+      ]
+    },
+    "2008": {
+      "id": 2008,
+      "caseType": 2,
+      "startStage": 2008101,
+      "multiEnding": 1,
+      "saveStage": [
+        2008104
+      ]
+    },
+    "2009": {
+      "id": 2009,
+      "caseType": 2,
+      "startStage": 2009101,
+      "multiEnding": 1,
+      "saveStage": [
+        20091010
+      ]
+    },
+    "2010": {
+      "id": 2010,
+      "caseType": 2,
+      "startStage": 2010101,
+      "multiEnding": 1,
+      "saveStage": [
+        2010102
+      ]
+    },
+    "2011": {
+      "id": 2011,
+      "caseType": 2,
+      "startStage": 2011101,
+      "multiEnding": 1,
+      "saveStage": [
+        20111010
+      ]
+    },
+    "2012": {
+      "id": 2012,
+      "caseType": 2,
+      "startStage": 2012101,
+      "multiEnding": 1,
+      "saveStage": [
+        20121010
+      ]
+    },
+    "2013": {
+      "id": 2013,
+      "caseType": 2,
+      "startStage": 2013101,
+      "multiEnding": 1,
+      "saveStage": [
+        2013103
+      ]
+    },
+    "2014": {
+      "id": 2014,
+      "caseType": 2,
+      "startStage": 2014101,
+      "multiEnding": 1,
+      "saveStage": [
+        20141010
+      ]
+    },
+    "2015": {
+      "id": 2015,
+      "caseType": 2,
+      "startStage": 2015101,
+      "multiEnding": 1,
+      "saveStage": [
+        2015103
+      ]
+    },
+    "2016": {
+      "id": 2016,
+      "caseType": 2,
+      "startStage": 2016101,
+      "multiEnding": 1,
+      "saveStage": [
+        2016102
+      ]
+    },
+    "2017": {
+      "id": 2017,
+      "caseType": 2,
+      "startStage": 2017101,
+      "multiEnding": 1,
+      "saveStage": [
+        2017102
+      ]
+    },
+    "2018": {
+      "id": 2018,
+      "caseType": 2,
+      "startStage": 2018101,
+      "multiEnding": 1,
+      "saveStage": [
+        2018102
+      ]
+    },
+    "3001": {
+      "id": 3001,
+      "caseType": 3,
+      "startStage": 3001101,
+      "multiEnding": 1,
+      "saveStage": [
+        3001108
+      ]
+    },
+    "4001": {
+      "id": 4001,
+      "caseType": 4,
+      "startStage": 4001101,
+      "reward": 608001
+    },
+    "4002": {
+      "id": 4002,
+      "caseType": 4,
+      "startStage": 4002101,
+      "reward": 608002
+    },
+    "4003": {
+      "id": 4003,
+      "caseType": 4,
+      "startStage": 4003101,
+      "reward": 608003
     }
   }
 }

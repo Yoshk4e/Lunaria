@@ -1,0 +1,2415 @@
+{
+  "C_CaseClueUITable": {
+    "1002201": {
+      "id": 1002201,
+      "nodeId": [
+        1002201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_023.T_ClueBoard_ClueIcon_Main_023'",
+      "cardNameId": 1750301001,
+      "detailDescId": 1750401001,
+      "scenarioId": 50043,
+      "showReminder": true
+    },
+    "1002202": {
+      "id": 1002202,
+      "nodeId": [
+        1002202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_024.T_ClueBoard_ClueIcon_Main_024'",
+      "cardNameId": 1750301002,
+      "detailDescId": 1750401002,
+      "scenarioId": 50044,
+      "showReminder": true
+    },
+    "1002203": {
+      "id": 1002203,
+      "nodeId": [
+        1002203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_025.T_ClueBoard_ClueIcon_Main_025'",
+      "cardNameId": 1750301003,
+      "detailDescId": 1750401003,
+      "scenarioId": 50045,
+      "showReminder": true
+    },
+    "1002204": {
+      "id": 1002204,
+      "nodeId": [
+        1002204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_039.T_ClueBoard_ClueIcon_Main_039'",
+      "cardNameId": 1750301004,
+      "detailDescId": 1750401004,
+      "scenarioId": 50521,
+      "showReminder": false
+    },
+    "1002205": {
+      "id": 1002205,
+      "nodeId": [
+        1002205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_038.T_ClueBoard_ClueIcon_Main_038'",
+      "cardNameId": 1750301005,
+      "detailDescId": 1750401005,
+      "scenarioId": 50524,
+      "showReminder": false
+    },
+    "1002206": {
+      "id": 1002206,
+      "nodeId": [
+        1002206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_037.T_ClueBoard_ClueIcon_Main_037'",
+      "cardNameId": 1750301006,
+      "detailDescId": 1750401006,
+      "scenarioId": 50523,
+      "showReminder": false
+    },
+    "1002207": {
+      "id": 1002207,
+      "nodeId": [
+        1002207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_036.T_ClueBoard_ClueIcon_Main_036'",
+      "cardNameId": 1750301007,
+      "detailDescId": 1750401007,
+      "scenarioId": 50525,
+      "showReminder": false
+    },
+    "1003201": {
+      "id": 1003201,
+      "nodeId": [
+        1003201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_035.T_ClueBoard_ClueIcon_Main_035'",
+      "cardNameId": 1750302001,
+      "detailDescId": 1750402001,
+      "scenarioId": 50146,
+      "showReminder": false
+    },
+    "1003202": {
+      "id": 1003202,
+      "nodeId": [
+        1003202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_034.T_ClueBoard_ClueIcon_Main_034'",
+      "cardNameId": 1750302002,
+      "detailDescId": 1750402002,
+      "scenarioId": 50147,
+      "showReminder": true
+    },
+    "1003203": {
+      "id": 1003203,
+      "nodeId": [
+        1003203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_027.T_ClueBoard_ClueIcon_Main_027'",
+      "cardNameId": 1750302003,
+      "detailDescId": 1750402003,
+      "scenarioId": 50148,
+      "showReminder": true
+    },
+    "1003204": {
+      "id": 1003204,
+      "nodeId": [
+        1003204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_032.T_ClueBoard_ClueIcon_Main_032'",
+      "cardNameId": 1750302004,
+      "detailDescId": 1750402004,
+      "scenarioId": 50149,
+      "showReminder": true
+    },
+    "1003205": {
+      "id": 1003205,
+      "nodeId": [
+        1003205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_029.T_ClueBoard_ClueIcon_Main_029'",
+      "cardNameId": 1750302005,
+      "detailDescId": 1750402005,
+      "scenarioId": 50150,
+      "showReminder": false
+    },
+    "1003206": {
+      "id": 1003206,
+      "nodeId": [
+        1003206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_026.T_ClueBoard_ClueIcon_Main_026'",
+      "cardNameId": 1750302006,
+      "detailDescId": 1750402006,
+      "scenarioId": 50151,
+      "showReminder": true
+    },
+    "1003207": {
+      "id": 1003207,
+      "nodeId": [
+        1003207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_033.T_ClueBoard_ClueIcon_Main_033'",
+      "cardNameId": 1750302007,
+      "detailDescId": 1750402007,
+      "scenarioId": 50539,
+      "showReminder": true
+    },
+    "1003208": {
+      "id": 1003208,
+      "nodeId": [
+        1003208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_030.T_ClueBoard_ClueIcon_Main_030'",
+      "cardNameId": 1750302008,
+      "detailDescId": 1750402008,
+      "scenarioId": 50086,
+      "showReminder": false
+    },
+    "1003209": {
+      "id": 1003209,
+      "nodeId": [
+        1003209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_031.T_ClueBoard_ClueIcon_Main_031'",
+      "cardNameId": 1750302009,
+      "detailDescId": 1750402009,
+      "scenarioId": 50087,
+      "showReminder": false
+    },
+    "1003210": {
+      "id": 1003210,
+      "nodeId": [
+        1003210
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_028.T_ClueBoard_ClueIcon_Main_028'",
+      "cardNameId": 1750302010,
+      "detailDescId": 1750402010,
+      "scenarioId": 50088,
+      "showReminder": false
+    },
+    "1004201": {
+      "id": 1004201,
+      "nodeId": [
+        1004201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_018.T_ClueBoard_ClueIcon_Main_018'",
+      "cardNameId": 1750303001,
+      "detailDescId": 1750403001,
+      "scenarioId": 50424,
+      "showReminder": false
+    },
+    "1004202": {
+      "id": 1004202,
+      "nodeId": [
+        1004202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_019.T_ClueBoard_ClueIcon_Main_019'",
+      "cardNameId": 1750303002,
+      "detailDescId": 1750403002,
+      "scenarioId": 50425,
+      "showReminder": true
+    },
+    "1004203": {
+      "id": 1004203,
+      "nodeId": [
+        1004203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_020.T_ClueBoard_ClueIcon_Main_020'",
+      "cardNameId": 1750303003,
+      "detailDescId": 1750403003,
+      "scenarioId": 50426,
+      "showReminder": false
+    },
+    "1004204": {
+      "id": 1004204,
+      "nodeId": [
+        1004204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_021.T_ClueBoard_ClueIcon_Main_021'",
+      "cardNameId": 1750303004,
+      "detailDescId": 1750403004,
+      "scenarioId": 50427,
+      "showReminder": false
+    },
+    "1004205": {
+      "id": 1004205,
+      "nodeId": [
+        1004205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_022.T_ClueBoard_ClueIcon_Main_022'",
+      "cardNameId": 1750303005,
+      "detailDescId": 1750403005,
+      "scenarioId": 50428,
+      "showReminder": false
+    },
+    "1005201": {
+      "id": 1005201,
+      "nodeId": [
+        1005203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_003.T_ClueBoard_ClueIcon_Main_003'",
+      "cardNameId": 1750304001,
+      "detailDescId": 1750404001,
+      "scenarioId": 50568,
+      "showReminder": true
+    },
+    "1005202": {
+      "id": 1005202,
+      "nodeId": [
+        1005202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_000.T_ClueBoard_ClueIcon_Main_000'",
+      "cardNameId": 1750304002,
+      "detailDescId": 1750404002,
+      "scenarioId": 50312,
+      "showReminder": true
+    },
+    "1005203": {
+      "id": 1005203,
+      "nodeId": [
+        1005201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_002.T_ClueBoard_ClueIcon_Main_002'",
+      "cardNameId": 1750304003,
+      "detailDescId": 1750404003,
+      "scenarioId": 50567,
+      "showReminder": true
+    },
+    "1005204": {
+      "id": 1005204,
+      "nodeId": [
+        1005204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_004.T_ClueBoard_ClueIcon_Main_004'",
+      "cardNameId": 1750304004,
+      "detailDescId": 1750404004,
+      "scenarioId": 50313,
+      "showReminder": true
+    },
+    "1005205": {
+      "id": 1005205,
+      "nodeId": [
+        1005205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_001.T_ClueBoard_ClueIcon_Main_001'",
+      "cardNameId": 1750304005,
+      "detailDescId": 1750404005,
+      "scenarioId": 50314,
+      "showReminder": true
+    },
+    "1005206": {
+      "id": 1005206,
+      "nodeId": [
+        1005206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_005.T_ClueBoard_ClueIcon_Main_005'",
+      "cardNameId": 1750304006,
+      "detailDescId": 1750404006,
+      "scenarioId": 50571,
+      "showReminder": true
+    },
+    "1006201": {
+      "id": 1006201,
+      "nodeId": [
+        1006201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_007.T_ClueBoard_ClueIcon_Main_007'",
+      "cardNameId": 1750305001,
+      "detailDescId": 1750405001,
+      "scenarioId": 50316,
+      "showReminder": false
+    },
+    "1006202": {
+      "id": 1006202,
+      "nodeId": [
+        1006202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_009.T_ClueBoard_ClueIcon_Main_009'",
+      "cardNameId": 1750305002,
+      "detailDescId": 1750405002,
+      "scenarioId": 50317,
+      "showReminder": true
+    },
+    "1006203": {
+      "id": 1006203,
+      "nodeId": [
+        1006203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_008.T_ClueBoard_ClueIcon_Main_008'",
+      "cardNameId": 1750305003,
+      "detailDescId": 1750405003,
+      "scenarioId": 50318,
+      "showReminder": true
+    },
+    "1006204": {
+      "id": 1006204,
+      "nodeId": [
+        1006204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_006.T_ClueBoard_ClueIcon_Main_006'",
+      "cardNameId": 1750305004,
+      "detailDescId": 1750405004,
+      "showReminder": false
+    },
+    "1006205": {
+      "id": 1006205,
+      "nodeId": [
+        1006205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_013.T_ClueBoard_ClueIcon_Main_013'",
+      "cardNameId": 1750305005,
+      "detailDescId": 1750405005,
+      "showReminder": false
+    },
+    "1006206": {
+      "id": 1006206,
+      "nodeId": [
+        1006206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_010.T_ClueBoard_ClueIcon_Main_010'",
+      "cardNameId": 1750305006,
+      "detailDescId": 1750405006,
+      "showReminder": true
+    },
+    "1006207": {
+      "id": 1006207,
+      "nodeId": [
+        1006207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_016.T_ClueBoard_ClueIcon_Main_016'",
+      "cardNameId": 1750305007,
+      "detailDescId": 1750405007,
+      "showReminder": false
+    },
+    "1006208": {
+      "id": 1006208,
+      "nodeId": [
+        1006208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_014.T_ClueBoard_ClueIcon_Main_014'",
+      "cardNameId": 1750305008,
+      "detailDescId": 1750405008,
+      "showReminder": false
+    },
+    "1006209": {
+      "id": 1006209,
+      "nodeId": [
+        1006209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_017.T_ClueBoard_ClueIcon_Main_017'",
+      "cardNameId": 1750305009,
+      "detailDescId": 1750405009,
+      "showReminder": true
+    },
+    "1006210": {
+      "id": 1006210,
+      "nodeId": [
+        1006210
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_012.T_ClueBoard_ClueIcon_Main_012'",
+      "cardNameId": 1750305010,
+      "detailDescId": 1750405010,
+      "showReminder": true
+    },
+    "1006211": {
+      "id": 1006211,
+      "nodeId": [
+        1006211
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_015.T_ClueBoard_ClueIcon_Main_015'",
+      "cardNameId": 1750305011,
+      "detailDescId": 1750405011,
+      "showReminder": false
+    },
+    "1006212": {
+      "id": 1006212,
+      "nodeId": [
+        1006212
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Main_011.T_ClueBoard_ClueIcon_Main_011'",
+      "cardNameId": 1750305012,
+      "detailDescId": 1750405012,
+      "showReminder": false
+    },
+    "2001201": {
+      "id": 2001201,
+      "nodeId": [
+        2001201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Side_001.T_ClueBoard_ClueIcon_Side_001'",
+      "cardNameId": 1750306001,
+      "detailDescId": 1750406001,
+      "scenarioId": 51022,
+      "showReminder": true
+    },
+    "2001202": {
+      "id": 2001202,
+      "nodeId": [
+        2001202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Side_000.T_ClueBoard_ClueIcon_Side_000'",
+      "cardNameId": 1750306002,
+      "detailDescId": 1750406002,
+      "scenarioId": 51023,
+      "showReminder": true
+    },
+    "2001203": {
+      "id": 2001203,
+      "nodeId": [
+        2001203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Side_002.T_ClueBoard_ClueIcon_Side_002'",
+      "cardNameId": 1750306003,
+      "detailDescId": 1750406003,
+      "scenarioId": 51124,
+      "showReminder": true
+    },
+    "2001204": {
+      "id": 2001204,
+      "nodeId": [
+        2001204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Side_004.T_ClueBoard_ClueIcon_Side_004'",
+      "cardNameId": 1750306004,
+      "detailDescId": 1750406004,
+      "scenarioId": 51024,
+      "showReminder": true
+    },
+    "2001205": {
+      "id": 2001205,
+      "nodeId": [
+        2001205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Side_003.T_ClueBoard_ClueIcon_Side_003'",
+      "cardNameId": 1750306005,
+      "detailDescId": 1750406005,
+      "scenarioId": 51025,
+      "showReminder": true
+    },
+    "2002201": {
+      "id": 2002201,
+      "nodeId": [
+        2002201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_036.T_ClueBoard_ClueIcon_Region_036'",
+      "cardNameId": 1750310001,
+      "detailDescId": 1750410001,
+      "scenarioId": 55139,
+      "showReminder": true
+    },
+    "2002202": {
+      "id": 2002202,
+      "nodeId": [
+        2002202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_026.T_ClueBoard_ClueIcon_Region_026'",
+      "cardNameId": 1750310002,
+      "detailDescId": 1750410002,
+      "scenarioId": 55142,
+      "showReminder": true
+    },
+    "2002203": {
+      "id": 2002203,
+      "nodeId": [
+        2002203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_028.T_ClueBoard_ClueIcon_Region_028'",
+      "cardNameId": 1750310003,
+      "detailDescId": 1750410003,
+      "scenarioId": 55148,
+      "showReminder": true
+    },
+    "2002204": {
+      "id": 2002204,
+      "nodeId": [
+        2002204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_027.T_ClueBoard_ClueIcon_Region_027'",
+      "cardNameId": 1750310004,
+      "detailDescId": 1750410004,
+      "scenarioId": 55147,
+      "showReminder": true
+    },
+    "2002205": {
+      "id": 2002205,
+      "nodeId": [
+        2002205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_035.T_ClueBoard_ClueIcon_Region_035'",
+      "cardNameId": 1750310005,
+      "detailDescId": 1750410005,
+      "scenarioId": 55149,
+      "showReminder": true
+    },
+    "2002206": {
+      "id": 2002206,
+      "nodeId": [
+        2002206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_030.T_ClueBoard_ClueIcon_Region_030'",
+      "cardNameId": 1750310006,
+      "detailDescId": 1750410006,
+      "scenarioId": 55360,
+      "showReminder": true
+    },
+    "2002207": {
+      "id": 2002207,
+      "nodeId": [
+        2002206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_029.T_ClueBoard_ClueIcon_Region_029'",
+      "cardNameId": 1750310007,
+      "detailDescId": 1750410007,
+      "scenarioId": 55145,
+      "showReminder": true
+    },
+    "2002208": {
+      "id": 2002208,
+      "nodeId": [
+        2002208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_025.T_ClueBoard_ClueIcon_Region_025'",
+      "cardNameId": 1750310008,
+      "detailDescId": 1750410008,
+      "scenarioId": 55140,
+      "showReminder": true
+    },
+    "2002209": {
+      "id": 2002209,
+      "nodeId": [
+        2002209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_037.T_ClueBoard_ClueIcon_Region_037'",
+      "cardNameId": 1750310009,
+      "detailDescId": 1750410009,
+      "scenarioId": 55144,
+      "showReminder": true
+    },
+    "2002210": {
+      "id": 2002210,
+      "nodeId": [
+        99920021
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_034.T_ClueBoard_ClueIcon_Region_034'",
+      "cardNameId": 1750310010,
+      "detailDescId": 1750410010,
+      "showReminder": true
+    },
+    "2002211": {
+      "id": 2002211,
+      "nodeId": [
+        2002209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_033.T_ClueBoard_ClueIcon_Region_033'",
+      "cardNameId": 1750310011,
+      "detailDescId": 1750410011,
+      "scenarioId": 55359,
+      "showReminder": true
+    },
+    "2003201": {
+      "id": 2003201,
+      "nodeId": [
+        2003201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_048.T_ClueBoard_ClueIcon_Region_048'",
+      "cardNameId": 1750311001,
+      "detailDescId": 1750411001,
+      "scenarioId": 55516,
+      "showReminder": true
+    },
+    "2003202": {
+      "id": 2003202,
+      "nodeId": [
+        2003202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_049.T_ClueBoard_ClueIcon_Region_049'",
+      "cardNameId": 1750311002,
+      "detailDescId": 1750411002,
+      "scenarioId": 55518,
+      "showReminder": true
+    },
+    "2003203": {
+      "id": 2003203,
+      "nodeId": [
+        99920031
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_052.T_ClueBoard_ClueIcon_Region_052'",
+      "cardNameId": 1750311003,
+      "detailDescId": 1750411003,
+      "showReminder": true
+    },
+    "2003204": {
+      "id": 2003204,
+      "nodeId": [
+        99920032
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_045.T_ClueBoard_ClueIcon_Region_045'",
+      "cardNameId": 1750311004,
+      "detailDescId": 1750411004,
+      "showReminder": true
+    },
+    "2003205": {
+      "id": 2003205,
+      "nodeId": [
+        99920033
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_050.T_ClueBoard_ClueIcon_Region_050'",
+      "cardNameId": 1750311005,
+      "detailDescId": 1750411005,
+      "showReminder": true
+    },
+    "2003206": {
+      "id": 2003206,
+      "nodeId": [
+        2003206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_051.T_ClueBoard_ClueIcon_Region_051'",
+      "cardNameId": 1750311006,
+      "detailDescId": 1750411006,
+      "scenarioId": 55523,
+      "showReminder": true
+    },
+    "2003207": {
+      "id": 2003207,
+      "nodeId": [
+        2003202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_046.T_ClueBoard_ClueIcon_Region_046'",
+      "cardNameId": 1750311007,
+      "detailDescId": 1750411007,
+      "scenarioId": 55515,
+      "showReminder": true
+    },
+    "2004201": {
+      "id": 2004201,
+      "nodeId": [
+        2004201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_060.T_ClueBoard_ClueIcon_Region_060'",
+      "cardNameId": 1750312001,
+      "detailDescId": 1750412001,
+      "scenarioId": 55494,
+      "showReminder": true
+    },
+    "2004202": {
+      "id": 2004202,
+      "nodeId": [
+        2004202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_058.T_ClueBoard_ClueIcon_Region_058'",
+      "cardNameId": 1750312002,
+      "detailDescId": 1750412002,
+      "scenarioId": 55496,
+      "showReminder": true
+    },
+    "2004203": {
+      "id": 2004203,
+      "nodeId": [
+        2004203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_061.T_ClueBoard_ClueIcon_Region_061'",
+      "cardNameId": 1750312003,
+      "detailDescId": 1750412003,
+      "scenarioId": 55497,
+      "showReminder": true
+    },
+    "2004204": {
+      "id": 2004204,
+      "nodeId": [
+        2004204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_054.T_ClueBoard_ClueIcon_Region_054'",
+      "cardNameId": 1750312004,
+      "detailDescId": 1750412004,
+      "showReminder": true
+    },
+    "2004205": {
+      "id": 2004205,
+      "nodeId": [
+        2004205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_059.T_ClueBoard_ClueIcon_Region_059'",
+      "cardNameId": 1750312005,
+      "detailDescId": 1750412005,
+      "scenarioId": 55492,
+      "showReminder": true
+    },
+    "2004206": {
+      "id": 2004206,
+      "nodeId": [
+        2004202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_053.T_ClueBoard_ClueIcon_Region_053'",
+      "cardNameId": 1750312006,
+      "detailDescId": 1750412006,
+      "scenarioId": 55499,
+      "showReminder": true
+    },
+    "2004207": {
+      "id": 2004207,
+      "nodeId": [
+        2004207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_057.T_ClueBoard_ClueIcon_Region_057'",
+      "cardNameId": 1750312007,
+      "detailDescId": 1750412007,
+      "scenarioId": 55491,
+      "showReminder": true
+    },
+    "2005201": {
+      "id": 2005201,
+      "nodeId": [
+        2005201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_067.T_ClueBoard_ClueIcon_Region_067'",
+      "cardNameId": 1750313001,
+      "detailDescId": 1750413001,
+      "scenarioId": 55341,
+      "showReminder": true
+    },
+    "2005202": {
+      "id": 2005202,
+      "nodeId": [
+        2005202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_070.T_ClueBoard_ClueIcon_Region_070'",
+      "cardNameId": 1750313002,
+      "detailDescId": 1750413002,
+      "scenarioId": 55346,
+      "showReminder": true
+    },
+    "2005203": {
+      "id": 2005203,
+      "nodeId": [
+        2005203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_062.T_ClueBoard_ClueIcon_Region_062'",
+      "cardNameId": 1750313003,
+      "detailDescId": 1750413003,
+      "scenarioId": 55343,
+      "showReminder": true
+    },
+    "2005204": {
+      "id": 2005204,
+      "nodeId": [
+        2005204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_064.T_ClueBoard_ClueIcon_Region_064'",
+      "cardNameId": 1750313004,
+      "detailDescId": 1750413004,
+      "scenarioId": 55344,
+      "showReminder": true
+    },
+    "2005205": {
+      "id": 2005205,
+      "nodeId": [
+        2005205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_069.T_ClueBoard_ClueIcon_Region_069'",
+      "cardNameId": 1750313005,
+      "detailDescId": 1750413005,
+      "scenarioId": 55347,
+      "showReminder": true
+    },
+    "2005206": {
+      "id": 2005206,
+      "nodeId": [
+        2005206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_063.T_ClueBoard_ClueIcon_Region_063'",
+      "cardNameId": 1750313006,
+      "detailDescId": 1750413006,
+      "scenarioId": 55351,
+      "showReminder": true
+    },
+    "2005207": {
+      "id": 2005207,
+      "nodeId": [
+        2005207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_072.T_ClueBoard_ClueIcon_Region_072'",
+      "cardNameId": 1750313007,
+      "detailDescId": 1750413007,
+      "scenarioId": 55348,
+      "showReminder": true
+    },
+    "2005208": {
+      "id": 2005208,
+      "nodeId": [
+        2005208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_068.T_ClueBoard_ClueIcon_Region_068'",
+      "cardNameId": 1750313008,
+      "detailDescId": 1750413008,
+      "scenarioId": 55352,
+      "showReminder": true
+    },
+    "2005209": {
+      "id": 2005209,
+      "nodeId": [
+        2005209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_066.T_ClueBoard_ClueIcon_Region_066'",
+      "cardNameId": 1750313009,
+      "detailDescId": 1750413009,
+      "scenarioId": 55356,
+      "showReminder": true
+    },
+    "2005210": {
+      "id": 2005210,
+      "nodeId": [
+        2005210
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_065.T_ClueBoard_ClueIcon_Region_065'",
+      "cardNameId": 1750313010,
+      "detailDescId": 1750413010,
+      "scenarioId": 55355,
+      "showReminder": true
+    },
+    "2005211": {
+      "id": 2005211,
+      "nodeId": [
+        2005211
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_071.T_ClueBoard_ClueIcon_Region_071'",
+      "cardNameId": 1750313011,
+      "detailDescId": 1750413011,
+      "scenarioId": 55340,
+      "showReminder": true
+    },
+    "2006201": {
+      "id": 2006201,
+      "nodeId": [
+        2006201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_043.T_ClueBoard_ClueIcon_Region_043'",
+      "cardNameId": 1750314001,
+      "detailDescId": 1750414001,
+      "scenarioId": 55325,
+      "showReminder": true
+    },
+    "2006202": {
+      "id": 2006202,
+      "nodeId": [
+        99920061
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_044.T_ClueBoard_ClueIcon_Region_044'",
+      "cardNameId": 1750314002,
+      "detailDescId": 1750414002,
+      "showReminder": true
+    },
+    "2006203": {
+      "id": 2006203,
+      "nodeId": [
+        2006201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_042.T_ClueBoard_ClueIcon_Region_042'",
+      "cardNameId": 1750314003,
+      "detailDescId": 1750414003,
+      "scenarioId": 55326,
+      "showReminder": true
+    },
+    "2006204": {
+      "id": 2006204,
+      "nodeId": [
+        2006204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_039.T_ClueBoard_ClueIcon_Region_039'",
+      "cardNameId": 1750314004,
+      "detailDescId": 1750414004,
+      "scenarioId": 55323,
+      "showReminder": true
+    },
+    "2006205": {
+      "id": 2006205,
+      "nodeId": [
+        99920062
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_038.T_ClueBoard_ClueIcon_Region_038'",
+      "cardNameId": 1750314005,
+      "detailDescId": 1750414005,
+      "showReminder": true
+    },
+    "2007201": {
+      "id": 2007201,
+      "nodeId": [
+        2007201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_089.T_ClueBoard_ClueIcon_Region_089'",
+      "cardNameId": 1750315001,
+      "detailDescId": 1750415001,
+      "scenarioId": 55466,
+      "showReminder": true
+    },
+    "2007202": {
+      "id": 2007202,
+      "nodeId": [
+        2007202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_086.T_ClueBoard_ClueIcon_Region_086'",
+      "cardNameId": 1750315002,
+      "detailDescId": 1750415002,
+      "scenarioId": 55471,
+      "showReminder": true
+    },
+    "2007203": {
+      "id": 2007203,
+      "nodeId": [
+        2007202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_092.T_ClueBoard_ClueIcon_Region_092'",
+      "cardNameId": 1750315003,
+      "detailDescId": 1750415003,
+      "scenarioId": 55468,
+      "showReminder": true
+    },
+    "2007204": {
+      "id": 2007204,
+      "nodeId": [
+        2007204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_090.T_ClueBoard_ClueIcon_Region_090'",
+      "cardNameId": 1750315004,
+      "detailDescId": 1750415004,
+      "scenarioId": 55472,
+      "showReminder": true
+    },
+    "2007205": {
+      "id": 2007205,
+      "nodeId": [
+        2007204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_091.T_ClueBoard_ClueIcon_Region_091'",
+      "cardNameId": 1750315005,
+      "detailDescId": 1750415005,
+      "scenarioId": 55469,
+      "showReminder": true
+    },
+    "2007206": {
+      "id": 2007206,
+      "nodeId": [
+        2007206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_087.T_ClueBoard_ClueIcon_Region_087'",
+      "cardNameId": 1750315006,
+      "detailDescId": 1750415006,
+      "scenarioId": 55474,
+      "showReminder": true
+    },
+    "2008201": {
+      "id": 2008201,
+      "nodeId": [
+        2008201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_077.T_ClueBoard_ClueIcon_Region_077'",
+      "cardNameId": 1750316001,
+      "detailDescId": 1750416001,
+      "scenarioId": 55717,
+      "showReminder": true
+    },
+    "2008202": {
+      "id": 2008202,
+      "nodeId": [
+        2008202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_080.T_ClueBoard_ClueIcon_Region_080'",
+      "cardNameId": 1750316002,
+      "detailDescId": 1750416002,
+      "scenarioId": 55718,
+      "showReminder": true
+    },
+    "2008203": {
+      "id": 2008203,
+      "nodeId": [
+        2008203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_076.T_ClueBoard_ClueIcon_Region_076'",
+      "cardNameId": 1750316003,
+      "detailDescId": 1750416003,
+      "scenarioId": 55720,
+      "showReminder": true
+    },
+    "2008204": {
+      "id": 2008204,
+      "nodeId": [
+        2008204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_081.T_ClueBoard_ClueIcon_Region_081'",
+      "cardNameId": 1750316004,
+      "detailDescId": 1750416004,
+      "scenarioId": 55721,
+      "showReminder": true
+    },
+    "2008205": {
+      "id": 2008205,
+      "nodeId": [
+        2008205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_079.T_ClueBoard_ClueIcon_Region_079'",
+      "cardNameId": 1750316005,
+      "detailDescId": 1750416005,
+      "scenarioId": 55733,
+      "showReminder": true
+    },
+    "2008206": {
+      "id": 2008206,
+      "nodeId": [
+        2008206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_083.T_ClueBoard_ClueIcon_Region_083'",
+      "cardNameId": 1750316006,
+      "detailDescId": 1750416006,
+      "scenarioId": 55737,
+      "showReminder": true
+    },
+    "2008207": {
+      "id": 2008207,
+      "nodeId": [
+        2008206,
+        2008210
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_078.T_ClueBoard_ClueIcon_Region_078'",
+      "cardNameId": 1750316007,
+      "detailDescId": 1750416007,
+      "scenarioId": 55734,
+      "showReminder": true
+    },
+    "2008208": {
+      "id": 2008208,
+      "nodeId": [
+        2008205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_082.T_ClueBoard_ClueIcon_Region_082'",
+      "cardNameId": 1750316008,
+      "detailDescId": 1750416008,
+      "scenarioId": 55736,
+      "showReminder": true
+    },
+    "2008209": {
+      "id": 2008209,
+      "nodeId": [
+        2008209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_084.T_ClueBoard_ClueIcon_Region_084'",
+      "cardNameId": 1750316009,
+      "detailDescId": 1750416009,
+      "scenarioId": 55739,
+      "showReminder": true
+    },
+    "2009201": {
+      "id": 2009201,
+      "nodeId": [
+        2009201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_148.T_ClueBoard_ClueIcon_Region_148'",
+      "cardNameId": 1750318001,
+      "detailDescId": 1750418001,
+      "scenarioId": 56032,
+      "showReminder": true
+    },
+    "2009202": {
+      "id": 2009202,
+      "nodeId": [
+        2009202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_151.T_ClueBoard_ClueIcon_Region_151'",
+      "cardNameId": 1750318002,
+      "detailDescId": 1750418002,
+      "scenarioId": 56034,
+      "showReminder": true
+    },
+    "2009203": {
+      "id": 2009203,
+      "nodeId": [
+        2009201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_153.T_ClueBoard_ClueIcon_Region_153'",
+      "cardNameId": 1750318003,
+      "detailDescId": 1750418003,
+      "scenarioId": 56033,
+      "showReminder": true
+    },
+    "2009204": {
+      "id": 2009204,
+      "nodeId": [
+        2009204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_150.T_ClueBoard_ClueIcon_Region_150'",
+      "cardNameId": 1750318004,
+      "detailDescId": 1750418004,
+      "scenarioId": 56037,
+      "showReminder": true
+    },
+    "2009205": {
+      "id": 2009205,
+      "nodeId": [
+        2009205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_147.T_ClueBoard_ClueIcon_Region_147'",
+      "cardNameId": 1750318005,
+      "detailDescId": 1750418005,
+      "scenarioId": 56039,
+      "showReminder": true
+    },
+    "2010201": {
+      "id": 2010201,
+      "nodeId": [
+        2010201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_165.T_ClueBoard_ClueIcon_Region_165'",
+      "cardNameId": 1750319001,
+      "detailDescId": 1750419001,
+      "scenarioId": 56101,
+      "showReminder": true
+    },
+    "2010202": {
+      "id": 2010202,
+      "nodeId": [
+        2010202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_160.T_ClueBoard_ClueIcon_Region_160'",
+      "cardNameId": 1750319002,
+      "detailDescId": 1750419002,
+      "scenarioId": 56108,
+      "showReminder": true
+    },
+    "2010203": {
+      "id": 2010203,
+      "nodeId": [
+        2010203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_157.T_ClueBoard_ClueIcon_Region_157'",
+      "cardNameId": 1750319003,
+      "detailDescId": 1750419003,
+      "scenarioId": 56109,
+      "showReminder": true
+    },
+    "2010204": {
+      "id": 2010204,
+      "nodeId": [
+        2010204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_166.T_ClueBoard_ClueIcon_Region_166'",
+      "cardNameId": 1750319004,
+      "detailDescId": 1750419004,
+      "scenarioId": 56113,
+      "showReminder": true
+    },
+    "2010205": {
+      "id": 2010205,
+      "nodeId": [
+        2010205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_162.T_ClueBoard_ClueIcon_Region_162'",
+      "cardNameId": 1750319005,
+      "detailDescId": 1750419005,
+      "scenarioId": 56103,
+      "showReminder": true
+    },
+    "2010206": {
+      "id": 2010206,
+      "nodeId": [
+        2010206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_159.T_ClueBoard_ClueIcon_Region_159'",
+      "cardNameId": 1750319006,
+      "detailDescId": 1750419006,
+      "scenarioId": 56106,
+      "showReminder": true
+    },
+    "2010207": {
+      "id": 2010207,
+      "nodeId": [
+        2010207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_158.T_ClueBoard_ClueIcon_Region_158'",
+      "cardNameId": 1750319007,
+      "detailDescId": 1750419007,
+      "scenarioId": 56111,
+      "showReminder": true
+    },
+    "2010208": {
+      "id": 2010208,
+      "nodeId": [
+        2010208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_161.T_ClueBoard_ClueIcon_Region_161'",
+      "cardNameId": 1750319008,
+      "detailDescId": 1750419008,
+      "scenarioId": 56112,
+      "showReminder": true
+    },
+    "2010209": {
+      "id": 2010209,
+      "nodeId": [
+        2010206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_164.T_ClueBoard_ClueIcon_Region_164'",
+      "cardNameId": 1750319009,
+      "detailDescId": 1750419009,
+      "scenarioId": 56104,
+      "showReminder": true
+    },
+    "2011201": {
+      "id": 2011201,
+      "nodeId": [
+        2011201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_173.T_ClueBoard_ClueIcon_Region_173'",
+      "cardNameId": 1750320001,
+      "detailDescId": 1750420001,
+      "scenarioId": 56307,
+      "showReminder": true
+    },
+    "2011202": {
+      "id": 2011202,
+      "nodeId": [
+        2011202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_168.T_ClueBoard_ClueIcon_Region_168'",
+      "cardNameId": 1750320002,
+      "detailDescId": 1750420002,
+      "scenarioId": 56299,
+      "showReminder": true
+    },
+    "2011203": {
+      "id": 2011203,
+      "nodeId": [
+        2011203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_175.T_ClueBoard_ClueIcon_Region_175'",
+      "cardNameId": 1750320003,
+      "detailDescId": 1750420003,
+      "scenarioId": 56300,
+      "showReminder": true
+    },
+    "2011204": {
+      "id": 2011204,
+      "nodeId": [
+        2011202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_177.T_ClueBoard_ClueIcon_Region_177'",
+      "cardNameId": 1750320004,
+      "detailDescId": 1750420004,
+      "scenarioId": 56297,
+      "showReminder": true
+    },
+    "2011205": {
+      "id": 2011205,
+      "nodeId": [
+        2011205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_170.T_ClueBoard_ClueIcon_Region_170'",
+      "cardNameId": 1750320005,
+      "detailDescId": 1750420005,
+      "scenarioId": 56305,
+      "showReminder": true
+    },
+    "2011206": {
+      "id": 2011206,
+      "nodeId": [
+        2011206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_172.T_ClueBoard_ClueIcon_Region_172'",
+      "cardNameId": 1750320006,
+      "detailDescId": 1750420006,
+      "scenarioId": 56306,
+      "showReminder": true
+    },
+    "2011207": {
+      "id": 2011207,
+      "nodeId": [
+        2011203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_174.T_ClueBoard_ClueIcon_Region_174'",
+      "cardNameId": 1750320007,
+      "detailDescId": 1750420007,
+      "scenarioId": 56296,
+      "showReminder": true
+    },
+    "2011208": {
+      "id": 2011208,
+      "nodeId": [
+        2011208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_176.T_ClueBoard_ClueIcon_Region_176'",
+      "cardNameId": 1750320008,
+      "detailDescId": 1750420008,
+      "scenarioId": 56302,
+      "showReminder": true
+    },
+    "2011209": {
+      "id": 2011209,
+      "nodeId": [
+        2011209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_169.T_ClueBoard_ClueIcon_Region_169'",
+      "cardNameId": 1750320009,
+      "detailDescId": 1750420009,
+      "scenarioId": 56303,
+      "showReminder": true
+    },
+    "2012201": {
+      "id": 2012201,
+      "nodeId": [
+        2012201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_131.T_ClueBoard_ClueIcon_Region_131'",
+      "cardNameId": 1750321001,
+      "detailDescId": 1750421001,
+      "scenarioId": 56246,
+      "showReminder": true
+    },
+    "2012202": {
+      "id": 2012202,
+      "nodeId": [
+        2012202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_155.T_ClueBoard_ClueIcon_Region_155'",
+      "cardNameId": 1750321002,
+      "detailDescId": 1750421002,
+      "scenarioId": 56247,
+      "showReminder": true
+    },
+    "2012203": {
+      "id": 2012203,
+      "nodeId": [
+        2012203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_136.T_ClueBoard_ClueIcon_Region_136'",
+      "cardNameId": 1750321003,
+      "detailDescId": 1750421003,
+      "scenarioId": 56255,
+      "showReminder": true
+    },
+    "2012204": {
+      "id": 2012204,
+      "nodeId": [
+        2012201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_137.T_ClueBoard_ClueIcon_Region_137'",
+      "cardNameId": 1750321004,
+      "detailDescId": 1750421004,
+      "scenarioId": 56249,
+      "showReminder": true
+    },
+    "2012205": {
+      "id": 2012205,
+      "nodeId": [
+        2012202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_133.T_ClueBoard_ClueIcon_Region_133'",
+      "cardNameId": 1750321005,
+      "detailDescId": 1750421005,
+      "scenarioId": 56250,
+      "showReminder": true
+    },
+    "2012206": {
+      "id": 2012206,
+      "nodeId": [
+        2012206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_132.T_ClueBoard_ClueIcon_Region_132'",
+      "cardNameId": 1750321006,
+      "detailDescId": 1750421006,
+      "scenarioId": 56252,
+      "showReminder": true
+    },
+    "2012207": {
+      "id": 2012207,
+      "nodeId": [
+        2012207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_138.T_ClueBoard_ClueIcon_Region_138'",
+      "cardNameId": 1750321007,
+      "detailDescId": 1750421007,
+      "scenarioId": 56256,
+      "showReminder": true
+    },
+    "2012208": {
+      "id": 2012208,
+      "nodeId": [
+        2012208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_156.T_ClueBoard_ClueIcon_Region_156'",
+      "cardNameId": 1750321008,
+      "detailDescId": 1750421008,
+      "scenarioId": 56254,
+      "showReminder": true
+    },
+    "2012209": {
+      "id": 2012209,
+      "nodeId": [
+        2012209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_134.T_ClueBoard_ClueIcon_Region_134'",
+      "cardNameId": 1750321009,
+      "detailDescId": 1750421009,
+      "scenarioId": 56258,
+      "showReminder": true
+    },
+    "2013201": {
+      "id": 2013201,
+      "nodeId": [
+        2013201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_179.T_ClueBoard_ClueIcon_Region_179'",
+      "cardNameId": 1750322001,
+      "detailDescId": 1750422001,
+      "scenarioId": 56069,
+      "showReminder": true
+    },
+    "2013202": {
+      "id": 2013202,
+      "nodeId": [
+        2013202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_180.T_ClueBoard_ClueIcon_Region_180'",
+      "cardNameId": 1750322002,
+      "detailDescId": 1750422002,
+      "scenarioId": 56070,
+      "showReminder": true
+    },
+    "2013203": {
+      "id": 2013203,
+      "nodeId": [
+        2013203,
+        2013208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_181.T_ClueBoard_ClueIcon_Region_181'",
+      "cardNameId": 1750322003,
+      "detailDescId": 1750422003,
+      "scenarioId": 56075,
+      "showReminder": true
+    },
+    "2013204": {
+      "id": 2013204,
+      "nodeId": [
+        2013204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_182.T_ClueBoard_ClueIcon_Region_182'",
+      "cardNameId": 1750322004,
+      "detailDescId": 1750422004,
+      "scenarioId": 56072,
+      "showReminder": true
+    },
+    "2013205": {
+      "id": 2013205,
+      "nodeId": [
+        2013205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_183.T_ClueBoard_ClueIcon_Region_183'",
+      "cardNameId": 1750322005,
+      "detailDescId": 1750422005,
+      "scenarioId": 56074,
+      "showReminder": true
+    },
+    "2013206": {
+      "id": 2013206,
+      "nodeId": [
+        2013203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_184.T_ClueBoard_ClueIcon_Region_184'",
+      "cardNameId": 1750322006,
+      "detailDescId": 1750422006,
+      "scenarioId": 56077,
+      "showReminder": true
+    },
+    "2013207": {
+      "id": 2013207,
+      "nodeId": [
+        2013207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_185.T_ClueBoard_ClueIcon_Region_185'",
+      "cardNameId": 1750322007,
+      "detailDescId": 1750422007,
+      "scenarioId": 56079,
+      "showReminder": true
+    },
+    "2014201": {
+      "id": 2014201,
+      "nodeId": [
+        2014201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_098.T_ClueBoard_ClueIcon_Region_098'",
+      "cardNameId": 1750323001,
+      "detailDescId": 1750423001,
+      "scenarioId": 55867,
+      "showReminder": true
+    },
+    "2014202": {
+      "id": 2014202,
+      "nodeId": [
+        2014202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_100.T_ClueBoard_ClueIcon_Region_100'",
+      "cardNameId": 1750323002,
+      "detailDescId": 1750423002,
+      "scenarioId": 55866,
+      "showReminder": true
+    },
+    "2014203": {
+      "id": 2014203,
+      "nodeId": [
+        2014203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_094.T_ClueBoard_ClueIcon_Region_094'",
+      "cardNameId": 1750323003,
+      "detailDescId": 1750423003,
+      "scenarioId": 55871,
+      "showReminder": true
+    },
+    "2014204": {
+      "id": 2014204,
+      "nodeId": [
+        2014204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_096.T_ClueBoard_ClueIcon_Region_096'",
+      "cardNameId": 1750323004,
+      "detailDescId": 1750423004,
+      "scenarioId": 55873,
+      "showReminder": true
+    },
+    "2014205": {
+      "id": 2014205,
+      "nodeId": [
+        2014205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_102.T_ClueBoard_ClueIcon_Region_102'",
+      "cardNameId": 1750323005,
+      "detailDescId": 1750423005,
+      "scenarioId": 55874,
+      "showReminder": true
+    },
+    "2014206": {
+      "id": 2014206,
+      "nodeId": [
+        2014206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_093.T_ClueBoard_ClueIcon_Region_093'",
+      "cardNameId": 1750323006,
+      "detailDescId": 1750423006,
+      "scenarioId": 55876,
+      "showReminder": true
+    },
+    "2014207": {
+      "id": 2014207,
+      "nodeId": [
+        2014207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_101.T_ClueBoard_ClueIcon_Region_101'",
+      "cardNameId": 1750323007,
+      "detailDescId": 1750423007,
+      "scenarioId": 55877,
+      "showReminder": true
+    },
+    "2014208": {
+      "id": 2014208,
+      "nodeId": [
+        2014208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_099.T_ClueBoard_ClueIcon_Region_099'",
+      "cardNameId": 1750323008,
+      "detailDescId": 1750423008,
+      "scenarioId": 55878,
+      "showReminder": true
+    },
+    "2014209": {
+      "id": 2014209,
+      "nodeId": [
+        2014201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_097.T_ClueBoard_ClueIcon_Region_097'",
+      "cardNameId": 1750323009,
+      "detailDescId": 1750423009,
+      "scenarioId": 55870,
+      "showReminder": true
+    },
+    "2015201": {
+      "id": 2015201,
+      "nodeId": [
+        2015201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_109.T_ClueBoard_ClueIcon_Region_109'",
+      "cardNameId": 1750324001,
+      "detailDescId": 1750424001,
+      "scenarioId": 55817,
+      "showReminder": true
+    },
+    "2015202": {
+      "id": 2015202,
+      "nodeId": [
+        2015202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_114.T_ClueBoard_ClueIcon_Region_114'",
+      "cardNameId": 1750324002,
+      "detailDescId": 1750424002,
+      "scenarioId": 55818,
+      "showReminder": true
+    },
+    "2015203": {
+      "id": 2015203,
+      "nodeId": [
+        2015203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_113.T_ClueBoard_ClueIcon_Region_113'",
+      "cardNameId": 1750324003,
+      "detailDescId": 1750424003,
+      "scenarioId": 55820,
+      "showReminder": true
+    },
+    "2015204": {
+      "id": 2015204,
+      "nodeId": [
+        2015204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_112.T_ClueBoard_ClueIcon_Region_112'",
+      "cardNameId": 1750324004,
+      "detailDescId": 1750424004,
+      "scenarioId": 56509,
+      "showReminder": true
+    },
+    "2015205": {
+      "id": 2015205,
+      "nodeId": [
+        2015205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_106.T_ClueBoard_ClueIcon_Region_106'",
+      "cardNameId": 1750324005,
+      "detailDescId": 1750424005,
+      "scenarioId": 55822,
+      "showReminder": true
+    },
+    "2015206": {
+      "id": 2015206,
+      "nodeId": [
+        2015206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_107.T_ClueBoard_ClueIcon_Region_107'",
+      "cardNameId": 1750324006,
+      "detailDescId": 1750424006,
+      "scenarioId": 55826,
+      "showReminder": true
+    },
+    "2015207": {
+      "id": 2015207,
+      "nodeId": [
+        2015207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_111.T_ClueBoard_ClueIcon_Region_111'",
+      "cardNameId": 1750324007,
+      "detailDescId": 1750424007,
+      "scenarioId": 55828,
+      "showReminder": true
+    },
+    "2015208": {
+      "id": 2015208,
+      "nodeId": [
+        2015208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_110.T_ClueBoard_ClueIcon_Region_110'",
+      "cardNameId": 1750324008,
+      "detailDescId": 1750424008,
+      "scenarioId": 55829,
+      "showReminder": true
+    },
+    "2015209": {
+      "id": 2015209,
+      "nodeId": [
+        2015206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_108.T_ClueBoard_ClueIcon_Region_108'",
+      "cardNameId": 1750324009,
+      "detailDescId": 1750424009,
+      "scenarioId": 55823,
+      "showReminder": true
+    },
+    "2016201": {
+      "id": 2016201,
+      "nodeId": [
+        2016201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_127.T_ClueBoard_ClueIcon_Region_127'",
+      "cardNameId": 1750325001,
+      "detailDescId": 1750425001,
+      "scenarioId": 55845,
+      "showReminder": true
+    },
+    "2016202": {
+      "id": 2016202,
+      "nodeId": [
+        2016202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_123.T_ClueBoard_ClueIcon_Region_123'",
+      "cardNameId": 1750325002,
+      "detailDescId": 1750425002,
+      "scenarioId": 55852,
+      "showReminder": true
+    },
+    "2016203": {
+      "id": 2016203,
+      "nodeId": [
+        2016203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_129.T_ClueBoard_ClueIcon_Region_129'",
+      "cardNameId": 1750325003,
+      "detailDescId": 1750425003,
+      "scenarioId": 55850,
+      "showReminder": true
+    },
+    "2016204": {
+      "id": 2016204,
+      "nodeId": [
+        2016202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_124.T_ClueBoard_ClueIcon_Region_124'",
+      "cardNameId": 1750325004,
+      "detailDescId": 1750425004,
+      "scenarioId": 55847,
+      "showReminder": true
+    },
+    "2016205": {
+      "id": 2016205,
+      "nodeId": [
+        2016205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_130.T_ClueBoard_ClueIcon_Region_130'",
+      "cardNameId": 1750325005,
+      "detailDescId": 1750425005,
+      "scenarioId": 55848,
+      "showReminder": true
+    },
+    "2016206": {
+      "id": 2016206,
+      "nodeId": [
+        2016205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_128.T_ClueBoard_ClueIcon_Region_128'",
+      "cardNameId": 1750325006,
+      "detailDescId": 1750425006,
+      "scenarioId": 55853,
+      "showReminder": true
+    },
+    "2017201": {
+      "id": 2017201,
+      "nodeId": [
+        2017201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_119.T_ClueBoard_ClueIcon_Region_119'",
+      "cardNameId": 1750326001,
+      "detailDescId": 1750426001,
+      "scenarioId": 55795,
+      "showReminder": true
+    },
+    "2017202": {
+      "id": 2017202,
+      "nodeId": [
+        2017202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_118.T_ClueBoard_ClueIcon_Region_118'",
+      "cardNameId": 1750326002,
+      "detailDescId": 1750426002,
+      "scenarioId": 55794,
+      "showReminder": true
+    },
+    "2017203": {
+      "id": 2017203,
+      "nodeId": [
+        2017203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_121.T_ClueBoard_ClueIcon_Region_121'",
+      "cardNameId": 1750326003,
+      "detailDescId": 1750426003,
+      "scenarioId": 55798,
+      "showReminder": true
+    },
+    "2017204": {
+      "id": 2017204,
+      "nodeId": [
+        2017204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_120.T_ClueBoard_ClueIcon_Region_120'",
+      "cardNameId": 1750326004,
+      "detailDescId": 1750426004,
+      "scenarioId": 55805,
+      "showReminder": true
+    },
+    "2017205": {
+      "id": 2017205,
+      "nodeId": [
+        2017204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_117.T_ClueBoard_ClueIcon_Region_117'",
+      "cardNameId": 1750326005,
+      "detailDescId": 1750426005,
+      "scenarioId": 55797,
+      "showReminder": true
+    },
+    "2017206": {
+      "id": 2017206,
+      "nodeId": [
+        2017206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_115.T_ClueBoard_ClueIcon_Region_115'",
+      "cardNameId": 1750326006,
+      "detailDescId": 1750426006,
+      "scenarioId": 55807,
+      "showReminder": true
+    },
+    "2018201": {
+      "id": 2018201,
+      "nodeId": [
+        2018201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_146.T_ClueBoard_ClueIcon_Region_146'",
+      "cardNameId": 1750327001,
+      "detailDescId": 1750427001,
+      "scenarioId": 56276,
+      "showReminder": true
+    },
+    "2018202": {
+      "id": 2018202,
+      "nodeId": [
+        2018202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_143.T_ClueBoard_ClueIcon_Region_143'",
+      "cardNameId": 1750327002,
+      "detailDescId": 1750427002,
+      "scenarioId": 56277,
+      "showReminder": true
+    },
+    "2018203": {
+      "id": 2018203,
+      "nodeId": [
+        2018203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_140.T_ClueBoard_ClueIcon_Region_140'",
+      "cardNameId": 1750327003,
+      "detailDescId": 1750427003,
+      "scenarioId": 56284,
+      "showReminder": true
+    },
+    "2018204": {
+      "id": 2018204,
+      "nodeId": [
+        2018204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_142.T_ClueBoard_ClueIcon_Region_142'",
+      "cardNameId": 1750327004,
+      "detailDescId": 1750427004,
+      "scenarioId": 56274,
+      "showReminder": true
+    },
+    "2018205": {
+      "id": 2018205,
+      "nodeId": [
+        2018205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_141.T_ClueBoard_ClueIcon_Region_141'",
+      "cardNameId": 1750327005,
+      "detailDescId": 1750427005,
+      "scenarioId": 56281,
+      "showReminder": true
+    },
+    "2018206": {
+      "id": 2018206,
+      "nodeId": [
+        2018202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_139.T_ClueBoard_ClueIcon_Region_139'",
+      "cardNameId": 1750327006,
+      "detailDescId": 1750427006,
+      "scenarioId": 56279,
+      "showReminder": true
+    },
+    "3001201": {
+      "id": 3001201,
+      "nodeId": [
+        3001201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_015.T_ClueBoard_ClueIcon_Deduction_015'",
+      "cardNameId": 1750307001,
+      "detailDescId": 1750407001,
+      "scenarioId": 51413,
+      "showReminder": true
+    },
+    "3001202": {
+      "id": 3001202,
+      "nodeId": [
+        3001202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_014.T_ClueBoard_ClueIcon_Deduction_014'",
+      "cardNameId": 1750307002,
+      "detailDescId": 1750407002,
+      "scenarioId": 51324,
+      "showReminder": true
+    },
+    "3001203": {
+      "id": 3001203,
+      "nodeId": [
+        3001203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_016.T_ClueBoard_ClueIcon_Deduction_016'",
+      "cardNameId": 1750307003,
+      "detailDescId": 1750407003,
+      "scenarioId": 51325,
+      "showReminder": true
+    },
+    "3001204": {
+      "id": 3001204,
+      "nodeId": [
+        3001204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_017.T_ClueBoard_ClueIcon_Deduction_017'",
+      "cardNameId": 1750307004,
+      "detailDescId": 1750407004,
+      "scenarioId": 51359,
+      "showReminder": false
+    },
+    "3001205": {
+      "id": 3001205,
+      "nodeId": [
+        3001205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_005.T_ClueBoard_ClueIcon_Deduction_005'",
+      "cardNameId": 1750307005,
+      "detailDescId": 1750407005,
+      "scenarioId": 51360,
+      "showReminder": true
+    },
+    "3001206": {
+      "id": 3001206,
+      "nodeId": [
+        3001206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_003.T_ClueBoard_ClueIcon_Deduction_003'",
+      "cardNameId": 1750307006,
+      "detailDescId": 1750407006,
+      "scenarioId": 51370,
+      "showReminder": false
+    },
+    "3001207": {
+      "id": 3001207,
+      "nodeId": [
+        3001207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_002.T_ClueBoard_ClueIcon_Deduction_002'",
+      "cardNameId": 1750307007,
+      "detailDescId": 1750407007,
+      "scenarioId": 51369,
+      "showReminder": true
+    },
+    "3001208": {
+      "id": 3001208,
+      "nodeId": [
+        3001208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_007.T_ClueBoard_ClueIcon_Deduction_007'",
+      "cardNameId": 1750307008,
+      "detailDescId": 1750407008,
+      "scenarioId": 51389,
+      "showReminder": true
+    },
+    "3001209": {
+      "id": 3001209,
+      "nodeId": [
+        3001209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_018.T_ClueBoard_ClueIcon_Deduction_018'",
+      "cardNameId": 1750307009,
+      "detailDescId": 1750407009,
+      "scenarioId": 51378,
+      "showReminder": true
+    },
+    "3001210": {
+      "id": 3001210,
+      "nodeId": [
+        3001209
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_012.T_ClueBoard_ClueIcon_Deduction_012'",
+      "cardNameId": 1750307010,
+      "detailDescId": 1750407010,
+      "scenarioId": 51379,
+      "showReminder": false
+    },
+    "3001211": {
+      "id": 3001211,
+      "nodeId": [
+        3001211,
+        3001222
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_019.T_ClueBoard_ClueIcon_Deduction_019'",
+      "cardNameId": 1750307011,
+      "detailDescId": 1750407011,
+      "scenarioId": 51381,
+      "showReminder": false
+    },
+    "3001212": {
+      "id": 3001212,
+      "nodeId": [
+        3001212
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_020.T_ClueBoard_ClueIcon_Deduction_020'",
+      "cardNameId": 1750307012,
+      "detailDescId": 1750407012,
+      "scenarioId": 51380,
+      "showReminder": true
+    },
+    "3001213": {
+      "id": 3001213,
+      "nodeId": [
+        3001211
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_010.T_ClueBoard_ClueIcon_Deduction_010'",
+      "cardNameId": 1750307013,
+      "detailDescId": 1750407013,
+      "scenarioId": 51390,
+      "showReminder": true
+    },
+    "3001214": {
+      "id": 3001214,
+      "nodeId": [
+        3001212
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_008.T_ClueBoard_ClueIcon_Deduction_008'",
+      "cardNameId": 1750307014,
+      "detailDescId": 1750407014,
+      "scenarioId": 51382,
+      "showReminder": true
+    },
+    "3001215": {
+      "id": 3001215,
+      "nodeId": [
+        3001215
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_000.T_ClueBoard_ClueIcon_Deduction_000'",
+      "cardNameId": 1750307015,
+      "detailDescId": 1750407015,
+      "scenarioId": 51384,
+      "showReminder": true
+    },
+    "3001216": {
+      "id": 3001216,
+      "nodeId": [
+        3001216
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_006.T_ClueBoard_ClueIcon_Deduction_006'",
+      "cardNameId": 1750307016,
+      "detailDescId": 1750407016,
+      "scenarioId": 51383,
+      "showReminder": true
+    },
+    "3001217": {
+      "id": 3001217,
+      "nodeId": [
+        3001217
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_011.T_ClueBoard_ClueIcon_Deduction_011'",
+      "cardNameId": 1750307017,
+      "detailDescId": 1750407017,
+      "scenarioId": 51388,
+      "showReminder": true
+    },
+    "3001218": {
+      "id": 3001218,
+      "nodeId": [
+        3001218
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_009.T_ClueBoard_ClueIcon_Deduction_009'",
+      "cardNameId": 1750307018,
+      "detailDescId": 1750407018,
+      "scenarioId": 51385,
+      "showReminder": false
+    },
+    "3001219": {
+      "id": 3001219,
+      "nodeId": [
+        3001219
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_013.T_ClueBoard_ClueIcon_Deduction_013'",
+      "cardNameId": 1750307019,
+      "detailDescId": 1750407019,
+      "scenarioId": 51387,
+      "showReminder": true
+    },
+    "3001220": {
+      "id": 3001220,
+      "nodeId": [
+        3001218
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_004.T_ClueBoard_ClueIcon_Deduction_004'",
+      "cardNameId": 1750307020,
+      "detailDescId": 1750407020,
+      "scenarioId": 51386,
+      "showReminder": false
+    },
+    "3001221": {
+      "id": 3001221,
+      "nodeId": [
+        3001203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Deduction_001.T_ClueBoard_ClueIcon_Deduction_001'",
+      "cardNameId": 1750307021,
+      "detailDescId": 1750407021,
+      "scenarioId": 51420,
+      "showReminder": true
+    },
+    "4001201": {
+      "id": 4001201,
+      "nodeId": [
+        4001201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_000.T_ClueBoard_ClueIcon_Region_000'",
+      "cardNameId": 1750308001,
+      "detailDescId": 1750408001,
+      "showReminder": true
+    },
+    "4001202": {
+      "id": 4001202,
+      "nodeId": [
+        4001202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_001.T_ClueBoard_ClueIcon_Region_001'",
+      "cardNameId": 1750308002,
+      "detailDescId": 1750408002,
+      "errorAddbtnScenarioId": 55056,
+      "showReminder": true
+    },
+    "4001203": {
+      "id": 4001203,
+      "nodeId": [
+        4001203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_002.T_ClueBoard_ClueIcon_Region_002'",
+      "cardNameId": 1750308003,
+      "detailDescId": 1750408003,
+      "errorAddbtnScenarioId": 55057,
+      "showReminder": true
+    },
+    "4001204": {
+      "id": 4001204,
+      "nodeId": [
+        4001204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_003.T_ClueBoard_ClueIcon_Region_003'",
+      "cardNameId": 1750308004,
+      "detailDescId": 1750408004,
+      "errorAddbtnScenarioId": 55058,
+      "showReminder": true
+    },
+    "4001205": {
+      "id": 4001205,
+      "nodeId": [
+        4001205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_006.T_ClueBoard_ClueIcon_Region_006'",
+      "cardNameId": 1750308005,
+      "detailDescId": 1750408005,
+      "errorAddbtnScenarioId": 55059,
+      "showReminder": true
+    },
+    "4001206": {
+      "id": 4001206,
+      "nodeId": [
+        4001206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_005.T_ClueBoard_ClueIcon_Region_005'",
+      "cardNameId": 1750308006,
+      "detailDescId": 1750408006,
+      "showReminder": true
+    },
+    "4001207": {
+      "id": 4001207,
+      "nodeId": [
+        4001207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_004.T_ClueBoard_ClueIcon_Region_004'",
+      "cardNameId": 1750308007,
+      "detailDescId": 1750408007,
+      "showReminder": true
+    },
+    "4001208": {
+      "id": 4001208,
+      "nodeId": [
+        4001208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_007.T_ClueBoard_ClueIcon_Region_007'",
+      "cardNameId": 1750308008,
+      "detailDescId": 1750408008,
+      "showReminder": true
+    },
+    "4002201": {
+      "id": 4002201,
+      "nodeId": [
+        4002201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_012.T_ClueBoard_ClueIcon_Region_012'",
+      "cardNameId": 1750309003,
+      "detailDescId": 1750409003,
+      "errorAddbtnScenarioId": 55062,
+      "showReminder": true
+    },
+    "4002202": {
+      "id": 4002202,
+      "nodeId": [
+        4002202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_013.T_ClueBoard_ClueIcon_Region_013'",
+      "cardNameId": 1750309002,
+      "detailDescId": 1750409002,
+      "errorAddbtnScenarioId": 55061,
+      "showReminder": true
+    },
+    "4002203": {
+      "id": 4002203,
+      "nodeId": [
+        4002203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_010.T_ClueBoard_ClueIcon_Region_010'",
+      "cardNameId": 1750309001,
+      "detailDescId": 1750409001,
+      "errorAddbtnScenarioId": 55060,
+      "showReminder": true
+    },
+    "4002204": {
+      "id": 4002204,
+      "nodeId": [
+        4002204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_009.T_ClueBoard_ClueIcon_Region_009'",
+      "cardNameId": 1750309004,
+      "detailDescId": 1750409004,
+      "errorAddbtnScenarioId": 55063,
+      "showReminder": true
+    },
+    "4002205": {
+      "id": 4002205,
+      "nodeId": [
+        4002205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_011.T_ClueBoard_ClueIcon_Region_011'",
+      "cardNameId": 1750309005,
+      "detailDescId": 1750409005,
+      "errorAddbtnScenarioId": 55064,
+      "showReminder": true
+    },
+    "4002206": {
+      "id": 4002206,
+      "nodeId": [
+        4002206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_008.T_ClueBoard_ClueIcon_Region_008'",
+      "cardNameId": 1750309006,
+      "detailDescId": 1750409006,
+      "showReminder": true
+    },
+    "4002207": {
+      "id": 4002207,
+      "nodeId": [
+        4002207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_015.T_ClueBoard_ClueIcon_Region_015'",
+      "cardNameId": 1750309007,
+      "detailDescId": 1750409007,
+      "showReminder": true
+    },
+    "4002208": {
+      "id": 4002208,
+      "nodeId": [
+        4002208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_016.T_ClueBoard_ClueIcon_Region_016'",
+      "cardNameId": 1750309008,
+      "detailDescId": 1750409008,
+      "showReminder": true
+    },
+    "4003201": {
+      "id": 4003201,
+      "nodeId": [
+        4003201
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_019.T_ClueBoard_ClueIcon_Region_019'",
+      "cardNameId": 1750317001,
+      "detailDescId": 1750417001,
+      "scenarioId": 55373,
+      "showReminder": true
+    },
+    "4003202": {
+      "id": 4003202,
+      "nodeId": [
+        4003202
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_023.T_ClueBoard_ClueIcon_Region_023'",
+      "cardNameId": 1750317002,
+      "detailDescId": 1750417002,
+      "scenarioId": 55372,
+      "showReminder": true
+    },
+    "4003203": {
+      "id": 4003203,
+      "nodeId": [
+        4003203
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_022.T_ClueBoard_ClueIcon_Region_022'",
+      "cardNameId": 1750317003,
+      "detailDescId": 1750417003,
+      "scenarioId": 55374,
+      "showReminder": true
+    },
+    "4003204": {
+      "id": 4003204,
+      "nodeId": [
+        4003204
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_024.T_ClueBoard_ClueIcon_Region_024'",
+      "cardNameId": 1750317004,
+      "detailDescId": 1750417004,
+      "scenarioId": 55375,
+      "showReminder": true
+    },
+    "4003205": {
+      "id": 4003205,
+      "nodeId": [
+        4003205
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_017.T_ClueBoard_ClueIcon_Region_017'",
+      "cardNameId": 1750317005,
+      "detailDescId": 1750417005,
+      "scenarioId": 55384,
+      "showReminder": true
+    },
+    "4003206": {
+      "id": 4003206,
+      "nodeId": [
+        4003206
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_020.T_ClueBoard_ClueIcon_Region_020'",
+      "cardNameId": 1750317006,
+      "detailDescId": 1750417006,
+      "scenarioId": 55385,
+      "showReminder": true
+    },
+    "4003207": {
+      "id": 4003207,
+      "nodeId": [
+        4003207
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_018.T_ClueBoard_ClueIcon_Region_018'",
+      "cardNameId": 1750317007,
+      "detailDescId": 1750417007,
+      "scenarioId": 55386,
+      "showReminder": true
+    },
+    "4003208": {
+      "id": 4003208,
+      "nodeId": [
+        4003208
+      ],
+      "cardImagePath": "/Script/Engine.Texture2D'/Game/UI/Common/Atlas/Icon/ClueBoardNew/ClueIcon/T_ClueBoard_ClueIcon_Region_021.T_ClueBoard_ClueIcon_Region_021'",
+      "cardNameId": 1750317008,
+      "detailDescId": 1750417008,
+      "scenarioId": 55388,
+      "showReminder": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "P_AchievementGroupTable": {
+    "101": {
+      "id": 101,
+      "categoryId": 1
+    },
+    "102": {
+      "id": 102,
+      "categoryId": 1
+    },
+    "103": {
+      "id": 103,
+      "categoryId": 1
+    },
+    "104": {
+      "id": 104,
+      "categoryId": 1
+    },
+    "201": {
+      "id": 201,
+      "categoryId": 2,
+      "reward": [
+        "22240002=1"
+      ]
+    },
+    "202": {
+      "id": 202,
+      "categoryId": 2,
+      "reward": [
+        "22240003=1"
+      ]
+    },
+    "203": {
+      "id": 203,
+      "categoryId": 2
+    },
+    "204": {
+      "id": 204,
+      "categoryId": 2
+    },
+    "205": {
+      "id": 205,
+      "categoryId": 2
+    },
+    "206": {
+      "id": 206,
+      "categoryId": 2
+    },
+    "301": {
+      "id": 301,
+      "categoryId": 3
+    },
+    "302": {
+      "id": 302,
+      "categoryId": 3
+    },
+    "303": {
+      "id": 303,
+      "categoryId": 3
+    },
+    "304": {
+      "id": 304,
+      "categoryId": 3
+    },
+    "401": {
+      "id": 401,
+      "categoryId": 4,
+      "reward": [
+        "22240005=1"
+      ]
+    },
+    "402": {
+      "id": 402,
+      "categoryId": 4
+    },
+    "403": {
+      "id": 403,
+      "categoryId": 4
+    },
+    "501": {
+      "id": 501,
+      "categoryId": 5
+    },
+    "502": {
+      "id": 502,
+      "categoryId": 5
+    },
+    "503": {
+      "id": 503,
+      "categoryId": 5
+    },
+    "504": {
+      "id": 504,
+      "categoryId": 5
+    }
+  }
+}

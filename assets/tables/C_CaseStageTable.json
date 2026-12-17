@@ -1,0 +1,3908 @@
+{
+  "C_CaseStageTable": {
+    "1002101": {
+      "id": 1002101,
+      "serverStageId": 1002101,
+      "preLineIdList": [
+        5
+      ],
+      "conclusionIdList": [
+        1002301
+      ],
+      "caseBoardIsLock": false
+    },
+    "10021021": {
+      "id": 10021021,
+      "serverStageId": 1002102,
+      "preLineIdList": [
+        6
+      ],
+      "conclusionIdList": [
+        1002303
+      ],
+      "caseBoardIsLock": false
+    },
+    "10021022": {
+      "id": 10021022,
+      "serverStageId": 1002102,
+      "preLineIdList": [
+        7
+      ],
+      "conclusionIdList": [
+        1002302
+      ],
+      "caseBoardIsLock": false
+    },
+    "10021023": {
+      "id": 10021023,
+      "serverStageId": 1002102,
+      "preLineIdList": [
+        8
+      ],
+      "conclusionIdList": [
+        1002304
+      ],
+      "caseBoardIsLock": false
+    },
+    "10021031": {
+      "id": 10021031,
+      "serverStageId": 1002103,
+      "addButtonIdList": [
+        1002401
+      ],
+      "preLineIdList": [
+        1
+      ],
+      "postLineIdList": [
+        2
+      ],
+      "clueIdList": [
+        1002201
+      ],
+      "conclusionIdList": [
+        1002305
+      ],
+      "caseBoardIsLock": false
+    },
+    "10021032": {
+      "id": 10021032,
+      "serverStageId": 1002103,
+      "addButtonIdList": [
+        1002402
+      ],
+      "preLineIdList": [
+        9
+      ],
+      "postLineIdList": [
+        10
+      ],
+      "clueIdList": [
+        1002202
+      ],
+      "conclusionIdList": [
+        1002306
+      ],
+      "caseBoardIsLock": false
+    },
+    "10021033": {
+      "id": 10021033,
+      "serverStageId": 1002103,
+      "addButtonIdList": [
+        1002403
+      ],
+      "preLineIdList": [
+        19
+      ],
+      "postLineIdList": [
+        20
+      ],
+      "clueIdList": [
+        1002203
+      ],
+      "conclusionIdList": [
+        1002307
+      ],
+      "caseBoardIsLock": false
+    },
+    "1002104": {
+      "id": 1002104,
+      "serverStageId": 1002104,
+      "preLineIdList": [
+        3,
+        11,
+        21
+      ],
+      "conclusionIdList": [
+        1002308
+      ],
+      "caseBoardIsLock": false
+    },
+    "1002105": {
+      "id": 1002105,
+      "serverStageId": 1002105,
+      "addButtonIdList": [
+        1002404
+      ],
+      "preLineIdList": [
+        12
+      ],
+      "postLineIdList": [
+        13
+      ],
+      "clueIdList": [
+        1002204
+      ],
+      "conclusionIdList": [
+        1002309
+      ],
+      "scenarioId": 50522,
+      "caseBoardIsLock": false
+    },
+    "1002106": {
+      "id": 1002106,
+      "serverStageId": 1002106,
+      "addButtonIdList": [
+        1002405
+      ],
+      "preLineIdList": [
+        14,
+        15,
+        16
+      ],
+      "postLineIdList": [
+        4,
+        17,
+        18
+      ],
+      "clueIdList": [
+        1002205,
+        1002206,
+        1002207
+      ],
+      "conclusionIdList": [
+        1002310
+      ],
+      "scenarioId": 50526,
+      "stagePerformId": 1002106,
+      "caseBoardIsLock": false
+    },
+    "1003101": {
+      "id": 1003101,
+      "serverStageId": 1003101,
+      "addButtonIdList": [
+        1003401
+      ],
+      "preLineIdList": [
+        1
+      ],
+      "postLineIdList": [
+        10
+      ],
+      "clueIdList": [
+        1003201
+      ],
+      "conclusionIdList": [
+        1003301
+      ],
+      "stagePerformId": 1003101,
+      "caseBoardIsLock": false
+    },
+    "1003102": {
+      "id": 1003102,
+      "serverStageId": 1003102,
+      "addButtonIdList": [
+        1003402
+      ],
+      "preLineIdList": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "postLineIdList": [
+        7,
+        8,
+        11,
+        12,
+        21
+      ],
+      "clueIdList": [
+        1003202,
+        1003203,
+        1003204,
+        1003205,
+        1003206
+      ],
+      "conclusionIdList": [
+        1003302
+      ],
+      "scenarioId": 50584,
+      "caseBoardIsLock": false
+    },
+    "1003103": {
+      "id": 1003103,
+      "serverStageId": 1003103,
+      "addButtonIdList": [
+        1003403
+      ],
+      "preLineIdList": [
+        9
+      ],
+      "postLineIdList": [
+        13
+      ],
+      "clueIdList": [
+        1003207
+      ],
+      "conclusionIdList": [
+        1003303
+      ],
+      "scenarioId": 50585,
+      "caseBoardIsLock": false
+    },
+    "1003104": {
+      "id": 1003104,
+      "serverStageId": 1003104,
+      "addButtonIdList": [
+        1003404
+      ],
+      "preLineIdList": [
+        14,
+        15,
+        16
+      ],
+      "postLineIdList": [
+        17,
+        18,
+        19
+      ],
+      "clueIdList": [
+        1003208,
+        1003209,
+        1003210
+      ],
+      "conclusionIdList": [
+        1003304
+      ],
+      "scenarioId": 50581,
+      "stagePerformId": 1003104,
+      "caseBoardIsLock": false
+    },
+    "1003105": {
+      "id": 1003105,
+      "serverStageId": 1003105,
+      "preLineIdList": [
+        20
+      ],
+      "conclusionIdList": [
+        1003305
+      ],
+      "caseBoardIsLock": false
+    },
+    "1004101": {
+      "id": 1004101,
+      "serverStageId": 1004101,
+      "preLineIdList": [
+        1,
+        2
+      ],
+      "conclusionIdList": [
+        1004301,
+        1004302
+      ],
+      "caseBoardIsLock": false
+    },
+    "10041021": {
+      "id": 10041021,
+      "serverStageId": 1004102,
+      "addButtonIdList": [
+        1004401
+      ],
+      "preLineIdList": [
+        3,
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7,
+        12
+      ],
+      "clueIdList": [
+        1004201,
+        1004202,
+        1004203
+      ],
+      "conclusionIdList": [
+        1004303
+      ],
+      "scenarioId": 50541,
+      "caseBoardIsLock": false
+    },
+    "10041022": {
+      "id": 10041022,
+      "serverStageId": 1004102,
+      "addButtonIdList": [
+        1004402
+      ],
+      "preLineIdList": [
+        10,
+        11
+      ],
+      "postLineIdList": [
+        13,
+        14
+      ],
+      "clueIdList": [
+        1004204,
+        1004205
+      ],
+      "conclusionIdList": [
+        1004304
+      ],
+      "scenarioId": 50429,
+      "caseBoardIsLock": false
+    },
+    "1004102": {
+      "id": 1004102,
+      "serverStageId": 1004102,
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "conclusionIdList": [
+        1004305
+      ],
+      "scenarioId": 50542,
+      "stagePerformId": 1004103,
+      "caseBoardIsLock": false
+    },
+    "1005101": {
+      "id": 1005101,
+      "serverStageId": 1005101,
+      "preLineIdList": [
+        1,
+        2
+      ],
+      "conclusionIdList": [
+        1005301,
+        1005302
+      ],
+      "caseBoardIsLock": false
+    },
+    "10051021": {
+      "id": 10051021,
+      "serverStageId": 1005102,
+      "addButtonIdList": [
+        1005401
+      ],
+      "preLineIdList": [
+        3,
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7,
+        13
+      ],
+      "clueIdList": [
+        1005201,
+        1005202,
+        1005203
+      ],
+      "conclusionIdList": [
+        1005303
+      ],
+      "scenarioId": 50569,
+      "caseBoardIsLock": false
+    },
+    "10051022": {
+      "id": 10051022,
+      "serverStageId": 1005102,
+      "addButtonIdList": [
+        1005402
+      ],
+      "preLineIdList": [
+        11,
+        12
+      ],
+      "postLineIdList": [
+        14,
+        15
+      ],
+      "clueIdList": [
+        1005204,
+        1005205
+      ],
+      "conclusionIdList": [
+        1005304
+      ],
+      "scenarioId": 50570,
+      "caseBoardIsLock": false
+    },
+    "1005102": {
+      "id": 1005102,
+      "serverStageId": 1005102,
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "conclusionIdList": [
+        1005305
+      ],
+      "caseBoardIsLock": false
+    },
+    "1005103": {
+      "id": 1005103,
+      "serverStageId": 1005103,
+      "addButtonIdList": [
+        1005403
+      ],
+      "preLineIdList": [
+        10
+      ],
+      "postLineIdList": [
+        16
+      ],
+      "clueIdList": [
+        1005206
+      ],
+      "conclusionIdList": [
+        1005306
+      ],
+      "scenarioId": 50572,
+      "stagePerformId": 1005104,
+      "caseBoardIsLock": false
+    },
+    "1006101": {
+      "id": 1006101,
+      "serverStageId": 1006101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        1006301
+      ],
+      "caseBoardIsLock": false
+    },
+    "1006102": {
+      "id": 1006102,
+      "serverStageId": 1006102,
+      "preLineIdList": [
+        2,
+        3,
+        4
+      ],
+      "conclusionIdList": [
+        1006302,
+        1006303,
+        1006304
+      ],
+      "caseBoardIsLock": false
+    },
+    "1006103": {
+      "id": 1006103,
+      "serverStageId": 1006103,
+      "addButtonIdList": [
+        1006401,
+        1006402,
+        1006403
+      ],
+      "preLineIdList": [
+        6,
+        7,
+        8
+      ],
+      "postLineIdList": [
+        5,
+        9,
+        10
+      ],
+      "clueIdList": [
+        1006201,
+        1006202,
+        1006203
+      ],
+      "conclusionIdList": [
+        1006305
+      ],
+      "scenarioId": 50319,
+      "caseBoardIsLock": false
+    },
+    "10061030": {
+      "id": 10061030,
+      "serverStageId": 10061030,
+      "caseBoardIsLock": false
+    },
+    "1006104": {
+      "id": 1006104,
+      "serverStageId": 1006104,
+      "preLineIdList": [
+        11
+      ],
+      "postLineIdList": [
+        12
+      ],
+      "clueIdList": [
+        1006204
+      ],
+      "conclusionIdList": [
+        1006306
+      ],
+      "caseBoardIsLock": false
+    },
+    "1006105": {
+      "id": 1006105,
+      "serverStageId": 1006105,
+      "preLineIdList": [
+        13
+      ],
+      "postLineIdList": [
+        14
+      ],
+      "clueIdList": [
+        1006205
+      ],
+      "conclusionIdList": [
+        1006307
+      ],
+      "caseBoardIsLock": false
+    },
+    "1006106": {
+      "id": 1006106,
+      "serverStageId": 1006106,
+      "preLineIdList": [
+        15,
+        16
+      ],
+      "postLineIdList": [
+        17,
+        18
+      ],
+      "clueIdList": [
+        1006206,
+        1006207
+      ],
+      "conclusionIdList": [
+        1006308
+      ],
+      "caseBoardIsLock": false
+    },
+    "10061061": {
+      "id": 10061061,
+      "serverStageId": 1006106,
+      "preLineIdList": [
+        19
+      ],
+      "conclusionIdList": [
+        1006309
+      ],
+      "caseBoardIsLock": false
+    },
+    "1006107": {
+      "id": 1006107,
+      "serverStageId": 1006107,
+      "preLineIdList": [
+        20,
+        21,
+        22
+      ],
+      "postLineIdList": [
+        23,
+        24,
+        25
+      ],
+      "clueIdList": [
+        1006208,
+        1006209,
+        1006210
+      ],
+      "conclusionIdList": [
+        1006310
+      ],
+      "caseBoardIsLock": false
+    },
+    "10061071": {
+      "id": 10061071,
+      "serverStageId": 1006107,
+      "preLineIdList": [
+        26
+      ],
+      "conclusionIdList": [
+        1006311
+      ],
+      "caseBoardIsLock": false
+    },
+    "1006108": {
+      "id": 1006108,
+      "serverStageId": 1006108,
+      "preLineIdList": [
+        27,
+        28
+      ],
+      "postLineIdList": [
+        29,
+        30
+      ],
+      "clueIdList": [
+        1006211,
+        1006212
+      ],
+      "conclusionIdList": [
+        1006312
+      ],
+      "caseBoardIsLock": false
+    },
+    "10061081": {
+      "id": 10061081,
+      "serverStageId": 1006108,
+      "preLineIdList": [
+        31
+      ],
+      "conclusionIdList": [
+        1006313
+      ],
+      "caseBoardIsLock": false
+    },
+    "10061082": {
+      "id": 10061082,
+      "serverStageId": 1006108,
+      "preLineIdList": [
+        32
+      ],
+      "conclusionIdList": [
+        1006314
+      ],
+      "stagePerformId": 10061082,
+      "caseBoardIsLock": false
+    },
+    "2001101": {
+      "id": 2001101,
+      "serverStageId": 2001101,
+      "addButtonIdList": [
+        2001401
+      ],
+      "preLineIdList": [
+        1,
+        2
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2001201,
+        2001202
+      ],
+      "conclusionIdList": [
+        2001301
+      ],
+      "caseBoardIsLock": false
+    },
+    "2001102": {
+      "id": 2001102,
+      "serverStageId": 2001102,
+      "addButtonIdList": [
+        2001402
+      ],
+      "preLineIdList": [
+        3,
+        4,
+        5
+      ],
+      "postLineIdList": [
+        8,
+        9,
+        10
+      ],
+      "clueIdList": [
+        2001203,
+        2001204,
+        2001205
+      ],
+      "conclusionIdList": [
+        2001302
+      ],
+      "stagePerformId": 2001102,
+      "caseBoardIsLock": false
+    },
+    "2002101": {
+      "id": 2002101,
+      "serverStageId": 2002101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        2002301
+      ],
+      "caseBoardIsLock": false
+    },
+    "2002102": {
+      "id": 2002102,
+      "serverStageId": 2002102,
+      "addButtonIdList": [
+        2002401
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        2,
+        15
+      ],
+      "clueIdList": [
+        2002201,
+        2002208
+      ],
+      "conclusionIdList": [
+        2002302
+      ],
+      "scenarioId": 55141,
+      "caseBoardIsLock": false
+    },
+    "2002103": {
+      "id": 2002103,
+      "serverStageId": 2002103,
+      "addButtonIdList": [
+        2002402
+      ],
+      "preLineIdList": [
+        7
+      ],
+      "postLineIdList": [
+        8
+      ],
+      "clueIdList": [
+        2002202
+      ],
+      "conclusionIdList": [
+        2002303
+      ],
+      "caseBoardIsLock": false
+    },
+    "2002104": {
+      "id": 2002104,
+      "serverStageId": 2002104,
+      "conclusionIdList": [
+        2002304
+      ],
+      "caseBoardIsLock": false
+    },
+    "20021051": {
+      "id": 20021051,
+      "serverStageId": 20021051,
+      "addButtonIdList": [
+        20024031
+      ],
+      "preLineIdList": [
+        9,
+        10
+      ],
+      "postLineIdList": [
+        3,
+        16
+      ],
+      "clueIdList": [
+        2002207,
+        2002211
+      ],
+      "conclusionIdList": [
+        2002305
+      ],
+      "caseBoardIsLock": false
+    },
+    "200210510": {
+      "id": 200210510,
+      "serverStageId": 200210510,
+      "caseBoardIsLock": true
+    },
+    "20021052": {
+      "id": 20021052,
+      "serverStageId": 20021052,
+      "addButtonIdList": [
+        20024032
+      ],
+      "preLineIdList": [
+        9,
+        10
+      ],
+      "postLineIdList": [
+        3,
+        16
+      ],
+      "clueIdList": [
+        2002206,
+        2002209
+      ],
+      "conclusionIdList": [
+        2002306
+      ],
+      "scenarioId": 55146,
+      "caseBoardIsLock": false
+    },
+    "20021061": {
+      "id": 20021061,
+      "serverStageId": 20021061,
+      "caseBoardIsLock": false
+    },
+    "20021062": {
+      "id": 20021062,
+      "serverStageId": 20021062,
+      "addButtonIdList": [
+        2002404
+      ],
+      "preLineIdList": [
+        11,
+        12,
+        13
+      ],
+      "postLineIdList": [
+        1,
+        14,
+        17
+      ],
+      "clueIdList": [
+        2002204,
+        2002203,
+        2002205
+      ],
+      "conclusionIdList": [
+        2002307
+      ],
+      "scenarioId": 55150,
+      "caseBoardIsLock": false
+    },
+    "20021060": {
+      "id": 20021060,
+      "serverStageId": 20021060,
+      "caseBoardIsLock": true
+    },
+    "2002107": {
+      "id": 2002107,
+      "serverStageId": 2002107,
+      "stagePerformId": 2002107,
+      "caseBoardIsLock": false
+    },
+    "2003101": {
+      "id": 2003101,
+      "serverStageId": 2003101,
+      "preLineIdList": [
+        3
+      ],
+      "conclusionIdList": [
+        2003301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20031010": {
+      "id": 20031010,
+      "serverStageId": 20031010,
+      "caseBoardIsLock": false
+    },
+    "20031021": {
+      "id": 20031021,
+      "serverStageId": 20031021,
+      "addButtonIdList": [
+        20034011
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        1,
+        10
+      ],
+      "clueIdList": [
+        2003201,
+        2003202
+      ],
+      "conclusionIdList": [
+        2003302
+      ],
+      "scenarioId": 55520,
+      "caseBoardIsLock": false
+    },
+    "20031022": {
+      "id": 20031022,
+      "serverStageId": 20031022,
+      "addButtonIdList": [
+        20034012
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        1,
+        10
+      ],
+      "clueIdList": [
+        2003201,
+        2003207
+      ],
+      "conclusionIdList": [
+        2003304
+      ],
+      "scenarioId": 55517,
+      "caseBoardIsLock": false
+    },
+    "200310220": {
+      "id": 200310220,
+      "serverStageId": 200310220,
+      "caseBoardIsLock": true
+    },
+    "20031031": {
+      "id": 20031031,
+      "serverStageId": 20031031,
+      "addButtonIdList": [
+        2003402
+      ],
+      "preLineIdList": [
+        6,
+        7,
+        8
+      ],
+      "postLineIdList": [
+        2,
+        9,
+        11
+      ],
+      "clueIdList": [
+        2003206
+      ],
+      "conclusionIdList": [
+        2003303
+      ],
+      "scenarioId": 55524,
+      "caseBoardIsLock": false,
+      "errorScenarioId": [
+        "2003204=55521",
+        "2003203=55522"
+      ]
+    },
+    "200310310": {
+      "id": 200310310,
+      "serverStageId": 200310310,
+      "caseBoardIsLock": true
+    },
+    "20031032": {
+      "id": 20031032,
+      "serverStageId": 20031032,
+      "caseBoardIsLock": false
+    },
+    "2003104": {
+      "id": 2003104,
+      "serverStageId": 2003104,
+      "stagePerformId": 2003104,
+      "caseBoardIsLock": false
+    },
+    "20041011": {
+      "id": 20041011,
+      "serverStageId": 2004101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        2004301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20041012": {
+      "id": 20041012,
+      "serverStageId": 2004101,
+      "preLineIdList": [
+        5
+      ],
+      "conclusionIdList": [
+        2004302
+      ],
+      "caseBoardIsLock": false
+    },
+    "20041010": {
+      "id": 20041010,
+      "serverStageId": 20041010,
+      "caseBoardIsLock": false
+    },
+    "2004102": {
+      "id": 2004102,
+      "serverStageId": 2004102,
+      "addButtonIdList": [
+        2004401
+      ],
+      "preLineIdList": [
+        1,
+        6
+      ],
+      "postLineIdList": [
+        2,
+        7
+      ],
+      "clueIdList": [
+        2004207,
+        2004205
+      ],
+      "conclusionIdList": [
+        2004303
+      ],
+      "scenarioId": 55493,
+      "caseBoardIsLock": false
+    },
+    "2004103": {
+      "id": 2004103,
+      "serverStageId": 2004103,
+      "addButtonIdList": [
+        2004402
+      ],
+      "preLineIdList": [
+        8
+      ],
+      "postLineIdList": [
+        9
+      ],
+      "clueIdList": [
+        2004201
+      ],
+      "conclusionIdList": [
+        2004304
+      ],
+      "scenarioId": 55495,
+      "caseBoardIsLock": false
+    },
+    "20041041": {
+      "id": 20041041,
+      "serverStageId": 20041041,
+      "addButtonIdList": [
+        20044031
+      ],
+      "preLineIdList": [
+        10,
+        11
+      ],
+      "postLineIdList": [
+        3,
+        12
+      ],
+      "clueIdList": [
+        2004206,
+        2004203
+      ],
+      "conclusionIdList": [
+        2004305
+      ],
+      "scenarioId": 55501,
+      "caseBoardIsLock": false
+    },
+    "200410410": {
+      "id": 200410410,
+      "serverStageId": 200410410,
+      "caseBoardIsLock": true
+    },
+    "20041042": {
+      "id": 20041042,
+      "serverStageId": 20041042,
+      "addButtonIdList": [
+        20044032
+      ],
+      "preLineIdList": [
+        10,
+        11
+      ],
+      "postLineIdList": [
+        3,
+        12
+      ],
+      "clueIdList": [
+        2004202,
+        2004203
+      ],
+      "conclusionIdList": [
+        2004306
+      ],
+      "scenarioId": 55498,
+      "caseBoardIsLock": false
+    },
+    "200410420": {
+      "id": 200410420,
+      "serverStageId": 200410420,
+      "caseBoardIsLock": true
+    },
+    "20041051": {
+      "id": 20041051,
+      "serverStageId": 20041051,
+      "stagePerformId": 20041051,
+      "caseBoardIsLock": false
+    },
+    "20041052": {
+      "id": 20041052,
+      "serverStageId": 20041052,
+      "caseBoardIsLock": false
+    },
+    "2005101": {
+      "id": 2005101,
+      "serverStageId": 2005101,
+      "preLineIdList": [
+        9
+      ],
+      "conclusionIdList": [
+        2005301
+      ],
+      "caseBoardIsLock": false
+    },
+    "2005102": {
+      "id": 2005102,
+      "serverStageId": 2005102,
+      "addButtonIdList": [
+        2005401
+      ],
+      "preLineIdList": [
+        10,
+        11
+      ],
+      "postLineIdList": [
+        5,
+        19
+      ],
+      "clueIdList": [
+        2005211,
+        2005201
+      ],
+      "conclusionIdList": [
+        2005302
+      ],
+      "scenarioId": 55342,
+      "caseBoardIsLock": false
+    },
+    "20051031": {
+      "id": 20051031,
+      "serverStageId": 2005103,
+      "preLineIdList": [
+        12
+      ],
+      "conclusionIdList": [
+        2005303
+      ],
+      "caseBoardIsLock": false
+    },
+    "20051032": {
+      "id": 20051032,
+      "serverStageId": 2005103,
+      "preLineIdList": [
+        13
+      ],
+      "conclusionIdList": [
+        2005304
+      ],
+      "caseBoardIsLock": false
+    },
+    "20051041": {
+      "id": 20051041,
+      "serverStageId": 2005104,
+      "addButtonIdList": [
+        2005402
+      ],
+      "preLineIdList": [
+        1,
+        2,
+        20,
+        21
+      ],
+      "postLineIdList": [
+        3,
+        6
+      ],
+      "clueIdList": [
+        2005203,
+        2005204
+      ],
+      "conclusionIdList": [
+        2005305
+      ],
+      "scenarioId": 55345,
+      "caseBoardIsLock": false
+    },
+    "20051042": {
+      "id": 20051042,
+      "serverStageId": 2005104,
+      "addButtonIdList": [
+        2005403
+      ],
+      "preLineIdList": [
+        14,
+        22,
+        26
+      ],
+      "clueIdList": [
+        2005202,
+        2005205,
+        2005207
+      ],
+      "conclusionIdList": [
+        2005306
+      ],
+      "scenarioId": 55349,
+      "caseBoardIsLock": false
+    },
+    "2005105": {
+      "id": 2005105,
+      "serverStageId": 2005105,
+      "preLineIdList": [
+        4,
+        23
+      ],
+      "conclusionIdList": [
+        2005307
+      ],
+      "scenarioId": 55350,
+      "caseBoardIsLock": false
+    },
+    "2005106": {
+      "id": 2005106,
+      "serverStageId": 2005106,
+      "addButtonIdList": [
+        2005404
+      ],
+      "preLineIdList": [
+        15,
+        16
+      ],
+      "postLineIdList": [
+        7,
+        24
+      ],
+      "clueIdList": [
+        2005206,
+        2005208
+      ],
+      "conclusionIdList": [
+        2005308
+      ],
+      "scenarioId": 55353,
+      "caseBoardIsLock": false
+    },
+    "2005107": {
+      "id": 2005107,
+      "serverStageId": 2005107,
+      "addButtonIdList": [
+        2005405
+      ],
+      "preLineIdList": [
+        17,
+        18
+      ],
+      "postLineIdList": [
+        8,
+        25
+      ],
+      "clueIdList": [
+        2005210,
+        2005209
+      ],
+      "conclusionIdList": [
+        2005309
+      ],
+      "scenarioId": 55357,
+      "stagePerformId": 2005107,
+      "caseBoardIsLock": false
+    },
+    "2006101": {
+      "id": 2006101,
+      "serverStageId": 2006101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2006301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20061010": {
+      "id": 20061010,
+      "serverStageId": 20061010,
+      "caseBoardIsLock": false
+    },
+    "2006102": {
+      "id": 2006102,
+      "serverStageId": 2006102,
+      "addButtonIdList": [
+        2006401
+      ],
+      "preLineIdList": [
+        2
+      ],
+      "postLineIdList": [
+        3
+      ],
+      "clueIdList": [
+        2006204
+      ],
+      "conclusionIdList": [
+        2006302
+      ],
+      "caseBoardIsLock": false,
+      "errorScenarioId": [
+        "2006205=55324"
+      ]
+    },
+    "2006103": {
+      "id": 2006103,
+      "serverStageId": 2006103,
+      "conclusionIdList": [
+        2006303
+      ],
+      "caseBoardIsLock": false
+    },
+    "20061041": {
+      "id": 20061041,
+      "serverStageId": 20061041,
+      "addButtonIdList": [
+        20064021
+      ],
+      "preLineIdList": [
+        4
+      ],
+      "postLineIdList": [
+        5
+      ],
+      "clueIdList": [
+        2006203
+      ],
+      "conclusionIdList": [
+        2006304
+      ],
+      "caseBoardIsLock": false
+    },
+    "200610410": {
+      "id": 200610410,
+      "serverStageId": 200610410,
+      "caseBoardIsLock": true
+    },
+    "20061042": {
+      "id": 20061042,
+      "serverStageId": 20061042,
+      "addButtonIdList": [
+        20064022
+      ],
+      "preLineIdList": [
+        4
+      ],
+      "postLineIdList": [
+        5
+      ],
+      "clueIdList": [
+        2006201
+      ],
+      "conclusionIdList": [
+        2006305
+      ],
+      "caseBoardIsLock": false
+    },
+    "200610420": {
+      "id": 200610420,
+      "serverStageId": 200610420,
+      "caseBoardIsLock": true
+    },
+    "20061051": {
+      "id": 20061051,
+      "serverStageId": 20061051,
+      "stagePerformId": 20061051,
+      "caseBoardIsLock": false
+    },
+    "20061052": {
+      "id": 20061052,
+      "serverStageId": 20061052,
+      "caseBoardIsLock": false
+    },
+    "2007101": {
+      "id": 2007101,
+      "serverStageId": 2007101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2007301
+      ],
+      "caseBoardIsLock": false
+    },
+    "2007102": {
+      "id": 2007102,
+      "serverStageId": 2007102,
+      "addButtonIdList": [
+        2007401
+      ],
+      "preLineIdList": [
+        2
+      ],
+      "postLineIdList": [
+        3
+      ],
+      "clueIdList": [
+        2007201
+      ],
+      "conclusionIdList": [
+        2007302
+      ],
+      "scenarioId": 55467,
+      "caseBoardIsLock": false
+    },
+    "20071020": {
+      "id": 20071020,
+      "serverStageId": 20071020,
+      "caseBoardIsLock": false
+    },
+    "20071031": {
+      "id": 20071031,
+      "serverStageId": 20071031,
+      "addButtonIdList": [
+        20074021
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2007202,
+        2007204
+      ],
+      "conclusionIdList": [
+        2007303
+      ],
+      "scenarioId": 55473,
+      "caseBoardIsLock": false
+    },
+    "20071032": {
+      "id": 20071032,
+      "serverStageId": 20071032,
+      "addButtonIdList": [
+        20074022
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2007203,
+        2007205
+      ],
+      "conclusionIdList": [
+        2007305
+      ],
+      "scenarioId": 55470,
+      "caseBoardIsLock": false
+    },
+    "200710320": {
+      "id": 200710320,
+      "serverStageId": 200710320,
+      "caseBoardIsLock": true
+    },
+    "20071041": {
+      "id": 20071041,
+      "serverStageId": 20071041,
+      "addButtonIdList": [
+        2007403
+      ],
+      "preLineIdList": [
+        8
+      ],
+      "postLineIdList": [
+        9
+      ],
+      "clueIdList": [
+        2007206
+      ],
+      "conclusionIdList": [
+        2007304
+      ],
+      "scenarioId": 55475,
+      "caseBoardIsLock": false
+    },
+    "200710410": {
+      "id": 200710410,
+      "serverStageId": 200710410,
+      "caseBoardIsLock": true
+    },
+    "20071042": {
+      "id": 20071042,
+      "serverStageId": 20071042,
+      "caseBoardIsLock": false
+    },
+    "2007105": {
+      "id": 2007105,
+      "serverStageId": 2007105,
+      "stagePerformId": 2007105,
+      "caseBoardIsLock": false
+    },
+    "2008101": {
+      "id": 2008101,
+      "serverStageId": 2008101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2008301
+      ],
+      "caseBoardIsLock": false
+    },
+    "2008102": {
+      "id": 2008102,
+      "serverStageId": 2008102,
+      "addButtonIdList": [
+        2008401
+      ],
+      "preLineIdList": [
+        2,
+        3
+      ],
+      "postLineIdList": [
+        4,
+        14
+      ],
+      "clueIdList": [
+        2008201,
+        2008202
+      ],
+      "conclusionIdList": [
+        2008302
+      ],
+      "scenarioId": 55719,
+      "caseBoardIsLock": false
+    },
+    "2008103": {
+      "id": 2008103,
+      "serverStageId": 2008103,
+      "addButtonIdList": [
+        2008402
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        7,
+        15
+      ],
+      "clueIdList": [
+        2008203,
+        2008204
+      ],
+      "conclusionIdList": [
+        2008303
+      ],
+      "scenarioId": 55722,
+      "caseBoardIsLock": false
+    },
+    "2008104": {
+      "id": 2008104,
+      "serverStageId": 2008104,
+      "conclusionIdList": [
+        2008304
+      ],
+      "caseBoardIsLock": false
+    },
+    "20081051": {
+      "id": 20081051,
+      "serverStageId": 20081051,
+      "addButtonIdList": [
+        20084031
+      ],
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "postLineIdList": [
+        10,
+        16
+      ],
+      "clueIdList": [
+        2008205,
+        2008207
+      ],
+      "conclusionIdList": [
+        2008306
+      ],
+      "scenarioId": 55735,
+      "caseBoardIsLock": false
+    },
+    "200810510": {
+      "id": 200810510,
+      "serverStageId": 200810510,
+      "caseBoardIsLock": true
+    },
+    "20081052": {
+      "id": 20081052,
+      "serverStageId": 20081052,
+      "addButtonIdList": [
+        20084032
+      ],
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "postLineIdList": [
+        10,
+        16
+      ],
+      "clueIdList": [
+        2008208,
+        2008206
+      ],
+      "conclusionIdList": [
+        2008305
+      ],
+      "scenarioId": 55738,
+      "caseBoardIsLock": false
+    },
+    "20081061": {
+      "id": 20081061,
+      "serverStageId": 20081061,
+      "caseBoardIsLock": false
+    },
+    "20081062": {
+      "id": 20081062,
+      "serverStageId": 20081062,
+      "addButtonIdList": [
+        2008404
+      ],
+      "preLineIdList": [
+        9,
+        11,
+        12
+      ],
+      "postLineIdList": [
+        13,
+        17
+      ],
+      "clueIdList": [
+        2008209,
+        2008207
+      ],
+      "conclusionIdList": [
+        2008307
+      ],
+      "scenarioId": 55741,
+      "caseBoardIsLock": false
+    },
+    "200810620": {
+      "id": 200810620,
+      "serverStageId": 200810620,
+      "caseBoardIsLock": true
+    },
+    "2008107": {
+      "id": 2008107,
+      "serverStageId": 2008107,
+      "stagePerformId": 2008107,
+      "caseBoardIsLock": false
+    },
+    "2009101": {
+      "id": 2009101,
+      "serverStageId": 2009101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2009301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20091010": {
+      "id": 20091010,
+      "serverStageId": 20091010,
+      "caseBoardIsLock": false
+    },
+    "20091021": {
+      "id": 20091021,
+      "serverStageId": 20091021,
+      "addButtonIdList": [
+        20094011
+      ],
+      "preLineIdList": [
+        2,
+        3
+      ],
+      "postLineIdList": [
+        4,
+        5
+      ],
+      "clueIdList": [
+        2009201,
+        2009202
+      ],
+      "conclusionIdList": [
+        2009304
+      ],
+      "scenarioId": 56036,
+      "caseBoardIsLock": false
+    },
+    "200910210": {
+      "id": 200910210,
+      "serverStageId": 200910210,
+      "caseBoardIsLock": true
+    },
+    "20091022": {
+      "id": 20091022,
+      "serverStageId": 20091022,
+      "addButtonIdList": [
+        20094012
+      ],
+      "preLineIdList": [
+        2,
+        3
+      ],
+      "postLineIdList": [
+        4,
+        5
+      ],
+      "clueIdList": [
+        2009203,
+        2009202
+      ],
+      "conclusionIdList": [
+        2009302
+      ],
+      "scenarioId": 56035,
+      "caseBoardIsLock": false
+    },
+    "20091031": {
+      "id": 20091031,
+      "serverStageId": 20091031,
+      "caseBoardIsLock": false
+    },
+    "20091032": {
+      "id": 20091032,
+      "serverStageId": 20091032,
+      "addButtonIdList": [
+        2009402
+      ],
+      "preLineIdList": [
+        6
+      ],
+      "postLineIdList": [
+        7
+      ],
+      "clueIdList": [
+        2009204
+      ],
+      "conclusionIdList": [
+        2009303
+      ],
+      "scenarioId": 56038,
+      "caseBoardIsLock": false
+    },
+    "2009104": {
+      "id": 2009104,
+      "serverStageId": 2009104,
+      "addButtonIdList": [
+        2009403
+      ],
+      "preLineIdList": [
+        8
+      ],
+      "postLineIdList": [
+        9
+      ],
+      "clueIdList": [
+        2009205
+      ],
+      "conclusionIdList": [
+        2009305
+      ],
+      "scenarioId": 56040,
+      "caseBoardIsLock": false
+    },
+    "20091040": {
+      "id": 20091040,
+      "serverStageId": 20091040,
+      "caseBoardIsLock": true
+    },
+    "2009105": {
+      "id": 2009105,
+      "serverStageId": 2009105,
+      "stagePerformId": 2009105,
+      "caseBoardIsLock": false
+    },
+    "2010101": {
+      "id": 2010101,
+      "serverStageId": 2010101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        2010301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20101010": {
+      "id": 20101010,
+      "serverStageId": 20101010,
+      "caseBoardIsLock": false
+    },
+    "2010102": {
+      "id": 2010102,
+      "serverStageId": 2010102,
+      "addButtonIdList": [
+        2010401
+      ],
+      "preLineIdList": [
+        5
+      ],
+      "postLineIdList": [
+        6
+      ],
+      "clueIdList": [
+        2010201
+      ],
+      "conclusionIdList": [
+        2010302
+      ],
+      "scenarioId": 56102,
+      "caseBoardIsLock": false
+    },
+    "20101031": {
+      "id": 20101031,
+      "serverStageId": 20101031,
+      "addButtonIdList": [
+        20104021
+      ],
+      "preLineIdList": [
+        7,
+        8
+      ],
+      "postLineIdList": [
+        1,
+        15
+      ],
+      "clueIdList": [
+        2010206,
+        2010205
+      ],
+      "conclusionIdList": [
+        2010303
+      ],
+      "scenarioId": 56107,
+      "caseBoardIsLock": false
+    },
+    "20101032": {
+      "id": 20101032,
+      "serverStageId": 20101032,
+      "addButtonIdList": [
+        20104022
+      ],
+      "preLineIdList": [
+        7,
+        8
+      ],
+      "postLineIdList": [
+        1,
+        15
+      ],
+      "clueIdList": [
+        2010209,
+        2010205
+      ],
+      "conclusionIdList": [
+        2010305
+      ],
+      "scenarioId": 56105,
+      "caseBoardIsLock": false
+    },
+    "201010320": {
+      "id": 201010320,
+      "serverStageId": 201010320,
+      "caseBoardIsLock": true
+    },
+    "20101041": {
+      "id": 20101041,
+      "serverStageId": 20101041,
+      "addButtonIdList": [
+        2010403
+      ],
+      "preLineIdList": [
+        9,
+        10
+      ],
+      "postLineIdList": [
+        2,
+        16
+      ],
+      "clueIdList": [
+        2010202,
+        2010203
+      ],
+      "conclusionIdList": [
+        2010304
+      ],
+      "scenarioId": 56110,
+      "caseBoardIsLock": false
+    },
+    "20101042": {
+      "id": 20101042,
+      "serverStageId": 20101042,
+      "caseBoardIsLock": false
+    },
+    "2010105": {
+      "id": 2010105,
+      "serverStageId": 2010105,
+      "addButtonIdList": [
+        2010404
+      ],
+      "preLineIdList": [
+        11,
+        12,
+        13
+      ],
+      "postLineIdList": [
+        3,
+        14,
+        17
+      ],
+      "clueIdList": [
+        2010204,
+        2010208,
+        2010207
+      ],
+      "conclusionIdList": [
+        2010306
+      ],
+      "scenarioId": 56114,
+      "caseBoardIsLock": false
+    },
+    "20101050": {
+      "id": 20101050,
+      "serverStageId": 20101050,
+      "caseBoardIsLock": true
+    },
+    "2010106": {
+      "id": 2010106,
+      "serverStageId": 2010106,
+      "stagePerformId": 2010106,
+      "caseBoardIsLock": false
+    },
+    "2011101": {
+      "id": 2011101,
+      "serverStageId": 2011101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        2011301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20111010": {
+      "id": 20111010,
+      "serverStageId": 20111010,
+      "caseBoardIsLock": false
+    },
+    "20111021": {
+      "id": 20111021,
+      "serverStageId": 20111021,
+      "addButtonIdList": [
+        20114011
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        1,
+        13
+      ],
+      "clueIdList": [
+        2011203,
+        2011202
+      ],
+      "conclusionIdList": [
+        2011302
+      ],
+      "scenarioId": 56301,
+      "caseBoardIsLock": false
+    },
+    "20111022": {
+      "id": 20111022,
+      "serverStageId": 20111022,
+      "addButtonIdList": [
+        20114012
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        1,
+        13
+      ],
+      "clueIdList": [
+        2011207,
+        2011204
+      ],
+      "conclusionIdList": [
+        2011304
+      ],
+      "scenarioId": 56298,
+      "caseBoardIsLock": false
+    },
+    "201110220": {
+      "id": 201110220,
+      "serverStageId": 201110220,
+      "caseBoardIsLock": true
+    },
+    "20111031": {
+      "id": 20111031,
+      "serverStageId": 20111031,
+      "addButtonIdList": [
+        2011402
+      ],
+      "preLineIdList": [
+        7,
+        8
+      ],
+      "postLineIdList": [
+        2,
+        14
+      ],
+      "clueIdList": [
+        2011208,
+        2011209
+      ],
+      "conclusionIdList": [
+        2011303
+      ],
+      "scenarioId": 56304,
+      "caseBoardIsLock": false
+    },
+    "20111032": {
+      "id": 20111032,
+      "serverStageId": 20111032,
+      "caseBoardIsLock": false
+    },
+    "2011104": {
+      "id": 2011104,
+      "serverStageId": 2011104,
+      "addButtonIdList": [
+        2011403
+      ],
+      "preLineIdList": [
+        9,
+        10,
+        11
+      ],
+      "postLineIdList": [
+        3,
+        12,
+        15
+      ],
+      "clueIdList": [
+        2011201,
+        2011205,
+        2011206
+      ],
+      "conclusionIdList": [
+        2011305
+      ],
+      "scenarioId": 56308,
+      "caseBoardIsLock": false
+    },
+    "20111040": {
+      "id": 20111040,
+      "serverStageId": 20111040,
+      "caseBoardIsLock": true
+    },
+    "2011105": {
+      "id": 2011105,
+      "serverStageId": 2011105,
+      "stagePerformId": 2011105,
+      "caseBoardIsLock": false
+    },
+    "2012101": {
+      "id": 2012101,
+      "serverStageId": 2012101,
+      "preLineIdList": [
+        3
+      ],
+      "conclusionIdList": [
+        2012301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20121010": {
+      "id": 20121010,
+      "serverStageId": 20121010,
+      "caseBoardIsLock": false
+    },
+    "20121021": {
+      "id": 20121021,
+      "serverStageId": 20121021,
+      "addButtonIdList": [
+        20124011
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        1,
+        14
+      ],
+      "clueIdList": [
+        2012204,
+        2012205
+      ],
+      "conclusionIdList": [
+        2012302
+      ],
+      "scenarioId": 56251,
+      "caseBoardIsLock": false
+    },
+    "20121022": {
+      "id": 20121022,
+      "serverStageId": 20121022,
+      "addButtonIdList": [
+        20124012
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        1,
+        14
+      ],
+      "clueIdList": [
+        2012201,
+        2012202
+      ],
+      "conclusionIdList": [
+        2012305
+      ],
+      "scenarioId": 56248,
+      "caseBoardIsLock": false
+    },
+    "201210220": {
+      "id": 201210220,
+      "serverStageId": 201210220,
+      "caseBoardIsLock": true
+    },
+    "20121031": {
+      "id": 20121031,
+      "serverStageId": 20121031,
+      "addButtonIdList": [
+        2012402
+      ],
+      "preLineIdList": [
+        6
+      ],
+      "postLineIdList": [
+        7
+      ],
+      "clueIdList": [
+        2012206
+      ],
+      "conclusionIdList": [
+        2012303
+      ],
+      "scenarioId": 56253,
+      "caseBoardIsLock": false
+    },
+    "20121032": {
+      "id": 20121032,
+      "serverStageId": 20121032,
+      "caseBoardIsLock": false
+    },
+    "2012104": {
+      "id": 2012104,
+      "serverStageId": 2012104,
+      "addButtonIdList": [
+        2012403
+      ],
+      "preLineIdList": [
+        8,
+        9,
+        10
+      ],
+      "postLineIdList": [
+        2,
+        11,
+        15
+      ],
+      "clueIdList": [
+        2012208,
+        2012207,
+        2012203
+      ],
+      "conclusionIdList": [
+        2012304
+      ],
+      "scenarioId": 56257,
+      "caseBoardIsLock": false
+    },
+    "2012105": {
+      "id": 2012105,
+      "serverStageId": 2012105,
+      "addButtonIdList": [
+        2012404
+      ],
+      "preLineIdList": [
+        12
+      ],
+      "postLineIdList": [
+        13
+      ],
+      "clueIdList": [
+        2012209
+      ],
+      "conclusionIdList": [
+        2012306
+      ],
+      "scenarioId": 56259,
+      "caseBoardIsLock": false
+    },
+    "20121050": {
+      "id": 20121050,
+      "serverStageId": 20121050,
+      "caseBoardIsLock": true
+    },
+    "2012106": {
+      "id": 2012106,
+      "serverStageId": 2012106,
+      "stagePerformId": 2012106,
+      "caseBoardIsLock": false
+    },
+    "2013101": {
+      "id": 2013101,
+      "serverStageId": 2013101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2013301
+      ],
+      "caseBoardIsLock": false
+    },
+    "2013102": {
+      "id": 2013102,
+      "serverStageId": 2013102,
+      "addButtonIdList": [
+        2013401
+      ],
+      "preLineIdList": [
+        2,
+        3
+      ],
+      "postLineIdList": [
+        4,
+        14
+      ],
+      "clueIdList": [
+        2013201,
+        2013202
+      ],
+      "conclusionIdList": [
+        2013302
+      ],
+      "scenarioId": 56071,
+      "caseBoardIsLock": false
+    },
+    "2013103": {
+      "id": 2013103,
+      "serverStageId": 2013103,
+      "addButtonIdList": [
+        2013402
+      ],
+      "preLineIdList": [
+        5
+      ],
+      "postLineIdList": [
+        6
+      ],
+      "clueIdList": [
+        2013204
+      ],
+      "conclusionIdList": [
+        2013303
+      ],
+      "scenarioId": 56073,
+      "caseBoardIsLock": false
+    },
+    "20131041": {
+      "id": 20131041,
+      "serverStageId": 20131041,
+      "addButtonIdList": [
+        20134031
+      ],
+      "preLineIdList": [
+        7,
+        8
+      ],
+      "postLineIdList": [
+        9,
+        15
+      ],
+      "clueIdList": [
+        2013205,
+        2013206
+      ],
+      "conclusionIdList": [
+        2013304
+      ],
+      "scenarioId": 56078,
+      "caseBoardIsLock": false
+    },
+    "20131042": {
+      "id": 20131042,
+      "serverStageId": 20131042,
+      "addButtonIdList": [
+        20134032
+      ],
+      "preLineIdList": [
+        7,
+        8
+      ],
+      "postLineIdList": [
+        9,
+        15
+      ],
+      "clueIdList": [
+        2013205,
+        2013203
+      ],
+      "conclusionIdList": [
+        2013306
+      ],
+      "scenarioId": 56076,
+      "caseBoardIsLock": false
+    },
+    "201310420": {
+      "id": 201310420,
+      "serverStageId": 201310420,
+      "caseBoardIsLock": true
+    },
+    "20131051": {
+      "id": 20131051,
+      "serverStageId": 20131051,
+      "addButtonIdList": [
+        2013404
+      ],
+      "preLineIdList": [
+        10
+      ],
+      "postLineIdList": [
+        11
+      ],
+      "clueIdList": [
+        2013207
+      ],
+      "conclusionIdList": [
+        2013305
+      ],
+      "scenarioId": 56080,
+      "caseBoardIsLock": false
+    },
+    "20131052": {
+      "id": 20131052,
+      "serverStageId": 20131052,
+      "caseBoardIsLock": false
+    },
+    "2013106": {
+      "id": 2013106,
+      "serverStageId": 2013106,
+      "addButtonIdList": [
+        2013405
+      ],
+      "preLineIdList": [
+        12
+      ],
+      "postLineIdList": [
+        13
+      ],
+      "clueIdList": [
+        2013203
+      ],
+      "conclusionIdList": [
+        2013307
+      ],
+      "scenarioId": 56082,
+      "caseBoardIsLock": false
+    },
+    "20131060": {
+      "id": 20131060,
+      "serverStageId": 20131060,
+      "caseBoardIsLock": true
+    },
+    "2013107": {
+      "id": 2013107,
+      "serverStageId": 2013107,
+      "stagePerformId": 2013107,
+      "caseBoardIsLock": false
+    },
+    "2014101": {
+      "id": 2014101,
+      "serverStageId": 2014101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        2014301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20141010": {
+      "id": 20141010,
+      "serverStageId": 20141010,
+      "caseBoardIsLock": false
+    },
+    "20141021": {
+      "id": 20141021,
+      "serverStageId": 20141021,
+      "addButtonIdList": [
+        20144011
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        1,
+        15
+      ],
+      "clueIdList": [
+        2014201,
+        2014202
+      ],
+      "conclusionIdList": [
+        2014302
+      ],
+      "scenarioId": 55868,
+      "caseBoardIsLock": false
+    },
+    "20141022": {
+      "id": 20141022,
+      "serverStageId": 20141022,
+      "addButtonIdList": [
+        20144012
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        1,
+        15
+      ],
+      "clueIdList": [
+        2014209,
+        2014202
+      ],
+      "conclusionIdList": [
+        2014306
+      ],
+      "scenarioId": 55882,
+      "caseBoardIsLock": false
+    },
+    "201410220": {
+      "id": 201410220,
+      "serverStageId": 201410220,
+      "caseBoardIsLock": true
+    },
+    "20141031": {
+      "id": 20141031,
+      "serverStageId": 20141031,
+      "addButtonIdList": [
+        2014402
+      ],
+      "preLineIdList": [
+        7
+      ],
+      "postLineIdList": [
+        8
+      ],
+      "clueIdList": [
+        2014203
+      ],
+      "conclusionIdList": [
+        2014303
+      ],
+      "scenarioId": 55872,
+      "caseBoardIsLock": false
+    },
+    "20141032": {
+      "id": 20141032,
+      "serverStageId": 20141032,
+      "caseBoardIsLock": false
+    },
+    "2014104": {
+      "id": 2014104,
+      "serverStageId": 2014104,
+      "addButtonIdList": [
+        2014403
+      ],
+      "preLineIdList": [
+        9,
+        10
+      ],
+      "postLineIdList": [
+        2,
+        16
+      ],
+      "clueIdList": [
+        2014204,
+        2014205
+      ],
+      "conclusionIdList": [
+        2014304
+      ],
+      "scenarioId": 55875,
+      "caseBoardIsLock": false
+    },
+    "2014105": {
+      "id": 2014105,
+      "serverStageId": 2014105,
+      "addButtonIdList": [
+        2014404
+      ],
+      "preLineIdList": [
+        11,
+        12,
+        13
+      ],
+      "postLineIdList": [
+        3,
+        14,
+        17
+      ],
+      "clueIdList": [
+        2014206,
+        2014207,
+        2014208
+      ],
+      "conclusionIdList": [
+        2014305
+      ],
+      "scenarioId": 55879,
+      "caseBoardIsLock": false
+    },
+    "20141050": {
+      "id": 20141050,
+      "serverStageId": 20141050,
+      "caseBoardIsLock": true
+    },
+    "2014106": {
+      "id": 2014106,
+      "serverStageId": 2014106,
+      "stagePerformId": 2014106,
+      "caseBoardIsLock": false
+    },
+    "2015101": {
+      "id": 2015101,
+      "serverStageId": 2015101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2015301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20151010": {
+      "id": 20151010,
+      "serverStageId": 20151010,
+      "caseBoardIsLock": false
+    },
+    "2015102": {
+      "id": 2015102,
+      "serverStageId": 2015102,
+      "addButtonIdList": [
+        2015401
+      ],
+      "preLineIdList": [
+        2,
+        3
+      ],
+      "postLineIdList": [
+        4,
+        14
+      ],
+      "clueIdList": [
+        2015201,
+        2015202
+      ],
+      "conclusionIdList": [
+        2015302
+      ],
+      "scenarioId": 55819,
+      "caseBoardIsLock": false
+    },
+    "2015103": {
+      "id": 2015103,
+      "serverStageId": 2015103,
+      "addButtonIdList": [
+        2015402
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        7,
+        15
+      ],
+      "clueIdList": [
+        2015203,
+        2015204
+      ],
+      "conclusionIdList": [
+        2015303
+      ],
+      "scenarioId": 55821,
+      "caseBoardIsLock": false
+    },
+    "20151041": {
+      "id": 20151041,
+      "serverStageId": 20151041,
+      "addButtonIdList": [
+        20154031
+      ],
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "postLineIdList": [
+        10,
+        16
+      ],
+      "clueIdList": [
+        2015205,
+        2015206
+      ],
+      "conclusionIdList": [
+        2015304
+      ],
+      "scenarioId": 55827,
+      "caseBoardIsLock": false
+    },
+    "20151042": {
+      "id": 20151042,
+      "serverStageId": 20151042,
+      "addButtonIdList": [
+        20154032
+      ],
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "postLineIdList": [
+        10,
+        16
+      ],
+      "clueIdList": [
+        2015205,
+        2015209
+      ],
+      "conclusionIdList": [
+        2015306
+      ],
+      "scenarioId": 55824,
+      "caseBoardIsLock": false
+    },
+    "201510420": {
+      "id": 201510420,
+      "serverStageId": 201510420,
+      "caseBoardIsLock": true
+    },
+    "20151051": {
+      "id": 20151051,
+      "serverStageId": 20151051,
+      "addButtonIdList": [
+        2015404
+      ],
+      "preLineIdList": [
+        11,
+        12
+      ],
+      "postLineIdList": [
+        13,
+        17
+      ],
+      "clueIdList": [
+        2015207,
+        2015208
+      ],
+      "conclusionIdList": [
+        2015305
+      ],
+      "scenarioId": 55830,
+      "caseBoardIsLock": false
+    },
+    "201510510": {
+      "id": 201510510,
+      "serverStageId": 201510510,
+      "caseBoardIsLock": true
+    },
+    "20151052": {
+      "id": 20151052,
+      "serverStageId": 20151052,
+      "caseBoardIsLock": false
+    },
+    "2015106": {
+      "id": 2015106,
+      "serverStageId": 2015106,
+      "stagePerformId": 2015106,
+      "caseBoardIsLock": false
+    },
+    "2016101": {
+      "id": 2016101,
+      "serverStageId": 2016101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2016301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20161010": {
+      "id": 20161010,
+      "serverStageId": 20161010,
+      "caseBoardIsLock": false
+    },
+    "2016102": {
+      "id": 2016102,
+      "serverStageId": 2016102,
+      "addButtonIdList": [
+        2016401
+      ],
+      "preLineIdList": [
+        2
+      ],
+      "postLineIdList": [
+        3
+      ],
+      "clueIdList": [
+        2016201
+      ],
+      "conclusionIdList": [
+        2016302
+      ],
+      "scenarioId": 55846,
+      "caseBoardIsLock": false
+    },
+    "20161031": {
+      "id": 20161031,
+      "serverStageId": 20161031,
+      "addButtonIdList": [
+        20164021
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2016204,
+        2016205
+      ],
+      "conclusionIdList": [
+        2016303
+      ],
+      "scenarioId": 55849,
+      "caseBoardIsLock": false
+    },
+    "20161032": {
+      "id": 20161032,
+      "serverStageId": 20161032,
+      "addButtonIdList": [
+        20164022
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2016202,
+        2016206
+      ],
+      "conclusionIdList": [
+        2016304
+      ],
+      "scenarioId": 55854,
+      "caseBoardIsLock": false
+    },
+    "201610320": {
+      "id": 201610320,
+      "serverStageId": 201610320,
+      "caseBoardIsLock": true
+    },
+    "20161041": {
+      "id": 20161041,
+      "serverStageId": 20161041,
+      "addButtonIdList": [
+        2016403
+      ],
+      "preLineIdList": [
+        8
+      ],
+      "postLineIdList": [
+        9
+      ],
+      "clueIdList": [
+        2016203
+      ],
+      "conclusionIdList": [
+        2016305
+      ],
+      "scenarioId": 55851,
+      "caseBoardIsLock": false
+    },
+    "201610410": {
+      "id": 201610410,
+      "serverStageId": 201610410,
+      "caseBoardIsLock": true
+    },
+    "20161042": {
+      "id": 20161042,
+      "serverStageId": 20161042,
+      "caseBoardIsLock": false
+    },
+    "2016105": {
+      "id": 2016105,
+      "serverStageId": 2016105,
+      "stagePerformId": 2016105,
+      "caseBoardIsLock": false
+    },
+    "2017101": {
+      "id": 2017101,
+      "serverStageId": 2017101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2017301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20171010": {
+      "id": 20171010,
+      "serverStageId": 20171010,
+      "caseBoardIsLock": false
+    },
+    "2017102": {
+      "id": 2017102,
+      "serverStageId": 2017102,
+      "addButtonIdList": [
+        2017401
+      ],
+      "preLineIdList": [
+        2,
+        3
+      ],
+      "postLineIdList": [
+        4,
+        10
+      ],
+      "clueIdList": [
+        2017202,
+        2017201
+      ],
+      "conclusionIdList": [
+        2017302
+      ],
+      "scenarioId": 55796,
+      "caseBoardIsLock": false
+    },
+    "20171031": {
+      "id": 20171031,
+      "serverStageId": 20171031,
+      "addButtonIdList": [
+        20174021
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        7,
+        11
+      ],
+      "clueIdList": [
+        2017205,
+        2017203
+      ],
+      "conclusionIdList": [
+        2017304
+      ],
+      "scenarioId": 55799,
+      "caseBoardIsLock": false
+    },
+    "201710310": {
+      "id": 201710310,
+      "serverStageId": 201710310,
+      "caseBoardIsLock": true
+    },
+    "20171032": {
+      "id": 20171032,
+      "serverStageId": 20171032,
+      "addButtonIdList": [
+        20174022
+      ],
+      "preLineIdList": [
+        5,
+        6
+      ],
+      "postLineIdList": [
+        7,
+        11
+      ],
+      "clueIdList": [
+        2017204,
+        2017203
+      ],
+      "conclusionIdList": [
+        2017303
+      ],
+      "scenarioId": 55806,
+      "caseBoardIsLock": false
+    },
+    "20171041": {
+      "id": 20171041,
+      "serverStageId": 20171041,
+      "caseBoardIsLock": false
+    },
+    "20171042": {
+      "id": 20171042,
+      "serverStageId": 20171042,
+      "addButtonIdList": [
+        2017403
+      ],
+      "preLineIdList": [
+        8
+      ],
+      "postLineIdList": [
+        9
+      ],
+      "clueIdList": [
+        2017206
+      ],
+      "conclusionIdList": [
+        2017305
+      ],
+      "scenarioId": 55808,
+      "caseBoardIsLock": false
+    },
+    "201710420": {
+      "id": 201710420,
+      "serverStageId": 201710420,
+      "caseBoardIsLock": true
+    },
+    "2017105": {
+      "id": 2017105,
+      "serverStageId": 2017105,
+      "stagePerformId": 2017105,
+      "caseBoardIsLock": false
+    },
+    "2018101": {
+      "id": 2018101,
+      "serverStageId": 2018101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        2018301
+      ],
+      "caseBoardIsLock": false
+    },
+    "20181010": {
+      "id": 20181010,
+      "serverStageId": 20181010,
+      "caseBoardIsLock": false
+    },
+    "2018102": {
+      "id": 2018102,
+      "serverStageId": 2018102,
+      "addButtonIdList": [
+        2018401
+      ],
+      "preLineIdList": [
+        2
+      ],
+      "postLineIdList": [
+        3
+      ],
+      "clueIdList": [
+        2018204
+      ],
+      "conclusionIdList": [
+        2018302
+      ],
+      "scenarioId": 56275,
+      "caseBoardIsLock": false
+    },
+    "20181031": {
+      "id": 20181031,
+      "serverStageId": 20181031,
+      "addButtonIdList": [
+        20184021
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2018206,
+        2018201
+      ],
+      "conclusionIdList": [
+        2018303
+      ],
+      "scenarioId": 56280,
+      "caseBoardIsLock": false
+    },
+    "20181032": {
+      "id": 20181032,
+      "serverStageId": 20181032,
+      "addButtonIdList": [
+        20184022
+      ],
+      "preLineIdList": [
+        4,
+        5
+      ],
+      "postLineIdList": [
+        6,
+        7
+      ],
+      "clueIdList": [
+        2018202,
+        2018201
+      ],
+      "conclusionIdList": [
+        2018305
+      ],
+      "scenarioId": 56278,
+      "caseBoardIsLock": false
+    },
+    "201810320": {
+      "id": 201810320,
+      "serverStageId": 201810320,
+      "caseBoardIsLock": true
+    },
+    "20181041": {
+      "id": 20181041,
+      "serverStageId": 20181041,
+      "addButtonIdList": [
+        2018403
+      ],
+      "preLineIdList": [
+        8
+      ],
+      "postLineIdList": [
+        9
+      ],
+      "clueIdList": [
+        2018205
+      ],
+      "conclusionIdList": [
+        2018304
+      ],
+      "scenarioId": 56282,
+      "caseBoardIsLock": false
+    },
+    "20181042": {
+      "id": 20181042,
+      "serverStageId": 20181042,
+      "caseBoardIsLock": false
+    },
+    "2018105": {
+      "id": 2018105,
+      "serverStageId": 2018105,
+      "addButtonIdList": [
+        2018404
+      ],
+      "preLineIdList": [
+        10
+      ],
+      "postLineIdList": [
+        11
+      ],
+      "clueIdList": [
+        2018203
+      ],
+      "conclusionIdList": [
+        2018306
+      ],
+      "scenarioId": 56285,
+      "caseBoardIsLock": false,
+      "errorScenarioId": [
+        "2018202=56283"
+      ]
+    },
+    "20181050": {
+      "id": 20181050,
+      "serverStageId": 20181050,
+      "caseBoardIsLock": true
+    },
+    "2018106": {
+      "id": 2018106,
+      "serverStageId": 2018106,
+      "stagePerformId": 2018106,
+      "caseBoardIsLock": false
+    },
+    "3001101": {
+      "id": 3001101,
+      "serverStageId": 3001101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        3001301
+      ],
+      "caseBoardIsLock": false
+    },
+    "3001102": {
+      "id": 3001102,
+      "serverStageId": 3001102,
+      "addButtonIdList": [
+        3001401
+      ],
+      "preLineIdList": [
+        1,
+        2
+      ],
+      "postLineIdList": [
+        3,
+        5
+      ],
+      "clueIdList": [
+        3001201,
+        3001202
+      ],
+      "conclusionIdList": [
+        3001302
+      ],
+      "scenarioId": 51326,
+      "caseBoardIsLock": false
+    },
+    "3001103": {
+      "id": 3001103,
+      "serverStageId": 3001103,
+      "addButtonIdList": [
+        3001402
+      ],
+      "preLineIdList": [
+        6
+      ],
+      "postLineIdList": [
+        7
+      ],
+      "clueIdList": [
+        3001203
+      ],
+      "conclusionIdList": [
+        3001303
+      ],
+      "scenarioId": 51327,
+      "caseBoardIsLock": false
+    },
+    "3001104": {
+      "id": 3001104,
+      "serverStageId": 3001104,
+      "conclusionIdList": [
+        3001304
+      ],
+      "caseBoardIsLock": false
+    },
+    "3001105": {
+      "id": 3001105,
+      "serverStageId": 3001105,
+      "addButtonIdList": [
+        3001403
+      ],
+      "preLineIdList": [
+        8,
+        9
+      ],
+      "postLineIdList": [
+        10,
+        11
+      ],
+      "clueIdList": [
+        3001204,
+        3001205
+      ],
+      "conclusionIdList": [
+        3001305
+      ],
+      "scenarioId": 51362,
+      "caseBoardIsLock": false,
+      "errorScenarioId": [
+        "3001218=51361"
+      ]
+    },
+    "3001106": {
+      "id": 3001106,
+      "serverStageId": 3001106,
+      "conclusionIdList": [
+        3001306
+      ],
+      "caseBoardIsLock": false
+    },
+    "3001107": {
+      "id": 3001107,
+      "serverStageId": 3001107,
+      "addButtonIdList": [
+        3001404
+      ],
+      "preLineIdList": [
+        12,
+        13
+      ],
+      "postLineIdList": [
+        14,
+        15
+      ],
+      "clueIdList": [
+        3001206,
+        3001207
+      ],
+      "conclusionIdList": [
+        3001307
+      ],
+      "scenarioId": 51371,
+      "caseBoardIsLock": false
+    },
+    "3001108": {
+      "id": 3001108,
+      "serverStageId": 3001108,
+      "conclusionIdList": [
+        3001308,
+        3001309
+      ],
+      "caseBoardIsLock": false
+    },
+    "30011091": {
+      "id": 30011091,
+      "serverStageId": 30011091,
+      "addButtonIdList": [
+        30014051
+      ],
+      "preLineIdList": [
+        17,
+        18
+      ],
+      "postLineIdList": [
+        19,
+        20
+      ],
+      "clueIdList": [
+        3001208,
+        3001209
+      ],
+      "conclusionIdList": [
+        3001310
+      ],
+      "scenarioId": 51391,
+      "caseBoardIsLock": false
+    },
+    "30011092": {
+      "id": 30011092,
+      "serverStageId": 30011092,
+      "addButtonIdList": [
+        30014052
+      ],
+      "preLineIdList": [
+        17,
+        18
+      ],
+      "postLineIdList": [
+        19,
+        20
+      ],
+      "clueIdList": [
+        3001208,
+        3001210
+      ],
+      "conclusionIdList": [
+        3001311
+      ],
+      "scenarioId": 51393,
+      "caseBoardIsLock": false
+    },
+    "30011101": {
+      "id": 30011101,
+      "serverStageId": 30011101,
+      "preLineIdList": [
+        21
+      ],
+      "conclusionIdList": [
+        3001312
+      ],
+      "caseBoardIsLock": false
+    },
+    "30011102": {
+      "id": 30011102,
+      "serverStageId": 30011102,
+      "preLineIdList": [
+        21
+      ],
+      "conclusionIdList": [
+        3001313
+      ],
+      "caseBoardIsLock": false
+    },
+    "30011111": {
+      "id": 30011111,
+      "serverStageId": 30011111,
+      "addButtonIdList": [
+        30014061
+      ],
+      "preLineIdList": [
+        22,
+        23
+      ],
+      "postLineIdList": [
+        26,
+        30
+      ],
+      "clueIdList": [
+        3001211,
+        3001212
+      ],
+      "conclusionIdList": [
+        3001314
+      ],
+      "scenarioId": 51392,
+      "caseBoardIsLock": false
+    },
+    "300111110": {
+      "id": 300111110,
+      "serverStageId": 300111110,
+      "caseBoardIsLock": true
+    },
+    "30011112": {
+      "id": 30011112,
+      "serverStageId": 30011112,
+      "addButtonIdList": [
+        30014062
+      ],
+      "preLineIdList": [
+        22,
+        23
+      ],
+      "postLineIdList": [
+        24,
+        25,
+        28,
+        29
+      ],
+      "clueIdList": [
+        3001213,
+        3001214
+      ],
+      "conclusionIdList": [
+        3001315,
+        3001316
+      ],
+      "scenarioId": 51394,
+      "caseBoardIsLock": false
+    },
+    "30011121": {
+      "id": 30011121,
+      "serverStageId": 30011121,
+      "caseBoardIsLock": false
+    },
+    "300111221": {
+      "id": 300111221,
+      "serverStageId": 30011122,
+      "addButtonIdList": [
+        30014081
+      ],
+      "preLineIdList": [
+        35
+      ],
+      "clueIdList": [
+        3001218
+      ],
+      "caseBoardIsLock": false
+    },
+    "300111222": {
+      "id": 300111222,
+      "serverStageId": 30011122,
+      "addButtonIdList": [
+        3001407
+      ],
+      "preLineIdList": [
+        32,
+        33,
+        34
+      ],
+      "clueIdList": [
+        3001215,
+        3001216,
+        3001217
+      ],
+      "caseBoardIsLock": false
+    },
+    "30011122": {
+      "id": 30011122,
+      "serverStageId": 30011122,
+      "preLineIdList": [
+        37,
+        39,
+        41,
+        43
+      ],
+      "conclusionIdList": [
+        3001317
+      ],
+      "caseBoardIsLock": false
+    },
+    "300111220": {
+      "id": 300111220,
+      "serverStageId": 300111220,
+      "caseBoardIsLock": true
+    },
+    "300111231": {
+      "id": 300111231,
+      "serverStageId": 30011123,
+      "addButtonIdList": [
+        30014082
+      ],
+      "preLineIdList": [
+        35
+      ],
+      "clueIdList": [
+        3001220
+      ],
+      "caseBoardIsLock": false
+    },
+    "300111232": {
+      "id": 300111232,
+      "serverStageId": 30011123,
+      "addButtonIdList": [
+        3001409
+      ],
+      "preLineIdList": [
+        16
+      ],
+      "clueIdList": [
+        3001219
+      ],
+      "unlockClueId": [
+        3001220
+      ],
+      "caseBoardIsLock": false
+    },
+    "30011123": {
+      "id": 30011123,
+      "serverStageId": 30011123,
+      "preLineIdList": [
+        36,
+        38,
+        40,
+        42,
+        44
+      ],
+      "conclusionIdList": [
+        3001318
+      ],
+      "scenarioId": 51395,
+      "caseBoardIsLock": false
+    },
+    "30011131": {
+      "id": 30011131,
+      "serverStageId": 30011131,
+      "caseBoardIsLock": false
+    },
+    "30011132": {
+      "id": 30011132,
+      "serverStageId": 30011132,
+      "addButtonIdList": [
+        3001410
+      ],
+      "preLineIdList": [
+        46
+      ],
+      "postLineIdList": [
+        47
+      ],
+      "clueIdList": [
+        3001211
+      ],
+      "conclusionIdList": [
+        3001319
+      ],
+      "caseBoardIsLock": false
+    },
+    "300111320": {
+      "id": 300111320,
+      "serverStageId": 300111320,
+      "caseBoardIsLock": true
+    },
+    "3001114": {
+      "id": 3001114,
+      "serverStageId": 3001114,
+      "stagePerformId": 3001114,
+      "caseBoardIsLock": false
+    },
+    "40011011": {
+      "id": 40011011,
+      "serverStageId": 4001101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        4001301
+      ],
+      "caseBoardIsLock": false
+    },
+    "4001101": {
+      "id": 4001101,
+      "serverStageId": 4001101,
+      "preLineIdList": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "conclusionIdList": [
+        4001302,
+        4001303,
+        4001304,
+        4001305,
+        4001306
+      ],
+      "caseBoardIsLock": false
+    },
+    "4001102": {
+      "id": 4001102,
+      "serverStageId": 4001102,
+      "addButtonIdList": [
+        4001401,
+        4001402,
+        4001403,
+        4001404,
+        4001405
+      ],
+      "preLineIdList": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "postLineIdList": [
+        7,
+        8,
+        13,
+        14,
+        15
+      ],
+      "clueIdList": [
+        4001201,
+        4001202,
+        4001203,
+        4001204,
+        4001205
+      ],
+      "conclusionIdList": [
+        4001307
+      ],
+      "caseBoardIsLock": false
+    },
+    "4001103": {
+      "id": 4001103,
+      "serverStageId": 4001103,
+      "preLineIdList": [
+        9,
+        10
+      ],
+      "conclusionIdList": [
+        4001308,
+        4001309
+      ],
+      "caseBoardIsLock": false
+    },
+    "4001104": {
+      "id": 4001104,
+      "serverStageId": 4001104,
+      "addButtonIdList": [
+        4001406,
+        4001407
+      ],
+      "preLineIdList": [
+        11,
+        12
+      ],
+      "postLineIdList": [
+        16,
+        18
+      ],
+      "clueIdList": [
+        4001206,
+        4001207
+      ],
+      "conclusionIdList": [
+        4001310
+      ],
+      "scenarioId": 51440,
+      "caseBoardIsLock": false
+    },
+    "4001105": {
+      "id": 4001105,
+      "serverStageId": 4001105,
+      "addButtonIdList": [
+        4001408
+      ],
+      "preLineIdList": [
+        17
+      ],
+      "postLineIdList": [
+        19
+      ],
+      "clueIdList": [
+        4001208
+      ],
+      "conclusionIdList": [
+        4001311
+      ],
+      "stagePerformId": 4001105,
+      "caseBoardIsLock": false
+    },
+    "40021011": {
+      "id": 40021011,
+      "serverStageId": 4002101,
+      "preLineIdList": [
+        1
+      ],
+      "conclusionIdList": [
+        4002301
+      ],
+      "caseBoardIsLock": false
+    },
+    "4002101": {
+      "id": 4002101,
+      "serverStageId": 4002101,
+      "preLineIdList": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "conclusionIdList": [
+        4002302,
+        4002303,
+        4002304,
+        4002305,
+        4002306
+      ],
+      "caseBoardIsLock": false
+    },
+    "4002102": {
+      "id": 4002102,
+      "serverStageId": 4002102,
+      "addButtonIdList": [
+        4002401,
+        4002402,
+        4002403,
+        4002404,
+        4002405
+      ],
+      "preLineIdList": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "postLineIdList": [
+        7,
+        8,
+        11,
+        12,
+        13
+      ],
+      "clueIdList": [
+        4002201,
+        4002202,
+        4002203,
+        4002204,
+        4002205
+      ],
+      "conclusionIdList": [
+        4002307
+      ],
+      "scenarioId": 51849,
+      "caseBoardIsLock": false
+    },
+    "4002103": {
+      "id": 4002103,
+      "serverStageId": 4002103,
+      "addButtonIdList": [
+        4002406
+      ],
+      "preLineIdList": [
+        9,
+        10
+      ],
+      "postLineIdList": [
+        14,
+        16
+      ],
+      "clueIdList": [
+        4002206,
+        4002207
+      ],
+      "conclusionIdList": [
+        4002308
+      ],
+      "scenarioId": 51853,
+      "caseBoardIsLock": false
+    },
+    "4002104": {
+      "id": 4002104,
+      "serverStageId": 4002104,
+      "addButtonIdList": [
+        4002407
+      ],
+      "preLineIdList": [
+        15
+      ],
+      "postLineIdList": [
+        17
+      ],
+      "clueIdList": [
+        4002208
+      ],
+      "conclusionIdList": [
+        4002309
+      ],
+      "stagePerformId": 4002104,
+      "caseBoardIsLock": false
+    },
+    "4003101": {
+      "id": 4003101,
+      "serverStageId": 4003101,
+      "preLineIdList": [
+        4
+      ],
+      "conclusionIdList": [
+        4003301
+      ],
+      "caseBoardIsLock": false
+    },
+    "4003102": {
+      "id": 4003102,
+      "serverStageId": 4003102,
+      "addButtonIdList": [
+        4003401
+      ],
+      "preLineIdList": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "postLineIdList": [
+        1,
+        9,
+        17,
+        18
+      ],
+      "clueIdList": [
+        4003201,
+        4003202,
+        4003203,
+        4003204
+      ],
+      "conclusionIdList": [
+        4003302
+      ],
+      "scenarioId": 55376,
+      "caseBoardIsLock": false
+    },
+    "40031031": {
+      "id": 40031031,
+      "serverStageId": 4003103,
+      "preLineIdList": [
+        10
+      ],
+      "conclusionIdList": [
+        4003303
+      ],
+      "scenarioId": 55377,
+      "caseBoardIsLock": false
+    },
+    "40031032": {
+      "id": 40031032,
+      "serverStageId": 4003103,
+      "preLineIdList": [
+        11
+      ],
+      "conclusionIdList": [
+        4003304
+      ],
+      "caseBoardIsLock": false
+    },
+    "40031033": {
+      "id": 40031033,
+      "serverStageId": 4003103,
+      "preLineIdList": [
+        12
+      ],
+      "conclusionIdList": [
+        4003305
+      ],
+      "caseBoardIsLock": false
+    },
+    "4003104": {
+      "id": 4003104,
+      "serverStageId": 4003104,
+      "addButtonIdList": [
+        4003402
+      ],
+      "preLineIdList": [
+        2,
+        13,
+        19
+      ],
+      "postLineIdList": [
+        3,
+        14,
+        20
+      ],
+      "clueIdList": [
+        4003205,
+        4003206,
+        4003207
+      ],
+      "conclusionIdList": [
+        4003306
+      ],
+      "scenarioId": 55387,
+      "caseBoardIsLock": false
+    },
+    "4003105": {
+      "id": 4003105,
+      "serverStageId": 4003105,
+      "addButtonIdList": [
+        4003403
+      ],
+      "preLineIdList": [
+        15
+      ],
+      "postLineIdList": [
+        16
+      ],
+      "clueIdList": [
+        4003208
+      ],
+      "conclusionIdList": [
+        4003307
+      ],
+      "stagePerformId": 4003105,
+      "caseBoardIsLock": false
+    }
+  }
+}

@@ -43,6 +43,7 @@ public sealed partial class MotiveAssets
     public uint Rarity(uint id) => Row(id).Rare;
     public uint Identity(uint id) => Row(id).Identity;
     public bool IsSouvenir(uint id) => Row(id).MotiveType == MotiveType.Souvenir;
+    public MotiveType Type(uint id) => Row(id).MotiveType;
     public uint MaxRefine(uint id) => _refineCaps[Row(id).RefineTemplateId];
     public uint MaxLevel(uint id) => Ladder(id)[^1].MaxLevel;
     public uint MaxBreak(uint id) => Ladder(id)[^1].BreakLevel;

@@ -5,30 +5,30 @@ namespace Lunaria.Game.Resources;
 
 public sealed partial class MotiveAssets
 {
-    private Dictionary<string, uint> _constants = [];
+    private Dictionary<MotiveConstant, uint> _constants = [];
     private Dictionary<uint, uint> _skins = [];
     private Dictionary<uint, IReadOnlyList<ItemGrant>> _decomposition = [];
     private Dictionary<uint, uint> _itemIds = [];
     public IReadOnlyList<uint> ExpItemIds { get; private set; } = [];
     public uint MaxDecomposeCount { get; private set; }
-    public uint MinLevel => _constants["LevelMin"];
-    public uint MinRefine => _constants["RefineMin"];
-    public uint MinBreak => _constants["BreakLevelMin"];
-    public uint AutoLockRare => _constants["AutoLockRare"];
-    public uint MaxCostCount => _constants["CostCountMax"];
-    public int LevelCurrency => checked((int)_constants["LevelUpCurrencyID"]);
-    public int BreakCurrency => checked((int)_constants["BreakUpCurrencyID"]);
+    public uint MinLevel => _constants[MotiveConstant.LevelMin];
+    public uint MinRefine => _constants[MotiveConstant.RefineMin];
+    public uint MinBreak => _constants[MotiveConstant.BreakLevelMin];
+    public uint AutoLockRare => _constants[MotiveConstant.AutoLockRare];
+    public uint MaxCostCount => _constants[MotiveConstant.CostCountMax];
+    public int LevelCurrency => checked((int)_constants[MotiveConstant.LevelUpCurrencyID]);
+    public int BreakCurrency => checked((int)_constants[MotiveConstant.BreakUpCurrencyID]);
 
     private void InitializeRules(GameData data)
     {
-        _constants = data.PMotiveConstConfig.Values.ToDictionary(row => row.Key,
-            row => uint.Parse(row.Value, CultureInfo.InvariantCulture));
-        ExpItemIds = Enumerable.Range(1, 4).Select(index => _constants[$"LevelUpItemID{index}"]).ToArray();
+        _constants = data.PMotiveConstConfig.Values.ToDictionary(row => row.Key, row => row.Value);
+        ExpItemIds = new[] { MotiveConstant.LevelUpItemID1, MotiveConstant.LevelUpItemID2, MotiveConstant.LevelUpItemID3, MotiveConstant.LevelUpItemID4 }
+            .Select(key => _constants[key]).ToArray();
         _skins = data.PMotiveSkinTable.Values.ToDictionary(row => row.Id, row => row.MotiveId);
         _decomposition = data.PDecomposeMotiveTable.Values.ToDictionary(row => row.Id,
             row => (IReadOnlyList<ItemGrant>)row.Items.Select(ParseGrant).ToArray());
         MaxDecomposeCount = (uint)decimal.Parse(data.PDecomposeConstTable.Values
-            .Single(row => row.Key == "MaxDecomposeCount").Value, CultureInfo.InvariantCulture);
+            .Single(row => row.Key == DecomposeConstant.MaxDecomposeCount).Value, CultureInfo.InvariantCulture);
         _itemIds = data.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.AddMotive && row.Param.Count > 0)
             .GroupBy(row => row.Param[0]).ToDictionary(group => group.Key, group => group.Min(row => row.Id));
     }
@@ -43,7 +43,7 @@ public sealed partial class MotiveAssets
         if (!_skins.TryGetValue(skin, out var owner) || owner != id)
             return (int)EnmTextCode.EnmTextMotiveSkinNotMatch;
         if (Row(id).BreakSkinId == skin)
-            return stage >= _constants["SkinRewardBreakLevel"] ? 0 : (int)EnmTextCode.EnmTextMotiveSkinBreakNotEnough;
+            return stage >= _constants[MotiveConstant.SkinRewardBreakLevel] ? 0 : (int)EnmTextCode.EnmTextMotiveSkinBreakNotEnough;
         return unlocked.Contains(skin) ? 0 : (int)EnmTextCode.EnmTextMotiveSkinNotUnlock;
     }
     public IReadOnlyList<ItemGrant>? DecomposeRewards(uint id) => _decomposition.GetValueOrDefault(Rarity(id));
@@ -51,14 +51,14 @@ public sealed partial class MotiveAssets
     public uint RecycleExp(uint id, uint level)
     {
         var baseExp = Rarity(id) switch {
-            5 => _constants["SSRExp"],
-            4 => _constants["SRExp"],
-            3 => _constants["RExp"],
+            5 => _constants[MotiveConstant.SSRExp],
+            4 => _constants[MotiveConstant.SRExp],
+            3 => _constants[MotiveConstant.RExp],
             _ => throw new ResourceException("P_MotiveTable.json", $"unsupported recycle rarity for Motive {id}")
         };
         var invested = Enumerable.Range((int)MinLevel, checked((int)(level - MinLevel)))
             .Sum(at => (long)Cost(id, (uint)at).MaxExp);
-        return checked(baseExp + (uint)(invested * _constants["ExpRecycleRate"] / BasisPoints));
+        return checked(baseExp + (uint)(invested * _constants[MotiveConstant.ExpRecycleRate] / BasisPoints));
     }
 
     public long LevelUpMoney(uint id, uint level, uint currentExp, uint addedExp, uint cap)

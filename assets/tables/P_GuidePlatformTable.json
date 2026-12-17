@@ -1,0 +1,3303 @@
+{
+  "P_GuidePlatformTable": {
+    "1001": {
+      "id": 1001,
+      "guideIdPc": 1100101,
+      "guideIdMobile": 2100101,
+      "guideIdGamepad": 1100101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "1000113"
+    },
+    "1002": {
+      "id": 1002,
+      "guideIdPc": 1100201,
+      "guideIdMobile": 2100201,
+      "guideIdGamepad": 1100201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "1100106"
+    },
+    "1003": {
+      "id": 1003,
+      "guideIdPc": 1100301,
+      "guideIdMobile": 2100301,
+      "guideIdGamepad": 1100301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "1000143"
+    },
+    "1004": {
+      "id": 1004,
+      "guideIdPc": 1100402,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "1005": {
+      "id": 1005,
+      "guideIdPc": 1100501,
+      "guideIdGamepad": 1100501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "1006": {
+      "id": 1006,
+      "guideIdPc": 1100601,
+      "guideIdMobile": 2100601,
+      "guideIdGamepad": 1100601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11001112"
+    },
+    "1007": {
+      "id": 1007,
+      "guideIdPc": 1100701,
+      "guideIdGamepad": 1100701,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11001116"
+    },
+    "1008": {
+      "id": 1008,
+      "guideIdPc": 1100801,
+      "guideIdGamepad": 1100801,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11001118"
+    },
+    "1009": {
+      "id": 1009,
+      "guideIdPc": 1100901,
+      "guideIdMobile": 2100901,
+      "guideIdGamepad": 1100901,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "1010": {
+      "id": 1010,
+      "guideIdPc": 1101001,
+      "guideIdGamepad": 1101001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11002029"
+    },
+    "1011": {
+      "id": 1011,
+      "guideIdPc": 1101101,
+      "guideIdGamepad": 1101101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "1012": {
+      "id": 1012,
+      "guideIdPc": 1101201,
+      "guideIdGamepad": 1101201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11002031"
+    },
+    "1014": {
+      "id": 1014,
+      "guideIdPc": 1101202,
+      "guideIdMobile": 2101202,
+      "guideIdGamepad": 1101202,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11002031"
+    },
+    "1015": {
+      "id": 1015,
+      "guideIdPc": 1101202,
+      "guideIdMobile": 2101202,
+      "guideIdGamepad": 1101202,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11002031"
+    },
+    "1016": {
+      "id": 1016,
+      "guideIdPc": 11070301,
+      "guideIdMobile": 2101601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_BW_EOUI_FocusBar"
+    },
+    "1013": {
+      "id": 1013,
+      "guideIdPc": 1101301,
+      "guideIdMobile": 2101301,
+      "guideIdGamepad": 1101301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 3,
+      "eventArgs1": "11002035",
+      "eventType2": 12,
+      "eventArgs2": "501003101"
+    },
+    "10001": {
+      "id": 10001,
+      "guideIdPc": 11000201,
+      "guideIdMobile": 21000101,
+      "guideIdGamepad": 31000101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 1,
+      "eventArgs1": "11001"
+    },
+    "10002": {
+      "id": 10002,
+      "guideIdPc": 11001001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 2,
+      "eventArgs1": "4"
+    },
+    "10003": {
+      "id": 10003,
+      "guideIdPc": 11001001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11001114"
+    },
+    "10004": {
+      "id": 10004,
+      "guideIdPc": 11001001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 4,
+      "eventArgs1": "11002"
+    },
+    "10005": {
+      "id": 10005,
+      "guideIdPc": 11000201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "isKeyGuide": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "1100105"
+    },
+    "10006": {
+      "id": 10006,
+      "guideIdPc": 11000201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "11000102"
+    },
+    "10007": {
+      "id": 10007,
+      "guideIdPc": 11000301,
+      "guideIdMobile": 21000101,
+      "guideIdGamepad": 31000101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "isKeyGuide": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 7,
+      "eventArgs1": "12",
+      "eventType2": 4,
+      "eventArgs2": "11003"
+    },
+    "10008": {
+      "id": 10008,
+      "guideIdPc": 11000301,
+      "guideIdMobile": 21000101,
+      "guideIdGamepad": 31000101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Character_Main",
+      "eventType2": 7,
+      "eventArgs2": "12"
+    },
+    "10009": {
+      "id": 10009,
+      "guideIdPc": 11000301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Character_Main",
+      "eventType2": 7,
+      "eventArgs2": "132",
+      "eventType3": 2,
+      "eventArgs3": "3"
+    },
+    "10010": {
+      "id": 10010,
+      "guideIdPc": 11001001,
+      "guideIdMobile": 1100801,
+      "guideIdGamepad": 1100201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 3.0,
+      "guideUnlockType": 2,
+      "eventType1": 11,
+      "eventArgs1": "10"
+    },
+    "10011": {
+      "id": 10011,
+      "guideIdPc": 11001101,
+      "guideIdGamepad": 11001401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "isKeyGuide": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 11,
+      "eventArgs1": "10"
+    },
+    "10012": {
+      "id": 10012,
+      "guideIdPc": 11001201,
+      "guideIdMobile": 11001101,
+      "guideIdGamepad": 11001101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 11,
+      "eventArgs1": "10"
+    },
+    "10013": {
+      "id": 10013,
+      "guideIdPc": 49999901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10014": {
+      "id": 10014,
+      "guideIdPc": 11001401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "isKeyGuide": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 11,
+      "eventArgs1": "10"
+    },
+    "10015": {
+      "id": 10015,
+      "guideIdPc": 11001210,
+      "isPassively": 1,
+      "isSaveLocal": 0
+    },
+    "10016": {
+      "id": 10016,
+      "guideIdPc": 11001220
+    },
+    "20001": {
+      "id": 20001,
+      "guideIdPc": 12000101,
+      "guideIdMobile": 22000101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20002": {
+      "id": 20002,
+      "guideIdPc": 12000201,
+      "guideIdMobile": 22000201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20003": {
+      "id": 20003,
+      "guideIdPc": 12000301,
+      "guideIdMobile": 22000301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20004": {
+      "id": 20004,
+      "guideIdPc": 12000401,
+      "guideIdMobile": 22000401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20005": {
+      "id": 20005,
+      "guideIdPc": 12000501,
+      "guideIdMobile": 22000501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20006": {
+      "id": 20006,
+      "guideIdPc": 12000601,
+      "guideIdMobile": 22000601,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20007": {
+      "id": 20007,
+      "guideIdPc": 12000701,
+      "guideIdMobile": 22000701,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20008": {
+      "id": 20008,
+      "guideIdPc": 12000801,
+      "guideIdMobile": 22000801,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20009": {
+      "id": 20009,
+      "guideIdPc": 12000901,
+      "guideIdMobile": 22000901,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20010": {
+      "id": 20010,
+      "guideIdPc": 12001001,
+      "guideIdMobile": 22001001,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20011": {
+      "id": 20011,
+      "guideIdPc": 12001101,
+      "guideIdMobile": 22001101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20012": {
+      "id": 20012,
+      "guideIdPc": 12001201,
+      "guideIdMobile": 22001201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20013": {
+      "id": 20013,
+      "guideIdPc": 12001301,
+      "guideIdMobile": 22001301,
+      "isPassively": 0,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 10,
+      "eventArgs1": "2"
+    },
+    "20014": {
+      "id": 20014,
+      "guideIdPc": 12001401,
+      "guideIdMobile": 22001401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20015": {
+      "id": 20015,
+      "guideIdPc": 12001502,
+      "isPassively": 0,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 7,
+      "eventArgs1": "30"
+    },
+    "20016": {
+      "id": 20016,
+      "guideIdPc": 12001601,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20017": {
+      "id": 20017,
+      "guideIdPc": 12001701,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20018": {
+      "id": 20018,
+      "guideIdPc": 12001801,
+      "isPassively": 0,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 10,
+      "eventArgs1": "1"
+    },
+    "20019": {
+      "id": 20019,
+      "guideIdPc": 12001901,
+      "guideIdMobile": 22001901,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20020": {
+      "id": 20020,
+      "guideIdPc": 12002003,
+      "isPassively": 0,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_MainElementAbnormal"
+    },
+    "20021": {
+      "id": 20021,
+      "guideIdPc": 12002101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20022": {
+      "id": 20022,
+      "guideIdPc": 12002201,
+      "guideIdMobile": 22002201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20023": {
+      "id": 20023,
+      "guideIdPc": 12002301,
+      "guideIdMobile": 22002301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20024": {
+      "id": 20024,
+      "guideIdPc": 12002401,
+      "guideIdMobile": 22002401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20025": {
+      "id": 20025,
+      "guideIdPc": 12002501,
+      "guideIdMobile": 22002501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20026": {
+      "id": 20026,
+      "guideIdPc": 12002601,
+      "guideIdMobile": 22002601,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20027": {
+      "id": 20027,
+      "guideIdPc": 12002701,
+      "guideIdMobile": 22002701,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20028": {
+      "id": 20028,
+      "guideIdPc": 12002801,
+      "guideIdMobile": 22002801,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20029": {
+      "id": 20029,
+      "guideIdPc": 12002901,
+      "guideIdMobile": 22002901,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20030": {
+      "id": 20030,
+      "guideIdPc": 12003001,
+      "guideIdMobile": 22003001,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20031": {
+      "id": 20031,
+      "guideIdPc": 12003101,
+      "guideIdMobile": 22003101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20032": {
+      "id": 20032,
+      "guideIdPc": 12003201,
+      "guideIdMobile": 22003201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20033": {
+      "id": 20033,
+      "guideIdPc": 12003301,
+      "guideIdMobile": 22003301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20034": {
+      "id": 20034,
+      "guideIdPc": 12003401,
+      "guideIdMobile": 22003401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20035": {
+      "id": 20035,
+      "guideIdPc": 12003501,
+      "guideIdMobile": 22003501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20036": {
+      "id": 20036,
+      "guideIdPc": 12003601,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20037": {
+      "id": 20037,
+      "guideIdPc": 12003701,
+      "guideIdMobile": 22003701,
+      "guideIdGamepad": 12003701,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20038": {
+      "id": 20038,
+      "guideIdPc": 12003801,
+      "guideIdMobile": 22003801,
+      "guideIdGamepad": 32003801,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "20039": {
+      "id": 20039,
+      "guideIdPc": 12003901,
+      "guideIdMobile": 12003901,
+      "guideIdGamepad": 12003901,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 19,
+      "eventArgs1": "0.8#0#1#2#3#4#5#6"
+    },
+    "20040": {
+      "id": 20040,
+      "guideIdPc": 12004001,
+      "guideIdMobile": 22004001,
+      "guideIdGamepad": 12004001,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210101": {
+      "id": 210101,
+      "guideIdPc": 121010101,
+      "guideIdMobile": 221010101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210102": {
+      "id": 210102,
+      "guideIdPc": 121010201,
+      "guideIdMobile": 221010201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210103": {
+      "id": 210103,
+      "guideIdPc": 121010301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210104": {
+      "id": 210104,
+      "guideIdPc": 121010401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210105": {
+      "id": 210105,
+      "guideIdPc": 121010501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210201": {
+      "id": 210201,
+      "guideIdPc": 121020101,
+      "guideIdMobile": 221020101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210202": {
+      "id": 210202,
+      "guideIdPc": 121020201,
+      "guideIdMobile": 221020201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210203": {
+      "id": 210203,
+      "guideIdPc": 121020301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210204": {
+      "id": 210204,
+      "guideIdPc": 121020401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210301": {
+      "id": 210301,
+      "guideIdPc": 121030101,
+      "guideIdMobile": 221030101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210302": {
+      "id": 210302,
+      "guideIdPc": 121030201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210303": {
+      "id": 210303,
+      "guideIdPc": 121030301,
+      "guideIdMobile": 221030301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210304": {
+      "id": 210304,
+      "guideIdPc": 121030401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210305": {
+      "id": 210305,
+      "guideIdPc": 121030501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210401": {
+      "id": 210401,
+      "guideIdPc": 121040101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210402": {
+      "id": 210402,
+      "guideIdPc": 121040201,
+      "guideIdMobile": 221040201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210403": {
+      "id": 210403,
+      "guideIdPc": 121040301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210501": {
+      "id": 210501,
+      "guideIdPc": 121050101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210502": {
+      "id": 210502,
+      "guideIdPc": 121050201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210503": {
+      "id": 210503,
+      "guideIdPc": 121050301,
+      "guideIdMobile": 221050301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210504": {
+      "id": 210504,
+      "guideIdPc": 121050401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210601": {
+      "id": 210601,
+      "guideIdPc": 121060101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210602": {
+      "id": 210602,
+      "guideIdPc": 121060201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210603": {
+      "id": 210603,
+      "guideIdPc": 121060301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210701": {
+      "id": 210701,
+      "guideIdPc": 121070101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210702": {
+      "id": 210702,
+      "guideIdPc": 121070201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210703": {
+      "id": 210703,
+      "guideIdPc": 121070301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210704": {
+      "id": 210704,
+      "guideIdPc": 121070401,
+      "guideIdMobile": 221070401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210705": {
+      "id": 210705,
+      "guideIdPc": 121070501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210706": {
+      "id": 210706,
+      "guideIdPc": 121070601,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210707": {
+      "id": 210707,
+      "guideIdPc": 121070701,
+      "guideIdMobile": 221070701,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210708": {
+      "id": 210708,
+      "guideIdPc": 121070801,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210709": {
+      "id": 210709,
+      "guideIdPc": 121070901,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210710": {
+      "id": 210710,
+      "guideIdPc": 121071001,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210711": {
+      "id": 210711,
+      "guideIdPc": 121071101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210801": {
+      "id": 210801,
+      "guideIdPc": 121080101,
+      "guideIdMobile": 221080101,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210802": {
+      "id": 210802,
+      "guideIdPc": 121080201,
+      "guideIdMobile": 121080201,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210803": {
+      "id": 210803,
+      "guideIdPc": 121080301,
+      "guideIdMobile": 121080301,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210804": {
+      "id": 210804,
+      "guideIdPc": 121080401,
+      "guideIdMobile": 121080401,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210805": {
+      "id": 210805,
+      "guideIdPc": 121080501,
+      "guideIdMobile": 121080501,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "210806": {
+      "id": 210806,
+      "guideIdPc": 121080601,
+      "guideIdMobile": 121080601,
+      "isPassively": 1,
+      "isSaveLocal": 1,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10101": {
+      "id": 10101,
+      "guideIdPc": 11010101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "1100111"
+    },
+    "10102": {
+      "id": 10102,
+      "guideIdPc": 11010201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "1100302"
+    },
+    "10103": {
+      "id": 10103,
+      "guideIdPc": 11010301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 7,
+      "eventArgs1": "12",
+      "eventType2": 9,
+      "eventArgs2": "UMG_ObtainRareItem_Popup_New"
+    },
+    "10104": {
+      "id": 10104,
+      "guideIdPc": 11010400,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 7,
+      "eventArgs1": "133"
+    },
+    "10105": {
+      "id": 10105,
+      "guideIdPc": 11010501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 3.0,
+      "guideUnlockType": 2
+    },
+    "10106": {
+      "id": 10106,
+      "guideIdPc": 11010601,
+      "guideIdGamepad": 31000101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_BigWorld_ProactiveTimeManagement",
+      "eventType2": 5,
+      "eventArgs2": "11009001"
+    },
+    "10107": {
+      "id": 10107,
+      "guideIdPc": 21000101,
+      "guideIdMobile": 21010701,
+      "guideIdGamepad": 31000101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_SafeDepositBox_Main"
+    },
+    "10108": {
+      "id": 10108,
+      "guideIdPc": 21000101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Lockpick_Main"
+    },
+    "10201": {
+      "id": 10201,
+      "guideIdPc": 11020101,
+      "guideIdMobile": 21020101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 7,
+      "eventArgs1": "13",
+      "eventType2": 16,
+      "eventArgs2": "UMG_System_Unlock_Popup"
+    },
+    "10202": {
+      "id": 10202,
+      "guideIdPc": 11020201,
+      "guideIdGamepad": 31020201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_CharacterTalent"
+    },
+    "10203": {
+      "id": 10203,
+      "guideIdPc": 11020301,
+      "guideIdMobile": 21020301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11002016"
+    },
+    "10204": {
+      "id": 10204,
+      "guideIdPc": 11020401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 3.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11002026"
+    },
+    "10205": {
+      "id": 10205,
+      "guideIdPc": 11020501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_CharacterMotive_SpecialTraining"
+    },
+    "10206": {
+      "id": 10206,
+      "guideIdPc": 11020601,
+      "guideIdMobile": 21020601,
+      "guideIdGamepad": 31020601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 7,
+      "eventArgs1": "249"
+    },
+    "10207": {
+      "id": 10207,
+      "guideIdPc": 11020701,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_CharacterEquipment_Enchant",
+      "eventType2": 7,
+      "eventArgs2": "249"
+    },
+    "10208": {
+      "id": 10208,
+      "guideIdPc": 11020801,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_CharacterEquipment_Assembly",
+      "eventType2": 7,
+      "eventArgs2": "249"
+    },
+    "10209": {
+      "id": 10209,
+      "guideIdPc": 11020901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0
+    },
+    "10210": {
+      "id": 10210,
+      "guideIdPc": 11021001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0
+    },
+    "10211": {
+      "id": 10211,
+      "guideIdPc": 11021101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_CharacterEquipment_AcquireEntry",
+      "eventType2": 7,
+      "eventArgs2": "249"
+    },
+    "11201": {
+      "id": 11201,
+      "guideIdPc": 11120100,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11002054"
+    },
+    "11202": {
+      "id": 11202,
+      "guideIdPc": 11120201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "501004101"
+    },
+    "10301": {
+      "id": 10301,
+      "guideIdPc": 11030101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "30309101"
+    },
+    "10401": {
+      "id": 10401,
+      "guideIdPc": 11040101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "604001101"
+    },
+    "10501": {
+      "id": 10501,
+      "guideIdPc": 11050101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11002042"
+    },
+    "10502": {
+      "id": 10502,
+      "guideIdPc": 11050201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "1100371"
+    },
+    "10503": {
+      "id": 10503,
+      "guideIdPc": 11050301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11004018"
+    },
+    "10504": {
+      "id": 10504,
+      "guideIdPc": 11050401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11004051"
+    },
+    "10505": {
+      "id": 10505,
+      "guideIdPc": 11050501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "11025002"
+    },
+    "10506": {
+      "id": 10506,
+      "guideIdPc": 11050601,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "80901007"
+    },
+    "10507": {
+      "id": 10507,
+      "guideIdPc": 11050701,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "80301010"
+    },
+    "10601": {
+      "id": 10601,
+      "guideIdPc": 11060101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 15,
+      "eventArgs1": "172;DecomposeType=3"
+    },
+    "10602": {
+      "id": 10602,
+      "guideIdPc": 110602,
+      "guideIdMobile": 210602,
+      "guideIdGamepad": 310602,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 2.0,
+      "guideUnlockType": 1,
+      "eventType1": 7,
+      "eventArgs1": "42"
+    },
+    "10603": {
+      "id": 10603,
+      "guideIdPc": 110605,
+      "guideIdMobile": 210610,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 8.0,
+      "guideUnlockType": 2,
+      "eventType1": 7,
+      "eventArgs1": "166"
+    },
+    "10604": {
+      "id": 10604,
+      "guideIdPc": 110612,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 7,
+      "eventArgs1": "249",
+      "eventType2": 16,
+      "eventArgs2": "UMG_System_Unlock_Popup"
+    },
+    "10605": {
+      "id": 10605,
+      "guideIdPc": 1100901,
+      "guideIdMobile": 2100901,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "13001417",
+      "eventType2": 6,
+      "eventArgs2": "13001407"
+    },
+    "10606": {
+      "id": 10606,
+      "guideIdPc": 110601,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 1,
+      "eventArgs1": "11024",
+      "eventType2": 16,
+      "eventArgs2": "UMG_System_Unlock_Popup"
+    },
+    "10607": {
+      "id": 10607,
+      "guideIdPc": 1100901,
+      "guideIdMobile": 2100901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 3,
+      "eventArgs1": "11005004"
+    },
+    "10701": {
+      "id": 10701,
+      "guideIdPc": 11070104,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Intelligence_Center_Entrance"
+    },
+    "10702": {
+      "id": 10702,
+      "guideIdPc": 11070201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10703": {
+      "id": 10703,
+      "guideIdPc": 11070301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11003040"
+    },
+    "10801": {
+      "id": 10801,
+      "guideIdPc": 11080101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_IntelligenceCenter_LevelSelect"
+    },
+    "10802": {
+      "id": 10802,
+      "guideIdPc": 11080201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10803": {
+      "id": 10803,
+      "guideIdPc": 11080301,
+      "guideIdMobile": 21080301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Lockpick_Main"
+    },
+    "10804": {
+      "id": 10804,
+      "guideIdPc": 11080401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10805": {
+      "id": 10805,
+      "guideIdPc": 11080501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10806": {
+      "id": 10806,
+      "guideIdPc": 11080601,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10901": {
+      "id": 10901,
+      "guideIdPc": 11090101,
+      "guideIdMobile": 21090101,
+      "guideIdGamepad": 31090101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10902": {
+      "id": 10902,
+      "guideIdPc": 11090201,
+      "guideIdMobile": 11090201,
+      "guideIdGamepad": 11090201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_AffinityUI_Dialogue"
+    },
+    "10903": {
+      "id": 10903,
+      "guideIdPc": 11090301,
+      "guideIdMobile": 11090301,
+      "guideIdGamepad": 11090301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_AffinityUI_Action_Panel"
+    },
+    "10904": {
+      "id": 10904,
+      "guideIdPc": 11090401,
+      "guideIdMobile": 11090401,
+      "guideIdGamepad": 11090401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_AffinityUI_MainUI_V2"
+    },
+    "10905": {
+      "id": 10905,
+      "guideIdPc": 11090501,
+      "guideIdMobile": 11090501,
+      "guideIdGamepad": 11090501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "422001101"
+    },
+    "10908": {
+      "id": 10908,
+      "guideIdPc": 11090801,
+      "guideIdMobile": 11090801,
+      "guideIdGamepad": 11090801,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10909": {
+      "id": 10909,
+      "guideIdPc": 11090901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "10910": {
+      "id": 10910,
+      "guideIdPc": 11090109,
+      "guideIdMobile": 21090109,
+      "guideIdGamepad": 31090109,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 12,
+      "eventArgs1": "70500101",
+      "eventType2": 17,
+      "eventArgs2": "UMG_AffinityUI_SetUp_Main#Btn_Comfirm#Btn_ClickArea"
+    },
+    "11001": {
+      "id": 11001,
+      "guideIdPc": 11100101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_AbyssEntranceUI_Entrance_New"
+    },
+    "11100": {
+      "id": 11100,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Balatro_DifficultySelect_Main_V2"
+    },
+    "11101": {
+      "id": 11101,
+      "guideIdPc": 11110101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Balatro_DifficultySelect_Main_V2"
+    },
+    "11102": {
+      "id": 11102,
+      "guideIdPc": 11110201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_Balatro_Run#OnBalatroGuideActiveCondition(10101,0)"
+    },
+    "11103": {
+      "id": 11103,
+      "guideIdPc": 11110300,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Balatro_ChallengeVictory"
+    },
+    "11104": {
+      "id": 11104,
+      "guideIdPc": 11110401,
+      "isPassively": 1,
+      "isSaveLocal": 0
+    },
+    "11105": {
+      "id": 11105,
+      "guideIdPc": 11110501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_Balatro_Shop#OnBalatroGuideActiveCondition(10103)"
+    },
+    "11106": {
+      "id": 11106,
+      "guideIdPc": 11110600,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_Balatro_Run#OnBalatroGuideActiveCondition(10103,0)"
+    },
+    "11107": {
+      "id": 11107,
+      "guideIdPc": 11110701,
+      "guideIdGamepad": 31110701,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_Balatro_Shop#OnBalatroGuideActiveCondition(10104)"
+    },
+    "11108": {
+      "id": 11108,
+      "guideIdPc": 11110801,
+      "isPassively": 1,
+      "isSaveLocal": 0
+    },
+    "11109": {
+      "id": 11109,
+      "guideIdPc": 11110901,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Balatro_BattlePass"
+    },
+    "11110": {
+      "id": 11110,
+      "guideIdPc": 11111001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_Balatro_Run#OnBalatroGuideActiveCondition(10501,0)"
+    },
+    "11111": {
+      "id": 11111,
+      "guideIdPc": 11111101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_Balatro_Run#OnBalatroGuideActiveCondition(10201,0)"
+    },
+    "11301": {
+      "id": 11301,
+      "guideIdPc": 11130101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "11302": {
+      "id": 11302,
+      "guideIdPc": 11130201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11303": {
+      "id": 11303,
+      "guideIdPc": 11130301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "407001006"
+    },
+    "11304": {
+      "id": 11304,
+      "guideIdPc": 11130401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_WPRR_Gem"
+    },
+    "11305": {
+      "id": 11305,
+      "guideIdPc": 11130501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 2.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "11130404"
+    },
+    "11306": {
+      "id": 11306,
+      "guideIdPc": 11130601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_WPRR_Gem",
+      "eventType2": 14,
+      "eventArgs2": "2060103001"
+    },
+    "11307": {
+      "id": 11307,
+      "guideIdPc": 11130701,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "11131101"
+    },
+    "11308": {
+      "id": 11308,
+      "guideIdPc": 11130801,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_WPRR_Bless_V2"
+    },
+    "11309": {
+      "id": 11309,
+      "guideIdPc": 11130901,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "407001007"
+    },
+    "11310": {
+      "id": 11310,
+      "guideIdPc": 11131001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "407001008"
+    },
+    "11311": {
+      "id": 11311,
+      "guideIdPc": 11131101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 2.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "11130604"
+    },
+    "11312": {
+      "id": 11312,
+      "guideIdPc": 11131201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "407001009"
+    },
+    "11313": {
+      "id": 11313,
+      "guideIdPc": 11131301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 3.0,
+      "guideUnlockType": 2,
+      "eventType1": 14,
+      "eventArgs1": "232008001"
+    },
+    "11314": {
+      "id": 11314,
+      "guideIdPc": 11131401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 2.0,
+      "guideUnlockType": 3,
+      "eventType1": 12,
+      "eventArgs1": "407001016",
+      "eventType2": 16,
+      "eventArgs2": "UMG_WantedPoster_Background"
+    },
+    "11315": {
+      "id": 11315,
+      "guideIdPc": 11131501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 3.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "407001015"
+    },
+    "11316": {
+      "id": 11316,
+      "guideIdPc": 11131601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "11130501"
+    },
+    "11317": {
+      "id": 11317,
+      "guideIdPc": 11131701,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_TalentTree_Main"
+    },
+    "11318": {
+      "id": 11318,
+      "guideIdPc": 11131801,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_BattlePass_Main"
+    },
+    "11319": {
+      "id": 11319,
+      "guideIdPc": 11131901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "11320": {
+      "id": 11320,
+      "guideIdPc": 11132001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_GemEvolution"
+    },
+    "11321": {
+      "id": 11321,
+      "guideIdPc": 11132101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_GemMerge"
+    },
+    "11323": {
+      "id": 11323,
+      "guideIdPc": 11132301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WP_WPRR_Gem",
+      "eventType2": 14,
+      "eventArgs2": "232008045"
+    },
+    "11324": {
+      "id": 11324,
+      "guideIdPc": 1132401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_ChoiceReward_Popup"
+    },
+    "11325": {
+      "id": 11325,
+      "guideIdPc": 1132501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Popup_InformationPanel",
+      "eventType2": 6,
+      "eventArgs2": "1132401",
+      "eventType3": 16,
+      "eventArgs3": "UMG_WPUI_Entrance_ChoiceReward_Popup"
+    },
+    "11401": {
+      "id": 11401,
+      "guideIdPc": 11132201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "1100140"
+    },
+    "11501": {
+      "id": 11501,
+      "guideIdPc": 11501003,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_RealtySystem_Main"
+    },
+    "11502": {
+      "id": 11502,
+      "guideIdPc": 11501004,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "30307901"
+    },
+    "11503": {
+      "id": 11503,
+      "guideIdPc": 11501005,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "30308101"
+    },
+    "11504": {
+      "id": 11504,
+      "guideActiveSequence": 11504,
+      "guideIdPc": 11504001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "425001101",
+      "eventType2": 17,
+      "eventArgs2": "UMG_RealtySystem_DetailsScreen#Slot_InteriorEstate"
+    },
+    "11505": {
+      "id": 11505,
+      "guideIdPc": 11505001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 12,
+      "eventArgs1": "425001101",
+      "eventType2": 17,
+      "eventArgs2": "UMG_RealtySystem_DetailsScreen#Slot_InteriorEstate"
+    },
+    "11506": {
+      "id": 11506,
+      "guideIdPc": 11506001,
+      "guideIdGamepad": 31506001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 9,
+      "eventArgs1": "UMG_RealtySystem_HUD_FuncEntry"
+    },
+    "11507": {
+      "id": 11507,
+      "guideActiveSequence": 11504,
+      "guideIdPc": 11507001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 12,
+      "eventArgs1": "425002101"
+    },
+    "11508": {
+      "id": 11508,
+      "guideIdPc": 11501005,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "30308101"
+    },
+    "11701": {
+      "id": 11701,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11702": {
+      "id": 11702,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11703": {
+      "id": 11703,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11704": {
+      "id": 11704,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11705": {
+      "id": 11705,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11706": {
+      "id": 11706,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "11707": {
+      "id": 11707,
+      "guideIdPc": 11130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_WPUI_Entrance_Panel"
+    },
+    "30001": {
+      "id": 30001,
+      "guideIdPc": 13000101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042004"
+    },
+    "30002": {
+      "id": 30002,
+      "guideIdPc": 13000201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042006"
+    },
+    "30003": {
+      "id": 30003,
+      "guideIdPc": 13000301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042008"
+    },
+    "30004": {
+      "id": 30004,
+      "guideIdPc": 13000401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042019"
+    },
+    "30005": {
+      "id": 30005,
+      "guideIdPc": 13000501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042016"
+    },
+    "30006": {
+      "id": 30006,
+      "guideIdPc": 13000601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042026"
+    },
+    "30007": {
+      "id": 30007,
+      "guideIdPc": 13000101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042015"
+    },
+    "30008": {
+      "id": 30008,
+      "guideIdPc": 13000101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042025"
+    },
+    "30009": {
+      "id": 30009,
+      "guideIdPc": 13000301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "31042011"
+    },
+    "30010": {
+      "id": 30010,
+      "guideIdPc": 13001001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "enableSystemFunctionType": 11,
+      "dependentGroup": [
+        "MainHUD_BigWorld"
+      ],
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "30308001"
+    },
+    "30011": {
+      "id": 30011,
+      "guideIdPc": 13001101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "30012": {
+      "id": 30012,
+      "guideIdPc": 13001201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "30013": {
+      "id": 30013,
+      "guideIdPc": 13001306,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 12,
+      "eventArgs1": "51300101"
+    },
+    "30014": {
+      "id": 30014,
+      "guideIdPc": 13001401,
+      "guideIdMobile": 13001411,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1,
+      "eventType1": 3,
+      "eventArgs1": "11009005"
+    },
+    "30015": {
+      "id": 30015,
+      "guideIdPc": 13001501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "30016": {
+      "id": 30016,
+      "guideIdPc": 13001601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "41501601"
+    },
+    "30017": {
+      "id": 30017,
+      "guideIdPc": 13001701,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "41501701"
+    },
+    "30018": {
+      "id": 30018,
+      "guideIdPc": 13001801,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_ExplorationAbility_Main"
+    },
+    "30019": {
+      "id": 30019,
+      "guideIdPc": 13001901,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_Popup_Air_Duct_UnLocK_Panel"
+    },
+    "30020": {
+      "id": 30020,
+      "guideIdPc": 13002001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "41501801"
+    },
+    "30021": {
+      "id": 30021,
+      "guideIdPc": 13002101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "41501901"
+    },
+    "30101": {
+      "id": 30101,
+      "guideIdPc": 13010101,
+      "guideIdGamepad": 33010101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_CaseBoardNew_Main"
+    },
+    "30102": {
+      "id": 30102,
+      "guideIdPc": 13010201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 1.0,
+      "guideUnlockType": 2,
+      "eventType1": 15,
+      "eventArgs1": "101;CaseType=3"
+    },
+    "30103": {
+      "id": 30103,
+      "guideIdPc": 13010301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 2.25,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "30100501"
+    },
+    "30104": {
+      "id": 30104,
+      "guideIdPc": 13010401,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "423001101"
+    },
+    "30105": {
+      "id": 30105,
+      "guideIdPc": 13010501,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 12,
+      "eventArgs1": "424001101"
+    },
+    "30106": {
+      "id": 30106,
+      "guideIdPc": 13010601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 1.0,
+      "guideUnlockType": 2,
+      "eventType1": 18,
+      "eventArgs1": "UMG_ClueBoardNew_Panel#OnGuideQuery()"
+    },
+    "40001": {
+      "id": 40001,
+      "guideIdPc": 14000101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40002": {
+      "id": 40002,
+      "guideIdPc": 14000201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40003": {
+      "id": 40003,
+      "guideIdPc": 14000301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40004": {
+      "id": 40004,
+      "guideIdPc": 14000401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40005": {
+      "id": 40005,
+      "guideIdPc": 14000501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40006": {
+      "id": 40006,
+      "guideIdPc": 14000601,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40007": {
+      "id": 40007,
+      "guideIdPc": 14000701,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40008": {
+      "id": 40008,
+      "guideIdPc": 14000801,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40009": {
+      "id": 40009,
+      "guideIdPc": 14000901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40010": {
+      "id": 40010,
+      "guideIdPc": 14001001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40011": {
+      "id": 40011,
+      "guideIdPc": 14001101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40012": {
+      "id": 40012,
+      "guideIdPc": 14001201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40013": {
+      "id": 40013,
+      "guideIdPc": 14001301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40014": {
+      "id": 40014,
+      "guideIdPc": 14001401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40015": {
+      "id": 40015,
+      "guideIdPc": 14001501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40016": {
+      "id": 40016,
+      "guideIdPc": 14001601,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 5,
+      "eventArgs1": "91004003"
+    },
+    "40017": {
+      "id": 40017,
+      "guideIdPc": 14001701,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 3,
+      "eventArgs1": "11025066"
+    },
+    "40018": {
+      "id": 40018,
+      "guideIdPc": 14001801,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40019": {
+      "id": 40019,
+      "guideIdPc": 14001901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40020": {
+      "id": 40020,
+      "guideIdPc": 14002001,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40021": {
+      "id": 40021,
+      "guideIdPc": 14002101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40022": {
+      "id": 40022,
+      "guideIdPc": 14002201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40023": {
+      "id": 40023,
+      "guideIdPc": 14002301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40024": {
+      "id": 40024,
+      "guideIdPc": 14001701,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40201": {
+      "id": 40201,
+      "guideIdPc": 14020101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 6,
+      "eventArgs1": "14020206"
+    },
+    "40202": {
+      "id": 40202,
+      "guideIdPc": 14020201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_HorseRaceUI_SelectRaceTrack_Main"
+    },
+    "11601": {
+      "id": 11601,
+      "guideIdPc": 11160101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "11602": {
+      "id": 11602,
+      "guideIdPc": 11160201,
+      "guideIdMobile": 21160201,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_UrbanMemoryUI_Submit_Main_V2"
+    },
+    "40101": {
+      "id": 40101,
+      "guideIdPc": 14010101,
+      "guideIdGamepad": 34010101,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_HuntBillboardUI_Main"
+    },
+    "40102": {
+      "id": 40102,
+      "guideIdPc": 14010201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_HuntFlowUI_DetectiveNotebookNew"
+    },
+    "40103": {
+      "id": 40103,
+      "guideIdPc": 14010301,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "40104": {
+      "id": 40104,
+      "guideIdPc": 14010403,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 1
+    },
+    "100901": {
+      "id": 100901,
+      "guideIdPc": 110090101,
+      "guideIdMobile": 210090101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100902": {
+      "id": 100902,
+      "guideIdPc": 110090201,
+      "guideIdMobile": 210090201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100903": {
+      "id": 100903,
+      "guideIdPc": 110090301,
+      "guideIdMobile": 210090301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150701": {
+      "id": 150701,
+      "guideIdPc": 115070101,
+      "guideIdMobile": 215070101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150702": {
+      "id": 150702,
+      "guideIdPc": 115070201,
+      "guideIdMobile": 215070201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150703": {
+      "id": 150703,
+      "guideIdPc": 115070301,
+      "guideIdMobile": 215070301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150704": {
+      "id": 150704,
+      "guideIdPc": 115070401,
+      "guideIdMobile": 215070401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150705": {
+      "id": 150705,
+      "guideIdPc": 115070501,
+      "guideIdMobile": 215070501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100601": {
+      "id": 100601,
+      "guideIdPc": 110060101,
+      "guideIdMobile": 210060101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100602": {
+      "id": 100602,
+      "guideIdPc": 110060201,
+      "guideIdMobile": 210060201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100101": {
+      "id": 100101,
+      "guideIdPc": 110010101,
+      "guideIdMobile": 210010101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100201": {
+      "id": 100201,
+      "guideIdPc": 110020101,
+      "guideIdMobile": 210020101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150401": {
+      "id": 150401,
+      "guideIdPc": 115040101,
+      "guideIdMobile": 215040101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150402": {
+      "id": 150402,
+      "guideIdPc": 115040201,
+      "guideIdMobile": 215040201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100301": {
+      "id": 100301,
+      "guideIdPc": 110030101,
+      "guideIdMobile": 210030101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150201": {
+      "id": 150201,
+      "guideIdPc": 115020101,
+      "guideIdMobile": 215020101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150202": {
+      "id": 150202,
+      "guideIdPc": 115020102,
+      "guideIdMobile": 215020102,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150203": {
+      "id": 150203,
+      "guideIdPc": 115020103,
+      "guideIdMobile": 215020103,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101601": {
+      "id": 101601,
+      "guideIdPc": 110160101,
+      "guideIdMobile": 210160101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100701": {
+      "id": 100701,
+      "guideIdPc": 110070101,
+      "guideIdMobile": 210070101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100702": {
+      "id": 100702,
+      "guideIdPc": 110070201,
+      "guideIdMobile": 210070201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100703": {
+      "id": 100703,
+      "guideIdPc": 110070301,
+      "guideIdMobile": 210070301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100801": {
+      "id": 100801,
+      "guideIdPc": 110080101,
+      "guideIdMobile": 210080101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100802": {
+      "id": 100802,
+      "guideIdPc": 110080102,
+      "guideIdMobile": 210080102,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100803": {
+      "id": 100803,
+      "guideIdPc": 110080103,
+      "guideIdMobile": 210080103,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100804": {
+      "id": 100804,
+      "guideIdPc": 110080104,
+      "guideIdMobile": 210080104,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150301": {
+      "id": 150301,
+      "guideIdPc": 115030101,
+      "guideIdMobile": 215030101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150302": {
+      "id": 150302,
+      "guideIdPc": 115030102,
+      "guideIdMobile": 215030102,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150303": {
+      "id": 150303,
+      "guideIdPc": 115030103,
+      "guideIdMobile": 215030103,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150101": {
+      "id": 150101,
+      "guideIdPc": 115010101,
+      "guideIdMobile": 215010101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150102": {
+      "id": 150102,
+      "guideIdPc": 115010102,
+      "guideIdMobile": 215010102,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150103": {
+      "id": 150103,
+      "guideIdPc": 115010103,
+      "guideIdMobile": 215010103,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150104": {
+      "id": 150104,
+      "guideIdPc": 115010104,
+      "guideIdMobile": 215010104,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100501": {
+      "id": 100501,
+      "guideIdPc": 110050101,
+      "guideIdMobile": 210050101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100502": {
+      "id": 100502,
+      "guideIdPc": 110050201,
+      "guideIdMobile": 210050201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100503": {
+      "id": 100503,
+      "guideIdPc": 110050301,
+      "guideIdMobile": 210050301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100504": {
+      "id": 100504,
+      "guideIdPc": 110050401,
+      "guideIdMobile": 210050401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100505": {
+      "id": 100505,
+      "guideIdPc": 110050501,
+      "guideIdMobile": 210050501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150501": {
+      "id": 150501,
+      "guideIdPc": 115050101,
+      "guideIdMobile": 215050101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150502": {
+      "id": 150502,
+      "guideIdPc": 115050102,
+      "guideIdMobile": 215050102,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100401": {
+      "id": 100401,
+      "guideIdPc": 110040101,
+      "guideIdMobile": 210040101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "100402": {
+      "id": 100402,
+      "guideIdPc": 110040103,
+      "guideIdMobile": 210040103,
+      "guideIdGamepad": 110040103,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150801": {
+      "id": 150801,
+      "guideIdPc": 115080101,
+      "guideIdMobile": 215080101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150802": {
+      "id": 150802,
+      "guideIdPc": 115080201,
+      "guideIdMobile": 215080201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150803": {
+      "id": 150803,
+      "guideIdPc": 115080301,
+      "guideIdMobile": 215080301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150804": {
+      "id": 150804,
+      "guideIdPc": 115080401,
+      "guideIdMobile": 215080401,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150805": {
+      "id": 150805,
+      "guideIdPc": 115080501,
+      "guideIdMobile": 215080501,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150806": {
+      "id": 150806,
+      "guideIdPc": 115080601,
+      "guideIdMobile": 215080601,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150807": {
+      "id": 150807,
+      "guideIdPc": 115080701,
+      "guideIdMobile": 215080701,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150808": {
+      "id": 150808,
+      "guideIdPc": 115080801,
+      "guideIdMobile": 215080801,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150809": {
+      "id": 150809,
+      "guideIdPc": 115080901,
+      "guideIdMobile": 215080901,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101301": {
+      "id": 101301,
+      "guideIdPc": 110130101,
+      "guideIdMobile": 210130101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101302": {
+      "id": 101302,
+      "guideIdPc": 110130201,
+      "guideIdMobile": 210130201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101303": {
+      "id": 101303,
+      "guideIdPc": 110130301,
+      "guideIdMobile": 210130301,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101401": {
+      "id": 101401,
+      "guideIdPc": 110140101,
+      "guideIdMobile": 210140101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101402": {
+      "id": 101402,
+      "guideIdPc": 110140201,
+      "guideIdMobile": 210140201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101001": {
+      "id": 101001,
+      "guideIdPc": 110100101,
+      "guideIdMobile": 210100101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101101": {
+      "id": 101101,
+      "guideIdPc": 110110101,
+      "guideIdMobile": 210110101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "101102": {
+      "id": 101102,
+      "guideIdPc": 110110201,
+      "guideIdMobile": 210110201,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150901": {
+      "id": 150901,
+      "guideIdPc": 115090101,
+      "guideIdMobile": 215090101,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150902": {
+      "id": 150902,
+      "guideIdPc": 115090102,
+      "guideIdMobile": 215090102,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "150903": {
+      "id": 150903,
+      "guideIdPc": 115090103,
+      "guideIdMobile": 215090103,
+      "isPassively": 1,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2
+    },
+    "30201": {
+      "id": 30201,
+      "guideIdPc": 30201001,
+      "guideIdMobile": 30201001,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 1,
+      "eventArgs1": "11010"
+    },
+    "30202": {
+      "id": 30202,
+      "guideIdPc": 30201003,
+      "guideIdMobile": 30201003,
+      "isPassively": 0,
+      "isSaveLocal": 0,
+      "delayTime": 0.0,
+      "guideUnlockType": 2,
+      "eventType1": 9,
+      "eventArgs1": "UMG_NewsPaper"
+    }
+  }
+}

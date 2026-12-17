@@ -3,62 +3,2333 @@
     "1002101": {
       "id": 1002101,
       "caseId": 1002,
-      "clueIdList": [
-        1002101,
-        1002102,
+      "nextStageList": [
+        1002102
+      ],
+      "stageAdvanceType": 1
+    },
+    "1002102": {
+      "id": 1002102,
+      "caseId": 1002,
+      "nextStageList": [
         1002103
-      ]
+      ],
+      "stageAdvanceType": 1
+    },
+    "1002103": {
+      "id": 1002103,
+      "caseId": 1002,
+      "clueIdList": [
+        1002201,
+        1002202,
+        1002203
+      ],
+      "nextStageList": [
+        1002104
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
+    },
+    "1002104": {
+      "id": 1002104,
+      "caseId": 1002,
+      "nextStageList": [
+        1002105
+      ],
+      "stageAdvanceType": 2
+    },
+    "1002105": {
+      "id": 1002105,
+      "caseId": 1002,
+      "clueIdList": [
+        1002204
+      ],
+      "nextStageList": [
+        1002106
+      ],
+      "stageAdvanceType": 1
+    },
+    "1002106": {
+      "id": 1002106,
+      "caseId": 1002,
+      "clueIdList": [
+        1002205,
+        1002206,
+        1002207
+      ],
+      "stageAdvanceType": 1
     },
     "1003101": {
       "id": 1003101,
       "caseId": 1003,
       "clueIdList": [
-        1003101
-      ]
+        1003201
+      ],
+      "nextStageList": [
+        1003102
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
     },
     "1003102": {
       "id": 1003102,
       "caseId": 1003,
       "clueIdList": [
-        1003102,
-        1003103,
-        1003104,
-        1003105,
-        1003106
-      ]
+        1003202,
+        1003203,
+        1003204,
+        1003205,
+        1003206
+      ],
+      "nextStageList": [
+        1003103
+      ],
+      "stageAdvanceType": 1
     },
     "1003103": {
       "id": 1003103,
       "caseId": 1003,
       "clueIdList": [
-        1003107
-      ]
+        1003207
+      ],
+      "nextStageList": [
+        1003104
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
     },
     "1003104": {
       "id": 1003104,
       "caseId": 1003,
       "clueIdList": [
-        1003108,
-        1003109,
-        1003110
-      ]
+        1003208,
+        1003209,
+        1003210
+      ],
+      "nextStageList": [
+        1003105
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
+    },
+    "1003105": {
+      "id": 1003105,
+      "caseId": 1003,
+      "stageAdvanceType": 2
+    },
+    "1004101": {
+      "id": 1004101,
+      "caseId": 1004,
+      "nextStageList": [
+        1004102
+      ],
+      "stageAdvanceType": 2
+    },
+    "1004102": {
+      "id": 1004102,
+      "caseId": 1004,
+      "clueIdList": [
+        1004201,
+        1004202,
+        1004203,
+        1004204,
+        1004205
+      ],
+      "stageAdvanceType": 1
+    },
+    "1005101": {
+      "id": 1005101,
+      "caseId": 1005,
+      "nextStageList": [
+        1005102
+      ],
+      "stageAdvanceType": 1
+    },
+    "1005102": {
+      "id": 1005102,
+      "caseId": 1005,
+      "clueIdList": [
+        1005201,
+        1005202,
+        1005203,
+        1005204,
+        1005205
+      ],
+      "nextStageList": [
+        1005103
+      ],
+      "stageAdvanceType": 1
+    },
+    "1005103": {
+      "id": 1005103,
+      "caseId": 1005,
+      "clueIdList": [
+        1005206
+      ],
+      "stageAdvanceType": 1
+    },
+    "1006101": {
+      "id": 1006101,
+      "caseId": 1006,
+      "nextStageList": [
+        1006102
+      ],
+      "stageAdvanceType": 1
+    },
+    "1006102": {
+      "id": 1006102,
+      "caseId": 1006,
+      "nextStageList": [
+        1006103
+      ],
+      "stageAdvanceType": 2
+    },
+    "1006103": {
+      "id": 1006103,
+      "caseId": 1006,
+      "clueIdList": [
+        1006201,
+        1006202,
+        1006203
+      ],
+      "nextStageList": [
+        10061030
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
+    },
+    "10061030": {
+      "id": 10061030,
+      "caseId": 1006,
+      "nextStageList": [
+        1006104
+      ],
+      "stageAdvanceType": 2
+    },
+    "1006104": {
+      "id": 1006104,
+      "caseId": 1006,
+      "clueIdList": [
+        1006204
+      ],
+      "nextStageList": [
+        1006105
+      ],
+      "stageAdvanceType": 4
+    },
+    "1006105": {
+      "id": 1006105,
+      "caseId": 1006,
+      "clueIdList": [
+        1006205
+      ],
+      "nextStageList": [
+        1006106
+      ],
+      "stageAdvanceType": 4
+    },
+    "1006106": {
+      "id": 1006106,
+      "caseId": 1006,
+      "clueIdList": [
+        1006206,
+        1006207
+      ],
+      "nextStageList": [
+        1006107
+      ],
+      "stageAdvanceType": 4
+    },
+    "1006107": {
+      "id": 1006107,
+      "caseId": 1006,
+      "clueIdList": [
+        1006208,
+        1006209,
+        1006210
+      ],
+      "nextStageList": [
+        1006108
+      ],
+      "stageAdvanceType": 4
+    },
+    "1006108": {
+      "id": 1006108,
+      "caseId": 1006,
+      "clueIdList": [
+        1006211,
+        1006212
+      ],
+      "stageAdvanceType": 4
     },
     "2001101": {
       "id": 2001101,
       "caseId": 2001,
       "clueIdList": [
-        2001101,
+        2001201,
+        2001202
+      ],
+      "nextStageList": [
         2001102
-      ]
+      ],
+      "stageAdvanceType": 1
     },
     "2001102": {
       "id": 2001102,
       "caseId": 2001,
       "clueIdList": [
-        2001103,
-        2001104,
-        2001105
+        2001203,
+        2001204,
+        2001205
+      ],
+      "stageAdvanceType": 1
+    },
+    "2002101": {
+      "id": 2002101,
+      "caseId": 2002,
+      "nextStageList": [
+        2002102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2002102": {
+      "id": 2002102,
+      "caseId": 2002,
+      "clueIdList": [
+        2002201,
+        2002208
+      ],
+      "nextStageList": [
+        2002103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2002103": {
+      "id": 2002103,
+      "caseId": 2002,
+      "clueIdList": [
+        2002202
+      ],
+      "nextStageList": [
+        2002104
+      ],
+      "stageAdvanceType": 1
+    },
+    "2002104": {
+      "id": 2002104,
+      "caseId": 2002,
+      "nextStageList": [
+        20021051,
+        20021052
+      ],
+      "stageAdvanceType": 1
+    },
+    "20021051": {
+      "id": 20021051,
+      "caseId": 2002,
+      "clueIdList": [
+        2002207,
+        2002211
+      ],
+      "nextStageList": [
+        200210510
+      ],
+      "stageAdvanceType": 1
+    },
+    "200210510": {
+      "id": 200210510,
+      "caseId": 2002,
+      "nextStageList": [
+        20021061
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20021052": {
+      "id": 20021052,
+      "caseId": 2002,
+      "clueIdList": [
+        2002206,
+        2002209
+      ],
+      "nextStageList": [
+        20021062
+      ],
+      "stageAdvanceType": 1
+    },
+    "20021061": {
+      "id": 20021061,
+      "caseId": 2002,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "20021062": {
+      "id": 20021062,
+      "caseId": 2002,
+      "clueIdList": [
+        2002204,
+        2002203,
+        2002205
+      ],
+      "nextStageList": [
+        200210620
+      ],
+      "stageAdvanceType": 1
+    },
+    "200210620": {
+      "id": 200210620,
+      "caseId": 2002,
+      "nextStageList": [
+        2002107
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2002107": {
+      "id": 2002107,
+      "caseId": 2002,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2003101": {
+      "id": 2003101,
+      "caseId": 2003,
+      "nextStageList": [
+        20031010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20031010": {
+      "id": 20031010,
+      "caseId": 2003,
+      "nextStageList": [
+        20031021,
+        20031022
+      ],
+      "stageAdvanceType": 2
+    },
+    "20031021": {
+      "id": 20031021,
+      "caseId": 2003,
+      "clueIdList": [
+        2003201,
+        2003202
+      ],
+      "nextStageList": [
+        20031031
+      ],
+      "stageAdvanceType": 1
+    },
+    "20031022": {
+      "id": 20031022,
+      "caseId": 2003,
+      "clueIdList": [
+        2003201,
+        2003207
+      ],
+      "nextStageList": [
+        200310220
+      ],
+      "stageAdvanceType": 1
+    },
+    "200310220": {
+      "id": 200310220,
+      "caseId": 2003,
+      "nextStageList": [
+        20031032
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20031031": {
+      "id": 20031031,
+      "caseId": 2003,
+      "clueIdList": [
+        2003206
+      ],
+      "nextStageList": [
+        200310310
+      ],
+      "stageAdvanceType": 1
+    },
+    "200310310": {
+      "id": 200310310,
+      "caseId": 2003,
+      "nextStageList": [
+        2003104
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20031032": {
+      "id": 20031032,
+      "caseId": 2003,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2003104": {
+      "id": 2003104,
+      "caseId": 2003,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2004101": {
+      "id": 2004101,
+      "caseId": 2004,
+      "nextStageList": [
+        20041010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20041010": {
+      "id": 20041010,
+      "caseId": 2004,
+      "nextStageList": [
+        2004102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2004102": {
+      "id": 2004102,
+      "caseId": 2004,
+      "clueIdList": [
+        2004207,
+        2004205
+      ],
+      "nextStageList": [
+        2004103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2004103": {
+      "id": 2004103,
+      "caseId": 2004,
+      "clueIdList": [
+        2004201
+      ],
+      "nextStageList": [
+        20041041,
+        20041042
+      ],
+      "stageAdvanceType": 1
+    },
+    "20041041": {
+      "id": 20041041,
+      "caseId": 2004,
+      "clueIdList": [
+        2004206,
+        2004203
+      ],
+      "nextStageList": [
+        200410410
+      ],
+      "stageAdvanceType": 1
+    },
+    "200410410": {
+      "id": 200410410,
+      "caseId": 2004,
+      "nextStageList": [
+        20041051
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20041042": {
+      "id": 20041042,
+      "caseId": 2004,
+      "clueIdList": [
+        2004202,
+        2004203
+      ],
+      "nextStageList": [
+        200410420
+      ],
+      "stageAdvanceType": 1
+    },
+    "200410420": {
+      "id": 200410420,
+      "caseId": 2004,
+      "nextStageList": [
+        20041052
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20041051": {
+      "id": 20041051,
+      "caseId": 2004,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "20041052": {
+      "id": 20041052,
+      "caseId": 2004,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2005101": {
+      "id": 2005101,
+      "caseId": 2005,
+      "nextStageList": [
+        2005102
+      ],
+      "stageAdvanceType": 1
+    },
+    "2005102": {
+      "id": 2005102,
+      "caseId": 2005,
+      "clueIdList": [
+        2005211,
+        2005201
+      ],
+      "nextStageList": [
+        2005103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2005103": {
+      "id": 2005103,
+      "caseId": 2005,
+      "nextStageList": [
+        2005104
+      ],
+      "stageAdvanceType": 1
+    },
+    "2005104": {
+      "id": 2005104,
+      "caseId": 2005,
+      "clueIdList": [
+        2005203,
+        2005204,
+        2005202,
+        2005205,
+        2005207
+      ],
+      "nextStageList": [
+        2005105
+      ],
+      "stageAdvanceType": 1
+    },
+    "2005105": {
+      "id": 2005105,
+      "caseId": 2005,
+      "nextStageList": [
+        2005106
+      ],
+      "stageAdvanceType": 1
+    },
+    "2005106": {
+      "id": 2005106,
+      "caseId": 2005,
+      "clueIdList": [
+        2005206,
+        2005208
+      ],
+      "nextStageList": [
+        2005107
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
+    },
+    "2005107": {
+      "id": 2005107,
+      "caseId": 2005,
+      "clueIdList": [
+        2005210,
+        2005209
+      ],
+      "stageAdvanceType": 1
+    },
+    "2006101": {
+      "id": 2006101,
+      "caseId": 2006,
+      "nextStageList": [
+        20061010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20061010": {
+      "id": 20061010,
+      "caseId": 2006,
+      "nextStageList": [
+        2006102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2006102": {
+      "id": 2006102,
+      "caseId": 2006,
+      "clueIdList": [
+        2006204
+      ],
+      "nextStageList": [
+        2006103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2006103": {
+      "id": 2006103,
+      "caseId": 2006,
+      "nextStageList": [
+        20061041,
+        20061042
+      ],
+      "stageAdvanceType": 1
+    },
+    "20061041": {
+      "id": 20061041,
+      "caseId": 2006,
+      "clueIdList": [
+        2006203
+      ],
+      "nextStageList": [
+        200610410
+      ],
+      "stageAdvanceType": 1
+    },
+    "200610410": {
+      "id": 200610410,
+      "caseId": 2006,
+      "nextStageList": [
+        20061051
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20061042": {
+      "id": 20061042,
+      "caseId": 2006,
+      "clueIdList": [
+        2006201
+      ],
+      "nextStageList": [
+        200610420
+      ],
+      "stageAdvanceType": 1
+    },
+    "200610420": {
+      "id": 200610420,
+      "caseId": 2006,
+      "nextStageList": [
+        20061052
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20061051": {
+      "id": 20061051,
+      "caseId": 2006,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "20061052": {
+      "id": 20061052,
+      "caseId": 2006,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2007101": {
+      "id": 2007101,
+      "caseId": 2007,
+      "nextStageList": [
+        2007102
+      ],
+      "stageAdvanceType": 1
+    },
+    "2007102": {
+      "id": 2007102,
+      "caseId": 2007,
+      "clueIdList": [
+        2007201
+      ],
+      "nextStageList": [
+        20071020
+      ],
+      "stageAdvanceType": 1
+    },
+    "20071020": {
+      "id": 20071020,
+      "caseId": 2007,
+      "nextStageList": [
+        20071031,
+        20071032
+      ],
+      "stageAdvanceType": 2
+    },
+    "20071031": {
+      "id": 20071031,
+      "caseId": 2007,
+      "clueIdList": [
+        2007202,
+        2007204
+      ],
+      "nextStageList": [
+        20071041
+      ],
+      "stageAdvanceType": 1
+    },
+    "20071032": {
+      "id": 20071032,
+      "caseId": 2007,
+      "clueIdList": [
+        2007203,
+        2007205
+      ],
+      "nextStageList": [
+        200710320
+      ],
+      "stageAdvanceType": 1
+    },
+    "200710320": {
+      "id": 200710320,
+      "caseId": 2007,
+      "nextStageList": [
+        20071042
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20071041": {
+      "id": 20071041,
+      "caseId": 2007,
+      "clueIdList": [
+        2007206
+      ],
+      "nextStageList": [
+        200710410
+      ],
+      "stageAdvanceType": 1
+    },
+    "200710410": {
+      "id": 200710410,
+      "caseId": 2007,
+      "nextStageList": [
+        2007105
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20071042": {
+      "id": 20071042,
+      "caseId": 2007,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2007105": {
+      "id": 2007105,
+      "caseId": 2007,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2008101": {
+      "id": 2008101,
+      "caseId": 2008,
+      "nextStageList": [
+        2008102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2008102": {
+      "id": 2008102,
+      "caseId": 2008,
+      "clueIdList": [
+        2008201,
+        2008202
+      ],
+      "nextStageList": [
+        2008103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2008103": {
+      "id": 2008103,
+      "caseId": 2008,
+      "clueIdList": [
+        2008203,
+        2008204
+      ],
+      "nextStageList": [
+        2008104
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
+    },
+    "2008104": {
+      "id": 2008104,
+      "caseId": 2008,
+      "nextStageList": [
+        20081051,
+        20081052
+      ],
+      "stageAdvanceType": 2
+    },
+    "20081051": {
+      "id": 20081051,
+      "caseId": 2008,
+      "clueIdList": [
+        2008205,
+        2008207
+      ],
+      "nextStageList": [
+        200810510
+      ],
+      "stageAdvanceType": 1
+    },
+    "200810510": {
+      "id": 200810510,
+      "caseId": 2008,
+      "nextStageList": [
+        20081061
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20081061": {
+      "id": 20081061,
+      "caseId": 2008,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "20081052": {
+      "id": 20081052,
+      "caseId": 2008,
+      "clueIdList": [
+        2008208,
+        2008206
+      ],
+      "nextStageList": [
+        20081062
+      ],
+      "stageAdvanceType": 1
+    },
+    "20081062": {
+      "id": 20081062,
+      "caseId": 2008,
+      "clueIdList": [
+        2008209,
+        2008207
+      ],
+      "nextStageList": [
+        200810620
+      ],
+      "stageAdvanceType": 1
+    },
+    "200810620": {
+      "id": 200810620,
+      "caseId": 2008,
+      "nextStageList": [
+        2008107
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2008107": {
+      "id": 2008107,
+      "caseId": 2008,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2009101": {
+      "id": 2009101,
+      "caseId": 2009,
+      "nextStageList": [
+        20091010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20091010": {
+      "id": 20091010,
+      "caseId": 2009,
+      "nextStageList": [
+        20091021,
+        20091022
+      ],
+      "stageAdvanceType": 2
+    },
+    "20091021": {
+      "id": 20091021,
+      "caseId": 2009,
+      "clueIdList": [
+        2009201,
+        2009202
+      ],
+      "nextStageList": [
+        200910210
+      ],
+      "stageAdvanceType": 1
+    },
+    "200910210": {
+      "id": 200910210,
+      "caseId": 2009,
+      "nextStageList": [
+        20091031
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20091022": {
+      "id": 20091022,
+      "caseId": 2009,
+      "clueIdList": [
+        2009203,
+        2009202
+      ],
+      "nextStageList": [
+        20091032
+      ],
+      "stageAdvanceType": 1
+    },
+    "20091031": {
+      "id": 20091031,
+      "caseId": 2009,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "20091032": {
+      "id": 20091032,
+      "caseId": 2009,
+      "clueIdList": [
+        2009204
+      ],
+      "nextStageList": [
+        2009104
+      ],
+      "stageAdvanceType": 1
+    },
+    "2009104": {
+      "id": 2009104,
+      "caseId": 2009,
+      "clueIdList": [
+        2009205
+      ],
+      "nextStageList": [
+        20091040
+      ],
+      "stageAdvanceType": 1
+    },
+    "20091040": {
+      "id": 20091040,
+      "caseId": 2009,
+      "nextStageList": [
+        2009105
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2009105": {
+      "id": 2009105,
+      "caseId": 2009,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2010101": {
+      "id": 2010101,
+      "caseId": 2010,
+      "nextStageList": [
+        20101010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20101010": {
+      "id": 20101010,
+      "caseId": 2010,
+      "nextStageList": [
+        2010102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2010102": {
+      "id": 2010102,
+      "caseId": 2010,
+      "clueIdList": [
+        2010201
+      ],
+      "nextStageList": [
+        20101031,
+        20101032
+      ],
+      "stageAdvanceType": 1
+    },
+    "20101031": {
+      "id": 20101031,
+      "caseId": 2010,
+      "clueIdList": [
+        2010206,
+        2010205
+      ],
+      "nextStageList": [
+        20101041
+      ],
+      "stageAdvanceType": 1
+    },
+    "20101032": {
+      "id": 20101032,
+      "caseId": 2010,
+      "clueIdList": [
+        2010209,
+        2010205
+      ],
+      "nextStageList": [
+        201010320
+      ],
+      "stageAdvanceType": 1
+    },
+    "201010320": {
+      "id": 201010320,
+      "caseId": 2010,
+      "nextStageList": [
+        20101042
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20101041": {
+      "id": 20101041,
+      "caseId": 2010,
+      "clueIdList": [
+        2010202,
+        2010203
+      ],
+      "nextStageList": [
+        2010105
+      ],
+      "stageAdvanceType": 1
+    },
+    "20101042": {
+      "id": 20101042,
+      "caseId": 2010,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2010105": {
+      "id": 2010105,
+      "caseId": 2010,
+      "clueIdList": [
+        2010204,
+        2010208,
+        2010207
+      ],
+      "nextStageList": [
+        20101050
+      ],
+      "stageAdvanceType": 1
+    },
+    "20101050": {
+      "id": 20101050,
+      "caseId": 2010,
+      "nextStageList": [
+        2010106
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2010106": {
+      "id": 2010106,
+      "caseId": 2010,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2011101": {
+      "id": 2011101,
+      "caseId": 2011,
+      "nextStageList": [
+        20111010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20111010": {
+      "id": 20111010,
+      "caseId": 2011,
+      "nextStageList": [
+        20111021,
+        20111022
+      ],
+      "stageAdvanceType": 2
+    },
+    "20111021": {
+      "id": 20111021,
+      "caseId": 2011,
+      "clueIdList": [
+        2011203,
+        2011202
+      ],
+      "nextStageList": [
+        20111031
+      ],
+      "stageAdvanceType": 1
+    },
+    "20111022": {
+      "id": 20111022,
+      "caseId": 2011,
+      "clueIdList": [
+        2011207,
+        2011204
+      ],
+      "nextStageList": [
+        201110220
+      ],
+      "stageAdvanceType": 1
+    },
+    "201110220": {
+      "id": 201110220,
+      "caseId": 2011,
+      "nextStageList": [
+        20111032
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20111031": {
+      "id": 20111031,
+      "caseId": 2011,
+      "clueIdList": [
+        2011208,
+        2011209
+      ],
+      "nextStageList": [
+        2011104
+      ],
+      "stageAdvanceType": 1
+    },
+    "20111032": {
+      "id": 20111032,
+      "caseId": 2011,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2011104": {
+      "id": 2011104,
+      "caseId": 2011,
+      "clueIdList": [
+        2011201,
+        2011205,
+        2011206
+      ],
+      "nextStageList": [
+        20111040
+      ],
+      "stageAdvanceType": 1
+    },
+    "20111040": {
+      "id": 20111040,
+      "caseId": 2011,
+      "nextStageList": [
+        2011105
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2011105": {
+      "id": 2011105,
+      "caseId": 2011,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2012101": {
+      "id": 2012101,
+      "caseId": 2012,
+      "nextStageList": [
+        20121010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20121010": {
+      "id": 20121010,
+      "caseId": 2012,
+      "nextStageList": [
+        20121021,
+        20121022
+      ],
+      "stageAdvanceType": 2
+    },
+    "20121021": {
+      "id": 20121021,
+      "caseId": 2012,
+      "clueIdList": [
+        2012204,
+        2012205
+      ],
+      "nextStageList": [
+        20121031
+      ],
+      "stageAdvanceType": 1
+    },
+    "20121022": {
+      "id": 20121022,
+      "caseId": 2012,
+      "clueIdList": [
+        2012201,
+        2012202
+      ],
+      "nextStageList": [
+        201210220
+      ],
+      "stageAdvanceType": 1
+    },
+    "201210220": {
+      "id": 201210220,
+      "caseId": 2012,
+      "nextStageList": [
+        20121032
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20121031": {
+      "id": 20121031,
+      "caseId": 2012,
+      "clueIdList": [
+        2012206
+      ],
+      "nextStageList": [
+        2012104
+      ],
+      "stageAdvanceType": 1
+    },
+    "20121032": {
+      "id": 20121032,
+      "caseId": 2012,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2012104": {
+      "id": 2012104,
+      "caseId": 2012,
+      "clueIdList": [
+        2012208,
+        2012207,
+        2012203
+      ],
+      "nextStageList": [
+        2012105
+      ],
+      "stageAdvanceType": 1
+    },
+    "2012105": {
+      "id": 2012105,
+      "caseId": 2012,
+      "clueIdList": [
+        2012209
+      ],
+      "nextStageList": [
+        20121050
+      ],
+      "stageAdvanceType": 1
+    },
+    "20121050": {
+      "id": 20121050,
+      "caseId": 2012,
+      "nextStageList": [
+        2012106
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2012106": {
+      "id": 2012106,
+      "caseId": 2012,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2013101": {
+      "id": 2013101,
+      "caseId": 2013,
+      "nextStageList": [
+        2013102
+      ],
+      "stageAdvanceType": 1
+    },
+    "2013102": {
+      "id": 2013102,
+      "caseId": 2013,
+      "clueIdList": [
+        2013201,
+        2013202
+      ],
+      "nextStageList": [
+        2013103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2013103": {
+      "id": 2013103,
+      "caseId": 2013,
+      "clueIdList": [
+        2013204
+      ],
+      "nextStageList": [
+        20131041,
+        20131042
+      ],
+      "stageAdvanceType": 1
+    },
+    "20131041": {
+      "id": 20131041,
+      "caseId": 2013,
+      "clueIdList": [
+        2013205,
+        2013206
+      ],
+      "nextStageList": [
+        20131051
+      ],
+      "stageAdvanceType": 1
+    },
+    "20131042": {
+      "id": 20131042,
+      "caseId": 2013,
+      "clueIdList": [
+        2013205,
+        2013203
+      ],
+      "nextStageList": [
+        201310420
+      ],
+      "stageAdvanceType": 1
+    },
+    "201310420": {
+      "id": 201310420,
+      "caseId": 2013,
+      "nextStageList": [
+        20131052
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20131051": {
+      "id": 20131051,
+      "caseId": 2013,
+      "clueIdList": [
+        2013207
+      ],
+      "nextStageList": [
+        2013106
+      ],
+      "stageAdvanceType": 1
+    },
+    "20131052": {
+      "id": 20131052,
+      "caseId": 2013,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2013106": {
+      "id": 2013106,
+      "caseId": 2013,
+      "clueIdList": [
+        2013203
+      ],
+      "nextStageList": [
+        20131060
+      ],
+      "stageAdvanceType": 1
+    },
+    "20131060": {
+      "id": 20131060,
+      "caseId": 2013,
+      "nextStageList": [
+        2013107
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2013107": {
+      "id": 2013107,
+      "caseId": 2013,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2014101": {
+      "id": 2014101,
+      "caseId": 2014,
+      "nextStageList": [
+        20141010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20141010": {
+      "id": 20141010,
+      "caseId": 2014,
+      "nextStageList": [
+        20141021,
+        20141022
+      ],
+      "stageAdvanceType": 2
+    },
+    "20141021": {
+      "id": 20141021,
+      "caseId": 2014,
+      "clueIdList": [
+        2014201,
+        2014202
+      ],
+      "nextStageList": [
+        20141031
+      ],
+      "stageAdvanceType": 1
+    },
+    "20141022": {
+      "id": 20141022,
+      "caseId": 2014,
+      "clueIdList": [
+        2014209,
+        2014202
+      ],
+      "nextStageList": [
+        201410220
+      ],
+      "stageAdvanceType": 1
+    },
+    "201410220": {
+      "id": 201410220,
+      "caseId": 2014,
+      "nextStageList": [
+        20141032
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20141031": {
+      "id": 20141031,
+      "caseId": 2014,
+      "clueIdList": [
+        2014203
+      ],
+      "nextStageList": [
+        2014104
+      ],
+      "stageAdvanceType": 1
+    },
+    "20141032": {
+      "id": 20141032,
+      "caseId": 2014,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2014104": {
+      "id": 2014104,
+      "caseId": 2014,
+      "clueIdList": [
+        2014204,
+        2014205
+      ],
+      "nextStageList": [
+        2014105
+      ],
+      "stageAdvanceType": 1
+    },
+    "2014105": {
+      "id": 2014105,
+      "caseId": 2014,
+      "clueIdList": [
+        2014206,
+        2014207,
+        2014208
+      ],
+      "nextStageList": [
+        20141050
+      ],
+      "stageAdvanceType": 1
+    },
+    "20141050": {
+      "id": 20141050,
+      "caseId": 2014,
+      "nextStageList": [
+        2014106
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2014106": {
+      "id": 2014106,
+      "caseId": 2014,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2015101": {
+      "id": 2015101,
+      "caseId": 2015,
+      "nextStageList": [
+        20151010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20151010": {
+      "id": 20151010,
+      "caseId": 2015,
+      "nextStageList": [
+        2015102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2015102": {
+      "id": 2015102,
+      "caseId": 2015,
+      "clueIdList": [
+        2015201,
+        2015202
+      ],
+      "nextStageList": [
+        2015103
+      ],
+      "stageAdvanceType": 1
+    },
+    "2015103": {
+      "id": 2015103,
+      "caseId": 2015,
+      "clueIdList": [
+        2015203,
+        2015204
+      ],
+      "nextStageList": [
+        20151041,
+        20151042
+      ],
+      "stageAdvanceType": 1
+    },
+    "20151041": {
+      "id": 20151041,
+      "caseId": 2015,
+      "clueIdList": [
+        2015205,
+        2015206
+      ],
+      "nextStageList": [
+        20151051
+      ],
+      "stageAdvanceType": 1
+    },
+    "20151042": {
+      "id": 20151042,
+      "caseId": 2015,
+      "clueIdList": [
+        2015205,
+        2015209
+      ],
+      "nextStageList": [
+        201510420
+      ],
+      "stageAdvanceType": 1
+    },
+    "201510420": {
+      "id": 201510420,
+      "caseId": 2015,
+      "nextStageList": [
+        20151052
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20151051": {
+      "id": 20151051,
+      "caseId": 2015,
+      "clueIdList": [
+        2015207,
+        2015208
+      ],
+      "nextStageList": [
+        201510510
+      ],
+      "stageAdvanceType": 1
+    },
+    "201510510": {
+      "id": 201510510,
+      "caseId": 2015,
+      "nextStageList": [
+        2015106
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20151052": {
+      "id": 20151052,
+      "caseId": 2015,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2015106": {
+      "id": 2015106,
+      "caseId": 2015,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2016101": {
+      "id": 2016101,
+      "caseId": 2016,
+      "nextStageList": [
+        20161010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20161010": {
+      "id": 20161010,
+      "caseId": 2016,
+      "nextStageList": [
+        2016102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2016102": {
+      "id": 2016102,
+      "caseId": 2016,
+      "clueIdList": [
+        2016201
+      ],
+      "nextStageList": [
+        20161031,
+        20161032
+      ],
+      "stageAdvanceType": 1
+    },
+    "20161031": {
+      "id": 20161031,
+      "caseId": 2016,
+      "clueIdList": [
+        2016204,
+        2016205
+      ],
+      "nextStageList": [
+        20161041
+      ],
+      "stageAdvanceType": 1
+    },
+    "20161032": {
+      "id": 20161032,
+      "caseId": 2016,
+      "clueIdList": [
+        2016202,
+        2016206
+      ],
+      "nextStageList": [
+        201610320
+      ],
+      "stageAdvanceType": 1
+    },
+    "201610320": {
+      "id": 201610320,
+      "caseId": 2016,
+      "nextStageList": [
+        20161042
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20161041": {
+      "id": 20161041,
+      "caseId": 2016,
+      "clueIdList": [
+        2016203
+      ],
+      "nextStageList": [
+        201610410
+      ],
+      "stageAdvanceType": 1
+    },
+    "201610410": {
+      "id": 201610410,
+      "caseId": 2016,
+      "nextStageList": [
+        2016105
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20161042": {
+      "id": 20161042,
+      "caseId": 2016,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2016105": {
+      "id": 2016105,
+      "caseId": 2016,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2017101": {
+      "id": 2017101,
+      "caseId": 2017,
+      "nextStageList": [
+        20171010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20171010": {
+      "id": 20171010,
+      "caseId": 2017,
+      "nextStageList": [
+        2017102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2017102": {
+      "id": 2017102,
+      "caseId": 2017,
+      "clueIdList": [
+        2017202,
+        2017201
+      ],
+      "nextStageList": [
+        20171031,
+        20171032
+      ],
+      "stageAdvanceType": 1
+    },
+    "20171031": {
+      "id": 20171031,
+      "caseId": 2017,
+      "clueIdList": [
+        2017205,
+        2017203
+      ],
+      "nextStageList": [
+        201710310
+      ],
+      "stageAdvanceType": 1
+    },
+    "201710310": {
+      "id": 201710310,
+      "caseId": 2017,
+      "nextStageList": [
+        20171041
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20171032": {
+      "id": 20171032,
+      "caseId": 2017,
+      "clueIdList": [
+        2017204,
+        2017203
+      ],
+      "nextStageList": [
+        20171042
+      ],
+      "stageAdvanceType": 1
+    },
+    "20171041": {
+      "id": 20171041,
+      "caseId": 2017,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "20171042": {
+      "id": 20171042,
+      "caseId": 2017,
+      "clueIdList": [
+        2017206
+      ],
+      "nextStageList": [
+        201710420
+      ],
+      "stageAdvanceType": 1
+    },
+    "201710420": {
+      "id": 201710420,
+      "caseId": 2017,
+      "nextStageList": [
+        2017105
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2017105": {
+      "id": 2017105,
+      "caseId": 2017,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "2018101": {
+      "id": 2018101,
+      "caseId": 2018,
+      "nextStageList": [
+        20181010
+      ],
+      "stageAdvanceType": 1
+    },
+    "20181010": {
+      "id": 20181010,
+      "caseId": 2018,
+      "nextStageList": [
+        2018102
+      ],
+      "stageAdvanceType": 2
+    },
+    "2018102": {
+      "id": 2018102,
+      "caseId": 2018,
+      "clueIdList": [
+        2018204
+      ],
+      "nextStageList": [
+        20181031,
+        20181032
+      ],
+      "stageAdvanceType": 1
+    },
+    "20181031": {
+      "id": 20181031,
+      "caseId": 2018,
+      "clueIdList": [
+        2018206,
+        2018201
+      ],
+      "nextStageList": [
+        20181041
+      ],
+      "stageAdvanceType": 1
+    },
+    "20181032": {
+      "id": 20181032,
+      "caseId": 2018,
+      "clueIdList": [
+        2018202,
+        2018201
+      ],
+      "nextStageList": [
+        201810320
+      ],
+      "stageAdvanceType": 1
+    },
+    "201810320": {
+      "id": 201810320,
+      "caseId": 2018,
+      "nextStageList": [
+        20181042
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "20181041": {
+      "id": 20181041,
+      "caseId": 2018,
+      "clueIdList": [
+        2018205
+      ],
+      "nextStageList": [
+        2018105
+      ],
+      "stageAdvanceType": 1
+    },
+    "20181042": {
+      "id": 20181042,
+      "caseId": 2018,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "2018105": {
+      "id": 2018105,
+      "caseId": 2018,
+      "clueIdList": [
+        2018203
+      ],
+      "nextStageList": [
+        20181050
+      ],
+      "stageAdvanceType": 1
+    },
+    "20181050": {
+      "id": 20181050,
+      "caseId": 2018,
+      "nextStageList": [
+        2018106
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "2018106": {
+      "id": 2018106,
+      "caseId": 2018,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "3001101": {
+      "id": 3001101,
+      "caseId": 3001,
+      "nextStageList": [
+        3001102
+      ],
+      "stageAdvanceType": 2
+    },
+    "3001102": {
+      "id": 3001102,
+      "caseId": 3001,
+      "clueIdList": [
+        3001201,
+        3001202
+      ],
+      "nextStageList": [
+        3001103
+      ],
+      "stageAdvanceType": 1
+    },
+    "3001103": {
+      "id": 3001103,
+      "caseId": 3001,
+      "clueIdList": [
+        3001203
+      ],
+      "nextStageList": [
+        3001104
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1
+    },
+    "3001104": {
+      "id": 3001104,
+      "caseId": 3001,
+      "nextStageList": [
+        3001105
+      ],
+      "stageAdvanceType": 2
+    },
+    "3001105": {
+      "id": 3001105,
+      "caseId": 3001,
+      "clueIdList": [
+        3001204,
+        3001205
+      ],
+      "nextStageList": [
+        3001106
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1,
+      "giveClueIdList": [
+        3001217
       ]
+    },
+    "3001106": {
+      "id": 3001106,
+      "caseId": 3001,
+      "nextStageList": [
+        3001107
+      ],
+      "stageAdvanceType": 2
+    },
+    "3001107": {
+      "id": 3001107,
+      "caseId": 3001,
+      "clueIdList": [
+        3001206,
+        3001207
+      ],
+      "nextStageList": [
+        3001108
+      ],
+      "stageAdvanceType": 1,
+      "reminder": 1,
+      "giveClueIdList": [
+        3001208
+      ]
+    },
+    "3001108": {
+      "id": 3001108,
+      "caseId": 3001,
+      "nextStageList": [
+        30011091,
+        30011092
+      ],
+      "stageAdvanceType": 2
+    },
+    "30011091": {
+      "id": 30011091,
+      "caseId": 3001,
+      "clueIdList": [
+        3001208,
+        3001209
+      ],
+      "nextStageList": [
+        30011101
+      ],
+      "stageAdvanceType": 1
+    },
+    "30011092": {
+      "id": 30011092,
+      "caseId": 3001,
+      "clueIdList": [
+        3001208,
+        3001210
+      ],
+      "nextStageList": [
+        30011102
+      ],
+      "stageAdvanceType": 1,
+      "giveClueIdList": [
+        3001213
+      ]
+    },
+    "30011101": {
+      "id": 30011101,
+      "caseId": 3001,
+      "nextStageList": [
+        30011111
+      ],
+      "stageAdvanceType": 1
+    },
+    "30011102": {
+      "id": 30011102,
+      "caseId": 3001,
+      "nextStageList": [
+        30011112
+      ],
+      "stageAdvanceType": 1
+    },
+    "30011111": {
+      "id": 30011111,
+      "caseId": 3001,
+      "clueIdList": [
+        3001211,
+        3001212
+      ],
+      "nextStageList": [
+        300111110
+      ],
+      "stageAdvanceType": 1
+    },
+    "300111110": {
+      "id": 300111110,
+      "caseId": 3001,
+      "nextStageList": [
+        30011121
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "30011112": {
+      "id": 30011112,
+      "caseId": 3001,
+      "clueIdList": [
+        3001213,
+        3001214
+      ],
+      "nextStageList": [
+        30011122,
+        30011123
+      ],
+      "stageAdvanceType": 1
+    },
+    "30011121": {
+      "id": 30011121,
+      "caseId": 3001,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "30011122": {
+      "id": 30011122,
+      "caseId": 3001,
+      "clueIdList": [
+        3001215,
+        3001216,
+        3001217,
+        3001218
+      ],
+      "nextStageList": [
+        300111220
+      ],
+      "stageAdvanceType": 1
+    },
+    "300111220": {
+      "id": 300111220,
+      "caseId": 3001,
+      "nextStageList": [
+        30011131
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "30011123": {
+      "id": 30011123,
+      "caseId": 3001,
+      "clueIdList": [
+        3001219,
+        3001215,
+        3001216,
+        3001217,
+        3001220
+      ],
+      "nextStageList": [
+        30011132
+      ],
+      "stageAdvanceType": 1
+    },
+    "30011131": {
+      "id": 30011131,
+      "caseId": 3001,
+      "stageAdvanceType": 2,
+      "endingType": 2
+    },
+    "30011132": {
+      "id": 30011132,
+      "caseId": 3001,
+      "clueIdList": [
+        3001211
+      ],
+      "nextStageList": [
+        300111320
+      ],
+      "stageAdvanceType": 1
+    },
+    "300111320": {
+      "id": 300111320,
+      "caseId": 3001,
+      "nextStageList": [
+        3001114
+      ],
+      "stageAdvanceType": 3,
+      "reminder": 1
+    },
+    "3001114": {
+      "id": 3001114,
+      "caseId": 3001,
+      "stageAdvanceType": 2,
+      "endingType": 1
+    },
+    "4001101": {
+      "id": 4001101,
+      "caseId": 4001,
+      "nextStageList": [
+        4001102
+      ],
+      "stageAdvanceType": 1
+    },
+    "4001102": {
+      "id": 4001102,
+      "caseId": 4001,
+      "clueIdList": [
+        4001201,
+        4001202,
+        4001203,
+        4001204,
+        4001205
+      ],
+      "nextStageList": [
+        4001103
+      ],
+      "stageAdvanceType": 1
+    },
+    "4001103": {
+      "id": 4001103,
+      "caseId": 4001,
+      "nextStageList": [
+        4001104
+      ],
+      "stageAdvanceType": 1
+    },
+    "4001104": {
+      "id": 4001104,
+      "caseId": 4001,
+      "clueIdList": [
+        4001206,
+        4001207
+      ],
+      "nextStageList": [
+        4001105
+      ],
+      "stageAdvanceType": 1
+    },
+    "4001105": {
+      "id": 4001105,
+      "caseId": 4001,
+      "clueIdList": [
+        4001208
+      ],
+      "stageAdvanceType": 1
+    },
+    "4002101": {
+      "id": 4002101,
+      "caseId": 4002,
+      "nextStageList": [
+        4002102
+      ],
+      "stageAdvanceType": 1
+    },
+    "4002102": {
+      "id": 4002102,
+      "caseId": 4002,
+      "clueIdList": [
+        4002201,
+        4002202,
+        4002203,
+        4002204,
+        4002205
+      ],
+      "nextStageList": [
+        4002103
+      ],
+      "stageAdvanceType": 1
+    },
+    "4002103": {
+      "id": 4002103,
+      "caseId": 4002,
+      "clueIdList": [
+        4002206,
+        4002207
+      ],
+      "nextStageList": [
+        4002104
+      ],
+      "stageAdvanceType": 1
+    },
+    "4002104": {
+      "id": 4002104,
+      "caseId": 4002,
+      "clueIdList": [
+        4002208
+      ],
+      "stageAdvanceType": 1
+    },
+    "4003101": {
+      "id": 4003101,
+      "caseId": 4003,
+      "nextStageList": [
+        4003102
+      ],
+      "stageAdvanceType": 1
+    },
+    "4003102": {
+      "id": 4003102,
+      "caseId": 4003,
+      "clueIdList": [
+        4003201,
+        4003202,
+        4003203,
+        4003204
+      ],
+      "nextStageList": [
+        4003103
+      ],
+      "stageAdvanceType": 1
+    },
+    "4003103": {
+      "id": 4003103,
+      "caseId": 4003,
+      "nextStageList": [
+        4003104
+      ],
+      "stageAdvanceType": 1
+    },
+    "4003104": {
+      "id": 4003104,
+      "caseId": 4003,
+      "clueIdList": [
+        4003205,
+        4003206,
+        4003207
+      ],
+      "nextStageList": [
+        4003105
+      ],
+      "stageAdvanceType": 1
+    },
+    "4003105": {
+      "id": 4003105,
+      "caseId": 4003,
+      "clueIdList": [
+        4003208
+      ],
+      "stageAdvanceType": 1
     }
   }
 }

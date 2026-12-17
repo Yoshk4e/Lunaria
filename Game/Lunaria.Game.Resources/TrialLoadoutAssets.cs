@@ -4,7 +4,6 @@ namespace Lunaria.Game.Resources;
 
 public sealed partial class TrialLoadoutAssets
 {
-    private const uint BasisPoints = 10_000;
     private readonly GameData _assets;
     private readonly Dictionary<uint, PTmpTalentTable[]> _talents;
     private readonly Dictionary<uint, PTmpMotiveTable> _motives;
@@ -19,7 +18,6 @@ public sealed partial class TrialLoadoutAssets
         _motives = assets.PTmpMotiveTable.Values.ToDictionary(row => row.Id);
         _mainLoadouts = assets.PTmpMainEquipmentTable.Values.ToDictionary(row => row.Id);
         _subLoadouts = assets.PTmpSubEquipmentTable.Values.ToDictionary(row => row.Id);
-        InitializeEquipment();
     }
 
     public IEnumerable<AttributeModifier> Modifiers(uint character, PTmpTrainingGroupTable training, uint ownedConstellation)
@@ -31,7 +29,7 @@ public sealed partial class TrialLoadoutAssets
         };
         return TalentModifiers(character, training.TalentDataId)
             .Concat(MotiveModifiers(training.MotiveDataId))
-            .Concat(EquipmentModifiers(training))
+            .Concat(_assets.Equipment.Modifiers(EquipmentLoadouts(training)))
             .Concat(_assets.Constellations.Modifiers(character, constellation));
     }
 
@@ -50,6 +48,21 @@ public sealed partial class TrialLoadoutAssets
             return [];
         var row = Require(_motives, id, "P_TmpMotiveTable.json");
         return _assets.Motives.Modifiers(row.MotiveId, row.Level, _assets.Motives.BreakLevelFor(row.Level), row.Refine);
+    }
+
+    private IEnumerable<EquipmentLoadout> EquipmentLoadouts(PTmpTrainingGroupTable training)
+    {
+        if (training.MainEquipmentDataId != 0)
+        {
+            var main = Require(_mainLoadouts, training.MainEquipmentDataId, "P_TmpMainEquipmentTable.json");
+            yield return new(main.EquipmentId, main.RefineLevel,
+                main.EnchantId.Select((id, index) => new EquipmentEnchant(id, main.EnchantLevel.ElementAtOrDefault(index))).ToArray());
+        }
+        foreach (var id in new[] { training.SubEquipmentId1, training.SubEquipmentId2, training.SubEquipmentId3, training.SubEquipmentId4 }.Where(id => id != 0))
+        {
+            var sub = Require(_subLoadouts, id, "P_TmpSubEquipmentTable.json");
+            yield return new(sub.EquipmentId, sub.RefineLevel, []);
+        }
     }
 
     private static T Require<T>(IReadOnlyDictionary<uint, T> rows, uint id, string table) where T : class =>

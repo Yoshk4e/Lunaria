@@ -104,6 +104,45 @@
       "skill": [
         83003003
       ]
+    },
+    "84001": {
+      "id": 84001,
+      "name": 1900999023,
+      "description": 1900999023,
+      "elementType": 6,
+      "cost": 2,
+      "summonedId": 84001,
+      "level": 20,
+      "worldLevelCoef": 5,
+      "skill": [
+        84001003
+      ]
+    },
+    "84002": {
+      "id": 84002,
+      "name": 1900999024,
+      "description": 1900999024,
+      "elementType": 6,
+      "cost": 2,
+      "summonedId": 84002,
+      "level": 20,
+      "worldLevelCoef": 5,
+      "skill": [
+        84002003
+      ]
+    },
+    "84003": {
+      "id": 84003,
+      "name": 1900999025,
+      "description": 1900999025,
+      "elementType": 6,
+      "cost": 2,
+      "summonedId": 84003,
+      "level": 20,
+      "worldLevelCoef": 5,
+      "skill": [
+        84003003
+      ]
     }
   }
 }

@@ -1,0 +1,434 @@
+{
+  "P_GlobalEventTable": {
+    "101": {
+      "id": 101,
+      "subType": 1,
+      "mainType": 1,
+      "name": 1010200001,
+      "describe": 1010201001,
+      "clientJudge": false
+    },
+    "102": {
+      "id": 102,
+      "subType": 2,
+      "mainType": 1,
+      "name": 1010200002,
+      "describe": 1010201002,
+      "clientJudge": false
+    },
+    "103": {
+      "id": 103,
+      "subType": 3,
+      "mainType": 1,
+      "name": 1010200003,
+      "describe": 1010201003,
+      "clientJudge": false
+    },
+    "104": {
+      "id": 104,
+      "subType": 21,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "105": {
+      "id": 105,
+      "subType": 40,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "106": {
+      "id": 106,
+      "subType": 47,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "107": {
+      "id": 107,
+      "subType": 48,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "108": {
+      "id": 108,
+      "subType": 49,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "109": {
+      "id": 109,
+      "subType": 50,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "110": {
+      "id": 110,
+      "subType": 51,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "111": {
+      "id": 111,
+      "subType": 61,
+      "mainType": 1,
+      "clientJudge": false
+    },
+    "201": {
+      "id": 201,
+      "subType": 6,
+      "mainType": 2,
+      "name": 1010200006,
+      "describe": 1010201006,
+      "clientJudge": false
+    },
+    "202": {
+      "id": 202,
+      "subType": 7,
+      "mainType": 2,
+      "name": 1010200007,
+      "describe": 1010201007,
+      "clientJudge": false
+    },
+    "203": {
+      "id": 203,
+      "subType": 8,
+      "mainType": 2,
+      "name": 1010200008,
+      "describe": 1010201008,
+      "clientJudge": false
+    },
+    "204": {
+      "id": 204,
+      "subType": 26,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "205": {
+      "id": 205,
+      "subType": 35,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "206": {
+      "id": 206,
+      "subType": 36,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "207": {
+      "id": 207,
+      "subType": 31,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "208": {
+      "id": 208,
+      "subType": 32,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "209": {
+      "id": 209,
+      "subType": 54,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "210": {
+      "id": 210,
+      "subType": 55,
+      "mainType": 2,
+      "clientJudge": false
+    },
+    "301": {
+      "id": 301,
+      "subType": 4,
+      "mainType": 3,
+      "name": 1010200004,
+      "describe": 1010201004,
+      "clientJudge": false
+    },
+    "302": {
+      "id": 302,
+      "subType": 5,
+      "mainType": 3,
+      "name": 1010200005,
+      "describe": 1010201005,
+      "clientJudge": false
+    },
+    "303": {
+      "id": 303,
+      "subType": 44,
+      "mainType": 3,
+      "clientJudge": false
+    },
+    "401": {
+      "id": 401,
+      "subType": 9,
+      "mainType": 4,
+      "name": 1010200009,
+      "describe": 1010201009,
+      "clientJudge": false
+    },
+    "402": {
+      "id": 402,
+      "subType": 10,
+      "mainType": 4,
+      "name": 1010200010,
+      "describe": 1010201010,
+      "clientJudge": false
+    },
+    "403": {
+      "id": 403,
+      "subType": 22,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "404": {
+      "id": 404,
+      "subType": 23,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "405": {
+      "id": 405,
+      "subType": 24,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "406": {
+      "id": 406,
+      "subType": 25,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "407": {
+      "id": 407,
+      "subType": 28,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "408": {
+      "id": 408,
+      "subType": 29,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "409": {
+      "id": 409,
+      "subType": 39,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "410": {
+      "id": 410,
+      "subType": 41,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "411": {
+      "id": 411,
+      "subType": 52,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "412": {
+      "id": 412,
+      "subType": 53,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "413": {
+      "id": 413,
+      "subType": 56,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "414": {
+      "id": 414,
+      "subType": 57,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "415": {
+      "id": 415,
+      "subType": 58,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "416": {
+      "id": 416,
+      "subType": 59,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "417": {
+      "id": 417,
+      "subType": 60,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "418": {
+      "id": 418,
+      "subType": 62,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "419": {
+      "id": 419,
+      "subType": 113,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "420": {
+      "id": 420,
+      "subType": 114,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "421": {
+      "id": 421,
+      "subType": 115,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "422": {
+      "id": 422,
+      "subType": 126,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "423": {
+      "id": 423,
+      "subType": 127,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "424": {
+      "id": 424,
+      "subType": 128,
+      "mainType": 4,
+      "clientJudge": false
+    },
+    "501": {
+      "id": 501,
+      "subType": 12,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "504": {
+      "id": 504,
+      "subType": 27,
+      "mainType": 5,
+      "clientJudge": true
+    },
+    "505": {
+      "id": 505,
+      "subType": 30,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "506": {
+      "id": 506,
+      "subType": 37,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "507": {
+      "id": 507,
+      "subType": 38,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "508": {
+      "id": 508,
+      "subType": 34,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "509": {
+      "id": 509,
+      "subType": 42,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "510": {
+      "id": 510,
+      "subType": 43,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "511": {
+      "id": 511,
+      "subType": 45,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "512": {
+      "id": 512,
+      "subType": 46,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "513": {
+      "id": 513,
+      "subType": 123,
+      "mainType": 5,
+      "clientJudge": false
+    },
+    "601": {
+      "id": 601,
+      "subType": 16,
+      "mainType": 6,
+      "clientJudge": true
+    },
+    "602": {
+      "id": 602,
+      "subType": 33,
+      "mainType": 6,
+      "clientJudge": false
+    },
+    "603": {
+      "id": 603,
+      "subType": 69,
+      "mainType": 6,
+      "clientJudge": true
+    },
+    "604": {
+      "id": 604,
+      "subType": 112,
+      "mainType": 6,
+      "clientJudge": true
+    },
+    "701": {
+      "id": 701,
+      "subType": 11,
+      "mainType": 7,
+      "name": 1010200011,
+      "describe": 1010201011,
+      "clientJudge": false
+    },
+    "702": {
+      "id": 702,
+      "subType": 15,
+      "mainType": 7,
+      "clientJudge": true
+    },
+    "703": {
+      "id": 703,
+      "subType": 103,
+      "mainType": 7,
+      "clientJudge": true
+    },
+    "704": {
+      "id": 704,
+      "subType": 104,
+      "mainType": 7,
+      "clientJudge": true
+    },
+    "705": {
+      "id": 705,
+      "subType": 161,
+      "mainType": 7,
+      "clientJudge": true
+    }
+  }
+}

@@ -2,13 +2,13 @@
   "P_BagTable": {
     "1": {
       "id": 1,
-      "maxCell": 300,
+      "maxCell": 800,
       "bagType": 1,
       "desc": 1010700139
     },
     "2": {
       "id": 2,
-      "maxCell": 800,
+      "maxCell": 2000,
       "bagType": 2,
       "bagFilterType": 1,
       "desc": 1010700133
@@ -23,6 +23,20 @@
       "id": 4,
       "maxCell": 100,
       "bagType": 4
+    },
+    "5": {
+      "id": 5,
+      "maxCell": 2000,
+      "bagType": 5,
+      "bagFilterType": 7,
+      "desc": 1320000019
+    },
+    "6": {
+      "id": 6,
+      "maxCell": 1000,
+      "bagType": 6,
+      "bagFilterType": 8,
+      "desc": 1320000020
     }
   }
 }

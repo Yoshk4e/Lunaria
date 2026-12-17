@@ -48,7 +48,7 @@ public sealed class MailAssets
                 || !uint.TryParse(parts[1], out var count)
                 || itemId == 0
                 || count == 0)
-                continue;
+                throw new ResourceException("P_TemplateMailTable.json", $"invalid attachment {entry}");
 
             grants.Add(new ItemGrant(itemId, count));
         }

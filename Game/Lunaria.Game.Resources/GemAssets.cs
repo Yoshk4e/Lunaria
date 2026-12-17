@@ -21,12 +21,12 @@ public sealed class GemAssets
 
         var settings = config.Values.ToDictionary(r => r.Key, r => r.Value);
 
-        MaxPerCharacter = settings.TryGetValue("MaxGemPerCharacter", out var max)
+        MaxPerCharacter = settings.TryGetValue(GemConstant.MaxGemPerCharacter, out var max)
                           && decimal.TryParse(max, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) && parsed > 0
             ? (int)parsed
             : 3;
 
-        _costs = settings.TryGetValue("GemCost", out var costs)
+        _costs = settings.TryGetValue(GemConstant.GemCost, out var costs)
             ? costs.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Select(text => uint.TryParse(text, CultureInfo.InvariantCulture, out var cost) ? cost : 0)
                 .ToArray()

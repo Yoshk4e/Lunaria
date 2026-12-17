@@ -25,8 +25,8 @@ public sealed class TmpTeamAssets
             .ToDictionary(group => group.Key, group => group.OrderBy(row => row.WorldLevel).ToArray());
         _mapTeams = mapTeams.Values.ToDictionary(row => row.Id);
         _maps = maps;
-        _femaleMainCharacter = constants.Values.Single(row => row.Key == "FemaleMainCharacterID").Value;
-        _maleMainCharacter = constants.Values.Single(row => row.Key == "MaleMainCharacterID").Value;
+        _femaleMainCharacter = constants.Values.Single(row => row.Key == CharacterConstant.FemaleMainCharacterID).Value;
+        _maleMainCharacter = constants.Values.Single(row => row.Key == CharacterConstant.MaleMainCharacterID).Value;
         foreach (var team in _teams.Values)
             if (team.TmpCharacters.Any(id => !_members.ContainsKey(id)))
                 throw new ResourceException("P_TmpTeamTable.json", $"team {team.Id} has an unknown temporary character");

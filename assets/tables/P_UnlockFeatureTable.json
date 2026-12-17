@@ -1,39 +1,1076 @@
 {
   "P_UnlockFeatureTable": {
+    "1001": {
+      "id": 1001,
+      "clientSystemType": 140,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "1002": {
+      "id": 1002,
+      "clientSystemType": 252,
+      "featureName": 1000012200,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "1000146"
+      ]
+    },
+    "1003": {
+      "id": 1003,
+      "clientSystemType": 1,
+      "featureName": 1673000001,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "10001450"
+      ]
+    },
+    "1004": {
+      "id": 1004,
+      "clientSystemType": 2,
+      "featureName": 1000012109,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100140"
+      ]
+    },
+    "1005": {
+      "id": 1005,
+      "clientSystemType": 303,
+      "featureName": 1000012235,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "1000146"
+      ]
+    },
+    "1006": {
+      "id": 1006,
+      "clientSystemType": 309,
+      "featureName": 1000012235,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "1000146"
+      ]
+    },
+    "1007": {
+      "id": 1007,
+      "clientSystemType": 307,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "10001010"
+      ]
+    },
+    "1008": {
+      "id": 1008,
+      "clientSystemType": 301,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "10001010"
+      ]
+    },
+    "1009": {
+      "id": 1009,
+      "clientSystemType": 310,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "1010": {
+      "id": 1010,
+      "clientSystemType": 311,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "1011": {
+      "id": 1011,
+      "clientSystemType": 304,
+      "featureName": 1010300137,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "1012": {
+      "id": 1012,
+      "clientSystemType": 306,
+      "featureName": 1860200331,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "1013": {
+      "id": 1013,
+      "clientSystemType": 400,
+      "featureName": 1000012111,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11001112"
+      ]
+    },
     "1": {
       "id": 1,
-      "unlockConditionId": 103003101,
-      "clientSystemType": 42
+      "clientSystemType": 42,
+      "featureName": 1010100005,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_dailies.icon_title_dailies",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11003222"
+      ]
     },
     "2": {
       "id": 2,
-      "unlockConditionId": 103003101,
-      "clientSystemType": 110
+      "clientSystemType": 110,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11003222"
+      ]
     },
     "3": {
       "id": 3,
-      "unlockConditionId": 103003101,
-      "clientSystemType": 109
+      "clientSystemType": 109,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11003222"
+      ]
     },
     "4": {
       "id": 4,
-      "unlockConditionId": 302011101,
-      "clientSystemType": 12
+      "clientSystemType": 12,
+      "featureName": 1010100010,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_partners.icon_title_partners",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11001001"
+      ]
     },
     "5": {
       "id": 5,
-      "unlockConditionId": 302012101,
-      "clientSystemType": 13
+      "clientSystemType": 13,
+      "featureName": 1010100008,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_role.icon_title_role",
+      "finishDesc": 1000012190,
+      "popup": 2,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
     },
     "6": {
       "id": 6,
-      "unlockConditionId": 302013101,
-      "clientSystemType": 41
+      "clientSystemType": 41,
+      "featureName": 1010100023,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_mindpala.icon_title_mindpala",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100370"
+      ]
     },
     "7": {
       "id": 7,
-      "unlockConditionId": 302014101,
-      "clientSystemType": 100
+      "clientSystemType": 100,
+      "featureName": 1010100025,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_tutorial.icon_title_tutorial",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11001112"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "clientSystemType": 132,
+      "featureName": 1910000052,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_wantedposter.icon_title_wantedposter",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 4,
+      "needCount1": 1,
+      "args1": [
+        "41002"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "clientSystemType": 211,
+      "featureName": 1010100017,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_house.icon_title_house",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100304"
+      ]
+    },
+    "10": {
+      "id": 10,
+      "clientSystemType": 30,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11006011"
+      ]
+    },
+    "11": {
+      "id": 11,
+      "clientSystemType": 82,
+      "featureName": 1010100022,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_RegionalExploration.icon_title_RegionalExploration",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "12": {
+      "id": 12,
+      "clientSystemType": 83,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "13": {
+      "id": 13,
+      "clientSystemType": 28,
+      "featureName": 1010100009,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_mimic.icon_title_mimic",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "14": {
+      "id": 14,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11009005"
+      ]
+    },
+    "15": {
+      "id": 15,
+      "clientSystemType": 44,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "16": {
+      "id": 16,
+      "clientSystemType": 80,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "17": {
+      "id": 17,
+      "clientSystemType": 64,
+      "featureName": 1010100014,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_gacha.icon_title_gacha",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002054"
+      ]
+    },
+    "18": {
+      "id": 18,
+      "clientSystemType": 205,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "19": {
+      "id": 19,
+      "clientSystemType": 206,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "20": {
+      "id": 20,
+      "clientSystemType": 200,
+      "featureName": 1010100027,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_RegionalExploration.icon_title_RegionalExploration",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11001119"
+      ]
+    },
+    "21": {
+      "id": 21,
+      "clientSystemType": 161,
+      "featureName": 1010100028,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_affinity.icon_title_affinity",
+      "levelBTitle": 1019900106,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100330"
+      ],
+      "jumpId": 13302
+    },
+    "22": {
+      "id": 22,
+      "clientSystemType": 153,
+      "featureName": 1012200007,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_bag.icon_title_bag",
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100121"
+      ]
+    },
+    "23": {
+      "id": 23,
+      "clientSystemType": 233,
+      "featureName": 1012200007,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_bag.icon_title_bag",
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 28,
+      "needCount1": 1,
+      "args1": [
+        "10101"
+      ]
+    },
+    "24": {
+      "id": 24,
+      "clientSystemType": 236,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100304"
+      ]
+    },
+    "25": {
+      "id": 25,
+      "clientSystemType": 238,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100304"
+      ]
+    },
+    "26": {
+      "id": 26,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100304"
+      ]
+    },
+    "27": {
+      "id": 27,
+      "clientSystemType": 246,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100140"
+      ]
+    },
+    "28": {
+      "id": 28,
+      "clientSystemType": 235,
+      "featureName": 1890000002,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_IntelligenceCenter.icon_title_IntelligenceCenter",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100304"
+      ],
+      "jumpId": 13401
+    },
+    "29": {
+      "id": 29,
+      "clientSystemType": 243,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11003222"
+      ]
+    },
+    "30": {
+      "id": 30,
+      "clientSystemType": 247,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "31": {
+      "id": 31,
+      "clientSystemType": 248,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "32": {
+      "id": 32,
+      "clientSystemType": 249,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 4,
+      "needCount1": 1,
+      "args1": [
+        "31100"
+      ]
+    },
+    "33": {
+      "id": 33,
+      "clientSystemType": 250,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "34": {
+      "id": 34,
+      "clientSystemType": 133,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "11002033"
+      ]
+    },
+    "35": {
+      "id": 35,
+      "clientSystemType": 167,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100121"
+      ]
+    },
+    "36": {
+      "id": 36,
+      "clientSystemType": 188,
+      "featureName": 1010100026,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "37": {
+      "id": 37,
+      "clientSystemType": 182,
+      "featureName": 1011010040,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_Experience.icon_title_Experience",
+      "finishDesc": 1000012190,
+      "popup": 2,
+      "needRedDot": false,
+      "subType1": 4,
+      "needCount1": 1,
+      "args1": [
+        "11026"
+      ]
+    },
+    "38": {
+      "id": 38,
+      "clientSystemType": 208,
+      "featureName": 1831100004,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_huntcatalog.icon_title_huntcatalog",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 4,
+      "needCount1": 1,
+      "args1": [
+        "11026"
+      ]
+    },
+    "39": {
+      "id": 39,
+      "clientSystemType": 352,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11003222"
+      ]
+    },
+    "40": {
+      "id": 40,
+      "clientSystemType": 240,
+      "featureName": 1690000001,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_IntelligenceCenter.icon_title_IntelligenceCenter",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": true,
+      "subType1": 4,
+      "needCount1": 1,
+      "args1": [
+        "11005"
+      ]
+    },
+    "41": {
+      "id": 41,
+      "clientSystemType": 241,
+      "popup": 1,
+      "needRedDot": true,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100304"
+      ]
+    },
+    "42": {
+      "id": 42,
+      "clientSystemType": 62,
+      "featureName": 1010700152,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002054"
+      ]
+    },
+    "43": {
+      "id": 43,
+      "clientSystemType": 359,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "44": {
+      "id": 44,
+      "clientSystemType": 368,
+      "featureName": 1673000000,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/T_Title_DetectiveAbility.T_Title_DetectiveAbility",
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100106"
+      ]
+    },
+    "45": {
+      "id": 45,
+      "featureName": 1010100029,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_voicepipecafe.icon_title_voicepipecafe",
+      "levelBTitle": 1019900106,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 15,
+      "needCount1": 1,
+      "args1": [
+        "2100901"
+      ]
+    },
+    "46": {
+      "id": 46,
+      "featureName": 1890000002,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/Title/icon_title_IntelligenceCenter.icon_title_IntelligenceCenter",
+      "levelBTitle": 1019900106,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 999,
+      "jumpId": 13401
+    },
+    "47": {
+      "id": 47,
+      "clientSystemType": 296,
+      "featureName": 1010700158,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002054"
+      ]
+    },
+    "48": {
+      "id": 48,
+      "clientSystemType": 354,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11009005"
+      ]
+    },
+    "49": {
+      "id": 49,
+      "clientSystemType": 355,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11009005"
+      ]
+    },
+    "50": {
+      "id": 50,
+      "clientSystemType": 4,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 129,
+      "needCount1": 1,
+      "args1": [
+        "10011"
+      ]
+    },
+    "51": {
+      "id": 51,
+      "clientSystemType": 371,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 129,
+      "needCount1": 1,
+      "args1": [
+        "10021"
+      ]
+    },
+    "52": {
+      "id": 52,
+      "clientSystemType": 374,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 129,
+      "needCount1": 1,
+      "args1": [
+        "10101"
+      ]
+    },
+    "53": {
+      "id": 53,
+      "clientSystemType": 372,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 129,
+      "needCount1": 1,
+      "args1": [
+        "10321"
+      ]
+    },
+    "54": {
+      "id": 54,
+      "clientSystemType": 373,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 129,
+      "needCount1": 1,
+      "args1": [
+        "10391"
+      ]
+    },
+    "55": {
+      "id": 55,
+      "clientSystemType": 9,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 4,
+      "needCount1": 1,
+      "args1": [
+        "11001"
+      ]
+    },
+    "56": {
+      "id": 56,
+      "featureName": 1673000001,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/icon_submodule_charactor_ultimatehand.icon_submodule_charactor_ultimatehand",
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "10001450"
+      ]
+    },
+    "57": {
+      "id": 57,
+      "featureName": 1673000002,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_CloselyObserve.T_HUDOperation_CloselyObserve",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1100106"
+      ]
+    },
+    "58": {
+      "id": 58,
+      "featureName": 1673000003,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Pegasus.T_HUDOperation_Pegasus",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11009005"
+      ]
+    },
+    "59": {
+      "id": 59,
+      "featureName": 1673000004,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Unlock.T_HUDOperation_Unlock",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 161,
+      "needCount1": 1,
+      "args1": [
+        "10803"
+      ]
+    },
+    "60": {
+      "id": 60,
+      "featureName": 1673000005,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_SwitchStealth.T_HUDOperation_SwitchStealth",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 79,
+      "needCount1": 1,
+      "args1": [
+        "91004003"
+      ]
+    },
+    "61": {
+      "id": 61,
+      "featureName": 1673000006,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Assassination.T_HUDOperation_Assassination",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11025066"
+      ]
+    },
+    "62": {
+      "id": 62,
+      "featureName": 1673000007,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Inspect.T_HUDOperation_Inspect",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002043"
+      ]
+    },
+    "63": {
+      "id": 63,
+      "featureName": 1673000008,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_DarkroomLamp.T_HUDOperation_DarkroomLamp",
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1000157"
+      ]
+    },
+    "64": {
+      "id": 64,
+      "featureName": 1011701012,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "41004014"
+      ]
+    },
+    "65": {
+      "id": 65,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 999
+    },
+    "66": {
+      "id": 66,
+      "clientSystemType": 365,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "67": {
+      "id": 67,
+      "featureName": 1012300032,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 3,
+      "needCount1": 1
+    },
+    "68": {
+      "id": 68,
+      "clientSystemType": 419,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11003222"
+      ]
+    },
+    "69": {
+      "id": 69,
+      "clientSystemType": 423,
+      "featureName": 1990600001,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "70": {
+      "id": 70,
+      "clientSystemType": 31,
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002003"
+      ]
+    },
+    "71": {
+      "id": 71,
+      "featureName": 1673000001,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/icon_submodule_charactor_ultimatehand.icon_submodule_charactor_ultimatehand",
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 15,
+      "needCount1": 1,
+      "args1": [
+        "1101201"
+      ]
+    },
+    "72": {
+      "id": 72,
+      "featureName": 1673000002,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_CloselyObserve.T_HUDOperation_CloselyObserve",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 161,
+      "needCount1": 1,
+      "args1": [
+        "1002"
+      ],
+      "jumpId": 27000
+    },
+    "73": {
+      "id": 73,
+      "featureName": 1673000003,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Pegasus.T_HUDOperation_Pegasus",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11009005"
+      ]
+    },
+    "74": {
+      "id": 74,
+      "featureName": 1673000004,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Unlock.T_HUDOperation_Unlock",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 161,
+      "needCount1": 1,
+      "args1": [
+        "10803"
+      ]
+    },
+    "75": {
+      "id": 75,
+      "featureName": 1673000005,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_SwitchStealth.T_HUDOperation_SwitchStealth",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 15,
+      "needCount1": 1,
+      "args1": [
+        "14001601"
+      ]
+    },
+    "76": {
+      "id": 76,
+      "featureName": 1673000006,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Assassination.T_HUDOperation_Assassination",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 15,
+      "needCount1": 1,
+      "args1": [
+        "14001701"
+      ]
+    },
+    "77": {
+      "id": 77,
+      "featureName": 1673000007,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_Inspect.T_HUDOperation_Inspect",
+      "levelBTitle": 1019900120,
+      "finishDesc": 1000012190,
+      "popup": 4,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "11002043"
+      ],
+      "jumpId": 27000
+    },
+    "78": {
+      "id": 78,
+      "featureName": 1673000008,
+      "finishIcon": "/Game/UI/Common/Atlas/Icon/HUDOperation/T_HUDOperation_DarkroomLamp.T_HUDOperation_DarkroomLamp",
+      "popup": 1,
+      "needRedDot": false,
+      "subType1": 5,
+      "needCount1": 1,
+      "args1": [
+        "1000157"
+      ]
     }
   }
 }

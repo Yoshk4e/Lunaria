@@ -1,0 +1,389 @@
+{
+  "P_MainEquipmentEnchantPoolTable": {
+    "101": {
+      "id": 101,
+      "poolId": 101,
+      "enchantId": 1,
+      "effective": false,
+      "weight": 15000
+    },
+    "102": {
+      "id": 102,
+      "poolId": 101,
+      "enchantId": 2,
+      "effective": false,
+      "weight": 15000
+    },
+    "103": {
+      "id": 103,
+      "poolId": 101,
+      "enchantId": 3,
+      "effective": false,
+      "weight": 15000
+    },
+    "104": {
+      "id": 104,
+      "poolId": 101,
+      "enchantId": 4,
+      "effective": false,
+      "weight": 10000
+    },
+    "105": {
+      "id": 105,
+      "poolId": 101,
+      "enchantId": 5,
+      "effective": false,
+      "weight": 10000
+    },
+    "106": {
+      "id": 106,
+      "poolId": 101,
+      "enchantId": 6,
+      "effective": false,
+      "weight": 10000
+    },
+    "107": {
+      "id": 107,
+      "poolId": 101,
+      "enchantId": 7,
+      "effective": false,
+      "weight": 8000
+    },
+    "108": {
+      "id": 108,
+      "poolId": 101,
+      "enchantId": 8,
+      "effective": false,
+      "weight": 8000
+    },
+    "109": {
+      "id": 109,
+      "poolId": 101,
+      "enchantId": 9,
+      "effective": false,
+      "weight": 10000
+    },
+    "110": {
+      "id": 110,
+      "poolId": 101,
+      "enchantId": 10,
+      "effective": false,
+      "weight": 10000
+    },
+    "111": {
+      "id": 111,
+      "poolId": 101,
+      "enchantId": 11,
+      "effective": false,
+      "weight": 10000
+    },
+    "112": {
+      "id": 112,
+      "poolId": 101,
+      "enchantId": 12,
+      "effective": false,
+      "weight": 10000
+    },
+    "113": {
+      "id": 113,
+      "poolId": 101,
+      "enchantId": 13,
+      "effective": false,
+      "weight": 10000
+    },
+    "115": {
+      "id": 115,
+      "poolId": 101,
+      "enchantId": 15,
+      "effective": false,
+      "weight": 8000
+    },
+    "116": {
+      "id": 116,
+      "poolId": 101,
+      "enchantId": 16,
+      "effective": false,
+      "weight": 8000
+    },
+    "117": {
+      "id": 117,
+      "poolId": 101,
+      "enchantId": 17,
+      "effective": false,
+      "weight": 8000
+    },
+    "118": {
+      "id": 118,
+      "poolId": 101,
+      "enchantId": 18,
+      "effective": false,
+      "weight": 8000
+    },
+    "119": {
+      "id": 119,
+      "poolId": 101,
+      "enchantId": 19,
+      "effective": false,
+      "weight": 8000
+    },
+    "120": {
+      "id": 120,
+      "poolId": 101,
+      "enchantId": 20,
+      "effective": false,
+      "weight": 8000
+    },
+    "121": {
+      "id": 121,
+      "poolId": 101,
+      "enchantId": 21,
+      "effective": false,
+      "weight": 8000
+    },
+    "122": {
+      "id": 122,
+      "poolId": 101,
+      "enchantId": 22,
+      "effective": true,
+      "weight": 5000
+    },
+    "123": {
+      "id": 123,
+      "poolId": 101,
+      "enchantId": 23,
+      "effective": false,
+      "weight": 10000
+    },
+    "201": {
+      "id": 201,
+      "poolId": 201,
+      "enchantId": 5,
+      "effective": true,
+      "weight": 10000
+    },
+    "202": {
+      "id": 202,
+      "poolId": 201,
+      "enchantId": 7,
+      "effective": true,
+      "weight": 8000
+    },
+    "203": {
+      "id": 203,
+      "poolId": 201,
+      "enchantId": 8,
+      "effective": true,
+      "weight": 8000
+    },
+    "204": {
+      "id": 204,
+      "poolId": 201,
+      "enchantId": 18,
+      "effective": true,
+      "weight": 5000
+    },
+    "205": {
+      "id": 205,
+      "poolId": 201,
+      "enchantId": 19,
+      "effective": true,
+      "weight": 5000
+    },
+    "206": {
+      "id": 206,
+      "poolId": 201,
+      "enchantId": 20,
+      "effective": true,
+      "weight": 5000
+    },
+    "207": {
+      "id": 207,
+      "poolId": 201,
+      "enchantId": 21,
+      "effective": true,
+      "weight": 5000
+    },
+    "208": {
+      "id": 208,
+      "poolId": 201,
+      "enchantId": 22,
+      "effective": true,
+      "weight": 12000
+    },
+    "301": {
+      "id": 301,
+      "poolId": 301,
+      "enchantId": 5,
+      "effective": true,
+      "weight": 10000
+    },
+    "302": {
+      "id": 302,
+      "poolId": 301,
+      "enchantId": 16,
+      "effective": true,
+      "weight": 8000
+    },
+    "303": {
+      "id": 303,
+      "poolId": 301,
+      "enchantId": 17,
+      "effective": true,
+      "weight": 8000
+    },
+    "304": {
+      "id": 304,
+      "poolId": 301,
+      "enchantId": 18,
+      "effective": true,
+      "weight": 5000
+    },
+    "305": {
+      "id": 305,
+      "poolId": 301,
+      "enchantId": 19,
+      "effective": true,
+      "weight": 5000
+    },
+    "306": {
+      "id": 306,
+      "poolId": 301,
+      "enchantId": 20,
+      "effective": true,
+      "weight": 5000
+    },
+    "307": {
+      "id": 307,
+      "poolId": 301,
+      "enchantId": 21,
+      "effective": true,
+      "weight": 5000
+    },
+    "308": {
+      "id": 308,
+      "poolId": 301,
+      "enchantId": 22,
+      "effective": true,
+      "weight": 12000
+    },
+    "401": {
+      "id": 401,
+      "poolId": 401,
+      "enchantId": 2,
+      "effective": true,
+      "weight": 10000
+    },
+    "402": {
+      "id": 402,
+      "poolId": 401,
+      "enchantId": 5,
+      "effective": true,
+      "weight": 8000
+    },
+    "403": {
+      "id": 403,
+      "poolId": 401,
+      "enchantId": 15,
+      "effective": true,
+      "weight": 8000
+    },
+    "404": {
+      "id": 404,
+      "poolId": 401,
+      "enchantId": 18,
+      "effective": true,
+      "weight": 5000
+    },
+    "405": {
+      "id": 405,
+      "poolId": 401,
+      "enchantId": 19,
+      "effective": true,
+      "weight": 5000
+    },
+    "406": {
+      "id": 406,
+      "poolId": 401,
+      "enchantId": 20,
+      "effective": true,
+      "weight": 5000
+    },
+    "407": {
+      "id": 407,
+      "poolId": 401,
+      "enchantId": 21,
+      "effective": true,
+      "weight": 5000
+    },
+    "408": {
+      "id": 408,
+      "poolId": 401,
+      "enchantId": 22,
+      "effective": true,
+      "weight": 5000
+    },
+    "501": {
+      "id": 501,
+      "poolId": 501,
+      "enchantId": 4,
+      "effective": true,
+      "weight": 10000
+    },
+    "502": {
+      "id": 502,
+      "poolId": 501,
+      "enchantId": 5,
+      "effective": true,
+      "weight": 10000
+    },
+    "503": {
+      "id": 503,
+      "poolId": 501,
+      "enchantId": 6,
+      "effective": true,
+      "weight": 10000
+    },
+    "504": {
+      "id": 504,
+      "poolId": 501,
+      "enchantId": 23,
+      "effective": true,
+      "weight": 10000
+    },
+    "505": {
+      "id": 505,
+      "poolId": 501,
+      "enchantId": 18,
+      "effective": true,
+      "weight": 5000
+    },
+    "506": {
+      "id": 506,
+      "poolId": 501,
+      "enchantId": 19,
+      "effective": true,
+      "weight": 5000
+    },
+    "507": {
+      "id": 507,
+      "poolId": 501,
+      "enchantId": 20,
+      "effective": true,
+      "weight": 5000
+    },
+    "508": {
+      "id": 508,
+      "poolId": 501,
+      "enchantId": 21,
+      "effective": true,
+      "weight": 5000
+    },
+    "509": {
+      "id": 509,
+      "poolId": 501,
+      "enchantId": 22,
+      "effective": true,
+      "weight": 12000
+    }
+  }
+}

@@ -17,7 +17,9 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, CTaskTaskUITable> CTaskTaskUITable = [];
     internal readonly Dictionary<string, CTaskTaskUITablePOI> CTaskTaskUITablePOI = [];
     internal readonly Dictionary<string, PAchievementTable> PAchievementTable = [];
-    internal readonly Dictionary<string, PActivityTable> PActivityTable = [];
+    internal readonly Dictionary<string, PAchievementGroupTable> PAchievementGroupTable = [];
+    internal readonly Dictionary<string, PAchievementCategoryTable> PAchievementCategoryTable = [];
+    internal readonly Dictionary<string, PNewActivityTable> PNewActivityTable = [];
     internal readonly Dictionary<string, PBattleFieldRewardGroupTable> PBattleFieldRewardGroupTable = [];
     internal readonly Dictionary<string, PBattleFieldRewardTable> PBattleFieldRewardTable = [];
     internal readonly Dictionary<string, PBattlePass> PBattlePass = [];
@@ -27,6 +29,12 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PCaseEvidenceTable> PCaseEvidenceTable = [];
     internal readonly Dictionary<string, PCaseStageTable> PCaseStageTable = [];
     internal readonly Dictionary<string, PCaseTable> PCaseTable = [];
+    internal readonly Dictionary<string, CCaseClueUITable> CCaseClueUITable = [];
+    internal readonly Dictionary<string, CCaseStageCluePlacement> CCaseStageCluePlacement = [];
+    internal readonly Dictionary<string, CCaseStageTable> CCaseStageTable = [];
+    internal readonly Dictionary<string, CCaseUITable> CCaseUITable = [];
+    internal readonly Dictionary<string, CCaseConclusionAddButton> CCaseConclusionAddButton = [];
+    internal readonly Dictionary<string, CCasePerform> CCasePerform = [];
     internal readonly Dictionary<string, PCharacterConstTable> PCharacterConstTable = [];
     internal readonly Dictionary<string, PCharacterConstConfig> PCharacterConstConfig = [];
     internal readonly Dictionary<string, PCharacterSkillGroupTable> PCharacterSkillGroupTable = [];
@@ -43,12 +51,12 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, CFixedAttributeTable> CFixedAttributeTable = [];
     internal readonly Dictionary<string, PBreakLimitTable> PBreakLimitTable = [];
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
+    internal readonly Dictionary<string, PDropTableSystem> PDropTableSystem = [];
     internal readonly Dictionary<string, PFunctionalNPCTable> PFunctionalNPCTable = [];
     internal readonly Dictionary<string, PGachaRebateTable> PGachaRebateTable = [];
     internal readonly Dictionary<string, PGachaTable> PGachaTable = [];
     internal readonly Dictionary<string, PGemGlobalConfig> PGemGlobalConfig = [];
     internal readonly Dictionary<string, PGemTable> PGemTable = [];
-    internal readonly Dictionary<string, PGlobalEventFinishTable> PGlobalEventFinishTable = [];
     internal readonly Dictionary<string, PGraphicGuideTable> PGraphicGuideTable = [];
     internal readonly Dictionary<string, PHordeTable> PHordeTable = [];
     internal readonly Dictionary<string, CRepeatableDungeonsBattleTable> CRepeatableDungeonsBattleTable = [];
@@ -59,6 +67,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PItemEffectTable> PItemEffectTable = [];
     internal readonly Dictionary<string, PItemEffectTypeTable> PItemEffectTypeTable = [];
     internal readonly Dictionary<string, PItemTable> PItemTable = [];
+    internal readonly Dictionary<string, PBagTable> PBagTable = [];
     internal readonly Dictionary<string, PItemTypeTable> PItemTypeTable = [];
     internal readonly Dictionary<string, PLevelUpExpTable> PLevelUpExpTable = [];
     internal readonly Dictionary<string, PLevelUpTemplateTable> PLevelUpTemplateTable = [];
@@ -98,7 +107,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PShopBuffTable> PShopBuffTable = [];
     internal readonly Dictionary<string, PShopTable> PShopTable = [];
     internal readonly Dictionary<string, PSignInActivityRewardTable> PSignInActivityRewardTable = [];
-    internal readonly Dictionary<string, PSilverCreatureCombineTable> PSilverCreatureCombineTable = [];
+    internal readonly Dictionary<string, PSilverCreatureCommon> PSilverCreatureCommon = [];
+    internal readonly Dictionary<string, PSilverCreatureInstituteLevel> PSilverCreatureInstituteLevel = [];
     internal readonly Dictionary<string, PSilverCreatureGrowthTable> PSilverCreatureGrowthTable = [];
     internal readonly Dictionary<string, CSilverCreatureFightAttribute> CSilverCreatureFightAttribute = [];
     internal readonly Dictionary<string, PSkillGrowthCostTable> PSkillGrowthCostTable = [];
@@ -140,11 +150,20 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PSubEquipmentAttrScaleTable> PSubEquipmentAttrScaleTable = [];
     internal readonly Dictionary<string, PMainEquipmentEnchantTable> PMainEquipmentEnchantTable = [];
     internal readonly Dictionary<string, PMainEquipmentEnchantLvTable> PMainEquipmentEnchantLvTable = [];
+    internal readonly Dictionary<string, PMainEquipmentEnchantPoolTable> PMainEquipmentEnchantPoolTable = [];
+    internal readonly Dictionary<string, PMainEquipmentEnchantRandTable> PMainEquipmentEnchantRandTable = [];
     internal readonly Dictionary<string, PSubEquipmentSuitTable> PSubEquipmentSuitTable = [];
     internal readonly Dictionary<string, PEquipmentConstConfig> PEquipmentConstConfig = [];
     internal readonly Dictionary<string, PConstellationTable> PConstellationTable = [];
     internal readonly Dictionary<string, PMapTeamTable> PMapTeamTable = [];
     internal readonly Dictionary<string, PUnlockConditionTable> PUnlockConditionTable = [];
+    internal readonly Dictionary<string, PGlobalEventFinishUnlock> PGlobalEventFinishUnlock = [];
+    internal readonly Dictionary<string, PGlobalEventFinishNewbie> PGlobalEventFinishNewbie = [];
+    internal readonly Dictionary<string, PGlobalEventFinishDailyMisson> PGlobalEventFinishDailyMisson = [];
+    internal readonly Dictionary<string, PGlobalEventFinishAchievement> PGlobalEventFinishAchievement = [];
+    internal readonly Dictionary<string, PGlobalEventTable> PGlobalEventTable = [];
+    internal readonly Dictionary<string, PGuidePlatformTable> PGuidePlatformTable = [];
+    internal readonly Dictionary<string, CGuideStepTable> CGuideStepTable = [];
     internal readonly Dictionary<string, PUnlockFeatureTable> PUnlockFeatureTable = [];
     internal readonly Dictionary<string, PWPAdvContentTable> PWPAdvContentTable = [];
     internal readonly Dictionary<string, PWPAdvDialogTable> PWPAdvDialogTable = [];
@@ -180,6 +199,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public AttribAssets Attribs { get; private set; } = null!;
     public InsideAttributeAssets Inside { get; private set; } = null!;
     public GlobalConfigAssets GlobalConfig { get; private set; } = null!;
+    public InventoryAssets Inventory { get; private set; } = null!;
+    public RookieGuideAssets RookieGuides { get; private set; } = null!;
     public ProgressionAssets Progression { get; private set; } = null!;
     public TeamExpAssets TeamExpAwards { get; private set; } = null!;
     public ItemAssets Items { get; private set; } = null!;
@@ -207,10 +228,12 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public HouseAssets Houses { get; private set; } = null!;
     public DailyMissionAssets DailyMissions { get; private set; } = null!;
     public SignInAssets SignIn { get; private set; } = null!;
+    public ActivityAssets Activities { get; private set; } = null!;
     public RegionProgressAssets RegionProgress { get; private set; } = null!;
     public SilverCreatureAssets SilverCreatures { get; private set; } = null!;
     public TmpTeamAssets TmpTeams { get; private set; } = null!;
     public TrialLoadoutAssets TrialLoadouts { get; private set; } = null!;
+    public EquipmentAssets Equipment { get; private set; } = null!;
     public ConstellationAssets Constellations { get; private set; } = null!;
     public ChargeAssets Charge { get; private set; } = null!;
     public DropTableAssets DropTable { get; private set; } = null!;
@@ -240,6 +263,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Progression = new ProgressionAssets(PLevelUpExpTable, PTeamLevelTable, PWorldLevelTable);
         TeamExpAwards = new TeamExpAssets(PTeamExpAwardTable);
         Items = new ItemAssets(PItemTable, PItemTypeTable, PMoneyTable, PCharacterConstTable);
+        Inventory = new InventoryAssets(PBagTable, PItemTypeTable, PItemTable);
         ItemEffects = new ItemEffectAssets(PItemTable, PItemEffectTable, PItemEffectTypeTable, POutsideBuffTable);
         Maps = new MapAssets(PMapDataTable, PFunctionalNPCTable, PSavePointTemplateTable, PTeleportPointTemplateTable);
         Expose = new ExposeAssets(PSubRegionNPCGroup, PNPCGroupEnterBattle, CNPCGroupTable);
@@ -273,15 +297,21 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PTasksListDailyTask, PTaskStepsDailyTask, PTaskActionsDailyTask,
             Items);
 
-        Cases = new CaseAssets(PCaseTable, PCaseStageTable, PCaseClueTable, PCaseEvidenceTable);
-        Achievements = new AchievementAssets(PAchievementTable, PGlobalEventFinishTable);
-        Unlocks = new UnlockAssets(PUnlockConditionTable, PUnlockFeatureTable, CSystemIDTable, PGlobalEventFinishTable);
+        DailyMissions = new DailyMissionAssets(PDailyMissionTable, PDailyMissionRewardTable, Items);
+        Cases = new CaseAssets(this);
+        if (Cases.UnsupportedAdvanceStages.Count > 0)
+            logger?.LogWarning("Case stages use advancement types absent from the client enum: {StageIds}", string.Join(", ", Cases.UnsupportedAdvanceStages));
+        Achievements = new AchievementAssets(PAchievementTable, PAchievementGroupTable, PAchievementCategoryTable, Items);
+        Unlocks = new UnlockAssets(PUnlockConditionTable, PUnlockFeatureTable, CSystemIDTable,
+            PGlobalEventFinishUnlock.Values.Cast<GlobalEventFinishRow>()
+                .Concat(PGlobalEventFinishNewbie.Values).Concat(PGlobalEventFinishDailyMisson.Values)
+                .Concat(PGlobalEventFinishAchievement.Values), PGlobalEventTable.Values, Achievements.Requirements.Concat(DailyMissions.Requirements));
+        RookieGuides = new RookieGuideAssets(PGuidePlatformTable.Values, CGuideStepTable.Values);
         BattlePasses = new BattlePassAssets(PBattlePass, PBattlePassLevel);
         Houses = new HouseAssets(PHouseV2Table, PHouseLevelTable, PHouseIndustryTable);
 
-        DailyMissions = new DailyMissionAssets(
-            PDailyMissionTable, PDailyMissionRewardTable, PGlobalEventFinishTable);
-        SignIn = new SignInAssets(PActivityTable, PSignInActivityRewardTable, Policy.ActivityWindows);
+        Activities = new ActivityAssets(PNewActivityTable, Items);
+        SignIn = new SignInAssets(Activities, PSignInActivityRewardTable, Items);
 
         RegionProgress = new RegionProgressAssets(
             PRegionProgressTable, PRegionRewardTable, PRegionRewardDataTable, PRegionSequenceTable,
@@ -289,11 +319,13 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PRegionProgressTableMorgue, PRegionProgressTableFour, PRegionProgressTableDayfair,
             PRegionSequenceTableMorgue, PRegionSequenceTableFour, PRegionSequenceTableDayfair,
             PCollectionSubRegionMapping, Drops);
-        SilverCreatures = new SilverCreatureAssets(PSilverCreatureCombineTable, PSilverCreatureGrowthTable,
-            CSilverCreatureFightAttribute, columns);
+        SilverCreatures = new SilverCreatureAssets(this, columns);
+        if (SilverCreatures.MissingGrowthItems.Count > 0)
+            logger?.LogWarning("Silver creature items reference missing growth rows: {ItemIds}", string.Join(", ", SilverCreatures.MissingGrowthItems));
         TmpTeams = new TmpTeamAssets(PTmpTeamTable, PTmpCharacterTable, PTmpTrainingGroupTable,
             PMapTeamTable, Maps, PCharacterConstConfig);
         Constellations = new ConstellationAssets(PConstellationTable, PCharacterTable, Inside);
+        Equipment = new EquipmentAssets(this);
         TrialLoadouts = new TrialLoadoutAssets(this);
         Charge = new ChargeAssets(PChargeAwardTable, PChargeMoneyTable, PMonthCardTable, Items);
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable, CRepeatableDungeonsBattleTable, DropTable);

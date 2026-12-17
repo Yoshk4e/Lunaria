@@ -1,7 +1,7 @@
 namespace Lunaria.Game.Resources.Tables;
 
 /// <summary>
-/// CBT1 client table. The row ID is SilverCreatureID * 100000 + quality * 100 + level
+/// The row ID is SilverCreatureID * 100000 + quality * 100 + level
 /// (s_CSM_OA_SilverCreatureOutsideAttribute.GetInitAttribute); columns are attribute names.
 /// </summary>
 [GameTable("C_SilverCreatureFightAttribute.json", Root = "C_SilverCreatureFightAttribute")]

@@ -1,0 +1,34 @@
+{
+  "P_MainEquipmentEnchantRandTable": {
+    "101": {
+      "id": 101,
+      "poolType": 1,
+      "poolId": 101,
+      "weight": 1000
+    },
+    "201": {
+      "id": 201,
+      "poolType": 2,
+      "poolId": 201,
+      "weight": 1000
+    },
+    "301": {
+      "id": 301,
+      "poolType": 2,
+      "poolId": 301,
+      "weight": 1000
+    },
+    "401": {
+      "id": 401,
+      "poolType": 2,
+      "poolId": 401,
+      "weight": 1000
+    },
+    "501": {
+      "id": 501,
+      "poolType": 2,
+      "poolId": 501,
+      "weight": 1000
+    }
+  }
+}

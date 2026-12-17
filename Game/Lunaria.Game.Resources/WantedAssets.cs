@@ -37,7 +37,7 @@ public sealed class WantedAssets
     private readonly Dictionary<uint, PWPBlessShop> _blessGoods = [];
     private readonly Dictionary<uint, PWantedPosterBlessTable> _blesses = [];
     private readonly Dictionary<uint, PWantedPosterBlessBondTable> _bonds = [];
-    private readonly Dictionary<string, uint> _config = [];
+    private readonly Dictionary<WantedConstant, uint> _config = [];
     private readonly Dictionary<uint, PWPCreatureShop> _creatureGoods = [];
     private readonly Dictionary<uint, PWantedPosterCreatureTable> _creatures = [];
     private readonly Dictionary<uint, PWantedPosterEffect> _effects = [];
@@ -259,9 +259,9 @@ public sealed class WantedAssets
     public IReadOnlyList<PWantedPosterCreatureTable> AllCreatures =>
         _creatures.Values.OrderBy(row => row.Id).ToList();
 
-    public uint CreatureMaxCount => _config.GetValueOrDefault("CreatureMaxCount", defaultValue: 4u);
+    public uint CreatureMaxCount => _config.GetValueOrDefault(WantedConstant.CreatureMaxCount, defaultValue: 4u);
 
-    public uint ReviveMaxHp => _config.GetValueOrDefault("ReviveMaxHp", defaultValue: 10_000u);
+    public uint ReviveMaxHp => _config.GetValueOrDefault(WantedConstant.ReviveMaxHp, defaultValue: 10_000u);
 
     public PWantedPosterTable? Poster(uint id) => _posters.GetValueOrDefault(id);
     public SWantedPosterAwardTable? Award(uint id) => _awards.GetValueOrDefault(id);
@@ -288,11 +288,11 @@ public sealed class WantedAssets
     public bool TryAdvanceAdventure(uint adventureId, uint contentId, uint dialogId, out uint next)
     {
         next = 0;
-        if (AdventureContent(contentId) is not {} content || content.AdventureId != adventureId) return false;
+        if (AdventureContent(contentId) is not { } content || content.AdventureId != adventureId) return false;
 
         if (content.Type == 2)
         {
-            if (!content.DialogId.Contains(dialogId) || AdventureOption(dialogId) is not {} option) return false;
+            if (!content.DialogId.Contains(dialogId) || AdventureOption(dialogId) is not { } option) return false;
 
             next = option.SuccessNextContentId;
             return true;
@@ -302,7 +302,7 @@ public sealed class WantedAssets
         var current = content.DialogId.FirstOrDefault();
         var visited = new HashSet<uint>();
 
-        while (current != 0 && visited.Add(current) && AdventureDialog(current) is {} dialog)
+        while (current != 0 && visited.Add(current) && AdventureDialog(current) is { } dialog)
         {
             if (current == dialogId && dialog.NextId == 0)
             {

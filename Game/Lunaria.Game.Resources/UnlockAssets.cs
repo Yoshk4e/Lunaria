@@ -1,179 +1,97 @@
 using System.Collections.Frozen;
 using System.Globalization;
+using System.Text.Json;
 using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
-public enum GlobalEventSub : uint
-{
-    RoleLvUp = 1,
-    WorldLv = 2,
-    PlayerLv = 3,
-    Task = 4,
-    TaskStep = 5,
-    AddItemType = 6,
-    AddMotiveType = 7,
-    AddMotiveRare = 8,
-    AddHouse = 9,
-    DungeonCount = 10,
-    PassDay = 11,
-    StaminaCost = 22,
-    DungeonTypeCount = 23,
-    CollectItemType = 25,
-    UseItemType = 26,
-    TeleportPoint = 27,
-    WantedFinish = 28,
-    AddHouseAny = 29,
-    SubRegionProgress = 30,
-    PlayerLogin = 21
-}
-
-public enum UnlockCombine : uint
-{
-    And = 1,
-    Or = 2
-}
+public enum UnlockCombine : uint { And = 1, Or = 2 }
+public sealed record EventRequirement(GlobalEventSub SubType, ulong Count, IReadOnlyList<string> Args);
 
 public sealed class UnlockAssets
 {
-    private readonly FrozenDictionary<(uint SubType, ulong Argument), uint[]> _byArgument;
-    private readonly FrozenDictionary<uint, uint[]> _bySubType;
     private readonly FrozenDictionary<uint, PUnlockConditionTable> _conditions;
-    private readonly FrozenDictionary<uint, uint[]> _conditionsBySystem;
+    private readonly FrozenDictionary<uint, GlobalEventFinishRow> _events;
+    private readonly FrozenDictionary<uint, PUnlockFeatureTable> _features;
     private readonly FrozenDictionary<uint, uint> _defaultUnlock;
-    private readonly FrozenDictionary<uint, PGlobalEventFinishTable> _events;
-    private readonly FrozenDictionary<uint, uint[]> _withoutArguments;
+    private readonly FrozenSet<GlobalEventSub> _clientEvents;
+    private readonly FrozenSet<string> _keys;
+    private readonly IReadOnlyList<EventRequirement> _requirements;
 
-    public UnlockAssets(
-        IReadOnlyDictionary<string, PUnlockConditionTable> conditions,
-        IReadOnlyDictionary<string, PUnlockFeatureTable> features,
-        IReadOnlyDictionary<string, CSystemIDTable> systems,
-        IReadOnlyDictionary<string, PGlobalEventFinishTable> events
-    )
+    public UnlockAssets(IReadOnlyDictionary<string, PUnlockConditionTable> conditions,
+        IReadOnlyDictionary<string, PUnlockFeatureTable> features, IReadOnlyDictionary<string, CSystemIDTable> systems,
+        IEnumerable<GlobalEventFinishRow> events, IEnumerable<PGlobalEventTable> eventTypes,
+        IEnumerable<EventRequirement> additionalRequirements)
     {
-        var byId = new Dictionary<uint, PUnlockConditionTable>();
-
-        foreach (var row in conditions.Values)
+        _conditions = conditions.Values.ToFrozenDictionary(row => row.Id);
+        _features = features.Values.ToFrozenDictionary(row => row.Id);
+        var catalogue = new Dictionary<uint, GlobalEventFinishRow>();
+        foreach (var row in events)
         {
-            byId[row.Id] = row;
+            if (catalogue.TryGetValue(row.Id, out var old) && (old.SubType != row.SubType || old.NeedCount != row.NeedCount
+                    || !old.Args.Select(Normalize).SequenceEqual(row.Args.Select(Normalize))))
+                throw new ResourceException("P_GlobalEventFinish", $"conflicting event {row.Id}");
+            catalogue[row.Id] = row;
         }
-
-        if (byId.Count == 0)
-            throw new ResourceException("P_UnlockConditionTable.json", "p_unlockconditiontable has no rows");
-
-        var eventById = new Dictionary<uint, PGlobalEventFinishTable>();
-
-        foreach (var row in events.Values)
+        _events = catalogue.ToFrozenDictionary();
+        foreach (var condition in _conditions.Values)
         {
-            eventById[row.Id] = row;
+            if (condition.UnlockType != (uint)UnlockCombine.And && condition.UnlockType != (uint)UnlockCombine.Or
+                || condition.FinishEvents.Any(id => !_events.ContainsKey(id)))
+                throw new ResourceException("P_UnlockConditionTable.json", $"invalid condition {condition.Id}");
         }
-
-        foreach (var row in byId.Values)
-        foreach (var eventId in row.FinishEvents)
-        {
-            if (!eventById.ContainsKey(eventId))
-                throw new ResourceException(
-                    "P_GlobalEventFinishTable.json",
-                    $"p_unlockconditiontable {row.Id} references invalid event {eventId}");
-        }
-
-        var conditionsBySystem = new Dictionary<uint, List<uint>>();
-
-        foreach (var row in features.Values)
-        {
-            if (!byId.ContainsKey(row.UnlockConditionId))
-                throw new ResourceException(
-                    "P_UnlockConditionTable.json",
-                    $"p_unlockfeaturetable {row.Id} references invalid condition {row.UnlockConditionId}");
-
-            if (!conditionsBySystem.TryGetValue(row.ClientSystemType, out var gated))
-            {
-                gated = [];
-                conditionsBySystem[row.ClientSystemType] = gated;
-            }
-
-            gated.Add(row.UnlockConditionId);
-        }
-
-        var defaultUnlock = new Dictionary<uint, uint>();
-
-        foreach (var row in systems.Values)
-        {
-            defaultUnlock[row.SystemFunctionType] = row.DefaultUnlock;
-        }
-
-        if (defaultUnlock.Count == 0)
-            throw new ResourceException("C_SystemIDTable.json", "c_systemidtable has no rows");
-
-        _conditions = byId.ToFrozenDictionary();
-        _events = eventById.ToFrozenDictionary();
-
-        _bySubType = eventById.Values.GroupBy(row => row.SubType)
-            .ToFrozenDictionary(group => group.Key, group => group.Select(row => row.Id).Order().ToArray());
-
-        _withoutArguments = eventById.Values.Where(row => row.Args.Count == 0).GroupBy(row => row.SubType)
-            .ToFrozenDictionary(group => group.Key, group => group.Select(row => row.Id).Order().ToArray());
-
-        _byArgument = eventById.Values.SelectMany(row => row.Args
-                .Select(ParseArgument).OfType<ulong>().Distinct()
-                .Select(arg => (Key: (row.SubType, arg), row.Id)))
-            .GroupBy(entry => entry.Key)
-            .ToFrozenDictionary(group => group.Key, group => group.Select(entry => entry.Id).Order().ToArray());
-
-        _conditionsBySystem = conditionsBySystem.ToFrozenDictionary(
-            kvp => kvp.Key, kvp => kvp.Value.OrderBy(id => id).ToArray());
-        _defaultUnlock = defaultUnlock.ToFrozenDictionary();
+        _defaultUnlock = systems.Values.GroupBy(row => row.SystemFunctionType)
+            .ToFrozenDictionary(group => group.Key, group => group.First().DefaultUnlock);
+        _clientEvents = eventTypes.Where(row => row.ClientJudge).Select(row => row.SubType).ToFrozenSet();
+        _requirements = _events.Values.Select(row => new EventRequirement(row.SubType, row.NeedCount, row.Args))
+            .Concat(_features.Values.SelectMany(Requirements)).Concat(additionalRequirements)
+            .DistinctBy(rule => Key(rule.SubType, rule.Args)).ToArray();
+        _keys = _requirements.Select(rule => Key(rule.SubType, rule.Args)).ToFrozenSet();
     }
 
-    public bool IsUnlocked(uint systemType, Func<uint, bool> isFinished)
+    public IReadOnlyList<uint> Conditions => _conditions.Keys.Order().ToArray();
+    public IReadOnlyList<uint> Features => _features.Keys.Order().ToArray();
+    public IReadOnlyList<uint> Systems => _defaultUnlock.Keys.Concat(_features.Values.Select(row => row.ClientSystemType)).Distinct().Order().ToArray();
+    public bool HasCondition(uint id) => id == 0 || _conditions.ContainsKey(id);
+    public bool HasFeature(uint id) => _features.ContainsKey(id);
+    public bool ClientCanReport(GlobalEventSub type) => _clientEvents.Contains(type);
+    public bool HasCounter(GlobalEventSub type, IReadOnlyList<string> args) => _keys.Contains(Key(type, args));
+    public bool IsConditionMet(uint id, Func<uint, bool> isFinished) => id == 0 || _conditions.TryGetValue(id, out var rule)
+        && (rule.UnlockType == (uint)UnlockCombine.Or ? rule.FinishEvents.Any(isFinished) : rule.FinishEvents.All(isFinished));
+    public bool IsEventMet(uint id, Func<GlobalEventSub, IReadOnlyList<string>, ulong> progress) =>
+        _events.TryGetValue(id, out var row) && progress(row.SubType, row.Args) >= row.NeedCount;
+    public bool IsFeatureMet(uint id, Func<GlobalEventSub, IReadOnlyList<string>, ulong> progress) =>
+        _features.TryGetValue(id, out var row) && Requirements(row).All(rule => progress(rule.SubType, rule.Args) >= rule.Count);
+    public bool IsUnlocked(uint system, Func<uint, bool> featureMet)
     {
-        if (!_conditionsBySystem.TryGetValue(systemType, out var conditionIds) || conditionIds.Length == 0)
-            return _defaultUnlock.TryGetValue(systemType, out var fallback) && fallback == 1;
-
-        return conditionIds.All(id => ConditionMet(_conditions[id], isFinished));
+        var features = _features.Values.Where(row => row.ClientSystemType == system).ToArray();
+        return features.Length == 0 ? _defaultUnlock.GetValueOrDefault(system) == 1 : features.All(row => featureMet(row.Id));
     }
 
-    public IReadOnlyList<uint> UnlockedSystems(Func<uint, bool> isFinished) =>
-        _defaultUnlock.Keys
-            .Concat(_conditionsBySystem.Keys)
-            .Distinct()
-            .Where(system => IsUnlocked(system, isFinished))
-            .OrderBy(system => system)
-            .ToList();
+    private static IEnumerable<EventRequirement> Requirements(PUnlockFeatureTable row)
+    {
+        if (row.SubType1 != 0) yield return new(row.SubType1, row.NeedCount1, row.Args1);
+        if (row.SubType2 != 0) yield return new(row.SubType2, row.NeedCount2, row.Args2);
+        if (row.SubType3 != 0) yield return new(row.SubType3, row.NeedCount3, row.Args3);
+    }
 
-    public IReadOnlyList<uint> EventsOfSubType(GlobalEventSub subType) =>
-        _bySubType.GetValueOrDefault((uint)subType) ?? [];
-
-    public IReadOnlyList<uint> StepEvents(ulong stepId) => ArgEvents(GlobalEventSub.TaskStep, stepId);
-    public IReadOnlyList<uint> TaskEvents(uint taskId) => ArgEvents(GlobalEventSub.Task, taskId);
-    public IReadOnlyList<uint> LoginEvents() => EventsOfSubType(GlobalEventSub.PlayerLogin);
-
-    public IReadOnlyList<uint> ArgEvents(GlobalEventSub subType, ulong id) =>
-        _byArgument.GetValueOrDefault(((uint)subType, id)) ?? [];
-
-    public IReadOnlyList<uint> CountEvents(GlobalEventSub subType) =>
-        _withoutArguments.GetValueOrDefault((uint)subType) ?? [];
-
-    public IReadOnlyList<uint> MotiveTypeEvents(uint identity) => ArgEvents(GlobalEventSub.AddMotiveType, identity);
-    public IReadOnlyList<uint> MotiveRareEvents(uint rarity) => ArgEvents(GlobalEventSub.AddMotiveRare, rarity);
-
-    public ulong? FirstNumericArg(uint eventId) =>
-        _events.GetValueOrDefault(eventId)?.Args.Select(ParseArgument).FirstOrDefault(value => value is > 0);
-
-    public bool IsClientReportable(uint eventId) =>
-        _events.GetValueOrDefault(eventId)?.SubType is 12 or 15 or 16;
-
-    private static ulong? ParseArgument(string argument) =>
-        decimal.TryParse(argument, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
-        && number >= 0 && number <= ulong.MaxValue && number == decimal.Truncate(number) ?
-            (ulong)number :
-            null;
-
-    public bool IsConditionMet(uint id, Func<uint, bool> isFinished) =>
-        id == 0 || _conditions.TryGetValue(id, out var condition) && ConditionMet(condition, isFinished);
-
-    private static bool ConditionMet(PUnlockConditionTable condition, Func<uint, bool> isFinished) =>
-        condition.UnlockType == (uint)UnlockCombine.Or ?
-            condition.FinishEvents.Any(isFinished) :
-            condition.FinishEvents.All(isFinished);
+    public static string Normalize(string value) => decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+        ? number.ToString("G29", CultureInfo.InvariantCulture) : value.Trim();
+    public static string Key(GlobalEventSub type, IReadOnlyList<string> args) =>
+        JsonSerializer.Serialize(new { Type = type, Args = args.Select(Normalize) });
+    public static IReadOnlyList<ulong> NumericArgs(IEnumerable<string> args) => args.SelectMany(value => value.Split(','))
+        .Select(Normalize).Select(value => ulong.Parse(value, CultureInfo.InvariantCulture)).Distinct().ToArray();
+    public IReadOnlyList<EventRequirement> EventsOfSubType(GlobalEventSub type) => _requirements.Where(row => row.SubType == type).ToArray();
+    public IReadOnlyList<EventRequirement> ArgEvents(GlobalEventSub type, ulong arg) => _requirements.Where(row => row.SubType == type
+        && row.Args.Select(Normalize).Contains(arg.ToString(CultureInfo.InvariantCulture))).ToArray();
+    public IReadOnlyList<EventRequirement> CountEvents(GlobalEventSub type) => _requirements.Where(row => row.SubType == type
+        && (row.Args.Count == 0 || row.Args.Count == 1 && Normalize(row.Args[0]) == "0")).ToArray();
+    public IReadOnlyList<EventRequirement> StepEvents(ulong id) => ArgEvents(GlobalEventSub.TaskStep, id);
+    public IReadOnlyList<EventRequirement> TaskEvents(uint id) => ArgEvents(GlobalEventSub.Task, id);
+    public IReadOnlyList<EventRequirement> LoginEvents() => EventsOfSubType(GlobalEventSub.PlayerLogin);
+    public IReadOnlyList<EventRequirement> MotiveTypeEvents(uint id) => ArgEvents(GlobalEventSub.AddMotiveType, id);
+    public IReadOnlyList<EventRequirement> MotiveRareEvents(uint id) => ArgEvents(GlobalEventSub.AddMotiveRare, id);
+    public static ulong? FirstNumericArg(EventRequirement rule) => rule.Args.Select(Normalize)
+        .Select(value => ulong.TryParse(value, out var number) ? (ulong?)number : null).FirstOrDefault(number => number > 0);
+    public GlobalEventFinishRow? Event(uint id) => _events.GetValueOrDefault(id);
 }

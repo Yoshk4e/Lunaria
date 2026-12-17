@@ -1,76 +1,1344 @@
 {
   "P_CaseClueTable": {
-    "1002101": {
-      "id": 1002101,
-      "caseId": 1002
+    "1002201": {
+      "id": 1002201,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1002102": {
-      "id": 1002102,
-      "caseId": 1002
+    "1002202": {
+      "id": 1002202,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1002103": {
-      "id": 1002103,
-      "caseId": 1002
+    "1002203": {
+      "id": 1002203,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003101": {
-      "id": 1003101,
-      "caseId": 1003
+    "1002204": {
+      "id": 1002204,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003102": {
-      "id": 1003102,
-      "caseId": 1003
+    "1002205": {
+      "id": 1002205,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003103": {
-      "id": 1003103,
-      "caseId": 1003
+    "1002206": {
+      "id": 1002206,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003104": {
-      "id": 1003104,
-      "caseId": 1003
+    "1002207": {
+      "id": 1002207,
+      "caseId": 1002,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003105": {
-      "id": 1003105,
-      "caseId": 1003
+    "1003201": {
+      "id": 1003201,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003106": {
-      "id": 1003106,
-      "caseId": 1003
+    "1003202": {
+      "id": 1003202,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003107": {
-      "id": 1003107,
-      "caseId": 1003
+    "1003203": {
+      "id": 1003203,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003108": {
-      "id": 1003108,
-      "caseId": 1003
+    "1003204": {
+      "id": 1003204,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003109": {
-      "id": 1003109,
-      "caseId": 1003
+    "1003205": {
+      "id": 1003205,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "1003110": {
-      "id": 1003110,
-      "caseId": 1003
+    "1003206": {
+      "id": 1003206,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "2001101": {
-      "id": 2001101,
-      "caseId": 2001
+    "1003207": {
+      "id": 1003207,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "2001102": {
-      "id": 2001102,
-      "caseId": 2001
+    "1003208": {
+      "id": 1003208,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "2001103": {
-      "id": 2001103,
-      "caseId": 2001
+    "1003209": {
+      "id": 1003209,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "2001104": {
-      "id": 2001104,
-      "caseId": 2001
+    "1003210": {
+      "id": 1003210,
+      "caseId": 1003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     },
-    "2001105": {
-      "id": 2001105,
-      "caseId": 2001
+    "1004201": {
+      "id": 1004201,
+      "caseId": 1004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1004202": {
+      "id": 1004202,
+      "caseId": 1004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1004203": {
+      "id": 1004203,
+      "caseId": 1004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1004204": {
+      "id": 1004204,
+      "caseId": 1004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1004205": {
+      "id": 1004205,
+      "caseId": 1004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1005201": {
+      "id": 1005201,
+      "caseId": 1005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1005202": {
+      "id": 1005202,
+      "caseId": 1005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1005203": {
+      "id": 1005203,
+      "caseId": 1005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1005204": {
+      "id": 1005204,
+      "caseId": 1005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1005205": {
+      "id": 1005205,
+      "caseId": 1005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1005206": {
+      "id": 1005206,
+      "caseId": 1005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1006201": {
+      "id": 1006201,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1006202": {
+      "id": 1006202,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1006203": {
+      "id": 1006203,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "1006204": {
+      "id": 1006204,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006205": {
+      "id": 1006205,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006206": {
+      "id": 1006206,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006207": {
+      "id": 1006207,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006208": {
+      "id": 1006208,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006209": {
+      "id": 1006209,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006210": {
+      "id": 1006210,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006211": {
+      "id": 1006211,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "1006212": {
+      "id": 1006212,
+      "caseId": 1006,
+      "clueSourceType": 1,
+      "cluePutType": 2
+    },
+    "2001201": {
+      "id": 2001201,
+      "caseId": 2001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2001202": {
+      "id": 2001202,
+      "caseId": 2001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2001203": {
+      "id": 2001203,
+      "caseId": 2001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2001204": {
+      "id": 2001204,
+      "caseId": 2001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2001205": {
+      "id": 2001205,
+      "caseId": 2001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002201": {
+      "id": 2002201,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002202": {
+      "id": 2002202,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002203": {
+      "id": 2002203,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002204": {
+      "id": 2002204,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002205": {
+      "id": 2002205,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002206": {
+      "id": 2002206,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002207": {
+      "id": 2002207,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002208": {
+      "id": 2002208,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002209": {
+      "id": 2002209,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002210": {
+      "id": 2002210,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2002211": {
+      "id": 2002211,
+      "caseId": 2002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003201": {
+      "id": 2003201,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003202": {
+      "id": 2003202,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003203": {
+      "id": 2003203,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003204": {
+      "id": 2003204,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003205": {
+      "id": 2003205,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003206": {
+      "id": 2003206,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2003207": {
+      "id": 2003207,
+      "caseId": 2003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004201": {
+      "id": 2004201,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004202": {
+      "id": 2004202,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004203": {
+      "id": 2004203,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004204": {
+      "id": 2004204,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004205": {
+      "id": 2004205,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004206": {
+      "id": 2004206,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2004207": {
+      "id": 2004207,
+      "caseId": 2004,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005201": {
+      "id": 2005201,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005202": {
+      "id": 2005202,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005203": {
+      "id": 2005203,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005204": {
+      "id": 2005204,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005205": {
+      "id": 2005205,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005206": {
+      "id": 2005206,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005207": {
+      "id": 2005207,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005208": {
+      "id": 2005208,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005209": {
+      "id": 2005209,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005210": {
+      "id": 2005210,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2005211": {
+      "id": 2005211,
+      "caseId": 2005,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2006201": {
+      "id": 2006201,
+      "caseId": 2006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2006202": {
+      "id": 2006202,
+      "caseId": 2006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2006203": {
+      "id": 2006203,
+      "caseId": 2006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2006204": {
+      "id": 2006204,
+      "caseId": 2006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2006205": {
+      "id": 2006205,
+      "caseId": 2006,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2007201": {
+      "id": 2007201,
+      "caseId": 2007,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2007202": {
+      "id": 2007202,
+      "caseId": 2007,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2007203": {
+      "id": 2007203,
+      "caseId": 2007,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2007204": {
+      "id": 2007204,
+      "caseId": 2007,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2007205": {
+      "id": 2007205,
+      "caseId": 2007,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2007206": {
+      "id": 2007206,
+      "caseId": 2007,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008201": {
+      "id": 2008201,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008202": {
+      "id": 2008202,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008203": {
+      "id": 2008203,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008204": {
+      "id": 2008204,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008205": {
+      "id": 2008205,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008206": {
+      "id": 2008206,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008207": {
+      "id": 2008207,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008208": {
+      "id": 2008208,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2008209": {
+      "id": 2008209,
+      "caseId": 2008,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2009201": {
+      "id": 2009201,
+      "caseId": 2009,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2009202": {
+      "id": 2009202,
+      "caseId": 2009,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2009203": {
+      "id": 2009203,
+      "caseId": 2009,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2009204": {
+      "id": 2009204,
+      "caseId": 2009,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2009205": {
+      "id": 2009205,
+      "caseId": 2009,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010201": {
+      "id": 2010201,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010202": {
+      "id": 2010202,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010203": {
+      "id": 2010203,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010204": {
+      "id": 2010204,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010205": {
+      "id": 2010205,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010206": {
+      "id": 2010206,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010207": {
+      "id": 2010207,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010208": {
+      "id": 2010208,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2010209": {
+      "id": 2010209,
+      "caseId": 2010,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011201": {
+      "id": 2011201,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011202": {
+      "id": 2011202,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011203": {
+      "id": 2011203,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011204": {
+      "id": 2011204,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011205": {
+      "id": 2011205,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011206": {
+      "id": 2011206,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011207": {
+      "id": 2011207,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011208": {
+      "id": 2011208,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2011209": {
+      "id": 2011209,
+      "caseId": 2011,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012201": {
+      "id": 2012201,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012202": {
+      "id": 2012202,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012203": {
+      "id": 2012203,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012204": {
+      "id": 2012204,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012205": {
+      "id": 2012205,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012206": {
+      "id": 2012206,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012207": {
+      "id": 2012207,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012208": {
+      "id": 2012208,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2012209": {
+      "id": 2012209,
+      "caseId": 2012,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013201": {
+      "id": 2013201,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013202": {
+      "id": 2013202,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013203": {
+      "id": 2013203,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013204": {
+      "id": 2013204,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013205": {
+      "id": 2013205,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013206": {
+      "id": 2013206,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2013207": {
+      "id": 2013207,
+      "caseId": 2013,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014201": {
+      "id": 2014201,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014202": {
+      "id": 2014202,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014203": {
+      "id": 2014203,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014204": {
+      "id": 2014204,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014205": {
+      "id": 2014205,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014206": {
+      "id": 2014206,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014207": {
+      "id": 2014207,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014208": {
+      "id": 2014208,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2014209": {
+      "id": 2014209,
+      "caseId": 2014,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015201": {
+      "id": 2015201,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015202": {
+      "id": 2015202,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015203": {
+      "id": 2015203,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015204": {
+      "id": 2015204,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015205": {
+      "id": 2015205,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015206": {
+      "id": 2015206,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015207": {
+      "id": 2015207,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015208": {
+      "id": 2015208,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2015209": {
+      "id": 2015209,
+      "caseId": 2015,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2016201": {
+      "id": 2016201,
+      "caseId": 2016,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2016202": {
+      "id": 2016202,
+      "caseId": 2016,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2016203": {
+      "id": 2016203,
+      "caseId": 2016,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2016204": {
+      "id": 2016204,
+      "caseId": 2016,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2016205": {
+      "id": 2016205,
+      "caseId": 2016,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2016206": {
+      "id": 2016206,
+      "caseId": 2016,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2017201": {
+      "id": 2017201,
+      "caseId": 2017,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2017202": {
+      "id": 2017202,
+      "caseId": 2017,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2017203": {
+      "id": 2017203,
+      "caseId": 2017,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2017204": {
+      "id": 2017204,
+      "caseId": 2017,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2017205": {
+      "id": 2017205,
+      "caseId": 2017,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2017206": {
+      "id": 2017206,
+      "caseId": 2017,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2018201": {
+      "id": 2018201,
+      "caseId": 2018,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2018202": {
+      "id": 2018202,
+      "caseId": 2018,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2018203": {
+      "id": 2018203,
+      "caseId": 2018,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2018204": {
+      "id": 2018204,
+      "caseId": 2018,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2018205": {
+      "id": 2018205,
+      "caseId": 2018,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "2018206": {
+      "id": 2018206,
+      "caseId": 2018,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001201": {
+      "id": 3001201,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001202": {
+      "id": 3001202,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001203": {
+      "id": 3001203,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001204": {
+      "id": 3001204,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001205": {
+      "id": 3001205,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001206": {
+      "id": 3001206,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001207": {
+      "id": 3001207,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001208": {
+      "id": 3001208,
+      "caseId": 3001,
+      "clueSourceType": 2,
+      "cluePutType": 1
+    },
+    "3001209": {
+      "id": 3001209,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001210": {
+      "id": 3001210,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001211": {
+      "id": 3001211,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001212": {
+      "id": 3001212,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001213": {
+      "id": 3001213,
+      "caseId": 3001,
+      "clueSourceType": 2,
+      "cluePutType": 1
+    },
+    "3001214": {
+      "id": 3001214,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001215": {
+      "id": 3001215,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001216": {
+      "id": 3001216,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001217": {
+      "id": 3001217,
+      "caseId": 3001,
+      "clueSourceType": 2,
+      "cluePutType": 1
+    },
+    "3001218": {
+      "id": 3001218,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001219": {
+      "id": 3001219,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001220": {
+      "id": 3001220,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "3001221": {
+      "id": 3001221,
+      "caseId": 3001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4001201": {
+      "id": 4001201,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4001202": {
+      "id": 4001202,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4001203": {
+      "id": 4001203,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4001204": {
+      "id": 4001204,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4001205": {
+      "id": 4001205,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4001206": {
+      "id": 4001206,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4001207": {
+      "id": 4001207,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4001208": {
+      "id": 4001208,
+      "caseId": 4001,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4002201": {
+      "id": 4002201,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4002202": {
+      "id": 4002202,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4002203": {
+      "id": 4002203,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4002204": {
+      "id": 4002204,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4002205": {
+      "id": 4002205,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4002206": {
+      "id": 4002206,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4002207": {
+      "id": 4002207,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4002208": {
+      "id": 4002208,
+      "caseId": 4002,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4003201": {
+      "id": 4003201,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4003202": {
+      "id": 4003202,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4003203": {
+      "id": 4003203,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4003204": {
+      "id": 4003204,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1,
+      "autoUnlockCase": 1
+    },
+    "4003205": {
+      "id": 4003205,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4003206": {
+      "id": 4003206,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4003207": {
+      "id": 4003207,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1
+    },
+    "4003208": {
+      "id": 4003208,
+      "caseId": 4003,
+      "clueSourceType": 1,
+      "cluePutType": 1
     }
   }
 }

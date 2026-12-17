@@ -1,44 +1,193 @@
 {
   "P_SignInActivityRewardTable": {
-    "3001": {
-      "id": 3001,
-      "activityId": 3,
+    "101": {
+      "id": 101,
+      "activityId": 1001,
       "day": 1,
       "items": [
-        "1=100000"
-      ]
+        "21100001=2"
+      ],
+      "jackpot": false
     },
-    "3002": {
-      "id": 3002,
-      "activityId": 3,
+    "102": {
+      "id": 102,
+      "activityId": 1001,
       "day": 2,
       "items": [
-        "11051501=1"
-      ]
+        "11051008=1"
+      ],
+      "jackpot": false
     },
-    "3003": {
-      "id": 3003,
-      "activityId": 3,
+    "103": {
+      "id": 103,
+      "activityId": 1001,
       "day": 3,
       "items": [
-        "770002=5000"
-      ]
+        "11051505=1"
+      ],
+      "jackpot": false
     },
-    "3004": {
-      "id": 3004,
-      "activityId": 3,
+    "104": {
+      "id": 104,
+      "activityId": 1001,
       "day": 4,
       "items": [
-        "12051001=1"
-      ]
+        "21100001=3"
+      ],
+      "jackpot": false
     },
-    "3005": {
-      "id": 3005,
-      "activityId": 3,
+    "105": {
+      "id": 105,
+      "activityId": 1001,
       "day": 5,
       "items": [
-        "770002=5000"
-      ]
+        "21100001=5"
+      ],
+      "jackpot": false
+    },
+    "106": {
+      "id": 106,
+      "activityId": 1001,
+      "day": 6,
+      "items": [
+        "21100001=2"
+      ],
+      "jackpot": false
+    },
+    "107": {
+      "id": 107,
+      "activityId": 1001,
+      "day": 7,
+      "items": [
+        "22300002=1"
+      ],
+      "jackpot": true
+    },
+    "108": {
+      "id": 108,
+      "activityId": 1001,
+      "day": 8,
+      "items": [
+        "21100001=3"
+      ],
+      "jackpot": false
+    },
+    "109": {
+      "id": 109,
+      "activityId": 1001,
+      "day": 9,
+      "items": [
+        "21100001=5"
+      ],
+      "jackpot": false
+    },
+    "110": {
+      "id": 110,
+      "activityId": 1001,
+      "day": 10,
+      "items": [
+        "21100002=1"
+      ],
+      "jackpot": false
+    },
+    "111": {
+      "id": 111,
+      "activityId": 1001,
+      "day": 11,
+      "items": [
+        "21100002=2"
+      ],
+      "jackpot": false
+    },
+    "112": {
+      "id": 112,
+      "activityId": 1001,
+      "day": 12,
+      "items": [
+        "21100002=5"
+      ],
+      "jackpot": false
+    },
+    "113": {
+      "id": 113,
+      "activityId": 1001,
+      "day": 13,
+      "items": [
+        "21100002=2"
+      ],
+      "jackpot": false
+    },
+    "114": {
+      "id": 114,
+      "activityId": 1001,
+      "day": 14,
+      "items": [
+        "12056001=1"
+      ],
+      "jackpot": true
+    },
+    "201": {
+      "id": 201,
+      "activityId": 1019,
+      "day": 1,
+      "items": [
+        "21100002=1"
+      ],
+      "jackpot": false
+    },
+    "202": {
+      "id": 202,
+      "activityId": 1019,
+      "day": 2,
+      "items": [
+        "21100002=2"
+      ],
+      "jackpot": false
+    },
+    "203": {
+      "id": 203,
+      "activityId": 1019,
+      "day": 3,
+      "items": [
+        "21100002=1"
+      ],
+      "jackpot": false
+    },
+    "204": {
+      "id": 204,
+      "activityId": 1019,
+      "day": 4,
+      "items": [
+        "21100002=1"
+      ],
+      "jackpot": false
+    },
+    "205": {
+      "id": 205,
+      "activityId": 1019,
+      "day": 5,
+      "items": [
+        "21100002=2"
+      ],
+      "jackpot": false
+    },
+    "206": {
+      "id": 206,
+      "activityId": 1019,
+      "day": 6,
+      "items": [
+        "21100002=1"
+      ],
+      "jackpot": false
+    },
+    "207": {
+      "id": 207,
+      "activityId": 1019,
+      "day": 7,
+      "items": [
+        "21100002=2"
+      ],
+      "jackpot": false
     }
   }
 }

@@ -16,6 +16,6 @@ public record PGemTable : TableRow
 public record PGemGlobalConfig : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
+    public GemConstant Key { get; init; }
     public string Value { get; init; } = "";
 }

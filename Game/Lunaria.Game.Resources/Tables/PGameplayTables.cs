@@ -4,7 +4,11 @@ namespace Lunaria.Game.Resources.Tables;
 public record PCaseTable : TableRow
 {
     public uint Id { get; init; }
-    public List<ulong> StageIdList { get; init; } = [];
+    public CaseType CaseType { get; init; }
+    public uint StartStage { get; init; }
+    public uint MultiEnding { get; init; }
+    public List<uint> SaveStage { get; init; } = [];
+    public uint Reward { get; init; }
 }
 
 [GameTable("P_CaseStageTable.json", Root = "P_CaseStageTable")]
@@ -13,6 +17,12 @@ public record PCaseStageTable : TableRow
     public ulong Id { get; init; }
     public uint CaseId { get; init; }
     public List<ulong> ClueIdList { get; init; } = [];
+    public List<uint> NextStageList { get; init; } = [];
+    public CaseStageAdvanceType StageAdvanceType { get; init; }
+    public uint Reminder { get; init; }
+    public CaseEndingType EndingType { get; init; }
+    public List<ulong> GiveClueIdList { get; init; } = [];
+    public List<uint> AfterTaskId { get; init; } = [];
 }
 
 [GameTable("P_CaseClueTable.json", Root = "P_CaseClueTable")]
@@ -20,6 +30,9 @@ public record PCaseClueTable : TableRow
 {
     public ulong Id { get; init; }
     public uint CaseId { get; init; }
+    public CaseClueSourceType ClueSourceType { get; init; }
+    public CaseCluePutType CluePutType { get; init; }
+    public uint AutoUnlockCase { get; init; }
 }
 
 [GameTable("P_CaseEvidenceTable.json", Root = "P_CaseEvidenceTable")]
@@ -33,9 +46,27 @@ public record PCaseEvidenceTable : TableRow
 public record PAchievementTable : TableRow
 {
     public uint Id { get; init; }
-    public uint FinishId { get; init; }
-    public uint DropId { get; init; }
-    public uint Point { get; init; }
+    public uint GroupId { get; init; }
+    public List<string> Reward { get; init; } = [];
+    public uint Rare { get; init; }
+    public uint Visibility { get; init; }
+    public GlobalEventSub SubType { get; init; }
+    public ulong NeedCount { get; init; }
+    public List<string> Args { get; init; } = [];
+}
+
+[GameTable("P_AchievementGroupTable.json", Root = "P_AchievementGroupTable")]
+public record PAchievementGroupTable : TableRow
+{
+    public uint Id { get; init; }
+    public uint CategoryId { get; init; }
+    public List<string> Reward { get; init; } = [];
+}
+
+[GameTable("P_AchievementCategoryTable.json", Root = "P_AchievementCategoryTable")]
+public record PAchievementCategoryTable : TableRow
+{
+    public uint Id { get; init; }
 }
 
 [GameTable("P_BattlePass.json", Root = "P_BattlePass")]
@@ -94,9 +125,12 @@ public record PHouseIndustryTable : TableRow
 public record PDailyMissionTable : TableRow
 {
     public uint Id { get; init; }
-    public uint Name { get; init; }
-    public uint Event { get; init; }
+    public ulong Name { get; init; }
     public uint ActivePoint { get; init; }
+    public uint JumpId { get; init; }
+    public GlobalEventSub SubType { get; init; }
+    public ulong NeedCount { get; init; }
+    public List<string> Args { get; init; } = [];
 }
 
 [GameTable("P_DailyMissionRewardTable.json", Root = "P_DailyMissionRewardTable")]
@@ -107,26 +141,6 @@ public record PDailyMissionRewardTable : TableRow
     public List<string> Items { get; init; } = [];
 }
 
-[GameTable("P_GlobalEventFinishTable.json", Root = "P_GlobalEventFinishTable")]
-public record PGlobalEventFinishTable : TableRow
-{
-    public uint Id { get; init; }
-    public uint SubType { get; init; }
-    public uint NeedCount { get; init; }
-    public List<string> Args { get; init; } = [];
-    public uint RecordType { get; init; }
-}
-
-[GameTable("P_ActivityTable.json", Root = "P_ActivityTable")]
-public record PActivityTable : TableRow
-{
-    public uint Id { get; init; }
-    public uint Type { get; init; }
-    public uint TimeType { get; init; }
-    public ulong TimeOffsetStart { get; init; }
-    public ulong TimeOffsetStop { get; init; }
-}
-
 [GameTable("P_SignInActivityRewardTable.json", Root = "P_SignInActivityRewardTable")]
 public record PSignInActivityRewardTable : TableRow
 {
@@ -134,6 +148,7 @@ public record PSignInActivityRewardTable : TableRow
     public uint ActivityId { get; init; }
     public uint Day { get; init; }
     public List<string> Items { get; init; } = [];
+    public bool Jackpot { get; init; }
 }
 
 [GameTable("P_RegionProgressTable.json", Root = "P_RegionProgressTable")]
@@ -170,14 +185,6 @@ public record PRegionSequenceTable : TableRow
     public uint Type { get; init; }
     public List<uint> ParamId { get; init; } = [];
     public List<uint> ParamNum { get; init; } = [];
-}
-
-[GameTable("P_SilverCreatureCombineTable.json", Root = "P_SilverCreatureCombineTable")]
-public record PSilverCreatureCombineTable : TableRow
-{
-    public uint Id { get; init; }
-    public uint SrcItemNum { get; init; }
-    public uint DstItemId { get; init; }
 }
 
 [GameTable("P_SilverCreatureGrowthTable.json", Root = "P_SilverCreatureGrowthTable")]

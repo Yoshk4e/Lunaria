@@ -1,0 +1,91 @@
+{
+  "P_GlobalEventFinish_Newbie": {
+    "101011": {
+      "id": 101011,
+      "subType": 1,
+      "needCount": 2,
+      "args": [
+        "10"
+      ]
+    },
+    "205001": {
+      "id": 205001,
+      "subType": 35,
+      "needCount": 2,
+      "args": [
+        "10"
+      ]
+    },
+    "206001": {
+      "id": 206001,
+      "subType": 36,
+      "needCount": 2,
+      "args": [
+        "4"
+      ]
+    },
+    "301020": {
+      "id": 301020,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11001"
+      ]
+    },
+    "506001": {
+      "id": 506001,
+      "subType": 37,
+      "needCount": 3
+    },
+    "406003": {
+      "id": 406003,
+      "subType": 25,
+      "needCount": 2,
+      "args": [
+        "1"
+      ]
+    },
+    "507001": {
+      "id": 507001,
+      "subType": 38,
+      "needCount": 10,
+      "args": [
+        "100001001001"
+      ]
+    },
+    "404003": {
+      "id": 404003,
+      "subType": 23,
+      "needCount": 2,
+      "args": [
+        "10"
+      ]
+    },
+    "405002": {
+      "id": 405002,
+      "subType": 28,
+      "needCount": 1
+    },
+    "409001": {
+      "id": 409001,
+      "subType": 39,
+      "needCount": 2,
+      "args": [
+        "102"
+      ]
+    },
+    "408002": {
+      "id": 408002,
+      "subType": 29,
+      "needCount": 2
+    },
+    "105001": {
+      "id": 105001,
+      "subType": 40,
+      "needCount": 1,
+      "args": [
+        "3"
+      ]
+    }
+  }
+}

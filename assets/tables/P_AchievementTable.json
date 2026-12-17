@@ -1,314 +1,3709 @@
 {
   "P_AchievementTable": {
-    "1": {
-      "id": 1,
-      "finishId": 102001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "101001": {
-      "id": 101001,
-      "finishId": 101001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "102001": {
-      "id": 102001,
-      "finishId": 102001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "103001": {
-      "id": 103001,
-      "finishId": 103001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "301001": {
-      "id": 301001,
-      "finishId": 301001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "302001": {
-      "id": 302001,
-      "finishId": 302001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "201001": {
-      "id": 201001,
-      "finishId": 201001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "202001": {
-      "id": 202001,
-      "finishId": 202001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "203001": {
-      "id": 203001,
-      "finishId": 203001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "401001": {
-      "id": 401001,
-      "finishId": 401001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "402001": {
-      "id": 402001,
-      "finishId": 402001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "402002": {
-      "id": 402002,
-      "finishId": 402002,
-      "dropId": 1000,
-      "point": 10
-    },
-    "701001": {
-      "id": 701001,
-      "finishId": 701001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "501001": {
-      "id": 501001,
-      "finishId": 501001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "702001": {
-      "id": 702001,
-      "finishId": 702001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "702002": {
-      "id": 702002,
-      "finishId": 702002,
-      "dropId": 1000,
-      "point": 10
-    },
-    "601001": {
-      "id": 601001,
-      "finishId": 601001,
-      "dropId": 1000,
-      "point": 10
-    },
-    "501002": {
-      "id": 501002,
-      "finishId": 501002,
-      "dropId": 1000,
-      "point": 10
-    },
-    "501003": {
-      "id": 501003,
-      "finishId": 501003,
-      "dropId": 1000,
-      "point": 10
-    },
-    "302018": {
-      "id": 302018,
-      "finishId": 302018
-    },
-    "302019": {
-      "id": 302019,
-      "finishId": 302019
-    },
-    "302020": {
-      "id": 302020,
-      "finishId": 302020
-    },
-    "302021": {
-      "id": 302021,
-      "finishId": 302021
-    },
-    "302022": {
-      "id": 302022,
-      "finishId": 302022
-    },
-    "302023": {
-      "id": 302023,
-      "finishId": 302023
-    },
-    "302024": {
-      "id": 302024,
-      "finishId": 302024
-    },
-    "302025": {
-      "id": 302025,
-      "finishId": 302025
-    },
-    "302026": {
-      "id": 302026,
-      "finishId": 302026
-    },
-    "302027": {
-      "id": 302027,
-      "finishId": 302027
-    },
-    "302028": {
-      "id": 302028,
-      "finishId": 302028
-    },
-    "302029": {
-      "id": 302029,
-      "finishId": 302029
-    },
-    "302030": {
-      "id": 302030,
-      "finishId": 302030
-    },
-    "302031": {
-      "id": 302031,
-      "finishId": 302031
-    },
-    "302032": {
-      "id": 302032,
-      "finishId": 302032
-    },
-    "302033": {
-      "id": 302033,
-      "finishId": 302033
-    },
-    "302034": {
-      "id": 302034,
-      "finishId": 302034
-    },
-    "302035": {
-      "id": 302035,
-      "finishId": 302035
-    },
-    "302036": {
-      "id": 302036,
-      "finishId": 302036
-    },
-    "302037": {
-      "id": 302037,
-      "finishId": 302037
-    },
-    "302038": {
-      "id": 302038,
-      "finishId": 302038
-    },
-    "302039": {
-      "id": 302039,
-      "finishId": 302039
-    },
-    "302040": {
-      "id": 302040,
-      "finishId": 302040
-    },
-    "302041": {
-      "id": 302041,
-      "finishId": 302041
-    },
-    "302042": {
-      "id": 302042,
-      "finishId": 302042
-    },
-    "302043": {
-      "id": 302043,
-      "finishId": 302043
-    },
-    "302044": {
-      "id": 302044,
-      "finishId": 302044
-    },
-    "302045": {
-      "id": 302045,
-      "finishId": 302045
-    },
-    "302046": {
-      "id": 302046,
-      "finishId": 302046
-    },
-    "302047": {
-      "id": 302047,
-      "finishId": 302047
-    },
-    "302048": {
-      "id": 302048,
-      "finishId": 302048
-    },
-    "302049": {
-      "id": 302049,
-      "finishId": 302049
-    },
-    "302050": {
-      "id": 302050,
-      "finishId": 302050
-    },
-    "302051": {
-      "id": 302051,
-      "finishId": 302051
-    },
-    "302052": {
-      "id": 302052,
-      "finishId": 302052
-    },
-    "302053": {
-      "id": 302053,
-      "finishId": 302053
-    },
-    "302054": {
-      "id": 302054,
-      "finishId": 302054
-    },
-    "302055": {
-      "id": 302055,
-      "finishId": 302055
-    },
-    "302056": {
-      "id": 302056,
-      "finishId": 302056
-    },
-    "302057": {
-      "id": 302057,
-      "finishId": 302057
-    },
-    "302058": {
-      "id": 302058,
-      "finishId": 302058
-    },
-    "302059": {
-      "id": 302059,
-      "finishId": 302059
-    },
-    "302061": {
-      "id": 302061,
-      "finishId": 302061
-    },
-    "302062": {
-      "id": 302062,
-      "finishId": 302062
-    },
-    "302063": {
-      "id": 302063,
-      "finishId": 302063
-    },
-    "302064": {
-      "id": 302064,
-      "finishId": 302064
-    },
-    "302065": {
-      "id": 302065,
-      "finishId": 302065
-    },
-    "302066": {
-      "id": 302066,
-      "finishId": 302066
-    },
-    "302067": {
-      "id": 302067,
-      "finishId": 302067
+    "10101": {
+      "id": 10101,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "10001"
+      ]
+    },
+    "10102": {
+      "id": 10102,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11001"
+      ]
+    },
+    "10103": {
+      "id": 10103,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11002"
+      ]
+    },
+    "10104": {
+      "id": 10104,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11003"
+      ]
+    },
+    "10105": {
+      "id": 10105,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11009"
+      ]
+    },
+    "10106": {
+      "id": 10106,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11005"
+      ]
+    },
+    "10107": {
+      "id": 10107,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11007"
+      ]
+    },
+    "10108": {
+      "id": 10108,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11010"
+      ]
+    },
+    "10109": {
+      "id": 10109,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11011"
+      ]
+    },
+    "10110": {
+      "id": 10110,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11014"
+      ]
+    },
+    "10111": {
+      "id": 10111,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11017"
+      ]
+    },
+    "10112": {
+      "id": 10112,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11020"
+      ]
+    },
+    "10113": {
+      "id": 10113,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 5,
+      "needCount": 1,
+      "args": [
+        "11028001"
+      ]
+    },
+    "10114": {
+      "id": 10114,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11028"
+      ]
+    },
+    "10115": {
+      "id": 10115,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11029"
+      ]
+    },
+    "10116": {
+      "id": 10116,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11030"
+      ]
+    },
+    "10117": {
+      "id": 10117,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11031"
+      ]
+    },
+    "10118": {
+      "id": 10118,
+      "groupId": 101,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11034"
+      ]
+    },
+    "10201": {
+      "id": 10201,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21001"
+      ]
+    },
+    "10202": {
+      "id": 10202,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "31011"
+      ]
+    },
+    "10203": {
+      "id": 10203,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "10204": {
+      "id": 10204,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21125"
+      ]
+    },
+    "10205": {
+      "id": 10205,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21122"
+      ]
+    },
+    "10206": {
+      "id": 10206,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "10207": {
+      "id": 10207,
+      "groupId": 102,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21137"
+      ]
+    },
+    "10302": {
+      "id": 10302,
+      "groupId": 103,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 52,
+      "needCount": 1,
+      "args": [
+        "3001",
+        "30011121",
+        "30011131",
+        "3001114"
+      ]
+    },
+    "10303": {
+      "id": 10303,
+      "groupId": 103,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 52,
+      "needCount": 1,
+      "args": [
+        "3001",
+        "3001114"
+      ]
+    },
+    "10304": {
+      "id": 10304,
+      "groupId": 103,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 53,
+      "needCount": 1,
+      "args": [
+        "2"
+      ]
+    },
+    "10401": {
+      "id": 10401,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 3,
+      "args": [
+        "31001",
+        "31009",
+        "31015"
+      ]
+    },
+    "10402": {
+      "id": 10402,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 2,
+      "args": [
+        "31046",
+        "31063"
+      ]
+    },
+    "10403": {
+      "id": 10403,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 1,
+      "args": [
+        "31037"
+      ]
+    },
+    "10404": {
+      "id": 10404,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 2,
+      "args": [
+        "31004",
+        "31028"
+      ]
+    },
+    "10405": {
+      "id": 10405,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 2,
+      "args": [
+        "31106",
+        "31122"
+      ]
+    },
+    "10406": {
+      "id": 10406,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 1,
+      "args": [
+        "31083"
+      ]
+    },
+    "10407": {
+      "id": 10407,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 3,
+      "args": [
+        "31033",
+        "31081",
+        "31110"
+      ]
+    },
+    "10408": {
+      "id": 10408,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 2,
+      "args": [
+        "31031",
+        "31136"
+      ]
+    },
+    "10409": {
+      "id": 10409,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "10410": {
+      "id": 10410,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 1,
+      "args": [
+        "31002"
+      ]
+    },
+    "10411": {
+      "id": 10411,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 3,
+      "args": [
+        "31084",
+        "31086",
+        "31112"
+      ]
+    },
+    "10412": {
+      "id": 10412,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 2,
+      "args": [
+        "31017",
+        "31109"
+      ]
+    },
+    "10413": {
+      "id": 10413,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 2,
+      "args": [
+        "80702",
+        "80703"
+      ]
+    },
+    "10414": {
+      "id": 10414,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 44,
+      "needCount": 4,
+      "args": [
+        "80817",
+        "80818",
+        "81513",
+        "81514"
+      ]
+    },
+    "10415": {
+      "id": 10415,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "80801"
+      ]
+    },
+    "10416": {
+      "id": 10416,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "31117"
+      ]
+    },
+    "10417": {
+      "id": 10417,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "31116"
+      ]
+    },
+    "10418": {
+      "id": 10418,
+      "groupId": 104,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "30310"
+      ]
+    },
+    "20101": {
+      "id": 20101,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 42,
+      "needCount": 20,
+      "args": [
+        "11112401",
+        "11112402",
+        "11122401",
+        "11122402",
+        "11132401",
+        "11142401",
+        "11142402",
+        "11212401",
+        "11222401",
+        "11222402",
+        "11232401",
+        "11232404",
+        "11242401",
+        "11252401",
+        "11262401",
+        "11262404",
+        "11412401",
+        "11412403",
+        "11422401",
+        "11422402"
+      ]
+    },
+    "20102": {
+      "id": 20102,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "12"
+      ]
+    },
+    "20103": {
+      "id": 20103,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 2,
+      "args": [
+        "12"
+      ]
+    },
+    "20104": {
+      "id": 20104,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 68,
+      "needCount": 10,
+      "args": [
+        "1001"
+      ]
+    },
+    "20105": {
+      "id": 20105,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 158,
+      "needCount": 1,
+      "args": [
+        "6,7,8,10"
+      ]
+    },
+    "20106": {
+      "id": 20106,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 158,
+      "needCount": 4,
+      "args": [
+        "6,7,8,10"
+      ]
+    },
+    "20107": {
+      "id": 20107,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "2"
+      ]
+    },
+    "20108": {
+      "id": 20108,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 34,
+      "args": [
+        "2"
+      ]
+    },
+    "20109": {
+      "id": 20109,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "3"
+      ]
+    },
+    "20110": {
+      "id": 20110,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 38,
+      "args": [
+        "3"
+      ]
+    },
+    "20111": {
+      "id": 20111,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "4"
+      ]
+    },
+    "20112": {
+      "id": 20112,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 13,
+      "args": [
+        "4"
+      ]
+    },
+    "20113": {
+      "id": 20113,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "6"
+      ]
+    },
+    "20114": {
+      "id": 20114,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 7,
+      "args": [
+        "6"
+      ]
+    },
+    "20115": {
+      "id": 20115,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "5"
+      ]
+    },
+    "20116": {
+      "id": 20116,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 17,
+      "args": [
+        "5"
+      ]
+    },
+    "20117": {
+      "id": 20117,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "7"
+      ]
+    },
+    "20118": {
+      "id": 20118,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 13,
+      "args": [
+        "7"
+      ]
+    },
+    "20119": {
+      "id": 20119,
+      "groupId": 201,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "14"
+      ]
+    },
+    "20120": {
+      "id": 20120,
+      "groupId": 201,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 27,
+      "args": [
+        "14"
+      ]
+    },
+    "20201": {
+      "id": 20201,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 108,
+      "needCount": 1,
+      "args": [
+        "5"
+      ]
+    },
+    "20202": {
+      "id": 20202,
+      "groupId": 202,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 108,
+      "needCount": 4,
+      "args": [
+        "5"
+      ]
+    },
+    "20203": {
+      "id": 20203,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "11"
+      ]
+    },
+    "20204": {
+      "id": 20204,
+      "groupId": 203,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 43,
+      "needCount": 50,
+      "args": [
+        "200,201,202,203",
+        "100001001001,100001001002,100001001003,100001001004"
+      ]
+    },
+    "20205": {
+      "id": 20205,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "19"
+      ]
+    },
+    "20206": {
+      "id": 20206,
+      "groupId": 202,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 3,
+      "args": [
+        "19"
+      ]
+    },
+    "20207": {
+      "id": 20207,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "8"
+      ]
+    },
+    "20208": {
+      "id": 20208,
+      "groupId": 202,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 35,
+      "args": [
+        "8"
+      ]
+    },
+    "20209": {
+      "id": 20209,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "21"
+      ]
+    },
+    "20210": {
+      "id": 20210,
+      "groupId": 202,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 3,
+      "args": [
+        "21"
+      ]
+    },
+    "20211": {
+      "id": 20211,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "20"
+      ]
+    },
+    "20212": {
+      "id": 20212,
+      "groupId": 202,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 6,
+      "args": [
+        "20"
+      ]
+    },
+    "20213": {
+      "id": 20213,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "25200101"
+      ]
+    },
+    "20214": {
+      "id": 20214,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "25200201"
+      ]
+    },
+    "20215": {
+      "id": 20215,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "25200301"
+      ]
+    },
+    "20216": {
+      "id": 20216,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "25200401"
+      ]
+    },
+    "20217": {
+      "id": 20217,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "25200501"
+      ]
+    },
+    "20218": {
+      "id": 20218,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "25200601"
+      ]
+    },
+    "20301": {
+      "id": 20301,
+      "groupId": 203,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 42,
+      "needCount": 7,
+      "args": [
+        "11112401",
+        "11112402",
+        "11122401",
+        "11122402",
+        "11132401",
+        "11142401",
+        "11142402"
+      ]
+    },
+    "20302": {
+      "id": 20302,
+      "groupId": 203,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "20303": {
+      "id": 20303,
+      "groupId": 203,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "20304": {
+      "id": 20304,
+      "groupId": 204,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 43,
+      "needCount": 50,
+      "args": [
+        "200,201,202,203",
+        "100001004001,100001004002"
+      ]
+    },
+    "20305": {
+      "id": 20305,
+      "groupId": 203,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11120702"
+      ]
+    },
+    "20306": {
+      "id": 20306,
+      "groupId": 203,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11130901"
+      ]
+    },
+    "20307": {
+      "id": 20307,
+      "groupId": 203,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11140901"
+      ]
+    },
+    "20308": {
+      "id": 20308,
+      "groupId": 203,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "9018"
+      ]
+    },
+    "20401": {
+      "id": 20401,
+      "groupId": 204,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 42,
+      "needCount": 4,
+      "args": [
+        "11412401",
+        "11412403",
+        "11422401",
+        "11422402"
+      ]
+    },
+    "20402": {
+      "id": 20402,
+      "groupId": 205,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 43,
+      "needCount": 50,
+      "args": [
+        "200,201,202,203",
+        "100001002001,100001002002,100001002003,100001002004,100001002005,100001002006"
+      ]
+    },
+    "20403": {
+      "id": 20403,
+      "groupId": 204,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "20404": {
+      "id": 20404,
+      "groupId": 204,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11410901"
+      ]
+    },
+    "20405": {
+      "id": 20405,
+      "groupId": 204,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11420901"
+      ]
+    },
+    "20501": {
+      "id": 20501,
+      "groupId": 205,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 42,
+      "needCount": 9,
+      "args": [
+        "11212401",
+        "11222401",
+        "11222402",
+        "11232401",
+        "11232404",
+        "11242401",
+        "11252401",
+        "11262401",
+        "11262404"
+      ]
+    },
+    "20502": {
+      "id": 20502,
+      "groupId": 202,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 107,
+      "needCount": 5,
+      "args": [
+        "11"
+      ]
+    },
+    "20503": {
+      "id": 20503,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "20504": {
+      "id": 20504,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11210901"
+      ]
+    },
+    "20505": {
+      "id": 20505,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11220901"
+      ]
+    },
+    "20506": {
+      "id": 20506,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11230901"
+      ]
+    },
+    "20507": {
+      "id": 20507,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11240901"
+      ]
+    },
+    "20508": {
+      "id": 20508,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11250901"
+      ]
+    },
+    "20509": {
+      "id": 20509,
+      "groupId": 205,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11260901"
+      ]
+    },
+    "20601": {
+      "id": 20601,
+      "groupId": 206,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 166,
+      "needCount": 10,
+      "args": [
+        "44"
+      ]
+    },
+    "20602": {
+      "id": 20602,
+      "groupId": 206,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 166,
+      "needCount": 10,
+      "args": [
+        "45"
+      ]
+    },
+    "30101": {
+      "id": 30101,
+      "groupId": 301,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 87,
+      "needCount": 1,
+      "args": [
+        "8",
+        "0"
+      ]
+    },
+    "30102": {
+      "id": 30102,
+      "groupId": 301,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 87,
+      "needCount": 10,
+      "args": [
+        "8",
+        "0"
+      ]
+    },
+    "30103": {
+      "id": 30103,
+      "groupId": 301,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 28,
+      "needCount": 1,
+      "args": [
+        "0"
+      ]
+    },
+    "30104": {
+      "id": 30104,
+      "groupId": 301,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 28,
+      "needCount": 10,
+      "args": [
+        "0"
+      ]
+    },
+    "30105": {
+      "id": 30105,
+      "groupId": 301,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 93,
+      "needCount": 54,
+      "args": [
+        "1"
+      ]
+    },
+    "30106": {
+      "id": 30106,
+      "groupId": 301,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 93,
+      "needCount": 27,
+      "args": [
+        "1"
+      ]
+    },
+    "30107": {
+      "id": 30107,
+      "groupId": 301,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 28,
+      "needCount": 50,
+      "args": [
+        "0"
+      ]
+    },
+    "30201": {
+      "id": 30201,
+      "groupId": 302,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 64,
+      "needCount": 1
+    },
+    "30202": {
+      "id": 30202,
+      "groupId": 302,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 64,
+      "needCount": 5
+    },
+    "30203": {
+      "id": 30203,
+      "groupId": 302,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 64,
+      "needCount": 15
+    },
+    "30204": {
+      "id": 30204,
+      "groupId": 302,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 64,
+      "needCount": 1,
+      "args": [
+        "3"
+      ]
+    },
+    "30205": {
+      "id": 30205,
+      "groupId": 302,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 64,
+      "needCount": 5,
+      "args": [
+        "3"
+      ]
+    },
+    "30301": {
+      "id": 30301,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 67,
+      "needCount": 1000000,
+      "args": [
+        "21000000"
+      ]
+    },
+    "30302": {
+      "id": 30302,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 67,
+      "needCount": 5000000,
+      "args": [
+        "21000000"
+      ]
+    },
+    "30303": {
+      "id": 30303,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 67,
+      "needCount": 10000000,
+      "args": [
+        "21000000"
+      ]
+    },
+    "30304": {
+      "id": 30304,
+      "groupId": 303,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 67,
+      "needCount": 100000000,
+      "args": [
+        "21000000"
+      ]
+    },
+    "30305": {
+      "id": 30305,
+      "groupId": 303,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 67,
+      "needCount": 500000000,
+      "args": [
+        "21000000"
+      ]
+    },
+    "30306": {
+      "id": 30306,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 137,
+      "needCount": 1,
+      "args": [
+        "0"
+      ]
+    },
+    "30307": {
+      "id": 30307,
+      "groupId": 303,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 137,
+      "needCount": 3,
+      "args": [
+        "0"
+      ]
+    },
+    "30308": {
+      "id": 30308,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 135,
+      "needCount": 1
+    },
+    "30309": {
+      "id": 30309,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "30310": {
+      "id": 30310,
+      "groupId": 303,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "30311": {
+      "id": 30311,
+      "groupId": 303,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 132,
+      "needCount": 1,
+      "args": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "30312": {
+      "id": 30312,
+      "groupId": 303,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 132,
+      "needCount": 50,
+      "args": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "30313": {
+      "id": 30313,
+      "groupId": 303,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 132,
+      "needCount": 150,
+      "args": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "30401": {
+      "id": 30401,
+      "groupId": 304,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 94,
+      "needCount": 1,
+      "args": [
+        "108,203,303,403,503,603"
+      ]
+    },
+    "30402": {
+      "id": 30402,
+      "groupId": 304,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 95,
+      "needCount": 8,
+      "args": [
+        "0",
+        "4"
+      ]
+    },
+    "30403": {
+      "id": 30403,
+      "groupId": 304,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 96,
+      "needCount": 1,
+      "args": [
+        "104,105,106,107,108,201,202,203,301,302,303,401,402,403,501,502,503,601,602,603"
+      ]
+    },
+    "30404": {
+      "id": 30404,
+      "groupId": 304,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 97,
+      "needCount": 250000,
+      "args": [
+        "0"
+      ]
+    },
+    "30405": {
+      "id": 30405,
+      "groupId": 304,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 2,
+      "subType": 98,
+      "needCount": 999
+    },
+    "30406": {
+      "id": 30406,
+      "groupId": 304,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 99,
+      "needCount": 300,
+      "args": [
+        "0"
+      ]
+    },
+    "30407": {
+      "id": 30407,
+      "groupId": 304,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 100,
+      "needCount": 5,
+      "args": [
+        "0",
+        "2,3,4,5"
+      ]
+    },
+    "40101": {
+      "id": 40101,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 159,
+      "needCount": 1,
+      "args": [
+        "3"
+      ]
+    },
+    "40102": {
+      "id": 40102,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 1,
+      "args": [
+        "0",
+        "6"
+      ]
+    },
+    "40103": {
+      "id": 40103,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 162,
+      "needCount": 50
+    },
+    "40104": {
+      "id": 40104,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 50,
+      "args": [
+        "0",
+        "7"
+      ]
+    },
+    "40105": {
+      "id": 40105,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 152,
+      "needCount": 50
+    },
+    "40106": {
+      "id": 40106,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 151,
+      "needCount": 50
+    },
+    "40107": {
+      "id": 40107,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 150,
+      "needCount": 50
+    },
+    "40108": {
+      "id": 40108,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 149,
+      "needCount": 1,
+      "args": [
+        "0",
+        "100"
+      ]
+    },
+    "40109": {
+      "id": 40109,
+      "groupId": 401,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 147,
+      "needCount": 10000,
+      "args": [
+        "0"
+      ]
+    },
+    "40110": {
+      "id": 40110,
+      "groupId": 401,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 147,
+      "needCount": 100000,
+      "args": [
+        "0"
+      ]
+    },
+    "40111": {
+      "id": 40111,
+      "groupId": 401,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 147,
+      "needCount": 10000000,
+      "args": [
+        "0"
+      ]
+    },
+    "40201": {
+      "id": 40201,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1001,1002",
+        "8"
+      ]
+    },
+    "40202": {
+      "id": 40202,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 171,
+      "needCount": 100,
+      "args": [
+        "1501",
+        "15013001"
+      ]
+    },
+    "40203": {
+      "id": 40203,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1504",
+        "8"
+      ]
+    },
+    "40204": {
+      "id": 40204,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1503",
+        "8"
+      ]
+    },
+    "40205": {
+      "id": 40205,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1505",
+        "8"
+      ]
+    },
+    "40206": {
+      "id": 40206,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1502",
+        "8"
+      ]
+    },
+    "40207": {
+      "id": 40207,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1507",
+        "8"
+      ]
+    },
+    "40208": {
+      "id": 40208,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1509",
+        "8"
+      ]
+    },
+    "40209": {
+      "id": 40209,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1006",
+        "8"
+      ]
+    },
+    "40210": {
+      "id": 40210,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1004",
+        "8"
+      ]
+    },
+    "40211": {
+      "id": 40211,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1008",
+        "8"
+      ]
+    },
+    "40212": {
+      "id": 40212,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1007",
+        "8"
+      ]
+    },
+    "40213": {
+      "id": 40213,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1003",
+        "8"
+      ]
+    },
+    "40214": {
+      "id": 40214,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1014",
+        "8"
+      ]
+    },
+    "40215": {
+      "id": 40215,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1005",
+        "8"
+      ]
+    },
+    "40216": {
+      "id": 40216,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1016",
+        "8"
+      ]
+    },
+    "40217": {
+      "id": 40217,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1009",
+        "8"
+      ]
+    },
+    "40218": {
+      "id": 40218,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1011",
+        "8"
+      ]
+    },
+    "40219": {
+      "id": 40219,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1010",
+        "8"
+      ]
+    },
+    "40220": {
+      "id": 40220,
+      "groupId": 402,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 146,
+      "needCount": 100,
+      "args": [
+        "1013",
+        "8"
+      ]
+    },
+    "40301": {
+      "id": 40301,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 148,
+      "needCount": 1,
+      "args": [
+        "70101"
+      ]
+    },
+    "40302": {
+      "id": 40302,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 148,
+      "needCount": 1,
+      "args": [
+        "71001"
+      ]
+    },
+    "40303": {
+      "id": 40303,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 148,
+      "needCount": 1,
+      "args": [
+        "72002,72003,7200302"
+      ]
+    },
+    "40304": {
+      "id": 40304,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 148,
+      "needCount": 1,
+      "args": [
+        "9001,9002,9003,9004,9005,900101,900201,900301,900401"
+      ]
+    },
+    "40305": {
+      "id": 40305,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 5,
+      "needCount": 1,
+      "args": [
+        "11030007"
+      ]
+    },
+    "40306": {
+      "id": 40306,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 1,
+      "args": [
+        "76001,76002"
+      ]
+    },
+    "40307": {
+      "id": 40307,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "40308": {
+      "id": 40308,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 2,
+      "subType": 3,
+      "needCount": 999
+    },
+    "40309": {
+      "id": 40309,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 1,
+      "args": [
+        "73001,73002,73003"
+      ]
+    },
+    "40310": {
+      "id": 40310,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "72001"
+      ]
+    },
+    "40311": {
+      "id": 40311,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "79001"
+      ]
+    },
+    "40312": {
+      "id": 40312,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "78002"
+      ]
+    },
+    "40313": {
+      "id": 40313,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "30020"
+      ]
+    },
+    "40314": {
+      "id": 40314,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "78001"
+      ]
+    },
+    "40315": {
+      "id": 40315,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "80201"
+      ]
+    },
+    "40316": {
+      "id": 40316,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "80101"
+      ]
+    },
+    "40317": {
+      "id": 40317,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "75001"
+      ]
+    },
+    "40318": {
+      "id": 40318,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "74001"
+      ]
+    },
+    "40319": {
+      "id": 40319,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 50,
+      "args": [
+        "77001"
+      ]
+    },
+    "40320": {
+      "id": 40320,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "31006"
+      ]
+    },
+    "40321": {
+      "id": 40321,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "30010"
+      ]
+    },
+    "40322": {
+      "id": 40322,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "35004,35003"
+      ]
+    },
+    "40323": {
+      "id": 40323,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "35002,35005,35006"
+      ]
+    },
+    "40324": {
+      "id": 40324,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "31010"
+      ]
+    },
+    "40325": {
+      "id": 40325,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "33004"
+      ]
+    },
+    "40326": {
+      "id": 40326,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "32004"
+      ]
+    },
+    "40327": {
+      "id": 40327,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "36001"
+      ]
+    },
+    "40328": {
+      "id": 40328,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "38001,38002"
+      ]
+    },
+    "40329": {
+      "id": 40329,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "41010"
+      ]
+    },
+    "40330": {
+      "id": 40330,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "37001"
+      ]
+    },
+    "40331": {
+      "id": 40331,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 100,
+      "args": [
+        "34001,34004"
+      ]
+    },
+    "40332": {
+      "id": 40332,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "31001,31002,31003,31004,31005"
+      ]
+    },
+    "40333": {
+      "id": 40333,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "33003"
+      ]
+    },
+    "40334": {
+      "id": 40334,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "30004"
+      ]
+    },
+    "40335": {
+      "id": 40335,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "30001,30002"
+      ]
+    },
+    "40336": {
+      "id": 40336,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "33002"
+      ]
+    },
+    "40337": {
+      "id": 40337,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "34003,34002"
+      ]
+    },
+    "40338": {
+      "id": 40338,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "42001,42010,42011,42012,42002,4201109"
+      ]
+    },
+    "40339": {
+      "id": 40339,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "39001"
+      ]
+    },
+    "40340": {
+      "id": 40340,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "32001,32002,32003"
+      ]
+    },
+    "40341": {
+      "id": 40341,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "35007,35001"
+      ]
+    },
+    "40342": {
+      "id": 40342,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "36006,36008,36005,36007"
+      ]
+    },
+    "40343": {
+      "id": 40343,
+      "groupId": 403,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 148,
+      "needCount": 500,
+      "args": [
+        "43001,43002,43003,43004,43005,43006,43007"
+      ]
+    },
+    "50101": {
+      "id": 50101,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 47,
+      "needCount": 1,
+      "args": [
+        "5",
+        "1001,1002"
+      ]
+    },
+    "50102": {
+      "id": 50102,
+      "groupId": 501,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 47,
+      "needCount": 5,
+      "args": [
+        "5",
+        "1001,1002"
+      ]
+    },
+    "50103": {
+      "id": 50103,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 1,
+      "needCount": 1,
+      "args": [
+        "20"
+      ]
+    },
+    "50104": {
+      "id": 50104,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 1,
+      "needCount": 1,
+      "args": [
+        "40"
+      ]
+    },
+    "50105": {
+      "id": 50105,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 1,
+      "needCount": 1,
+      "args": [
+        "60"
+      ]
+    },
+    "50106": {
+      "id": 50106,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 1,
+      "needCount": 1,
+      "args": [
+        "80"
+      ]
+    },
+    "50107": {
+      "id": 50107,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 48,
+      "needCount": 1,
+      "args": [
+        "0"
+      ]
+    },
+    "50108": {
+      "id": 50108,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 40,
+      "needCount": 1,
+      "args": [
+        "53"
+      ]
+    },
+    "50109": {
+      "id": 50109,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 49,
+      "needCount": 2
+    },
+    "50110": {
+      "id": 50110,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 49,
+      "needCount": 4
+    },
+    "50111": {
+      "id": 50111,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 49,
+      "needCount": 6
+    },
+    "50112": {
+      "id": 50112,
+      "groupId": 501,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 47,
+      "needCount": 18,
+      "args": [
+        "0",
+        "1001,1002"
+      ]
+    },
+    "50113": {
+      "id": 50113,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 154,
+      "needCount": 1,
+      "args": [
+        "0"
+      ]
+    },
+    "50114": {
+      "id": 50114,
+      "groupId": 501,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 154,
+      "needCount": 6,
+      "args": [
+        "0"
+      ]
+    },
+    "50115": {
+      "id": 50115,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 129,
+      "needCount": 1,
+      "args": [
+        "10011"
+      ]
+    },
+    "50116": {
+      "id": 50116,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 129,
+      "needCount": 1,
+      "args": [
+        "10021"
+      ]
+    },
+    "50117": {
+      "id": 50117,
+      "groupId": 501,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 129,
+      "needCount": 1,
+      "args": [
+        "10251"
+      ]
+    },
+    "50118": {
+      "id": 50118,
+      "groupId": 501,
+      "reward": [
+        "770002=20"
+      ],
+      "rare": 3,
+      "visibility": 1,
+      "subType": 129,
+      "needCount": 1,
+      "args": [
+        "10391"
+      ]
+    },
+    "50119": {
+      "id": 50119,
+      "groupId": 501,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 166,
+      "needCount": 1,
+      "args": [
+        "34"
+      ]
+    },
+    "50120": {
+      "id": 50120,
+      "groupId": 501,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 58,
+      "needCount": 8,
+      "args": [
+        "56,57,58,59,60,61,62,63"
+      ]
+    },
+    "50201": {
+      "id": 50201,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 8,
+      "needCount": 1,
+      "args": [
+        "5"
+      ]
+    },
+    "50202": {
+      "id": 50202,
+      "groupId": 502,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 8,
+      "needCount": 5,
+      "args": [
+        "5"
+      ]
+    },
+    "50203": {
+      "id": 50203,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 51,
+      "needCount": 20
+    },
+    "50204": {
+      "id": 50204,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 51,
+      "needCount": 40
+    },
+    "50205": {
+      "id": 50205,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 51,
+      "needCount": 60
+    },
+    "50206": {
+      "id": 50206,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 51,
+      "needCount": 80
+    },
+    "50207": {
+      "id": 50207,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 50,
+      "needCount": 2,
+      "args": [
+        "1"
+      ]
+    },
+    "50208": {
+      "id": 50208,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 50,
+      "needCount": 4,
+      "args": [
+        "1"
+      ]
+    },
+    "50209": {
+      "id": 50209,
+      "groupId": 502,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 50,
+      "needCount": 6,
+      "args": [
+        "1"
+      ]
+    },
+    "50301": {
+      "id": 50301,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 54,
+      "needCount": 1,
+      "args": [
+        "1"
+      ]
+    },
+    "50302": {
+      "id": 50302,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 54,
+      "needCount": 10,
+      "args": [
+        "1"
+      ]
+    },
+    "50303": {
+      "id": 50303,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 54,
+      "needCount": 30,
+      "args": [
+        "1"
+      ]
+    },
+    "50304": {
+      "id": 50304,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 80,
+      "needCount": 1,
+      "args": [
+        "1"
+      ]
+    },
+    "50305": {
+      "id": 50305,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 80,
+      "needCount": 5,
+      "args": [
+        "1"
+      ]
+    },
+    "50306": {
+      "id": 50306,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 160,
+      "needCount": 1,
+      "args": [
+        "0"
+      ]
+    },
+    "50307": {
+      "id": 50307,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 160,
+      "needCount": 20,
+      "args": [
+        "0"
+      ]
+    },
+    "50308": {
+      "id": 50308,
+      "groupId": 503,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 160,
+      "needCount": 50,
+      "args": [
+        "0"
+      ]
+    },
+    "50309": {
+      "id": 50309,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 55,
+      "needCount": 1,
+      "args": [
+        "1"
+      ]
+    },
+    "50310": {
+      "id": 50310,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 81,
+      "needCount": 1,
+      "args": [
+        "70"
+      ]
+    },
+    "50311": {
+      "id": 50311,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 81,
+      "needCount": 1,
+      "args": [
+        "40"
+      ]
+    },
+    "50312": {
+      "id": 50312,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 81,
+      "needCount": 1,
+      "args": [
+        "60"
+      ]
+    },
+    "50313": {
+      "id": 50313,
+      "groupId": 503,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 81,
+      "needCount": 1,
+      "args": [
+        "20"
+      ]
+    },
+    "50401": {
+      "id": 50401,
+      "groupId": 504,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 70,
+      "needCount": 1,
+      "args": [
+        "10"
+      ]
+    },
+    "50402": {
+      "id": 50402,
+      "groupId": 504,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 70,
+      "needCount": 5,
+      "args": [
+        "10"
+      ]
+    },
+    "50403": {
+      "id": 50403,
+      "groupId": 504,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 105,
+      "needCount": 10
+    },
+    "50404": {
+      "id": 50404,
+      "groupId": 504,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 75,
+      "needCount": 100
+    },
+    "50405": {
+      "id": 50405,
+      "groupId": 504,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 72,
+      "needCount": 1,
+      "args": [
+        "100"
+      ]
+    },
+    "50406": {
+      "id": 50406,
+      "groupId": 504,
+      "reward": [
+        "770002=5"
+      ],
+      "rare": 1,
+      "visibility": 1,
+      "subType": 73,
+      "needCount": 5
+    },
+    "50407": {
+      "id": 50407,
+      "groupId": 504,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 74,
+      "needCount": 30
+    },
+    "50408": {
+      "id": 50408,
+      "groupId": 504,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 104,
+      "needCount": 100
+    },
+    "50409": {
+      "id": 50409,
+      "groupId": 504,
+      "reward": [
+        "770002=10"
+      ],
+      "rare": 2,
+      "visibility": 1,
+      "subType": 153,
+      "needCount": 5
     }
   }
 }

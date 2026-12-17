@@ -4,6 +4,6 @@ namespace Lunaria.Game.Resources.Tables;
 public sealed record PCharacterConstConfig : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
+    public CharacterConstant Key { get; init; }
     public uint Value { get; init; }
 }

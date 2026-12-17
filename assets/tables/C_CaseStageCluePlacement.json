@@ -1,0 +1,68 @@
+{
+  "C_CaseStageCluePlacement": {
+    "1": {
+      "id": 1,
+      "caseId": 2008,
+      "stageId": 20081051,
+      "clueId": 2008207,
+      "nodeId": 2008206,
+      "order": 1
+    },
+    "2": {
+      "id": 2,
+      "caseId": 2008,
+      "stageId": 20081062,
+      "clueId": 2008207,
+      "nodeId": 2008210,
+      "order": 2
+    },
+    "3": {
+      "id": 3,
+      "caseId": 3001,
+      "stageId": 30011111,
+      "clueId": 3001211,
+      "nodeId": 3001211,
+      "order": 1
+    },
+    "4": {
+      "id": 4,
+      "caseId": 3001,
+      "stageId": 30011132,
+      "clueId": 3001211,
+      "nodeId": 3001222,
+      "order": 2
+    },
+    "5": {
+      "id": 5,
+      "caseId": 2002,
+      "stageId": 20021052,
+      "clueId": 2002206,
+      "nodeId": 2002206,
+      "order": 1
+    },
+    "6": {
+      "id": 6,
+      "caseId": 2002,
+      "stageId": 20021051,
+      "clueId": 2002207,
+      "nodeId": 2002206,
+      "order": 2
+    },
+    "7": {
+      "id": 7,
+      "caseId": 2013,
+      "stageId": 20131042,
+      "clueId": 2013203,
+      "nodeId": 2013203,
+      "order": 1
+    },
+    "8": {
+      "id": 8,
+      "caseId": 2013,
+      "stageId": 2013106,
+      "clueId": 2013203,
+      "nodeId": 2013208,
+      "order": 2
+    }
+  }
+}

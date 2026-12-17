@@ -26,6 +26,8 @@ public sealed record PMainEquipmentTable : EquipmentAttributeRow
     public uint EquipmentLevel { get; init; }
     public string AffixAttributeType { get; init; } = "";
     public int AffixAttributeValue { get; init; }
+    public List<string> DecomposeItems { get; init; } = [];
+    public List<uint> EnchantPools { get; init; } = [];
 }
 
 [GameTable("P_SubEquipmentTable.json", Root = "P_SubEquipmentTable")]
@@ -36,6 +38,26 @@ public sealed record PSubEquipmentTable : TableRow
     public uint EquipmentLevel { get; init; }
     public uint AttributeGroupId { get; init; }
     public uint SuitId { get; init; }
+    public List<string> DecomposeItems { get; init; } = [];
+}
+
+[GameTable("P_MainEquipmentEnchantPoolTable.json", Root = "P_MainEquipmentEnchantPoolTable")]
+public sealed record PMainEquipmentEnchantPoolTable : TableRow
+{
+    public uint Id { get; init; }
+    public uint PoolId { get; init; }
+    public uint EnchantId { get; init; }
+    public bool Effective { get; init; }
+    public uint Weight { get; init; }
+}
+
+[GameTable("P_MainEquipmentEnchantRandTable.json", Root = "P_MainEquipmentEnchantRandTable")]
+public sealed record PMainEquipmentEnchantRandTable : TableRow
+{
+    public uint Id { get; init; }
+    public EquipmentEnchantPoolType PoolType { get; init; }
+    public uint PoolId { get; init; }
+    public uint Weight { get; init; }
 }
 
 [GameTable("P_SubEquipmentAttrGroupTable.json", Root = "P_SubEquipmentAttrGroupTable")]
@@ -95,6 +117,6 @@ public sealed record PSubEquipmentSuitTable : TableRow
 public sealed record PEquipmentConstConfig : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
-    public string Value { get; init; } = "";
+    public EquipmentConstant Key { get; init; }
+    public uint Value { get; init; }
 }

@@ -21,8 +21,8 @@ public sealed record PMotiveRefineTemplateTable : TableRow
 public sealed record PMotiveConstConfig : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
-    public string Value { get; init; } = "";
+    public MotiveConstant Key { get; init; }
+    public uint Value { get; init; }
 }
 
 [GameTable("P_MotiveSkinTable.json", Root = "P_MotiveSkinTable")]
@@ -43,6 +43,6 @@ public sealed record PDecomposeMotiveTable : TableRow
 public sealed record PDecomposeConstTable : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
+    public DecomposeConstant Key { get; init; }
     public string Value { get; init; } = "";
 }

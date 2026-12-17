@@ -11,4 +11,11 @@ public record PItemTable : TableRow
     public int Rare { get; init; }
     public uint HoldLimit { get; init; }
     public uint UseLimit { get; init; }
+    public ItemLimitOverflow LimitDiscard { get; init; }
+    public ItemTimeLimitType TimeLimitType { get; init; }
+    public List<uint> ExchangeItem { get; init; } = [];
+    public string AbsoluteExpireTime { get; init; } = "";
+    public bool ExpireTimeType { get; init; }
+    public uint ExpireCDSecond { get; init; }
+    public ItemRefreshType ClearCycle { get; init; }
 }

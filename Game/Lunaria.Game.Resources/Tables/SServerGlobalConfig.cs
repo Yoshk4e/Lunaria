@@ -4,6 +4,6 @@ namespace Lunaria.Game.Resources.Tables;
 public record SServerGlobalConfig : TableRow
 {
     public uint Id { get; init; }
-    public string Key { get; init; } = "";
+    public ServerGlobalConstant Key { get; init; }
     public string Value { get; init; } = "";
 }
