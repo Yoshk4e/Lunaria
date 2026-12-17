@@ -60,7 +60,7 @@ public sealed partial class Player
 
         foreach (var (itemId, count) in items)
         {
-            if (assets.Items.ExpOf(itemId) is not {} exp)
+            if (assets.Items.ExpOf(itemId) is not { } exp)
                 return reject with { Code = (int)EnmTextCode.EnmTextCharacterLevelUpItemInvalid };
 
             totalExp += (ulong)exp * count;
@@ -119,6 +119,7 @@ public sealed partial class Player
             }
         }
 
+        var spent = Bag.CaptureCost(items);
         var paid = Bag.RemoveAll(items);
 
         if (paid != 0)
@@ -136,7 +137,7 @@ public sealed partial class Player
                 {
                     Wallet.Credit(prev.MoneyType, prev.Amount);
                 }
-                Bag.AddAll(items);
+                Bag.RestoreCost(spent);
                 return paid;
             }
 
@@ -151,7 +152,7 @@ public sealed partial class Player
             {
                 Wallet.Credit(prev.MoneyType, prev.Amount);
             }
-            Bag.AddAll(items);
+            Bag.RestoreCost(spent);
         }
 
         if (code == 0)

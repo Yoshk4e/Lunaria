@@ -7,11 +7,12 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    public ItemUseOutcome UseItem(uint itemId, uint count, IReadOnlyList<ulong> parameters)
+    public ItemUseOutcome UseItem(uint itemId, uint count, IReadOnlyList<ulong> parameters, uint expireTime = 0)
     {
         using var operationTime = BeginOperation();
+        ExpireInventory(UtcNow);
         var previousStamina = Progress.Stamina;
-        var result = UseItemCore(itemId, count, parameters);
+        var result = UseItemCore(itemId, count, parameters, expireTime);
 
         // Natural regeneration can still apply when item use fails.
         if (Progress.Stamina != previousStamina)
@@ -41,9 +42,9 @@ public sealed partial class Player
         return new ItemUseOutcome(result.Code, result.Used, result.Remaining);
     }
 
-    private ItemUseEffects UseItemCore(uint itemId, uint count, IReadOnlyList<ulong> parameters)
+    private ItemUseEffects UseItemCore(uint itemId, uint count, IReadOnlyList<ulong> parameters, uint expireTime)
     {
-        var held = Bag.CountOf(itemId);
+        var held = Bag.CountOf(itemId, expireTime);
         var reject = new ItemUseEffects(Code: 0, Used: 0, held, [], ChangedTemporaryLiquid: false);
 
         if (count == 0)
@@ -58,7 +59,7 @@ public sealed partial class Player
             if (held < count)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
-            if (Bag.Remove(itemId, count) != 0)
+            if (Bag.Remove(itemId, count, expireTime) != 0)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
             var (changed, _) = BattlePasses.AddExp(passId, count);
@@ -80,7 +81,7 @@ public sealed partial class Player
 
             var staminaUses = Math.Min(count, (uint)Math.Ceiling((double)missing / staminaPerUse));
 
-            if (Bag.Remove(itemId, staminaUses) != 0)
+            if (Bag.Remove(itemId, staminaUses, expireTime) != 0)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
             Progress.AddStamina((int)Math.Min((long)staminaPerUse * staminaUses, int.MaxValue), staminaNow);
@@ -90,7 +91,7 @@ public sealed partial class Player
                 Progress.Stamina);
         }
 
-        if (count > item.UseLimit)
+        if (item.UseLimit > 0 && count > item.UseLimit)
             return reject with { Code = (int)EnmTextCode.EnmTextItemUseTooMuch };
 
         if (held < count)
@@ -137,7 +138,7 @@ public sealed partial class Player
         if (usable == 0)
             return reject;
 
-        if (Bag.Remove(itemId, usable) != 0)
+        if (Bag.Remove(itemId, usable, expireTime) != 0)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
         cdReadyUnix = Cooldowns.Start(cdType, cdSeconds, now);

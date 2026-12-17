@@ -14,8 +14,9 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation(now);
         // Moving the system clock backward must not reset daily counters.
-        if (_lastTimeSettlement is {} previous && now < previous) return [];
+        if (_lastTimeSettlement is { } previous && now < previous) return [];
         _lastTimeSettlement = now;
+        ExpireInventory(now);
         var messages = new List<IMessage>();
         if (Progress.Regenerate(now) > 0) Gameplay.Publish(new StaminaChanged(Progress.Stamina));
 
@@ -29,7 +30,7 @@ public sealed partial class Player
         if (DailyMissions.AdvanceTime(now))
             messages.Add(new SCDailyMissionNtf { Data = DailyMissions.ToDailyMissionData(now) });
 
-        if (RespawnedCollections(now) is {} respawned) messages.Add(respawned);
+        if (RespawnedCollections(now) is { } respawned) messages.Add(respawned);
         messages.AddRange(RespawnedPatrols(now));
 
         var houses = DueHouseIncomeAnnouncements(now);

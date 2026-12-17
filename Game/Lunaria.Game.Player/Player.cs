@@ -47,7 +47,7 @@ public sealed partial class Player : TrackedObject
         Teams = new(assets);
         TempTeams = new(assets);
         Skills = new(assets);
-        Bag = new(assets);
+        Bag = new(assets, _time);
         Wallet = new(assets);
         Progress = new(assets);
         Guides = new(assets);

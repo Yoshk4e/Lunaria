@@ -7,36 +7,19 @@ namespace Lunaria.Game.Inventory;
 public sealed partial class ItemBagManager : TrackedObject
 {
     [Untracked]
-    private readonly HashSet<uint> _changed = [];
+    private readonly HashSet<ItemStackKey> _changed = [];
 
-    private void MarkChanged(uint itemId) => _changed.Add(itemId);
+    private void MarkChanged(ItemStackKey key) => _changed.Add(key);
 
     /// <summary>Emptied cells are sent with count 0 so the client removes them.</summary>
     public IReadOnlyList<CmdItem> ChangedItemsData() =>
         _changed
-            .Select(itemId => {
-                if (_stacks.TryGetValue(itemId, out var stack))
-                {
-                    return new CmdItem {
-                        ItemId = stack.ItemId,
-                        ItemNum = stack.Count,
-                        IsNew = stack.IsNew,
-                        BindId = stack.ItemId,
-                        MotiveData = null
-                    };
-                }
-
-                return new CmdItem {
-                    ItemId = itemId,
-                    ItemNum = 0,
-                    IsNew = false,
-                    BindId = itemId,
-                    MotiveData = null
-                };
+            .Select(key => _stacks.TryGetValue(key, out var stack) ? ToData(stack) : new CmdItem {
+                ItemId = key.ItemId, ItemNum = 0, IsNew = false, ExpireTime = key.ExpireTime
             })
             .ToList();
 
-    public IReadOnlyList<uint> DrainChanged()
+    public IReadOnlyList<ItemStackKey> DrainChanged()
     {
         if (_changed.Count == 0)
             return [];
@@ -46,5 +29,5 @@ public sealed partial class ItemBagManager : TrackedObject
         return ids;
     }
 
-    public IReadOnlyList<uint> TakeChangedCells() => DrainChanged();
+    public IReadOnlyList<ItemStackKey> TakeChangedCells() => DrainChanged();
 }

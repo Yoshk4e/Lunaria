@@ -2,11 +2,12 @@ using Lunaria.GameServer.Net;
 using Msg;
 
 namespace Lunaria.GameServer.Handlers.Recv;
+
 public sealed class HandleItemUseCount
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsItemUseCount)]
-    public async Task<SCItemUseCount> OnPacket(NetContext ctx, CSItemUseCount req)
+    public Task<SCItemUseCount> OnPacket(NetContext ctx, CSItemUseCount req)
     {
         SCItemUseCount Reject(int code)
         {
@@ -14,20 +15,20 @@ public sealed class HandleItemUseCount
                 Result = code,
                 ItemId = req.ItemId,
                 Success = 0,
-                Total = ctx.Player.InventoryCount(req.ItemId)
+                Total = req.ItemNum
             };
         }
 
-        var outcome = ctx.Player.UseItem(req.ItemId, req.ItemNum, req.Params);
+        var outcome = ctx.Player.UseItem(req.ItemId, req.ItemNum, req.Params, req.ExpireTime);
 
         if (outcome.Code != 0)
-            return Reject(outcome.Code);
+            return Task.FromResult(Reject(outcome.Code));
 
-        return new SCItemUseCount {
+        return Task.FromResult(new SCItemUseCount {
             Result = 0,
             ItemId = req.ItemId,
             Success = outcome.Used,
-            Total = outcome.Remaining
-        };
+            Total = req.ItemNum
+        });
     }
 }

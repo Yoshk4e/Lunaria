@@ -6,20 +6,20 @@ using Msg;
 
 namespace Lunaria.Game.Inventory;
 
-public sealed partial class ItemBagManager(GameData assets) : TrackedObject
+public sealed partial class ItemBagManager(GameData assets, TimeProvider? timeProvider = null) : TrackedObject
 {
     private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Inventory.Bag");
 
-    private readonly TrackedSortedDictionary<uint, ItemStack> __tracked_stacks = [];
+    private readonly TrackedSortedDictionary<ItemStackKey, ItemStack> __tracked_stacks = [];
     [Tracked]
-    private partial TrackedSortedDictionary<uint, ItemStack> _stacks { get; }
+    private partial TrackedSortedDictionary<ItemStackKey, ItemStack> _stacks { get; }
 
-    /// <summary>Must match the MaxBagCell value sent in global_conf.</summary>
-    public int CellCap => assets.GlobalConfig.MaxBagCell;
+    public int CellCap => assets.Inventory.TotalCapacity;
 
     public int CellsUsed => _stacks.Count;
 
-    public bool IsFull => CellsUsed >= CellCap;
+    public bool IsFullFor(uint itemId) => _stacks.Values.Count(stack => IsEffective(stack)
+        && assets.Inventory.BagId(stack.ItemId) == assets.Inventory.BagId(itemId)) >= assets.Inventory.Capacity(itemId);
 
     public bool IsEmpty => _stacks.Count == 0;
 
@@ -47,12 +47,24 @@ public sealed partial class ItemBagManager(GameData assets) : TrackedObject
         {
             var limit = assets.Items.HoldLimit(stack.ItemId);
 
-            if (limit == 0 || stack.Count == 0 || _stacks.Count >= CellCap)
+            if (limit == 0 || stack.Count == 0 || IsFullFor(stack.ItemId))
                 continue;
 
-            _stacks[stack.ItemId] = new ItemStack {
+            var item = assets.Items.Get(stack.ItemId)!;
+            if ((item.TimeLimitType == ItemTimeLimitType.None) != (stack.ExpireTime == 0))
+            {
+                Log.Flag("bag load refused item {ItemId} with invalid expiry {ExpireTime}", stack.ItemId, stack.ExpireTime);
+                continue;
+            }
+            var held = CountOf(stack.ItemId);
+            if (held >= limit) continue;
+            var key = new ItemStackKey(stack.ItemId, stack.ExpireTime);
+            if (_stacks.ContainsKey(key))
+                throw new InvalidOperationException($"Duplicate saved inventory stack {key}");
+            _stacks[key] = new ItemStack {
                 ItemId = stack.ItemId,
-                Count = Math.Min(stack.Count, limit),
+                ExpireTime = stack.ExpireTime,
+                Count = Math.Min(stack.Count, limit - held),
                 IsNew = stack.IsNew
             };
         }
@@ -61,9 +73,11 @@ public sealed partial class ItemBagManager(GameData assets) : TrackedObject
         AcceptLoadedState();
     }
 
-    public uint CountOf(uint itemId) => _stacks.TryGetValue(itemId, out var stack) ? stack.Count : 0;
+    public uint CountOf(uint itemId, uint expireTime = 0) => checked((uint)_stacks.Values
+        .Where(stack => stack.ItemId == itemId && IsEffective(stack) && (expireTime == 0 || stack.ExpireTime == expireTime))
+        .Sum(stack => (long)stack.Count));
 
-    public bool IsNew(uint itemId) => _stacks.TryGetValue(itemId, out var stack) && stack.IsNew;
+    public bool IsNew(uint itemId) => _stacks.Values.Any(stack => stack.ItemId == itemId && IsEffective(stack) && stack.IsNew);
 
     public IEnumerable<ItemStack> All() => _stacks.Values;
 
@@ -71,24 +85,22 @@ public sealed partial class ItemBagManager(GameData assets) : TrackedObject
     {
         foreach (var id in itemIds)
         {
-            if (_stacks.TryGetValue(id, out var stack) && stack.IsNew)
+            foreach (var stack in _stacks.Values.Where(stack => stack.ItemId == id && stack.IsNew))
             {
                 stack.IsNew = false;
-
             }
         }
     }
 
     public IReadOnlyList<CmdItem> ItemsData() =>
         _stacks.Values
-            .Take((int)EnmSizeLimit.MaxItemLen)
-            .Select(stack => new CmdItem {
-                ItemId = stack.ItemId,
-                ItemNum = stack.Count,
-                IsNew = stack.IsNew,
-                BindId = stack.ItemId,
-                MotiveData = null
-            })
+            .Where(IsEffective)
+            .Select(ToData)
             .ToList();
 
+    private DateTimeOffset Now => (timeProvider ?? TimeProvider.System).GetUtcNow();
+    private bool IsEffective(ItemStack stack) => stack.Count > 0 && (stack.ExpireTime == 0 || stack.ExpireTime > Now.ToUnixTimeSeconds());
+    private static CmdItem ToData(ItemStack stack) => new() {
+        ItemId = stack.ItemId, ItemNum = stack.Count, IsNew = stack.IsNew, ExpireTime = stack.ExpireTime
+    };
 }

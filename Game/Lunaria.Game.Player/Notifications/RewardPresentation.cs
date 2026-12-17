@@ -33,10 +33,11 @@ internal static class RewardPresentation
 
         foreach (var grant in delivery.DirectFailures)
         {
-            var full = player.Bag.CountOf(grant.ItemId) == 0 && player.Bag.IsFull;
+            var full = player.InventoryFullFor(grant.ItemId);
             messages.Add(new SCItemAddErrorNtf {
                 ItemId = grant.ItemId,
-                Result = (int)(full ? EnmTextCode.EnmTextPackageFull : EnmTextCode.EnmTextItemHoldMax)
+                Result = (int)(full ? EnmTextCode.EnmTextPackageFull : EnmTextCode.EnmTextItemHoldMax),
+                BagType = full ? (uint)player.Assets.Inventory.BagType(grant.ItemId) : 0
             });
         }
 

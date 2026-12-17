@@ -1,7 +1,7 @@
 namespace Lunaria.Game.Inventory;
 
 /// <summary>Mail or retain any overflow. An error can still follow a partial grant.</summary>
-public readonly record struct ItemAddResult(int Code, uint Stored, uint Overflow)
+public readonly record struct ItemAddResult(int Code, uint Stored, uint Overflow, uint Discarded = 0)
 {
     public bool Ok => Code == 0;
 

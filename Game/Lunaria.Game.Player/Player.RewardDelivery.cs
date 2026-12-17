@@ -8,6 +8,7 @@ public sealed partial class Player
 {
     private RewardMutation DeliverRewards(RewardResolution resolution, EnmItemReason reason, DateTimeOffset now)
     {
+        ExpireInventory(now);
         var credited = new List<ItemGrant>();
         var stored = new List<ItemGrant>();
         var undelivered = new List<ItemGrant>(resolution.Unresolved);
@@ -34,6 +35,9 @@ public sealed partial class Player
             var grant = resolved;
 
             if (grant.Count == 0)
+                continue;
+
+            if (ConvertExpiredGrant(grant, now))
                 continue;
 
             var useType = assets.Items.Get(grant.ItemId) is { AutoUse: true } row ? (ItemUseType)row.UseType : ItemUseType.None;
@@ -126,8 +130,8 @@ public sealed partial class Player
                         if (added == grant.Count)
                             continue;
 
-                        grant = grant with { Count = grant.Count - added };
-                        break;
+                        undelivered.Add(grant with { Count = grant.Count - added });
+                        continue;
                     }
 
                 case ItemUseType.AddStamina when assets.Items.StaminaOf(grant.ItemId) is { } perPoint:
@@ -175,7 +179,7 @@ public sealed partial class Player
                 stored.Add(new ItemGrant(grant.ItemId, result.Stored));
                 Acquired(grant.ItemId, result.Stored);
             }
-            var missed = result.AnyStored ? result.Overflow : grant.Count;
+            var missed = grant.Count - result.Stored - result.Discarded;
 
             if (missed > 0)
                 undelivered.Add(new ItemGrant(grant.ItemId, missed));
