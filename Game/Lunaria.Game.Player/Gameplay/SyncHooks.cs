@@ -18,7 +18,6 @@ internal sealed class SyncHooks :
     IGameplayHook<TaskProgressed>,
     IGameplayHook<CharacterLeveled>,
     IGameplayHook<CharactersAcquired>,
-    IGameplayHook<GuidesChanged>,
     IGameplayHook<BattlePassChanged>,
     IGameplayHook<CreatureRosterChanged>,
     IGameplayHook<LevelDataChanged>,
@@ -140,13 +139,6 @@ internal sealed class SyncHooks :
     {
         foreach (var character in e.Characters)
             changes.Add(new SCCharacterNewcomerNtf { Newcomer = character });
-    }
-
-    public void Handle(Player p, GuidesChanged e, PlayerChanges changes)
-    {
-        var notification = new SCUnlockGuideNtf();
-        notification.GuideInfo.AddRange(p.Guides.InfosOf(e.Ids));
-        if (notification.GuideInfo.Count > 0) changes.Add(notification);
     }
 
     public void Handle(Player p, BattlePassChanged e, PlayerChanges changes)

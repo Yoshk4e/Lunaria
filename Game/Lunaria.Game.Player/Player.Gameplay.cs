@@ -54,7 +54,6 @@ public sealed partial class Player
             dispatcher.Register<CharactersChanged>(sync);
             dispatcher.Register<CharacterLeveled>(sync);
             dispatcher.Register<CharactersAcquired>(sync);
-            dispatcher.Register<GuidesChanged>(sync);
             dispatcher.Register<BattlePassChanged>(sync);
             dispatcher.Register<CreatureRosterChanged>(sync);
             dispatcher.Register<LevelDataChanged>(sync);

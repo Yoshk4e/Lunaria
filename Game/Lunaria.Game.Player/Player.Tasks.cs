@@ -76,8 +76,6 @@ public sealed partial class Player
         var notifications = new List<IMessage>();
         ApplyTaskEnvironment(result, notifications);
 
-        var unlockedGuides = UnlockPassedGuides(result.PassedSteps);
-
         if (result.TaskType == TaskAssets.Wanted)
         {
             var before = Wanted.ToResource();
@@ -101,38 +99,8 @@ public sealed partial class Player
         }
 
         var delivery = GrantRewards(grants, paysCompletion ? EnmItemReason.EnmItemChangeTask
-            : result.TaskType == TaskAssets.Wanted && grants.Count > 0 ? EnmItemReason.EnmItemChangeWantedStep : default)
-            with { UnlockedGuides = unlockedGuides };
+            : result.TaskType == TaskAssets.Wanted && grants.Count > 0 ? EnmItemReason.EnmItemChangeWantedStep : default);
         return CreateTaskOutcome(result, delivery, cases) with { ServerNotifications = notifications };
-    }
-
-    private IReadOnlyList<uint> UnlockPassedGuides(IEnumerable<ulong> passedSteps)
-    {
-        var opened = Guides.UnlockMany(passedSteps.SelectMany(Assets.Guides.GuidesForStep), UtcNow.ToUnixTimeSeconds());
-        if (opened.Count > 0) Gameplay.Publish(new GuidesChanged(opened));
-        return opened;
-    }
-
-    public void UnlockWalkedGuides()
-    {
-        using var operationTime = BeginOperation();
-        var passed = new List<ulong>();
-
-        foreach (var (type, taskId) in Tasks.Finished)
-            passed.AddRange(Assets.Tasks.Steps(type, taskId));
-
-        foreach (var ((type, taskId), state) in Tasks.Processing)
-        {
-            var walk = Assets.Tasks.StepIndex(type, taskId, state.CurrentStep.StepId);
-
-            foreach (var step in Assets.Tasks.Steps(type, taskId))
-            {
-                if (Assets.Tasks.StepIndex(type, taskId, step) < walk)
-                    passed.Add(step);
-            }
-        }
-
-        UnlockPassedGuides(passed);
     }
 
     public void InstallQuestGates()

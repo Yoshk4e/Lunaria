@@ -27,7 +27,7 @@ public sealed partial class GuideManager(GameData assets) : TrackedObject
 
         foreach (var (guideId, entry) in persisted)
         {
-            if (assets.Guides.Exists(guideId))
+            if (entry.Read && assets.Guides.Exists(guideId))
                 _entries[guideId] = entry;
         }
         AcceptLoadedState();
@@ -35,7 +35,7 @@ public sealed partial class GuideManager(GameData assets) : TrackedObject
 
     public GuideEntry? Entry(uint guideId) => _entries.GetValueOrDefault(guideId);
 
-    public bool IsUnlocked(uint guideId) => _entries.ContainsKey(guideId);
+    public bool IsRead(uint guideId) => _entries.ContainsKey(guideId);
 
     public IReadOnlyList<GuideInfo> Infos() =>
         _entries.Select(kv => ToGuideInfo(kv.Key, kv.Value)).ToList();
@@ -49,7 +49,6 @@ public sealed partial class GuideManager(GameData assets) : TrackedObject
 
     public GuideInfo ToGuideInfo(uint guideId, GuideEntry entry) => new() {
         GuideId = guideId,
-        State = entry.Read ? EnmGuideState.Readed : EnmGuideState.Unlock,
-        UnlockTime = entry.UnlockedAt
+        State = entry.Read ? EnmGuideState.Readed : EnmGuideState.Invalid
     };
 }

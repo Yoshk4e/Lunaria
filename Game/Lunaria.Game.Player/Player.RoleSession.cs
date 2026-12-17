@@ -37,7 +37,6 @@ public sealed partial class Player
         Tasks.EnsureStarted();
         Cases.EnsureStarted();
         InstallQuestGates();
-        UnlockWalkedGuides();
         // An empty saved bag or wallet may already have been spent.
         if (!hasSave) GrantStarterState();
         else

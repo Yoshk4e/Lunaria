@@ -66,23 +66,26 @@ public sealed partial class Player
         return (code, items, code == 0 ? GrantRewards(items, EnmItemReason.EnmItemChangeSigninActivity) : RewardDelivery.Empty);
     }
 
-    public (IReadOnlyList<uint> Changed, RewardDelivery Delivery) ReadGuides(IReadOnlyList<uint> ids)
+    public (int Code, IReadOnlyList<uint> Changed, RewardDelivery Delivery) ReadGuides(IReadOnlyList<uint> ids)
     {
         using var operationTime = BeginOperation();
+        var code = Guides.CheckRead(ids, IsGlobalConditionMet);
+        if (code != 0) return (code, [], RewardDelivery.Empty);
         var changed = Guides.MarkRead(ids);
 
         if (changed.Count == 0)
-            return ([], RewardDelivery.Empty);
-
-        Gameplay.Publish(new GuidesChanged(changed));
+            return (0, [], RewardDelivery.Empty);
 
         var grants = changed.SelectMany(BrowseRewardsOf).ToArray();
-        return (changed, grants.Length > 0 ? GrantRewards(grants, EnmItemReason.EnmItemChangeGuide) : RewardDelivery.Empty);
+        return (0, changed, grants.Length > 0 ? GrantRewards(grants, EnmItemReason.EnmItemChangeGuide) : RewardDelivery.Empty);
     }
 
     private IReadOnlyList<ItemGrant> BrowseRewardsOf(uint guideId)
     {
         var dropId = Assets.Guides.BrowseRewardOf(guideId);
-        return Assets.Drops.Exists(dropId) ? Assets.Drops.Bundle(dropId) : Assets.DropTable.Roll(dropId, RandomSources.Loot);
+        if (dropId == 0) return [];
+        if (!Assets.DropTable.Exists(dropId))
+            throw new ResourceException("S_DropTable.json", $"guide {guideId} references missing reward {dropId}");
+        return Assets.DropTable.Roll(dropId, RandomSources.Loot);
     }
 }
