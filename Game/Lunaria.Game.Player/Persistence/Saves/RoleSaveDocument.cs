@@ -1,10 +1,11 @@
 using System.Text.Json.Serialization;
 using Lunaria.Game.Resources;
 using Lunaria.Game.World;
+using Lunaria.Game.Player.Managers;
 
 namespace Lunaria.Game.Player.Persistence.Saves;
 
-/// <summary>Saved timestamps use Unix seconds. GameTimeMinutes uses minutes.</summary>
+/// <summary>Saved timestamps use Unix seconds except achievement finish times, which use milliseconds. GameTimeMinutes uses minutes.</summary>
 public sealed record RoleSaveDocument
 {
     // Missing in pre-versioned saves. Only capture/migration sets the current version.
@@ -14,8 +15,23 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("motive_appearance")]
     public Lunaria.Game.Motives.MotiveAppearance? MotiveAppearance { get; init; }
 
+    [JsonPropertyName("equipment")]
+    public IReadOnlyList<Lunaria.Game.Equipment.EquipmentState> Equipment { get; init; } = [];
+
     [JsonPropertyName("pending_reward_mail")]
     public IReadOnlyList<IReadOnlyList<ItemGrant>> PendingRewardMail { get; init; } = [];
+
+    [JsonPropertyName("completed_surveys")]
+    public IReadOnlyList<uint> CompletedSurveys { get; init; } = [];
+
+    [JsonPropertyName("rookie_guides")]
+    public Lunaria.Game.Guide.RookieGuideSave? RookieGuides { get; init; }
+
+    [JsonPropertyName("global_events")]
+    public Lunaria.Game.Progression.GlobalEventSave? GlobalEvents { get; init; }
+
+    [JsonPropertyName("activity_unlocks")]
+    public IReadOnlyList<uint> ActivityUnlocks { get; init; } = [];
 
     [JsonPropertyName("progress")]
     public ProgressSave? Progress { get; init; }
@@ -272,6 +288,9 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("is_new")]
         public bool IsNew { get; init; }
+
+        [JsonPropertyName("expire_time")]
+        public uint ExpireTime { get; init; }
     }
 
     public sealed record ItemCdSave
@@ -435,50 +454,8 @@ public sealed record RoleSaveDocument
 
     public sealed record CaseSave
     {
-        [JsonPropertyName("processing")]
-        public IReadOnlyList<CaseProcessingSave> Processing { get; init; } = [];
-
-        [JsonPropertyName("finished")]
-        public IReadOnlyList<uint> Finished { get; init; } = [];
-    }
-
-    public sealed record CaseProcessingSave
-    {
-        [JsonPropertyName("case_id")]
-        public uint CaseId { get; init; }
-
-        [JsonPropertyName("finished_phase")]
-        public uint FinishedPhase { get; init; }
-
-        [JsonPropertyName("on_slot_clues")]
-        public IReadOnlyList<ulong> OnSlotClues { get; init; } = [];
-
-        [JsonPropertyName("decrypted_evidence")]
-        public IReadOnlyList<ulong> DecryptedEvidence { get; init; } = [];
-
-        public IReadOnlyList<ulong> OwnedClues { get; init; } = [];
-        public IReadOnlyList<ulong> OwnedEvidence { get; init; } = [];
-    }
-
-    public sealed record AchievementSave
-    {
-        [JsonPropertyName("events")]
-        public IReadOnlyList<FinishEventSave> Events { get; init; } = [];
-
-        [JsonPropertyName("claimed")]
-        public IReadOnlyList<uint> Claimed { get; init; } = [];
-    }
-
-    public sealed record FinishEventSave
-    {
-        [JsonPropertyName("event_id")]
-        public uint EventId { get; init; }
-
-        [JsonPropertyName("progress")]
-        public ulong Progress { get; init; }
-
-        [JsonPropertyName("finish")]
-        public bool Finish { get; init; }
+        [JsonPropertyName("states")]
+        public IReadOnlyList<CaseState> States { get; init; } = [];
     }
 
     public sealed record HouseSave
@@ -513,9 +490,6 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("missions")]
         public IReadOnlyList<DailyMissionEntrySave> Missions { get; init; } = [];
 
-        [JsonPropertyName("active_point")]
-        public uint ActivePoint { get; init; }
-
         [JsonPropertyName("claimed_rewards")]
         public IReadOnlyList<uint> ClaimedRewards { get; init; } = [];
     }
@@ -530,28 +504,6 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("claimed")]
         public bool Claimed { get; init; }
-    }
-
-    public sealed record SignInSave
-    {
-        public IReadOnlyList<SignInActivitySave>? Activities { get; init; }
-
-        [JsonPropertyName("signed_days")]
-        public IReadOnlyList<uint> SignedDays { get; init; } = [];
-
-        [JsonPropertyName("claimed_days")]
-        public IReadOnlyList<uint> ClaimedDays { get; init; } = [];
-
-        public long? LastSignInDay { get; init; }
-    }
-
-    public sealed record SignInActivitySave
-    {
-        public uint ActivityId { get; init; }
-        public IReadOnlyList<uint> SignedDays { get; init; } = [];
-        public IReadOnlyList<uint> ClaimedDays { get; init; } = [];
-        public long? LastSignInDay { get; init; }
-        public uint? AttendanceDays { get; init; }
     }
 
     public sealed record BattlePassSave
@@ -608,18 +560,29 @@ public sealed record RoleSaveDocument
 
     public sealed record SilverCreatureSave
     {
-        public uint LastMinted { get; init; }
         [JsonPropertyName("creatures")]
         public IReadOnlyList<SilverCreatureEntrySave> Creatures { get; init; } = [];
 
         [JsonPropertyName("in_battle_uniq_id")]
-        public uint InBattleUniqId { get; init; }
+        public ulong InBattleUniqId { get; init; }
+
+        [JsonPropertyName("institute_level")]
+        public uint InstituteLevel { get; init; }
+
+        [JsonPropertyName("institute_exp")]
+        public uint InstituteExp { get; init; }
+
+        [JsonPropertyName("claimed_level")]
+        public uint ClaimedLevel { get; init; }
     }
 
     public sealed record SilverCreatureEntrySave
     {
         [JsonPropertyName("uniq_id")]
-        public uint UniqId { get; init; }
+        public ulong UniqId { get; init; }
+
+        [JsonPropertyName("growth_id")]
+        public uint GrowthId { get; init; }
 
         [JsonPropertyName("item_id")]
         public uint ItemId { get; init; }

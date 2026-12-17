@@ -11,9 +11,14 @@ internal static class RoleSaveMapper
     public static RoleSaveDocument Capture(Player player) => new() {
         SchemaVersion = CaptureSchemaVersion(player),
         MotiveAppearance = player.Motives.Appearance,
+        Equipment = player.Equipment.All,
         GameTimeMinutes = CaptureGameTimeMinutes(player),
         CurrentWeather = CaptureCurrentWeather(player),
         PendingRewardMail = CapturePendingRewardMail(player),
+        CompletedSurveys = player.Mails.CompletedSurveys,
+        RookieGuides = player.Guides.RookieSave,
+        GlobalEvents = player.GlobalEvents.Save,
+        ActivityUnlocks = player.Activities.EarlyUnlocks,
         GatheredCollections = CaptureGatheredCollections(player),
         Progress = CaptureProgress(player),
         CharacterVitals = CaptureCharacterVitals(player),
@@ -54,6 +59,16 @@ internal static class RoleSaveMapper
     };
 
     internal static readonly SaveSection[] Sections = [
+        new("rookie_guides", player => System.Text.Json.JsonSerializer.Serialize(player.Guides.RookieSave, SaveJson.Options),
+            player => player.Changes.IsChanged("Guides")),
+        new("global_events", player => System.Text.Json.JsonSerializer.Serialize(player.GlobalEvents.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("GlobalEvents")),
+        new("activity_unlocks", player => System.Text.Json.JsonSerializer.Serialize(player.Activities.EarlyUnlocks, SaveJson.Options),
+            player => player.Changes.IsChanged("Activities")),
+        new("completed_surveys", player => System.Text.Json.JsonSerializer.Serialize(player.Mails.CompletedSurveys, SaveJson.Options),
+            player => player.Changes.IsChanged("Mails")),
+        new("equipment", player => System.Text.Json.JsonSerializer.Serialize(player.Equipment.All, SaveJson.Options),
+            player => player.Changes.IsChanged("Equipment")),
         new("motive_appearance", player => System.Text.Json.JsonSerializer.Serialize(player.Motives.Appearance, SaveJson.Options),
             player => player.Changes.IsChanged("Motives")),
         new("schema_version", player => System.Text.Json.JsonSerializer.Serialize(CaptureSchemaVersion(player), SaveJson.Options),
@@ -235,7 +250,8 @@ internal static class RoleSaveMapper
             .Select(stack => new RoleSaveDocument.ItemSave {
                 ItemId = stack.ItemId,
                 Count = stack.Count,
-                IsNew = stack.IsNew
+                IsNew = stack.IsNew,
+                ExpireTime = stack.ExpireTime
             })
             .ToList();
 
@@ -328,31 +344,10 @@ internal static class RoleSaveMapper
 
     internal static RoleSaveDocument.CaseSave? CaptureCases(Player player) =>
         new RoleSaveDocument.CaseSave {
-            Processing = player.Cases.Processing.Values
-                .Select(state => new RoleSaveDocument.CaseProcessingSave {
-                    CaseId = state.CaseId,
-                    FinishedPhase = state.FinishedPhase,
-                    OnSlotClues = state.OnSlotClues.ToList(),
-                    DecryptedEvidence = state.DecryptedEvidence.ToList(),
-                    OwnedClues = state.OwnedClues.ToList(),
-                    OwnedEvidence = state.OwnedEvidence.ToList()
-                })
-                .ToList(),
-            Finished = player.Cases.Finished.ToList()
+            States = player.Cases.States.Values.ToArray()
         };
 
-    internal static RoleSaveDocument.AchievementSave? CaptureAchievements(Player player) =>
-        new RoleSaveDocument.AchievementSave {
-            Events = player.Achievements.Events.Values
-                .OrderBy(state => state.EventId)
-                .Select(state => new RoleSaveDocument.FinishEventSave {
-                    EventId = state.EventId,
-                    Progress = state.Progress,
-                    Finish = state.Finish
-                })
-                .ToList(),
-            Claimed = player.Achievements.Claimed.ToList()
-        };
+    internal static Managers.AchievementSave CaptureAchievements(Player player) => player.Achievements.Save;
 
     internal static RoleSaveDocument.HouseSave? CaptureHouses(Player player) =>
         new RoleSaveDocument.HouseSave {
@@ -378,20 +373,10 @@ internal static class RoleSaveMapper
                     Claimed = state.Claimed
                 })
                 .ToList(),
-            ActivePoint = player.DailyMissions.ActivePoint,
             ClaimedRewards = player.DailyMissions.ClaimedRewards.ToList()
         };
 
-    internal static RoleSaveDocument.SignInSave? CaptureSignIn(Player player) =>
-        new RoleSaveDocument.SignInSave {
-            Activities = player.SignIn.Activities.Select(a => new RoleSaveDocument.SignInActivitySave {
-                ActivityId = a.ActivityId, SignedDays = a.SignedDays, ClaimedDays = a.ClaimedDays,
-                LastSignInDay = a.LastSignInDay, AttendanceDays = a.AttendanceDays
-            }).ToArray(),
-            SignedDays = player.SignIn.SignedDays.ToList(),
-            ClaimedDays = player.SignIn.ClaimedDays.ToList(),
-            LastSignInDay = player.SignIn.LastSignInDay
-        };
+    internal static Managers.SignInSave CaptureSignIn(Player player) => player.SignIn.Save;
 
     internal static RoleSaveDocument.BattlePassSave? CaptureBattlePasses(Player player) =>
         new RoleSaveDocument.BattlePassSave {
@@ -423,12 +408,15 @@ internal static class RoleSaveMapper
             Creatures = player.SilverCreatures.Creatures.Values
                 .Select(creature => new RoleSaveDocument.SilverCreatureEntrySave {
                     UniqId = creature.UniqId,
+                    GrowthId = creature.GrowthId,
                     ItemId = creature.ItemId,
                     Level = creature.Level
                 })
                 .ToList(),
             InBattleUniqId = player.SilverCreatures.InBattleUniqId,
-            LastMinted = player.SilverCreatures.LastMinted
+            InstituteLevel = player.SilverCreatures.InstituteLevel,
+            InstituteExp = player.SilverCreatures.InstituteExp,
+            ClaimedLevel = player.SilverCreatures.ClaimedLevel
         };
 
     internal static IReadOnlyList<RoleSaveDocument.BuffSave> CaptureBuffs(Player player) =>
@@ -520,6 +508,10 @@ internal static class RoleSaveMapper
     public static void Apply(Player player, RoleSaveDocument document)
     {
         player.Motives.LoadAppearance(document.MotiveAppearance);
+        player.Guides.LoadRookies(document.RookieGuides);
+        player.GlobalEvents.Load(document.GlobalEvents);
+        player.Mails.LoadCompletedSurveys(document.CompletedSurveys);
+        player.Equipment.Load(document.Equipment, uid => player.Characters.Get(uid)?.Level, player.Guid);
         player.Skills.LoadConstellations(document.Constellations, player.Characters);
         if (document.Progress is { } progress)
         {
@@ -562,7 +554,8 @@ internal static class RoleSaveMapper
         player.Bag.Load(document.Bag.Select(row => new ItemStack {
             ItemId = row.ItemId,
             Count = row.Count,
-            IsNew = row.IsNew
+            IsNew = row.IsNew,
+            ExpireTime = row.ExpireTime
         }));
 
         player.Cooldowns.Load(document.ItemCds.Select(row => (row.CdType, row.ReadyUnix)));
@@ -599,19 +592,9 @@ internal static class RoleSaveMapper
         player.RestoreCompletedMindPalaceReturn();
         player.ClearTaskEvents();
 
-        player.Cases.Load(
-            document.Cases?.Processing.Select(row =>
-                (row.CaseId, row.FinishedPhase,
-                    row.OnSlotClues.AsEnumerable(), row.DecryptedEvidence.AsEnumerable())) ?? [],
-            document.Cases?.Finished ?? []);
+        player.Cases.Load(document.Cases?.States ?? []);
 
-        player.Cases.LoadOwned(document.Cases?.Processing.Select(row =>
-            (row.CaseId, row.OwnedClues.AsEnumerable(), row.OwnedEvidence.AsEnumerable())) ?? []);
-
-        player.Achievements.Load(
-            document.Achievements?.Events.Select(row =>
-                (row.EventId, row.Progress, row.Finish)) ?? [],
-            document.Achievements?.Claimed ?? []);
+        player.Achievements.Load(document.Achievements);
 
         player.Houses.Load(
             document.Houses?.Houses.Select(row =>
@@ -621,16 +604,11 @@ internal static class RoleSaveMapper
         player.DailyMissions.Load(
             document.DailyMissions?.DayAnchor ?? 0,
             document.DailyMissions?.Missions.Select(row =>
-                (row.MissionId, row.Progress, row.Claimed)) ?? [],
-            document.DailyMissions?.ActivePoint ?? 0,
+                new Managers.DailyMissionState(row.MissionId, row.Progress, row.Claimed)) ?? [],
             document.DailyMissions?.ClaimedRewards ?? []);
 
-        if (document.SignIn?.Activities is { } calendars)
-            player.SignIn.LoadActivities(calendars.Select(a => new Managers.SignInManager.ActivityState(
-                a.ActivityId, a.SignedDays, a.ClaimedDays, a.LastSignInDay, a.AttendanceDays)));
-        else
-            player.SignIn.Load(document.SignIn?.SignedDays ?? [],
-                document.SignIn?.ClaimedDays ?? [], document.SignIn?.LastSignInDay);
+        player.Activities.Load(document.ActivityUnlocks);
+        player.SignIn.Load(document.SignIn);
 
         player.BattlePasses.Load(
             document.BattlePasses?.Passes.Select(row =>
@@ -647,8 +625,11 @@ internal static class RoleSaveMapper
 
         player.SilverCreatures.Load(
             document.SilverCreatures?.Creatures.Select(row =>
-                (row.UniqId, row.ItemId, row.Level)) ?? [],
-            document.SilverCreatures?.InBattleUniqId ?? 0, document.SilverCreatures?.LastMinted ?? 0);
+                new Managers.SilverCreatureState(row.UniqId, row.GrowthId, row.ItemId, row.Level)) ?? [],
+            document.SilverCreatures?.InBattleUniqId ?? 0,
+            document.SilverCreatures is { } creatures ? new SliverCreatureInstituteInfo {
+                Level = creatures.InstituteLevel, Exp = creatures.InstituteExp, ClaimedLevel = creatures.ClaimedLevel
+            } : null, player.Guid);
 
         player.Buffs.Load(
             document.Buffs.Select(row => (row.BuffId, row.AttachUnix, row.LeftBattle)),

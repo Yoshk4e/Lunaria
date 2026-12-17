@@ -21,7 +21,7 @@ public sealed class RoleSaveRepository(IDbContextFactory<GameDbContext> factory,
         if (blob is null) return false;
         try
         {
-            var document = RoleSaveMigrations.Read(blob, player.UtcNow);
+            var document = RoleSaveMigrations.Read(blob);
             RoleSaveMapper.Apply(player, document);
             var sections = await db.RoleSaveSections.AsNoTracking().Where(s => s.RoleId == roleId)
                 .ToDictionaryAsync(s => s.Name, s => s.State, cancellationToken);
@@ -87,8 +87,7 @@ public sealed class RoleSaveRepository(IDbContextFactory<GameDbContext> factory,
         {
             header = new RoleSave { RoleId = roleId };
             db.RoleSaves.Add(header);
-        }
-        else RoleSaveMigrations.CheckVersion(header.State);
+        } else RoleSaveMigrations.CheckVersion(header.State);
         // Keep the legacy row so callers can check whether a save exists and read its version.
         header.State = JsonSerializer.Serialize(new { schema_version = RoleSaveMigrations.CurrentVersion });
         header.UpdatedAt = now;
