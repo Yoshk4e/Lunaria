@@ -6,14 +6,15 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    public (int Code, RewardDelivery Delivery) ClaimAchievementRewards(IReadOnlyList<uint> ids)
+    public (SCAchievementClaimReward Response, RewardDelivery Delivery) ClaimAchievementRewards(
+        IReadOnlyList<uint> ids, IReadOnlyList<uint> groups)
     {
         using var operationTime = BeginOperation();
-        var code = Achievements.CheckClaim(ids);
-        if (code != 0) return (code, RewardDelivery.Empty);
-        var grants = ids.SelectMany(Achievements.RewardOf).ToArray();
-        Achievements.MarkClaimed(ids);
-        return (0, GrantRewards(grants, EnmItemReason.EnmItemChangeAchievement));
+        RefreshAchievements();
+        var claim = Achievements.PrepareClaim(ids, groups);
+        if (claim.Response.Result != 0) return (claim.Response, RewardDelivery.Empty);
+        Achievements.MarkClaimed(claim.Response);
+        return (claim.Response, GrantRewards(claim.Rewards, EnmItemReason.EnmItemChangeAchievement));
     }
 
     public (int Code, uint Level, IReadOnlyList<ItemGrant> Items, RewardDelivery Delivery) ClaimBattlePassAwards(uint passId)

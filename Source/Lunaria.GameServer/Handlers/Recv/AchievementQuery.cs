@@ -11,7 +11,7 @@ public sealed class HandleAchievementQuery
     {
         return Task.FromResult(new SCAchievementQuery {
             Result = 0,
-            Data = ctx.Player.Achievements.ToAchievementData()
+            Data = ctx.Player.AchievementData()
         });
     }
 }

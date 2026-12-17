@@ -1,150 +1,73 @@
 using Lunaria.Common.Tracking;
-using Lunaria.Game.Logging;
 using Lunaria.Game.Resources;
-using Microsoft.Extensions.Logging;
 using Msg;
 
 namespace Lunaria.Game.Player.Managers;
 
-public sealed record FinishEventState(uint EventId, ulong Progress, bool Finish);
-
-public sealed partial class AchievementManager(GameData assets, Random? random = null) : TrackedObject
+public sealed partial class AchievementManager(AchievementAssets assets) : TrackedObject
 {
-    private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Player.Achievement");
-
-    private readonly Random _random = random ?? new Random();
-    private readonly TrackedSet<uint> __tracked_claimed = [];
+    private readonly TrackedDictionary<uint, AchievementState> __tracked_achievements = [];
     [Tracked]
-    private partial TrackedSet<uint> _claimed { get; }
-    private readonly TrackedDictionary<uint, FinishEventState> __tracked_events = [];
+    private partial TrackedDictionary<uint, AchievementState> _achievements { get; }
+    private readonly TrackedDictionary<uint, AchievementGroupState> __tracked_groups = [];
     [Tracked]
-    private partial TrackedDictionary<uint, FinishEventState> _events { get; }
+    private partial TrackedDictionary<uint, AchievementGroupState> _groups { get; }
 
-    public IReadOnlyDictionary<uint, FinishEventState> Events => _events;
+    public AchievementSave Save => new(_achievements.Values.OrderBy(row => row.Id).ToArray(),
+        _groups.Values.OrderBy(row => row.Id).ToArray());
 
-    public IReadOnlyCollection<uint> Claimed => _claimed;
-
-    public void Load(
-        IEnumerable<(uint EventId, ulong Progress, bool Finish)> persisted,
-        IEnumerable<uint> claimed
-    )
+    public void Load(AchievementSave? saved)
     {
-        _events.Clear();
-        _claimed.Clear();
-
-        foreach (var row in persisted)
-        {
-            var threshold = assets.Achievements.NeedCount(row.EventId);
-
-            if (threshold == 0)
-                continue;
-
-            var progress = Math.Min(row.Progress, threshold);
-            _events[row.EventId] = new FinishEventState(row.EventId, progress, progress >= threshold);
-        }
-
-        foreach (var achievementId in claimed)
-        {
-            if (assets.Achievements.Get(achievementId) is not null)
-                _claimed.Add(achievementId);
-        }
-
+        _achievements.Clear();
+        _groups.Clear();
+        foreach (var state in saved?.Achievements ?? [])
+            if (assets.Get(state.Id) is { } row)
+                _achievements[state.Id] = state with { Progress = Math.Min(state.Progress, row.NeedCount) };
+        foreach (var state in saved?.Groups ?? [])
+            if (assets.HasGroup(state.Id)) _groups[state.Id] = state;
         AcceptLoadedState();
     }
 
-    public CmdAchievementData ToAchievementData()
+    public IReadOnlyList<SCAchievementCompleteNotify> Reconcile(
+        Func<GlobalEventSub, IReadOnlyList<string>, ulong> progress, DateTimeOffset now)
     {
-        var data = new CmdAchievementData();
-
-        foreach (var state in _events.Values.OrderBy(row => row.EventId))
+        var completed = new List<SCAchievementCompleteNotify>();
+        var timestamp = checked((ulong)now.ToUnixTimeMilliseconds());
+        foreach (var row in assets.All)
         {
-            data.FinishEvents.Add(new CmdOneFinishEvent {
-                Id = state.EventId,
-                Progress = state.Progress,
-                Finish = state.Finish
-            });
+            var previous = _achievements.GetValueOrDefault(row.Id) ?? new AchievementState(row.Id, 0, 0, false);
+            if (previous.FinishTime != 0) continue;
+            var value = Math.Min(row.NeedCount, Math.Max(previous.Progress, progress(row.SubType, row.Args)));
+            var state = previous with { Progress = value, FinishTime = value >= row.NeedCount ? timestamp : 0 };
+            if (state != previous) _achievements[row.Id] = state;
+            if (state.FinishTime != 0)
+                completed.Add(new SCAchievementCompleteNotify { AchievementId = row.Id, Progress = value, FinishTime = state.FinishTime });
         }
-        data.RewardAchievements.AddRange(_claimed);
-        return data;
+        ReconcileGroups();
+        return completed;
     }
 
-    public (int Result, bool Changed, FinishEventState? State) AddProgress(uint eventId, uint count)
+    private void ReconcileGroups()
     {
-        var threshold = assets.Achievements.NeedCount(eventId);
-
-        if (threshold == 0)
-            return ((int)EnmTextCode.EnmTextAchievementInvalidEvent, false, null);
-
-        var current = _events.GetValueOrDefault(eventId);
-        var progress = (uint)Math.Min((current?.Progress ?? 0) + count, threshold);
-
-        if (current is not null && current.Progress == progress && current.Finish == progress >= threshold)
-            return (0, false, current);
-
-        var state = new FinishEventState(eventId, progress, progress >= threshold);
-        _events[eventId] = state;
-
-        if (state.Finish && current?.Finish != true)
-            Log.Stage("achievement event {EventId} completed at progress {Progress} with threshold {Threshold}", eventId, progress, threshold);
-        return (0, true, state);
-    }
-
-    public int CheckClaim(IReadOnlyList<uint> achievementIds)
-    {
-        if (achievementIds.Count == 0 || achievementIds.Distinct().Count() != achievementIds.Count)
-            return (int)EnmTextCode.EnmTextWrongParam;
-
-        foreach (var id in achievementIds)
+        foreach (var id in assets.Groups)
         {
-            var achievement = assets.Achievements.Get(id);
-
-            if (achievement is null)
-                return (int)EnmTextCode.EnmTextAchievementNotFound;
-
-            if (_claimed.Contains(id))
-                return (int)EnmTextCode.EnmTextAchievementAlreadyReward;
-
-            if (!IsEventFinished(achievement.FinishId))
-                return (int)EnmTextCode.EnmTextAchievementNotFinished;
-        }
-
-        return 0;
-    }
-
-    public void MarkClaimed(IReadOnlyList<uint> achievementIds)
-    {
-        foreach (var id in achievementIds)
-        {
-            if (_claimed.Add(id))
-            {
-
-                Log.Stage("achievement {AchievementId} reward claim recorded", id);
-            }
+            if (_groups.ContainsKey(id)) continue;
+            var members = assets.Members(id).Select(member => _achievements.GetValueOrDefault(member)).ToArray();
+            if (members.Length > 0 && members.All(member => member is { FinishTime: > 0 }))
+                _groups[id] = new AchievementGroupState(id, members.Max(member => member!.FinishTime), false);
         }
     }
 
-    public IReadOnlyList<ItemGrant> RewardOf(uint achievementId)
-    {
-        var dropId = assets.Achievements.Get(achievementId)?.DropId ?? 0;
-        return assets.Drops.Exists(dropId) ? assets.Drops.Bundle(dropId) : assets.DropTable.Roll(dropId, _random);
-    }
-
-    public bool IsEventFinished(uint eventId) =>
-        _events.GetValueOrDefault(eventId)?.Finish ?? false;
-
-    public ulong ProgressOf(uint eventId) =>
-        _events.GetValueOrDefault(eventId)?.Progress ?? 0;
-
-    public CmdOneFinishEvent? EventNotificationOf(uint eventId)
-    {
-        if (!_events.TryGetValue(eventId, out var state))
-            return null;
-
-        return new CmdOneFinishEvent {
-            Id = state.EventId,
-            Progress = state.Progress,
-            Finish = state.Finish
-        };
-    }
-
+    public AchievementData ToAchievementData() => new() {
+        AchievementList = { assets.All.Select(row => {
+            var state = _achievements.GetValueOrDefault(row.Id);
+            return new Msg.Achievement { AchievementId = row.Id, Progress = state?.Progress ?? 0,
+                FinishTime = state?.FinishTime ?? 0, IsRewarded = state?.IsRewarded ?? false };
+        }) },
+        AchievementGroupList = { assets.Groups.Select(id => {
+            var state = _groups.GetValueOrDefault(id);
+            return new AchievementGroup { AchievementGroupId = id, FinishTime = state?.FinishTime ?? 0,
+                IsRewarded = state?.IsRewarded ?? false };
+        }) }
+    };
 }
