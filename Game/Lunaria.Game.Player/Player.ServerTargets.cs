@@ -69,7 +69,7 @@ public sealed partial class Player : TrackedObject
         EnsureLevelBaseline();
         var outcomes = new List<TaskActionOutcome>();
 
-        if (Assets.Wanted.Event(Wanted.CurrentEventId) is {} wantedEvent)
+        if (Assets.Wanted.Event(Wanted.CurrentEventId) is { } wantedEvent)
         {
             if (_wantedTasksStep != Wanted.CurrentStep)
             {
@@ -83,11 +83,10 @@ public sealed partial class Player : TrackedObject
             var tasks = wantedEvent.EventStartAddTask.Concat(completedEvent?.EventFinishAddTask ?? []);
             foreach (var taskId in tasks.Distinct())
             {
-                if (Tasks.StartTask(TaskAssets.Wanted, taskId) is not {} data) continue;
+                if (Tasks.StartTask(TaskAssets.Wanted, taskId) is not { } data) continue;
 
                 outcomes.Add(CreateTaskOutcome(new TaskProgressResult(TaskAssets.Wanted, taskId, Recorded: true, Progress: 0,
-                        MaxProgress: 1, StepAdvanced: false, TaskCompleted: false, [taskId], [])
-                    { StartedTaskData = [data] }, RewardDelivery.Empty, []));
+                        MaxProgress: 1, StepAdvanced: false, TaskCompleted: false, [taskId], []) { StartedTaskData = [data] }, RewardDelivery.Empty, []));
             }
         }
 
@@ -166,27 +165,27 @@ public sealed partial class Player : TrackedObject
                 result = 1;
                 break;
             case ServerTarget.GiveClue:
-                if (!hasId || Assets.Cases.Clue(id) is not {} clue) break;
+                if (!hasId || Assets.Cases.Clue(id) is not { } clue) break;
 
                 OpenTargetCase(clue.CaseId, effects);
-                if (!Cases.GiveClue(id)) break;
-
-                effects.Notifications.Add(new SCCaseNewClueNtf { ClueId = id });
+                if (!Cases.GiveClue(id, UtcNow)) break;
+                FlushCaseChanges(effects.Notifications);
                 result = 1;
                 break;
             case ServerTarget.GiveEvidence:
-                if (!hasId || Assets.Cases.Evidence(id) is not {} evidence) break;
+                if (!hasId || Assets.Cases.Evidence(id) is not { } evidence) break;
 
                 OpenTargetCase(evidence.CaseId, effects);
                 if (!Cases.GiveEvidence(id)) break;
 
-                effects.Notifications.Add(new SCCaseNewEvidenceNtf { EvidenceId = id });
+                FlushCaseChanges(effects.Notifications);
                 result = 1;
                 break;
             case ServerTarget.DecryptEvidence:
                 if (!hasId || Cases.DecryptEvidence(id) != 0) break;
 
                 effects.Notifications.Add(new SCCaseEvidenceDecrypted { EvidenceId = id });
+                FlushCaseChanges(effects.Notifications);
                 result = 1;
                 break;
             case ServerTarget.StartTask:
@@ -195,20 +194,20 @@ public sealed partial class Player : TrackedObject
                 var taskType = hasCount && count != 0 ? count : TaskAssets.QuestMain;
                 if (!Assets.Tasks.TaskExists(taskType, (uint)id)) break;
 
-                if (Tasks.StartTask(taskType, (uint)id) is {} started)
-                    effects.Notifications.Add(new SCTaskProgressUpdateNtf
-                        { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
+                if (Tasks.StartTask(taskType, (uint)id) is { } started)
+                    effects.Notifications.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
                 if (Tasks.IsProcessing(taskType, (uint)id) || Tasks.IsFinished(taskType, (uint)id)) result = 1;
                 break;
             case ServerTarget.CompleteCaseStage:
                 if (!hasId) break;
 
-                var clues = Assets.Cases.StageClues(id);
-                if (clues.Count == 0 || Assets.Cases.Clue(clues[0]) is not {} stageClue) break;
-
-                if (Cases.Finished.Contains(stageClue.CaseId)
-                    || Cases.Processing.TryGetValue(stageClue.CaseId, out var current)
-                    && clues.All(current.OnSlotClues.Contains)) result = 1;
+                if (Cases.IsStageFinished(id)) result = 1;
+                break;
+            case ServerTarget.AdvanceCaseStage:
+                if (!hasId || id > uint.MaxValue || !hasCount || count == 0) break;
+                if (Cases.AdvanceTaskStage((uint)id, count, UtcNow) != 0) break;
+                FlushCaseChanges(effects.Notifications);
+                result = 1;
                 break;
             case ServerTarget.CompleteTask:
                 if (hasId && id <= uint.MaxValue
@@ -260,8 +259,8 @@ public sealed partial class Player : TrackedObject
 
     private void OpenTargetCase(uint caseId, TargetEffects effects)
     {
-        if (Cases.OpenCase(caseId) is { Opened: true } opened)
-            effects.Notifications.Add(CaseManager.ToReceiveNotification(caseId, opened.ClueIds, opened.EvidenceIds));
+        Cases.OpenCase(caseId, UtcNow);
+        FlushCaseChanges(effects.Notifications);
     }
 
     private sealed class TargetEffects

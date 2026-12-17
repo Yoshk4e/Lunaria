@@ -9,13 +9,6 @@ public sealed class HandleCaseCluePut
     [GameHandler(EClientServerCmds.CsCaseCluePut)]
     public Task<SCCaseCluePut> OnPacket(NetContext ctx, CSCaseCluePut req)
     {
-        var (result, caseId, phase) = ctx.Player.Cases.PutClue(req.ClueId);
-
-        return Task.FromResult(new SCCaseCluePut {
-            Result = result,
-            ClueId = req.ClueId,
-            CaseId = caseId,
-            FinishedPhase = ctx.Player.Cases.FinishedStageId(caseId, phase)
-        });
+        return Task.FromResult(ctx.Player.PutCaseClues(req.Clues));
     }
 }

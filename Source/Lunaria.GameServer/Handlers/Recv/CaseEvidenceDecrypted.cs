@@ -9,9 +9,6 @@ public sealed class HandleCaseEvidenceDecrypted
     [GameHandler(EClientServerCmds.CsCaseEvidenceDecrypted)]
     public Task<SCCaseEvidenceDecrypted> OnPacket(NetContext ctx, CSCaseEvidenceDecrypted req)
     {
-        return Task.FromResult(new SCCaseEvidenceDecrypted {
-            Result = ctx.Player.Cases.DecryptEvidence(req.EvidenceId),
-            EvidenceId = req.EvidenceId
-        });
+        return Task.FromResult(ctx.Player.DecryptCaseEvidence(req.EvidenceId));
     }
 }

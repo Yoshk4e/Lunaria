@@ -1,0 +1,93 @@
+using Google.Protobuf;
+using Lunaria.Game.Resources;
+using Lunaria.Game.Tasks;
+using Msg;
+
+namespace Lunaria.Game.Player;
+
+public sealed partial class Player
+{
+    private void FlushCaseChanges(ICollection<IMessage>? notifications = null)
+    {
+        foreach (var notification in Cases.DrainNotifications())
+            if (notifications is null) _changes.Add(notification);
+            else notifications.Add(notification);
+        foreach (var task in Cases.DrainTasks())
+            if (Tasks.StartTask(TaskAssets.QuestMain, task) is { } started)
+                _changes.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
+        RefreshGlobalUnlocks();
+    }
+
+    public SCCaseCluePut PutCaseClues(IReadOnlyList<ClueStatus> clues)
+    {
+        using var operationTime = BeginOperation();
+        var response = Cases.PutClues(clues, UtcNow);
+        FlushCaseChanges();
+        return response;
+    }
+
+    public SCCaseClueDeduceRsp DeduceCaseClues(IReadOnlyList<ulong> clues)
+    {
+        using var operationTime = BeginOperation();
+        var response = Cases.Deduce(clues, UtcNow);
+        FlushCaseChanges();
+        return response;
+    }
+
+    public SCCasePublishRsp PublishCase(ulong id)
+    {
+        using var operationTime = BeginOperation();
+        var response = Cases.Publish(id, UtcNow);
+        FlushCaseChanges();
+        return response;
+    }
+
+    public SCCaseBackRsp BackCase(ulong id, EnmCaseBackType type)
+    {
+        using var operationTime = BeginOperation();
+        var response = Cases.Back(id, type);
+        if (response.Result == 0)
+            foreach (var rule in assets.Unlocks.ArgEvents(GlobalEventSub.CaseBack, (ulong)type))
+                GlobalEvents.Record(rule.SubType, rule.Args, 1);
+        FlushCaseChanges();
+        return response;
+    }
+
+    public SCCaseClueUnPutRsp UnputCaseClue(ulong id)
+    {
+        using var operationTime = BeginOperation();
+        var response = Cases.Unput(id);
+        FlushCaseChanges();
+        return response;
+    }
+
+    public SCCaseMarkVideoPlayedRsp MarkCaseVideo(ulong id, uint video)
+    {
+        using var operationTime = BeginOperation();
+        var response = Cases.MarkVideo(id, video);
+        FlushCaseChanges();
+        return response;
+    }
+
+    public SCCaseEvidenceDecrypted DecryptCaseEvidence(ulong id)
+    {
+        using var operationTime = BeginOperation();
+        var response = new SCCaseEvidenceDecrypted { EvidenceId = id, Result = Cases.DecryptEvidence(id) };
+        FlushCaseChanges();
+        return response;
+    }
+
+    public (SCCaseClaimRewardRsp Response, RewardDelivery Delivery) ClaimCaseReward(ulong id)
+    {
+        using var operationTime = BeginOperation();
+        var code = Cases.CheckReward(id);
+        var response = new SCCaseClaimRewardRsp { Result = code, CaseId = id };
+        if (code != 0) return (response, RewardDelivery.Empty);
+        var rewards = assets.Cases.Rewards((uint)id);
+        Cases.MarkRewardClaimed((uint)id);
+        response.RewardItems.AddRange(rewards.Select(reward => new ItemIdCount { ItemId = reward.ItemId, Count = reward.Count }));
+        var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeCaseReward);
+        FlushCaseChanges();
+        return (response, delivery);
+    }
+}

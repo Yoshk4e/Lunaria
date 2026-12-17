@@ -137,7 +137,7 @@ public sealed partial class TaskManager : TrackedObject
                                                               && !_reportedTargets.Contains((state.Type, id)))
                         continue;
 
-                    if (evaluate(action) is {} progress)
+                    if (evaluate(action) is { } progress)
                         changed = SettleServerAction(state.Type, state.TaskId, id, progress);
                     if (changed is not null) break;
                 }
@@ -155,20 +155,19 @@ public sealed partial class TaskManager : TrackedObject
         _processing[(state.Type, state.TaskId)] = state with { CurrentStep = FreshStep(state.Type, rollback) };
 
         foreach (var step in assets.Tasks.Steps(state.Type, state.TaskId))
-        foreach (var action in assets.Tasks.Actions(state.Type, step))
-        {
-            _reportedTargets.Remove((state.Type, action));
-        }
+            foreach (var action in assets.Tasks.Actions(state.Type, step))
+            {
+                _reportedTargets.Remove((state.Type, action));
+            }
 
         return Snapshot(new TaskProgressResult(state.Type, state.TaskId, Recorded: true, Progress: 1, MaxProgress: 1, StepAdvanced: false,
-                TaskCompleted: false, [], [])
-            { TaskFailed = true });
+                TaskCompleted: false, [], []) { TaskFailed = true });
     }
 
     public static bool IsCommand(int type) => (ServerTarget)type is
         ServerTarget.GiveItems or ServerTarget.TakeItems or ServerTarget.OpenCase
         or ServerTarget.GiveClue or ServerTarget.GiveEvidence or ServerTarget.DecryptEvidence
-        or ServerTarget.StartTask or ServerTarget.ResetMonster;
+        or ServerTarget.StartTask or ServerTarget.ResetMonster or ServerTarget.AdvanceCaseStage;
 
     /// <summary>
     /// Settle markers and arrivals before FinEnterMap. Later period changes remove the NPC crowd without respawning it.
@@ -258,7 +257,7 @@ public sealed partial class TaskManager : TrackedObject
             var previous = state.CurrentStep.Actions.GetValueOrDefault(candidate.Action)?.Progress ?? 0;
             var next = (uint)Math.Min((ulong)previous + count, Maximum(candidate.Type, candidate.Action));
 
-            if (SettleServerAction(candidate.Type, candidate.TaskId, candidate.Action, next) is {} result)
+            if (SettleServerAction(candidate.Type, candidate.TaskId, candidate.Action, next) is { } result)
                 results.Add(result);
         }
         return results;
@@ -279,7 +278,7 @@ public sealed partial class TaskManager : TrackedObject
 
             var distance = (minute % 1440 + 1440 - previousMinute % 1440) % 1440;
 
-            if (elapsedMinutes >= distance && SettleServerAction(type, task, action.Id, progress: 1) is {} result)
+            if (elapsedMinutes >= distance && SettleServerAction(type, task, action.Id, progress: 1) is { } result)
                 results.Add(result);
         }
         return results;

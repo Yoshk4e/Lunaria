@@ -35,7 +35,6 @@ public sealed partial class Player
             Mails.Entries.Select(m => (ulong)m.MailId).DefaultIfEmpty().Max() }.Max());
         TasksBootstrapped = false;
         Tasks.EnsureStarted();
-        Cases.EnsureStarted();
         InstallQuestGates();
         // An empty saved bag or wallet may already have been spent.
         if (!hasSave) GrantStarterState();

@@ -25,11 +25,6 @@ public sealed record TaskActionOutcome(
 
 public sealed partial class Player
 {
-    /// <summary>
-    /// The client expects case 1002 after the opening quest. No table defines this transition from case 1001.
-    /// </summary>
-    private const uint OpeningFollowUpCase = 1002;
-
     public (int Code, TaskActionOutcome? Outcome) ReportTaskAction(uint taskType, ulong actionId, uint progress)
     {
         using var operationTime = BeginOperation();
@@ -64,13 +59,7 @@ public sealed partial class Player
 
     private TaskActionOutcome Settle(TaskProgressResult result)
     {
-        var cases = result.TaskCompleted
-                    && result.TaskType == TaskAssets.QuestMain
-                    && result.TaskId == TaskAssets.OpeningTaskId
-                    && Cases.OpenCase(OpeningFollowUpCase) is { Opened: true } opened ?
-            new List<SCCaseReceiveNtf>
-                { CaseManager.ToReceiveNotification(OpeningFollowUpCase, opened.ClueIds, opened.EvidenceIds) } :
-            [];
+        var cases = new List<SCCaseReceiveNtf>();
 
         var grants = new List<ItemGrant>();
         var notifications = new List<IMessage>();

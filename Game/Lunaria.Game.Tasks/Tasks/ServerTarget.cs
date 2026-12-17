@@ -30,7 +30,8 @@ public enum ServerTarget
     OwnItem = 27,
     CompleteDungeon = 28,
     ResetMonster = 31,
-    CompleteBattle = 33
+    CompleteBattle = 33,
+    AdvanceCaseStage = 34
 }
 
 public static class TargetParameter
