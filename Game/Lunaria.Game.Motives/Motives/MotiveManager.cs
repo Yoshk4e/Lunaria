@@ -25,7 +25,7 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
     public void Load(IEnumerable<MotiveState> persisted)
     {
         _motives.Clear();
-        _changed.Clear();
+        ClearPendingChanges();
 
         foreach (var motive in persisted
                      .Where(m => m.UniqId != 0 && assets.Motives.Exists(m.MotiveId))
@@ -52,17 +52,17 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
         _motives[uniqId] = new MotiveState {
             UniqId = uniqId,
             MotiveId = motiveId,
-            ItemId = motiveId,
+            ItemId = assets.Motives.ItemId(motiveId),
             ClaimTime = claimTime,
-            Level = 1,
+            Level = assets.Motives.MinLevel,
             Exp = 0,
-            RefineLevel = 0,
-            BreakLevel = 0,
-            Locked = false,
+            RefineLevel = assets.Motives.MinRefine,
+            BreakLevel = assets.Motives.MinBreak,
+            Locked = assets.Motives.Rarity(motiveId) >= assets.Motives.AutoLockRare,
             EquipedTarget = 0
         };
 
-        MarkChanged(_motives[uniqId], isNew: true);
+        MarkChanged(_motives[uniqId]);
         return new MotiveGrant(Code: 0, uniqId);
     }
 
@@ -72,32 +72,37 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
 
     private MotiveState Clamp(MotiveState motive)
     {
-        var cap = assets.Motives.LevelCap(motive.MotiveId, motive.BreakLevel);
-        var level = Math.Clamp(motive.Level, min: 1u, Math.Max(val1: 1u, cap));
-        var itemId = motive.ItemId == 0 ? motive.MotiveId : motive.ItemId;
-
-        if (level == motive.Level && itemId == motive.ItemId)
-            return motive;
-
-        return motive with { Level = level, ItemId = itemId };
+        var stage = Math.Clamp(motive.BreakLevel, assets.Motives.MinBreak, assets.Motives.MaxBreak(motive.MotiveId));
+        var cap = assets.Motives.LevelCap(motive.MotiveId, stage);
+        var level = Math.Clamp(motive.Level, assets.Motives.MinLevel, cap);
+        return motive with {
+            Level = level,
+            BreakLevel = stage,
+            RefineLevel = Math.Clamp(motive.RefineLevel, assets.Motives.MinRefine, assets.Motives.MaxRefine(motive.MotiveId)),
+            Exp = level >= cap ? 0 : Math.Min(motive.Exp, (assets.Motives.ExpToAdvance(motive.MotiveId, level) ?? 1) - 1),
+            ItemId = assets.Motives.ItemId(motive.MotiveId)
+        };
     }
 
-    public IReadOnlyList<CSMotiveElem> ListData() =>
+    public IReadOnlyList<CmdMotiveData> ListData() =>
         _motives.Values
             .Take(MaxMotives)
-            .Select(ToMotiveElem)
+            .Select(ToCmdMotiveData)
             .ToList();
 
-    public CSMotiveElem ToMotiveElem(MotiveState motive) => new() {
-        UniqId = motive.UniqId,
-        MotiveId = motive.MotiveId,
-        ClaimTime = motive.ClaimTime,
-        Lv = (int)motive.Level,
-        Refinelv = (int)motive.RefineLevel,
-        EquipedTarget = motive.EquipedTarget,
-        Locked = motive.Locked,
-        ItemId = motive.ItemId
-    };
+    private const int BatchSize = 128;
+
+    public SCMotiveQuery Query(uint page)
+    {
+        var pageMax = Math.Max(1u, (uint)((Count + BatchSize - 1) / BatchSize));
+        if (page == 0 || page > pageMax)
+            return new SCMotiveQuery { Result = (int)EnmTextCode.EnmTextWrongParam, PageCur = page, PageMax = pageMax };
+        return new SCMotiveQuery {
+            Result = 0, PageCur = page, PageMax = pageMax,
+            MotiveElems = { _motives.Values.Skip(checked((int)(page - 1) * BatchSize)).Take(BatchSize).Select(ToCmdMotiveData) },
+            UnlockedSkinIds = { UnlockedSkins }
+        };
+    }
 
     public CmdMotiveData ToCmdMotiveData(MotiveState motive) => new() {
         MotiveUniqId = motive.UniqId,
@@ -106,7 +111,9 @@ public sealed partial class MotiveManager(GameData assets) : TrackedObject
         Refine = motive.RefineLevel,
         LockState = motive.Locked ? 1u : 0u,
         Exp = motive.Exp,
-        BreakLevel = motive.BreakLevel
+        BreakLevel = motive.BreakLevel,
+        MotiveId = motive.MotiveId,
+        SkinId = SkinOf(motive.UniqId)
     };
 
     private void Replace(MotiveState motive)

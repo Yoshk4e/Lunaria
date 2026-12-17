@@ -1,28 +1,44 @@
+using Google.Protobuf;
 using Lunaria.Common.Tracking;
 using Msg;
 
 namespace Lunaria.Game.Motives;
 
-public sealed partial class MotiveManager : TrackedObject
+public sealed partial class MotiveManager
 {
     [Untracked]
-    private readonly Dictionary<ulong, CmdItem> _changed = [];
+    private readonly Dictionary<ulong, CmdMotiveData> _changed = [];
+    [Untracked]
+    private readonly HashSet<ulong> _removed = [];
 
-    public CmdItem ToInventoryItem(MotiveState state, bool removed = false, bool isNew = false) => new() {
-        ItemId = state.ItemId,
-        BindId = state.UniqId,
-        ItemNum = removed ? 0u : 1u,
-        IsNew = isNew,
-        MotiveData = ToCmdMotiveData(state)
-    };
-
-    private void MarkChanged(MotiveState state, bool removed = false, bool isNew = false) =>
-        _changed[state.UniqId] = ToInventoryItem(state, removed, isNew);
-
-    public IReadOnlyList<CmdItem> DrainInventoryChanges()
+    private void MarkChanged(MotiveState state, bool removed = false)
     {
-        var result = _changed.Values.ToArray();
+        if (removed)
+        {
+            _changed.Remove(state.UniqId);
+            _removed.Add(state.UniqId);
+            _skins.Remove(state.UniqId);
+        } else
+        {
+            _removed.Remove(state.UniqId);
+            _changed[state.UniqId] = ToCmdMotiveData(state);
+        }
+    }
+
+    public IReadOnlyList<IMessage> DrainChanges(EnmItemReason reason)
+    {
+        var messages = new List<IMessage>();
+        foreach (var batch in _removed.Chunk(BatchSize))
+            messages.Add(new SCMotiveRemoveNtf { Reason = reason, MotiveUniqIds = { batch } });
+        foreach (var batch in _changed.Values.Chunk(BatchSize))
+            messages.Add(new SCMotiveAddNtf { Reason = reason, MotiveElems = { batch } });
+        ClearPendingChanges();
+        return messages;
+    }
+
+    public void ClearPendingChanges()
+    {
         _changed.Clear();
-        return result;
+        _removed.Clear();
     }
 }

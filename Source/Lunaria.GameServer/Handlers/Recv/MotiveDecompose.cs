@@ -32,3 +32,19 @@ public sealed class HandleMotiveDecompose(ILogger<HandleMotiveDecompose> logger)
         return res;
     }
 }
+
+public sealed class HandleDecomposeMotive
+{
+    [RequireLogin]
+    [GameHandler(EClientServerCmds.CsDecomposeMotive)]
+    public async Task<SCDecomposeMotive> OnPacket(NetContext ctx, CSDecomposeMotive req)
+    {
+        var outcome = ctx.Player.DecomposeMotives(req.MotiveUniqIds.ToArray());
+        if (!outcome.Ok)
+            return new SCDecomposeMotive { Result = outcome.Code };
+        await ctx.NotifyAsync(outcome.Delivery.Presentation).ConfigureAwait(false);
+        return new SCDecomposeMotive {
+            Result = 0, RewardItems = { outcome.Recycle.Select(grant => new ItemIdCount { ItemId = grant.ItemId, Count = grant.Count }) }
+        };
+    }
+}

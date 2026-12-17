@@ -86,6 +86,8 @@ internal static class LoginRejection
         CSMotiveEquip req => new SCMotiveEquip { MotiveUniqId = req.MotiveUniqId, InstId = req.InstId },
         CSMotiveUnequip req => new SCMotiveUnequip { MotiveUniqId = req.MotiveUniqId, InstId = req.InstId },
         CSMotiveLock req => new SCMotiveLock { MotiveUniqId = req.MotiveUniqId, LockState = req.LockState },
+        CSMotiveQuery req => new SCMotiveQuery { PageCur = req.Page },
+        CSMotiveChangeSkinReq req => new SCMotiveChangeSkinRsp { MotiveUniqId = req.MotiveUniqId, SkinId = req.SkinId },
         CSReqClaimReward req => new SCResClaimReward { SubRegionId = req.SubRegionId },
         CSRoleLogout req => new SCRoleLogout { RoleId = req.RoleId },
         CSSavePointUnlock req => new SCSavePointUnlock { SavepointId = req.SavepointId },

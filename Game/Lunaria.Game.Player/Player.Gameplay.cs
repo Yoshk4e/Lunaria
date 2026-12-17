@@ -71,7 +71,7 @@ public sealed partial class Player
         _changes.Clear();
         Bag.DrainChanged();
         Wallet.DrainChanged();
-        Motives.DrainInventoryChanges();
+        Motives.ClearPendingChanges();
         _syncedLevelData = LevelData();
         Gameplay.Publish(new RoleLoggedIn());
     }

@@ -15,7 +15,7 @@ public sealed record GachaDelivery(
     GachaPoolInfo PoolInfo,
     RewardDelivery Delivery,
     IReadOnlyList<CharacterData> Newcomers,
-    IReadOnlyList<CSMotiveElem> NewMotives
+    IReadOnlyList<CmdMotiveData> NewMotives
 );
 
 public sealed partial class Player
@@ -64,10 +64,10 @@ public sealed partial class Player
         var outcomes = Gacha.Pull(poolId, count, now, rng);
 
         var newcomers = new List<CharacterData>();
-        var newMotives = new List<CSMotiveElem>();
+        var newMotives = new List<CmdMotiveData>();
         var itemish = new List<ItemGrant>();
         var results = new SCPreciousAwardShowNtf { Source = EnmItemReason.EnmItemChangeGachaReward };
-        var claimTime = unchecked((ulong)now.ToUnixTimeSeconds());
+        var claimTime = checked((ulong)now.ToUnixTimeMilliseconds());
 
         foreach (var outcome in outcomes)
         {
@@ -87,33 +87,33 @@ public sealed partial class Player
 
                 if (added)
                 {
-                    newMotives.Add(Motives.ToMotiveElem(Motives.Get(grant.UniqId)!));
+                    newMotives.Add(Motives.ToCmdMotiveData(Motives.Get(grant.UniqId)!));
                     Gameplay.Publish(new MotiveAcquired(outcome.Id, Count: 1));
                 }
             }
 
             var refund = added ? (ItemGrant?)null : banner.DuplicateRefund(outcome.Rarity);
-            if (refund is {} converted) itemish.Add(converted);
+            if (refund is { } converted) itemish.Add(converted);
 
             // Motive items share the motive id (MotiveState.ItemId).
             var shownItem = outcome.Kind == PullKind.Character ? assets.Items.CharacterCardFor(outcome.Id) :
                 assets.Items.Exists(outcome.Id) ? outcome.Id : null;
 
-            if (shownItem is not {} itemId)
+            if (shownItem is not { } itemId)
             {
                 Log.Flag("gacha pull {Kind} {Id} has no item to show on the result screen", outcome.Kind, outcome.Id);
                 continue;
             }
 
             var shown = new PreciousAward { ItemId = itemId, IsNew = added };
-            if (refund is {} repeat) shown.RepeatConvert.Add(new ItemIdCount { ItemId = repeat.ItemId, Count = repeat.Count });
+            if (refund is { } repeat) shown.RepeatConvert.Add(new ItemIdCount { ItemId = repeat.ItemId, Count = repeat.Count });
             results.Items.Add(shown);
         }
 
         itemish.AddRange(Gacha.ClaimRebates(poolId));
 
         var delivery = GrantRewards(itemish, EnmItemReason.EnmItemChangeGachaReward);
-        if (results.Items.Count > 0) delivery = delivery with { Presentation = [..delivery.Presentation, results] };
+        if (results.Items.Count > 0) delivery = delivery with { Presentation = [.. delivery.Presentation, results] };
         Gameplay.Publish(new WalletChanged());
         if (newcomers.Count > 0) Gameplay.Publish(new CharactersAcquired(newcomers));
         var cost = new GachaCost { Type = unchecked((uint)moneyType), Amount = unchecked((ulong)charge) };

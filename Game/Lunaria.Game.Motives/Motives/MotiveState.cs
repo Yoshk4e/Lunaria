@@ -7,7 +7,7 @@ public sealed record MotiveState
 
     public uint ItemId { get; init; }
 
-    /// <summary>Claim time in Unix seconds.</summary>
+    /// <summary>Claim time in Unix milliseconds.</summary>
     public ulong ClaimTime { get; init; }
 
     public uint Level { get; init; } = 1;

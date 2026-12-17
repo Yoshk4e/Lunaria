@@ -9,8 +9,6 @@ public sealed partial class Player
     public IEnumerable<CmdItem> RewardItems(IEnumerable<ItemGrant> grants) => grants.Select(grant => new CmdItem {
         ItemId = grant.ItemId,
         ItemNum = grant.Count,
-        IsNew = Bag.IsNew(grant.ItemId),
-        BindId = Bag.CountOf(grant.ItemId) > 0 ? grant.ItemId : 0,
-        MotiveData = null
+        IsNew = Bag.IsNew(grant.ItemId)
     });
 }

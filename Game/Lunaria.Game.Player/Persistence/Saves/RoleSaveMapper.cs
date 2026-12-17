@@ -10,6 +10,7 @@ internal static class RoleSaveMapper
 {
     public static RoleSaveDocument Capture(Player player) => new() {
         SchemaVersion = CaptureSchemaVersion(player),
+        MotiveAppearance = player.Motives.Appearance,
         GameTimeMinutes = CaptureGameTimeMinutes(player),
         CurrentWeather = CaptureCurrentWeather(player),
         PendingRewardMail = CapturePendingRewardMail(player),
@@ -53,6 +54,8 @@ internal static class RoleSaveMapper
     };
 
     internal static readonly SaveSection[] Sections = [
+        new("motive_appearance", player => System.Text.Json.JsonSerializer.Serialize(player.Motives.Appearance, SaveJson.Options),
+            player => player.Changes.IsChanged("Motives")),
         new("schema_version", player => System.Text.Json.JsonSerializer.Serialize(CaptureSchemaVersion(player), SaveJson.Options),
             player => false),
         new("GameTimeMinutes", player => System.Text.Json.JsonSerializer.Serialize(CaptureGameTimeMinutes(player), SaveJson.Options),
@@ -530,6 +533,7 @@ internal static class RoleSaveMapper
     /// <summary>Load the roster before resolving saved team and talent instance IDs.</summary>
     public static void Apply(Player player, RoleSaveDocument document)
     {
+        player.Motives.LoadAppearance(document.MotiveAppearance);
         if (document.Progress is { } progress)
         {
             player.Progress.Load(

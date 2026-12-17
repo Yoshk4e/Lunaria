@@ -11,23 +11,16 @@ public sealed class HandleMotiveLevelUp(ILogger<HandleMotiveLevelUp> logger)
     [GameHandler(EClientServerCmds.CsMotiveLeveup)]
     public async Task<SCMotiveLevelUp> OnPacket(NetContext ctx, CSMotiveLevelUp req)
     {
-        SCMotiveLevelUp Reject(int code)
-        {
-            return new SCMotiveLevelUp {
-                Result = code,
-                MotiveUniqId = req.MotiveUniqId,
-                OldLevel = 0,
-                NewLevel = 0
-            };
-        }
-
         var items = req.Items.Select(g => new ItemGrant(g.ItemId, g.Count)).ToList();
         var feeds = req.MotiveUniqIds.ToList();
 
         var outcome = ctx.Player.LevelUpMotive(req.MotiveUniqId, items, feeds);
 
         if (!outcome.Ok)
-            return Reject(outcome.Code);
+            return new SCMotiveLevelUp {
+                Result = outcome.Code, MotiveUniqId = req.MotiveUniqId,
+                OldLevel = outcome.OldLevel, NewLevel = outcome.NewLevel, Exp = outcome.Exp
+            };
 
         var recycleWire = outcome.Recycle
             .Select(g => new ItemIdCount { ItemId = g.ItemId, Count = g.Count })
@@ -43,7 +36,8 @@ public sealed class HandleMotiveLevelUp(ILogger<HandleMotiveLevelUp> logger)
             Result = 0,
             MotiveUniqId = req.MotiveUniqId,
             OldLevel = outcome.OldLevel,
-            NewLevel = outcome.NewLevel
+            NewLevel = outcome.NewLevel,
+            Exp = outcome.Exp
         };
         res.RecycleItems.AddRange(recycleWire);
         return res;

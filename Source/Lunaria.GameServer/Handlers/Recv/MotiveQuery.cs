@@ -10,12 +10,8 @@ public sealed class HandleMotiveQuery(ILogger<HandleMotiveQuery> logger)
     [GameHandler(EClientServerCmds.CsMotiveQuery)]
     public Task<SCMotiveQuery> OnPacket(NetContext ctx, CSMotiveQuery req)
     {
-        var elems = ctx.Player.MotiveData();
-        logger.LogDebug("motive query: {Count} entries", elems.Count);
-
-        return Task.FromResult(new SCMotiveQuery {
-            Result = 0,
-            MotiveElems = { elems }
-        });
+        var reply = ctx.Player.MotiveData(req.Page);
+        logger.LogDebug("motive query: page {Page}/{PageMax}, {Count} entries", reply.PageCur, reply.PageMax, reply.MotiveElems.Count);
+        return Task.FromResult(reply);
     }
 }

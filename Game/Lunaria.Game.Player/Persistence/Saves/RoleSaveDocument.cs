@@ -11,6 +11,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("schema_version")]
     public int SchemaVersion { get; init; }
 
+    [JsonPropertyName("motive_appearance")]
+    public Lunaria.Game.Motives.MotiveAppearance? MotiveAppearance { get; init; }
+
     [JsonPropertyName("pending_reward_mail")]
     public IReadOnlyList<IReadOnlyList<ItemGrant>> PendingRewardMail { get; init; } = [];
 

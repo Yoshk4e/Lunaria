@@ -24,7 +24,7 @@ public sealed record RewardDelivery
     public ulong TeamExpFromReason { get; init; }
     public ulong TeamExpAwarded => checked(TeamExpFromItems + TeamExpFromReason);
     public IReadOnlyList<CharacterData> Newcomers { get; init; } = [];
-    public IReadOnlyList<CSMotiveElem> NewMotives { get; init; } = [];
+    public IReadOnlyList<CmdMotiveData> NewMotives { get; init; } = [];
     /// <summary>Character card and motive items added to the roster rather than the bag, for the reward screens.</summary>
     public IReadOnlyList<ItemGrant> Enrolled { get; init; } = [];
     public IReadOnlyList<uint> ChangedBattlePasses { get; init; } = [];

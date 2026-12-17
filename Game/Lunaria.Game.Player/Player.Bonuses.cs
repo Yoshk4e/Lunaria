@@ -16,7 +16,7 @@ public sealed partial class Player
         var modifiers = assets.Talents.Modifiers(character.CharacterId, unlockedNodes);
 
         if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId) is { } motive)
-            modifiers = modifiers.Concat(assets.Bonuses.MotiveModifiers(motive.MotiveId, motive.Level, motive.BreakLevel));
+            modifiers = modifiers.Concat(assets.Motives.Modifiers(motive.MotiveId, motive.Level, motive.BreakLevel, motive.RefineLevel));
 
         return modifiers.Concat(BuffModifiers());
     }

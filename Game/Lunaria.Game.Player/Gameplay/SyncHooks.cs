@@ -38,6 +38,8 @@ internal sealed class SyncHooks :
 
     public void Handle(Player p, BagChanged e, PlayerChanges changes)
     {
+        foreach (var notification in p.Motives.DrainChanges(e.Reason))
+            changes.Add(notification);
         var items = p.DrainInventoryChanges();
 
         if (items.Count == 0)
