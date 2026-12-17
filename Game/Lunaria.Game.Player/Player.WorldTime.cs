@@ -12,21 +12,48 @@ public sealed partial class Player : TrackedObject
     [Tracked]
     public partial WeatherType CurrentWeather { get; private set; }
 
+    [Untracked]
+    private readonly HashSet<EnmGameTimeLockReason> _gameTimeLocks = [];
+
     public void LoadWeather(uint? weather)
     {
         using var operationTime = BeginOperation();
-        CurrentWeather = (WeatherType)(weather is {} id && WorldTimeRules.WeatherExists(id) ? id : assets.Starter.Weather);
+        CurrentWeather = (WeatherType)(weather is { } id && WorldTimeRules.WeatherExists(id) ? id : assets.Starter.Weather);
     }
 
     /// <summary>Weather zero selects the client UI's random option for the destination period.</summary>
-    public SCGameTimeSetupRes SetupGameTime(uint elapsedMinutes, uint weather, Random? random = null)
+    public SCGameTimeSetupRes SetupGameTime(CSGameTimeSetupReq request)
     {
         using var operationTime = BeginOperation();
+        var reply = new SCGameTimeSetupRes { Result = 0, SlipToTime = GameTimeMinutes, Weather = (uint)CurrentWeather };
+        if (request.ReasonCase != CSGameTimeSetupReq.ReasonOneofCase.None)
+        {
+            var reason = request.HasLock ? request.Lock : request.Unlock;
+            if (reason == EnmGameTimeLockReason.TrackedInvalid || !Enum.IsDefined(reason))
+                reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
+            else if (request.HasLock)
+            {
+                _gameTimeLocks.Add(reason);
+                reply.Lock = reason;
+            } else
+            {
+                _gameTimeLocks.Remove(reason);
+                reply.Unlock = reason;
+            }
+            return reply;
+        }
+        var weather = request.Weather;
+        if (_gameTimeLocks.Count != 0 || request.SlipToTime >= WorldTimeRules.MinutesPerDay)
+        {
+            reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
+            return reply;
+        }
         if (weather != 0 && !WorldTimeRules.WeatherExists(weather))
             return new SCGameTimeSetupRes { Result = (int)EnmTextCode.EnmTextInvalidArgs };
 
+        var elapsedMinutes = (request.SlipToTime + WorldTimeRules.MinutesPerDay - GameTimeMinutes) % WorldTimeRules.MinutesPerDay;
         var selected = weather == 0
-            ? assets.GameTime.ChooseWeather((uint)(((ulong)GameTimeMinutes + elapsedMinutes) % 1440), random ?? RandomSources.Weather)
+            ? assets.GameTime.ChooseWeather(request.SlipToTime, RandomSources.Weather)
             : (WeatherType)weather;
         if (selected != CurrentWeather)
         {
@@ -34,7 +61,8 @@ public sealed partial class Player : TrackedObject
 
         }
         // Capture the reply before a completed target changes time again. Later changes use slip notifications.
-        var reply = new SCGameTimeSetupRes { PassTime = elapsedMinutes, Weather = (uint)CurrentWeather };
+        reply.SlipToTime = request.SlipToTime;
+        reply.Weather = (uint)CurrentWeather;
         AdvanceGameTime(elapsedMinutes);
         return reply;
     }
@@ -46,17 +74,15 @@ public sealed partial class Player : TrackedObject
         {
             var change = assets.Tasks.EnvironmentAfterStep(result.TaskType, step);
             var previous = GameTimeMinutes;
-            var next = change.MinuteOfDay ?? previous;
+            var next = change.MinuteOfDay ?? (previous + change.AdvanceMinutes % WorldTimeRules.MinutesPerDay) % WorldTimeRules.MinutesPerDay;
             var weather = change.Weather ?? CurrentWeather;
-            if (next == previous && weather == CurrentWeather) continue;
-
-            // Mode 2 means hour of day and wraps forward at midnight. The current hour means no elapsed time.
-            var elapsed = (next + 1440 - previous) % 1440;
+            var elapsed = change.MinuteOfDay is null ? change.AdvanceMinutes : (next + WorldTimeRules.MinutesPerDay - previous) % WorldTimeRules.MinutesPerDay;
+            if (elapsed == 0 && weather == CurrentWeather) continue;
             GameTimeMinutes = next;
             CurrentWeather = weather;
 
             notifications.Add(new SCGameTimeSlipNtf {
-                SlipToTime = next, CurWeather = (uint)weather, PassTime = elapsed
+                SlipToTime = next, CurWeather = (uint)weather
             });
             foreach (var target in Tasks.OnGameTimeAdvanced(previous, elapsed))
                 _pendingTimeTargets.Enqueue(target);

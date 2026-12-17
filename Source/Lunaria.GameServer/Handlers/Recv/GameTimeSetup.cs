@@ -9,6 +9,6 @@ public sealed class HandleGameTimeSetup
     [GameHandler(EClientServerCmds.CsGametimeSetupReq)]
     public Task<SCGameTimeSetupRes> OnPacket(NetContext ctx, CSGameTimeSetupReq req)
     {
-        return Task.FromResult(ctx.Player.SetupGameTime(req.PassTime, req.Weather));
+        return Task.FromResult(ctx.Player.SetupGameTime(req));
     }
 }
