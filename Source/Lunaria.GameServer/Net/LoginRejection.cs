@@ -33,16 +33,20 @@ internal static class LoginRejection
     // Other replies use the status code alone, or empty data when there is no status field.
     // this is probably definitly not the best idea.... feel free to criticize :3
     private static IMessage? Payload(NetContext ctx, IMessage request) => request switch {
-        CSAchievementAddProgress req => new SCAchievementAddProgress { Id = req.Id },
-        CSAchievementEvent req => new SCAchievementEvent { Event = req.Event, Args = { req.Args } },
-        CSAchievementQuery => new SCAchievementQuery { Data = new CmdAchievementData() },
-        CSAchievementReward req => new SCAchievementReward { AllIds = { req.AllIds } },
+        CSAchievementQuery => new SCAchievementQuery { Data = new AchievementData() },
+        CSAchievementClaimReward => new SCAchievementClaimReward(),
         CSBattlePassAward req => new SCBattlePassAward { Id = req.Id },
         CSBattlePassData req => new SCBattlePassData {
             Datas = { req.BattlePassId.Select(id => new CmdOneBattelPassData { Id = id }) }
         },
-        CSCaseCluePut req => new SCCaseCluePut { ClueId = req.ClueId },
+        CSCaseCluePut => new SCCaseCluePut(),
         CSCaseEvidenceDecrypted req => new SCCaseEvidenceDecrypted { EvidenceId = req.EvidenceId },
+        CSCasePublishReq req => new SCCasePublishRsp { CaseId = req.CaseId },
+        CSCaseBackReq req => new SCCaseBackRsp { BackType = req.BackType },
+        CSCaseClueUnPutReq req => new SCCaseClueUnPutRsp { ClueId = req.ClueId },
+        CSCaseClueDeduceReq => new SCCaseClueDeduceRsp(),
+        CSCaseMarkVideoPlayedReq req => new SCCaseMarkVideoPlayedRsp { CaseId = req.CaseId, VideoPlayid = req.VideoPlayid },
+        CSCaseClaimRewardReq req => new SCCaseClaimRewardRsp { CaseId = req.CaseId },
         CSCharacterLevelBreak req => new SCCharacterLevelBreak {
             CurrentData = ctx.Player.Characters.Get(req.InstId) is { } before ? ctx.Player.Characters.ToCharacterData(before) : null
         },
@@ -55,11 +59,28 @@ internal static class LoginRejection
         CSTmpTeamUpdateGemReq req => new SCTmpTeamUpdateGemRsp { TeamType = req.TeamType },
         CSTmpCharacterListReq => new SCTmpCharacterListRsp(),
         CSConstellationActiveReq => new SCConstellationActiveRsp(),
+        CSProgressEventTrigger req => new SCProgressEventTrigger { Event = req.Event, Args = { req.Args } },
+        CSRookieGuideStepStartReq req => new SCRookieGuideStepStartRes {
+            GuideInfo = new RookieGuideInfo { GuideId = req.GuideId, StepId = req.StepId }
+        },
+        CSRookieGuideStepCompleteReq req => new SCRookieGuideStepCompleteRes {
+            GuideInfo = new RookieGuideInfo { GuideId = req.GuideId, StepId = req.StepId }
+        },
+        CSRookieGuideEventModifyReq req => new SCRookieGuideEventModifyRes {
+            EventCompleteInfo = new RookieGuideEventCompleteInfo { GuideId = req.GuideId, IndexCompleted = { req.IndexCompleted } }
+        },
+        CSEquipmentData req => new SCEquipmentData { PageCur = req.Page },
+        CSEquipmentWear req => new SCEquipmentWear { Uid = req.Uid, OwnerUid = req.OwnerUid },
+        CSEquipmentUnWear req => new SCEquipmentUnWear { Uid = req.Uid, OwnerUid = req.OwnerUid },
+        CSEquipmentLock req => new SCEquipmentLock { Uid = req.Uid, LockState = req.LockState },
+        CSEquipmentRefineReq req => new SCEquipmentRefineRsp { Uid = req.Uid },
+        CSEquipmentEnchantReq req => new SCEquipmentEnchantRsp { Uid = req.Uid },
+        CSEquipmentEnchantConfirmReq req => new SCEquipmentEnchantConfirmRsp {
+            Uid = req.Uid, Enchant = new CmdOneEquipmentEnchant { EnchantIndex = req.EnchantIndex }
+        },
         CSChargeGoodsOrder req => new SCChargeGoodsOrder { GoodsId = req.GoodsId },
         CSCollectionOperate req => new SCCollectionOperate { CollectionItem = new OneCollectionData { UniqId = req.UniqId } },
-        CSDailyMissionActivePointClaim req => new SCDailyMissionActivePointClaim {
-            MissionItem = new DailyMissionItem { MissionId = req.MissionId }
-        },
+        CSDailyMissionActivePointClaim => new SCDailyMissionActivePointClaim(),
         CSDailyMissionQuery => new SCDailyMissionQuery {
             Data = new DailyMissionData { MissionListData = new DailyMissionListData(), RewardData = new DailyMissionRewardData() }
         },
@@ -79,7 +100,7 @@ internal static class LoginRejection
             RoleName = req.RoleName, RoleNameResult = Code,
             SecondRoleName = req.SecondRoleName, SecondRoleNameResult = Code
         },
-        CSItemUseCount req => new SCItemUseCount { ItemId = req.ItemId, Total = ctx.Player.InventoryCount(req.ItemId) },
+        CSItemUseCount req => new SCItemUseCount { ItemId = req.ItemId, Total = req.ItemNum },
         CSMailGetList req => new SCMailGetList { FromMailId = req.FromMailId, Count = req.Count },
         CSMailDel req => new SCMailDel { MailId = req.MailId },
         CSMailRead req => new SCMailRead { MailId = req.MailId },
@@ -100,9 +121,13 @@ internal static class LoginRejection
         CSShopBuy req => new SCShopBuy { ShopId = req.ShopId },
         CSShopGoods req => new SCShopGoods { ShopId = req.ShopId },
         CSSignInActivityData req => new SCSignInActivityData { ActivityData = new SignInActivityData { ActivityId = req.ActivityId } },
-        CSSignInActivityReward req => new SCSignInActivityReward { ActivityId = req.ActivityId, Day = req.Day },
+        CSSignInActivityReward req => new SCSignInActivityReward { ActivityId = req.ActivityId },
+        CSActivityListReq => new SCActivityListRes { ActivityList = new ActivityList() },
+        CSActivityUnlockReq req => new SCActivityUnlockRes { ActivityId = req.ActivityId },
         CSReqSilverCreatureInBattle req => new SCResSilverCreatureInBattleResult { UniqId = req.UniqId },
-        CSReqSilverCreatureLeaveBattle req => new SCResSilverCreatureLeaveBattleResult { UniqId = req.UniqId },
+        CSReqSilverCreatureLeaveBattle => new SCResSilverCreatureLeaveBattleResult(),
+        CSSilverCreatureReq => new SCSilverCreatureRsp(),
+        CSSilverCreatureRewardReq => new SCSilverCreatureRewardRsp(),
         CSTalentLevelUp req => new SCTalentLevelUp {
             InstId = req.InstId,
             NodeInfo = new TalentNodeInfo { NodeId = req.NodeId, Level = 0, ExtraLevel = 0 }
