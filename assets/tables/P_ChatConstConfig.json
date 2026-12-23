@@ -1,0 +1,29 @@
+{
+  "P_ChatConstConfig": {
+    "1": {
+      "id": 1,
+      "key": "TextLengthLimit",
+      "value": "100"
+    },
+    "2": {
+      "id": 2,
+      "key": "InitialHistoryMessageCount",
+      "value": "50"
+    },
+    "3": {
+      "id": 3,
+      "key": "HistoryPageMessageCount",
+      "value": "20"
+    },
+    "4": {
+      "id": 4,
+      "key": "SendMessageCooldownSeconds",
+      "value": "0.5"
+    },
+    "5": {
+      "id": 5,
+      "key": "PullMessageCooldownSeconds",
+      "value": "1"
+    }
+  }
+}

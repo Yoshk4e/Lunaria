@@ -1,0 +1,116 @@
+{
+  "C_ChatEmojiTable": {
+    "1": {
+      "id": 1,
+      "packId": 1,
+      "sortId": 1,
+      "nameTextId": 1011220055,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_01.T_ChatExpression_Img_01"
+    },
+    "2": {
+      "id": 2,
+      "packId": 1,
+      "sortId": 2,
+      "nameTextId": 1011220056,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_02.T_ChatExpression_Img_02"
+    },
+    "3": {
+      "id": 3,
+      "packId": 1,
+      "sortId": 3,
+      "nameTextId": 1011220057,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_03.T_ChatExpression_Img_03"
+    },
+    "4": {
+      "id": 4,
+      "packId": 1,
+      "sortId": 4,
+      "nameTextId": 1011220058,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_04.T_ChatExpression_Img_04"
+    },
+    "5": {
+      "id": 5,
+      "packId": 1,
+      "sortId": 5,
+      "nameTextId": 1011220059,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_05.T_ChatExpression_Img_05"
+    },
+    "6": {
+      "id": 6,
+      "packId": 1,
+      "sortId": 6,
+      "nameTextId": 1011220060,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_06.T_ChatExpression_Img_06"
+    },
+    "7": {
+      "id": 7,
+      "packId": 1,
+      "sortId": 7,
+      "nameTextId": 1011220061,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_07.T_ChatExpression_Img_07"
+    },
+    "8": {
+      "id": 8,
+      "packId": 1,
+      "sortId": 8,
+      "nameTextId": 1011220062,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_08.T_ChatExpression_Img_08"
+    },
+    "9": {
+      "id": 9,
+      "packId": 1,
+      "sortId": 9,
+      "nameTextId": 1011220063,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_09.T_ChatExpression_Img_09"
+    },
+    "10": {
+      "id": 10,
+      "packId": 1,
+      "sortId": 10,
+      "nameTextId": 1011220064,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_10.T_ChatExpression_Img_10"
+    },
+    "11": {
+      "id": 11,
+      "packId": 1,
+      "sortId": 11,
+      "nameTextId": 1011220065,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_11.T_ChatExpression_Img_11"
+    },
+    "12": {
+      "id": 12,
+      "packId": 1,
+      "sortId": 12,
+      "nameTextId": 1011220066,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_12.T_ChatExpression_Img_12"
+    },
+    "13": {
+      "id": 13,
+      "packId": 1,
+      "sortId": 13,
+      "nameTextId": 1011220067,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_13.T_ChatExpression_Img_13"
+    },
+    "14": {
+      "id": 14,
+      "packId": 1,
+      "sortId": 14,
+      "nameTextId": 1011220068,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_14.T_ChatExpression_Img_14"
+    },
+    "15": {
+      "id": 15,
+      "packId": 1,
+      "sortId": 15,
+      "nameTextId": 1011220069,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_15.T_ChatExpression_Img_15"
+    },
+    "16": {
+      "id": 16,
+      "packId": 1,
+      "sortId": 16,
+      "nameTextId": 1011220070,
+      "resourcePath": "/Game/UI/Common/Atlas/Icon/Chat/ChatExpression/T_ChatExpression_Img_16.T_ChatExpression_Img_16"
+    }
+  }
+}
