@@ -7,13 +7,13 @@ namespace Lunaria.GameServer.Handlers.Recv;
 public sealed class HandleHouseIncome
 {
     [RequireLogin]
-    [GameHandler(EClientServerCmds.CsReqClaimHouseIncome)]
-    public async Task<SCResClaimHouseIncome> OnPacket(NetContext ctx, CSReqClaimHouseIncome req)
+    [GameHandler(EClientServerCmds.CsClaimHouseIncomeReq)]
+    public async Task<SCClaimHouseIncomeRsp> OnPacket(NetContext ctx, CSClaimHouseIncomeReq req)
     {
-        var delivery = ctx.Player.ClaimHouseIncome();
+        var (code, delivery) = ctx.Player.ClaimHouseIncome();
         await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
 
-        var reply = new SCResClaimHouseIncome { Result = 0 };
+        var reply = new SCClaimHouseIncomeRsp { Result = code, HouseSysInfo = ctx.Player.Houses.ToSystemInfo() };
         reply.HouseInfoList.AddRange(ctx.Player.Houses.ToHouseInfoList(ctx.Player.UtcNow));
         return reply;
     }

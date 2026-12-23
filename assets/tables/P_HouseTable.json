@@ -1,0 +1,2319 @@
+{
+  "P_HouseTable": {
+    "100100201": {
+      "id": 100100201,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 3,
+      "priceMoneyType": 6,
+      "price": 3000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100202": {
+      "id": 100100202,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100203": {
+      "id": 100100203,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100204": {
+      "id": 100100204,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100205": {
+      "id": 100100205,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100206": {
+      "id": 100100206,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100207": {
+      "id": 100100207,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100208": {
+      "id": 100100208,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100209": {
+      "id": 100100209,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100211": {
+      "id": 100100211,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100212": {
+      "id": 100100212,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100213": {
+      "id": 100100213,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100214": {
+      "id": 100100214,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100215": {
+      "id": 100100215,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 2500,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100216": {
+      "id": 100100216,
+      "houseType": 4,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 15000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "basicOutput": 0,
+      "slot1CountLevel": 1,
+      "slot2CountLevel": 100,
+      "intelBuildType": 1,
+      "defaultUnlock": false,
+      "unlockCondition": 30312201
+    },
+    "100100217": {
+      "id": 100100217,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 3200,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100218": {
+      "id": 100100218,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 3200,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100219": {
+      "id": 100100219,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 3200,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100220": {
+      "id": 100100220,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 2,
+      "priceMoneyType": 6,
+      "price": 3200,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100221": {
+      "id": 100100221,
+      "houseType": 5,
+      "levelGroup": 1,
+      "baseIncome": 0,
+      "priceMoneyType": 17,
+      "price": 200000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": true
+    },
+    "100100301": {
+      "id": 100100301,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 3,
+      "priceMoneyType": 6,
+      "price": 6000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100302": {
+      "id": 100100302,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 3,
+      "priceMoneyType": 6,
+      "price": 6000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100303": {
+      "id": 100100303,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 3,
+      "priceMoneyType": 6,
+      "price": 6000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100304": {
+      "id": 100100304,
+      "houseType": 3,
+      "levelGroup": 4,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 30000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100305": {
+      "id": 100100305,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 3,
+      "priceMoneyType": 6,
+      "price": 6000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100306": {
+      "id": 100100306,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 4,
+      "priceMoneyType": 6,
+      "price": 8800,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100307": {
+      "id": 100100307,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 4,
+      "priceMoneyType": 6,
+      "price": 8800,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100308": {
+      "id": 100100308,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 4,
+      "priceMoneyType": 6,
+      "price": 8800,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100309": {
+      "id": 100100309,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 4,
+      "priceMoneyType": 6,
+      "price": 8800,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "defaultUnlock": true
+    },
+    "100100310": {
+      "id": 100100310,
+      "houseType": 4,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001003,
+      "basicOutput": 0,
+      "slot1CountLevel": 1,
+      "slot2CountLevel": 100,
+      "intelBuildType": 2,
+      "defaultUnlock": false,
+      "unlockCondition": 30312301
+    },
+    "100100311": {
+      "id": 100100311,
+      "houseType": 5,
+      "levelGroup": 1,
+      "baseIncome": 0,
+      "priceMoneyType": 17,
+      "price": 800000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": false,
+      "unlockCondition": 501601
+    },
+    "100200601": {
+      "id": 100200601,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 5,
+      "priceMoneyType": 6,
+      "price": 14400,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200602": {
+      "id": 100200602,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 5,
+      "priceMoneyType": 6,
+      "price": 14400,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200603": {
+      "id": 100200603,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 5,
+      "priceMoneyType": 6,
+      "price": 14400,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200604": {
+      "id": 100200604,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 5,
+      "priceMoneyType": 6,
+      "price": 14400,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200605": {
+      "id": 100200605,
+      "houseType": 1,
+      "levelGroup": 2,
+      "baseIncome": 5,
+      "priceMoneyType": 6,
+      "price": 10000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200606": {
+      "id": 100200606,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 6,
+      "priceMoneyType": 6,
+      "price": 20000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200607": {
+      "id": 100200607,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 6,
+      "priceMoneyType": 6,
+      "price": 20000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200608": {
+      "id": 100200608,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 6,
+      "priceMoneyType": 6,
+      "price": 20000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200609": {
+      "id": 100200609,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 6,
+      "priceMoneyType": 6,
+      "price": 20000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200610": {
+      "id": 100200610,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 6,
+      "priceMoneyType": 6,
+      "price": 20000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002006,
+      "defaultUnlock": true
+    },
+    "100200611": {
+      "id": 100200611,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200612": {
+      "id": 100200612,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200613": {
+      "id": 100200613,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200614": {
+      "id": 100200614,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200615": {
+      "id": 100200615,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200616": {
+      "id": 100200616,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200617": {
+      "id": 100200617,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200618": {
+      "id": 100200618,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200619": {
+      "id": 100200619,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200620": {
+      "id": 100200620,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 50000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200621": {
+      "id": 100200621,
+      "houseType": 5,
+      "levelGroup": 1,
+      "baseIncome": 0,
+      "priceMoneyType": 17,
+      "price": 1500000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001002,
+      "defaultUnlock": false,
+      "unlockCondition": 501601
+    },
+    "100200101": {
+      "id": 100200101,
+      "houseType": 4,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "basicOutput": 0,
+      "slot1CountLevel": 1,
+      "slot2CountLevel": 100,
+      "intelBuildType": 3,
+      "defaultUnlock": false,
+      "unlockCondition": 30312401
+    },
+    "100200102": {
+      "id": 100200102,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 30000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200103": {
+      "id": 100200103,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 30000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200104": {
+      "id": 100200104,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 30000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200105": {
+      "id": 100200105,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 7,
+      "priceMoneyType": 6,
+      "price": 30000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200106": {
+      "id": 100200106,
+      "houseType": 3,
+      "levelGroup": 4,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 125000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200107": {
+      "id": 100200107,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 8,
+      "priceMoneyType": 6,
+      "price": 45000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200108": {
+      "id": 100200108,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 8,
+      "priceMoneyType": 6,
+      "price": 45000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200109": {
+      "id": 100200109,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 8,
+      "priceMoneyType": 6,
+      "price": 45000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100200110": {
+      "id": 100200110,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 8,
+      "priceMoneyType": 6,
+      "price": 45000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001002001,
+      "defaultUnlock": true
+    },
+    "100400101": {
+      "id": 100400101,
+      "houseType": 3,
+      "levelGroup": 4,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 500000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400102": {
+      "id": 100400102,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 11,
+      "priceMoneyType": 6,
+      "price": 160000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400103": {
+      "id": 100400103,
+      "houseType": 4,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 1500000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "basicOutput": 0,
+      "slot1CountLevel": 1,
+      "slot2CountLevel": 100,
+      "intelBuildType": 4,
+      "defaultUnlock": false,
+      "unlockCondition": 30312501
+    },
+    "100400104": {
+      "id": 100400104,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 11,
+      "priceMoneyType": 6,
+      "price": 160000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400105": {
+      "id": 100400105,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 11,
+      "priceMoneyType": 6,
+      "price": 160000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400106": {
+      "id": 100400106,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 12,
+      "priceMoneyType": 6,
+      "price": 240000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400107": {
+      "id": 100400107,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 12,
+      "priceMoneyType": 6,
+      "price": 240000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400108": {
+      "id": 100400108,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 12,
+      "priceMoneyType": 6,
+      "price": 240000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400109": {
+      "id": 100400109,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 12,
+      "priceMoneyType": 6,
+      "price": 240000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400110": {
+      "id": 100400110,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 12,
+      "priceMoneyType": 6,
+      "price": 240000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004001,
+      "defaultUnlock": true
+    },
+    "100400201": {
+      "id": 100400201,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 21,
+      "priceMoneyType": 6,
+      "price": 64000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100400202": {
+      "id": 100400202,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 21,
+      "priceMoneyType": 6,
+      "price": 64000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100400203": {
+      "id": 100400203,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 21,
+      "priceMoneyType": 6,
+      "price": 64000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100400204": {
+      "id": 100400204,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 21,
+      "priceMoneyType": 6,
+      "price": 64000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100400205": {
+      "id": 100400205,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 21,
+      "priceMoneyType": 6,
+      "price": 64000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100400206": {
+      "id": 100400206,
+      "houseType": 1,
+      "levelGroup": 3,
+      "baseIncome": 15,
+      "priceMoneyType": 6,
+      "price": 100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400207": {
+      "id": 100400207,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 9,
+      "priceMoneyType": 6,
+      "price": 72000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400208": {
+      "id": 100400208,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 9,
+      "priceMoneyType": 6,
+      "price": 72000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400209": {
+      "id": 100400209,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 9,
+      "priceMoneyType": 6,
+      "price": 72000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400210": {
+      "id": 100400210,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 9,
+      "priceMoneyType": 6,
+      "price": 72000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400211": {
+      "id": 100400211,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 10,
+      "priceMoneyType": 6,
+      "price": 108000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400212": {
+      "id": 100400212,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 10,
+      "priceMoneyType": 6,
+      "price": 108000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400213": {
+      "id": 100400213,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 10,
+      "priceMoneyType": 6,
+      "price": 108000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400214": {
+      "id": 100400214,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 10,
+      "priceMoneyType": 6,
+      "price": 108000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100400215": {
+      "id": 100400215,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 10,
+      "priceMoneyType": 6,
+      "price": 108000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001004002,
+      "defaultUnlock": true
+    },
+    "100100101": {
+      "id": 100100101,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100102": {
+      "id": 100100102,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100103": {
+      "id": 100100103,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100104": {
+      "id": 100100104,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100105": {
+      "id": 100100105,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attrRequired": [
+        30,
+        0,
+        0
+      ],
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100106": {
+      "id": 100100106,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100107": {
+      "id": 100100107,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100108": {
+      "id": 100100108,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100109": {
+      "id": 100100109,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100110": {
+      "id": 100100110,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 30,
+      "priceMoneyType": 6,
+      "price": 300000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100401": {
+      "id": 100100401,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100402": {
+      "id": 100100402,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100403": {
+      "id": 100100403,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 3000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100404": {
+      "id": 100100404,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100405": {
+      "id": 100100405,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100406": {
+      "id": 100100406,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 150,
+      "priceMoneyType": 6,
+      "price": 1400000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100407": {
+      "id": 100100407,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100408": {
+      "id": 100100408,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100409": {
+      "id": 100100409,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100100410": {
+      "id": 100100410,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 70,
+      "priceMoneyType": 6,
+      "price": 700000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200201": {
+      "id": 100200201,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200202": {
+      "id": 100200202,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200203": {
+      "id": 100200203,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200204": {
+      "id": 100200204,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200205": {
+      "id": 100200205,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 180,
+      "priceMoneyType": 6,
+      "price": 2000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200206": {
+      "id": 100200206,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200207": {
+      "id": 100200207,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200208": {
+      "id": 100200208,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200209": {
+      "id": 100200209,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200210": {
+      "id": 100200210,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 90,
+      "priceMoneyType": 6,
+      "price": 900000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200301": {
+      "id": 100200301,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200302": {
+      "id": 100200302,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200303": {
+      "id": 100200303,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200304": {
+      "id": 100200304,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200305": {
+      "id": 100200305,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 220,
+      "priceMoneyType": 6,
+      "price": 2000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200306": {
+      "id": 100200306,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200307": {
+      "id": 100200307,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200308": {
+      "id": 100200308,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200309": {
+      "id": 100200309,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200310": {
+      "id": 100200310,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 100,
+      "priceMoneyType": 6,
+      "price": 1000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200401": {
+      "id": 100200401,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 4000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200402": {
+      "id": 100200402,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200403": {
+      "id": 100200403,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200404": {
+      "id": 100200404,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200405": {
+      "id": 100200405,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 330,
+      "priceMoneyType": 6,
+      "price": 3000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200406": {
+      "id": 100200406,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200407": {
+      "id": 100200407,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200408": {
+      "id": 100200408,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200409": {
+      "id": 100200409,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 0,
+      "priceMoneyType": 6,
+      "price": 4000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200410": {
+      "id": 100200410,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 110,
+      "priceMoneyType": 6,
+      "price": 1100000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200501": {
+      "id": 100200501,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 120,
+      "priceMoneyType": 6,
+      "price": 1200000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200502": {
+      "id": 100200502,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 120,
+      "priceMoneyType": 6,
+      "price": 1200000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200503": {
+      "id": 100200503,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 120,
+      "priceMoneyType": 6,
+      "price": 1200000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200504": {
+      "id": 100200504,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 120,
+      "priceMoneyType": 6,
+      "price": 1200000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200505": {
+      "id": 100200505,
+      "houseType": 1,
+      "levelGroup": 1,
+      "baseIncome": 330,
+      "priceMoneyType": 6,
+      "price": 3000000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    },
+    "100200506": {
+      "id": 100200506,
+      "houseType": 2,
+      "levelGroup": 0,
+      "baseIncome": 120,
+      "priceMoneyType": 6,
+      "price": 1200000,
+      "unlockByRange": false,
+      "attribute": [
+        0,
+        0,
+        0
+      ],
+      "mapId": 100001001001,
+      "defaultUnlock": false
+    }
+  }
+}

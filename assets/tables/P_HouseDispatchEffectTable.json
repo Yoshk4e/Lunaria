@@ -1,0 +1,439 @@
+{
+  "P_HouseDispatchEffectTable": {
+    "1": {
+      "id": 1,
+      "condition": [
+        3
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "11201001=1"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "condition": [
+        3
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "11201001=2"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "condition": [
+        3
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "11201001=3"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "condition": [
+        3
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "11201001=4"
+      ]
+    },
+    "5": {
+      "id": 5,
+      "condition": [
+        3
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "11201001=5"
+      ]
+    },
+    "6": {
+      "id": 6,
+      "condition": [
+        18
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "1=1000"
+      ]
+    },
+    "7": {
+      "id": 7,
+      "condition": [
+        18
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "1=2000"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "condition": [
+        18
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "1=3000"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "condition": [
+        18
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "1=4000"
+      ]
+    },
+    "10": {
+      "id": 10,
+      "condition": [
+        18
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "rewards": [
+        "1=5000"
+      ]
+    },
+    "11": {
+      "id": 11,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        2,
+        0,
+        0
+      ]
+    },
+    "12": {
+      "id": 12,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        4,
+        0,
+        0
+      ]
+    },
+    "13": {
+      "id": 13,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        6,
+        0,
+        0
+      ]
+    },
+    "14": {
+      "id": 14,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        8,
+        0,
+        0
+      ]
+    },
+    "15": {
+      "id": 15,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        10,
+        0,
+        0
+      ]
+    },
+    "16": {
+      "id": 16,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        2,
+        0
+      ]
+    },
+    "17": {
+      "id": 17,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        4,
+        0
+      ]
+    },
+    "18": {
+      "id": 18,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        6,
+        0
+      ]
+    },
+    "19": {
+      "id": 19,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        8,
+        0
+      ]
+    },
+    "20": {
+      "id": 20,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        10,
+        0
+      ]
+    },
+    "21": {
+      "id": 21,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        0,
+        2
+      ]
+    },
+    "22": {
+      "id": 22,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        0,
+        4
+      ]
+    },
+    "23": {
+      "id": 23,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        0,
+        6
+      ]
+    },
+    "24": {
+      "id": 24,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        0,
+        8
+      ]
+    },
+    "25": {
+      "id": 25,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0,
+      "attributeIncrease": [
+        0,
+        0,
+        10
+      ]
+    },
+    "26": {
+      "id": 26,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 10.0
+    },
+    "27": {
+      "id": 27,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 20.0
+    },
+    "28": {
+      "id": 28,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 30.0
+    },
+    "29": {
+      "id": 29,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 40.0
+    },
+    "30": {
+      "id": 30,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 50.0
+    },
+    "888": {
+      "id": 888,
+      "condition": [
+        1,
+        8,
+        9,
+        20,
+        59,
+        60
+      ],
+      "moneyIncreasePerMin": 0.0
+    },
+    "999": {
+      "id": 999,
+      "condition": [
+        3,
+        18
+      ],
+      "moneyIncreasePerMin": 0.0
+    }
+  }
+}

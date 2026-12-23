@@ -1,4 +1,3 @@
-using Lunaria.Common.Tracking;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
@@ -8,107 +7,93 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    [Untracked]
-    private readonly Dictionary<uint, uint> _announcedIncome = [];
+    public (int Code, HouseInfo? Info) UnlockHouse(uint houseId)
+    {
+        if (assets.Houses.Get(houseId) is null) return ((int)EnmTextCode.EnmTextHouseNotExist, null);
+        if (Houses.State(houseId) != EnmHouseState.Invalid) return ((int)EnmTextCode.EnmTextHouseAlreadyUnlocked, null);
+        var info = Houses.Unlock(houseId, IsGlobalConditionMet);
+        return info is null ? ((int)EnmTextCode.EnmTextHouseNotUnlock, null) : (0, info);
+    }
 
     public (int Code, HouseInfo? Info) BuyHouse(uint houseId)
     {
         using var operationTime = BeginOperation();
         var now = UtcNow;
-
-        if (!Houses.CanBuy(houseId))
-            return ((int)EnmTextCode.EnmTextHouseAlreadyOwn, null);
-
-        var price = assets.Houses.Get(houseId)!.Price;
+        var check = Houses.CheckBuy(houseId);
+        if (check != 0) return (check, null);
+        var house = assets.Houses.Get(houseId)!;
+        if (!IsGlobalConditionMet(house.UnlockCondition)) return ((int)EnmTextCode.EnmTextHouseNotUnlock, null);
+        var wasOwned = Houses.IsOwned(houseId);
+        var price = wasOwned ? 0 : house.Price;
+        var currency = house.PriceMoneyType == 0 ? HouseManager.HouseCurrency : (MoneyType)house.PriceMoneyType;
         HouseInfo? info = null;
-
-        var code = Purchase(
-            [],
-            [((int)HouseManager.HouseCurrency, price)],
-            () => {
-                info = Houses.MarkBought(houseId, now);
-                return 0;
-            });
-
-        if (code == 0) Gameplay.Publish(new HousePurchased(houseId));
-        return code != 0 ? (code, null) : (0, info);
-    }
-
-    public (int Code, HouseInfo? Info) OpenHouse(uint houseId)
-    {
-        using var operationTime = BeginOperation();
-        var now = UtcNow;
-
-        if (!Houses.CanOpen(houseId))
-            return ((int)EnmTextCode.EnmTextHouseNotBuy, null);
-
-        return (0, Houses.MarkOpened(houseId, now));
+        var code = Purchase([], [((int)currency, price)], () => {
+            info = Houses.MarkBought(houseId, now);
+            return 0;
+        });
+        if (code == 0)
+        {
+            if (!wasOwned) Gameplay.Publish(new HousePurchased(houseId));
+            NotifyHouseSystem();
+        }
+        return (code, info);
     }
 
     public (int Code, HouseInfo? Info) UpgradeHouse(uint houseId)
     {
         using var operationTime = BeginOperation();
         var now = UtcNow;
-        var cost = Houses.NextUpgradeCost(houseId);
-
-        if (cost is null)
-            return ((int)EnmTextCode.EnmTextHouseSurroundCannotUpgrade, null);
-
+        var check = Houses.CheckUpgrade(houseId);
+        if (check != 0) return (check, null);
         HouseInfo? info = null;
-
-        var code = Purchase(
-            [],
-            [((int)HouseManager.HouseCurrency, (long)cost)],
-            () => {
-                info = Houses.MarkUpgraded(houseId, now);
-                return info is null ? (int)EnmTextCode.EnmTextHouseSurroundCannotUpgrade : 0;
-            });
-
-        if (code == 0) Gameplay.Publish(new HouseUpgraded(houseId));
-        return code != 0 ? (code, null) : (0, info);
+        var code = Purchase([], [((int)HouseManager.HouseCurrency, Houses.UpgradeCost(houseId))], () => {
+            info = Houses.MarkUpgraded(houseId, now);
+            return 0;
+        });
+        if (code == 0)
+        {
+            Gameplay.Publish(new HouseUpgraded(houseId));
+            NotifyHouseSystem();
+        }
+        return (code, info);
     }
 
-    public RewardDelivery ClaimHouseIncome()
+    public (int Code, RewardDelivery Delivery) ClaimHouseIncome()
     {
         using var operationTime = BeginOperation();
         var now = UtcNow;
-        var claimable = Houses.ClaimableIncome(now);
-
-        if (claimable.Count == 0)
-            return RewardDelivery.Empty;
-
-        var grants = new List<ItemGrant>();
-
-        foreach (var info in claimable)
-        {
-            var income = Houses.IncomeDrop(info.Income);
-
-            if (income.Count == 0)
-                continue;
-
-            grants.AddRange(income);
-            _announcedIncome[info.HouseId] = 0;
-        }
-
-        Houses.MarkIncomeClaimed(claimable.Where(info => Houses.IncomeDrop(info.Income).Count > 0).Select(info => info.HouseId).ToList(), now);
-        if (grants.Count > 0) RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.ClaimHouseIncome), 1);
-        return grants.Count > 0 ? GrantRewards(grants, EnmItemReason.EnmItemChangeHouseIncome) : RewardDelivery.Empty;
+        var check = Houses.CheckClaimIncome(now);
+        if (check != 0) return (check, RewardDelivery.Empty);
+        var grants = Houses.IncomeRewards(now);
+        var trustRecipients = Houses.Houses.Values.Where(house => Houses.AccruedIncome(house.HouseId, now) > 0)
+            .SelectMany(house => house.Characters).Distinct().ToArray();
+        Houses.MarkIncomeClaimed(now);
+        RecordProgress(assets.Unlocks.CountEvents(Resources.GlobalEventSub.ClaimHouseIncome), 1);
+        var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeHouseIncome);
+        GrantActivityTrust(Resources.Tables.AffinityEventType.RealEstate, trustRecipients);
+        NotifyHouseSystem();
+        return (0, delivery);
     }
 
-    public IReadOnlyList<HouseInfo> DueHouseIncomeAnnouncements(DateTimeOffset now)
+    public int UpgradeHouseSystem()
     {
-        using var operationTime = BeginOperation(now);
-        var due = new List<HouseInfo>();
-
-        foreach (var info in Houses.ToHouseInfoList(now))
-        {
-            if (info.Income <= _announcedIncome.GetValueOrDefault(info.HouseId))
-                continue;
-
-            _announcedIncome[info.HouseId] = info.Income;
-            due.Add(info);
-        }
-
-        return due;
+        var code = Houses.UpgradeSystem();
+        if (code == 0) NotifyHouseSystem();
+        return code;
     }
+
+    public (int Code, uint Group, RewardDelivery Delivery) ClaimHouseTargetReward()
+    {
+        using var operationTime = BeginOperation();
+        var check = Houses.CheckTargetReward();
+        if (check != 0) return (check, Houses.System.TargetGroup, RewardDelivery.Empty);
+        var group = Houses.System.TargetGroup;
+        var rewards = Houses.TargetRewards();
+        Houses.MarkTargetClaimed();
+        var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeHouseTargetGroupReward);
+        NotifyHouseSystem();
+        return (0, group, delivery);
+    }
+
+    private void NotifyHouseSystem() => _changes.Add(new SCHouseSysChangeNtf { HouseSysInfo = Houses.ToSystemInfo() });
 }

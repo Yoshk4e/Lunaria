@@ -6,10 +6,11 @@ namespace Lunaria.GameServer.Handlers.Recv;
 public sealed class HandleHouseInfo
 {
     [RequireLogin]
-    [GameHandler(EClientServerCmds.CsReqHouseInfo)]
-    public Task<SCResHouseInfo> OnPacket(NetContext ctx, CSReqHouseInfo req)
+    [GameHandler(EClientServerCmds.CsHouseInfoReq)]
+    public Task<SCHouseInfoRsp> OnPacket(NetContext ctx, CSHouseInfoReq req)
     {
-        var reply = new SCResHouseInfo { Result = 0 };
+        ctx.Player.SettleHouseProduction(ctx.Player.UtcNow);
+        var reply = new SCHouseInfoRsp { HouseSysInfo = ctx.Player.Houses.ToSystemInfo() };
         reply.HouseList.AddRange(ctx.Player.Houses.ToHouseInfoList(ctx.Player.UtcNow));
         return Task.FromResult(reply);
     }

@@ -1,0 +1,187 @@
+{
+  "C_HouseZone": {
+    "1": {
+      "id": 1,
+      "mapId": 100001001002,
+      "zone2DPos": 1,
+      "zoneNamePos": [
+        2094.0,
+        714.0
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100003,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_MeiShi_1.T_Map_MeiShi_1",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_MeiShi_Frame_1.T_Map_MeiShi_Frame_1",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_MeiShi_Tga_1.T_Map_MeiShi_Tga_1"
+    },
+    "4": {
+      "id": 4,
+      "mapId": 100001001002,
+      "zone2DPos": 2,
+      "zoneNamePos": [
+        2185.0,
+        1136.0
+      ],
+      "cameraLocation": "123819.000000,34009.000000,39255.000000",
+      "cameraRotator": "-37.000000,100.000000,0.000000",
+      "cameraFov": 90.0,
+      "zoneName": 1922100006,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_MeiShi_2.T_Map_MeiShi_2",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_MeiShi_Frame_2.T_Map_MeiShi_Frame_2",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_MeiShi_Tga_2.T_Map_MeiShi_Tga_2"
+    },
+    "5": {
+      "id": 5,
+      "mapId": 100001002006,
+      "zone2DPos": 1,
+      "zoneNamePos": [
+        1870.0,
+        800.0
+      ],
+      "cameraLocation": "141235.000000,44205.000000,40655.000000",
+      "cameraRotator": "-58.000000,-34.000000,0.000000",
+      "cameraFov": 90.0,
+      "zoneName": 1922100020,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_HuanTa_1.T_Map_HuanTa_1",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_HuanTa_Frame_1.T_Map_HuanTa_Frame_1",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_HuanTa_Frame_Tga_1.T_Map_HuanTa_Frame_Tga_1"
+    },
+    "6": {
+      "id": 6,
+      "mapId": 100001002006,
+      "zone2DPos": 2,
+      "zoneNamePos": [
+        2268.0,
+        896.5
+      ],
+      "cameraLocation": "138080.000000,48652.000000,40777.000000",
+      "cameraRotator": "-52.000000,77.000000,0.000000",
+      "cameraFov": 90.0,
+      "zoneName": 1922100021,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_HuanTa_3.T_Map_HuanTa_3",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_HuanTa_Frame_3.T_Map_HuanTa_Frame_3",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_HuanTa_Frame_Tga_3.T_Map_HuanTa_Frame_Tga_3"
+    },
+    "27": {
+      "id": 27,
+      "mapId": 100001004002,
+      "zone2DPos": 1,
+      "zoneNamePos": [
+        2454.5,
+        590.0
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100027,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangNan_1.T_Map_JiaoTangNan_1",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangNan_Frame_1.T_Map_JiaoTangNan_Frame_1",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangNan_Tga_1.T_Map_JiaoTangNan_Tga_1"
+    },
+    "28": {
+      "id": 28,
+      "mapId": 100001004002,
+      "zone2DPos": 2,
+      "zoneNamePos": [
+        2327.0,
+        1287.5
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100028,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangNan_2.T_Map_JiaoTangNan_2",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangNan_Frame_2.T_Map_JiaoTangNan_Frame_2",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangNan_Tga_2.T_Map_JiaoTangNan_Tga_2"
+    },
+    "13": {
+      "id": 13,
+      "mapId": 100001001003,
+      "zone2DPos": 1,
+      "zoneNamePos": [
+        2259.0,
+        595.0
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100007,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_GongYuan_2.T_Map_GongYuan_2",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_GongYuan_Frame_2.T_Map_GongYuan_Frame_2",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_GongYuan_Tga_2.T_Map_GongYuan_Tga_2"
+    },
+    "14": {
+      "id": 14,
+      "mapId": 100001001003,
+      "zone2DPos": 2,
+      "zoneNamePos": [
+        2299.5,
+        1133.5
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100008,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_GongYuan_1.T_Map_GongYuan_1",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_GongYuan_Frame_1.T_Map_GongYuan_Frame_1",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_GongYuan_Tga_1.T_Map_GongYuan_Tga_1"
+    },
+    "18": {
+      "id": 18,
+      "mapId": 100001002001,
+      "zone2DPos": 1,
+      "zoneNamePos": [
+        2019.0,
+        901.0
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100012,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_ShiShang_2.T_Map_ShiShang_2",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_ShiShang_Frame_2.T_Map_ShiShang_Frame_2",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_ShiShang_Tga_2.T_Map_ShiShang_Tga_2"
+    },
+    "17": {
+      "id": 17,
+      "mapId": 100001002001,
+      "zone2DPos": 2,
+      "zoneNamePos": [
+        2325.0,
+        886.0
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100011,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_ShiShang_1.T_Map_ShiShang_1",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_ShiShang_Frame_1.T_Map_ShiShang_Frame_1",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_ShiShang_Tga_1.T_Map_ShiShang_Tga_1"
+    },
+    "9": {
+      "id": 9,
+      "mapId": 100001004001,
+      "zone2DPos": 1,
+      "zoneNamePos": [
+        2133.5,
+        612.5
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100024,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangBei_1.T_Map_JiaoTangBei_1",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangBei_Frame_1.T_Map_JiaoTangBei_Frame_1",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangBei_Tga_1.T_Map_JiaoTangBei_Tga_1"
+    },
+    "10": {
+      "id": 10,
+      "mapId": 100001004001,
+      "zone2DPos": 2,
+      "zoneNamePos": [
+        2143.5,
+        1253.5
+      ],
+      "cameraLocation": "",
+      "cameraRotator": "",
+      "zoneName": 1922100025,
+      "zoneUnderlay": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangBei_2.T_Map_JiaoTangBei_2",
+      "zoneOutline": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangBei_Frame_2.T_Map_JiaoTangBei_Frame_2",
+      "zoneHotspot": "/Game/UI/Common/Atlas/Icon/Map_RealtySystem/T_Map_JiaoTangBei_Tga_2.T_Map_JiaoTangBei_Tga_2"
+    }
+  }
+}

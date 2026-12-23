@@ -1,0 +1,183 @@
+{
+  "P_HouseDispatchTable": {
+    "100100216": {
+      "id": 100100216,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100100310": {
+      "id": 100100310,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200101": {
+      "id": 100200101,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100400103": {
+      "id": 100400103,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100100304": {
+      "id": 100100304,
+      "slotNum": 2,
+      "dispatchTime": 43200,
+      "dispatchItem": [
+        "11201001=2",
+        "1=2000"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200106": {
+      "id": 100200106,
+      "slotNum": 2,
+      "dispatchTime": 43200,
+      "dispatchItem": [
+        "12220001=2",
+        "1=2000"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100400101": {
+      "id": 100400101,
+      "slotNum": 2,
+      "dispatchTime": 43200,
+      "dispatchItem": [
+        "14300002=2",
+        "1=2000"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100100201": {
+      "id": 100100201,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200605": {
+      "id": 100200605,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100400201": {
+      "id": 100400201,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100100105": {
+      "id": 100100105,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100100406": {
+      "id": 100100406,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200205": {
+      "id": 100200205,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200305": {
+      "id": 100200305,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200405": {
+      "id": 100200405,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    },
+    "100200505": {
+      "id": 100200505,
+      "slotNum": 1,
+      "dispatchTime": 0,
+      "dispatchItem": [
+        "0"
+      ],
+      "dispatchAttribute": [
+        0
+      ]
+    }
+  }
+}

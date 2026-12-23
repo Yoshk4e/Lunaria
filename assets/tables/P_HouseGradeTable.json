@@ -1,0 +1,64 @@
+{
+  "P_HouseGradeTable": {
+    "1": {
+      "id": 1,
+      "houseExp": 100,
+      "dispatchLimit": 4
+    },
+    "2": {
+      "id": 2,
+      "houseExp": 150,
+      "dispatchLimit": 4
+    },
+    "3": {
+      "id": 3,
+      "houseExp": 200,
+      "dispatchLimit": 4
+    },
+    "4": {
+      "id": 4,
+      "houseExp": 250,
+      "dispatchLimit": 4
+    },
+    "5": {
+      "id": 5,
+      "houseExp": 300,
+      "dispatchLimit": 4
+    },
+    "6": {
+      "id": 6,
+      "houseExp": 350,
+      "dispatchLimit": 4
+    },
+    "7": {
+      "id": 7,
+      "houseExp": 400,
+      "dispatchLimit": 4
+    },
+    "8": {
+      "id": 8,
+      "houseExp": 450,
+      "dispatchLimit": 4
+    },
+    "9": {
+      "id": 9,
+      "houseExp": 500,
+      "dispatchLimit": 4
+    },
+    "10": {
+      "id": 10,
+      "houseExp": 550,
+      "dispatchLimit": 4
+    },
+    "11": {
+      "id": 11,
+      "houseExp": 600,
+      "dispatchLimit": 4
+    },
+    "12": {
+      "id": 12,
+      "houseExp": 0,
+      "dispatchLimit": 4
+    }
+  }
+}
