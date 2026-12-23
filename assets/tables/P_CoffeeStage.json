@@ -1,0 +1,295 @@
+{
+  "P_CoffeeStage": {
+    "40000001": {
+      "id": 40000001,
+      "coffeeGameMode": 2,
+      "replayReward": [
+        "21100008=2000"
+      ],
+      "replayRiskCost": 2,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671007"
+      ],
+      "name": 1890210203,
+      "desc": 1890210204,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 2001,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 45000,
+      "scoreRewardNum": [
+        "500=1",
+        "1000=2",
+        "1500=3",
+        "2000=4",
+        "2500=5",
+        "3000=6",
+        "3500=7",
+        "4000=8",
+        "4500=9",
+        "5000=10",
+        "5500=11",
+        "6000=12",
+        "6500=13",
+        "7000=14",
+        "7500=15",
+        "8000=16",
+        "8500=17",
+        "9000=18",
+        "9500=19",
+        "10000=20",
+        "10500=21",
+        "11000=22",
+        "11500=23",
+        "12000=24",
+        "12500=25",
+        "13000=26",
+        "13500=27",
+        "14000=28",
+        "14500=29",
+        "15000=30",
+        "15500=31",
+        "16000=32",
+        "16500=33",
+        "17000=34",
+        "17500=35",
+        "18000=36",
+        "18500=37",
+        "19000=38",
+        "19500=39",
+        "20000=40",
+        "20500=41",
+        "21000=42",
+        "21500=43",
+        "22000=44",
+        "22500=45",
+        "23000=46",
+        "23500=47",
+        "24000=48",
+        "24500=49",
+        "25000=50"
+      ],
+      "needGrind": false
+    },
+    "33671001": {
+      "id": 33671001,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=4000"
+      ],
+      "replayRiskCost": 4,
+      "name": 1890210246,
+      "desc": 1890210246,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 101,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 90000,
+      "condition1Value": 250,
+      "condition2Value": 35000,
+      "condition3Value": 2,
+      "needGrind": false
+    },
+    "33671002": {
+      "id": 33671002,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=4000"
+      ],
+      "replayRiskCost": 4,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671001"
+      ],
+      "name": 1890210247,
+      "desc": 1890210247,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 102,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 120000,
+      "condition1Value": 350,
+      "condition2Value": 35000,
+      "condition3Value": 3,
+      "needGrind": false
+    },
+    "33671003": {
+      "id": 33671003,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=6000"
+      ],
+      "replayRiskCost": 6,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671002"
+      ],
+      "name": 1890210248,
+      "desc": 1890210248,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 103,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 160000,
+      "condition1Value": 450,
+      "condition2Value": 35000,
+      "condition3Value": 3,
+      "needGrind": false
+    },
+    "33671004": {
+      "id": 33671004,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=6000"
+      ],
+      "replayRiskCost": 6,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671003"
+      ],
+      "name": 1890210249,
+      "desc": 1890210249,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 104,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 160000,
+      "condition1Value": 550,
+      "condition2Value": 45000,
+      "condition3Value": 3,
+      "needGrind": false
+    },
+    "33671005": {
+      "id": 33671005,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=15000"
+      ],
+      "replayRiskCost": 15,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671004"
+      ],
+      "name": 1890210250,
+      "desc": 1890210250,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 105,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 160000,
+      "condition1Value": 600,
+      "condition2Value": 50000,
+      "condition3Value": 3,
+      "needGrind": true
+    },
+    "33671006": {
+      "id": 33671006,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=15000"
+      ],
+      "replayRiskCost": 15,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671005"
+      ],
+      "name": 1890210251,
+      "desc": 1890210251,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 106,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 240000,
+      "condition1Value": 750,
+      "condition2Value": 60000,
+      "condition3Value": 4,
+      "needGrind": true
+    },
+    "33671007": {
+      "id": 33671007,
+      "coffeeGameMode": 1,
+      "rankRewardS": [
+        "770002=10"
+      ],
+      "rankRewardA": [
+        "770002=20"
+      ],
+      "rankRewardB": [
+        "770002=20"
+      ],
+      "replayReward": [
+        "21100008=20000"
+      ],
+      "replayRiskCost": 20,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671006"
+      ],
+      "name": 1890210252,
+      "desc": 1890210252,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/icon_item_21207001.icon_item_21207001",
+      "orderSpawnTemplate": 107,
+      "newFeatureDesc": 1890210177,
+      "stageTime": 240000,
+      "condition1Value": 1000,
+      "condition2Value": 65000,
+      "condition3Value": 5,
+      "needGrind": true
+    }
+  }
+}

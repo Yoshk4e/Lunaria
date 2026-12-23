@@ -1,0 +1,85 @@
+{
+  "P_CoffeeAddIns": {
+    "33630001": {
+      "id": 33630001,
+      "groupId": 1,
+      "name": 1890210010,
+      "desc": 1890210010,
+      "bNeedFoam": false,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_L/T_ItemLarge_General_14200002.T_ItemLarge_General_14200002"
+    },
+    "33630002": {
+      "id": 33630002,
+      "groupId": 1,
+      "name": 1890210011,
+      "desc": 1890210011,
+      "bNeedFoam": false,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Ice_Cube.T_Item_Coffee_Ice_Cube"
+    },
+    "33630003": {
+      "id": 33630003,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671003"
+      ],
+      "groupId": 2,
+      "name": 1890210012,
+      "desc": 1890210012,
+      "bNeedFoam": false,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Vanilla_Syrup.T_Item_Coffee_Vanilla_Syrup"
+    },
+    "33630004": {
+      "id": 33630004,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671003"
+      ],
+      "groupId": 2,
+      "name": 1890210013,
+      "desc": 1890210013,
+      "bNeedFoam": false,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Hazelnut_Syrup.T_Item_Coffee_Hazelnut_Syrup"
+    },
+    "33630005": {
+      "id": 33630005,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671003"
+      ],
+      "groupId": 2,
+      "name": 1890210014,
+      "desc": 1890210014,
+      "bNeedFoam": false,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Caramel_Syrup.T_Item_Coffee_Caramel_Syrup"
+    },
+    "33630007": {
+      "id": 33630007,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671002"
+      ],
+      "groupId": 1,
+      "name": 1890210134,
+      "desc": 1890210134,
+      "bNeedFoam": false,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Hot_Water.T_Item_Coffee_Hot_Water"
+    },
+    "33630008": {
+      "id": 33630008,
+      "subType": 106,
+      "needCount": 1,
+      "args": [
+        "33671005"
+      ],
+      "groupId": 3,
+      "name": 1890210167,
+      "desc": 1890210167,
+      "bNeedFoam": true,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Snow_Cap.T_Item_Coffee_Snow_Cap"
+    }
+  }
+}

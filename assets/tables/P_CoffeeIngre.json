@@ -1,0 +1,22 @@
+{
+  "P_CoffeeIngre": {
+    "33620001": {
+      "id": 33620001,
+      "name": 1890210155,
+      "desc": 1890210002,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Fruit_Flavored.T_Item_Coffee_Fruit_Flavored"
+    },
+    "33620003": {
+      "id": 33620003,
+      "name": 1890210158,
+      "desc": 1890210008,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Wood_Flavored.T_Item_Coffee_Wood_Flavored"
+    },
+    "33620005": {
+      "id": 33620005,
+      "name": 1890210157,
+      "desc": 1890210006,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Item_Food/T_Item_Coffee_Wine_Flavored.T_Item_Coffee_Wine_Flavored"
+    }
+  }
+}
