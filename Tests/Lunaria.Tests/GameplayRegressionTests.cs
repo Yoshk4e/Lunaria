@@ -928,11 +928,11 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void Starter_OpensTheStoryInThePrologueVenue()
+    public void Starter_OpensTheStoryOnItsFirstQuestMap()
     {
-        Assert.Equal(901001001001ul, Assets.Starter.MapId);
+        Assert.Equal(211001001001ul, Assets.Starter.MapId);
         Assert.Equal(211001001001ul, Assets.Starter.FallbackMap);
-        Assert.False(Assets.Maps.IsPlayable(Assets.Starter.MapId));
+        Assert.True(Assets.Maps.IsPlayable(Assets.Starter.MapId));
         Assert.True(Assets.Maps.IsPlayable(Assets.Starter.FallbackMap));
     }
 }

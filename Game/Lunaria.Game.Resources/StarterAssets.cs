@@ -11,7 +11,6 @@ public sealed class StarterAssets
     private readonly ItemGrant[] _items;
     private readonly MapAssets _maps;
     private readonly SPlayerIniTable _row;
-    private readonly ulong? _storyMap;
     private readonly uint[] _team;
 
     public StarterAssets(
@@ -51,15 +50,14 @@ public sealed class StarterAssets
 
         _team = _row.TeamInfo.Where(_characters.Contains).Distinct().ToArray();
 
-        // Start in the prologue so quest 11000 sets AfterRain before the client places open-world NPCs.
-        MapId = _row.DefaultMap;
+        MapId = StorySpawnMap(maps, tasks)
+            ?? throw new ResourceException("P_TaskActions_QuestMain.json", "the opening quest has no unique starting map");
 
         if (!maps.MapExists(MapId) || maps.SpawnPos(MapId) is not {} spawn)
             throw new ResourceException("P_MapDataTable.json",
                 $"p_mapdatatable has no server-side row for the fresh spawn map {MapId}");
 
         SpawnPos = spawn;
-        _storyMap = StorySpawnMap(maps, tasks);
     }
 
     public IReadOnlyList<ItemGrant> Items => _items;
@@ -83,7 +81,7 @@ public sealed class StarterAssets
 
     public ulong MapId { get; }
 
-    public ulong FallbackMap => _storyMap ?? _row.DefaultMap;
+    public ulong FallbackMap => MapId;
 
     public (int X, int Y, int Z) SpawnPos { get; }
 
