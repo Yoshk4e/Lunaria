@@ -1,0 +1,17 @@
+{
+  "P_MultiRewardActivityTable": {
+    "1016": {
+      "id": 1016,
+      "type": 1,
+      "param": [
+        11,
+        12
+      ],
+      "countType": 1,
+      "count": 3,
+      "factor": 1,
+      "showReddotDayTime": 2,
+      "bgWidgetPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_ActivityUI/SubModule_ActivityMultipleReward/UMG_ActivityMultipleReward_Bg.UMG_ActivityMultipleReward_Bg_C"
+    }
+  }
+}

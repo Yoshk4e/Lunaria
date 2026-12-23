@@ -1,0 +1,11 @@
+{
+  "P_ChallengeStageActivityConfig": {
+    "1": {
+      "id": 1,
+      "subModuleName": "SnowBall",
+      "activityId": 1009,
+      "saveMinValue": false,
+      "clientSettle": false
+    }
+  }
+}
