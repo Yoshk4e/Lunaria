@@ -1,0 +1,1183 @@
+{
+  "P_WPTalentNodeTable": {
+    "1101": {
+      "id": 1101,
+      "treeId": 1,
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11001
+      ],
+      "name": 1910601101,
+      "tierId": 1,
+      "sortId": 1,
+      "desc": 1910611108,
+      "descValue": [
+        "1000"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 3,
+      "positionX": 0,
+      "positionY": 0
+    },
+    "1102": {
+      "id": 1102,
+      "treeId": 1,
+      "preId": [
+        1101
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11002
+      ],
+      "name": 1910601102,
+      "tierId": 2,
+      "sortId": 2,
+      "desc": 1910611102,
+      "descValue": [
+        "100"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Shops.Icon_PropertyIcon_Shops",
+      "iconType": 1,
+      "positionX": 1,
+      "positionY": 2
+    },
+    "1103": {
+      "id": 1103,
+      "treeId": 1,
+      "preId": [
+        1102
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11003
+      ],
+      "name": 1910601103,
+      "tierId": 3,
+      "sortId": 3,
+      "desc": 1910611103,
+      "descValue": [
+        "100"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 2,
+      "positionY": 2
+    },
+    "1104": {
+      "id": 1104,
+      "treeId": 1,
+      "preId": [
+        1103
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11004
+      ],
+      "name": 1910601104,
+      "tierId": 4,
+      "sortId": 4,
+      "desc": 1910611104,
+      "descValue": [
+        "50"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Defense.Icon_PropertyIcon_Defense",
+      "iconType": 1,
+      "positionX": 3,
+      "positionY": 2
+    },
+    "1105": {
+      "id": 1105,
+      "treeId": 1,
+      "preId": [
+        1104
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11005
+      ],
+      "name": 1910601105,
+      "tierId": 5,
+      "sortId": 5,
+      "desc": 1910611105,
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 4,
+      "positionY": 2
+    },
+    "1106": {
+      "id": 1106,
+      "treeId": 1,
+      "preId": [
+        1105
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11006
+      ],
+      "name": 1910601106,
+      "tierId": 6,
+      "sortId": 6,
+      "desc": 1910611106,
+      "descValue": [
+        "500"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 1,
+      "positionX": 5,
+      "positionY": 2
+    },
+    "1107": {
+      "id": 1107,
+      "treeId": 1,
+      "preId": [
+        1106
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11007
+      ],
+      "name": 1910601107,
+      "tierId": 6,
+      "sortId": 7,
+      "desc": 1910611107,
+      "descValue": [
+        "1"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 5,
+      "positionY": 1
+    },
+    "1108": {
+      "id": 1108,
+      "treeId": 1,
+      "preId": [
+        1101
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11008
+      ],
+      "name": 1910601108,
+      "tierId": 2,
+      "sortId": 8,
+      "desc": 1910611108,
+      "descValue": [
+        "1000"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 1,
+      "positionX": 1,
+      "positionY": 0
+    },
+    "1109": {
+      "id": 1109,
+      "treeId": 1,
+      "preId": [
+        1108
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11009
+      ],
+      "name": 1910601109,
+      "tierId": 3,
+      "sortId": 9,
+      "desc": 1910611109,
+      "descValue": [
+        "1"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 2,
+      "positionY": 0
+    },
+    "1110": {
+      "id": 1110,
+      "treeId": 1,
+      "preId": [
+        1109
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11010
+      ],
+      "name": 1910601110,
+      "tierId": 4,
+      "sortId": 10,
+      "desc": 1910611110,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_CriticalHit.Icon_PropertyIcon_CriticalHit",
+      "iconType": 1,
+      "positionX": 3,
+      "positionY": 0
+    },
+    "1111": {
+      "id": 1111,
+      "treeId": 1,
+      "preId": [
+        1110
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11011
+      ],
+      "name": 1910601111,
+      "tierId": 5,
+      "sortId": 11,
+      "desc": 1910611111,
+      "descValue": [
+        "10%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Shops.Icon_PropertyIcon_Shops",
+      "iconType": 1,
+      "positionX": 4,
+      "positionY": 0
+    },
+    "1112": {
+      "id": 1112,
+      "treeId": 1,
+      "preId": [
+        1117
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11012
+      ],
+      "name": 1910601112,
+      "tierId": 6,
+      "sortId": 12,
+      "desc": 1910611112,
+      "descValue": [
+        "1"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Bless.Icon_PropertyIcon_Bless",
+      "iconType": 1,
+      "positionX": 5,
+      "positionY": -1
+    },
+    "1113": {
+      "id": 1113,
+      "treeId": 1,
+      "preId": [
+        1101
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11013
+      ],
+      "name": 1910601113,
+      "tierId": 2,
+      "sortId": 13,
+      "desc": 1910611113,
+      "descValue": [
+        "100"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Shops.Icon_PropertyIcon_Shops",
+      "iconType": 1,
+      "positionX": 1,
+      "positionY": -2
+    },
+    "1114": {
+      "id": 1114,
+      "treeId": 1,
+      "preId": [
+        1113
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11014
+      ],
+      "name": 1910601114,
+      "tierId": 3,
+      "sortId": 14,
+      "desc": 1910611114,
+      "descValue": [
+        "100"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 2,
+      "positionY": -2
+    },
+    "1115": {
+      "id": 1115,
+      "treeId": 1,
+      "preId": [
+        1114
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11015
+      ],
+      "name": 1910601115,
+      "tierId": 4,
+      "sortId": 15,
+      "desc": 1910611115,
+      "descValue": [
+        "50"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Defense.Icon_PropertyIcon_Defense",
+      "iconType": 1,
+      "positionX": 3,
+      "positionY": -2
+    },
+    "1116": {
+      "id": 1116,
+      "treeId": 1,
+      "preId": [
+        1115
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11016
+      ],
+      "name": 1910601116,
+      "tierId": 5,
+      "sortId": 16,
+      "desc": 1910611116,
+      "descValue": [
+        "1"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Bless.Icon_PropertyIcon_Bless",
+      "iconType": 1,
+      "positionX": 4,
+      "positionY": -2
+    },
+    "1117": {
+      "id": 1117,
+      "treeId": 1,
+      "preId": [
+        1116
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11017
+      ],
+      "name": 1910601117,
+      "tierId": 6,
+      "sortId": 17,
+      "desc": 1910611117,
+      "descValue": [
+        "500"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 1,
+      "positionX": 5,
+      "positionY": -2
+    },
+    "1118": {
+      "id": 1118,
+      "treeId": 1,
+      "preType": 1,
+      "preId": [
+        1106,
+        1117
+      ],
+      "nodeConsume": 50,
+      "name": 1910601118,
+      "tierId": 7,
+      "sortId": 18,
+      "desc": 1910611118,
+      "relicId": [
+        2029
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_BiologicalProducts.Icon_PropertyIcon_BiologicalProducts",
+      "iconType": 2,
+      "positionX": 6,
+      "positionY": 0
+    },
+    "1119": {
+      "id": 1119,
+      "treeId": 1,
+      "preId": [
+        1118
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11019
+      ],
+      "name": 1910601119,
+      "tierId": 8,
+      "sortId": 19,
+      "desc": 1910611119,
+      "descValue": [
+        "100"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 7,
+      "positionY": 2
+    },
+    "1120": {
+      "id": 1120,
+      "treeId": 1,
+      "preId": [
+        1119
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11020
+      ],
+      "name": 1910601120,
+      "tierId": 9,
+      "sortId": 20,
+      "desc": 1910611120,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 8,
+      "positionY": 2
+    },
+    "1121": {
+      "id": 1121,
+      "treeId": 1,
+      "preId": [
+        1120
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11021
+      ],
+      "name": 1910601121,
+      "tierId": 10,
+      "sortId": 21,
+      "desc": 1910611121,
+      "descValue": [
+        "75"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Defense.Icon_PropertyIcon_Defense",
+      "iconType": 1,
+      "positionX": 9,
+      "positionY": 2
+    },
+    "1122": {
+      "id": 1122,
+      "treeId": 1,
+      "preId": [
+        1120
+      ],
+      "nodeConsume": 50,
+      "name": 1910601122,
+      "tierId": 9,
+      "sortId": 22,
+      "desc": 1910611122,
+      "gemId": [
+        10004
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 8,
+      "positionY": 1
+    },
+    "1123": {
+      "id": 1123,
+      "treeId": 1,
+      "preId": [
+        1118
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11023
+      ],
+      "name": 1910601123,
+      "tierId": 8,
+      "sortId": 23,
+      "desc": 1910611123,
+      "descValue": [
+        "20%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 1,
+      "positionX": 7,
+      "positionY": 0
+    },
+    "1124": {
+      "id": 1124,
+      "treeId": 1,
+      "preId": [
+        1123
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11024
+      ],
+      "name": 1910601124,
+      "tierId": 9,
+      "sortId": 24,
+      "desc": 1910611124,
+      "descValue": [
+        "1"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 8,
+      "positionY": 0
+    },
+    "1125": {
+      "id": 1125,
+      "treeId": 1,
+      "preId": [
+        1124
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11025
+      ],
+      "name": 1910601125,
+      "tierId": 10,
+      "sortId": 25,
+      "desc": 1910611125,
+      "descValue": [
+        "10%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_CriticalHit.Icon_PropertyIcon_CriticalHit",
+      "iconType": 2,
+      "positionX": 9,
+      "positionY": 0
+    },
+    "1126": {
+      "id": 1126,
+      "treeId": 1,
+      "preId": [
+        1128
+      ],
+      "nodeConsume": 50,
+      "name": 1910601126,
+      "tierId": 9,
+      "sortId": 26,
+      "desc": 1910611126,
+      "blessId": [
+        11208
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Bless.Icon_PropertyIcon_Bless",
+      "iconType": 1,
+      "positionX": 8,
+      "positionY": -1
+    },
+    "1127": {
+      "id": 1127,
+      "treeId": 1,
+      "preId": [
+        1118
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11027
+      ],
+      "name": 1910601127,
+      "tierId": 8,
+      "sortId": 27,
+      "desc": 1910611127,
+      "descValue": [
+        "50"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Defense.Icon_PropertyIcon_Defense",
+      "iconType": 1,
+      "positionX": 7,
+      "positionY": -2
+    },
+    "1128": {
+      "id": 1128,
+      "treeId": 1,
+      "preId": [
+        1127
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11028
+      ],
+      "name": 1910601128,
+      "tierId": 9,
+      "sortId": 28,
+      "desc": 1910611128,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 8,
+      "positionY": -2
+    },
+    "1129": {
+      "id": 1129,
+      "treeId": 1,
+      "preId": [
+        1128
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11029
+      ],
+      "name": 1910601129,
+      "tierId": 10,
+      "sortId": 29,
+      "desc": 1910611129,
+      "descValue": [
+        "150"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 9,
+      "positionY": -2
+    },
+    "1130": {
+      "id": 1130,
+      "treeId": 1,
+      "preId": [
+        1125
+      ],
+      "nodeConsume": 50,
+      "name": 1910601130,
+      "tierId": 11,
+      "sortId": 30,
+      "desc": 1910611130,
+      "gemId": [
+        20004
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 10,
+      "positionY": 1
+    },
+    "1131": {
+      "id": 1131,
+      "treeId": 1,
+      "preId": [
+        1130
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11031
+      ],
+      "name": 1910601131,
+      "tierId": 12,
+      "sortId": 31,
+      "desc": 1910611131,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 11,
+      "positionY": 1
+    },
+    "1132": {
+      "id": 1132,
+      "treeId": 1,
+      "preId": [
+        1131
+      ],
+      "nodeConsume": 50,
+      "name": 1910601132,
+      "tierId": 13,
+      "sortId": 32,
+      "desc": 1910611132,
+      "gemId": [
+        10032,
+        20032
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Catalytic.Icon_PropertyIcon_Catalytic",
+      "iconType": 1,
+      "positionX": 12,
+      "positionY": 1
+    },
+    "1133": {
+      "id": 1133,
+      "treeId": 1,
+      "preId": [
+        1132
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11033
+      ],
+      "name": 1910601133,
+      "tierId": 14,
+      "sortId": 33,
+      "desc": 1910611133,
+      "descValue": [
+        "500"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 1,
+      "positionX": 13,
+      "positionY": 1
+    },
+    "1134": {
+      "id": 1134,
+      "treeId": 1,
+      "preId": [
+        1133
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11034
+      ],
+      "name": 1910601134,
+      "tierId": 15,
+      "sortId": 34,
+      "desc": 1910611134,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 14,
+      "positionY": 1
+    },
+    "1135": {
+      "id": 1135,
+      "treeId": 1,
+      "preType": 1,
+      "preId": [
+        1134,
+        1140
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11035
+      ],
+      "name": 1910601135,
+      "tierId": 16,
+      "sortId": 35,
+      "desc": 1910611135,
+      "descValue": [
+        "20%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Gain.Icon_PropertyIcon_Gain",
+      "iconType": 2,
+      "positionX": 15,
+      "positionY": 0
+    },
+    "1136": {
+      "id": 1136,
+      "treeId": 1,
+      "preId": [
+        1125
+      ],
+      "nodeConsume": 50,
+      "name": 1910601136,
+      "tierId": 11,
+      "sortId": 36,
+      "desc": 1910611136,
+      "blessId": [
+        11209
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Bless.Icon_PropertyIcon_Bless",
+      "iconType": 1,
+      "positionX": 10,
+      "positionY": -1
+    },
+    "1137": {
+      "id": 1137,
+      "treeId": 1,
+      "preId": [
+        1136
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11037
+      ],
+      "name": 1910601137,
+      "tierId": 12,
+      "sortId": 37,
+      "desc": 1910611137,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Defense.Icon_PropertyIcon_Defense",
+      "iconType": 1,
+      "positionX": 11,
+      "positionY": -1
+    },
+    "1138": {
+      "id": 1138,
+      "treeId": 1,
+      "preId": [
+        1137
+      ],
+      "nodeConsume": 50,
+      "name": 1910601138,
+      "tierId": 13,
+      "sortId": 38,
+      "desc": 1910611138,
+      "blessId": [
+        11210
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Bless.Icon_PropertyIcon_Bless",
+      "iconType": 1,
+      "positionX": 12,
+      "positionY": -1
+    },
+    "1139": {
+      "id": 1139,
+      "treeId": 1,
+      "preId": [
+        1138
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11039
+      ],
+      "name": 1910601139,
+      "tierId": 14,
+      "sortId": 39,
+      "desc": 1910611139,
+      "descValue": [
+        "500"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Treat.Icon_PropertyIcon_Treat",
+      "iconType": 1,
+      "positionX": 13,
+      "positionY": -1
+    },
+    "1140": {
+      "id": 1140,
+      "treeId": 1,
+      "preId": [
+        1139
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11040
+      ],
+      "name": 1910601140,
+      "tierId": 15,
+      "sortId": 40,
+      "desc": 1910611140,
+      "descValue": [
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 14,
+      "positionY": -1
+    },
+    "1141": {
+      "id": 1141,
+      "treeId": 1,
+      "preId": [
+        1135
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11041
+      ],
+      "name": 1910601141,
+      "tierId": 17,
+      "sortId": 41,
+      "desc": 1910611141,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 16,
+      "positionY": 2
+    },
+    "1142": {
+      "id": 1142,
+      "treeId": 1,
+      "preId": [
+        1141
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11042
+      ],
+      "name": 1910601142,
+      "tierId": 18,
+      "sortId": 42,
+      "desc": 1910611142,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 17,
+      "positionY": 2
+    },
+    "1143": {
+      "id": 1143,
+      "treeId": 1,
+      "preId": [
+        1142
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11043
+      ],
+      "name": 1910601143,
+      "tierId": 19,
+      "sortId": 43,
+      "desc": 1910611143,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 18,
+      "positionY": 2
+    },
+    "1144": {
+      "id": 1144,
+      "treeId": 1,
+      "preId": [
+        1135
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11044
+      ],
+      "name": 1910601144,
+      "tierId": 17,
+      "sortId": 44,
+      "desc": 1910611144,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 16,
+      "positionY": 0
+    },
+    "1145": {
+      "id": 1145,
+      "treeId": 1,
+      "preId": [
+        1144
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11045
+      ],
+      "name": 1910601145,
+      "tierId": 18,
+      "sortId": 45,
+      "desc": 1910611145,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 17,
+      "positionY": 0
+    },
+    "1146": {
+      "id": 1146,
+      "treeId": 1,
+      "preId": [
+        1145
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11046
+      ],
+      "name": 1910601146,
+      "tierId": 19,
+      "sortId": 46,
+      "desc": 1910611146,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 18,
+      "positionY": 0
+    },
+    "1147": {
+      "id": 1147,
+      "treeId": 1,
+      "preId": [
+        1135
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11047
+      ],
+      "name": 1910601147,
+      "tierId": 17,
+      "sortId": 47,
+      "desc": 1910611147,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 16,
+      "positionY": -2
+    },
+    "1148": {
+      "id": 1148,
+      "treeId": 1,
+      "preId": [
+        1147
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11048
+      ],
+      "name": 1910601148,
+      "tierId": 18,
+      "sortId": 48,
+      "desc": 1910611148,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 17,
+      "positionY": -2
+    },
+    "1149": {
+      "id": 1149,
+      "treeId": 1,
+      "preId": [
+        1148
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11049
+      ],
+      "name": 1910601149,
+      "tierId": 19,
+      "sortId": 49,
+      "desc": 1910611149,
+      "descValue": [
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 18,
+      "positionY": -2
+    },
+    "1150": {
+      "id": 1150,
+      "treeId": 1,
+      "preId": [
+        1143,
+        1146,
+        1149
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11050
+      ],
+      "name": 1910601150,
+      "tierId": 20,
+      "sortId": 50,
+      "desc": 1910611150,
+      "descValue": [
+        "5%",
+        "5%",
+        "5%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 2,
+      "positionX": 19,
+      "positionY": 0
+    },
+    "1151": {
+      "id": 1151,
+      "treeId": 1,
+      "preId": [
+        1150
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11051
+      ],
+      "name": 1910601151,
+      "tierId": 21,
+      "sortId": 51,
+      "desc": 1910611151,
+      "descValue": [
+        "10%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 20,
+      "positionY": 0
+    },
+    "1152": {
+      "id": 1152,
+      "treeId": 1,
+      "preId": [
+        1151
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11052
+      ],
+      "name": 1910601152,
+      "tierId": 22,
+      "sortId": 52,
+      "desc": 1910611152,
+      "descValue": [
+        "10%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 21,
+      "positionY": 0
+    },
+    "1153": {
+      "id": 1153,
+      "treeId": 1,
+      "preId": [
+        1152
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11053
+      ],
+      "name": 1910601153,
+      "tierId": 23,
+      "sortId": 53,
+      "desc": 1910611153,
+      "descValue": [
+        "10%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 22,
+      "positionY": 0
+    },
+    "1154": {
+      "id": 1154,
+      "treeId": 1,
+      "preId": [
+        1153
+      ],
+      "nodeConsume": 50,
+      "nodeEffects": [
+        11054
+      ],
+      "name": 1910601154,
+      "tierId": 24,
+      "sortId": 54,
+      "desc": 1910611154,
+      "descValue": [
+        "10%"
+      ],
+      "icon": "/Game/UI/Common/Atlas/Icon/WantedPoster/TalentTree_PropertyIcon/Icon_PropertyIcon_Attack.Icon_PropertyIcon_Attack",
+      "iconType": 1,
+      "positionX": 23,
+      "positionY": 0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "P_WPTalentTable": {
+    "1": {
+      "id": 1,
+      "name": 1910000220,
+      "needEntryId": 10101,
+      "itemId": 31000003,
+      "displayRatio": 5000
+    }
+  }
+}

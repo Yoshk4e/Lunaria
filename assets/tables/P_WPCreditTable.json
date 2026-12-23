@@ -1,0 +1,14 @@
+{
+  "P_WPCreditTable": {
+    "1": {
+      "id": 1,
+      "worldLevel": 1,
+      "creditMaxWeek": 3000
+    },
+    "2": {
+      "id": 2,
+      "worldLevel": 4,
+      "creditMaxWeek": 3000
+    }
+  }
+}

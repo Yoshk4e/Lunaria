@@ -1,338 +1,426 @@
 {
   "P_GemTable": {
-    "21501001": {
-      "id": 21501001,
-      "gemType": 1,
-      "gemName": 1700010101,
-      "gemDesc": 1700020101,
+    "21501018": {
+      "id": 21501018,
+      "gemType": 2,
+      "gemName": 1700010118,
+      "gemDesc": 1700020118,
+      "gemDescParams": [
+        "20",
+        "1",
+        "20",
+        "0.72"
+      ],
       "gemAffixId": [
-        3001
+        3050
       ],
       "gemTag": [
-        5,
-        21,
-        23,
-        3
-      ],
-      "gemEffectTag": [
-        1700000502
-      ]
-    },
-    "21501002": {
-      "id": 21501002,
-      "gemType": 1,
-      "gemName": 1700010102,
-      "gemDesc": 1700020102,
-      "gemAffixId": [
-        3002
-      ],
-      "gemTag": [
-        21,
-        23,
-        72
+        504
       ],
       "gemEffectTag": [
         1700000503
       ]
     },
-    "21501003": {
-      "id": 21501003,
-      "gemType": 3,
-      "elementLimitType": [
-        2
+    "21501019": {
+      "id": 21501019,
+      "gemType": 4,
+      "gemName": 1700010119,
+      "gemDesc": 1700020119,
+      "gemDescParams": [
+        "20",
+        "7.2",
+        "7.2",
+        "7.2"
       ],
-      "elementLimitNum": [
-        1
-      ],
-      "gemName": 1700010103,
-      "gemDesc": 1700020103,
       "gemAffixId": [
-        3003
+        3051
       ],
       "gemTag": [
-        21,
-        22,
-        23,
-        24,
-        61
-      ],
-      "gemEffectTag": [
-        1700000504
-      ]
-    },
-    "21501004": {
-      "id": 21501004,
-      "gemType": 1,
-      "gemName": 1700010104,
-      "gemDesc": 1700020104,
-      "gemAffixId": [
-        3004
-      ],
-      "gemTag": [
-        25,
-        26,
-        27,
-        28,
-        83
-      ],
-      "gemEffectTag": [
-        1700000505
-      ]
-    },
-    "21501005": {
-      "id": 21501005,
-      "gemType": 5,
-      "elementLimitType": [
-        4
-      ],
-      "elementLimitNum": [
-        1
-      ],
-      "gemName": 1700010105,
-      "gemDesc": 1700020105,
-      "gemAffixId": [
-        3005
-      ],
-      "gemTag": [
-        21,
-        22,
-        23,
-        24,
-        51
-      ],
-      "gemEffectTag": [
-        1700000502
-      ]
-    },
-    "21501006": {
-      "id": 21501006,
-      "gemType": 1,
-      "gemName": 1700010106,
-      "gemDesc": 1700020106,
-      "gemAffixId": [
-        3006
-      ],
-      "gemTag": [
-        21
-      ],
-      "gemEffectTag": [
-        1700000502
-      ]
-    },
-    "21501007": {
-      "id": 21501007,
-      "gemType": 3,
-      "elementLimitType": [
-        2
-      ],
-      "elementLimitNum": [
-        1
-      ],
-      "gemName": 1700010107,
-      "gemDesc": 1700020107,
-      "gemAffixId": [
-        3007
-      ],
-      "gemTag": [
-        25,
-        26,
-        27,
-        28
-      ],
-      "gemEffectTag": [
-        1700000507
-      ]
-    },
-    "21501008": {
-      "id": 21501008,
-      "gemType": 1,
-      "gemName": 1700010108,
-      "gemDesc": 1700020108,
-      "gemAffixId": [
-        3008
-      ],
-      "gemTag": [
-        27
-      ],
-      "gemEffectTag": [
-        1700000508
-      ]
-    },
-    "21501009": {
-      "id": 21501009,
-      "gemType": 2,
-      "elementLimitType": [
-        1
-      ],
-      "elementLimitNum": [
-        3
-      ],
-      "gemName": 1700010109,
-      "gemDesc": 1700020109,
-      "gemAffixId": [
-        3009
-      ],
-      "gemTag": [
-        1,
-        72,
-        504
-      ],
-      "gemEffectTag": [
-        1700000507
-      ]
-    },
-    "21501010": {
-      "id": 21501010,
-      "gemType": 2,
-      "elementLimitType": [
-        1
-      ],
-      "elementLimitNum": [
-        2
-      ],
-      "gemName": 1700010110,
-      "gemDesc": 1700020110,
-      "gemAffixId": [
-        3010
-      ],
-      "gemTag": [
-        1,
-        72,
-        504
-      ],
-      "gemEffectTag": [
-        1700000510
-      ]
-    },
-    "21501011": {
-      "id": 21501011,
-      "gemType": 2,
-      "elementLimitType": [
-        1
-      ],
-      "elementLimitNum": [
-        1
-      ],
-      "gemName": 1700010111,
-      "gemDesc": 1700020111,
-      "gemAffixId": [
-        3011
-      ],
-      "gemTag": [
-        1,
-        72,
-        504
-      ],
-      "gemEffectTag": [
-        1700000501,
-        1700000502
-      ]
-    },
-    "21501012": {
-      "id": 21501012,
-      "gemType": 1,
-      "gemName": 1700010112,
-      "gemDesc": 1700020112,
-      "gemAffixId": [
-        3012
-      ],
-      "gemTag": [
-        22,
-        24,
-        44,
-        503
+        509
       ],
       "gemEffectTag": [
         1700000501
       ]
     },
-    "21501013": {
-      "id": 21501013,
-      "gemType": 1,
-      "gemName": 1700010113,
-      "gemDesc": 1700020113,
+    "21501020": {
+      "id": 21501020,
+      "gemType": 5,
+      "gemName": 1700010120,
+      "gemDesc": 1700020120,
+      "gemDescParams": [
+        "20",
+        "8",
+        "10",
+        "17.2",
+        "10",
+        "17.2"
+      ],
       "gemAffixId": [
-        3013
+        3052
       ],
       "gemTag": [
-        22,
-        24,
+        501
+      ],
+      "gemEffectTag": [
+        1700000503
+      ]
+    },
+    "21501021": {
+      "id": 21501021,
+      "gemType": 4,
+      "gemName": 1700010121,
+      "gemDesc": 1700020121,
+      "gemDescParams": [
+        "20",
+        "80",
+        "7.2",
+        "15"
+      ],
+      "gemAffixId": [
+        3053
+      ],
+      "gemTag": [
+        21
+      ],
+      "gemEffectTag": [
+        1700000503
+      ]
+    },
+    "21501022": {
+      "id": 21501022,
+      "gemType": 2,
+      "gemName": 1700010122,
+      "gemDesc": 1700020122,
+      "gemDescParams": [
+        "20",
+        "1",
+        "6",
+        "14.4",
+        "50"
+      ],
+      "gemAffixId": [
+        3054
+      ],
+      "gemTag": [
+        25
+      ],
+      "gemEffectTag": [
+        1700000503
+      ]
+    },
+    "21501023": {
+      "id": 21501023,
+      "gemType": 1,
+      "gemName": 1700010123,
+      "gemDesc": 1700020123,
+      "gemDescParams": [
+        "20",
+        "80",
+        "7.2",
+        "15"
+      ],
+      "gemAffixId": [
+        3055
+      ],
+      "gemTag": [
+        22
+      ],
+      "gemEffectTag": [
+        1700000501
+      ]
+    },
+    "21501024": {
+      "id": 21501024,
+      "gemType": 2,
+      "gemName": 1700010124,
+      "gemDesc": 1700020124,
+      "gemDescParams": [
+        "20",
+        "1",
+        "6",
+        "14.4",
+        "50"
+      ],
+      "gemAffixId": [
+        3056
+      ],
+      "gemTag": [
         26
       ],
       "gemEffectTag": [
         1700000501
       ]
     },
-    "21501014": {
-      "id": 21501014,
+    "21501025": {
+      "id": 21501025,
       "gemType": 1,
-      "gemName": 1700010114,
-      "gemDesc": 1700020114,
+      "gemName": 1700010125,
+      "gemDesc": 1700020125,
+      "gemDescParams": [
+        "10",
+        "1",
+        "1",
+        "0.3",
+        "50"
+      ],
       "gemAffixId": [
-        3014
+        3057
       ],
       "gemTag": [
-        21,
-        23
+        612
       ],
       "gemEffectTag": [
-        1700000503
+        1700000512
       ]
     },
-    "21501015": {
-      "id": 21501015,
+    "21501026": {
+      "id": 21501026,
       "gemType": 1,
-      "gemName": 1700010115,
-      "gemDesc": 1700020115,
+      "gemName": 1700010126,
+      "gemDesc": 1700020126,
+      "gemDescParams": [
+        "2",
+        "1"
+      ],
       "gemAffixId": [
-        3015
+        3058
       ],
       "gemTag": [
-        23,
-        24
+        612
       ],
       "gemEffectTag": [
-        1700000511
+        1700000512
       ]
     },
-    "21501016": {
-      "id": 21501016,
-      "gemType": 3,
-      "elementLimitType": [
-        2
+    "21501027": {
+      "id": 21501027,
+      "gemType": 1,
+      "gemName": 1700010127,
+      "gemDesc": 1700020127,
+      "gemDescParams": [
+        "50",
+        "1"
       ],
-      "elementLimitNum": [
-        1
-      ],
-      "gemName": 1700010116,
-      "gemDesc": 1700020116,
       "gemAffixId": [
-        3016
+        3059
       ],
       "gemTag": [
-        21,
-        44,
-        504
+        612
       ],
       "gemEffectTag": [
-        1700000501,
-        1700000507
+        1700000512
       ]
     },
-    "21501017": {
-      "id": 21501017,
-      "gemType": 1,
-      "gemName": 1700010117,
-      "gemDesc": 1700020117,
+    "21501028": {
+      "id": 21501028,
+      "gemType": 5,
+      "gemName": 1700010128,
+      "gemDesc": 1700020128,
+      "gemDescParams": [
+        "12",
+        "12",
+        "1",
+        "10"
+      ],
       "gemAffixId": [
-        3017
+        3060
       ],
       "gemTag": [
-        27,
-        83
+        613
       ],
       "gemEffectTag": [
-        1700000508
+        1700000513
+      ]
+    },
+    "21501029": {
+      "id": 21501029,
+      "gemType": 5,
+      "gemName": 1700010129,
+      "gemDesc": 1700020129,
+      "gemDescParams": [
+        "1",
+        "12",
+        "1"
+      ],
+      "gemAffixId": [
+        3061
+      ],
+      "gemTag": [
+        613
+      ],
+      "gemEffectTag": [
+        1700000513
+      ]
+    },
+    "21501030": {
+      "id": 21501030,
+      "gemType": 5,
+      "gemName": 1700010130,
+      "gemDesc": 1700020130,
+      "gemDescParams": [
+        "12",
+        "3",
+        "50"
+      ],
+      "gemAffixId": [
+        3062
+      ],
+      "gemTag": [
+        613
+      ],
+      "gemEffectTag": [
+        1700000513
+      ]
+    },
+    "21501031": {
+      "id": 21501031,
+      "gemType": 4,
+      "gemName": 1700010131,
+      "gemDesc": 1700020131,
+      "gemDescParams": [
+        "20",
+        "1",
+        "1",
+        "16",
+        "12",
+        "10"
+      ],
+      "gemAffixId": [
+        3063
+      ],
+      "gemTag": [
+        614
+      ],
+      "gemEffectTag": [
+        1700000514
+      ]
+    },
+    "21501032": {
+      "id": 21501032,
+      "gemType": 4,
+      "gemName": 1700010132,
+      "gemDesc": 1700020132,
+      "gemAffixId": [
+        3064
+      ],
+      "gemTag": [
+        614
+      ],
+      "gemEffectTag": [
+        1700000514
+      ]
+    },
+    "21501033": {
+      "id": 21501033,
+      "gemType": 4,
+      "gemName": 1700010133,
+      "gemDesc": 1700020133,
+      "gemDescParams": [
+        "3",
+        "50"
+      ],
+      "gemAffixId": [
+        3065
+      ],
+      "gemTag": [
+        614
+      ],
+      "gemEffectTag": [
+        1700000514
+      ]
+    },
+    "21501034": {
+      "id": 21501034,
+      "gemType": 2,
+      "gemName": 1700010134,
+      "gemDesc": 1700020134,
+      "gemDescParams": [
+        "20",
+        "1",
+        "8",
+        "8",
+        "12",
+        "10"
+      ],
+      "gemAffixId": [
+        3066
+      ],
+      "gemTag": [
+        615
+      ],
+      "gemEffectTag": [
+        1700000515
+      ]
+    },
+    "21501035": {
+      "id": 21501035,
+      "gemType": 2,
+      "gemName": 1700010135,
+      "gemDesc": 1700020135,
+      "gemAffixId": [
+        3067
+      ],
+      "gemTag": [
+        615
+      ],
+      "gemEffectTag": [
+        1700000515
+      ]
+    },
+    "21501036": {
+      "id": 21501036,
+      "gemType": 2,
+      "gemName": 1700010136,
+      "gemDesc": 1700020136,
+      "gemDescParams": [
+        "3",
+        "50"
+      ],
+      "gemAffixId": [
+        3068
+      ],
+      "gemTag": [
+        615
+      ],
+      "gemEffectTag": [
+        1700000515
+      ]
+    },
+    "21501037": {
+      "id": 21501037,
+      "gemType": 1,
+      "gemName": 1700010137,
+      "gemDesc": 1700020137,
+      "gemDescParams": [
+        "3",
+        "20"
+      ],
+      "gemAffixId": [
+        3069
+      ],
+      "gemTag": [
+        616
+      ],
+      "gemEffectTag": [
+        1700000516
+      ]
+    },
+    "21501038": {
+      "id": 21501038,
+      "gemType": 1,
+      "gemName": 1700010138,
+      "gemDesc": 1700020138,
+      "gemDescParams": [
+        "50"
+      ],
+      "gemAffixId": [
+        3070
+      ],
+      "gemTag": [
+        616
+      ],
+      "gemEffectTag": [
+        1700000516
       ]
     }
   }

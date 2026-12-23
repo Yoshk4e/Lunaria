@@ -1,0 +1,6632 @@
+{
+  "P_WPGem": {
+    "101": {
+      "id": 101,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510101,
+      "gemEffectDesc": 1910520101,
+      "briefDesc": 1910520104,
+      "gemAffixId": [
+        16101
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        20
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "102": {
+      "id": 102,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510102,
+      "gemEffectDesc": 1910520102,
+      "briefDesc": 1910520105,
+      "gemAffixId": [
+        16103
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        20
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "103": {
+      "id": 103,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510103,
+      "gemEffectDesc": 1910520103,
+      "briefDesc": 1910520106,
+      "gemAffixId": [
+        16105
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "104": {
+      "id": 104,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510104,
+      "gemEffectDesc": 1910520104,
+      "briefDesc": 1910520107,
+      "gemAffixId": [
+        16107
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        4
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "105": {
+      "id": 105,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510105,
+      "gemEffectDesc": 1910520105,
+      "briefDesc": 1910520108,
+      "gemAffixId": [
+        16109
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "106": {
+      "id": 106,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510106,
+      "gemEffectDesc": 1910520106,
+      "briefDesc": 1910520109,
+      "gemAffixId": [
+        16111
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        19
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "107": {
+      "id": 107,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510107,
+      "gemEffectDesc": 1910520107,
+      "briefDesc": 1910520110,
+      "gemAffixId": [
+        16113
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        3
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "108": {
+      "id": 108,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510108,
+      "gemEffectDesc": 1910520108,
+      "briefDesc": 1910520111,
+      "gemAffixId": [
+        16115
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        5
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "109": {
+      "id": 109,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510109,
+      "gemEffectDesc": 1910520109,
+      "briefDesc": 1910520112,
+      "gemAffixId": [
+        16117
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        10
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "110": {
+      "id": 110,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510110,
+      "gemEffectDesc": 1910520110,
+      "briefDesc": 1910520113,
+      "gemAffixId": [
+        16119
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        11
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "111": {
+      "id": 111,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510111,
+      "gemEffectDesc": 1910520111,
+      "briefDesc": 1910520114,
+      "gemAffixId": [
+        16121
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        21
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "112": {
+      "id": 112,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510112,
+      "gemEffectDesc": 1910520112,
+      "briefDesc": 1910520115,
+      "gemAffixId": [
+        16157
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        22
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "113": {
+      "id": 113,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510113,
+      "gemEffectDesc": 1910520113,
+      "briefDesc": 1910520116,
+      "gemAffixId": [
+        16171
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "114": {
+      "id": 114,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510114,
+      "gemEffectDesc": 1910520114,
+      "briefDesc": 1910520117,
+      "gemAffixId": [
+        16173
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        3
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "115": {
+      "id": 115,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510115,
+      "gemEffectDesc": 1910520115,
+      "briefDesc": 1910520118,
+      "gemAffixId": [
+        16177
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        12
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "116": {
+      "id": 116,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510116,
+      "gemEffectDesc": 1910520116,
+      "briefDesc": 1910520119,
+      "gemAffixId": [
+        16179
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        13
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_002.icon_gem_002"
+    },
+    "117": {
+      "id": 117,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510117,
+      "gemEffectDesc": 1910520117,
+      "briefDesc": 1910520120,
+      "gemAffixId": [
+        16181
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        14
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "118": {
+      "id": 118,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510118,
+      "gemEffectDesc": 1910520118,
+      "briefDesc": 1910520121,
+      "gemAffixId": [
+        16183
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        15
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_005.icon_gem_005"
+    },
+    "119": {
+      "id": 119,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510119,
+      "gemEffectDesc": 1910520119,
+      "briefDesc": 1910520122,
+      "gemAffixId": [
+        16185
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        16
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "120": {
+      "id": 120,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510120,
+      "gemEffectDesc": 1910520120,
+      "briefDesc": 1910520123,
+      "gemAffixId": [
+        16187
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        17
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_006.icon_gem_006"
+    },
+    "121": {
+      "id": 121,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510121,
+      "gemEffectDesc": 1910520121,
+      "briefDesc": 1910520124,
+      "gemAffixId": [
+        16189
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        18
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "122": {
+      "id": 122,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510122,
+      "gemEffectDesc": 1910520122,
+      "briefDesc": 1910520125,
+      "gemAffixId": [
+        16191
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "123": {
+      "id": 123,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510123,
+      "gemEffectDesc": 1910520123,
+      "briefDesc": 1910520119,
+      "gemAffixId": [
+        16193
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "124": {
+      "id": 124,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510124,
+      "gemEffectDesc": 1910520124,
+      "briefDesc": 1910520120,
+      "gemAffixId": [
+        16195
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "125": {
+      "id": 125,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510125,
+      "gemEffectDesc": 1910520125,
+      "briefDesc": 1910520121,
+      "gemAffixId": [
+        16197
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "126": {
+      "id": 126,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510126,
+      "gemEffectDesc": 1910520126,
+      "briefDesc": 1910520122,
+      "gemAffixId": [
+        16199
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "127": {
+      "id": 127,
+      "sortId": 13,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510127,
+      "gemEffectDesc": 1910520127,
+      "briefDesc": 1910520123,
+      "gemAffixId": [
+        16201
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "201": {
+      "id": 201,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        101
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510201,
+      "gemEffectDesc": 1910520201,
+      "briefDesc": 1910520301,
+      "gemAffixId": [
+        16102
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        20
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "202": {
+      "id": 202,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        102
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510202,
+      "gemEffectDesc": 1910520202,
+      "briefDesc": 1910520302,
+      "gemAffixId": [
+        16104
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        20
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "203": {
+      "id": 203,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        103
+      ],
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510203,
+      "gemEffectDesc": 1910520203,
+      "briefDesc": 1910520303,
+      "gemAffixId": [
+        16106
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "204": {
+      "id": 204,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        104
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510204,
+      "gemEffectDesc": 1910520204,
+      "briefDesc": 1910520304,
+      "gemAffixId": [
+        16108
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        4
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "205": {
+      "id": 205,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        105
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510205,
+      "gemEffectDesc": 1910520205,
+      "briefDesc": 1910520305,
+      "gemAffixId": [
+        16110
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "206": {
+      "id": 206,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        106
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510206,
+      "gemEffectDesc": 1910520206,
+      "briefDesc": 1910520306,
+      "gemAffixId": [
+        16112
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        19
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "207": {
+      "id": 207,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        107
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510207,
+      "gemEffectDesc": 1910520207,
+      "briefDesc": 1910520307,
+      "gemAffixId": [
+        16114
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        3
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "208": {
+      "id": 208,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        108
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510208,
+      "gemEffectDesc": 1910520208,
+      "briefDesc": 1910520308,
+      "gemAffixId": [
+        16116
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        5
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "209": {
+      "id": 209,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        109
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510209,
+      "gemEffectDesc": 1910520209,
+      "briefDesc": 1910520309,
+      "gemAffixId": [
+        16118
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        10
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "210": {
+      "id": 210,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        110
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510210,
+      "gemEffectDesc": 1910520210,
+      "briefDesc": 1910520310,
+      "gemAffixId": [
+        16120
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        11
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "211": {
+      "id": 211,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        111
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510211,
+      "gemEffectDesc": 1910520211,
+      "briefDesc": 1910520311,
+      "gemAffixId": [
+        16122
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        21
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "212": {
+      "id": 212,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        112
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510212,
+      "gemEffectDesc": 1910520212,
+      "briefDesc": 1910520312,
+      "gemAffixId": [
+        16158
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        22
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "213": {
+      "id": 213,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        113
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510213,
+      "gemEffectDesc": 1910520213,
+      "briefDesc": 1910520301,
+      "gemAffixId": [
+        16172
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "214": {
+      "id": 214,
+      "sortId": 12,
+      "modeType": 2,
+      "gemSource": [
+        114
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510214,
+      "gemEffectDesc": 1910520214,
+      "briefDesc": 1910520302,
+      "gemAffixId": [
+        16174
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        3
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "215": {
+      "id": 215,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        115
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510215,
+      "gemEffectDesc": 1910520215,
+      "briefDesc": 1910520303,
+      "gemAffixId": [
+        16178
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        12
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "216": {
+      "id": 216,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        116
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510216,
+      "gemEffectDesc": 1910520216,
+      "briefDesc": 1910520304,
+      "gemAffixId": [
+        16180
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        13
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_002.icon_gem_002"
+    },
+    "217": {
+      "id": 217,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        117
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510217,
+      "gemEffectDesc": 1910520217,
+      "briefDesc": 1910520305,
+      "gemAffixId": [
+        16182
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        14
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "218": {
+      "id": 218,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        118
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510218,
+      "gemEffectDesc": 1910520218,
+      "briefDesc": 1910520306,
+      "gemAffixId": [
+        16184
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        15
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_005.icon_gem_005"
+    },
+    "219": {
+      "id": 219,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        119
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510219,
+      "gemEffectDesc": 1910520219,
+      "briefDesc": 1910520307,
+      "gemAffixId": [
+        16186
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        16
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "220": {
+      "id": 220,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        120
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510220,
+      "gemEffectDesc": 1910520220,
+      "briefDesc": 1910520308,
+      "gemAffixId": [
+        16188
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        17
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_006.icon_gem_006"
+    },
+    "221": {
+      "id": 221,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        121
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510221,
+      "gemEffectDesc": 1910520221,
+      "briefDesc": 1910520309,
+      "gemAffixId": [
+        16190
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        18
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "222": {
+      "id": 222,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        122
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510222,
+      "gemEffectDesc": 1910520222,
+      "briefDesc": 1910520310,
+      "gemAffixId": [
+        16192
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "223": {
+      "id": 223,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        123
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510223,
+      "gemEffectDesc": 1910520223,
+      "briefDesc": 1910520311,
+      "gemAffixId": [
+        16194
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "224": {
+      "id": 224,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        124
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510224,
+      "gemEffectDesc": 1910520224,
+      "briefDesc": 1910520312,
+      "gemAffixId": [
+        16196
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "225": {
+      "id": 225,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        125
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510225,
+      "gemEffectDesc": 1910520225,
+      "briefDesc": 1910520310,
+      "gemAffixId": [
+        16198
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "226": {
+      "id": 226,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        126
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510226,
+      "gemEffectDesc": 1910520226,
+      "briefDesc": 1910520311,
+      "gemAffixId": [
+        16200
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "227": {
+      "id": 227,
+      "sortId": 13,
+      "modeType": 2,
+      "gemSource": [
+        127
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510227,
+      "gemEffectDesc": 1910520227,
+      "briefDesc": 1910520312,
+      "gemAffixId": [
+        16202
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "301": {
+      "id": 301,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        201,
+        202
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510301,
+      "gemEffectDesc": 1910520301,
+      "gemAffixId": [
+        17117
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        20
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "302": {
+      "id": 302,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        201,
+        204
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510302,
+      "gemEffectDesc": 1910520302,
+      "gemAffixId": [
+        17118
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        4,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "303": {
+      "id": 303,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        201,
+        206
+      ],
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510303,
+      "gemEffectDesc": 1910520303,
+      "gemAffixId": [
+        17119
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "304": {
+      "id": 304,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        202,
+        204
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510304,
+      "gemEffectDesc": 1910520304,
+      "gemAffixId": [
+        17120
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        4,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "305": {
+      "id": 305,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        202,
+        206
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510305,
+      "gemEffectDesc": 1910520305,
+      "gemAffixId": [
+        17121
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "306": {
+      "id": 306,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        203,
+        204
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510306,
+      "gemEffectDesc": 1910520306,
+      "gemAffixId": [
+        17122
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        9,
+        4,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "307": {
+      "id": 307,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        203,
+        205
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510307,
+      "gemEffectDesc": 1910520307,
+      "gemAffixId": [
+        17123
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "308": {
+      "id": 308,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        203,
+        207
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510308,
+      "gemEffectDesc": 1910520308,
+      "gemAffixId": [
+        17124
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "309": {
+      "id": 309,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        205,
+        208
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510309,
+      "gemEffectDesc": 1910520309,
+      "gemAffixId": [
+        17125
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        9,
+        5,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "310": {
+      "id": 310,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        201,
+        209
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510310,
+      "gemEffectDesc": 1910520310,
+      "gemAffixId": [
+        17126
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        10,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "311": {
+      "id": 311,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        204,
+        209
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510311,
+      "gemEffectDesc": 1910520311,
+      "gemAffixId": [
+        17127
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        4,
+        10,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "312": {
+      "id": 312,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        210,
+        209
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510312,
+      "gemEffectDesc": 1910520312,
+      "gemAffixId": [
+        17128
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        11,
+        10,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "313": {
+      "id": 313,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        202,
+        210
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510313,
+      "gemEffectDesc": 1910520313,
+      "gemAffixId": [
+        17129
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        11,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "314": {
+      "id": 314,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        204,
+        210
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510314,
+      "gemEffectDesc": 1910520314,
+      "gemAffixId": [
+        17130
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        4,
+        11,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "315": {
+      "id": 315,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        201,
+        211
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510315,
+      "gemEffectDesc": 1910520315,
+      "gemAffixId": [
+        17131
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        21,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "316": {
+      "id": 316,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        202,
+        211
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510316,
+      "gemEffectDesc": 1910520316,
+      "gemAffixId": [
+        17132
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        21,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "317": {
+      "id": 317,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        209,
+        211
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510317,
+      "gemEffectDesc": 1910520317,
+      "gemAffixId": [
+        17133
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        10,
+        21,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "318": {
+      "id": 318,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        212,
+        208
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510318,
+      "gemEffectDesc": 1910520318,
+      "gemAffixId": [
+        17152
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        22,
+        5,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "319": {
+      "id": 319,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        212,
+        205
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510319,
+      "gemEffectDesc": 1910520319,
+      "gemAffixId": [
+        17153
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        22,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "320": {
+      "id": 320,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        213,
+        201
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510320,
+      "gemEffectDesc": 1910520320,
+      "gemAffixId": [
+        16175
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "321": {
+      "id": 321,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        214,
+        202
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510321,
+      "gemEffectDesc": 1910520321,
+      "gemAffixId": [
+        16176
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        20,
+        3,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "322": {
+      "id": 322,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        215,
+        216
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510322,
+      "gemEffectDesc": 1910520322,
+      "gemAffixId": [
+        17159
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        12,
+        13,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "323": {
+      "id": 323,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        216,
+        217
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510323,
+      "gemEffectDesc": 1910520323,
+      "gemAffixId": [
+        17160
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        13,
+        14,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_002.icon_gem_002"
+    },
+    "324": {
+      "id": 324,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        217,
+        218
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510324,
+      "gemEffectDesc": 1910520324,
+      "gemAffixId": [
+        17161
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        14,
+        15,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "325": {
+      "id": 325,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        218,
+        219
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510325,
+      "gemEffectDesc": 1910520325,
+      "gemAffixId": [
+        17162
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        15,
+        16,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_005.icon_gem_005"
+    },
+    "326": {
+      "id": 326,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        219,
+        220
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510326,
+      "gemEffectDesc": 1910520326,
+      "gemAffixId": [
+        17163
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        16,
+        17,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "327": {
+      "id": 327,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        220,
+        221
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510327,
+      "gemEffectDesc": 1910520327,
+      "gemAffixId": [
+        17164
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        17,
+        18,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_006.icon_gem_006"
+    },
+    "328": {
+      "id": 328,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        221,
+        215
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510328,
+      "gemEffectDesc": 1910520328,
+      "gemAffixId": [
+        17165
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        18,
+        12,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "329": {
+      "id": 329,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        122,
+        322
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510329,
+      "gemEffectDesc": 1910520329,
+      "gemAffixId": [
+        17166
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "330": {
+      "id": 330,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        223,
+        224
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510330,
+      "gemEffectDesc": 1910520330,
+      "gemAffixId": [
+        17167
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "331": {
+      "id": 331,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        224,
+        225
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510331,
+      "gemEffectDesc": 1910520331,
+      "gemAffixId": [
+        17168
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "332": {
+      "id": 332,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        225,
+        226
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510332,
+      "gemEffectDesc": 1910520332,
+      "gemAffixId": [
+        17169
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "333": {
+      "id": 333,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        226,
+        227
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510333,
+      "gemEffectDesc": 1910520333,
+      "gemAffixId": [
+        17170
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "334": {
+      "id": 334,
+      "sortId": 11,
+      "modeType": 3,
+      "gemSource": [
+        227,
+        223
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510334,
+      "gemEffectDesc": 1910520334,
+      "gemAffixId": [
+        17171
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        1,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "501": {
+      "id": 501,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510501,
+      "gemEffectDesc": 1910520501,
+      "gemAffixId": [
+        18126
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "502": {
+      "id": 502,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510502,
+      "gemEffectDesc": 1910520502,
+      "gemAffixId": [
+        18127
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        3
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "503": {
+      "id": 503,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510503,
+      "gemEffectDesc": 1910520503,
+      "gemAffixId": [
+        18128
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        5
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "504": {
+      "id": 504,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510504,
+      "gemEffectDesc": 1910520504,
+      "gemAffixId": [
+        18129
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "505": {
+      "id": 505,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510505,
+      "gemEffectDesc": 1910520505,
+      "gemAffixId": [
+        18130
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "506": {
+      "id": 506,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510506,
+      "gemEffectDesc": 1910520506,
+      "gemAffixId": [
+        18131
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        22
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "507": {
+      "id": 507,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510507,
+      "gemEffectDesc": 1910520507,
+      "gemAffixId": [
+        18132
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        4
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "508": {
+      "id": 508,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510508,
+      "gemEffectDesc": 1910520508,
+      "gemAffixId": [
+        18133
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        4
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "509": {
+      "id": 509,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910510509,
+      "gemEffectDesc": 1910520509,
+      "gemAffixId": [
+        18134
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        9
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "510": {
+      "id": 510,
+      "sortId": 14,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910510510,
+      "gemEffectDesc": 1910520510,
+      "gemAffixId": [
+        18135
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        4
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "1001": {
+      "id": 1001,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511001,
+      "gemEffectDesc": 1910521001,
+      "gemAffixId": [
+        16125
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        31
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_035.icon_gem_035",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001,
+        1002
+      ]
+    },
+    "1002": {
+      "id": 1002,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511002,
+      "gemEffectDesc": 1910521002,
+      "gemAffixId": [
+        16127
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        31
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_034.icon_gem_034",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001,
+        1002
+      ]
+    },
+    "1011": {
+      "id": 1011,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511011,
+      "gemEffectDesc": 1910521011,
+      "gemAffixId": [
+        16133
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        32
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_020.icon_gem_020",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "1012": {
+      "id": 1012,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511012,
+      "gemEffectDesc": 1910521012,
+      "gemAffixId": [
+        16135
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        32
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_019.icon_gem_019",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "1021": {
+      "id": 1021,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511021,
+      "gemEffectDesc": 1910521021,
+      "gemAffixId": [
+        16145
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        33
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_030.icon_gem_030",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "1022": {
+      "id": 1022,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511022,
+      "gemEffectDesc": 1910521022,
+      "gemAffixId": [
+        16147
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        33
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_031.icon_gem_031",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "1031": {
+      "id": 1031,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511031,
+      "gemEffectDesc": 1910521031,
+      "gemAffixId": [
+        16153
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        34
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_024.icon_gem_024",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "1032": {
+      "id": 1032,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511032,
+      "gemEffectDesc": 1910521032,
+      "gemAffixId": [
+        16155
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        34
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_025.icon_gem_025",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "1041": {
+      "id": 1041,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511041,
+      "gemEffectDesc": 1910521041,
+      "gemAffixId": [
+        16159
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        35
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_033.icon_gem_033",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "1042": {
+      "id": 1042,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511042,
+      "gemEffectDesc": 1910521042,
+      "gemAffixId": [
+        16161
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        35
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_032.icon_gem_032",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "1051": {
+      "id": 1051,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511051,
+      "gemEffectDesc": 1910521051,
+      "gemAffixId": [
+        16165
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_027.icon_gem_027",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "1052": {
+      "id": 1052,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511052,
+      "gemEffectDesc": 1910521052,
+      "gemAffixId": [
+        16167
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_026.icon_gem_026",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "1053": {
+      "id": 1053,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511053,
+      "gemEffectDesc": 1910521053,
+      "gemAffixId": [
+        16169
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_026.icon_gem_026",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "1951": {
+      "id": 1951,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511951,
+      "gemEffectDesc": 1910521951,
+      "gemAffixId": [
+        16149
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        95
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_017.icon_gem_017",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "1952": {
+      "id": 1952,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511952,
+      "gemEffectDesc": 1910521952,
+      "gemAffixId": [
+        16151
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        95
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_018.icon_gem_018",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "1961": {
+      "id": 1961,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511961,
+      "gemEffectDesc": 1910521961,
+      "gemAffixId": [
+        16141
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        96
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_029.icon_gem_029",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "1962": {
+      "id": 1962,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511962,
+      "gemEffectDesc": 1910521962,
+      "gemAffixId": [
+        16143
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        96
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_028.icon_gem_028",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "1971": {
+      "id": 1971,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511971,
+      "gemEffectDesc": 1910521971,
+      "gemAffixId": [
+        16137
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        97
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_023.icon_gem_023",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "1972": {
+      "id": 1972,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511972,
+      "gemEffectDesc": 1910521972,
+      "gemAffixId": [
+        16139
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        97
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_022.icon_gem_022",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "1981": {
+      "id": 1981,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511981,
+      "gemEffectDesc": 1910521981,
+      "gemAffixId": [
+        16129
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        98
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_016.icon_gem_016",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "1982": {
+      "id": 1982,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511982,
+      "gemEffectDesc": 1910521982,
+      "gemAffixId": [
+        16131
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        98
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_015.icon_gem_015",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "1991": {
+      "id": 1991,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511991,
+      "gemEffectDesc": 1910521991,
+      "gemAffixId": [
+        16123
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        99
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_021.icon_gem_021",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "1992": {
+      "id": 1992,
+      "sortId": 3,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910511992,
+      "gemEffectDesc": 1910521992,
+      "gemAffixId": [
+        16163
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        99
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_021.icon_gem_021",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "2001": {
+      "id": 2001,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1001
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512001,
+      "gemEffectDesc": 1910522001,
+      "gemAffixId": [
+        16126
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        31
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_035.icon_gem_035",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001,
+        1002
+      ]
+    },
+    "2002": {
+      "id": 2002,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1002
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512002,
+      "gemEffectDesc": 1910522002,
+      "gemAffixId": [
+        16128
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        31
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_034.icon_gem_034",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001,
+        1002
+      ]
+    },
+    "2011": {
+      "id": 2011,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1011
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512011,
+      "gemEffectDesc": 1910522011,
+      "gemAffixId": [
+        16134
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        32
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_020.icon_gem_020",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "2012": {
+      "id": 2012,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1012
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512012,
+      "gemEffectDesc": 1910522012,
+      "gemAffixId": [
+        16136
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        32
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_019.icon_gem_019",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "2021": {
+      "id": 2021,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1021
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512021,
+      "gemEffectDesc": 1910522021,
+      "gemAffixId": [
+        16146
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        33
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_030.icon_gem_030",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "2022": {
+      "id": 2022,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1022
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512022,
+      "gemEffectDesc": 1910522022,
+      "gemAffixId": [
+        16148
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        33
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_031.icon_gem_031",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "2031": {
+      "id": 2031,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1031
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512031,
+      "gemEffectDesc": 1910522031,
+      "gemAffixId": [
+        16154
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        34
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_024.icon_gem_024",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "2032": {
+      "id": 2032,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1032
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512032,
+      "gemEffectDesc": 1910522032,
+      "gemAffixId": [
+        16156
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        34
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_025.icon_gem_025",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "2041": {
+      "id": 2041,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1041
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512041,
+      "gemEffectDesc": 1910522041,
+      "gemAffixId": [
+        16160
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        35
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_033.icon_gem_033",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "2042": {
+      "id": 2042,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1042
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512042,
+      "gemEffectDesc": 1910522042,
+      "gemAffixId": [
+        16162
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        35
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_032.icon_gem_032",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "2051": {
+      "id": 2051,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1051
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512051,
+      "gemEffectDesc": 1910522051,
+      "gemAffixId": [
+        16166
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_027.icon_gem_027",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "2052": {
+      "id": 2052,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1052
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512052,
+      "gemEffectDesc": 1910522052,
+      "gemAffixId": [
+        16168
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_026.icon_gem_026",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "2053": {
+      "id": 2053,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1053
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512053,
+      "gemEffectDesc": 1910522053,
+      "gemAffixId": [
+        16170
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_026.icon_gem_026",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "2951": {
+      "id": 2951,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1951
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512951,
+      "gemEffectDesc": 1910522951,
+      "gemAffixId": [
+        16150
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        95
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_017.icon_gem_017",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "2952": {
+      "id": 2952,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1952
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512952,
+      "gemEffectDesc": 1910522952,
+      "gemAffixId": [
+        16152
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        95
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_018.icon_gem_018",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "2961": {
+      "id": 2961,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1961
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512961,
+      "gemEffectDesc": 1910522961,
+      "gemAffixId": [
+        16142
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        96
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_029.icon_gem_029",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "2962": {
+      "id": 2962,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1962
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512962,
+      "gemEffectDesc": 1910522962,
+      "gemAffixId": [
+        16144
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        96
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_028.icon_gem_028",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "2971": {
+      "id": 2971,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1971
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512971,
+      "gemEffectDesc": 1910522971,
+      "gemAffixId": [
+        16138
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        97
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_023.icon_gem_023",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "2972": {
+      "id": 2972,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1972
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512972,
+      "gemEffectDesc": 1910522972,
+      "gemAffixId": [
+        16140
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        97
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_022.icon_gem_022",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "2981": {
+      "id": 2981,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1981
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512981,
+      "gemEffectDesc": 1910522981,
+      "gemAffixId": [
+        16130
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        98
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_016.icon_gem_016",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "2982": {
+      "id": 2982,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1982
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512982,
+      "gemEffectDesc": 1910522982,
+      "gemAffixId": [
+        16132
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        98
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_015.icon_gem_015",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "2991": {
+      "id": 2991,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1991
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512991,
+      "gemEffectDesc": 1910522991,
+      "gemAffixId": [
+        16124
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        99
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_021.icon_gem_021",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "2992": {
+      "id": 2992,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        1992
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910512992,
+      "gemEffectDesc": 1910522992,
+      "gemAffixId": [
+        16164
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        99
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_021.icon_gem_021",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "3001": {
+      "id": 3001,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2001,
+        207
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513001,
+      "gemEffectDesc": 1910523001,
+      "gemAffixId": [
+        17136
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        31,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_035.icon_gem_035",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001,
+        1002
+      ]
+    },
+    "3002": {
+      "id": 3002,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2002,
+        206
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513002,
+      "gemEffectDesc": 1910523002,
+      "gemAffixId": [
+        17137
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        31,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_034.icon_gem_034",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001,
+        1002
+      ]
+    },
+    "3011": {
+      "id": 3011,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2011,
+        205
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513011,
+      "gemEffectDesc": 1910523011,
+      "gemAffixId": [
+        17140
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        32,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_020.icon_gem_020",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "3012": {
+      "id": 3012,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2012,
+        207
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513012,
+      "gemEffectDesc": 1910523012,
+      "gemAffixId": [
+        17141
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        32,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_019.icon_gem_019",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "3021": {
+      "id": 3021,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2021,
+        202
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513021,
+      "gemEffectDesc": 1910523021,
+      "gemAffixId": [
+        17146
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        33,
+        20,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_030.icon_gem_030",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "3022": {
+      "id": 3022,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2022,
+        206
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513022,
+      "gemEffectDesc": 1910523022,
+      "gemAffixId": [
+        17147
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        33,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_031.icon_gem_031",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "3031": {
+      "id": 3031,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2031,
+        207
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513031,
+      "gemEffectDesc": 1910523031,
+      "gemAffixId": [
+        17150
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        34,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_024.icon_gem_024",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "3032": {
+      "id": 3032,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2032,
+        206
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513032,
+      "gemEffectDesc": 1910523032,
+      "gemAffixId": [
+        17151
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        34,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_025.icon_gem_025",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "3041": {
+      "id": 3041,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2041,
+        201
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513041,
+      "gemEffectDesc": 1910523041,
+      "gemAffixId": [
+        17154
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        35,
+        20,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_033.icon_gem_033",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "3042": {
+      "id": 3042,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2042,
+        209
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513042,
+      "gemEffectDesc": 1910523042,
+      "gemAffixId": [
+        17155
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        35,
+        10,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_032.icon_gem_032",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "3051": {
+      "id": 3051,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2051,
+        207
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513051,
+      "gemEffectDesc": 1910523051,
+      "gemAffixId": [
+        17156
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_027.icon_gem_027",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "3052": {
+      "id": 3052,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2052,
+        210
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513052,
+      "gemEffectDesc": 1910523052,
+      "gemAffixId": [
+        17157
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36,
+        11,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_026.icon_gem_026",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "3053": {
+      "id": 3053,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2053,
+        212
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513053,
+      "gemEffectDesc": 1910523053,
+      "gemAffixId": [
+        17158
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        36,
+        22,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_026.icon_gem_026",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "3951": {
+      "id": 3951,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2951,
+        207
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513951,
+      "gemEffectDesc": 1910523951,
+      "gemAffixId": [
+        17148
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        95,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_017.icon_gem_017",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "3952": {
+      "id": 3952,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2952,
+        206
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513952,
+      "gemEffectDesc": 1910523952,
+      "gemAffixId": [
+        17149
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        95,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_018.icon_gem_018",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "3961": {
+      "id": 3961,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2961,
+        201
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513961,
+      "gemEffectDesc": 1910523961,
+      "gemAffixId": [
+        17144
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        96,
+        20,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_029.icon_gem_029",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "3962": {
+      "id": 3962,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2962,
+        209
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513962,
+      "gemEffectDesc": 1910523962,
+      "gemAffixId": [
+        17145
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        96,
+        20,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_028.icon_gem_028",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "3971": {
+      "id": 3971,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2971,
+        203
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513971,
+      "gemEffectDesc": 1910523971,
+      "gemAffixId": [
+        17142
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        97,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_023.icon_gem_023",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "3972": {
+      "id": 3972,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2972,
+        204
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513972,
+      "gemEffectDesc": 1910523972,
+      "gemAffixId": [
+        17143
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        97,
+        4,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_022.icon_gem_022",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "3981": {
+      "id": 3981,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2981,
+        205
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513981,
+      "gemEffectDesc": 1910523981,
+      "gemAffixId": [
+        17138
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        98,
+        9,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_016.icon_gem_016",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "3982": {
+      "id": 3982,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2982,
+        206
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513982,
+      "gemEffectDesc": 1910523982,
+      "gemAffixId": [
+        17139
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        98,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_015.icon_gem_015",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "3991": {
+      "id": 3991,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2991,
+        204
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513991,
+      "gemEffectDesc": 1910523991,
+      "gemAffixId": [
+        17134
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        99,
+        4,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_021.icon_gem_021",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "3992": {
+      "id": 3992,
+      "sortId": 1,
+      "modeType": 3,
+      "gemSource": [
+        2992,
+        206
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910513992,
+      "gemEffectDesc": 1910523992,
+      "gemAffixId": [
+        17135
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        99,
+        19,
+        1
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_021.icon_gem_021",
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "10001": {
+      "id": 10001,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513993,
+      "gemEffectDesc": 1910523993,
+      "briefDesc": 1910533993,
+      "gemAffixId": [
+        16203
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "10002": {
+      "id": 10002,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513994,
+      "gemEffectDesc": 1910523994,
+      "briefDesc": 1910533994,
+      "gemAffixId": [
+        16204
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "10003": {
+      "id": 10003,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513995,
+      "gemEffectDesc": 1910523995,
+      "briefDesc": 1910533995,
+      "gemAffixId": [
+        16205
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "10004": {
+      "id": 10004,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513996,
+      "gemEffectDesc": 1910523996,
+      "briefDesc": 1910533996,
+      "gemAffixId": [
+        16206
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014",
+      "lockType": 2,
+      "lockParam": 1122
+    },
+    "10005": {
+      "id": 10005,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513997,
+      "gemEffectDesc": 1910523997,
+      "briefDesc": 1910533997,
+      "gemAffixId": [
+        16207
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "10006": {
+      "id": 10006,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513998,
+      "gemEffectDesc": 1910523998,
+      "briefDesc": 1910533998,
+      "gemAffixId": [
+        16208
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "10007": {
+      "id": 10007,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910513999,
+      "gemEffectDesc": 1910523999,
+      "briefDesc": 1910533999,
+      "gemAffixId": [
+        16209
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "10008": {
+      "id": 10008,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514000,
+      "gemEffectDesc": 1910524000,
+      "briefDesc": 1910534000,
+      "gemAffixId": [
+        16210
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "10009": {
+      "id": 10009,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514001,
+      "gemEffectDesc": 1910524001,
+      "briefDesc": 1910534001,
+      "gemAffixId": [
+        16211
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10010": {
+      "id": 10010,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514002,
+      "gemEffectDesc": 1910524002,
+      "briefDesc": 1910534002,
+      "gemAffixId": [
+        16212
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10011": {
+      "id": 10011,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514003,
+      "gemEffectDesc": 1910524003,
+      "briefDesc": 1910534003,
+      "gemAffixId": [
+        16213
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10012": {
+      "id": 10012,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514004,
+      "gemEffectDesc": 1910524004,
+      "briefDesc": 1910534004,
+      "gemAffixId": [
+        16214
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "10013": {
+      "id": 10013,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514005,
+      "gemEffectDesc": 1910524005,
+      "briefDesc": 1910534005,
+      "gemAffixId": [
+        16215
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "10014": {
+      "id": 10014,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514006,
+      "gemEffectDesc": 1910524006,
+      "briefDesc": 1910534006,
+      "gemAffixId": [
+        16216
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "10015": {
+      "id": 10015,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514007,
+      "gemEffectDesc": 1910524007,
+      "briefDesc": 1910534007,
+      "gemAffixId": [
+        16217
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "10016": {
+      "id": 10016,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514008,
+      "gemEffectDesc": 1910524008,
+      "briefDesc": 1910534008,
+      "gemAffixId": [
+        16218
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10017": {
+      "id": 10017,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514009,
+      "gemEffectDesc": 1910524009,
+      "briefDesc": 1910534009,
+      "gemAffixId": [
+        16219
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10018": {
+      "id": 10018,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514010,
+      "gemEffectDesc": 1910524010,
+      "briefDesc": 1910534010,
+      "gemAffixId": [
+        16220
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "10019": {
+      "id": 10019,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514011,
+      "gemEffectDesc": 1910524011,
+      "briefDesc": 1910534011,
+      "gemAffixId": [
+        16221
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_002.icon_gem_002"
+    },
+    "10020": {
+      "id": 10020,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514012,
+      "gemEffectDesc": 1910524012,
+      "briefDesc": 1910534012,
+      "gemAffixId": [
+        16222
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_005.icon_gem_005"
+    },
+    "10021": {
+      "id": 10021,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514013,
+      "gemEffectDesc": 1910524013,
+      "briefDesc": 1910534013,
+      "gemAffixId": [
+        16223
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "10022": {
+      "id": 10022,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514014,
+      "gemEffectDesc": 1910524014,
+      "briefDesc": 1910534014,
+      "gemAffixId": [
+        16224
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "10023": {
+      "id": 10023,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514015,
+      "gemEffectDesc": 1910524015,
+      "briefDesc": 1910534015,
+      "gemAffixId": [
+        16225
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_006.icon_gem_006"
+    },
+    "10024": {
+      "id": 10024,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514016,
+      "gemEffectDesc": 1910524016,
+      "briefDesc": 1910534016,
+      "gemAffixId": [
+        16226
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "10025": {
+      "id": 10025,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514017,
+      "gemEffectDesc": 1910524017,
+      "briefDesc": 1910534017,
+      "gemAffixId": [
+        16227
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10026": {
+      "id": 10026,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514018,
+      "gemEffectDesc": 1910524018,
+      "briefDesc": 1910534018,
+      "gemAffixId": [
+        16228
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10027": {
+      "id": 10027,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514019,
+      "gemEffectDesc": 1910524019,
+      "briefDesc": 1910534019,
+      "gemAffixId": [
+        16229
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10028": {
+      "id": 10028,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514020,
+      "gemEffectDesc": 1910524020,
+      "briefDesc": 1910534020,
+      "gemAffixId": [
+        16230
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10029": {
+      "id": 10029,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514021,
+      "gemEffectDesc": 1910524021,
+      "briefDesc": 1910534021,
+      "gemAffixId": [
+        16231
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10030": {
+      "id": 10030,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514022,
+      "gemEffectDesc": 1910524022,
+      "briefDesc": 1910534022,
+      "gemAffixId": [
+        16232
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10031": {
+      "id": 10031,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514023,
+      "gemEffectDesc": 1910524023,
+      "briefDesc": 1910534023,
+      "gemAffixId": [
+        16233
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10032": {
+      "id": 10032,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514024,
+      "gemEffectDesc": 1910524024,
+      "briefDesc": 1910534024,
+      "gemAffixId": [
+        16234
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008",
+      "lockType": 2,
+      "lockParam": 1132
+    },
+    "10033": {
+      "id": 10033,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514025,
+      "gemEffectDesc": 1910524025,
+      "briefDesc": 1910534025,
+      "gemAffixId": [
+        16235
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10034": {
+      "id": 10034,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514026,
+      "gemEffectDesc": 1910524026,
+      "briefDesc": 1910534026,
+      "gemAffixId": [
+        16236
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        211
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10035": {
+      "id": 10035,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514027,
+      "gemEffectDesc": 1910524027,
+      "briefDesc": 1910534027,
+      "gemAffixId": [
+        16237
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        212
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "10036": {
+      "id": 10036,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514028,
+      "gemEffectDesc": 1910524028,
+      "briefDesc": 1910534028,
+      "gemAffixId": [
+        16238
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        213
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "10037": {
+      "id": 10037,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514029,
+      "gemEffectDesc": 1910524029,
+      "briefDesc": 1910534029,
+      "gemAffixId": [
+        16239
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        211
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "10038": {
+      "id": 10038,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514030,
+      "gemEffectDesc": 1910524030,
+      "briefDesc": 1910534030,
+      "gemAffixId": [
+        16240
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        212
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "10039": {
+      "id": 10039,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514031,
+      "gemEffectDesc": 1910524031,
+      "briefDesc": 1910534031,
+      "gemAffixId": [
+        16241
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        213
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "10040": {
+      "id": 10040,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514032,
+      "gemEffectDesc": 1910524032,
+      "briefDesc": 1910534032,
+      "gemAffixId": [
+        16242
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        211
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10041": {
+      "id": 10041,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514033,
+      "gemEffectDesc": 1910524033,
+      "briefDesc": 1910534033,
+      "gemAffixId": [
+        16243
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        212
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10042": {
+      "id": 10042,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514034,
+      "gemEffectDesc": 1910524034,
+      "briefDesc": 1910534034,
+      "gemAffixId": [
+        16244
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        213
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "10043": {
+      "id": 10043,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514035,
+      "gemEffectDesc": 1910524035,
+      "briefDesc": 1910534035,
+      "gemAffixId": [
+        16245
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_009.icon_gem_009"
+    },
+    "10044": {
+      "id": 10044,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514036,
+      "gemEffectDesc": 1910524036,
+      "briefDesc": 1910534036,
+      "gemAffixId": [
+        16246
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "10045": {
+      "id": 10045,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514037,
+      "gemEffectDesc": 1910524037,
+      "briefDesc": 1910534037,
+      "gemAffixId": [
+        16247
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "10046": {
+      "id": 10046,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514038,
+      "gemEffectDesc": 1910524038,
+      "briefDesc": 1910534038,
+      "gemAffixId": [
+        16248
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_009.icon_gem_009"
+    },
+    "10047": {
+      "id": 10047,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514039,
+      "gemEffectDesc": 1910524039,
+      "briefDesc": 1910534039,
+      "gemAffixId": [
+        16249
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "10048": {
+      "id": 10048,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514040,
+      "gemEffectDesc": 1910524040,
+      "briefDesc": 1910534040,
+      "gemAffixId": [
+        16250
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "10049": {
+      "id": 10049,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514041,
+      "gemEffectDesc": 1910524041,
+      "briefDesc": 1910534041,
+      "gemAffixId": [
+        16251
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "10050": {
+      "id": 10050,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514042,
+      "gemEffectDesc": 1910524042,
+      "briefDesc": 1910534042,
+      "gemAffixId": [
+        16252
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "10051": {
+      "id": 10051,
+      "sortId": 1,
+      "modeType": 1,
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 3,
+      "gemName": 1910514043,
+      "gemEffectDesc": 1910524043,
+      "briefDesc": 1910534043,
+      "gemAffixId": [
+        16253
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_009.icon_gem_009"
+    },
+    "20001": {
+      "id": 20001,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10001
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514044,
+      "gemEffectDesc": 1910524044,
+      "briefDesc": 1910534044,
+      "gemAffixId": [
+        17203
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "20002": {
+      "id": 20002,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10002
+      ],
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514045,
+      "gemEffectDesc": 1910524045,
+      "briefDesc": 1910534045,
+      "gemAffixId": [
+        17204
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "20003": {
+      "id": 20003,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10003
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514046,
+      "gemEffectDesc": 1910524046,
+      "briefDesc": 1910534046,
+      "gemAffixId": [
+        17205
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "20004": {
+      "id": 20004,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10004
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514047,
+      "gemEffectDesc": 1910524047,
+      "briefDesc": 1910534047,
+      "gemAffixId": [
+        17206
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014",
+      "lockType": 2,
+      "lockParam": 1130
+    },
+    "20005": {
+      "id": 20005,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10005
+      ],
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514048,
+      "gemEffectDesc": 1910524048,
+      "briefDesc": 1910534048,
+      "gemAffixId": [
+        17207
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "20006": {
+      "id": 20006,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10006
+      ],
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514049,
+      "gemEffectDesc": 1910524049,
+      "briefDesc": 1910534049,
+      "gemAffixId": [
+        17208
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "20007": {
+      "id": 20007,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10007
+      ],
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514050,
+      "gemEffectDesc": 1910524050,
+      "briefDesc": 1910534050,
+      "gemAffixId": [
+        17209
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_013.icon_gem_013"
+    },
+    "20008": {
+      "id": 20008,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10008
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514051,
+      "gemEffectDesc": 1910524051,
+      "briefDesc": 1910534051,
+      "gemAffixId": [
+        17210
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        101,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_014.icon_gem_014"
+    },
+    "20009": {
+      "id": 20009,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10009
+      ],
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514052,
+      "gemEffectDesc": 1910524052,
+      "briefDesc": 1910534052,
+      "gemAffixId": [
+        17211
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20010": {
+      "id": 20010,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10010
+      ],
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514053,
+      "gemEffectDesc": 1910524053,
+      "briefDesc": 1910534053,
+      "gemAffixId": [
+        17212
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20011": {
+      "id": 20011,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10011
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514054,
+      "gemEffectDesc": 1910524054,
+      "briefDesc": 1910534054,
+      "gemAffixId": [
+        17213
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20012": {
+      "id": 20012,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10012
+      ],
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514055,
+      "gemEffectDesc": 1910524055,
+      "briefDesc": 1910534055,
+      "gemAffixId": [
+        17214
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "20013": {
+      "id": 20013,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10013
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514056,
+      "gemEffectDesc": 1910524056,
+      "briefDesc": 1910534056,
+      "gemAffixId": [
+        17215
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "20014": {
+      "id": 20014,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10014
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514057,
+      "gemEffectDesc": 1910524057,
+      "briefDesc": 1910534057,
+      "gemAffixId": [
+        17216
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "20015": {
+      "id": 20015,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10015
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514058,
+      "gemEffectDesc": 1910524058,
+      "briefDesc": 1910534058,
+      "gemAffixId": [
+        17217
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "20016": {
+      "id": 20016,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10016
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514059,
+      "gemEffectDesc": 1910524059,
+      "briefDesc": 1910534059,
+      "gemAffixId": [
+        17218
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20017": {
+      "id": 20017,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10017
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514060,
+      "gemEffectDesc": 1910524060,
+      "briefDesc": 1910534060,
+      "gemAffixId": [
+        17219
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        102,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20018": {
+      "id": 20018,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10018
+      ],
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514061,
+      "gemEffectDesc": 1910524061,
+      "briefDesc": 1910534061,
+      "gemAffixId": [
+        17220
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_004.icon_gem_004"
+    },
+    "20019": {
+      "id": 20019,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10019
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514062,
+      "gemEffectDesc": 1910524062,
+      "briefDesc": 1910534062,
+      "gemAffixId": [
+        17221
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_002.icon_gem_002"
+    },
+    "20020": {
+      "id": 20020,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10020
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514063,
+      "gemEffectDesc": 1910524063,
+      "briefDesc": 1910534063,
+      "gemAffixId": [
+        17222
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_005.icon_gem_005"
+    },
+    "20021": {
+      "id": 20021,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10021
+      ],
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514064,
+      "gemEffectDesc": 1910524064,
+      "briefDesc": 1910534064,
+      "gemAffixId": [
+        17223
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "20022": {
+      "id": 20022,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10022
+      ],
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514065,
+      "gemEffectDesc": 1910524065,
+      "briefDesc": 1910534065,
+      "gemAffixId": [
+        17224
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "20023": {
+      "id": 20023,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10023
+      ],
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514066,
+      "gemEffectDesc": 1910524066,
+      "briefDesc": 1910534066,
+      "gemAffixId": [
+        17225
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_006.icon_gem_006"
+    },
+    "20024": {
+      "id": 20024,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10024
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514067,
+      "gemEffectDesc": 1910524067,
+      "briefDesc": 1910534067,
+      "gemAffixId": [
+        17226
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        103,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "20025": {
+      "id": 20025,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10025
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514068,
+      "gemEffectDesc": 1910524068,
+      "briefDesc": 1910534068,
+      "gemAffixId": [
+        17227
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20026": {
+      "id": 20026,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10026
+      ],
+      "gemType": 3,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514069,
+      "gemEffectDesc": 1910524069,
+      "briefDesc": 1910534069,
+      "gemAffixId": [
+        17228
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20027": {
+      "id": 20027,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10027
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514070,
+      "gemEffectDesc": 1910524070,
+      "briefDesc": 1910534070,
+      "gemAffixId": [
+        17229
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20028": {
+      "id": 20028,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10028
+      ],
+      "gemType": 4,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514071,
+      "gemEffectDesc": 1910524071,
+      "briefDesc": 1910534071,
+      "gemAffixId": [
+        17230
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        111
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20029": {
+      "id": 20029,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10029
+      ],
+      "gemType": 6,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514072,
+      "gemEffectDesc": 1910524072,
+      "briefDesc": 1910534072,
+      "gemAffixId": [
+        17231
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20030": {
+      "id": 20030,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10030
+      ],
+      "gemType": 7,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514073,
+      "gemEffectDesc": 1910524073,
+      "briefDesc": 1910534073,
+      "gemAffixId": [
+        17232
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20031": {
+      "id": 20031,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10031
+      ],
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514074,
+      "gemEffectDesc": 1910524074,
+      "briefDesc": 1910534074,
+      "gemAffixId": [
+        17233
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20032": {
+      "id": 20032,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10032
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514075,
+      "gemEffectDesc": 1910524075,
+      "briefDesc": 1910534075,
+      "gemAffixId": [
+        17234
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        112
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008",
+      "lockType": 2,
+      "lockParam": 1132
+    },
+    "20033": {
+      "id": 20033,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10033
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514076,
+      "gemEffectDesc": 1910524076,
+      "briefDesc": 1910534076,
+      "gemAffixId": [
+        17235
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        104,
+        113
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20034": {
+      "id": 20034,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10034
+      ],
+      "gemType": 8,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514077,
+      "gemEffectDesc": 1910524077,
+      "briefDesc": 1910534077,
+      "gemAffixId": [
+        17236
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        211
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20035": {
+      "id": 20035,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10035
+      ],
+      "gemType": 5,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514078,
+      "gemEffectDesc": 1910524078,
+      "briefDesc": 1910534078,
+      "gemAffixId": [
+        17237
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        212
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_011.icon_gem_011"
+    },
+    "20036": {
+      "id": 20036,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10036
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514079,
+      "gemEffectDesc": 1910524079,
+      "briefDesc": 1910534079,
+      "gemAffixId": [
+        17238
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        213
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_012.icon_gem_012"
+    },
+    "20037": {
+      "id": 20037,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10037
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514080,
+      "gemEffectDesc": 1910524080,
+      "briefDesc": 1910534080,
+      "gemAffixId": [
+        17239
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        211
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_001.icon_gem_001"
+    },
+    "20038": {
+      "id": 20038,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10038
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514081,
+      "gemEffectDesc": 1910524081,
+      "briefDesc": 1910534081,
+      "gemAffixId": [
+        17240
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        212
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_003.icon_gem_003"
+    },
+    "20039": {
+      "id": 20039,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10039
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514082,
+      "gemEffectDesc": 1910524082,
+      "briefDesc": 1910534082,
+      "gemAffixId": [
+        17241
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        213
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_007.icon_gem_007"
+    },
+    "20040": {
+      "id": 20040,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10040
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514083,
+      "gemEffectDesc": 1910524083,
+      "briefDesc": 1910534083,
+      "gemAffixId": [
+        17242
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        211
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20041": {
+      "id": 20041,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10041
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514084,
+      "gemEffectDesc": 1910524084,
+      "briefDesc": 1910534084,
+      "gemAffixId": [
+        17243
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        212
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20042": {
+      "id": 20042,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10042
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514085,
+      "gemEffectDesc": 1910524085,
+      "briefDesc": 1910534085,
+      "gemAffixId": [
+        17244
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        213
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_008.icon_gem_008"
+    },
+    "20043": {
+      "id": 20043,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10043
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514086,
+      "gemEffectDesc": 1910524086,
+      "briefDesc": 1910534086,
+      "gemAffixId": [
+        17245
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_009.icon_gem_009"
+    },
+    "20044": {
+      "id": 20044,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10044
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514087,
+      "gemEffectDesc": 1910524087,
+      "briefDesc": 1910534087,
+      "gemAffixId": [
+        17246
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "20045": {
+      "id": 20045,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10045
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514088,
+      "gemEffectDesc": 1910524088,
+      "briefDesc": 1910534088,
+      "gemAffixId": [
+        17247
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "20046": {
+      "id": 20046,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10046
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514089,
+      "gemEffectDesc": 1910524089,
+      "briefDesc": 1910534089,
+      "gemAffixId": [
+        17248
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_009.icon_gem_009"
+    },
+    "20047": {
+      "id": 20047,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10047
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514090,
+      "gemEffectDesc": 1910524090,
+      "briefDesc": 1910534090,
+      "gemAffixId": [
+        17249
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "20048": {
+      "id": 20048,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10048
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514091,
+      "gemEffectDesc": 1910524091,
+      "briefDesc": 1910534091,
+      "gemAffixId": [
+        17250
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "20049": {
+      "id": 20049,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10049
+      ],
+      "gemType": 2,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514092,
+      "gemEffectDesc": 1910524092,
+      "briefDesc": 1910534092,
+      "gemAffixId": [
+        17251
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "20050": {
+      "id": 20050,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10050
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514093,
+      "gemEffectDesc": 1910524093,
+      "briefDesc": 1910534093,
+      "gemAffixId": [
+        17252
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        221
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_010.icon_gem_010"
+    },
+    "20051": {
+      "id": 20051,
+      "sortId": 2,
+      "modeType": 2,
+      "gemSource": [
+        10051
+      ],
+      "gemType": 1,
+      "gemLevelDefault": 1,
+      "gemLevelMax": 1,
+      "gemName": 1910514094,
+      "gemEffectDesc": 1910524094,
+      "briefDesc": 1910534094,
+      "gemAffixId": [
+        17253
+      ],
+      "cost": [
+        0
+      ],
+      "gemTag": [
+        2,
+        222
+      ],
+      "gemIcon": "/Game/UI/Common/Atlas/Icon/Gem/icon_gem_009.icon_gem_009"
+    }
+  }
+}

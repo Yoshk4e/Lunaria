@@ -1,0 +1,292 @@
+{
+  "P_WPCreatureLevelTable": {
+    "1": {
+      "id": 1,
+      "silverCreatureId": 81001,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "2": {
+      "id": 2,
+      "silverCreatureId": 81002,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "3": {
+      "id": 3,
+      "silverCreatureId": 81003,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "4": {
+      "id": 4,
+      "silverCreatureId": 82002,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "5": {
+      "id": 5,
+      "silverCreatureId": 82003,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "6": {
+      "id": 6,
+      "silverCreatureId": 83001,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "7": {
+      "id": 7,
+      "silverCreatureId": 83002,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "8": {
+      "id": 8,
+      "silverCreatureId": 83003,
+      "wantedPosterEntryId": 10101,
+      "level": 20
+    },
+    "9": {
+      "id": 9,
+      "silverCreatureId": 81001,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "10": {
+      "id": 10,
+      "silverCreatureId": 81002,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "11": {
+      "id": 11,
+      "silverCreatureId": 81003,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "12": {
+      "id": 12,
+      "silverCreatureId": 82002,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "13": {
+      "id": 13,
+      "silverCreatureId": 82003,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "14": {
+      "id": 14,
+      "silverCreatureId": 83001,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "15": {
+      "id": 15,
+      "silverCreatureId": 83002,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "16": {
+      "id": 16,
+      "silverCreatureId": 83003,
+      "wantedPosterEntryId": 10102,
+      "level": 20
+    },
+    "17": {
+      "id": 17,
+      "silverCreatureId": 81001,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "18": {
+      "id": 18,
+      "silverCreatureId": 81002,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "19": {
+      "id": 19,
+      "silverCreatureId": 81003,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "20": {
+      "id": 20,
+      "silverCreatureId": 82002,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "21": {
+      "id": 21,
+      "silverCreatureId": 82003,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "22": {
+      "id": 22,
+      "silverCreatureId": 83001,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "23": {
+      "id": 23,
+      "silverCreatureId": 83002,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "24": {
+      "id": 24,
+      "silverCreatureId": 83003,
+      "wantedPosterEntryId": 10103,
+      "level": 30
+    },
+    "25": {
+      "id": 25,
+      "silverCreatureId": 81001,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "26": {
+      "id": 26,
+      "silverCreatureId": 81002,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "27": {
+      "id": 27,
+      "silverCreatureId": 81003,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "28": {
+      "id": 28,
+      "silverCreatureId": 82002,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "29": {
+      "id": 29,
+      "silverCreatureId": 82003,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "30": {
+      "id": 30,
+      "silverCreatureId": 83001,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "31": {
+      "id": 31,
+      "silverCreatureId": 83002,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "32": {
+      "id": 32,
+      "silverCreatureId": 83003,
+      "wantedPosterEntryId": 10104,
+      "level": 40
+    },
+    "33": {
+      "id": 33,
+      "silverCreatureId": 81001,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "34": {
+      "id": 34,
+      "silverCreatureId": 81002,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "35": {
+      "id": 35,
+      "silverCreatureId": 81003,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "36": {
+      "id": 36,
+      "silverCreatureId": 82002,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "37": {
+      "id": 37,
+      "silverCreatureId": 82003,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "38": {
+      "id": 38,
+      "silverCreatureId": 83001,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "39": {
+      "id": 39,
+      "silverCreatureId": 83002,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "40": {
+      "id": 40,
+      "silverCreatureId": 83003,
+      "wantedPosterEntryId": 10105,
+      "level": 50
+    },
+    "41": {
+      "id": 41,
+      "silverCreatureId": 81001,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "42": {
+      "id": 42,
+      "silverCreatureId": 81002,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "43": {
+      "id": 43,
+      "silverCreatureId": 81003,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "44": {
+      "id": 44,
+      "silverCreatureId": 82002,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "45": {
+      "id": 45,
+      "silverCreatureId": 82003,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "46": {
+      "id": 46,
+      "silverCreatureId": 83001,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "47": {
+      "id": 47,
+      "silverCreatureId": 83002,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    },
+    "48": {
+      "id": 48,
+      "silverCreatureId": 83003,
+      "wantedPosterEntryId": 10106,
+      "level": 60
+    }
+  }
+}

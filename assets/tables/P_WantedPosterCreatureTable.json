@@ -5,28 +5,28 @@
       "silverCreatureId": 81001,
       "quality": 1,
       "price": 0,
-      "levelUpID": 8100102
+      "levelUpId": 8100102
     },
     "8100102": {
       "id": 8100102,
       "silverCreatureId": 81001,
       "quality": 2,
       "price": 0,
-      "levelUpID": 8100103
+      "levelUpId": 8100103
     },
     "8100103": {
       "id": 8100103,
       "silverCreatureId": 81001,
       "quality": 3,
       "price": 0,
-      "levelUpID": 8100104
+      "levelUpId": 8100104
     },
     "8100104": {
       "id": 8100104,
       "silverCreatureId": 81001,
       "quality": 4,
       "price": 0,
-      "levelUpID": 8100105
+      "levelUpId": 8100105
     },
     "8100105": {
       "id": 8100105,
@@ -39,28 +39,28 @@
       "silverCreatureId": 81002,
       "quality": 1,
       "price": 0,
-      "levelUpID": 8100202
+      "levelUpId": 8100202
     },
     "8100202": {
       "id": 8100202,
       "silverCreatureId": 81002,
       "quality": 2,
       "price": 0,
-      "levelUpID": 8100203
+      "levelUpId": 8100203
     },
     "8100203": {
       "id": 8100203,
       "silverCreatureId": 81002,
       "quality": 3,
       "price": 0,
-      "levelUpID": 8100204
+      "levelUpId": 8100204
     },
     "8100204": {
       "id": 8100204,
       "silverCreatureId": 81002,
       "quality": 4,
       "price": 0,
-      "levelUpID": 8100205
+      "levelUpId": 8100205
     },
     "8100205": {
       "id": 8100205,
@@ -73,28 +73,28 @@
       "silverCreatureId": 81003,
       "quality": 1,
       "price": 0,
-      "levelUpID": 8100302
+      "levelUpId": 8100302
     },
     "8100302": {
       "id": 8100302,
       "silverCreatureId": 81003,
       "quality": 2,
       "price": 0,
-      "levelUpID": 8100303
+      "levelUpId": 8100303
     },
     "8100303": {
       "id": 8100303,
       "silverCreatureId": 81003,
       "quality": 3,
       "price": 0,
-      "levelUpID": 8100304
+      "levelUpId": 8100304
     },
     "8100304": {
       "id": 8100304,
       "silverCreatureId": 81003,
       "quality": 4,
       "price": 0,
-      "levelUpID": 8100305
+      "levelUpId": 8100305
     },
     "8100305": {
       "id": 8100305,
@@ -107,47 +107,47 @@
       "silverCreatureId": 82002,
       "quality": 1,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200202
+      "levelUpId": 8200202
     },
     "8200202": {
       "id": 8200202,
       "silverCreatureId": 82002,
       "quality": 2,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200203
+      "levelUpId": 8200203
     },
     "8200203": {
       "id": 8200203,
       "silverCreatureId": 82002,
       "quality": 3,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200204
+      "levelUpId": 8200204
     },
     "8200204": {
       "id": 8200204,
       "silverCreatureId": 82002,
       "quality": 4,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200205
+      "levelUpId": 8200205
     },
     "8200205": {
       "id": 8200205,
       "silverCreatureId": 82002,
       "quality": 5,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ]
     },
@@ -156,47 +156,47 @@
       "silverCreatureId": 82003,
       "quality": 1,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200302
+      "levelUpId": 8200302
     },
     "8200302": {
       "id": 8200302,
       "silverCreatureId": 82003,
       "quality": 2,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200303
+      "levelUpId": 8200303
     },
     "8200303": {
       "id": 8200303,
       "silverCreatureId": 82003,
       "quality": 3,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200304
+      "levelUpId": 8200304
     },
     "8200304": {
       "id": 8200304,
       "silverCreatureId": 82003,
       "quality": 4,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ],
-      "levelUpID": 8200305
+      "levelUpId": 8200305
     },
     "8200305": {
       "id": 8200305,
       "silverCreatureId": 82003,
       "quality": 5,
       "price": 0,
-      "affixIDList": [
+      "affixIdList": [
         10995
       ]
     },
@@ -205,28 +205,28 @@
       "silverCreatureId": 83001,
       "quality": 1,
       "price": 0,
-      "levelUpID": 8300102
+      "levelUpId": 8300102
     },
     "8300102": {
       "id": 8300102,
       "silverCreatureId": 83001,
       "quality": 2,
       "price": 0,
-      "levelUpID": 8300103
+      "levelUpId": 8300103
     },
     "8300103": {
       "id": 8300103,
       "silverCreatureId": 83001,
       "quality": 3,
       "price": 0,
-      "levelUpID": 8300104
+      "levelUpId": 8300104
     },
     "8300104": {
       "id": 8300104,
       "silverCreatureId": 83001,
       "quality": 4,
       "price": 0,
-      "levelUpID": 8300105
+      "levelUpId": 8300105
     },
     "8300105": {
       "id": 8300105,
@@ -239,28 +239,28 @@
       "silverCreatureId": 83002,
       "quality": 1,
       "price": 0,
-      "levelUpID": 8300202
+      "levelUpId": 8300202
     },
     "8300202": {
       "id": 8300202,
       "silverCreatureId": 83002,
       "quality": 2,
       "price": 0,
-      "levelUpID": 8300203
+      "levelUpId": 8300203
     },
     "8300203": {
       "id": 8300203,
       "silverCreatureId": 83002,
       "quality": 3,
       "price": 0,
-      "levelUpID": 8300204
+      "levelUpId": 8300204
     },
     "8300204": {
       "id": 8300204,
       "silverCreatureId": 83002,
       "quality": 4,
       "price": 0,
-      "levelUpID": 8300205
+      "levelUpId": 8300205
     },
     "8300205": {
       "id": 8300205,
@@ -273,33 +273,177 @@
       "silverCreatureId": 83003,
       "quality": 1,
       "price": 0,
-      "levelUpID": 8300302
+      "levelUpId": 8300302
     },
     "8300302": {
       "id": 8300302,
       "silverCreatureId": 83003,
       "quality": 2,
       "price": 0,
-      "levelUpID": 8300303
+      "levelUpId": 8300303
     },
     "8300303": {
       "id": 8300303,
       "silverCreatureId": 83003,
       "quality": 3,
       "price": 0,
-      "levelUpID": 8300304
+      "levelUpId": 8300304
     },
     "8300304": {
       "id": 8300304,
       "silverCreatureId": 83003,
       "quality": 4,
       "price": 0,
-      "levelUpID": 8300305
+      "levelUpId": 8300305
     },
     "8300305": {
       "id": 8300305,
       "silverCreatureId": 83003,
       "quality": 5,
+      "price": 0
+    },
+    "8100111": {
+      "id": 8100111,
+      "silverCreatureId": 81001,
+      "quality": 1,
+      "price": 0
+    },
+    "8100112": {
+      "id": 8100112,
+      "silverCreatureId": 81001,
+      "quality": 1,
+      "price": 0
+    },
+    "8100113": {
+      "id": 8100113,
+      "silverCreatureId": 81001,
+      "quality": 1,
+      "price": 0
+    },
+    "8100211": {
+      "id": 8100211,
+      "silverCreatureId": 81002,
+      "quality": 1,
+      "price": 0
+    },
+    "8100212": {
+      "id": 8100212,
+      "silverCreatureId": 81002,
+      "quality": 1,
+      "price": 0
+    },
+    "8100213": {
+      "id": 8100213,
+      "silverCreatureId": 81002,
+      "quality": 1,
+      "price": 0
+    },
+    "8100311": {
+      "id": 8100311,
+      "silverCreatureId": 81003,
+      "quality": 1,
+      "price": 0
+    },
+    "8100312": {
+      "id": 8100312,
+      "silverCreatureId": 81003,
+      "quality": 1,
+      "price": 0
+    },
+    "8100313": {
+      "id": 8100313,
+      "silverCreatureId": 81003,
+      "quality": 1,
+      "price": 0
+    },
+    "8200211": {
+      "id": 8200211,
+      "silverCreatureId": 82002,
+      "quality": 1,
+      "price": 0
+    },
+    "8200212": {
+      "id": 8200212,
+      "silverCreatureId": 82002,
+      "quality": 1,
+      "price": 0
+    },
+    "8200213": {
+      "id": 8200213,
+      "silverCreatureId": 82002,
+      "quality": 1,
+      "price": 0
+    },
+    "8200311": {
+      "id": 8200311,
+      "silverCreatureId": 82003,
+      "quality": 1,
+      "price": 0
+    },
+    "8200312": {
+      "id": 8200312,
+      "silverCreatureId": 82003,
+      "quality": 1,
+      "price": 0
+    },
+    "8200313": {
+      "id": 8200313,
+      "silverCreatureId": 82003,
+      "quality": 1,
+      "price": 0
+    },
+    "8300111": {
+      "id": 8300111,
+      "silverCreatureId": 83001,
+      "quality": 1,
+      "price": 0
+    },
+    "8300112": {
+      "id": 8300112,
+      "silverCreatureId": 83001,
+      "quality": 1,
+      "price": 0
+    },
+    "8300113": {
+      "id": 8300113,
+      "silverCreatureId": 83001,
+      "quality": 1,
+      "price": 0
+    },
+    "8300211": {
+      "id": 8300211,
+      "silverCreatureId": 83002,
+      "quality": 1,
+      "price": 0
+    },
+    "8300212": {
+      "id": 8300212,
+      "silverCreatureId": 83002,
+      "quality": 1,
+      "price": 0
+    },
+    "8300213": {
+      "id": 8300213,
+      "silverCreatureId": 83002,
+      "quality": 1,
+      "price": 0
+    },
+    "8300311": {
+      "id": 8300311,
+      "silverCreatureId": 83003,
+      "quality": 1,
+      "price": 0
+    },
+    "8300312": {
+      "id": 8300312,
+      "silverCreatureId": 83003,
+      "quality": 1,
+      "price": 0
+    },
+    "8300313": {
+      "id": 8300313,
+      "silverCreatureId": 83003,
+      "quality": 1,
       "price": 0
     }
   }
