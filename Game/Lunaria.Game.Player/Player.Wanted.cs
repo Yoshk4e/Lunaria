@@ -10,7 +10,7 @@ public sealed partial class Player
     public int EnterWanted(uint entryId, IReadOnlyList<uint>? characterIds = null)
     {
         using var operationTime = BeginOperation();
-        if (Dungeons.Current is not null || Battles.Current is not null)
+        if (Dungeons.Current is not null || InAbyss || Battles.Current is not null)
         {
             Log.Flag("wanted {EntryId} entry refused, a dungeon or battle is active", entryId);
             return (int)EnmTextCode.EnmTextWrongParam;
@@ -19,6 +19,7 @@ public sealed partial class Player
         // Continue on the Case Simulation screen sends the same request for the run left in progress
         // (SCWantedOutsideData current_id): resume it instead of starting over.
         var resume = Wanted.CaptureRun()?.EntryId == entryId;
+        var resourcesBefore = Wanted.ToResource();
         var code = resume ? 0 : Wanted.CheckEnter(entryId);
 
         if (code != 0)
@@ -52,12 +53,17 @@ public sealed partial class Player
             Log.Flag("wanted run on entry {EntryId} resumed at step {Step}", entryId, Wanted.CurrentStep);
         else
         {
-            Wanted.Enter(entryId);
-            _wantedTasksStep = 0;
-            Tasks.ResetNamespace(TaskAssets.Wanted);
+            var selection = Selection(EnmTmpTeamType.Wanted, entryId, 0)!;
+            Wanted.Enter(entryId, selection.Members.OrderBy(member => member.Slot).Select(member => member.CharacterId).ToArray());
+            _temporarySelections[(EnmTmpTeamType.Wanted, entryId, 0)] = selection with {
+                Members = selection.Members.Select(member => member with { Gems = [] }).ToArray()
+            };
+            Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
         }
         Wanted.Suspend(false);
         ReconcileTemporaryTeam();
+        if (!resume) Gameplay.Publish(new WantedResourcesChanged(resourcesBefore));
+        NotifyWantedCurrency(Wanted.CurrencyId);
         return 0;
     }
 
@@ -78,20 +84,22 @@ public sealed partial class Player
         }
         var code = Wanted.Leave();
         Log.Event("wanted leave returned {Result}", code);
-        if (code == 0) { Tasks.ResetNamespace(TaskAssets.Wanted); ReconcileTemporaryTeam(); }
+        if (code == 0) { Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds); ReconcileTemporaryTeam(); }
         return code;
     }
 
-    public (int Result, bool Finished, SCWantedStepNtf? Notification) ChooseWantedAward(uint stepAwardId, uint award, ulong replacedBionicsId)
+    public (int Result, bool Finished, SCWantedStepNtf? Notification) ChooseWantedAward(uint wantedId, uint stepAwardId, ulong stepAwardUid, uint award, ulong replacedBionicsId)
     {
         using var operationTime = BeginOperation();
         var before = Wanted.ToResource();
+        var beforeNpcs = Wanted.Npcs();
         var type = Wanted.CaptureRun()?.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId)?.Type;
-        var result = Wanted.ChooseAward(stepAwardId, award, replacedBionicsId);
+        var result = Wanted.ChooseAward(wantedId, stepAwardId, stepAwardUid, award, replacedBionicsId);
         if (result.Result == 0)
         {
             RecycleRemovedWantedCreatures(before);
             Gameplay.Publish(new WantedResourcesChanged(before, (EWantedAwardType?)type));
+            NotifyWantedNpcs(beforeNpcs);
         }
         return result;
     }
@@ -114,8 +122,7 @@ public sealed partial class Player
         var owned = Wanted.ToResource().Bionics.Select(b => (b.UniqId, b.BionicsId)).ToHashSet();
         var price = before.Bionics.Where(b => !owned.Contains((b.UniqId, b.BionicsId)))
             .Sum(b => (long)(assets.Wanted.Creature(b.BionicsId)?.Price ?? 0));
-        if (price == 0 || assets.Items.CurrencyItemFor((int)MoneyType.ThoughtSand) is not { } currency) return;
-        GrantRewards([new ItemGrant(currency, checked((uint)price))], EnmItemReason.EnmItemChangeNormal);
+        if (price > 0) Wanted.CreditCoins(checked((uint)price));
     }
 
     public (int Result, bool Completed, SCWantedStepNtf? Step, RewardDelivery Delivery) ResolveWantedAdventure(
@@ -126,70 +133,74 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var before = Wanted.ToResource();
+        var beforeNpcs = Wanted.Npcs();
         var (code, completed, step, grants) = Wanted.OnAdventureResolved(adventureId, contentId, dialogId, optionResult: 0);
         if (completed) Gameplay.Publish(new WantedResourcesChanged(before));
+        if (completed) NotifyWantedNpcs(beforeNpcs);
         var delivery = completed ? GrantRewards(grants, EnmItemReason.EnmItemChangeWantedAdventure) : RewardDelivery.Empty;
         return (code, completed, step, delivery);
+    }
+
+    public (int Result, SCWantedStepNtf? Step, RewardDelivery Delivery) InteractWantedNpc(uint npcId)
+    {
+        using var operationTime = BeginOperation();
+        var before = Wanted.ToResource();
+        var beforeNpcs = Wanted.Npcs();
+        var result = Wanted.InteractNpc(npcId);
+        if (result.Result != 0) return (result.Result, null, RewardDelivery.Empty);
+        Gameplay.Publish(new WantedResourcesChanged(before));
+        NotifyWantedNpcs(beforeNpcs);
+        return (0, result.Step, GrantRewards(result.Grants, EnmItemReason.EnmItemChangeNormal));
+    }
+
+    private void NotifyWantedNpcs(IReadOnlyList<CmdNpcData> before)
+    {
+        var current = Wanted.Npcs();
+        var removed = before.Select(npc => npc.Id).Except(current.Select(npc => npc.Id)).ToArray();
+        var added = current.Where(npc => !before.Any(previous => previous.Equals(npc))).ToArray();
+        if (removed.Length > 0 || added.Length > 0)
+            _changes.Add(new SCWantedNpcNtf { AddIds = { added }, RemoveIds = { removed } });
     }
 
     public (int Result, CmdWantedGoods? Goods) BuyWantedShopGood(uint shopId, uint goodsId, uint buyCount)
     {
         using var operationTime = BeginOperation();
-        var (code, sandCost) = Wanted.CheckShopBuy(shopId, goodsId, buyCount);
-
-        if (code != 0)
-            return (code, null);
-
-        var goods = new CmdWantedGoods { GoodsId = goodsId };
+        if (Battles.Current is not null) return ((int)EnmTextCode.EnmTextWrongParam, null);
         var before = Wanted.ToResource();
+        var result = Wanted.BuyShopGood(shopId, goodsId, buyCount);
+        if (result.Result == 0) Gameplay.Publish(new WantedResourcesChanged(before));
+        return result;
+    }
 
-        var paid = Purchase(
-            [],
-            [((int)MoneyType.ThoughtSand, sandCost)],
-            () => {
-                var (row, _, _, _) = Wanted.CommitShopBuy(shopId, goodsId, buyCount);
-                goods = row;
-                return 0;
-            });
-
-        if (paid == 0) Gameplay.Publish(new WantedResourcesChanged(before));
-        return paid != 0 ? (paid, null) : (0, goods);
+    public CmdWantedOneShop? QueryWantedShop(uint shopId)
+    {
+        using var operation = BeginOperation();
+        return Battles.Current is null ? Wanted.ToShop(shopId) : null;
     }
 
     public int BuyWantedRevive(IReadOnlyList<ulong> characterIds)
     {
         using var operationTime = BeginOperation();
-        if (Wanted.NextReviveCost() is not { } cost)
-            return (int)EnmTextCode.EnmTextWantedReviveAllFailed;
-
         var team = CurrentTeamMembers();
         var fallen = characterIds.Where(id => team.Contains(id) && Characters.Owns(id) && Characters.Hp(id) == 0).Distinct().ToList();
 
         if (fallen.Count == 0)
             return (int)EnmTextCode.EnmTextWantedReviveNotExists;
+        if (fallen.Count != characterIds.Count) return (int)EnmTextCode.EnmTextWrongParam;
 
-        var code = Purchase(
-            [],
-            [((int)MoneyType.ThoughtSand, cost)],
-            () => {
-                var settled = Wanted.CommitRevive();
-
-                if (settled != 0)
-                    return settled;
-
-                // ReviveMaxHp is in basis points. Permanent liquid is fully restored.
-                foreach (var instId in fallen)
-                {
-                    Characters.SetHp(instId, (int)Math.Min(int.MaxValue, (long)Characters.MaxHp(instId) * assets.Wanted.ReviveMaxHp / 10_000));
-                    Characters.SetPermanentLiquid(instId, Characters.PermanentLiquidMax(instId));
-                }
-
-                return 0;
-            });
-
+        if (Battles.Current is not null) return (int)EnmTextCode.EnmTextWrongParam;
+        var before = Wanted.ToResource();
+        var code = Wanted.ReviveCharacters((uint)fallen.Count);
         if (code == 0)
+        {
+            foreach (var instId in fallen)
+            {
+                Characters.SetHp(instId, (int)Math.Min(int.MaxValue, (long)Characters.MaxHp(instId) * assets.Wanted.ReviveMaxHp / 10_000));
+                Characters.SetPermanentLiquid(instId, Characters.PermanentLiquidMax(instId));
+            }
             Gameplay.Publish(new VitalsChanged(fallen));
-
+            Gameplay.Publish(new WantedResourcesChanged(before));
+        }
         return code;
     }
 
@@ -219,12 +230,15 @@ public sealed partial class Player
             Log.Flag("wanted over refused, battle still active");
             return ((int)EnmTextCode.EnmTextWrongParam, null, null);
         }
+        var currencyId = Wanted.CurrencyId;
         var (code, settlement, grants) = Wanted.Over();
 
         if (code != 0)
             return (code, null, null);
 
-        Tasks.ResetNamespace(TaskAssets.Wanted);
+        NotifyWantedCurrency(currencyId);
+
+        Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
 
         ReconcileTemporaryTeam();
 
@@ -235,32 +249,45 @@ public sealed partial class Player
 
         if (assets.BattlePasses.Exists(settlement.BattlePassId))
         {
-            var (changed, pass) = BattlePasses.AddExp(settlement.BattlePassId, settlement.BattlePassAddScore);
-            settlement.BattlePassTotalScore = pass.Exp;
-            if (changed) Gameplay.Publish(new BattlePassChanged(settlement.BattlePassId));
+            settlement.BattlePassTotalScore = BattlePasses.TotalExperience(settlement.BattlePassId);
         }
 
         return (0, settlement, delivery);
     }
 
-    public (int Result, RewardDelivery Delivery, uint SpentStamina) WantedStaminaExchange()
+    public (int Result, RewardDelivery Delivery, uint SpentStamina, IReadOnlyList<AwardShowRoundInfo> Rounds) WantedStaminaExchange(uint wantedId, uint times)
     {
         using var operationTime = BeginOperation();
         if (!Wanted.IsRunning || assets.Wanted.Entry(Wanted.CurrentEntryId) is not { } entry)
-            return ((int)EnmTextCode.EnmTextWantedNotInWanted, RewardDelivery.Empty, 0);
+            return ((int)EnmTextCode.EnmTextWantedNotInWanted, RewardDelivery.Empty, 0, []);
+        if (wantedId != Wanted.CurrentEntryId || times == 0)
+            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
         if (!Wanted.CanRedeem)
-            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0);
+            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
+
+        // Native choice previews have zero quantities and no recovered weighted payout rows.
+        if (entry.ChooseDropId != 0)
+            return ((int)EnmTextCode.EnmTextDataNotLoad, RewardDelivery.Empty, 0, []);
 
         var spent = assets.Wanted.Poster(entry.WantedPosterId)?.OptionalAwardCost ?? 0;
-        if (spent == 0 || spent > int.MaxValue || !assets.DropTable.Exists(entry.OptionalAward))
-            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0);
+        var totalCost = (ulong)spent * times;
+        if (spent == 0 || totalCost > int.MaxValue || !assets.DropTable.Exists(entry.OptionalAward))
+            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
 
-        var code = Progress.SpendStamina((int)spent, UtcNow);
-        if (code != 0) return (code, RewardDelivery.Empty, 0);
+        var code = Progress.SpendStamina((int)totalCost, UtcNow);
+        if (code != 0) return (code, RewardDelivery.Empty, 0, []);
 
-        var grants = assets.DropTable.Roll(entry.OptionalAward, RandomSources.Loot);
+        var deliveries = new List<RewardDelivery>();
+        var rounds = new List<AwardShowRoundInfo>();
+        for (uint round = 0; round < times; round++)
+        {
+            var grants = assets.DropTable.Roll(entry.OptionalAward, RandomSources.Loot);
+            var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeWantedExchange);
+            deliveries.Add(delivery);
+            rounds.Add(new AwardShowRoundInfo { Items = { delivery.Presentation.OfType<SCAwardShowNtf>().SelectMany(message => message.Items) } });
+        }
         Wanted.MarkRedeemed();
-        Gameplay.Publish(new StaminaSpent(spent));
-        return (0, GrantRewards(grants, EnmItemReason.EnmItemChangeWantedExchange), spent);
+        Gameplay.Publish(new StaminaSpent((uint)totalCost));
+        return (0, RewardDelivery.Combine(deliveries), (uint)totalCost, rounds);
     }
 }

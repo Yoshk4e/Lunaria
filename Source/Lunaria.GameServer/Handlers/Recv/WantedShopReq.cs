@@ -9,9 +9,9 @@ public sealed class HandleWantedShopReq
     [GameHandler(EClientServerCmds.CsWantedShopReq)]
     public Task<SCWantedShopRes> OnPacket(NetContext ctx, CSWantedShopReq req)
     {
+        var shop = ctx.Player.QueryWantedShop(req.ShopId);
         return Task.FromResult(new SCWantedShopRes {
-            Result = 0,
-            Shop = ctx.Player.Wanted.ToShop(req.ShopId)
+            Result = shop is null ? (int)EnmTextCode.EnmTextWantedShopGoodsNotExists : 0, Shop = shop
         });
     }
 }

@@ -1,0 +1,2316 @@
+{
+  "P_WPShop": {
+    "101": {
+      "id": 101,
+      "shopType": 4,
+      "group": 11,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "102": {
+      "id": 102,
+      "shopType": 4,
+      "group": 11,
+      "resourceId": 10008,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "103": {
+      "id": 103,
+      "shopType": 4,
+      "group": 11,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "104": {
+      "id": 104,
+      "shopType": 1,
+      "group": 12,
+      "resourceId": 13102,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "105": {
+      "id": 105,
+      "shopType": 1,
+      "group": 12,
+      "resourceId": 10101,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "1001": {
+      "id": 1001,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10001,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1002": {
+      "id": 1002,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10002,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1003": {
+      "id": 1003,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1004": {
+      "id": 1004,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10005,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1005": {
+      "id": 1005,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1006": {
+      "id": 1006,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10008,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1007": {
+      "id": 1007,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10009,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1008": {
+      "id": 1008,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10010,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1009": {
+      "id": 1009,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10012,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1010": {
+      "id": 1010,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10013,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1011": {
+      "id": 1011,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10015,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1012": {
+      "id": 1012,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10016,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1013": {
+      "id": 1013,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10017,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1014": {
+      "id": 1014,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10018,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1015": {
+      "id": 1015,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10019,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1016": {
+      "id": 1016,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10021,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1017": {
+      "id": 1017,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10022,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1018": {
+      "id": 1018,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10024,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1019": {
+      "id": 1019,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10025,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1020": {
+      "id": 1020,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10026,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1021": {
+      "id": 1021,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10027,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1022": {
+      "id": 1022,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10029,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1023": {
+      "id": 1023,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10030,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1024": {
+      "id": 1024,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10031,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1025": {
+      "id": 1025,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10032,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1026": {
+      "id": 1026,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10033,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1027": {
+      "id": 1027,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10034,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1028": {
+      "id": 1028,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10035,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1029": {
+      "id": 1029,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10037,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1030": {
+      "id": 1030,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10038,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1031": {
+      "id": 1031,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10040,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1032": {
+      "id": 1032,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10041,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1033": {
+      "id": 1033,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10043,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1034": {
+      "id": 1034,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10044,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1035": {
+      "id": 1035,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10046,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1036": {
+      "id": 1036,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10047,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1037": {
+      "id": 1037,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1038": {
+      "id": 1038,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10050,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1039": {
+      "id": 1039,
+      "shopType": 4,
+      "group": 101,
+      "resourceId": 10051,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1101": {
+      "id": 1101,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10001,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1102": {
+      "id": 1102,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10002,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1103": {
+      "id": 1103,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1104": {
+      "id": 1104,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10008,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1105": {
+      "id": 1105,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10009,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1106": {
+      "id": 1106,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10010,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1107": {
+      "id": 1107,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10016,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1108": {
+      "id": 1108,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10017,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1109": {
+      "id": 1109,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10034,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1110": {
+      "id": 1110,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10043,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1111": {
+      "id": 1111,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10044,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1112": {
+      "id": 1112,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10046,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1113": {
+      "id": 1113,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10047,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1114": {
+      "id": 1114,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1115": {
+      "id": 1115,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10050,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1116": {
+      "id": 1116,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10051,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1117": {
+      "id": 1117,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10005,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1118": {
+      "id": 1118,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1119": {
+      "id": 1119,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10012,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1120": {
+      "id": 1120,
+      "shopType": 4,
+      "group": 102,
+      "resourceId": 10032,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1201": {
+      "id": 1201,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10001,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1202": {
+      "id": 1202,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10002,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1203": {
+      "id": 1203,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1204": {
+      "id": 1204,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10008,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1205": {
+      "id": 1205,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10009,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1206": {
+      "id": 1206,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10010,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1207": {
+      "id": 1207,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10016,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1208": {
+      "id": 1208,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10017,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1209": {
+      "id": 1209,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10034,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1210": {
+      "id": 1210,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10043,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1211": {
+      "id": 1211,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10044,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1212": {
+      "id": 1212,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10046,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1213": {
+      "id": 1213,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10047,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1214": {
+      "id": 1214,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1215": {
+      "id": 1215,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10050,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1216": {
+      "id": 1216,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10051,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1217": {
+      "id": 1217,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10005,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1218": {
+      "id": 1218,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1219": {
+      "id": 1219,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10012,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1220": {
+      "id": 1220,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10032,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1221": {
+      "id": 1221,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10018,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1222": {
+      "id": 1222,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10019,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1223": {
+      "id": 1223,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10021,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1224": {
+      "id": 1224,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10022,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1225": {
+      "id": 1225,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10024,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1226": {
+      "id": 1226,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10037,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1227": {
+      "id": 1227,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10038,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1228": {
+      "id": 1228,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10025,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1229": {
+      "id": 1229,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10026,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1230": {
+      "id": 1230,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10027,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1231": {
+      "id": 1231,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10033,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1232": {
+      "id": 1232,
+      "shopType": 4,
+      "group": 103,
+      "resourceId": 10040,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1301": {
+      "id": 1301,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10001,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1302": {
+      "id": 1302,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10002,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1303": {
+      "id": 1303,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1304": {
+      "id": 1304,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10005,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1305": {
+      "id": 1305,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1306": {
+      "id": 1306,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10008,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1307": {
+      "id": 1307,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10009,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1308": {
+      "id": 1308,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10010,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1309": {
+      "id": 1309,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10012,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1310": {
+      "id": 1310,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10013,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1311": {
+      "id": 1311,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10015,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1312": {
+      "id": 1312,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10016,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1313": {
+      "id": 1313,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10017,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1314": {
+      "id": 1314,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10034,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1315": {
+      "id": 1315,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10035,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1316": {
+      "id": 1316,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10043,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1317": {
+      "id": 1317,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10044,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1318": {
+      "id": 1318,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10046,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1319": {
+      "id": 1319,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10047,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1320": {
+      "id": 1320,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1321": {
+      "id": 1321,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10050,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1322": {
+      "id": 1322,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10051,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1323": {
+      "id": 1323,
+      "shopType": 4,
+      "group": 104,
+      "resourceId": 10032,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1401": {
+      "id": 1401,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10005,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1402": {
+      "id": 1402,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1403": {
+      "id": 1403,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10012,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1404": {
+      "id": 1404,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10013,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1405": {
+      "id": 1405,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10015,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1406": {
+      "id": 1406,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10035,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1407": {
+      "id": 1407,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10043,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1408": {
+      "id": 1408,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10044,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1409": {
+      "id": 1409,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10046,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1410": {
+      "id": 1410,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10047,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1411": {
+      "id": 1411,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1412": {
+      "id": 1412,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10050,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1413": {
+      "id": 1413,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10051,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1414": {
+      "id": 1414,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10001,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1415": {
+      "id": 1415,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10002,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1416": {
+      "id": 1416,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1417": {
+      "id": 1417,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10009,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1418": {
+      "id": 1418,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10010,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1419": {
+      "id": 1419,
+      "shopType": 4,
+      "group": 105,
+      "resourceId": 10032,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1501": {
+      "id": 1501,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10005,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1502": {
+      "id": 1502,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10006,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1503": {
+      "id": 1503,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10012,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1504": {
+      "id": 1504,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10013,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1505": {
+      "id": 1505,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10015,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1506": {
+      "id": 1506,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10035,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1507": {
+      "id": 1507,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10043,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1508": {
+      "id": 1508,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10044,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1509": {
+      "id": 1509,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10046,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1510": {
+      "id": 1510,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10047,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1511": {
+      "id": 1511,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10048,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1512": {
+      "id": 1512,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10050,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1513": {
+      "id": 1513,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10051,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1514": {
+      "id": 1514,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10001,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1515": {
+      "id": 1515,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10002,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1516": {
+      "id": 1516,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1517": {
+      "id": 1517,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10009,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1518": {
+      "id": 1518,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10010,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1519": {
+      "id": 1519,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10032,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1520": {
+      "id": 1520,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10018,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1521": {
+      "id": 1521,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10019,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1522": {
+      "id": 1522,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10021,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1523": {
+      "id": 1523,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10022,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1524": {
+      "id": 1524,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10024,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1525": {
+      "id": 1525,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10037,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1526": {
+      "id": 1526,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10038,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1527": {
+      "id": 1527,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10029,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1528": {
+      "id": 1528,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10030,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1529": {
+      "id": 1529,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10031,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "1530": {
+      "id": 1530,
+      "shopType": 4,
+      "group": 106,
+      "resourceId": 10041,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2001": {
+      "id": 2001,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10101,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2002": {
+      "id": 2002,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10102,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2003": {
+      "id": 2003,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10103,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2005": {
+      "id": 2005,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10105,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2006": {
+      "id": 2006,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10106,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2007": {
+      "id": 2007,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10107,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2008": {
+      "id": 2008,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10108,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2009": {
+      "id": 2009,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10201,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2011": {
+      "id": 2011,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10203,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2012": {
+      "id": 2012,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10204,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2013": {
+      "id": 2013,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10205,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2015": {
+      "id": 2015,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10207,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2016": {
+      "id": 2016,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10208,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2017": {
+      "id": 2017,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10301,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2018": {
+      "id": 2018,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10302,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2019": {
+      "id": 2019,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10303,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2020": {
+      "id": 2020,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10304,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2021": {
+      "id": 2021,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10305,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2022": {
+      "id": 2022,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10306,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2023": {
+      "id": 2023,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10307,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2024": {
+      "id": 2024,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10308,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2025": {
+      "id": 2025,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10309,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2026": {
+      "id": 2026,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10401,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2027": {
+      "id": 2027,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10402,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2028": {
+      "id": 2028,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10403,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2029": {
+      "id": 2029,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10404,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2030": {
+      "id": 2030,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10405,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2031": {
+      "id": 2031,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10406,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2032": {
+      "id": 2032,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10407,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2033": {
+      "id": 2033,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10408,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2034": {
+      "id": 2034,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10409,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2035": {
+      "id": 2035,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10410,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2036": {
+      "id": 2036,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 10411,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2037": {
+      "id": 2037,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11101,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2038": {
+      "id": 2038,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11102,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2039": {
+      "id": 2039,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11103,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2040": {
+      "id": 2040,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11104,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2041": {
+      "id": 2041,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11105,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2042": {
+      "id": 2042,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11106,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2043": {
+      "id": 2043,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11107,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2045": {
+      "id": 2045,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11109,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2046": {
+      "id": 2046,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11201,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2047": {
+      "id": 2047,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11202,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2048": {
+      "id": 2048,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11203,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2049": {
+      "id": 2049,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11204,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2050": {
+      "id": 2050,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11205,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2052": {
+      "id": 2052,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11207,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2053": {
+      "id": 2053,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11208,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2054": {
+      "id": 2054,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11209,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2055": {
+      "id": 2055,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 11210,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2056": {
+      "id": 2056,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12101,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2057": {
+      "id": 2057,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12102,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2058": {
+      "id": 2058,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12103,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2059": {
+      "id": 2059,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12104,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2060": {
+      "id": 2060,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12105,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2061": {
+      "id": 2061,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12106,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2062": {
+      "id": 2062,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12107,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2063": {
+      "id": 2063,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12108,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2064": {
+      "id": 2064,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12201,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2065": {
+      "id": 2065,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12202,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2066": {
+      "id": 2066,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12203,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2067": {
+      "id": 2067,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12204,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2068": {
+      "id": 2068,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12205,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2070": {
+      "id": 2070,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12207,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2072": {
+      "id": 2072,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12209,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2073": {
+      "id": 2073,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12301,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2074": {
+      "id": 2074,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12302,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2075": {
+      "id": 2075,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12303,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2076": {
+      "id": 2076,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12304,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2077": {
+      "id": 2077,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12305,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2078": {
+      "id": 2078,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12306,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2080": {
+      "id": 2080,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12308,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2081": {
+      "id": 2081,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 12309,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2082": {
+      "id": 2082,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14101,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2084": {
+      "id": 2084,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14103,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2085": {
+      "id": 2085,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14201,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2086": {
+      "id": 2086,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14202,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2089": {
+      "id": 2089,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14301,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2090": {
+      "id": 2090,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14302,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2092": {
+      "id": 2092,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14304,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2093": {
+      "id": 2093,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14401,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2094": {
+      "id": 2094,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 14601,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2095": {
+      "id": 2095,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13101,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2096": {
+      "id": 2096,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13102,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2097": {
+      "id": 2097,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13103,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2098": {
+      "id": 2098,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13104,
+      "limitNum": 1,
+      "costNum": 120
+    },
+    "2100": {
+      "id": 2100,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13106,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2102": {
+      "id": 2102,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13108,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2103": {
+      "id": 2103,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13109,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2104": {
+      "id": 2104,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13110,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "2105": {
+      "id": 2105,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13111,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2106": {
+      "id": 2106,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13112,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2107": {
+      "id": 2107,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13113,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2109": {
+      "id": 2109,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13115,
+      "limitNum": 1,
+      "costNum": 360
+    },
+    "2111": {
+      "id": 2111,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13117,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "2112": {
+      "id": 2112,
+      "shopType": 1,
+      "group": 201,
+      "resourceId": 13118,
+      "limitNum": 1,
+      "costNum": 720
+    },
+    "3001": {
+      "id": 3001,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2001,
+      "limitNum": 1,
+      "costNum": 300
+    },
+    "3002": {
+      "id": 3002,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2002,
+      "limitNum": 1,
+      "costNum": 300
+    },
+    "3003": {
+      "id": 3003,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2003,
+      "limitNum": 1,
+      "costNum": 300
+    },
+    "3004": {
+      "id": 3004,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2004,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "3005": {
+      "id": 3005,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2005,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3006": {
+      "id": 3006,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2007,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "3007": {
+      "id": 3007,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2008,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "3008": {
+      "id": 3008,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2011,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "3009": {
+      "id": 3009,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2013,
+      "limitNum": 1,
+      "costNum": 300
+    },
+    "3010": {
+      "id": 3010,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2014,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3011": {
+      "id": 3011,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2015,
+      "limitNum": 1,
+      "costNum": 180
+    },
+    "3012": {
+      "id": 3012,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2016,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3013": {
+      "id": 3013,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2017,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3014": {
+      "id": 3014,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2018,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3015": {
+      "id": 3015,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2019,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3016": {
+      "id": 3016,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2020,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3017": {
+      "id": 3017,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2021,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3018": {
+      "id": 3018,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2022,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3019": {
+      "id": 3019,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2023,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3020": {
+      "id": 3020,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2024,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3021": {
+      "id": 3021,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2025,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3022": {
+      "id": 3022,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2026,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3023": {
+      "id": 3023,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2027,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3024": {
+      "id": 3024,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2028,
+      "limitNum": 1,
+      "costNum": 400
+    },
+    "3025": {
+      "id": 3025,
+      "shopType": 2,
+      "group": 301,
+      "resourceId": 2029,
+      "limitNum": 1,
+      "costNum": 400
+    }
+  }
+}

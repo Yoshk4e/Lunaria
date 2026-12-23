@@ -1,36 +1,49 @@
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 
 namespace Lunaria.Game.Wanted;
 
 public sealed partial class WantedManager : TrackedObject
 {
-    private IReadOnlyList<WantedStepAward> BuildAwards(RunState run, List<ItemGrant> grants)
+    private IReadOnlyList<WantedStepAward> BuildAwards(RunState run, List<ItemGrant> grants, IEnumerable<uint>? definitions = null)
     {
-        var process = assets.Wanted.StepsOf(run.RouteId, run.Step).Single(p => p.Id == run.Current.ProcessId);
+        var currentEvent = assets.Wanted.Event(run.Current.EventId)!;
         var choices = new List<WantedStepAward>();
-        foreach (var definitionId in process.Award)
+        foreach (var definitionId in definitions ?? currentEvent.EventFinishAward)
         {
             var definition = assets.Wanted.Award(definitionId)!;
             if (_random.Next(100) >= definition.Probability) continue;
-            var rule = assets.Policy.Wanted.Awards[definitionId];
+            var rule = definition.Rule;
             var type = definition.Behavior;
             if (type is EWantedAwardType.AddCoinTypeA or EWantedAwardType.AddCoinTypeB)
             {
-                if (rule.Amount > 0 && assets.Items.CurrencyItemFor((int)rule.Currency) is {} currency)
-                    grants.Add(new ItemGrant(currency, rule.Amount));
+                var currency = rule.Currency == WantedCurrencySource.Run
+                    ? assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.CurrencyId
+                    : rule.CurrencyItemId;
+                if (rule.Amount == 0 || !assets.Items.Exists(currency))
+                    throw new ResourceException("S_WantedPosterAwardTable.json", $"Award {definitionId} has invalid currency parameters.");
+                if (currency == CurrencyId)
+                {
+                    var battle = definitions is null && IsBattleType(currentEvent.WantedEventType);
+                    var rate = battle ? Math.Max(0, RateScale + Modifier(WantedAttribute.CoinRate)) : RateScale;
+                    CreditCoins(checked((uint)((ulong)rule.Amount * (uint)rate / RateScale)));
+                }
+                else grants.Add(new ItemGrant(currency, rule.Amount));
                 continue;
             }
 
             var candidates = Candidates(type, rule, run);
-            var select = type is EWantedAwardType.AddBlessSelect or EWantedAwardType.AddRelicSelect or EWantedAwardType.AddCreatureSelect;
+            if (type is EWantedAwardType.AddGemSelect or EWantedAwardType.AddGemRandom)
+                candidates.RemoveAll(id => choices.Any(choice => choice.Gems.Any(gem => gem.Id == id)));
+            var select = type is EWantedAwardType.AddBlessSelect or EWantedAwardType.AddRelicSelect or EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddGemSelect;
             var count = select ? assets.Policy.Wanted.SelectOptions : _random.Next(rule.MinCount, rule.MaxCount + 1);
-            var drawn = Draw(candidates, count, type is EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddOneCreature, run);
+            var drawn = Draw(candidates, count, definition, run);
             if (drawn.Count == 0) continue;
             if (select)
             {
-                Offer(type, drawn);
+                Offer(definitionId, type, drawn);
                 continue;
             }
             foreach (var id in drawn)
@@ -38,9 +51,10 @@ public sealed partial class WantedManager : TrackedObject
                 switch (type)
                 {
                     case EWantedAwardType.AddBlessRandom: run.Blesses.Add(id); break;
-                    case EWantedAwardType.AddRelicRandom: run.Relics.Add(id); break;
+                    case EWantedAwardType.AddRelicRandom: AcquireRelic(run, id); break;
+                    case EWantedAwardType.AddGemRandom: ObtainGem(run, PreviewGem(run, id)); break;
                     case EWantedAwardType.AddOneCreature:
-                        if (run.Bionics.Count >= assets.Wanted.CreatureMaxCount) Offer(EWantedAwardType.AddCreatureSelect, [id]);
+                        if (run.Bionics.Count >= assets.Wanted.CreatureMaxCount) Offer(definitionId, EWantedAwardType.AddCreatureSelect, [id]);
                         else AddBionics(id);
                         break;
                     default: throw new InvalidOperationException($"Unsupported Wanted award behavior {type}");
@@ -49,17 +63,20 @@ public sealed partial class WantedManager : TrackedObject
         }
         return choices;
 
-        void Offer(EWantedAwardType type, IReadOnlyList<uint> options) => choices.Add(new WantedStepAward(
-            checked(run.Step * 65536 + (uint)choices.Count + 1), (uint)type, options, false));
+        void Offer(uint definitionId, EWantedAwardType type, IReadOnlyList<uint> options) => choices.Add(new WantedStepAward(
+            definitionId, ids.Next(), (uint)type, options, false) {
+            Gems = type == EWantedAwardType.AddGemSelect ? options.Select(id => PreviewGem(run, id)).ToArray() : []
+        });
     }
 
     private List<uint> Candidates(EWantedAwardType type, WantedAwardRule rule, RunState run)
     {
         IEnumerable<uint> ids = type switch {
+            EWantedAwardType.AddGemSelect or EWantedAwardType.AddGemRandom => GemCandidates(run),
             EWantedAwardType.AddBlessSelect or EWantedAwardType.AddBlessRandom => assets.Wanted.AllBlesses
-                .Where(b => IsConditionMet(b.UnlockCondition) && Quality(b.BlessType) && !run.Blesses.Contains(b.Id)).Select(b => b.Id),
+                .Where(b => AwardUnlocked(b.LockType, b.LockParam) && Quality(b.BlessType) && !run.Blesses.Contains(b.Id)).Select(b => b.Id),
             EWantedAwardType.AddRelicSelect or EWantedAwardType.AddRelicRandom => assets.Wanted.AllRelics
-                .Where(r => IsConditionMet(r.UnlockContion) && Quality(r.Quality) && !run.Relics.Contains(r.Id)).Select(r => r.Id),
+                .Where(r => AwardUnlocked(r.LockType, r.LockParam) && Quality(r.Quality) && !run.Relics.Contains(r.Id)).Select(r => r.Id),
             EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddOneCreature => assets.Wanted.AllCreatures
                 .Where(c => IsConditionMet(c.UnlockCondition) && Quality(c.Quality)).Select(c => c.Id),
             _ => throw new InvalidOperationException($"Unsupported Wanted award behavior {type}")
@@ -68,33 +85,37 @@ public sealed partial class WantedManager : TrackedObject
         bool Quality(uint quality) => rule.Qualities.Length == 0 || rule.Qualities.Contains(quality);
     }
 
-    private List<uint> Draw(List<uint> pool, int count, bool creatures, RunState run)
+    private List<uint> Draw(List<uint> pool, int count, SWantedPosterAwardTable definition, RunState run)
     {
         var drawn = new List<uint>();
         var weights = new Dictionary<uint, long>();
+        var creatures = definition.Behavior is EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddOneCreature;
         if (creatures)
             foreach (var owned in run.Bionics)
-            foreach (var modifier in assets.Wanted.Creature(owned.EntryId)!.CreatureWeightAmend)
-            {
-                var parts = modifier.Split('=');
-                if (parts.Length == 2 && uint.TryParse(parts[0], out var id) && uint.TryParse(parts[1], out var boost))
-                    weights[id] = checked(weights.GetValueOrDefault(id) + boost);
-            }
+                foreach (var modifier in assets.Wanted.Creature(owned.EntryId)!.CreatureWeightAmend)
+                {
+                    var parts = modifier.Split('=');
+                    if (parts.Length == 2 && uint.TryParse(parts[0], out var id) && uint.TryParse(parts[1], out var boost))
+                        weights[id] = checked(weights.GetValueOrDefault(id) + boost);
+                }
         while (pool.Count > 0 && drawn.Count < count)
         {
-            var total = pool.Sum(id => (long)assets.Policy.Wanted.CreatureBaseWeight + weights.GetValueOrDefault(id));
+            var total = pool.Sum(Weight);
             var roll = _random.NextInt64(total);
             var index = 0;
-            while (index < pool.Count - 1 && (roll -= assets.Policy.Wanted.CreatureBaseWeight + weights.GetValueOrDefault(pool[index])) >= 0) index++;
+            while (index < pool.Count - 1 && (roll -= Weight(pool[index])) >= 0) index++;
             drawn.Add(pool[index]);
             pool.RemoveAt(index);
         }
         return drawn;
+
+        long Weight(uint id) => (long)definition.Rule.Weights.GetValueOrDefault(id, assets.Policy.Wanted.DefaultCandidateWeight)
+                               + weights.GetValueOrDefault(id);
     }
 
-    private uint RedemptionStep => _run is not {} run ? 0 : run.Current.EventDone ? run.Step : run.Step - 1;
+    private uint RedemptionStep => _run is not { } run ? 0 : run.Current.EventDone ? run.Step : run.Step - 1;
 
-    public bool CanRedeem => _run is {} run && (!assets.Policy.Wanted.RedeemOncePerCompletedStep
+    public bool CanRedeem => _run is { } run && (!assets.Policy.Wanted.RedeemOncePerCompletedStep
         || RedemptionStep > 0 && !run.RedeemedSteps.Contains(RedemptionStep));
 
     public void MarkRedeemed()

@@ -9,7 +9,8 @@ public sealed class HandleWantedStaminaExchange
     [GameHandler(EClientServerCmds.CsWantedStaminaExchange)]
     public async Task<SCWantedStaminaExchange> OnPacket(NetContext ctx, CSWantedStaminaExchange req)
     {
-        var (result, delivery, _) = ctx.Player.WantedStaminaExchange();
+        var times = Math.Max(1u, req.Times);
+        var (result, delivery, _, rounds) = ctx.Player.WantedStaminaExchange(req.WantedId, times);
 
         if (result != 0)
             return new SCWantedStaminaExchange { Result = result };
@@ -20,9 +21,10 @@ public sealed class HandleWantedStaminaExchange
                 .ConfigureAwait(false);
         }
 
-        var reply = new SCWantedStaminaExchange { Result = 0 };
-
-        reply.Items.AddRange(ctx.Player.RewardItems(delivery.Credited.Concat(delivery.Stored)));
+        var reply = new SCWantedStaminaExchange {
+            Times = times, Rounds = { rounds },
+            StaminaWeekFreeRemaining = ctx.Assets.Wanted.StaminaWeekFreeCount
+        };
         return reply;
     }
 }

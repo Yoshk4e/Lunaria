@@ -9,6 +9,6 @@ public sealed class HandleWantedOutsideData
     [GameHandler(EClientServerCmds.CsWantedOutsideData)]
     public Task<SCWantedOutsideData> OnPacket(NetContext ctx, CSWantedOutsideData req)
     {
-        return Task.FromResult(ctx.Player.Wanted.ToOutsideData());
+        return Task.FromResult(ctx.Player.Wanted.ToOutsideData(req.GroupId));
     }
 }

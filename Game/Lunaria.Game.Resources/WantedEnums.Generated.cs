@@ -14,6 +14,8 @@ public enum EWantedAwardType : uint
     AddCreatureSelect = 9,
     AddOneCreature = 10,
     ChangeHP = 11,
+    AddGemSelect = 12,
+    AddGemRandom = 13,
 }
 
 public enum WantedPosterRandomRewardType : uint
@@ -21,11 +23,13 @@ public enum WantedPosterRandomRewardType : uint
     Bless = 1,
     Relic = 2,
     Creature = 3,
+    Gem = 4,
 }
 
 public enum BlessType : uint
 {
-    Blue = 1,
-    Purple = 2,
-    Gold = 3,
+    Negative = 1,
+    Blue = 2,
+    Purple = 3,
+    Gold = 4,
 }
