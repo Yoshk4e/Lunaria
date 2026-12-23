@@ -1,0 +1,6303 @@
+{
+  "P_HomeDecorationSlotTable": {
+    "8020001": {
+      "id": 8020001,
+      "position": "130.00,220.00,160.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        1
+      ],
+      "defaultDecorationItemId": 255,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "235.85,402.51,174.71",
+      "cameraRotator": "-0.00,-114.47,0.00",
+      "cameraFov": 90.0
+    },
+    "8020002": {
+      "id": 8020002,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        2
+      ],
+      "defaultDecorationItemId": 246,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "235.85,402.51,112.67",
+      "cameraRotator": "-29.14,-114.47,0.00",
+      "cameraFov": 90.0
+    },
+    "8020003": {
+      "id": 8020003,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        3
+      ],
+      "defaultDecorationItemId": 236,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "235.85,402.51,174.71",
+      "cameraRotator": "11.31,-114.47,0.00",
+      "cameraFov": 90.0
+    },
+    "8020004": {
+      "id": 8020004,
+      "position": "12.00,480.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 105,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "213.11,59.84,89.81",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020005": {
+      "id": 8020005,
+      "position": "387.00,125.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 109,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "40.91,154.23,52.51",
+      "cameraRotator": "-0.00,-0.02,0.00",
+      "cameraFov": 90.0
+    },
+    "8020006": {
+      "id": 8020006,
+      "position": "-788.00,600.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 105,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-550.13,388.69,92.72",
+      "cameraRotator": "0.00,137.82,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020007": {
+      "id": 8020007,
+      "position": "588.00,-650.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 109,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020008": {
+      "id": 8020008,
+      "position": "595.00,-400.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        15
+      ],
+      "defaultDecorationItemId": 15,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020009": {
+      "id": 8020009,
+      "position": "105.00,-400.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        4
+      ],
+      "defaultDecorationItemId": 270,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "438.06,-390.89,261.42",
+      "cameraRotator": "-38.54,-180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020010": {
+      "id": 8020010,
+      "position": "295.00,-650.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 267,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "438.06,-390.89,261.42",
+      "cameraRotator": "-38.54,-119.79,0.00",
+      "cameraFov": 90.0
+    },
+    "8020011": {
+      "id": 8020011,
+      "position": "295.00,-150.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 267,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "438.06,-390.89,261.42",
+      "cameraRotator": "-38.54,129.23,0.00",
+      "cameraFov": 90.0
+    },
+    "8020012": {
+      "id": 8020012,
+      "position": "295.00,-400.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 18,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "467.78,-390.89,220.05",
+      "cameraRotator": "-45.17,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020013": {
+      "id": 8020013,
+      "position": "-400.00,635.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        5
+      ],
+      "defaultDecorationItemId": 273,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020014": {
+      "id": 8020014,
+      "position": "-400.00,480.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        17
+      ],
+      "defaultDecorationItemId": 231,
+      "anchorX": 1,
+      "anchorY": 0,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020015": {
+      "id": 8020015,
+      "position": "-125.00,788.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 112,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020016": {
+      "id": 8020016,
+      "position": "-400.00,100.00,0.00",
+      "rotation": "0.00,45.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        4,
+        7
+      ],
+      "defaultDecorationItemId": 267,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020017": {
+      "id": 8020017,
+      "position": "-650.00,100.00,0.00",
+      "rotation": "-0.00,-45.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        4,
+        7
+      ],
+      "defaultDecorationItemId": 267,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,0.00",
+      "cameraFov": 90.0
+    },
+    "8020018": {
+      "id": 8020018,
+      "position": "-525.00,108.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 147,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,0.00",
+      "cameraFov": 90.0
+    },
+    "8020019": {
+      "id": 8020019,
+      "position": "-12.00,550.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 148,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-295.45,541.55,48.23",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020020": {
+      "id": 8020020,
+      "position": "-571.00,788.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 103,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020021": {
+      "id": 8020021,
+      "position": "-400.00,400.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-167.55,409.09,355.88",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020022": {
+      "id": 8020022,
+      "position": "200.00,300.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "202.56,77.02,335.35",
+      "cameraRotator": "8.06,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020023": {
+      "id": 8020023,
+      "position": "600.00,300.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "410.00,296.48,357.35",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020024": {
+      "id": 8020024,
+      "position": "100.00,-400.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "104.75,-153.77,354.28",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020025": {
+      "id": 8020025,
+      "position": "12.00,100.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 122,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "240.78,118.76,60.63",
+      "cameraRotator": "-0.00,-177.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020026": {
+      "id": 8020026,
+      "position": "-788.00,400.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 122,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-536.10,399.08,64.82",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020027": {
+      "id": 8020027,
+      "position": "455.00,65.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 122,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "594.95,530.59,102.36",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020028": {
+      "id": 8020028,
+      "position": "100.00,-788.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 122,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "95.61,-548.30,52.37",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020029": {
+      "id": 8020029,
+      "position": "-125.00,12.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 113,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-327.55,470.26,194.09",
+      "cameraRotator": "-0.00,-52.92,0.00",
+      "cameraFov": 85.91999816894531
+    },
+    "8020030": {
+      "id": 8020030,
+      "position": "-388.00,-563.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 165,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "10.48,-77.60,96.66",
+      "cameraRotator": "-1.85,-116.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020032": {
+      "id": 8020032,
+      "position": "480.00,-330.00,137.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020008,
+      "parentSemantic": 1,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020034": {
+      "id": 8020034,
+      "position": "455.00,65.00,69.00",
+      "rotation": "0.00,54.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020027,
+      "parentSemantic": 2,
+      "cameraLocation": "594.95,530.59,102.36",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020035": {
+      "id": 8020035,
+      "position": "35.76,100.00,69.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020025,
+      "parentSemantic": 2,
+      "cameraLocation": "240.78,118.76,60.63",
+      "cameraRotator": "-0.00,-177.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020036": {
+      "id": 8020036,
+      "position": "-753.35,616.93,110.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020006,
+      "parentSemantic": 1,
+      "cameraLocation": "-550.13,388.69,92.72",
+      "cameraRotator": "0.00,137.82,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020037": {
+      "id": 8020037,
+      "position": "-764.24,400.00,69.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020026,
+      "parentSemantic": 2,
+      "cameraLocation": "-536.10,399.08,64.82",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020038": {
+      "id": 8020038,
+      "position": "100.00,-764.24,69.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020028,
+      "parentSemantic": 2,
+      "cameraLocation": "95.61,-548.30,52.37",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020039": {
+      "id": 8020039,
+      "position": "-725.00,760.00,0.00",
+      "rotation": "-0.00,-45.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-550.13,388.69,92.72",
+      "cameraRotator": "0.00,137.82,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020040": {
+      "id": 8020040,
+      "position": "-350.00,-200.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-74.04,-466.33,72.82",
+      "cameraRotator": "0.00,122.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020041": {
+      "id": 8020041,
+      "position": "550.00,-200.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020042": {
+      "id": 8020042,
+      "position": "390.00,100.00,230.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 82,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "84.37,102.46,211.09",
+      "cameraRotator": "-0.00,-0.02,0.00",
+      "cameraFov": 90.0
+    },
+    "8020043": {
+      "id": 8020043,
+      "position": "532.00,-400.00,265.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 82,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020044": {
+      "id": 8020044,
+      "position": "12.00,500.00,215.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 82,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "313.72,475.54,158.66",
+      "cameraRotator": "1.33,-180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020045": {
+      "id": 8020045,
+      "position": "-400.00,790.00,250.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 82,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020046": {
+      "id": 8020046,
+      "position": "590.00,-685.00,200.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 99,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020048": {
+      "id": 8020048,
+      "position": "590.00,-100.00,195.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 94,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020051": {
+      "id": 8020051,
+      "position": "555.00,-600.00,110.06",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020007,
+      "parentSemantic": 1,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020052": {
+      "id": 8020052,
+      "position": "-565.00,755.00,84.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020020,
+      "parentSemantic": 1,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020053": {
+      "id": 8020053,
+      "position": "-400.00,15.00,175.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 100,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,0.00",
+      "cameraFov": 90.0
+    },
+    "8020054": {
+      "id": 8020054,
+      "position": "-200.00,-10.00,200.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 100,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-74.04,-466.33,72.82",
+      "cameraRotator": "0.00,122.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020055": {
+      "id": 8020055,
+      "position": "-760.00,35.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        22
+      ],
+      "defaultDecorationItemId": 60,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,0.00",
+      "cameraFov": 90.0
+    },
+    "8020056": {
+      "id": 8020056,
+      "position": "-350.00,-50.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        22
+      ],
+      "defaultDecorationItemId": 60,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-74.04,-466.33,72.82",
+      "cameraRotator": "0.00,122.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020057": {
+      "id": 8020057,
+      "position": "210.00,-400.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        38
+      ],
+      "defaultDecorationItemId": 310,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "467.78,-390.89,220.05",
+      "cameraRotator": "-45.17,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020058": {
+      "id": 8020058,
+      "position": "-400.00,575.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 309,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-389.10,89.32,146.99",
+      "cameraRotator": "-7.34,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020059": {
+      "id": 8020059,
+      "position": "200.00,509.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 55,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "213.11,281.00,139.12",
+      "cameraRotator": "-31.85,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020060": {
+      "id": 8020060,
+      "position": "350.00,550.00,0.00",
+      "rotation": "0.00,135.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        34
+      ],
+      "defaultDecorationItemId": 144,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "213.11,59.84,89.81",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020062": {
+      "id": 8020062,
+      "position": "-700.00,10.00,226.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,0.00",
+      "cameraFov": 90.0
+    },
+    "8020065": {
+      "id": 8020065,
+      "position": "-37.46,621.50,75.00",
+      "rotation": "0.00,135.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 64,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020019,
+      "parentSemantic": 1,
+      "cameraLocation": "-295.45,541.55,48.23",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020066": {
+      "id": 8020066,
+      "position": "78.00,-188.00,0.00",
+      "rotation": "-0.00,-19.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        9
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "145.00,-19.87,118.00",
+      "cameraRotator": "-0.00,-109.29,0.00",
+      "cameraFov": 90.0
+    },
+    "8020067": {
+      "id": 8020067,
+      "position": "600.00,10.00,225.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        14
+      ],
+      "defaultDecorationItemId": 12,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "594.95,530.59,102.36",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020068": {
+      "id": 8020068,
+      "position": "600.00,590.00,125.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        14
+      ],
+      "defaultDecorationItemId": 13,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "661.16,219.42,83.77",
+      "cameraRotator": "1.20,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030001": {
+      "id": 8030001,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        1
+      ],
+      "defaultDecorationItemId": 260,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "966.76,-559.33,215.64",
+      "cameraRotator": "-0.00,-157.54,0.00",
+      "cameraFov": 90.0
+    },
+    "8030002": {
+      "id": 8030002,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        2
+      ],
+      "defaultDecorationItemId": 246,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "966.76,-559.33,215.64",
+      "cameraRotator": "-26.59,-157.54,0.00",
+      "cameraFov": 90.0
+    },
+    "8030003": {
+      "id": 8030003,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        3
+      ],
+      "defaultDecorationItemId": 236,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "972.92,-581.23,215.64",
+      "cameraRotator": "10.29,-157.54,0.00",
+      "cameraFov": 90.0
+    },
+    "8030004": {
+      "id": 8030004,
+      "position": "200.00,133.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        5
+      ],
+      "defaultDecorationItemId": 273,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040001": {
+      "id": 8040001,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        1
+      ],
+      "defaultDecorationItemId": 256,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1621.99,144.58,178.84",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040002": {
+      "id": 8040002,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        2
+      ],
+      "defaultDecorationItemId": 246,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1621.99,144.58,178.84",
+      "cameraRotator": "-28.09,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040003": {
+      "id": 8040003,
+      "position": "0.00,0.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 0,
+      "mountType": [
+        3
+      ],
+      "defaultDecorationItemId": 236,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1408.23,155.21,262.39",
+      "cameraRotator": "18.86,18.46,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040004": {
+      "id": 8040004,
+      "position": "100.00,-175.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        5
+      ],
+      "defaultDecorationItemId": 280,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040005": {
+      "id": 8040005,
+      "position": "-200.00,250.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        4
+      ],
+      "defaultDecorationItemId": 270,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "46.10,311.81,62.29",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040006": {
+      "id": 8040006,
+      "position": "50.00,650.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 26,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040007": {
+      "id": 8040007,
+      "position": "-50.00,1125.00,0.00",
+      "rotation": "-0.00,-145.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 26,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,-0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040008": {
+      "id": 8040008,
+      "position": "-700.00,15.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 26,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-869.18,473.97,110.69",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040009": {
+      "id": 8040009,
+      "position": "400.00,-400.00,0.00",
+      "rotation": "0.00,60.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 26,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040010": {
+      "id": 8040010,
+      "position": "400.00,-200.00,0.00",
+      "rotation": "0.00,120.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 26,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040011": {
+      "id": 8040011,
+      "position": "300.00,900.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        4
+      ],
+      "defaultDecorationItemId": 131,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040012": {
+      "id": 8040012,
+      "position": "-850.00,900.00,-50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 5,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 149,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040013": {
+      "id": 8040013,
+      "position": "-1210.65,-300.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 148,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1487.00,-300.00,238.20",
+      "cameraRotator": "-24.92,-0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040014": {
+      "id": 8040014,
+      "position": "400.00,-300.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 147,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040015": {
+      "id": 8040015,
+      "position": "-1107.65,-220.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 265,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1487.00,-300.00,238.20",
+      "cameraRotator": "-24.92,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040016": {
+      "id": 8040016,
+      "position": "-1485.00,-235.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 266,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1164.55,-140.59,122.33",
+      "cameraRotator": "-10.30,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040017": {
+      "id": 8040017,
+      "position": "-1485.00,-535.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 266,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1225.19,-431.82,108.39",
+      "cameraRotator": "-16.14,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040018": {
+      "id": 8040018,
+      "position": "-650.00,900.00,-50.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 23,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040019": {
+      "id": 8040019,
+      "position": "-1050.00,900.00,-50.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 23,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040020": {
+      "id": 8040020,
+      "position": "-900.00,1004.00,-50.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 23,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040021": {
+      "id": 8040021,
+      "position": "-750.00,1004.00,-50.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 23,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040022": {
+      "id": 8040022,
+      "position": "-750.00,796.00,-50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 23,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040023": {
+      "id": 8040023,
+      "position": "-900.00,796.00,-50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 23,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040024": {
+      "id": 8040024,
+      "position": "-285.00,-880.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 112,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "76.60,-242.86,133.57",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040026": {
+      "id": 8040026,
+      "position": "-915.00,-416.50,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 115,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1460.14,-300.27,266.26",
+      "cameraRotator": "-18.19,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040032": {
+      "id": 8040032,
+      "position": "-150.00,1385.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 115,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "121.92,805.46,217.41",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040033": {
+      "id": 8040033,
+      "position": "350.00,1385.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 115,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "121.92,805.46,217.41",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040034": {
+      "id": 8040034,
+      "position": "100.00,1396.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        15
+      ],
+      "defaultDecorationItemId": 15,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "121.92,805.46,217.41",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040035": {
+      "id": 8040035,
+      "position": "100.00,-908.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        15
+      ],
+      "defaultDecorationItemId": 15,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "76.60,-242.86,133.57",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040036": {
+      "id": 8040036,
+      "position": "-685.00,-199.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 16,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-280.12,-200.95,106.61",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040037": {
+      "id": 8040037,
+      "position": "-599.00,-985.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 16,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-605.75,-631.60,79.89",
+      "cameraRotator": "-2.96,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040038": {
+      "id": 8040038,
+      "position": "-1485.00,-385.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 16,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1225.19,-431.82,108.39",
+      "cameraRotator": "-16.14,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040039": {
+      "id": 8040039,
+      "position": "-285.00,-605.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 17,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "352.72,-612.30,162.18",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040040": {
+      "id": 8040040,
+      "position": "100.00,15.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 165,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-142.53,627.98,68.74",
+      "cameraRotator": "-0.00,-53.53,0.00",
+      "cameraFov": 90.0
+    },
+    "8040041": {
+      "id": 8040041,
+      "position": "-900.00,15.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 17,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-869.18,473.97,110.69",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040042": {
+      "id": 8040042,
+      "position": "85.00,900.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 18,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040043": {
+      "id": 8040043,
+      "position": "100.00,-358.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        17
+      ],
+      "defaultDecorationItemId": 232,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040044": {
+      "id": 8040044,
+      "position": "-689.00,-418.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        17
+      ],
+      "defaultDecorationItemId": 232,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-673.07,-633.22,45.21",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040045": {
+      "id": 8040045,
+      "position": "-1500.00,585.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 105,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040046": {
+      "id": 8040046,
+      "position": "-1485.00,-11.98,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 107,
+      "anchorX": 2,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1164.55,-67.57,122.33",
+      "cameraRotator": "-10.30,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040047": {
+      "id": 8040047,
+      "position": "-325.00,200.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 108,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-718.67,192.82,115.18",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040048": {
+      "id": 8040048,
+      "position": "-70.00,-16.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 103,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040049": {
+      "id": 8040049,
+      "position": "260.00,-17.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 103,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040050": {
+      "id": 8040050,
+      "position": "485.00,-500.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 104,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040051": {
+      "id": 8040051,
+      "position": "-75.00,-985.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 104,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "76.60,-242.86,133.57",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040054": {
+      "id": 8040054,
+      "position": "-750.00,-920.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-605.75,-631.60,79.89",
+      "cameraRotator": "-2.96,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040055": {
+      "id": 8040055,
+      "position": "-100.00,-1550.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040056": {
+      "id": 8040056,
+      "position": "300.00,-1550.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "258.27,-1189.33,78.55",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040057": {
+      "id": 8040057,
+      "position": "-400.00,475.00,-50.00",
+      "rotation": "0.00,126.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-574.41,679.28,-0.90",
+      "cameraRotator": "-0.00,-44.48,0.00",
+      "cameraFov": 90.0
+    },
+    "8040058": {
+      "id": 8040058,
+      "position": "-1200.00,475.00,-50.00",
+      "rotation": "0.00,65.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1106.76,696.20,-1.47",
+      "cameraRotator": "-0.00,-111.67,0.00",
+      "cameraFov": 90.0
+    },
+    "8040059": {
+      "id": 8040059,
+      "position": "-1065.00,50.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-869.18,473.97,110.69",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040060": {
+      "id": 8040060,
+      "position": "-500.00,-200.00,610.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-251.69,-190.07,472.74",
+      "cameraRotator": "8.73,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040061": {
+      "id": 8040061,
+      "position": "-1200.00,-300.00,590.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1200.00,-92.96,522.90",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040062": {
+      "id": 8040062,
+      "position": "-600.00,-700.00,595.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-603.04,-442.75,513.24",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040063": {
+      "id": 8040063,
+      "position": "100.00,-1300.00,595.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-114.78,-1304.29,518.19",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040064": {
+      "id": 8040064,
+      "position": "100.00,-400.00,610.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-63.83,-398.50,558.47",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040065": {
+      "id": 8040065,
+      "position": "100.00,200.00,610.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-124.58,191.83,538.53",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040066": {
+      "id": 8040066,
+      "position": "-1500.00,1000.00,610.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1500.00,636.75,562.83",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040067": {
+      "id": 8040067,
+      "position": "-1500.00,300.00,595.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1289.44,299.07,471.16",
+      "cameraRotator": "16.82,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040068": {
+      "id": 8040068,
+      "position": "95.00,905.00,595.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 67,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-207.44,905.00,415.76",
+      "cameraRotator": "0.00,0.61,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040069": {
+      "id": 8040069,
+      "position": "-800.00,900.00,600.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 70,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-796.23,551.27,395.12",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040070": {
+      "id": 8040070,
+      "position": "-600.00,200.00,596.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 70,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-782.01,665.57,396.16",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040071": {
+      "id": 8040071,
+      "position": "-1000.00,200.00,596.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 70,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-782.01,665.57,396.16",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040072": {
+      "id": 8040072,
+      "position": "168.00,890.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        40
+      ],
+      "defaultDecorationItemId": 311,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040073": {
+      "id": 8040073,
+      "position": "-850.00,900.00,-50.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 54,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-398.29,900.91,368.99",
+      "cameraRotator": "-42.22,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040074": {
+      "id": 8040074,
+      "position": "-1500.00,1000.00,-50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 54,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1048.88,965.70,194.25",
+      "cameraRotator": "-27.44,-178.26,0.00",
+      "cameraFov": 90.0
+    },
+    "8040075": {
+      "id": 8040075,
+      "position": "-999.00,-300.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 54,
+      "anchorX": 0,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1349.00,-305.00,357.32",
+      "cameraRotator": "-63.34,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040076": {
+      "id": 8040076,
+      "position": "200.00,-1300.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 54,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "422.60,-1304.50,581.09",
+      "cameraRotator": "-72.83,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040077": {
+      "id": 8040077,
+      "position": "100.00,-671.53,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        20
+      ],
+      "defaultDecorationItemId": 56,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "102.72,-507.28,338.82",
+      "cameraRotator": "-70.06,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040078": {
+      "id": 8040078,
+      "position": "100.00,343.94,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        20
+      ],
+      "defaultDecorationItemId": 56,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-142.53,627.98,68.74",
+      "cameraRotator": "-0.00,-53.53,0.00",
+      "cameraFov": 90.0
+    },
+    "8040079": {
+      "id": 8040079,
+      "position": "100.00,-215.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 309,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "100.69,-528.55,361.93",
+      "cameraRotator": "-57.41,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040080": {
+      "id": 8040080,
+      "position": "-1625.00,200.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 55,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1237.70,152.15,148.05",
+      "cameraRotator": "-14.50,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040082": {
+      "id": 8040082,
+      "position": "-595.00,-675.00,0.10",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 54,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-559.40,-473.01,524.30",
+      "cameraRotator": "-72.29,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040083": {
+      "id": 8040083,
+      "position": "-1650.00,550.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 123,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040084": {
+      "id": 8040084,
+      "position": "-1100.00,1350.00,-50.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 123,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040085": {
+      "id": 8040085,
+      "position": "-500.00,1350.00,-50.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 123,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040086": {
+      "id": 8040086,
+      "position": "-25.00,675.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 124,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040087": {
+      "id": 8040087,
+      "position": "-250.00,-1550.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 125,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040088": {
+      "id": 8040088,
+      "position": "-1705.00,1000.00,-50.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        35
+      ],
+      "defaultDecorationItemId": 153,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1039.74,867.23,100.00",
+      "cameraRotator": "0.00,154.36,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040089": {
+      "id": 8040089,
+      "position": "-1450.00,1394.00,-50.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        35
+      ],
+      "defaultDecorationItemId": 152,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1039.74,867.23,100.00",
+      "cameraRotator": "0.00,154.36,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040090": {
+      "id": 8040090,
+      "position": "485.00,450.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 111,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,488.26,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040091": {
+      "id": 8040091,
+      "position": "485.00,950.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 111,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,949.67,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040092": {
+      "id": 8040092,
+      "position": "-800.00,1385.00,-50.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 111,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040093": {
+      "id": 8040093,
+      "position": "-685.00,-52.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 110,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-280.12,-200.95,106.61",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040094": {
+      "id": 8040094,
+      "position": "429.00,-60.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        22
+      ],
+      "defaultDecorationItemId": 60,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040095": {
+      "id": 8040095,
+      "position": "-1250.00,1320.53,-50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        22
+      ],
+      "defaultDecorationItemId": 60,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040096": {
+      "id": 8040096,
+      "position": "-240.00,-525.00,102.42",
+      "rotation": "0.00,10.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040039,
+      "parentSemantic": 1,
+      "cameraLocation": "352.72,-612.30,162.18",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040097": {
+      "id": 8040097,
+      "position": "-250.00,-1038.76,69.00",
+      "rotation": "-0.00,-46.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040178,
+      "parentSemantic": 2,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040098": {
+      "id": 8040098,
+      "position": "-75.00,-940.09,85.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040051,
+      "parentSemantic": 2,
+      "cameraLocation": "76.60,-242.86,133.57",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040099": {
+      "id": 8040099,
+      "position": "440.09,-500.00,85.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040050,
+      "parentSemantic": 2,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040100": {
+      "id": 8040100,
+      "position": "-649.00,-199.00,66.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040036,
+      "parentSemantic": 1,
+      "cameraLocation": "-280.12,-200.95,106.61",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040101": {
+      "id": 8040101,
+      "position": "-599.00,-951.79,66.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040037,
+      "parentSemantic": 1,
+      "cameraLocation": "-605.75,-631.60,79.89",
+      "cameraRotator": "-2.96,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040102": {
+      "id": 8040102,
+      "position": "-1453.37,-53.86,119.05",
+      "rotation": "-0.00,-40.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040046,
+      "parentSemantic": 1,
+      "cameraLocation": "-1164.55,-67.57,122.33",
+      "cameraRotator": "-10.30,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040104": {
+      "id": 8040104,
+      "position": "-1650.00,550.00,95.09",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040083,
+      "parentSemantic": 2,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040105": {
+      "id": 8040105,
+      "position": "-240.00,509.00,76.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040171,
+      "parentSemantic": 1,
+      "cameraLocation": "46.10,311.81,62.29",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040106": {
+      "id": 8040106,
+      "position": "-500.00,1350.00,45.09",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040085,
+      "parentSemantic": 2,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040107": {
+      "id": 8040107,
+      "position": "-1100.00,1350.00,45.09",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040084,
+      "parentSemantic": 2,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040108": {
+      "id": 8040108,
+      "position": "490.00,450.00,300.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,488.26,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040109": {
+      "id": 8040109,
+      "position": "490.00,950.00,300.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,949.67,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040110": {
+      "id": 8040110,
+      "position": "-800.00,1390.00,250.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040111": {
+      "id": 8040111,
+      "position": "-900.00,10.00,200.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-869.18,473.97,110.69",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040114": {
+      "id": 8040114,
+      "position": "-1490.00,-155.00,308.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1146.75,-293.81,218.72",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040115": {
+      "id": 8040115,
+      "position": "-1490.00,-435.00,232.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1146.75,-293.81,218.72",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040116": {
+      "id": 8040116,
+      "position": "-290.00,-605.00,285.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 90,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "352.72,-612.30,162.18",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040117": {
+      "id": 8040117,
+      "position": "-145.00,-990.00,280.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "76.60,-242.86,133.57",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040118": {
+      "id": 8040118,
+      "position": "220.00,-10.00,325.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "20.84,-398.22,259.37",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040119": {
+      "id": 8040119,
+      "position": "-25.00,-10.00,306.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 100,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "20.84,-398.22,259.37",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040120": {
+      "id": 8040120,
+      "position": "400.00,-1590.00,200.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        30
+      ],
+      "defaultDecorationItemId": 126,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "258.27,-1189.33,78.55",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040121": {
+      "id": 8040121,
+      "position": "100.00,-1590.00,120.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        14
+      ],
+      "defaultDecorationItemId": 13,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "258.27,-1189.33,78.55",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040122": {
+      "id": 8040122,
+      "position": "-290.00,-1300.00,120.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        14
+      ],
+      "defaultDecorationItemId": 12,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040123": {
+      "id": 8040123,
+      "position": "264.00,-48.00,84.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040049,
+      "parentSemantic": 1,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040124": {
+      "id": 8040124,
+      "position": "-76.00,-48.00,84.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040048,
+      "parentSemantic": 1,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040125": {
+      "id": 8040125,
+      "position": "75.31,960.87,64.50",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040042,
+      "parentSemantic": 1,
+      "cameraLocation": "-370.12,896.84,320.79",
+      "cameraRotator": "-32.04,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040126": {
+      "id": 8040126,
+      "position": "100.00,-10.00,285.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 84,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "20.84,-398.22,259.37",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040127": {
+      "id": 8040127,
+      "position": "100.00,1334.00,267.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 84,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "121.92,805.46,217.41",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040128": {
+      "id": 8040128,
+      "position": "100.00,-920.00,263.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 84,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "76.60,-242.86,133.57",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040129": {
+      "id": 8040129,
+      "position": "490.00,-500.00,250.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-263.31,-565.20,291.94",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040130": {
+      "id": 8040130,
+      "position": "-1490.00,-280.00,246.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1146.75,-293.81,218.72",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040133": {
+      "id": 8040133,
+      "position": "235.00,-10.00,225.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 96,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "20.84,-398.22,259.37",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040134": {
+      "id": 8040134,
+      "position": "-20.00,-10.00,235.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 92,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "20.84,-398.22,259.37",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040135": {
+      "id": 8040135,
+      "position": "-690.00,-200.00,200.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 97,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-280.12,-200.95,106.61",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040136": {
+      "id": 8040136,
+      "position": "-1490.00,-155.00,205.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 96,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1146.75,-293.81,218.72",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040138": {
+      "id": 8040138,
+      "position": "-1500.00,590.00,201.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 92,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040140": {
+      "id": 8040140,
+      "position": "-1600.00,590.00,206.25",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 94,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040141": {
+      "id": 8040141,
+      "position": "-1500.00,590.00,287.49",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 95,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040144": {
+      "id": 8040144,
+      "position": "-290.00,-1175.00,230.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 72,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040145": {
+      "id": 8040145,
+      "position": "-290.00,-1425.00,230.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 72,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040146": {
+      "id": 8040146,
+      "position": "490.00,-500.00,365.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-263.31,-565.20,291.94",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040147": {
+      "id": 8040147,
+      "position": "490.00,450.00,365.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,488.26,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040148": {
+      "id": 8040148,
+      "position": "490.00,950.00,365.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,949.67,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040149": {
+      "id": 8040149,
+      "position": "-800.00,1390.00,365.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040150": {
+      "id": 8040150,
+      "position": "-690.00,-205.00,365.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-351.95,-208.94,365.21",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040151": {
+      "id": 8040151,
+      "position": "-791.00,900.00,50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 35,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040012,
+      "parentSemantic": 1,
+      "cameraLocation": "-867.51,730.23,77.62",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040153": {
+      "id": 8040153,
+      "position": "-930.04,900.00,50.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 36,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040012,
+      "parentSemantic": 1,
+      "cameraLocation": "-867.51,730.23,77.62",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040155": {
+      "id": 8040155,
+      "position": "-1546.00,1124.00,26.00",
+      "rotation": "-0.00,-118.39,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 49,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1276.26,992.49,53.54",
+      "cameraRotator": "0.00,-180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040156": {
+      "id": 8040156,
+      "position": "-1569.00,998.00,26.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 38,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1276.26,992.49,53.54",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040157": {
+      "id": 8040157,
+      "position": "-1619.00,912.00,26.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 51,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1276.26,992.49,53.54",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040158": {
+      "id": 8040158,
+      "position": "-1556.00,870.00,25.00",
+      "rotation": "-0.00,-60.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 50,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1276.26,992.49,53.54",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040161": {
+      "id": 8040161,
+      "position": "-1499.98,546.26,110.00",
+      "rotation": "-0.00,-158.43,0.00",
+      "sizeType": 4,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 47,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040045,
+      "parentSemantic": 1,
+      "cameraLocation": "-1491.47,125.18,121.59",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040162": {
+      "id": 8040162,
+      "position": "-1211.59,-212.00,75.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 48,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040013,
+      "parentSemantic": 1,
+      "cameraLocation": "-1487.00,-300.00,238.20",
+      "cameraRotator": "-24.92,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040163": {
+      "id": 8040163,
+      "position": "-1236.24,-375.00,75.00",
+      "rotation": "-0.00,-47.73,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 64,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040013,
+      "parentSemantic": 1,
+      "cameraLocation": "-1487.00,-300.00,238.20",
+      "cameraRotator": "-24.92,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040164": {
+      "id": 8040164,
+      "position": "-900.00,50.00,102.42",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 33,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040041,
+      "parentSemantic": 1,
+      "cameraLocation": "-869.18,473.97,110.69",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040165": {
+      "id": 8040165,
+      "position": "-826.07,51.00,102.42",
+      "rotation": "0.00,30.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 32,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040041,
+      "parentSemantic": 1,
+      "cameraLocation": "-869.18,473.97,110.69",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040166": {
+      "id": 8040166,
+      "position": "-43.68,-57.69,84.00",
+      "rotation": "-0.00,-147.19,0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 31,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040048,
+      "parentSemantic": 1,
+      "cameraLocation": "100.69,-547.02,179.38",
+      "cameraRotator": "-31.27,92.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040167": {
+      "id": 8040167,
+      "position": "401.92,-307.78,75.91",
+      "rotation": "0.00,62.08,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 34,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040014,
+      "parentSemantic": 1,
+      "cameraLocation": "62.84,-565.29,108.41",
+      "cameraRotator": "0.00,29.99,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040168": {
+      "id": 8040168,
+      "position": "21.93,1290.00,137.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040034,
+      "parentSemantic": 1,
+      "cameraLocation": "121.92,805.46,217.41",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040169": {
+      "id": 8040169,
+      "position": "100.00,-1015.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        31
+      ],
+      "defaultDecorationItemId": 128,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "104.68,-1405.19,115.97",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040170": {
+      "id": 8040170,
+      "position": "-267.35,425.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 27,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "46.10,311.81,62.29",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040171": {
+      "id": 8040171,
+      "position": "-240.00,509.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 146,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "46.10,311.81,62.29",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040172": {
+      "id": 8040172,
+      "position": "-1335.00,420.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 268,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1491.47,125.18,59.44",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040175": {
+      "id": 8040175,
+      "position": "-1650.00,50.00,0.00",
+      "rotation": "-0.00,-45.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        34
+      ],
+      "defaultDecorationItemId": 145,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1237.70,152.15,148.05",
+      "cameraRotator": "-14.50,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040176": {
+      "id": 8040176,
+      "position": "-442.63,-931.09,0.00",
+      "rotation": "0.00,43.44,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        13
+      ],
+      "defaultDecorationItemId": 9,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-605.75,-631.60,79.89",
+      "cameraRotator": "-2.96,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040177": {
+      "id": 8040177,
+      "position": "-366.01,200.00,95.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 53,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040047,
+      "parentSemantic": 2,
+      "cameraLocation": "-718.83,192.34,115.18",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040178": {
+      "id": 8040178,
+      "position": "-250.00,-1015.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        29
+      ],
+      "defaultDecorationItemId": 122,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030005": {
+      "id": 8030005,
+      "position": "0.00,-970.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        4
+      ],
+      "defaultDecorationItemId": 270,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-10.63,-657.38,238.77",
+      "cameraRotator": "-42.69,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030006": {
+      "id": 8030006,
+      "position": "-250.00,-775.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 267,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-10.63,-778.40,196.59",
+      "cameraRotator": "-33.08,-179.86,0.00",
+      "cameraFov": 90.0
+    },
+    "8030007": {
+      "id": 8030007,
+      "position": "250.00,-775.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 267,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-10.63,-778.40,196.59",
+      "cameraRotator": "-33.08,1.79,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030008": {
+      "id": 8030008,
+      "position": "-380.00,-1425.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 265,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-21.15,-1371.68,121.25",
+      "cameraRotator": "-24.29,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030009": {
+      "id": 8030009,
+      "position": "-215.00,-210.00,0.00",
+      "rotation": "-0.00,-100.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        7
+      ],
+      "defaultDecorationItemId": 266,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "89.75,-86.36,159.04",
+      "cameraRotator": "-12.93,-147.94,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030010": {
+      "id": 8030010,
+      "position": "-450.00,-550.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 110,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-363.65,-854.84,104.33",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030011": {
+      "id": 8030011,
+      "position": "683.00,285.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 112,
+      "anchorX": 2,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030012": {
+      "id": 8030012,
+      "position": "0.00,-870.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        39
+      ],
+      "defaultDecorationItemId": 312,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-10.63,-761.62,399.32",
+      "cameraRotator": "-79.69,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030013": {
+      "id": 8030013,
+      "position": "200.00,75.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 309,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-450.20,229.87",
+      "cameraRotator": "-25.65,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030014": {
+      "id": 8030014,
+      "position": "1000.00,-700.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 55,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "787.21,-699.85,102.18",
+      "cameraRotator": "-24.63,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030015": {
+      "id": 8030015,
+      "position": "-250.00,250.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 110,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030016": {
+      "id": 8030016,
+      "position": "-287.00,-485.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 113,
+      "anchorX": 2,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-35.16,-0.14,124.00",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030017": {
+      "id": 8030017,
+      "position": "-484.00,-1688.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 113,
+      "anchorX": 2,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-336.43,-1145.92,142.62",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030018": {
+      "id": 8030018,
+      "position": "485.00,-1450.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 165,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030019": {
+      "id": 8030019,
+      "position": "800.00,-885.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 105,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "738.02,-507.64,91.44",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030020": {
+      "id": 8030020,
+      "position": "-485.00,-900.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 106,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "184.72,-902.95,152.95",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030021": {
+      "id": 8030021,
+      "position": "-300.00,-515.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 106,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-363.65,-854.84,104.33",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030022": {
+      "id": 8030022,
+      "position": "300.00,-515.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 106,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "241.85,-724.63,48.15",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030023": {
+      "id": 8030023,
+      "position": "61.00,-485.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 107,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-35.16,-0.14,124.00",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030024": {
+      "id": 8030024,
+      "position": "-135.00,-1685.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 107,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-336.43,-1145.92,142.62",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030025": {
+      "id": 8030025,
+      "position": "0.00,-505.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        15
+      ],
+      "defaultDecorationItemId": 15,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-20.58,-1011.87,160.40",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030026": {
+      "id": 8030026,
+      "position": "375.00,275.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 108,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030027": {
+      "id": 8030027,
+      "position": "25.00,275.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 108,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030028": {
+      "id": 8030028,
+      "position": "-285.00,-100.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 108,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "89.75,-86.36,159.04",
+      "cameraRotator": "-12.93,-147.94,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030029": {
+      "id": 8030029,
+      "position": "-480.00,-1598.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 54,
+      "anchorX": 2,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-21.15,-1371.68,121.25",
+      "cameraRotator": "-24.29,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030031": {
+      "id": 8030031,
+      "position": "-250.00,650.00,0.00",
+      "rotation": "-0.00,-45.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-72.38,320.22,86.66",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030032": {
+      "id": 8030032,
+      "position": "190.00,-570.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "241.85,-724.63,48.15",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030033": {
+      "id": 8030033,
+      "position": "440.00,-1150.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030034": {
+      "id": 8030034,
+      "position": "1025.00,-825.00,0.00",
+      "rotation": "0.00,135.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "608.42,-699.85,66.91",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030035": {
+      "id": 8030035,
+      "position": "-166.89,-1651.75,119.05",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030024,
+      "parentSemantic": 1,
+      "cameraLocation": "-336.43,-1145.92,142.62",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030036": {
+      "id": 8030036,
+      "position": "-455.00,-900.00,75.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030020,
+      "parentSemantic": 1,
+      "cameraLocation": "184.72,-902.95,152.95",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030040": {
+      "id": 8030040,
+      "position": "20.36,-459.48,119.05",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030023,
+      "parentSemantic": 1,
+      "cameraLocation": "-35.16,-0.14,124.00",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030041": {
+      "id": 8030041,
+      "position": "-245.89,-100.00,95.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        11
+      ],
+      "defaultDecorationItemId": 119,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030028,
+      "parentSemantic": 1,
+      "cameraLocation": "89.75,-86.36,159.04",
+      "cameraRotator": "-12.93,-147.94,0.00",
+      "cameraFov": 90.0
+    },
+    "8030042": {
+      "id": 8030042,
+      "position": "-485.00,-1280.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        6
+      ],
+      "defaultDecorationItemId": 148,
+      "anchorX": 0,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-21.15,-1371.68,121.25",
+      "cameraRotator": "-24.29,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030043": {
+      "id": 8030043,
+      "position": "200.00,-1685.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 16,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030044": {
+      "id": 8030044,
+      "position": "0.00,-775.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        16
+      ],
+      "defaultDecorationItemId": 16,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-7.33,-638.69,186.28",
+      "cameraRotator": "-48.09,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030045": {
+      "id": 8030045,
+      "position": "200.00,-50.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        17
+      ],
+      "defaultDecorationItemId": 231,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030046": {
+      "id": 8030046,
+      "position": "800.00,-515.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        17
+      ],
+      "defaultDecorationItemId": 231,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "800.00,-850.00,62.97",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030047": {
+      "id": 8030047,
+      "position": "-100.00,-300.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        20
+      ],
+      "defaultDecorationItemId": 56,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "152.45,-152.33,214.92",
+      "cameraRotator": "-42.40,-147.94,0.00",
+      "cameraFov": 90.0
+    },
+    "8030048": {
+      "id": 8030048,
+      "position": "665.00,-885.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        13
+      ],
+      "defaultDecorationItemId": 10,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "738.02,-507.64,91.44",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030049": {
+      "id": 8030049,
+      "position": "1050.00,-550.00,0.00",
+      "rotation": "0.00,135.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        34
+      ],
+      "defaultDecorationItemId": 145,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "608.42,-699.85,66.91",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030050": {
+      "id": 8030050,
+      "position": "682.95,18.78,0.00",
+      "rotation": "0.00,110.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        13
+      ],
+      "defaultDecorationItemId": 9,
+      "anchorX": 2,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "217.51,-1.29,107.47",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030052": {
+      "id": 8030052,
+      "position": "-10.00,-1660.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        22
+      ],
+      "defaultDecorationItemId": 61,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-336.43,-1145.92,142.62",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030053": {
+      "id": 8030053,
+      "position": "25.00,244.86,95.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030027,
+      "parentSemantic": 1,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030054": {
+      "id": 8030054,
+      "position": "375.00,244.86,95.00",
+      "rotation": "-0.00,-177.19,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 65,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030026,
+      "parentSemantic": 1,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030055": {
+      "id": 8030055,
+      "position": "-445.00,-1270.00,75.00",
+      "rotation": "-0.00,-130.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        23
+      ],
+      "defaultDecorationItemId": 64,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030042,
+      "parentSemantic": 1,
+      "cameraLocation": "-21.15,-1371.68,121.25",
+      "cameraRotator": "-24.29,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030056": {
+      "id": 8030056,
+      "position": "0.00,-800.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "251.15,-802.92,349.01",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030057": {
+      "id": 8030057,
+      "position": "0.00,-1400.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "236.39,-1392.92,354.10",
+      "cameraRotator": "0.19,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030058": {
+      "id": 8030058,
+      "position": "200.00,-100.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "425.82,-92.91,353.04",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030059": {
+      "id": 8030059,
+      "position": "250.00,500.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "23.03,492.93,344.79",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030060": {
+      "id": 8030060,
+      "position": "-150.00,500.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "70.80,494.50,357.81",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030061": {
+      "id": 8030061,
+      "position": "800.00,-700.00,435.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        24
+      ],
+      "defaultDecorationItemId": 66,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "544.80,-700.00,356.02",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030062": {
+      "id": 8030062,
+      "position": "490.00,500.00,120.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        14
+      ],
+      "defaultDecorationItemId": 12,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "19.73,516.68,88.36",
+      "cameraRotator": "1.50,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030063": {
+      "id": 8030063,
+      "position": "0.00,690.00,120.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        14
+      ],
+      "defaultDecorationItemId": 13,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-72.38,320.22,86.66",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030064": {
+      "id": 8030064,
+      "position": "-288.00,-100.00,310.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "127.85,-96.21,269.53",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030065": {
+      "id": 8030065,
+      "position": "-490.00,-900.00,310.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "184.72,-902.95,152.95",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030066": {
+      "id": 8030066,
+      "position": "-490.00,-1300.00,310.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-42.08,-1356.90,250.78",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030068": {
+      "id": 8030068,
+      "position": "490.00,-1000.00,310.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "73.38,-944.68,229.84",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030069": {
+      "id": 8030069,
+      "position": "200.00,-1690.00,200.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030071": {
+      "id": 8030071,
+      "position": "-487.00,-1305.00,225.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-42.08,-1356.90,250.78",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030074": {
+      "id": 8030074,
+      "position": "-290.00,-100.00,200.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "127.85,-96.21,269.53",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030076": {
+      "id": 8030076,
+      "position": "490.00,-1000.00,220.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "73.38,-944.68,229.84",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030077": {
+      "id": 8030077,
+      "position": "25.00,-490.00,240.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-35.16,-0.14,124.00",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030079": {
+      "id": 8030079,
+      "position": "-75.00,-1690.00,225.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-336.43,-1145.92,142.62",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030080": {
+      "id": 8030080,
+      "position": "-490.00,-900.00,220.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "184.72,-902.95,152.95",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030081": {
+      "id": 8030081,
+      "position": "200.00,290.00,265.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 82,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "206.98,-468.11,114.78",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030082": {
+      "id": 8030082,
+      "position": "0.00,-567.00,266.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 82,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-20.58,-1011.87,160.40",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030084": {
+      "id": 8030084,
+      "position": "800.00,-890.00,250.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        26
+      ],
+      "defaultDecorationItemId": 87,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "803.14,-589.53,235.81",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030087": {
+      "id": 8030087,
+      "position": "-490.00,-1275.00,175.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 92,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-42.08,-1356.90,250.78",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030089": {
+      "id": 8030089,
+      "position": "585.00,-180.00,0.00",
+      "rotation": "0.00,65.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        31
+      ],
+      "defaultDecorationItemId": 320,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "217.51,-1.29,107.47",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030090": {
+      "id": 8030090,
+      "position": "580.00,100.00,0.00",
+      "rotation": "0.00,143.44,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 29,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "217.51,-1.29,107.47",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030091": {
+      "id": 8030091,
+      "position": "-210.00,-335.00,0.00",
+      "rotation": "-0.00,-45.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 29,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "89.75,-86.36,159.04",
+      "cameraRotator": "-12.93,-147.94,0.00",
+      "cameraFov": 90.0
+    },
+    "8020069": {
+      "id": 8020069,
+      "position": "-200.00,-12.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 151,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-74.04,-466.33,72.82",
+      "cameraRotator": "0.00,122.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030092": {
+      "id": 8030092,
+      "position": "325.00,-440.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        12
+      ],
+      "defaultDecorationItemId": 117,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-35.16,-0.14,124.00",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020070": {
+      "id": 8020070,
+      "position": "600.00,588.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        32
+      ],
+      "defaultDecorationItemId": 167,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "661.16,219.42,83.77",
+      "cameraRotator": "1.20,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020071": {
+      "id": 8020071,
+      "position": "600.00,225.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        33
+      ],
+      "defaultDecorationItemId": 166,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "594.95,530.59,102.36",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020072": {
+      "id": 8020072,
+      "position": "790.00,300.00,385.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 6,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 164,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "410.55,284.13,176.22",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020073": {
+      "id": 8020073,
+      "position": "300.00,-790.00,385.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 164,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "101.85,-199.02,173.42",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020074": {
+      "id": 8020074,
+      "position": "-100.00,-790.00,385.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 164,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "101.85,-199.02,173.42",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020075": {
+      "id": 8020075,
+      "position": "-790.00,200.00,385.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 164,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-272.12,433.49,203.64",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020076": {
+      "id": 8020076,
+      "position": "-790.00,600.00,385.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 6,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 164,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-272.12,433.49,203.64",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030093": {
+      "id": 8030093,
+      "position": "0.00,688.00,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        32
+      ],
+      "defaultDecorationItemId": 167,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-72.38,320.22,86.66",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030094": {
+      "id": 8030094,
+      "position": "350.00,500.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        33
+      ],
+      "defaultDecorationItemId": 166,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "19.73,516.68,88.36",
+      "cameraRotator": "1.50,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030095": {
+      "id": 8030095,
+      "position": "-285.00,100.00,424.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 7,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 163,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "127.85,-96.21,269.53",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030096": {
+      "id": 8030096,
+      "position": "-285.00,-300.00,424.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 7,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 163,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "127.85,-96.21,269.53",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030097": {
+      "id": 8030097,
+      "position": "-485.00,-700.00,424.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 7,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 163,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "184.72,-902.95,152.95",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030098": {
+      "id": 8030098,
+      "position": "-485.00,-1100.00,424.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 7,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 163,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-42.08,-1356.90,250.78",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030099": {
+      "id": 8030099,
+      "position": "-485.00,-1500.00,424.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 7,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 163,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-42.08,-1356.90,250.78",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030100": {
+      "id": 8030100,
+      "position": "-285.00,500.00,424.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 7,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 163,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "224.94,507.69,189.98",
+      "cameraRotator": "0.00,180.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030101": {
+      "id": 8030101,
+      "position": "193.75,-969.94,2.00",
+      "rotation": "-0.00,-52.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        9
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "350.00,-846.04,124.00",
+      "cameraRotator": "-0.00,-135.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020031": {
+      "id": 8020031,
+      "position": "-525.00,185.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 5,
+      "mountType": [
+        20
+      ],
+      "defaultDecorationItemId": 56,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,0.00",
+      "cameraFov": 90.0
+    },
+    "8040180": {
+      "id": 8040180,
+      "position": "485.00,-1300.00,540.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-118.70,-1322.68,277.10",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040181": {
+      "id": 8040181,
+      "position": "485.00,-700.00,540.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-263.31,-565.20,291.94",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040182": {
+      "id": 8040182,
+      "position": "485.00,-300.00,540.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-263.31,-565.20,291.94",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040183": {
+      "id": 8040183,
+      "position": "485.00,200.00,540.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,488.26,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040184": {
+      "id": 8040184,
+      "position": "485.00,700.00,540.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,949.67,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040185": {
+      "id": 8040185,
+      "position": "485.00,1200.00,540.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-141.88,949.67,215.41",
+      "cameraRotator": "0.09,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040186": {
+      "id": 8040186,
+      "position": "-500.00,1385.00,540.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040187": {
+      "id": 8040187,
+      "position": "-1100.00,1385.00,540.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-789.29,689.53,196.90",
+      "cameraRotator": "-3.82,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040188": {
+      "id": 8040188,
+      "position": "-1200.00,-585.00,540.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1200.00,-167.50,332.15",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040189": {
+      "id": 8040189,
+      "position": "-600.00,-985.00,540.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 5,
+      "mountType": [
+        36
+      ],
+      "defaultDecorationItemId": 162,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 0,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-619.55,-472.38,215.08",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040027": {
+      "id": 8040027,
+      "position": "-100.00,-1300.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        33
+      ],
+      "defaultDecorationItemId": 166,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "275.75,-1293.53,115.23",
+      "cameraRotator": "-1.58,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040028": {
+      "id": 8040028,
+      "position": "100.00,-1550.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 4,
+      "mountType": [
+        32
+      ],
+      "defaultDecorationItemId": 167,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "258.27,-1189.33,78.55",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020079": {
+      "id": 8020079,
+      "position": "360.67,260.31,0.00",
+      "rotation": "0.00,53.75,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        13
+      ],
+      "defaultDecorationItemId": 9,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "40.91,154.23,52.51",
+      "cameraRotator": "-0.00,-0.02,0.00",
+      "cameraFov": 90.0
+    },
+    "8020080": {
+      "id": 8020080,
+      "position": "-125.00,-600.00,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 5,
+      "mountType": [
+        20
+      ],
+      "defaultDecorationItemId": 56,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "10.48,-77.60,96.66",
+      "cameraRotator": "-1.85,-116.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020081": {
+      "id": 8020081,
+      "position": "-125.00,-600.00,0.00",
+      "rotation": "-0.00,-35.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 52,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "10.48,-77.60,96.66",
+      "cameraRotator": "-1.85,-116.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030030": {
+      "id": 8030030,
+      "position": "200.00,-1320.00,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 5,
+      "mountType": [
+        20
+      ],
+      "defaultDecorationItemId": 56,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030051": {
+      "id": 8030051,
+      "position": "200.00,-1320.00,0.00",
+      "rotation": "0.00,45.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 52,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "-0.00,-0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040029": {
+      "id": 8040029,
+      "position": "100.00,343.94,0.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        19
+      ],
+      "defaultDecorationItemId": 52,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-142.53,627.98,68.74",
+      "cameraRotator": "-0.00,-53.53,0.00",
+      "cameraFov": 90.0
+    },
+    "8040030": {
+      "id": 8040030,
+      "position": "-575.67,631.97,-50.00",
+      "rotation": "0.00,132.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        9
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-711.97,480.00,61.95",
+      "cameraRotator": "0.00,49.93,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040113": {
+      "id": 8040113,
+      "position": "-78.96,-186.17,4.11",
+      "rotation": "0.00,94.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        37
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-430.27,-196.07,117.00",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8040025": {
+      "id": 8040025,
+      "position": "-1450.00,612.00,-50.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 3,
+      "mountType": [
+        28
+      ],
+      "defaultDecorationItemId": 107,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1450.00,977.99,23.08",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040174": {
+      "id": 8040174,
+      "position": "-1400.23,636.16,69.05",
+      "rotation": "0.00,28.50,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 43,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040025,
+      "parentSemantic": 1,
+      "cameraLocation": "-1450.00,977.99,23.08",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040190": {
+      "id": 8040190,
+      "position": "-1481.50,640.27,69.05",
+      "rotation": "-0.00,-6.95,0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 40,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040025,
+      "parentSemantic": 1,
+      "cameraLocation": "-1450.00,977.99,23.08",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040191": {
+      "id": 8040191,
+      "position": "-1198.24,-261.34,75.00",
+      "rotation": "-0.00,-65.22,0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 34,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8040013,
+      "parentSemantic": 1,
+      "cameraLocation": "-1487.00,-300.00,238.20",
+      "cameraRotator": "-24.92,-0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030067": {
+      "id": 8030067,
+      "position": "-318.92,-1292.92,75.00",
+      "rotation": "0.00,39.98,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 34,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030042,
+      "parentSemantic": 1,
+      "cameraLocation": "-21.15,-1371.68,121.25",
+      "cameraRotator": "-24.29,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030105": {
+      "id": 8030105,
+      "position": "799.98,-846.26,110.00",
+      "rotation": "-0.00,-25.17,0.00",
+      "sizeType": 4,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 47,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030019,
+      "parentSemantic": 1,
+      "cameraLocation": "738.02,-507.64,91.44",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030106": {
+      "id": 8030106,
+      "position": "200.00,-1690.00,310.00",
+      "rotation": "0.00,0.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        25
+      ],
+      "defaultDecorationItemId": 73,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-261.67,-1455.47,147.54",
+      "cameraRotator": "0.00,0.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8030075": {
+      "id": 8030075,
+      "position": "800.00,-510.00,200.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 3,
+      "mountType": [
+        27
+      ],
+      "defaultDecorationItemId": 98,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 1,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "800.00,-725.08,171.38",
+      "cameraRotator": "0.00,90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030108": {
+      "id": 8030108,
+      "position": "240.51,-1647.87,66.00",
+      "rotation": "-0.00,-17.85,0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 34,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030043,
+      "parentSemantic": 1,
+      "cameraLocation": "-286.67,-1445.22,96.10",
+      "cameraRotator": "0.00,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030109": {
+      "id": 8030109,
+      "position": "-47.19,-772.01,66.00",
+      "rotation": "-0.00,-18.65,0.00",
+      "sizeType": 3,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 35,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8030044,
+      "parentSemantic": 1,
+      "cameraLocation": "-7.33,-638.69,186.28",
+      "cameraRotator": "-48.09,-90.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030111": {
+      "id": 8030111,
+      "position": "0.00,550.00,0.00",
+      "rotation": "-0.00,-90.00,0.00",
+      "sizeType": 2,
+      "mountType": [
+        21
+      ],
+      "defaultDecorationItemId": 55,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "0.08,417.60,119.28",
+      "cameraRotator": "-52.36,90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020084": {
+      "id": 8020084,
+      "position": "-520.20,101.01,75.91",
+      "rotation": "0.00,57.99,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 34,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020018,
+      "parentSemantic": 1,
+      "cameraLocation": "-499.62,519.19,123.78",
+      "cameraRotator": "-9.22,-96.39,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020086": {
+      "id": 8020086,
+      "position": "35.78,423.71,110.00",
+      "rotation": "-0.00,-75.54,0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 11,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020004,
+      "parentSemantic": 1,
+      "cameraLocation": "312.72,475.54,158.66",
+      "cameraRotator": "1.33,-180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020087": {
+      "id": 8020087,
+      "position": "365.83,111.71,110.06",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 33,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020005,
+      "parentSemantic": 1,
+      "cameraLocation": "40.91,154.23,52.51",
+      "cameraRotator": "-0.00,-0.02,0.00",
+      "cameraFov": 90.0
+    },
+    "8020090": {
+      "id": 8020090,
+      "position": "287.50,-353.65,64.50",
+      "rotation": "0.00,144.62,-0.00",
+      "sizeType": 2,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 34,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020012,
+      "parentSemantic": 1,
+      "cameraLocation": "467.78,-390.89,220.05",
+      "cameraRotator": "-45.17,180.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8020091": {
+      "id": 8020091,
+      "position": "567.01,-717.29,110.06",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        18
+      ],
+      "defaultDecorationItemId": 32,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 8020007,
+      "parentSemantic": 1,
+      "cameraLocation": "-103.16,-375.12,187.84",
+      "cameraRotator": "0.00,1.19,-0.00",
+      "cameraFov": 90.0
+    },
+    "8030112": {
+      "id": 8030112,
+      "position": "100.00,350.00,0.00",
+      "rotation": "0.00,2.34,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        31
+      ],
+      "defaultDecorationItemId": 320,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "87.99,655.62,102.52",
+      "cameraRotator": "-0.00,-90.00,0.00",
+      "cameraFov": 90.0
+    },
+    "8040031": {
+      "id": 8040031,
+      "position": "-914.88,-169.69,0.00",
+      "rotation": "0.00,90.00,-0.00",
+      "sizeType": 4,
+      "mountType": [
+        8
+      ],
+      "defaultDecorationItemId": 115,
+      "anchorX": 1,
+      "anchorY": 2,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "-1460.14,-300.27,266.26",
+      "cameraRotator": "-18.19,0.00,-0.00",
+      "cameraFov": 90.0
+    },
+    "8020093": {
+      "id": 8020093,
+      "position": "-242.65,446.99,0.00",
+      "rotation": "-0.00,-135.00,0.00",
+      "sizeType": 1,
+      "mountType": [
+        37
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "",
+      "cameraRotator": ""
+    },
+    "8030113": {
+      "id": 8030113,
+      "position": "363.09,-55.89,0.00",
+      "rotation": "0.00,180.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        37
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "",
+      "cameraRotator": ""
+    },
+    "8040192": {
+      "id": 8040192,
+      "position": "-1236.19,322.60,0.00",
+      "rotation": "0.00,135.00,-0.00",
+      "sizeType": 1,
+      "mountType": [
+        37
+      ],
+      "defaultDecorationItemId": 0,
+      "anchorX": 1,
+      "anchorY": 1,
+      "anchorZ": 2,
+      "parentSlotId": 0,
+      "parentSemantic": 0,
+      "cameraLocation": "",
+      "cameraRotator": ""
+    }
+  }
+}

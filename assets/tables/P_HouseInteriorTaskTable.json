@@ -1,0 +1,186 @@
+{
+  "P_HouseInteriorTaskTable": {
+    "10001": {
+      "id": 10001,
+      "subType": 131,
+      "needCount": 1,
+      "args": [
+        "0",
+        "0"
+      ],
+      "chapterId": 1001,
+      "rewardList": [
+        "21100008=5000"
+      ],
+      "taskName": 1925100017
+    },
+    "10002": {
+      "id": 10002,
+      "subType": 131,
+      "needCount": 3,
+      "args": [
+        "0",
+        "1,2,3"
+      ],
+      "chapterId": 1002,
+      "rewardList": [
+        "21100008=8000"
+      ],
+      "taskName": 1925100021
+    },
+    "10003": {
+      "id": 10003,
+      "subType": 131,
+      "needCount": 10,
+      "args": [
+        "4,>=",
+        "0"
+      ],
+      "chapterId": 1003,
+      "rewardList": [
+        "21100008=10000"
+      ],
+      "taskName": 1925100026
+    },
+    "10004": {
+      "id": 10004,
+      "subType": 132,
+      "needCount": 5,
+      "args": [
+        "0",
+        "0"
+      ],
+      "chapterId": 1001,
+      "rewardList": [
+        "21100008=5000"
+      ],
+      "taskName": 1925100018
+    },
+    "10005": {
+      "id": 10005,
+      "subType": 132,
+      "needCount": 10,
+      "args": [
+        "4,>=",
+        "0"
+      ],
+      "chapterId": 1002,
+      "rewardList": [
+        "21100008=8000"
+      ],
+      "taskName": 1925100022
+    },
+    "10006": {
+      "id": 10006,
+      "subType": 132,
+      "needCount": 30,
+      "args": [
+        "0",
+        "0"
+      ],
+      "chapterId": 1003,
+      "rewardList": [
+        "21100008=10000"
+      ],
+      "taskName": 1925100027
+    },
+    "10007": {
+      "id": 10007,
+      "subType": 133,
+      "needCount": 1,
+      "chapterId": 1001,
+      "rewardList": [
+        "21100008=5000"
+      ],
+      "taskName": 1925100019
+    },
+    "10008": {
+      "id": 10008,
+      "subType": 134,
+      "needCount": 5,
+      "args": [
+        "0"
+      ],
+      "chapterId": 1002,
+      "rewardList": [
+        "21100008=8000"
+      ],
+      "taskName": 1925100023
+    },
+    "10009": {
+      "id": 10009,
+      "subType": 133,
+      "needCount": 5,
+      "chapterId": 1003,
+      "rewardList": [
+        "21100008=10000"
+      ],
+      "taskName": 1925100028
+    },
+    "10010": {
+      "id": 10010,
+      "subType": 135,
+      "needCount": 3,
+      "args": [
+        "0"
+      ],
+      "chapterId": 1001,
+      "rewardList": [
+        "21100008=5000"
+      ],
+      "taskName": 1925100020
+    },
+    "10011": {
+      "id": 10011,
+      "subType": 141,
+      "needCount": 10,
+      "args": [
+        "0"
+      ],
+      "chapterId": 1002,
+      "rewardList": [
+        "21100008=8000"
+      ],
+      "taskName": 1925100024
+    },
+    "10012": {
+      "id": 10012,
+      "subType": 136,
+      "needCount": 10,
+      "args": [
+        "0"
+      ],
+      "chapterId": 1003,
+      "rewardList": [
+        "21100008=10000"
+      ],
+      "taskName": 1925100029
+    },
+    "10013": {
+      "id": 10013,
+      "subType": 137,
+      "needCount": 1,
+      "args": [
+        "2,>="
+      ],
+      "chapterId": 1002,
+      "rewardList": [
+        "21100008=8000"
+      ],
+      "taskName": 1925100025
+    },
+    "10014": {
+      "id": 10014,
+      "subType": 137,
+      "needCount": 3,
+      "args": [
+        "0"
+      ],
+      "chapterId": 1003,
+      "rewardList": [
+        "21100008=10000"
+      ],
+      "taskName": 1925100030
+    }
+  }
+}

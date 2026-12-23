@@ -1,0 +1,58 @@
+{
+  "P_HomeDecorationContainerSlot": {
+    "11001": {
+      "id": 11001,
+      "softConfigId": 110,
+      "slotIndex": 1,
+      "sizeType": 2,
+      "mountTypes": [
+        10
+      ]
+    },
+    "11101": {
+      "id": 11101,
+      "softConfigId": 111,
+      "slotIndex": 1,
+      "sizeType": 1,
+      "mountTypes": [
+        10
+      ]
+    },
+    "11201": {
+      "id": 11201,
+      "softConfigId": 112,
+      "slotIndex": 1,
+      "sizeType": 1,
+      "mountTypes": [
+        10
+      ]
+    },
+    "11301": {
+      "id": 11301,
+      "softConfigId": 113,
+      "slotIndex": 1,
+      "sizeType": 2,
+      "mountTypes": [
+        10
+      ]
+    },
+    "11401": {
+      "id": 11401,
+      "softConfigId": 114,
+      "slotIndex": 1,
+      "sizeType": 1,
+      "mountTypes": [
+        10
+      ]
+    },
+    "10901": {
+      "id": 10901,
+      "softConfigId": 109,
+      "slotIndex": 1,
+      "sizeType": 2,
+      "mountTypes": [
+        10
+      ]
+    }
+  }
+}

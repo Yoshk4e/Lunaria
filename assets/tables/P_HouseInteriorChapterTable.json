@@ -1,0 +1,37 @@
+{
+  "P_HouseInteriorChapterTable": {
+    "1": {
+      "id": 1,
+      "chapterId": 1001,
+      "finishTaskCount": 4,
+      "rewardList": [
+        "770002=100",
+        "11201003=5",
+        "33700178=1"
+      ],
+      "chapterName": 1925100014
+    },
+    "2": {
+      "id": 2,
+      "chapterId": 1002,
+      "finishTaskCount": 5,
+      "rewardList": [
+        "21100001=1",
+        "12240001=5",
+        "33700060=1"
+      ],
+      "chapterName": 1925100015
+    },
+    "3": {
+      "id": 3,
+      "chapterId": 1003,
+      "finishTaskCount": 5,
+      "rewardList": [
+        "21100005=1",
+        "1=50000",
+        "33700177=1"
+      ],
+      "chapterName": 1925100016
+    }
+  }
+}

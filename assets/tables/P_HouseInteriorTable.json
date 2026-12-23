@@ -1,0 +1,56 @@
+{
+  "P_HouseInteriorTable": {
+    "1": {
+      "id": 1,
+      "houseId": 100100221,
+      "sizeType": 1,
+      "residentCount": 2,
+      "residentIntimacyLevel": 5,
+      "houseAreaId": [
+        8020001,
+        8020002,
+        8020005,
+        8020003,
+        8020004
+      ],
+      "sameGender": true
+    },
+    "2": {
+      "id": 2,
+      "houseId": 100100311,
+      "sizeType": 1,
+      "residentCount": 2,
+      "residentIntimacyLevel": 5,
+      "houseAreaId": [
+        8030001,
+        8030002,
+        8030005,
+        8030003,
+        8030004
+      ],
+      "sameGender": true
+    },
+    "3": {
+      "id": 3,
+      "houseId": 100200621,
+      "sizeType": 2,
+      "residentCount": 3,
+      "residentIntimacyLevel": 5,
+      "houseAreaId": [
+        8040001,
+        8040002,
+        8040003,
+        8040004,
+        8040005,
+        8040006,
+        8040012,
+        8040007,
+        8040009,
+        8040010,
+        8040011,
+        8040008
+      ],
+      "sameGender": true
+    }
+  }
+}

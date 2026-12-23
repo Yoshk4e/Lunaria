@@ -1,0 +1,2135 @@
+{
+  "P_HomeDecorationItemTable": {
+    "9": {
+      "id": 9,
+      "sizeType": 2,
+      "mountType": 13,
+      "sourceConfigId": 1,
+      "block": false
+    },
+    "10": {
+      "id": 10,
+      "sizeType": 2,
+      "mountType": 13,
+      "sourceConfigId": 2,
+      "block": false
+    },
+    "11": {
+      "id": 11,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 3,
+      "block": false
+    },
+    "12": {
+      "id": 12,
+      "sizeType": 3,
+      "mountType": 14,
+      "sourceConfigId": 4,
+      "block": false
+    },
+    "13": {
+      "id": 13,
+      "sizeType": 3,
+      "mountType": 14,
+      "sourceConfigId": 5,
+      "block": false
+    },
+    "14": {
+      "id": 14,
+      "sizeType": 3,
+      "mountType": 14,
+      "sourceConfigId": 6,
+      "block": false
+    },
+    "15": {
+      "id": 15,
+      "sizeType": 6,
+      "mountType": 15,
+      "sourceConfigId": 7,
+      "materialSlotNames": [
+        "MI_SFR_HomeSystem_Prop_Fireplace_A_Merge_Wood_02",
+        "MI_SFR_HomeSystem_Prop_Fireplace_A_Merge_Wood_01",
+        "MI_Wall_Brick_25",
+        "MI_SFR_HomeSystem_Prop_Fireplace_A_Merge_Wood_01_LOD2",
+        "MI_PD_POI_PrestonVilla_In_A_Wall_03",
+        "MI_PD_POI_PrestonVilla_In_A_Wall_02",
+        "MI_PD_POI_PrestonVilla_In_A_Wall_01_LOD2"
+      ],
+      "block": false
+    },
+    "16": {
+      "id": 16,
+      "sizeType": 4,
+      "mountType": 16,
+      "sourceConfigId": 8,
+      "block": false
+    },
+    "17": {
+      "id": 17,
+      "sizeType": 4,
+      "mountType": 16,
+      "sourceConfigId": 9,
+      "block": false
+    },
+    "18": {
+      "id": 18,
+      "sizeType": 4,
+      "mountType": 16,
+      "sourceConfigId": 10,
+      "block": false
+    },
+    "19": {
+      "id": 19,
+      "sizeType": 5,
+      "mountType": 5,
+      "sourceConfigId": 11,
+      "block": false
+    },
+    "20": {
+      "id": 20,
+      "sizeType": 3,
+      "mountType": 17,
+      "sourceConfigId": 12,
+      "block": false
+    },
+    "21": {
+      "id": 21,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 13,
+      "block": false
+    },
+    "22": {
+      "id": 22,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 14,
+      "block": false
+    },
+    "23": {
+      "id": 23,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 15,
+      "block": false
+    },
+    "24": {
+      "id": 24,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 16,
+      "block": false
+    },
+    "25": {
+      "id": 25,
+      "sizeType": 3,
+      "mountType": 7,
+      "sourceConfigId": 17,
+      "block": false
+    },
+    "26": {
+      "id": 26,
+      "sizeType": 3,
+      "mountType": 7,
+      "sourceConfigId": 18,
+      "block": false
+    },
+    "27": {
+      "id": 27,
+      "sizeType": 2,
+      "mountType": 19,
+      "sourceConfigId": 19,
+      "block": false
+    },
+    "28": {
+      "id": 28,
+      "sizeType": 2,
+      "mountType": 19,
+      "sourceConfigId": 20,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_01",
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        13,
+        13
+      ],
+      "colorConfigIds": [
+        32,
+        32
+      ],
+      "block": false
+    },
+    "29": {
+      "id": 29,
+      "sizeType": 2,
+      "mountType": 19,
+      "sourceConfigId": 21,
+      "block": false
+    },
+    "30": {
+      "id": 30,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 22,
+      "block": false
+    },
+    "31": {
+      "id": 31,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 23,
+      "block": false
+    },
+    "32": {
+      "id": 32,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 24,
+      "block": false
+    },
+    "33": {
+      "id": 33,
+      "sizeType": 2,
+      "mountType": 18,
+      "sourceConfigId": 25,
+      "block": false
+    },
+    "34": {
+      "id": 34,
+      "sizeType": 2,
+      "mountType": 18,
+      "sourceConfigId": 26,
+      "block": false
+    },
+    "35": {
+      "id": 35,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 27,
+      "block": false
+    },
+    "36": {
+      "id": 36,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 28,
+      "block": false
+    },
+    "37": {
+      "id": 37,
+      "sizeType": 2,
+      "mountType": 18,
+      "sourceConfigId": 29,
+      "block": false
+    },
+    "38": {
+      "id": 38,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 30,
+      "block": false
+    },
+    "39": {
+      "id": 39,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 31,
+      "block": false
+    },
+    "40": {
+      "id": 40,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 32,
+      "block": false
+    },
+    "41": {
+      "id": 41,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 33,
+      "block": false
+    },
+    "42": {
+      "id": 42,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 34,
+      "block": false
+    },
+    "43": {
+      "id": 43,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 35,
+      "block": false
+    },
+    "44": {
+      "id": 44,
+      "sizeType": 1,
+      "mountType": 18,
+      "sourceConfigId": 36,
+      "block": false
+    },
+    "45": {
+      "id": 45,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 37,
+      "block": false
+    },
+    "46": {
+      "id": 46,
+      "sizeType": 4,
+      "mountType": 18,
+      "sourceConfigId": 38,
+      "block": false
+    },
+    "47": {
+      "id": 47,
+      "sizeType": 4,
+      "mountType": 18,
+      "sourceConfigId": 39,
+      "block": false
+    },
+    "48": {
+      "id": 48,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 40,
+      "block": false
+    },
+    "49": {
+      "id": 49,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 41,
+      "block": false
+    },
+    "50": {
+      "id": 50,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 42,
+      "block": false
+    },
+    "51": {
+      "id": 51,
+      "sizeType": 3,
+      "mountType": 18,
+      "sourceConfigId": 43,
+      "block": false
+    },
+    "52": {
+      "id": 52,
+      "sizeType": 3,
+      "mountType": 19,
+      "sourceConfigId": 44,
+      "block": false
+    },
+    "53": {
+      "id": 53,
+      "sizeType": 4,
+      "mountType": 18,
+      "sourceConfigId": 45,
+      "block": false
+    },
+    "54": {
+      "id": 54,
+      "sizeType": 6,
+      "mountType": 21,
+      "sourceConfigId": 47,
+      "block": false
+    },
+    "55": {
+      "id": 55,
+      "sizeType": 2,
+      "mountType": 21,
+      "sourceConfigId": 46,
+      "block": false
+    },
+    "56": {
+      "id": 56,
+      "sizeType": 5,
+      "mountType": 20,
+      "sourceConfigId": 48,
+      "block": false
+    },
+    "57": {
+      "id": 57,
+      "sizeType": 6,
+      "mountType": 21,
+      "sourceConfigId": 49,
+      "block": false
+    },
+    "58": {
+      "id": 58,
+      "sizeType": 5,
+      "mountType": 20,
+      "sourceConfigId": 50,
+      "block": false
+    },
+    "59": {
+      "id": 59,
+      "sizeType": 6,
+      "mountType": 21,
+      "sourceConfigId": 51,
+      "block": false
+    },
+    "60": {
+      "id": 60,
+      "sizeType": 2,
+      "mountType": 22,
+      "sourceConfigId": 52,
+      "block": false
+    },
+    "61": {
+      "id": 61,
+      "sizeType": 2,
+      "mountType": 22,
+      "sourceConfigId": 53,
+      "block": false
+    },
+    "62": {
+      "id": 62,
+      "sizeType": 2,
+      "mountType": 22,
+      "sourceConfigId": 54,
+      "block": false
+    },
+    "63": {
+      "id": 63,
+      "sizeType": 2,
+      "mountType": 22,
+      "sourceConfigId": 55,
+      "block": false
+    },
+    "64": {
+      "id": 64,
+      "sizeType": 2,
+      "mountType": 23,
+      "sourceConfigId": 56,
+      "block": false
+    },
+    "65": {
+      "id": 65,
+      "sizeType": 2,
+      "mountType": 23,
+      "sourceConfigId": 57,
+      "block": false
+    },
+    "66": {
+      "id": 66,
+      "sizeType": 3,
+      "mountType": 24,
+      "sourceConfigId": 58,
+      "block": false
+    },
+    "67": {
+      "id": 67,
+      "sizeType": 4,
+      "mountType": 24,
+      "sourceConfigId": 59,
+      "block": false
+    },
+    "68": {
+      "id": 68,
+      "sizeType": 4,
+      "mountType": 24,
+      "sourceConfigId": 60,
+      "block": false
+    },
+    "69": {
+      "id": 69,
+      "sizeType": 3,
+      "mountType": 24,
+      "sourceConfigId": 61,
+      "block": false
+    },
+    "70": {
+      "id": 70,
+      "sizeType": 4,
+      "mountType": 24,
+      "sourceConfigId": 62,
+      "block": false
+    },
+    "71": {
+      "id": 71,
+      "sizeType": 4,
+      "mountType": 24,
+      "sourceConfigId": 63,
+      "block": false
+    },
+    "72": {
+      "id": 72,
+      "sizeType": 2,
+      "mountType": 25,
+      "sourceConfigId": 64,
+      "block": false
+    },
+    "73": {
+      "id": 73,
+      "sizeType": 2,
+      "mountType": 25,
+      "sourceConfigId": 65,
+      "block": false
+    },
+    "74": {
+      "id": 74,
+      "sizeType": 2,
+      "mountType": 25,
+      "sourceConfigId": 66,
+      "block": false
+    },
+    "75": {
+      "id": 75,
+      "sizeType": 2,
+      "mountType": 25,
+      "sourceConfigId": 67,
+      "block": false
+    },
+    "76": {
+      "id": 76,
+      "sizeType": 2,
+      "mountType": 25,
+      "sourceConfigId": 68,
+      "block": false
+    },
+    "77": {
+      "id": 77,
+      "sizeType": 1,
+      "mountType": 26,
+      "sourceConfigId": 69,
+      "block": false
+    },
+    "78": {
+      "id": 78,
+      "sizeType": 1,
+      "mountType": 26,
+      "sourceConfigId": 70,
+      "block": false
+    },
+    "79": {
+      "id": 79,
+      "sizeType": 2,
+      "mountType": 26,
+      "sourceConfigId": 71,
+      "block": false
+    },
+    "80": {
+      "id": 80,
+      "sizeType": 2,
+      "mountType": 26,
+      "sourceConfigId": 72,
+      "block": false
+    },
+    "81": {
+      "id": 81,
+      "sizeType": 2,
+      "mountType": 26,
+      "sourceConfigId": 73,
+      "block": false
+    },
+    "82": {
+      "id": 82,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 74,
+      "block": false
+    },
+    "83": {
+      "id": 83,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 75,
+      "block": false
+    },
+    "84": {
+      "id": 84,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 76,
+      "block": false
+    },
+    "85": {
+      "id": 85,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 77,
+      "block": false
+    },
+    "86": {
+      "id": 86,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 78,
+      "block": false
+    },
+    "87": {
+      "id": 87,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 79,
+      "block": false
+    },
+    "88": {
+      "id": 88,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 80,
+      "block": false
+    },
+    "89": {
+      "id": 89,
+      "sizeType": 3,
+      "mountType": 26,
+      "sourceConfigId": 81,
+      "block": false
+    },
+    "90": {
+      "id": 90,
+      "sizeType": 4,
+      "mountType": 26,
+      "sourceConfigId": 82,
+      "block": false
+    },
+    "91": {
+      "id": 91,
+      "sizeType": 4,
+      "mountType": 26,
+      "sourceConfigId": 83,
+      "block": false
+    },
+    "92": {
+      "id": 92,
+      "sizeType": 1,
+      "mountType": 27,
+      "sourceConfigId": 84,
+      "block": false
+    },
+    "93": {
+      "id": 93,
+      "sizeType": 1,
+      "mountType": 27,
+      "sourceConfigId": 85,
+      "block": false
+    },
+    "94": {
+      "id": 94,
+      "sizeType": 2,
+      "mountType": 27,
+      "sourceConfigId": 86,
+      "block": false
+    },
+    "95": {
+      "id": 95,
+      "sizeType": 2,
+      "mountType": 27,
+      "sourceConfigId": 87,
+      "block": false
+    },
+    "96": {
+      "id": 96,
+      "sizeType": 2,
+      "mountType": 27,
+      "sourceConfigId": 88,
+      "block": false
+    },
+    "97": {
+      "id": 97,
+      "sizeType": 3,
+      "mountType": 27,
+      "sourceConfigId": 89,
+      "block": false
+    },
+    "98": {
+      "id": 98,
+      "sizeType": 3,
+      "mountType": 27,
+      "sourceConfigId": 90,
+      "block": false
+    },
+    "99": {
+      "id": 99,
+      "sizeType": 3,
+      "mountType": 27,
+      "sourceConfigId": 91,
+      "block": false
+    },
+    "100": {
+      "id": 100,
+      "sizeType": 3,
+      "mountType": 27,
+      "sourceConfigId": 92,
+      "block": false
+    },
+    "101": {
+      "id": 101,
+      "sizeType": 3,
+      "mountType": 27,
+      "sourceConfigId": 93,
+      "block": false
+    },
+    "102": {
+      "id": 102,
+      "sizeType": 3,
+      "mountType": 27,
+      "sourceConfigId": 94,
+      "block": false
+    },
+    "103": {
+      "id": 103,
+      "sizeType": 2,
+      "mountType": 28,
+      "sourceConfigId": 95,
+      "block": false
+    },
+    "104": {
+      "id": 104,
+      "sizeType": 2,
+      "mountType": 28,
+      "sourceConfigId": 96,
+      "block": false
+    },
+    "105": {
+      "id": 105,
+      "sizeType": 3,
+      "mountType": 28,
+      "sourceConfigId": 97,
+      "block": false
+    },
+    "106": {
+      "id": 106,
+      "sizeType": 2,
+      "mountType": 28,
+      "sourceConfigId": 98,
+      "block": false
+    },
+    "107": {
+      "id": 107,
+      "sizeType": 3,
+      "mountType": 28,
+      "sourceConfigId": 99,
+      "block": false
+    },
+    "108": {
+      "id": 108,
+      "sizeType": 2,
+      "mountType": 28,
+      "sourceConfigId": 100,
+      "block": false
+    },
+    "109": {
+      "id": 109,
+      "sizeType": 4,
+      "mountType": 28,
+      "sourceConfigId": 101,
+      "materialSlotNames": [
+        "MI_PD_POI_TheCornerClinic_In_A_Ornate_06",
+        "MI_Gen_Prop_Furniture_Cabinet_A_Merge_Wood_07_LOD2"
+      ],
+      "block": false
+    },
+    "110": {
+      "id": 110,
+      "sizeType": 2,
+      "mountType": 8,
+      "sourceConfigId": 102,
+      "block": false
+    },
+    "111": {
+      "id": 111,
+      "sizeType": 3,
+      "mountType": 8,
+      "sourceConfigId": 103,
+      "block": false
+    },
+    "112": {
+      "id": 112,
+      "sizeType": 4,
+      "mountType": 8,
+      "sourceConfigId": 104,
+      "block": false
+    },
+    "113": {
+      "id": 113,
+      "sizeType": 4,
+      "mountType": 8,
+      "sourceConfigId": 105,
+      "block": false
+    },
+    "115": {
+      "id": 115,
+      "sizeType": 4,
+      "mountType": 8,
+      "sourceConfigId": 107,
+      "block": false
+    },
+    "116": {
+      "id": 116,
+      "sizeType": 5,
+      "mountType": 8,
+      "sourceConfigId": 108,
+      "block": false
+    },
+    "117": {
+      "id": 117,
+      "sizeType": 2,
+      "mountType": 12,
+      "sourceConfigId": 109,
+      "containerSlotIds": [
+        10901
+      ],
+      "block": false
+    },
+    "118": {
+      "id": 118,
+      "sizeType": 2,
+      "mountType": 12,
+      "sourceConfigId": 110,
+      "containerSlotIds": [
+        11001
+      ],
+      "block": false
+    },
+    "119": {
+      "id": 119,
+      "sizeType": 1,
+      "mountType": 11,
+      "sourceConfigId": 111,
+      "containerSlotIds": [
+        11101
+      ],
+      "block": false
+    },
+    "120": {
+      "id": 120,
+      "sizeType": 1,
+      "mountType": 11,
+      "sourceConfigId": 112,
+      "containerSlotIds": [
+        11201
+      ],
+      "block": false
+    },
+    "121": {
+      "id": 121,
+      "sizeType": 2,
+      "mountType": 12,
+      "sourceConfigId": 113,
+      "containerSlotIds": [
+        11301
+      ],
+      "block": false
+    },
+    "122": {
+      "id": 122,
+      "sizeType": 2,
+      "mountType": 29,
+      "sourceConfigId": 114,
+      "containerSlotIds": [
+        11401
+      ],
+      "block": false
+    },
+    "123": {
+      "id": 123,
+      "sizeType": 2,
+      "mountType": 29,
+      "sourceConfigId": 115,
+      "block": false
+    },
+    "124": {
+      "id": 124,
+      "sizeType": 2,
+      "mountType": 29,
+      "sourceConfigId": 116,
+      "block": false
+    },
+    "125": {
+      "id": 125,
+      "sizeType": 3,
+      "mountType": 29,
+      "sourceConfigId": 117,
+      "block": false
+    },
+    "126": {
+      "id": 126,
+      "sizeType": 3,
+      "mountType": 30,
+      "sourceConfigId": 118,
+      "block": false
+    },
+    "127": {
+      "id": 127,
+      "sizeType": 4,
+      "mountType": 31,
+      "sourceConfigId": 119,
+      "block": false
+    },
+    "128": {
+      "id": 128,
+      "sizeType": 4,
+      "mountType": 31,
+      "sourceConfigId": 120,
+      "block": false
+    },
+    "129": {
+      "id": 129,
+      "sizeType": 4,
+      "mountType": 4,
+      "sourceConfigId": 121,
+      "block": false
+    },
+    "130": {
+      "id": 130,
+      "sizeType": 4,
+      "mountType": 4,
+      "sourceConfigId": 122,
+      "materialSlotNames": [
+        "MI_PD_Prop_VoicepipeCafe_In_A_Sofa_Wood_01"
+      ],
+      "block": false
+    },
+    "131": {
+      "id": 131,
+      "sizeType": 6,
+      "mountType": 4,
+      "sourceConfigId": 123,
+      "materialSlotNames": [
+        "MI_PD_POI_Dairy_In_A_Sofa_01"
+      ],
+      "block": false
+    },
+    "132": {
+      "id": 132,
+      "sizeType": 1,
+      "mountType": 10,
+      "sourceConfigId": 124,
+      "block": false
+    },
+    "133": {
+      "id": 133,
+      "sizeType": 1,
+      "mountType": 10,
+      "sourceConfigId": 125,
+      "block": false
+    },
+    "134": {
+      "id": 134,
+      "sizeType": 1,
+      "mountType": 10,
+      "sourceConfigId": 126,
+      "block": false
+    },
+    "135": {
+      "id": 135,
+      "sizeType": 1,
+      "mountType": 10,
+      "sourceConfigId": 127,
+      "block": false
+    },
+    "136": {
+      "id": 136,
+      "sizeType": 1,
+      "mountType": 10,
+      "sourceConfigId": 128,
+      "block": false
+    },
+    "137": {
+      "id": 137,
+      "sizeType": 1,
+      "mountType": 10,
+      "sourceConfigId": 129,
+      "block": false
+    },
+    "138": {
+      "id": 138,
+      "sizeType": 2,
+      "mountType": 10,
+      "sourceConfigId": 130,
+      "block": false
+    },
+    "139": {
+      "id": 139,
+      "sizeType": 2,
+      "mountType": 10,
+      "sourceConfigId": 131,
+      "block": false
+    },
+    "140": {
+      "id": 140,
+      "sizeType": 2,
+      "mountType": 10,
+      "sourceConfigId": 132,
+      "block": false
+    },
+    "141": {
+      "id": 141,
+      "sizeType": 2,
+      "mountType": 10,
+      "sourceConfigId": 133,
+      "block": false
+    },
+    "142": {
+      "id": 142,
+      "sizeType": 2,
+      "mountType": 10,
+      "sourceConfigId": 134,
+      "block": false
+    },
+    "143": {
+      "id": 143,
+      "sizeType": 2,
+      "mountType": 10,
+      "sourceConfigId": 135,
+      "block": false
+    },
+    "144": {
+      "id": 144,
+      "sizeType": 2,
+      "mountType": 34,
+      "sourceConfigId": 136,
+      "block": false
+    },
+    "145": {
+      "id": 145,
+      "sizeType": 2,
+      "mountType": 34,
+      "sourceConfigId": 137,
+      "block": false
+    },
+    "146": {
+      "id": 146,
+      "sizeType": 2,
+      "mountType": 6,
+      "sourceConfigId": 138,
+      "block": false
+    },
+    "147": {
+      "id": 147,
+      "sizeType": 2,
+      "mountType": 6,
+      "sourceConfigId": 139,
+      "block": false
+    },
+    "148": {
+      "id": 148,
+      "sizeType": 4,
+      "mountType": 6,
+      "sourceConfigId": 140,
+      "block": false
+    },
+    "149": {
+      "id": 149,
+      "sizeType": 5,
+      "mountType": 6,
+      "sourceConfigId": 141,
+      "block": false
+    },
+    "150": {
+      "id": 150,
+      "sizeType": 3,
+      "mountType": 19,
+      "sourceConfigId": 142,
+      "block": false
+    },
+    "151": {
+      "id": 151,
+      "sizeType": 4,
+      "mountType": 19,
+      "sourceConfigId": 143,
+      "block": false
+    },
+    "152": {
+      "id": 152,
+      "sizeType": 4,
+      "mountType": 35,
+      "sourceConfigId": 144,
+      "block": false
+    },
+    "153": {
+      "id": 153,
+      "sizeType": 6,
+      "mountType": 35,
+      "sourceConfigId": 145,
+      "materialSlotNames": [
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_01",
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_03"
+      ],
+      "block": false
+    },
+    "154": {
+      "id": 154,
+      "sizeType": 6,
+      "mountType": 8,
+      "sourceConfigId": 146,
+      "characterIds": [
+        1501
+      ],
+      "affinity": 100,
+      "block": false
+    },
+    "155": {
+      "id": 155,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 171,
+      "block": false
+    },
+    "162": {
+      "id": 162,
+      "sizeType": 5,
+      "mountType": 36,
+      "sourceConfigId": 147,
+      "block": false
+    },
+    "163": {
+      "id": 163,
+      "sizeType": 7,
+      "mountType": 36,
+      "sourceConfigId": 181,
+      "materialSlotNames": [
+        "MI_PD_Curtain_01_A"
+      ],
+      "textureConfigIds": [
+        10
+      ],
+      "colorConfigIds": [
+        11
+      ],
+      "block": false
+    },
+    "164": {
+      "id": 164,
+      "sizeType": 6,
+      "mountType": 36,
+      "sourceConfigId": 148,
+      "block": false
+    },
+    "165": {
+      "id": 165,
+      "sizeType": 6,
+      "mountType": 8,
+      "sourceConfigId": 149,
+      "block": false
+    },
+    "166": {
+      "id": 166,
+      "sizeType": 3,
+      "mountType": 33,
+      "sourceConfigId": 151,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Toilet_Bathtub_A_Merge_Stone_01"
+      ],
+      "block": false
+    },
+    "167": {
+      "id": 167,
+      "sizeType": 4,
+      "mountType": 32,
+      "sourceConfigId": 150,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Toilet_Bathtub_A_Merge_Stone_01"
+      ],
+      "block": false
+    },
+    "231": {
+      "id": 231,
+      "sizeType": 3,
+      "mountType": 17,
+      "sourceConfigId": 12,
+      "materialSlotNames": [
+        "MI_PD_Prop_VoicepipeCafe_In_A_Ottoman_Wood_01"
+      ],
+      "textureConfigIds": [
+        1
+      ],
+      "colorConfigIds": [
+        1
+      ],
+      "block": false
+    },
+    "232": {
+      "id": 232,
+      "sizeType": 3,
+      "mountType": 17,
+      "sourceConfigId": 12,
+      "materialSlotNames": [
+        "MI_PD_Prop_VoicepipeCafe_In_A_Ottoman_Wood_01"
+      ],
+      "textureConfigIds": [
+        1
+      ],
+      "colorConfigIds": [
+        2
+      ],
+      "block": false
+    },
+    "233": {
+      "id": 233,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "234": {
+      "id": 234,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "236": {
+      "id": 236,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "237": {
+      "id": 237,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "238": {
+      "id": 238,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "239": {
+      "id": 239,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "240": {
+      "id": 240,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "241": {
+      "id": 241,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "242": {
+      "id": 242,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "243": {
+      "id": 243,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "244": {
+      "id": 244,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "245": {
+      "id": 245,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "246": {
+      "id": 246,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "247": {
+      "id": 247,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "249": {
+      "id": 249,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "250": {
+      "id": 250,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "251": {
+      "id": 251,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "252": {
+      "id": 252,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "253": {
+      "id": 253,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "254": {
+      "id": 254,
+      "sizeType": 0,
+      "mountType": 2,
+      "block": false
+    },
+    "255": {
+      "id": 255,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "256": {
+      "id": 256,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "257": {
+      "id": 257,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "258": {
+      "id": 258,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "260": {
+      "id": 260,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "261": {
+      "id": 261,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "264": {
+      "id": 264,
+      "sizeType": 0,
+      "mountType": 1,
+      "block": false
+    },
+    "265": {
+      "id": 265,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 13,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Office_A_Merge_Wood_01_D"
+      ],
+      "textureConfigIds": [
+        2
+      ],
+      "colorConfigIds": [
+        3
+      ],
+      "block": false
+    },
+    "266": {
+      "id": 266,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 14,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Sofa_A_Alone_Wood_01"
+      ],
+      "textureConfigIds": [
+        3
+      ],
+      "colorConfigIds": [
+        4
+      ],
+      "block": false
+    },
+    "267": {
+      "id": 267,
+      "sizeType": 3,
+      "mountType": 7,
+      "sourceConfigId": 17,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Sofa_C_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        4
+      ],
+      "colorConfigIds": [
+        5
+      ],
+      "block": false
+    },
+    "268": {
+      "id": 268,
+      "sizeType": 2,
+      "mountType": 7,
+      "sourceConfigId": 16,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Piano_A_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        5
+      ],
+      "colorConfigIds": [
+        6
+      ],
+      "block": false
+    },
+    "269": {
+      "id": 269,
+      "sizeType": 3,
+      "mountType": 7,
+      "sourceConfigId": 18,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Light_Droplight_I_Merge_Metal_01",
+        "MI_Gen_Prop_Cabinet_Medical_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        6,
+        6
+      ],
+      "colorConfigIds": [
+        7,
+        7
+      ],
+      "block": false
+    },
+    "270": {
+      "id": 270,
+      "sizeType": 4,
+      "mountType": 4,
+      "sourceConfigId": 121,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Sofa_C_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        4
+      ],
+      "colorConfigIds": [
+        5
+      ],
+      "block": false
+    },
+    "271": {
+      "id": 271,
+      "sizeType": 2,
+      "mountType": 28,
+      "sourceConfigId": 95,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Cabinet_Desk_C_Merge_Wood_01",
+        "MI_Gen_Prop_Cabinet_Desk_C_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        7,
+        7
+      ],
+      "colorConfigIds": [
+        8,
+        8
+      ],
+      "block": false
+    },
+    "272": {
+      "id": 272,
+      "sizeType": 2,
+      "mountType": 28,
+      "sourceConfigId": 100,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Cabinet_Exhibit_C_Merge_Wood_01",
+        "MI_Gen_Prop_Furniture_Cabinet_B_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        8,
+        8
+      ],
+      "colorConfigIds": [
+        9,
+        9
+      ],
+      "block": false
+    },
+    "273": {
+      "id": 273,
+      "sizeType": 5,
+      "mountType": 5,
+      "sourceConfigId": 11,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Furniture_TopBed_A_Merge_Wood_01",
+        "MI_Gen_Prop_Furniture_TopBed_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        9,
+        9
+      ],
+      "colorConfigIds": [
+        10,
+        10
+      ],
+      "block": false
+    },
+    "274": {
+      "id": 274,
+      "sizeType": 5,
+      "mountType": 5,
+      "sourceConfigId": 11,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Furniture_TopBed_A_Merge_Wood_01",
+        "MI_Gen_Prop_Furniture_TopBed_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        9,
+        9
+      ],
+      "colorConfigIds": [
+        12,
+        12
+      ],
+      "block": false
+    },
+    "275": {
+      "id": 275,
+      "sizeType": 4,
+      "mountType": 8,
+      "sourceConfigId": 104,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_01",
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_02",
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        11,
+        0,
+        11
+      ],
+      "colorConfigIds": [
+        13,
+        0,
+        13
+      ],
+      "block": false
+    },
+    "276": {
+      "id": 276,
+      "sizeType": 4,
+      "mountType": 31,
+      "sourceConfigId": 119,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Decorate_Byobu_A_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        12
+      ],
+      "colorConfigIds": [
+        14
+      ],
+      "block": false
+    },
+    "277": {
+      "id": 277,
+      "sizeType": 2,
+      "mountType": 19,
+      "sourceConfigId": 20,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_01",
+        "MI_Gen_Prop_Cabinet_Wardrobe_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        13,
+        13
+      ],
+      "colorConfigIds": [
+        15,
+        15
+      ],
+      "block": false
+    },
+    "278": {
+      "id": 278,
+      "sizeType": 6,
+      "mountType": 15,
+      "sourceConfigId": 7,
+      "materialSlotNames": [
+        "MI_SFR_HomeSystem_Prop_Fireplace_A_Merge_Wood_02",
+        "MI_SFR_HomeSystem_Prop_Fireplace_A_Merge_Wood_01",
+        "MI_Wall_Brick_25",
+        "MI_SFR_HomeSystem_Prop_Fireplace_A_Merge_Wood_01_LOD2",
+        "MI_PD_POI_PrestonVilla_In_A_Wall_03",
+        "MI_PD_POI_PrestonVilla_In_A_Wall_02",
+        "MI_PD_POI_PrestonVilla_In_A_Wall_01_LOD2"
+      ],
+      "colorConfigIds": [
+        16,
+        16,
+        0,
+        16,
+        16,
+        16,
+        16
+      ],
+      "block": false
+    },
+    "279": {
+      "id": 279,
+      "sizeType": 4,
+      "mountType": 16,
+      "sourceConfigId": 10,
+      "materialSlotNames": [
+        "MI_PD_TeaTable_01_A",
+        "MI_Gen_Prop_Table_CoffeeTable_B_Merge_Metal_01_LOD2"
+      ],
+      "textureConfigIds": [
+        16,
+        16
+      ],
+      "colorConfigIds": [
+        17,
+        17
+      ],
+      "block": false
+    },
+    "280": {
+      "id": 280,
+      "sizeType": 5,
+      "mountType": 5,
+      "sourceConfigId": 11,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Furniture_TopBed_A_Merge_Wood_01",
+        "MI_Gen_Prop_Furniture_TopBed_A_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        9,
+        9
+      ],
+      "colorConfigIds": [
+        18,
+        18
+      ],
+      "block": false
+    },
+    "281": {
+      "id": 281,
+      "sizeType": 3,
+      "mountType": 17,
+      "sourceConfigId": 12,
+      "materialSlotNames": [
+        "MI_PD_Prop_VoicepipeCafe_In_A_Ottoman_Wood_01"
+      ],
+      "textureConfigIds": [
+        1
+      ],
+      "colorConfigIds": [
+        19
+      ],
+      "block": false
+    },
+    "282": {
+      "id": 282,
+      "sizeType": 4,
+      "mountType": 28,
+      "sourceConfigId": 101,
+      "materialSlotNames": [
+        "MI_PD_POI_TheCornerClinic_In_A_Ornate_06",
+        "MI_Gen_Prop_Furniture_Cabinet_A_Merge_Wood_07_LOD2"
+      ],
+      "textureConfigIds": [
+        17,
+        17
+      ],
+      "colorConfigIds": [
+        20,
+        20
+      ],
+      "block": false
+    },
+    "283": {
+      "id": 283,
+      "sizeType": 4,
+      "mountType": 4,
+      "sourceConfigId": 121,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Sofa_C_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        4
+      ],
+      "colorConfigIds": [
+        21
+      ],
+      "block": false
+    },
+    "284": {
+      "id": 284,
+      "sizeType": 4,
+      "mountType": 4,
+      "sourceConfigId": 122,
+      "materialSlotNames": [
+        "MI_PD_Prop_VoicepipeCafe_In_A_Sofa_Wood_01"
+      ],
+      "textureConfigIds": [
+        18
+      ],
+      "colorConfigIds": [
+        22
+      ],
+      "block": false
+    },
+    "285": {
+      "id": 285,
+      "sizeType": 6,
+      "mountType": 4,
+      "sourceConfigId": 123,
+      "materialSlotNames": [
+        "MI_PD_POI_Dairy_In_A_Sofa_01"
+      ],
+      "textureConfigIds": [
+        19
+      ],
+      "colorConfigIds": [
+        23
+      ],
+      "block": false
+    },
+    "286": {
+      "id": 286,
+      "sizeType": 4,
+      "mountType": 32,
+      "sourceConfigId": 150,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Toilet_Bathtub_A_Merge_Stone_01"
+      ],
+      "textureConfigIds": [
+        20
+      ],
+      "colorConfigIds": [
+        24
+      ],
+      "block": false
+    },
+    "288": {
+      "id": 288,
+      "sizeType": 4,
+      "mountType": 6,
+      "sourceConfigId": 140,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Table_Office_A_Merge_Wood_01",
+        "MI_Gen_Prop_Table_Office_A_Merge_Wood_02",
+        "MI_Gen_Prop_Table_Office_B_Merge_Wood_01_LOD2"
+      ],
+      "textureConfigIds": [
+        21,
+        22,
+        21
+      ],
+      "colorConfigIds": [
+        26,
+        26,
+        26
+      ],
+      "block": false
+    },
+    "289": {
+      "id": 289,
+      "sizeType": 4,
+      "mountType": 35,
+      "sourceConfigId": 144,
+      "materialSlotNames": [
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_02",
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_03",
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_02_LOD2"
+      ],
+      "textureConfigIds": [
+        24,
+        24,
+        24
+      ],
+      "colorConfigIds": [
+        27,
+        27,
+        27
+      ],
+      "block": false
+    },
+    "290": {
+      "id": 290,
+      "sizeType": 6,
+      "mountType": 35,
+      "sourceConfigId": 145,
+      "materialSlotNames": [
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_01",
+        "MI_PD_Prop_STATS_Kitchen_A_Merge_Metal_03"
+      ],
+      "textureConfigIds": [
+        25,
+        25
+      ],
+      "colorConfigIds": [
+        28,
+        28
+      ],
+      "block": false
+    },
+    "291": {
+      "id": 291,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 172,
+      "block": false
+    },
+    "292": {
+      "id": 292,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 154,
+      "block": false
+    },
+    "293": {
+      "id": 293,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 155,
+      "block": false
+    },
+    "294": {
+      "id": 294,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 156,
+      "block": false
+    },
+    "295": {
+      "id": 295,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 157,
+      "block": false
+    },
+    "296": {
+      "id": 296,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 158,
+      "block": false
+    },
+    "297": {
+      "id": 297,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 159,
+      "block": false
+    },
+    "298": {
+      "id": 298,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 160,
+      "block": false
+    },
+    "299": {
+      "id": 299,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 161,
+      "block": false
+    },
+    "300": {
+      "id": 300,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 162,
+      "block": false
+    },
+    "301": {
+      "id": 301,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 163,
+      "block": false
+    },
+    "302": {
+      "id": 302,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 164,
+      "block": false
+    },
+    "303": {
+      "id": 303,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 165,
+      "block": false
+    },
+    "304": {
+      "id": 304,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 166,
+      "block": false
+    },
+    "305": {
+      "id": 305,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 167,
+      "block": false
+    },
+    "306": {
+      "id": 306,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 168,
+      "block": false
+    },
+    "307": {
+      "id": 307,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 169,
+      "block": false
+    },
+    "308": {
+      "id": 308,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 170,
+      "block": false
+    },
+    "309": {
+      "id": 309,
+      "sizeType": 6,
+      "mountType": 21,
+      "sourceConfigId": 153,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "block": false
+    },
+    "310": {
+      "id": 310,
+      "sizeType": 6,
+      "mountType": 38,
+      "sourceConfigId": 178,
+      "block": false
+    },
+    "311": {
+      "id": 311,
+      "sizeType": 6,
+      "mountType": 40,
+      "sourceConfigId": 180,
+      "block": false
+    },
+    "312": {
+      "id": 312,
+      "sizeType": 6,
+      "mountType": 39,
+      "sourceConfigId": 179,
+      "block": false
+    },
+    "313": {
+      "id": 313,
+      "sizeType": 2,
+      "mountType": 21,
+      "sourceConfigId": 46,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        29
+      ],
+      "block": false
+    },
+    "314": {
+      "id": 314,
+      "sizeType": 6,
+      "mountType": 21,
+      "sourceConfigId": 47,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        29
+      ],
+      "block": false
+    },
+    "315": {
+      "id": 315,
+      "sizeType": 5,
+      "mountType": 20,
+      "sourceConfigId": 48,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        30
+      ],
+      "block": false
+    },
+    "316": {
+      "id": 316,
+      "sizeType": 6,
+      "mountType": 21,
+      "sourceConfigId": 153,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        29
+      ],
+      "block": false
+    },
+    "317": {
+      "id": 317,
+      "sizeType": 6,
+      "mountType": 38,
+      "sourceConfigId": 178,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        29
+      ],
+      "block": false
+    },
+    "318": {
+      "id": 318,
+      "sizeType": 6,
+      "mountType": 40,
+      "sourceConfigId": 180,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        29
+      ],
+      "block": false
+    },
+    "319": {
+      "id": 319,
+      "sizeType": 6,
+      "mountType": 39,
+      "sourceConfigId": 179,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Fabric_Carpet_B_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        26
+      ],
+      "colorConfigIds": [
+        29
+      ],
+      "block": false
+    },
+    "320": {
+      "id": 320,
+      "sizeType": 4,
+      "mountType": 31,
+      "sourceConfigId": 119,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Decorate_Byobu_A_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        12
+      ],
+      "colorConfigIds": [
+        31
+      ],
+      "block": false
+    },
+    "321": {
+      "id": 321,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 176,
+      "block": false
+    },
+    "322": {
+      "id": 322,
+      "sizeType": 1,
+      "mountType": 9,
+      "sourceConfigId": 177,
+      "block": false
+    },
+    "324": {
+      "id": 324,
+      "sizeType": 3,
+      "mountType": 7,
+      "sourceConfigId": 17,
+      "materialSlotNames": [
+        "MI_Gen_Prop_Chair_Sofa_C_Merge_Wood_01"
+      ],
+      "textureConfigIds": [
+        4
+      ],
+      "colorConfigIds": [
+        21
+      ],
+      "block": false
+    },
+    "325": {
+      "id": 325,
+      "sizeType": 3,
+      "mountType": 19,
+      "sourceConfigId": 175,
+      "characterIds": [
+        1504
+      ],
+      "affinity": 100,
+      "block": true
+    },
+    "326": {
+      "id": 326,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "327": {
+      "id": 327,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    },
+    "328": {
+      "id": 328,
+      "sizeType": 0,
+      "mountType": 3,
+      "block": false
+    }
+  }
+}
