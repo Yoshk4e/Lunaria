@@ -252,6 +252,1267 @@
         "101100701,50",
         "101101201,50"
       ]
+    },
+    "26": {
+      "id": 26,
+      "npcGroupId": 919,
+      "expand": false,
+      "enterBattleList": [
+        "101100401,20",
+        "101100402,20",
+        "101100701,20",
+        "101101201,50"
+      ]
+    },
+    "27": {
+      "id": 27,
+      "npcGroupId": 920,
+      "expand": false,
+      "enterBattleList": [
+        "101100401,20",
+        "101100402,20",
+        "101100701,20"
+      ]
+    },
+    "28": {
+      "id": 28,
+      "npcGroupId": 100100101,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "29": {
+      "id": 29,
+      "npcGroupId": 100100102,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "30": {
+      "id": 30,
+      "npcGroupId": 100100103,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "31": {
+      "id": 31,
+      "npcGroupId": 100100104,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "32": {
+      "id": 32,
+      "npcGroupId": 100100105,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "33": {
+      "id": 33,
+      "npcGroupId": 100100106,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "34": {
+      "id": 34,
+      "npcGroupId": 100100107,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "35": {
+      "id": 35,
+      "npcGroupId": 100100108,
+      "expand": false,
+      "enterBattleList": [
+        "100100102,35",
+        "100100103,35"
+      ]
+    },
+    "36": {
+      "id": 36,
+      "npcGroupId": 100100201,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "37": {
+      "id": 37,
+      "npcGroupId": 100100202,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "38": {
+      "id": 38,
+      "npcGroupId": 100100203,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "39": {
+      "id": 39,
+      "npcGroupId": 100100204,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "40": {
+      "id": 40,
+      "npcGroupId": 100100205,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "41": {
+      "id": 41,
+      "npcGroupId": 100100206,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "42": {
+      "id": 42,
+      "npcGroupId": 100100207,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "43": {
+      "id": 43,
+      "npcGroupId": 100100208,
+      "expand": false,
+      "enterBattleList": [
+        "100100201,100"
+      ]
+    },
+    "44": {
+      "id": 44,
+      "npcGroupId": 100100301,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "45": {
+      "id": 45,
+      "npcGroupId": 100100302,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "46": {
+      "id": 46,
+      "npcGroupId": 100100303,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "47": {
+      "id": 47,
+      "npcGroupId": 100100304,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "48": {
+      "id": 48,
+      "npcGroupId": 100100305,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "49": {
+      "id": 49,
+      "npcGroupId": 100100306,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "50": {
+      "id": 50,
+      "npcGroupId": 100100307,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "51": {
+      "id": 51,
+      "npcGroupId": 100100308,
+      "expand": false,
+      "enterBattleList": [
+        "100100301,70",
+        "100100302,20",
+        "100100303,10"
+      ]
+    },
+    "52": {
+      "id": 52,
+      "npcGroupId": 100100401,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "53": {
+      "id": 53,
+      "npcGroupId": 100100402,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "54": {
+      "id": 54,
+      "npcGroupId": 100100403,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "55": {
+      "id": 55,
+      "npcGroupId": 100100404,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "56": {
+      "id": 56,
+      "npcGroupId": 100100405,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "57": {
+      "id": 57,
+      "npcGroupId": 100100406,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "58": {
+      "id": 58,
+      "npcGroupId": 100100407,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "59": {
+      "id": 59,
+      "npcGroupId": 100100408,
+      "expand": false,
+      "enterBattleList": [
+        "100100401,70",
+        "100100402,30"
+      ]
+    },
+    "60": {
+      "id": 60,
+      "npcGroupId": 100200101,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "61": {
+      "id": 61,
+      "npcGroupId": 100200102,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "62": {
+      "id": 62,
+      "npcGroupId": 100200103,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "63": {
+      "id": 63,
+      "npcGroupId": 100200104,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "64": {
+      "id": 64,
+      "npcGroupId": 100200105,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "65": {
+      "id": 65,
+      "npcGroupId": 100200106,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "66": {
+      "id": 66,
+      "npcGroupId": 100200107,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "67": {
+      "id": 67,
+      "npcGroupId": 100200108,
+      "expand": false,
+      "enterBattleList": [
+        "100200101,70",
+        "100200102,30"
+      ]
+    },
+    "68": {
+      "id": 68,
+      "npcGroupId": 100200201,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "69": {
+      "id": 69,
+      "npcGroupId": 100200202,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "70": {
+      "id": 70,
+      "npcGroupId": 100200203,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "71": {
+      "id": 71,
+      "npcGroupId": 100200204,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "72": {
+      "id": 72,
+      "npcGroupId": 100200205,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "73": {
+      "id": 73,
+      "npcGroupId": 100200206,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "74": {
+      "id": 74,
+      "npcGroupId": 100200207,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "75": {
+      "id": 75,
+      "npcGroupId": 100200208,
+      "expand": false,
+      "enterBattleList": [
+        "100200201,70",
+        "100200202,30"
+      ]
+    },
+    "76": {
+      "id": 76,
+      "npcGroupId": 100200301,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "77": {
+      "id": 77,
+      "npcGroupId": 100200302,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "78": {
+      "id": 78,
+      "npcGroupId": 100200303,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "79": {
+      "id": 79,
+      "npcGroupId": 100200304,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "80": {
+      "id": 80,
+      "npcGroupId": 100200305,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "81": {
+      "id": 81,
+      "npcGroupId": 100200306,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "82": {
+      "id": 82,
+      "npcGroupId": 100200307,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "83": {
+      "id": 83,
+      "npcGroupId": 100200308,
+      "expand": false,
+      "enterBattleList": [
+        "100200301,70",
+        "100200302,20",
+        "100200303,10"
+      ]
+    },
+    "84": {
+      "id": 84,
+      "npcGroupId": 100200401,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "85": {
+      "id": 85,
+      "npcGroupId": 100200402,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "86": {
+      "id": 86,
+      "npcGroupId": 100200403,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "87": {
+      "id": 87,
+      "npcGroupId": 100200404,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "88": {
+      "id": 88,
+      "npcGroupId": 100200405,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "89": {
+      "id": 89,
+      "npcGroupId": 100200406,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "90": {
+      "id": 90,
+      "npcGroupId": 100200407,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "91": {
+      "id": 91,
+      "npcGroupId": 100200408,
+      "expand": false,
+      "enterBattleList": [
+        "100200401,70",
+        "100200402,20",
+        "100200401,10"
+      ]
+    },
+    "92": {
+      "id": 92,
+      "npcGroupId": 100200501,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "93": {
+      "id": 93,
+      "npcGroupId": 100200502,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "94": {
+      "id": 94,
+      "npcGroupId": 100200503,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "95": {
+      "id": 95,
+      "npcGroupId": 100200504,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "96": {
+      "id": 96,
+      "npcGroupId": 100200505,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "97": {
+      "id": 97,
+      "npcGroupId": 100200506,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "98": {
+      "id": 98,
+      "npcGroupId": 100200507,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "99": {
+      "id": 99,
+      "npcGroupId": 100200508,
+      "expand": false,
+      "enterBattleList": [
+        "100200501,70",
+        "100200502,20",
+        "100200503,10"
+      ]
+    },
+    "100": {
+      "id": 100,
+      "npcGroupId": 100200601,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "101": {
+      "id": 101,
+      "npcGroupId": 100200602,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "102": {
+      "id": 102,
+      "npcGroupId": 100200603,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "103": {
+      "id": 103,
+      "npcGroupId": 100200604,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "104": {
+      "id": 104,
+      "npcGroupId": 100200605,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "105": {
+      "id": 105,
+      "npcGroupId": 100200606,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "106": {
+      "id": 106,
+      "npcGroupId": 100200607,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "107": {
+      "id": 107,
+      "npcGroupId": 100200608,
+      "expand": false,
+      "enterBattleList": [
+        "100200601,70",
+        "100200602,30"
+      ]
+    },
+    "108": {
+      "id": 108,
+      "npcGroupId": 100400101,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "109": {
+      "id": 109,
+      "npcGroupId": 100400102,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "110": {
+      "id": 110,
+      "npcGroupId": 100400103,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "111": {
+      "id": 111,
+      "npcGroupId": 100400104,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "112": {
+      "id": 112,
+      "npcGroupId": 100400105,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "113": {
+      "id": 113,
+      "npcGroupId": 100400106,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "114": {
+      "id": 114,
+      "npcGroupId": 100400107,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "115": {
+      "id": 115,
+      "npcGroupId": 100400108,
+      "expand": false,
+      "enterBattleList": [
+        "100400101,90",
+        "100400102,10"
+      ]
+    },
+    "116": {
+      "id": 116,
+      "npcGroupId": 100400201,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "117": {
+      "id": 117,
+      "npcGroupId": 100400202,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "118": {
+      "id": 118,
+      "npcGroupId": 100400203,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "119": {
+      "id": 119,
+      "npcGroupId": 100400204,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "120": {
+      "id": 120,
+      "npcGroupId": 100400205,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "121": {
+      "id": 121,
+      "npcGroupId": 100400206,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "122": {
+      "id": 122,
+      "npcGroupId": 100400207,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "123": {
+      "id": 123,
+      "npcGroupId": 100400208,
+      "expand": false,
+      "enterBattleList": [
+        "100400201,70",
+        "100400202,30"
+      ]
+    },
+    "124": {
+      "id": 124,
+      "npcGroupId": 3110701,
+      "expand": false,
+      "enterBattleList": [
+        "1030114,100"
+      ]
+    },
+    "125": {
+      "id": 125,
+      "npcGroupId": 1001001001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "126": {
+      "id": 126,
+      "npcGroupId": 1001001002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "127": {
+      "id": 127,
+      "npcGroupId": 1001001003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "128": {
+      "id": 128,
+      "npcGroupId": 1001002001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "129": {
+      "id": 129,
+      "npcGroupId": 1001002002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "130": {
+      "id": 130,
+      "npcGroupId": 1001002003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "131": {
+      "id": 131,
+      "npcGroupId": 1001003001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "132": {
+      "id": 132,
+      "npcGroupId": 1001003002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "133": {
+      "id": 133,
+      "npcGroupId": 1001003003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "134": {
+      "id": 134,
+      "npcGroupId": 1001004001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "135": {
+      "id": 135,
+      "npcGroupId": 1001004002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "136": {
+      "id": 136,
+      "npcGroupId": 1001004003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "137": {
+      "id": 137,
+      "npcGroupId": 1004001001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "138": {
+      "id": 138,
+      "npcGroupId": 1004001002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "139": {
+      "id": 139,
+      "npcGroupId": 1004001003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "140": {
+      "id": 140,
+      "npcGroupId": 1004002001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "141": {
+      "id": 141,
+      "npcGroupId": 1004002002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "142": {
+      "id": 142,
+      "npcGroupId": 1004002003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "143": {
+      "id": 143,
+      "npcGroupId": 1002003001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "144": {
+      "id": 144,
+      "npcGroupId": 1002004001,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "145": {
+      "id": 145,
+      "npcGroupId": 1002001001,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "146": {
+      "id": 146,
+      "npcGroupId": 100400211,
+      "expand": false,
+      "enterBattleList": [
+        "100400211,100"
+      ]
+    },
+    "147": {
+      "id": 147,
+      "npcGroupId": 1101001001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "148": {
+      "id": 148,
+      "npcGroupId": 1101001002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "149": {
+      "id": 149,
+      "npcGroupId": 1101001003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "150": {
+      "id": 150,
+      "npcGroupId": 1101002001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "151": {
+      "id": 151,
+      "npcGroupId": 1101002002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "152": {
+      "id": 152,
+      "npcGroupId": 1101002003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "153": {
+      "id": 153,
+      "npcGroupId": 1101003001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "154": {
+      "id": 154,
+      "npcGroupId": 1101003002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "155": {
+      "id": 155,
+      "npcGroupId": 1101003003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "156": {
+      "id": 156,
+      "npcGroupId": 1101004001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "157": {
+      "id": 157,
+      "npcGroupId": 1101004002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "158": {
+      "id": 158,
+      "npcGroupId": 1101004003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "159": {
+      "id": 159,
+      "npcGroupId": 1104001001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "160": {
+      "id": 160,
+      "npcGroupId": 1104001002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "161": {
+      "id": 161,
+      "npcGroupId": 1104001003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "162": {
+      "id": 162,
+      "npcGroupId": 1104002001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "163": {
+      "id": 163,
+      "npcGroupId": 1104002002,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "164": {
+      "id": 164,
+      "npcGroupId": 1104002003,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
+    },
+    "165": {
+      "id": 165,
+      "npcGroupId": 1102003001,
+      "expand": false,
+      "enterBattleList": [
+        "100100402,100"
+      ]
+    },
+    "166": {
+      "id": 166,
+      "npcGroupId": 1102004001,
+      "expand": false,
+      "enterBattleList": [
+        "100200503,100"
+      ]
+    },
+    "167": {
+      "id": 167,
+      "npcGroupId": 1102001001,
+      "expand": false,
+      "enterBattleList": [
+        "100400102,100"
+      ]
     }
   }
 }

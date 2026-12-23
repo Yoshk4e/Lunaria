@@ -1,0 +1,89 @@
+{
+  "P_LineMonsterLimitData": {
+    "1962891085": {
+      "id": 1962891085,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891086": {
+      "id": 1962891086,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891087": {
+      "id": 1962891087,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891082": {
+      "id": 1962891082,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891083": {
+      "id": 1962891083,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891084": {
+      "id": 1962891084,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891088": {
+      "id": 1962891088,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891091": {
+      "id": 1962891091,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891094": {
+      "id": 1962891094,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891095": {
+      "id": 1962891095,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891098": {
+      "id": 1962891098,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891099": {
+      "id": 1962891099,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891100": {
+      "id": 1962891100,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "1962891164": {
+      "id": 1962891164,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "397": {
+      "id": 397,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "238": {
+      "id": 238,
+      "mapCfgId": 100,
+      "limitCount": 3
+    },
+    "399": {
+      "id": 399,
+      "mapCfgId": 100,
+      "limitCount": 3
+    }
+  }
+}

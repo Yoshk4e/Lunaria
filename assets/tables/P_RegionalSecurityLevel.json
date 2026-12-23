@@ -1,0 +1,24 @@
+{
+  "P_RegionalSecurityLevel": {
+    "1": {
+      "id": 1,
+      "safetyVal": 0,
+      "desc": 1820100021
+    },
+    "2": {
+      "id": 2,
+      "safetyVal": 20,
+      "desc": 1820100020
+    },
+    "3": {
+      "id": 3,
+      "safetyVal": 50,
+      "desc": 1820100019
+    },
+    "4": {
+      "id": 4,
+      "safetyVal": 80,
+      "desc": 1820100018
+    }
+  }
+}
