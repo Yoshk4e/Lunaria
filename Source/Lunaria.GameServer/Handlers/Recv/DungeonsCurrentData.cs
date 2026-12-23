@@ -7,19 +7,19 @@ public sealed class HandleDungeonsCurrentData
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsDungeonsCurrentData)]
-    public async Task<SCDungeonsCurrentData> OnPacket(NetContext ctx, CSDungeonsCurrentData req)
+    public Task<SCDungeonsCurrentData> OnPacket(NetContext ctx, CSDungeonsCurrentData req)
     {
         if (req.Info is {} info)
         {
-            var outcome = ctx.Player.AdoptDungeonCurrent(info.DungeonsId, info.BattleId);
+            var result = ctx.Player.AdoptDungeonCurrent(info);
 
-            if (outcome.Code != 0)
-                return new SCDungeonsCurrentData { Result = outcome.Code };
+            if (result != 0)
+                return Task.FromResult(new SCDungeonsCurrentData { Result = result });
         }
 
-        return new SCDungeonsCurrentData {
+        return Task.FromResult(new SCDungeonsCurrentData {
             Result = 0,
-            Info = req.Info
-        };
+            Info = ctx.Player.Dungeons.ToCurrentData()
+        });
     }
 }

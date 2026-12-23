@@ -1,0 +1,40 @@
+{
+  "P_AbyssTargetTaskTable": {
+    "100101": {
+      "id": 100101,
+      "taskType": 1,
+      "costTime": 180,
+      "desc": 1880000101
+    },
+    "100102": {
+      "id": 100102,
+      "taskType": 1,
+      "costTime": 130,
+      "desc": 1880000102
+    },
+    "100103": {
+      "id": 100103,
+      "taskType": 1,
+      "costTime": 90,
+      "desc": 1880000103
+    },
+    "100104": {
+      "id": 100104,
+      "taskType": 1,
+      "costTime": 360,
+      "desc": 1880000167
+    },
+    "100105": {
+      "id": 100105,
+      "taskType": 1,
+      "costTime": 260,
+      "desc": 1880000168
+    },
+    "100106": {
+      "id": 100106,
+      "taskType": 1,
+      "costTime": 180,
+      "desc": 1880000169
+    }
+  }
+}

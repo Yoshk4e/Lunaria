@@ -1,0 +1,2942 @@
+{
+  "P_AbyssRoomTable": {
+    "100101": {
+      "id": 100101,
+      "battleId": 203002011,
+      "affixId": 61001,
+      "attributeId": 2041,
+      "monsterLevelId": 25,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32001
+      ]
+    },
+    "100201": {
+      "id": 100201,
+      "battleId": 203002021,
+      "affixId": 61001,
+      "attributeId": 2042,
+      "monsterLevelId": 30,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        30002
+      ]
+    },
+    "100301": {
+      "id": 100301,
+      "battleId": 203002031,
+      "affixId": 61001,
+      "attributeId": 2043,
+      "monsterLevelId": 35,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "100401": {
+      "id": 100401,
+      "battleId": 203002041,
+      "affixId": 61001,
+      "attributeId": 2044,
+      "monsterLevelId": 40,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32004
+      ]
+    },
+    "100501": {
+      "id": 100501,
+      "battleId": 203002051,
+      "affixId": 61001,
+      "attributeId": 2045,
+      "monsterLevelId": 45,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31001
+      ]
+    },
+    "100502": {
+      "id": 100502,
+      "battleId": 203002052,
+      "affixId": 61001,
+      "attributeId": 2046,
+      "monsterLevelId": 45,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        36007
+      ]
+    },
+    "100601": {
+      "id": 100601,
+      "battleId": 203002061,
+      "affixId": 61001,
+      "attributeId": 2047,
+      "monsterLevelId": 50,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31005
+      ]
+    },
+    "100602": {
+      "id": 100602,
+      "battleId": 203002062,
+      "affixId": 61001,
+      "attributeId": 2048,
+      "monsterLevelId": 50,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35001
+      ]
+    },
+    "100701": {
+      "id": 100701,
+      "battleId": 203002071,
+      "affixId": 61001,
+      "attributeId": 2049,
+      "monsterLevelId": 65,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        34003
+      ]
+    },
+    "100702": {
+      "id": 100702,
+      "battleId": 203002072,
+      "affixId": 61001,
+      "attributeId": 2050,
+      "monsterLevelId": 65,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        34002
+      ]
+    },
+    "100801": {
+      "id": 100801,
+      "battleId": 203002081,
+      "affixId": 61001,
+      "attributeId": 2051,
+      "monsterLevelId": 70,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "100802": {
+      "id": 100802,
+      "battleId": 203002082,
+      "affixId": 61001,
+      "attributeId": 2052,
+      "monsterLevelId": 70,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "100901": {
+      "id": 100901,
+      "battleId": 203002091,
+      "affixId": 61001,
+      "attributeId": 2053,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "100902": {
+      "id": 100902,
+      "battleId": 203002092,
+      "affixId": 61001,
+      "attributeId": 2054,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        80101
+      ]
+    },
+    "101001": {
+      "id": 101001,
+      "battleId": 203002101,
+      "affixId": 61001,
+      "attributeId": 2055,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "101002": {
+      "id": 101002,
+      "battleId": 203002102,
+      "affixId": 61001,
+      "attributeId": 2056,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        7200302
+      ]
+    },
+    "200101": {
+      "id": 200101,
+      "battleId": 203003011,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "200102": {
+      "id": 200102,
+      "battleId": 203003012,
+      "affixId": 61012,
+      "attributeId": 2058,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "200201": {
+      "id": 200201,
+      "battleId": 203003021,
+      "affixId": 61011,
+      "attributeId": 2059,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "200202": {
+      "id": 200202,
+      "battleId": 203003022,
+      "affixId": 61012,
+      "attributeId": 2060,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "200301": {
+      "id": 200301,
+      "battleId": 203003031,
+      "affixId": 61011,
+      "attributeId": 2061,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "200302": {
+      "id": 200302,
+      "battleId": 203003032,
+      "affixId": 61012,
+      "attributeId": 2062,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "200401": {
+      "id": 200401,
+      "battleId": 203003041,
+      "affixId": 61011,
+      "attributeId": 2063,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "200402": {
+      "id": 200402,
+      "battleId": 203003042,
+      "affixId": 61012,
+      "attributeId": 2064,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "200501": {
+      "id": 200501,
+      "battleId": 203003051,
+      "affixId": 61011,
+      "attributeId": 2065,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "200502": {
+      "id": 200502,
+      "battleId": 203003052,
+      "affixId": 61012,
+      "attributeId": 2066,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "200601": {
+      "id": 200601,
+      "battleId": 203003061,
+      "affixId": 61011,
+      "attributeId": 2067,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35001
+      ]
+    },
+    "200602": {
+      "id": 200602,
+      "battleId": 203003062,
+      "affixId": 61012,
+      "attributeId": 2068,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "200701": {
+      "id": 200701,
+      "battleId": 203003071,
+      "affixId": 61011,
+      "attributeId": 2069,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "200702": {
+      "id": 200702,
+      "battleId": 203003072,
+      "affixId": 61012,
+      "attributeId": 2070,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "300101": {
+      "id": 300101,
+      "battleId": 203004011,
+      "affixId": 161013,
+      "attributeId": 2071,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "300102": {
+      "id": 300102,
+      "battleId": 203004012,
+      "affixId": 161014,
+      "attributeId": 2072,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        34001
+      ]
+    },
+    "300201": {
+      "id": 300201,
+      "battleId": 203004021,
+      "affixId": 161013,
+      "attributeId": 2073,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        30010
+      ]
+    },
+    "300202": {
+      "id": 300202,
+      "battleId": 203004022,
+      "affixId": 161014,
+      "attributeId": 2074,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        80101
+      ]
+    },
+    "300301": {
+      "id": 300301,
+      "battleId": 203004031,
+      "affixId": 161013,
+      "attributeId": 2075,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        38001
+      ]
+    },
+    "300302": {
+      "id": 300302,
+      "battleId": 203004032,
+      "affixId": 161014,
+      "attributeId": 2076,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "300401": {
+      "id": 300401,
+      "battleId": 203004041,
+      "affixId": 161013,
+      "attributeId": 2077,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        34003
+      ]
+    },
+    "300402": {
+      "id": 300402,
+      "battleId": 203004042,
+      "affixId": 161014,
+      "attributeId": 2078,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "300501": {
+      "id": 300501,
+      "battleId": 203004051,
+      "affixId": 161013,
+      "attributeId": 2079,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32004
+      ]
+    },
+    "300502": {
+      "id": 300502,
+      "battleId": 203004052,
+      "affixId": 161014,
+      "attributeId": 2080,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        71001
+      ]
+    },
+    "300601": {
+      "id": 300601,
+      "battleId": 203004061,
+      "affixId": 161013,
+      "attributeId": 2081,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42002
+      ]
+    },
+    "300602": {
+      "id": 300602,
+      "battleId": 203004062,
+      "affixId": 161014,
+      "attributeId": 2082,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        33004
+      ]
+    },
+    "300701": {
+      "id": 300701,
+      "battleId": 203004071,
+      "affixId": 161013,
+      "attributeId": 2083,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        72001
+      ]
+    },
+    "300702": {
+      "id": 300702,
+      "battleId": 203004072,
+      "affixId": 161014,
+      "attributeId": 2084,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "400101": {
+      "id": 400101,
+      "battleId": 203011011,
+      "affixId": 161021,
+      "attributeId": 2085,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        33002
+      ]
+    },
+    "400102": {
+      "id": 400102,
+      "battleId": 203011012,
+      "affixId": 161022,
+      "attributeId": 2086,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        33004
+      ]
+    },
+    "400201": {
+      "id": 400201,
+      "battleId": 203011021,
+      "affixId": 161021,
+      "attributeId": 2087,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        33003
+      ]
+    },
+    "400202": {
+      "id": 400202,
+      "battleId": 203011022,
+      "affixId": 161022,
+      "attributeId": 2088,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        30020
+      ]
+    },
+    "400301": {
+      "id": 400301,
+      "battleId": 203011031,
+      "affixId": 161021,
+      "attributeId": 2089,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        38001
+      ]
+    },
+    "400302": {
+      "id": 400302,
+      "battleId": 203011032,
+      "affixId": 161022,
+      "attributeId": 2090,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        79001
+      ]
+    },
+    "400401": {
+      "id": 400401,
+      "battleId": 203011041,
+      "affixId": 161021,
+      "attributeId": 2091,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35004
+      ]
+    },
+    "400402": {
+      "id": 400402,
+      "battleId": 203011042,
+      "affixId": 161022,
+      "attributeId": 2092,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "400501": {
+      "id": 400501,
+      "battleId": 203011051,
+      "affixId": 161021,
+      "attributeId": 2093,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "400502": {
+      "id": 400502,
+      "battleId": 203011052,
+      "affixId": 161022,
+      "attributeId": 2094,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        72001
+      ]
+    },
+    "400601": {
+      "id": 400601,
+      "battleId": 203011061,
+      "affixId": 161021,
+      "attributeId": 2095,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32004
+      ]
+    },
+    "400602": {
+      "id": 400602,
+      "battleId": 203011062,
+      "affixId": 161022,
+      "attributeId": 2096,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "400701": {
+      "id": 400701,
+      "battleId": 203011071,
+      "affixId": 161021,
+      "attributeId": 2097,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        80201
+      ]
+    },
+    "400702": {
+      "id": 400702,
+      "battleId": 203011072,
+      "affixId": 161022,
+      "attributeId": 2098,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        81001
+      ]
+    },
+    "500101": {
+      "id": 500101,
+      "battleId": 203012011,
+      "affixId": 161023,
+      "attributeId": 2099,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31004
+      ]
+    },
+    "500102": {
+      "id": 500102,
+      "battleId": 203012012,
+      "affixId": 161024,
+      "attributeId": 2100,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        34002
+      ]
+    },
+    "500201": {
+      "id": 500201,
+      "battleId": 203012021,
+      "affixId": 161023,
+      "attributeId": 2101,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        36003
+      ]
+    },
+    "500202": {
+      "id": 500202,
+      "battleId": 203012022,
+      "affixId": 161024,
+      "attributeId": 2102,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        83003
+      ]
+    },
+    "500301": {
+      "id": 500301,
+      "battleId": 203012031,
+      "affixId": 161023,
+      "attributeId": 2103,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35003
+      ]
+    },
+    "500302": {
+      "id": 500302,
+      "battleId": 203012032,
+      "affixId": 161024,
+      "attributeId": 2104,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        71001
+      ]
+    },
+    "500401": {
+      "id": 500401,
+      "battleId": 203012041,
+      "affixId": 161023,
+      "attributeId": 2105,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35001
+      ]
+    },
+    "500402": {
+      "id": 500402,
+      "battleId": 203012042,
+      "affixId": 161024,
+      "attributeId": 2106,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        72003
+      ]
+    },
+    "500501": {
+      "id": 500501,
+      "battleId": 203012051,
+      "affixId": 161023,
+      "attributeId": 2107,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        34004
+      ]
+    },
+    "500502": {
+      "id": 500502,
+      "battleId": 203012052,
+      "affixId": 161024,
+      "attributeId": 2108,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        72001
+      ]
+    },
+    "500601": {
+      "id": 500601,
+      "battleId": 203012061,
+      "affixId": 161023,
+      "attributeId": 2109,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        30003
+      ]
+    },
+    "500602": {
+      "id": 500602,
+      "battleId": 203012062,
+      "affixId": 161024,
+      "attributeId": 2110,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        80101
+      ]
+    },
+    "500701": {
+      "id": 500701,
+      "battleId": 203012071,
+      "affixId": 161023,
+      "attributeId": 2111,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "500702": {
+      "id": 500702,
+      "battleId": 203012072,
+      "affixId": 161024,
+      "attributeId": 2112,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        79001
+      ]
+    },
+    "600101": {
+      "id": 600101,
+      "battleId": 203013011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "600102": {
+      "id": 600102,
+      "battleId": 203013012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "600201": {
+      "id": 600201,
+      "battleId": 203013021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "600202": {
+      "id": 600202,
+      "battleId": 203013022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "600301": {
+      "id": 600301,
+      "battleId": 203013031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "600302": {
+      "id": 600302,
+      "battleId": 203013032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "600401": {
+      "id": 600401,
+      "battleId": 203013041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "600402": {
+      "id": 600402,
+      "battleId": 203013042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "600501": {
+      "id": 600501,
+      "battleId": 203013051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "600502": {
+      "id": 600502,
+      "battleId": 203013052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "600601": {
+      "id": 600601,
+      "battleId": 203013061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "600602": {
+      "id": 600602,
+      "battleId": 203013062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "600701": {
+      "id": 600701,
+      "battleId": 203013071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "600702": {
+      "id": 600702,
+      "battleId": 203013072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "700101": {
+      "id": 700101,
+      "battleId": 203014011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "700102": {
+      "id": 700102,
+      "battleId": 203014012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "700201": {
+      "id": 700201,
+      "battleId": 203014021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "700202": {
+      "id": 700202,
+      "battleId": 203014022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "700301": {
+      "id": 700301,
+      "battleId": 203014031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "700302": {
+      "id": 700302,
+      "battleId": 203014032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "700401": {
+      "id": 700401,
+      "battleId": 203014041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "700402": {
+      "id": 700402,
+      "battleId": 203014042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "700501": {
+      "id": 700501,
+      "battleId": 203014051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "700502": {
+      "id": 700502,
+      "battleId": 203014052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "700601": {
+      "id": 700601,
+      "battleId": 203014061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "700602": {
+      "id": 700602,
+      "battleId": 203014062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "700701": {
+      "id": 700701,
+      "battleId": 203014071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "700702": {
+      "id": 700702,
+      "battleId": 203014072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "800101": {
+      "id": 800101,
+      "battleId": 203015011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "800102": {
+      "id": 800102,
+      "battleId": 203015012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "800201": {
+      "id": 800201,
+      "battleId": 203015021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "800202": {
+      "id": 800202,
+      "battleId": 203015022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "800301": {
+      "id": 800301,
+      "battleId": 203015031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "800302": {
+      "id": 800302,
+      "battleId": 203015032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "800401": {
+      "id": 800401,
+      "battleId": 203015041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "800402": {
+      "id": 800402,
+      "battleId": 203015042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "800501": {
+      "id": 800501,
+      "battleId": 203015051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "800502": {
+      "id": 800502,
+      "battleId": 203015052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "800601": {
+      "id": 800601,
+      "battleId": 203015061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "800602": {
+      "id": 800602,
+      "battleId": 203015062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "800701": {
+      "id": 800701,
+      "battleId": 203015071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "800702": {
+      "id": 800702,
+      "battleId": 203015072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "900101": {
+      "id": 900101,
+      "battleId": 203016011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "900102": {
+      "id": 900102,
+      "battleId": 203016012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "900201": {
+      "id": 900201,
+      "battleId": 203016021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "900202": {
+      "id": 900202,
+      "battleId": 203016022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "900301": {
+      "id": 900301,
+      "battleId": 203016031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "900302": {
+      "id": 900302,
+      "battleId": 203016032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "900401": {
+      "id": 900401,
+      "battleId": 203016041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "900402": {
+      "id": 900402,
+      "battleId": 203016042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "900501": {
+      "id": 900501,
+      "battleId": 203016051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "900502": {
+      "id": 900502,
+      "battleId": 203016052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "900601": {
+      "id": 900601,
+      "battleId": 203016061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "900602": {
+      "id": 900602,
+      "battleId": 203016062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "900701": {
+      "id": 900701,
+      "battleId": 203016071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "900702": {
+      "id": 900702,
+      "battleId": 203016072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1000101": {
+      "id": 1000101,
+      "battleId": 203017011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1000102": {
+      "id": 1000102,
+      "battleId": 203017012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1000201": {
+      "id": 1000201,
+      "battleId": 203017021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1000202": {
+      "id": 1000202,
+      "battleId": 203017022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1000301": {
+      "id": 1000301,
+      "battleId": 203017031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1000302": {
+      "id": 1000302,
+      "battleId": 203017032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1000401": {
+      "id": 1000401,
+      "battleId": 203017041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1000402": {
+      "id": 1000402,
+      "battleId": 203017042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1000501": {
+      "id": 1000501,
+      "battleId": 203017051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1000502": {
+      "id": 1000502,
+      "battleId": 203017052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1000601": {
+      "id": 1000601,
+      "battleId": 203017061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1000602": {
+      "id": 1000602,
+      "battleId": 203017062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1000701": {
+      "id": 1000701,
+      "battleId": 203017071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1000702": {
+      "id": 1000702,
+      "battleId": 203017072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1100101": {
+      "id": 1100101,
+      "battleId": 203018011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1100102": {
+      "id": 1100102,
+      "battleId": 203018012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1100201": {
+      "id": 1100201,
+      "battleId": 203018021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1100202": {
+      "id": 1100202,
+      "battleId": 203018022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1100301": {
+      "id": 1100301,
+      "battleId": 203018031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1100302": {
+      "id": 1100302,
+      "battleId": 203018032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1100401": {
+      "id": 1100401,
+      "battleId": 203018041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1100402": {
+      "id": 1100402,
+      "battleId": 203018042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1100501": {
+      "id": 1100501,
+      "battleId": 203018051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1100502": {
+      "id": 1100502,
+      "battleId": 203018052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1100601": {
+      "id": 1100601,
+      "battleId": 203018061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1100602": {
+      "id": 1100602,
+      "battleId": 203018062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1100701": {
+      "id": 1100701,
+      "battleId": 203018071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1100702": {
+      "id": 1100702,
+      "battleId": 203018072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1200101": {
+      "id": 1200101,
+      "battleId": 203019011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1200102": {
+      "id": 1200102,
+      "battleId": 203019012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1200201": {
+      "id": 1200201,
+      "battleId": 203019021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1200202": {
+      "id": 1200202,
+      "battleId": 203019022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1200301": {
+      "id": 1200301,
+      "battleId": 203019031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1200302": {
+      "id": 1200302,
+      "battleId": 203019032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1200401": {
+      "id": 1200401,
+      "battleId": 203019041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1200402": {
+      "id": 1200402,
+      "battleId": 203019042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1200501": {
+      "id": 1200501,
+      "battleId": 203019051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1200502": {
+      "id": 1200502,
+      "battleId": 203019052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1200601": {
+      "id": 1200601,
+      "battleId": 203019061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1200602": {
+      "id": 1200602,
+      "battleId": 203019062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1200701": {
+      "id": 1200701,
+      "battleId": 203019071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1200702": {
+      "id": 1200702,
+      "battleId": 203019072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1300101": {
+      "id": 1300101,
+      "battleId": 203020011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1300102": {
+      "id": 1300102,
+      "battleId": 203020012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1300201": {
+      "id": 1300201,
+      "battleId": 203020021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1300202": {
+      "id": 1300202,
+      "battleId": 203020022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1300301": {
+      "id": 1300301,
+      "battleId": 203020031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1300302": {
+      "id": 1300302,
+      "battleId": 203020032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1300401": {
+      "id": 1300401,
+      "battleId": 203020041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1300402": {
+      "id": 1300402,
+      "battleId": 203020042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1300501": {
+      "id": 1300501,
+      "battleId": 203020051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1300502": {
+      "id": 1300502,
+      "battleId": 203020052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1300601": {
+      "id": 1300601,
+      "battleId": 203020061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1300602": {
+      "id": 1300602,
+      "battleId": 203020062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1300701": {
+      "id": 1300701,
+      "battleId": 203020071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1300702": {
+      "id": 1300702,
+      "battleId": 203020072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1400101": {
+      "id": 1400101,
+      "battleId": 203021011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1400102": {
+      "id": 1400102,
+      "battleId": 203021012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1400201": {
+      "id": 1400201,
+      "battleId": 203021021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1400202": {
+      "id": 1400202,
+      "battleId": 203021022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1400301": {
+      "id": 1400301,
+      "battleId": 203021031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1400302": {
+      "id": 1400302,
+      "battleId": 203021032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1400401": {
+      "id": 1400401,
+      "battleId": 203021041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1400402": {
+      "id": 1400402,
+      "battleId": 203021042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1400501": {
+      "id": 1400501,
+      "battleId": 203021051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1400502": {
+      "id": 1400502,
+      "battleId": 203021052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1400601": {
+      "id": 1400601,
+      "battleId": 203021061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1400602": {
+      "id": 1400602,
+      "battleId": 203021062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1400701": {
+      "id": 1400701,
+      "battleId": 203021071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1400702": {
+      "id": 1400702,
+      "battleId": 203021072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1500101": {
+      "id": 1500101,
+      "battleId": 203022011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1500102": {
+      "id": 1500102,
+      "battleId": 203022012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1500201": {
+      "id": 1500201,
+      "battleId": 203022021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1500202": {
+      "id": 1500202,
+      "battleId": 203022022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1500301": {
+      "id": 1500301,
+      "battleId": 203022031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1500302": {
+      "id": 1500302,
+      "battleId": 203022032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1500401": {
+      "id": 1500401,
+      "battleId": 203022041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1500402": {
+      "id": 1500402,
+      "battleId": 203022042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1500501": {
+      "id": 1500501,
+      "battleId": 203022051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1500502": {
+      "id": 1500502,
+      "battleId": 203022052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1500601": {
+      "id": 1500601,
+      "battleId": 203022061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1500602": {
+      "id": 1500602,
+      "battleId": 203022062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1500701": {
+      "id": 1500701,
+      "battleId": 203022071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1500702": {
+      "id": 1500702,
+      "battleId": 203022072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    },
+    "1600101": {
+      "id": 1600101,
+      "battleId": 203023011,
+      "affixId": 61011,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32002
+      ]
+    },
+    "1600102": {
+      "id": 1600102,
+      "battleId": 203023012,
+      "affixId": 61012,
+      "attributeId": 2051,
+      "monsterLevelId": 75,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        32003
+      ]
+    },
+    "1600201": {
+      "id": 1600201,
+      "battleId": 203023021,
+      "affixId": 61011,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        42001
+      ]
+    },
+    "1600202": {
+      "id": 1600202,
+      "battleId": 203023022,
+      "affixId": 61012,
+      "attributeId": 2052,
+      "monsterLevelId": 80,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        75001
+      ]
+    },
+    "1600301": {
+      "id": 1600301,
+      "battleId": 203023031,
+      "affixId": 61011,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        31006
+      ]
+    },
+    "1600302": {
+      "id": 1600302,
+      "battleId": 203023032,
+      "affixId": 61012,
+      "attributeId": 2053,
+      "monsterLevelId": 85,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78001
+      ]
+    },
+    "1600401": {
+      "id": 1600401,
+      "battleId": 203023041,
+      "affixId": 61011,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        37001
+      ]
+    },
+    "1600402": {
+      "id": 1600402,
+      "battleId": 203023042,
+      "affixId": 61012,
+      "attributeId": 2054,
+      "monsterLevelId": 90,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76001
+      ]
+    },
+    "1600501": {
+      "id": 1600501,
+      "battleId": 203023051,
+      "affixId": 61011,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        41010
+      ]
+    },
+    "1600502": {
+      "id": 1600502,
+      "battleId": 203023052,
+      "affixId": 61012,
+      "attributeId": 2055,
+      "monsterLevelId": 95,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        77001
+      ]
+    },
+    "1600601": {
+      "id": 1600601,
+      "battleId": 203023061,
+      "affixId": 61011,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        35007
+      ]
+    },
+    "1600602": {
+      "id": 1600602,
+      "battleId": 203023062,
+      "affixId": 61012,
+      "attributeId": 2056,
+      "monsterLevelId": 100,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        76002
+      ]
+    },
+    "1600701": {
+      "id": 1600701,
+      "battleId": 203023071,
+      "affixId": 61011,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        74001
+      ]
+    },
+    "1600702": {
+      "id": 1600702,
+      "battleId": 203023072,
+      "affixId": 61012,
+      "attributeId": 2057,
+      "monsterLevelId": 110,
+      "hp": 10000,
+      "energy": 10000,
+      "switchSkill": 0,
+      "bossPreview": [
+        78002
+      ]
+    }
+  }
+}

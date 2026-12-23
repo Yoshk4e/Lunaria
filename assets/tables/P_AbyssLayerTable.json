@@ -1,0 +1,504 @@
+{
+  "P_AbyssLayerTable": {
+    "1001": {
+      "id": 1001,
+      "abyssId": 1000,
+      "layerIndex": 1,
+      "roomId": [
+        100101
+      ],
+      "targetTasks": [
+        100101,
+        100102,
+        100103
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_1.Icon_AbyssEntrance_Difficulty_1",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1002": {
+      "id": 1002,
+      "abyssId": 1000,
+      "layerIndex": 2,
+      "roomId": [
+        100201
+      ],
+      "targetTasks": [
+        100101,
+        100102,
+        100103
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_2.Icon_AbyssEntrance_Difficulty_2",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1003": {
+      "id": 1003,
+      "abyssId": 1000,
+      "layerIndex": 3,
+      "roomId": [
+        100301
+      ],
+      "targetTasks": [
+        100101,
+        100102,
+        100103
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_3.Icon_AbyssEntrance_Difficulty_3",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1004": {
+      "id": 1004,
+      "abyssId": 1000,
+      "layerIndex": 4,
+      "roomId": [
+        100401
+      ],
+      "targetTasks": [
+        100101,
+        100102,
+        100103
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_4.Icon_AbyssEntrance_Difficulty_4",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1005": {
+      "id": 1005,
+      "abyssId": 1000,
+      "layerIndex": 5,
+      "roomId": [
+        100501,
+        100502
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_5.Icon_AbyssEntrance_Difficulty_5",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1006": {
+      "id": 1006,
+      "abyssId": 1000,
+      "layerIndex": 6,
+      "roomId": [
+        100601,
+        100602
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_6.Icon_AbyssEntrance_Difficulty_6",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1007": {
+      "id": 1007,
+      "abyssId": 1000,
+      "layerIndex": 7,
+      "roomId": [
+        100701,
+        100702
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_7.Icon_AbyssEntrance_Difficulty_7",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1008": {
+      "id": 1008,
+      "abyssId": 1000,
+      "layerIndex": 8,
+      "roomId": [
+        100801,
+        100802
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_8.Icon_AbyssEntrance_Difficulty_8",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1009": {
+      "id": 1009,
+      "abyssId": 1000,
+      "layerIndex": 9,
+      "roomId": [
+        100901,
+        100902
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_9.Icon_AbyssEntrance_Difficulty_9",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "1010": {
+      "id": 1010,
+      "abyssId": 1000,
+      "layerIndex": 10,
+      "roomId": [
+        101001,
+        101002
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_10.Icon_AbyssEntrance_Difficulty_10",
+      "buffDesc": [
+        1880000210
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2001": {
+      "id": 2001,
+      "abyssId": 2000,
+      "layerIndex": 1,
+      "roomId": [
+        200101,
+        200102
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_11.Icon_AbyssEntrance_Difficulty_11",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2002": {
+      "id": 2002,
+      "abyssId": 2000,
+      "layerIndex": 2,
+      "roomId": [
+        200201,
+        200202
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_12.Icon_AbyssEntrance_Difficulty_12",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2003": {
+      "id": 2003,
+      "abyssId": 2000,
+      "layerIndex": 3,
+      "roomId": [
+        200301,
+        200302
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_13.Icon_AbyssEntrance_Difficulty_13",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2004": {
+      "id": 2004,
+      "abyssId": 2000,
+      "layerIndex": 4,
+      "roomId": [
+        200401,
+        200402
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_14.Icon_AbyssEntrance_Difficulty_14",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2005": {
+      "id": 2005,
+      "abyssId": 2000,
+      "layerIndex": 5,
+      "roomId": [
+        200501,
+        200502
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_15.Icon_AbyssEntrance_Difficulty_15",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2006": {
+      "id": 2006,
+      "abyssId": 2000,
+      "layerIndex": 6,
+      "roomId": [
+        200601,
+        200602
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_16.Icon_AbyssEntrance_Difficulty_16",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "2007": {
+      "id": 2007,
+      "abyssId": 2000,
+      "layerIndex": 7,
+      "roomId": [
+        200701,
+        200702
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_17.Icon_AbyssEntrance_Difficulty_17",
+      "buffDesc": [
+        1880000211
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3001": {
+      "id": 3001,
+      "abyssId": 3000,
+      "layerIndex": 1,
+      "roomId": [
+        300101,
+        300102
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_11.Icon_AbyssEntrance_Difficulty_11",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3002": {
+      "id": 3002,
+      "abyssId": 3000,
+      "layerIndex": 2,
+      "roomId": [
+        300201,
+        300202
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_12.Icon_AbyssEntrance_Difficulty_12",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3003": {
+      "id": 3003,
+      "abyssId": 3000,
+      "layerIndex": 3,
+      "roomId": [
+        300301,
+        300302
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_13.Icon_AbyssEntrance_Difficulty_13",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3004": {
+      "id": 3004,
+      "abyssId": 3000,
+      "layerIndex": 4,
+      "roomId": [
+        300401,
+        300402
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_14.Icon_AbyssEntrance_Difficulty_14",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3005": {
+      "id": 3005,
+      "abyssId": 3000,
+      "layerIndex": 5,
+      "roomId": [
+        300501,
+        300502
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_15.Icon_AbyssEntrance_Difficulty_15",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3006": {
+      "id": 3006,
+      "abyssId": 3000,
+      "layerIndex": 6,
+      "roomId": [
+        300601,
+        300602
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_16.Icon_AbyssEntrance_Difficulty_16",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    },
+    "3007": {
+      "id": 3007,
+      "abyssId": 3000,
+      "layerIndex": 7,
+      "roomId": [
+        300701,
+        300702
+      ],
+      "targetTasks": [
+        100104,
+        100105,
+        100106
+      ],
+      "layerIcon": "/Game/UI/Common/Atlas/Icon/AbyssEntrance/Difficulty/Icon_AbyssEntrance_Difficulty_17.Icon_AbyssEntrance_Difficulty_17",
+      "buffDesc": [
+        1880000212
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 180000,
+      "showSpotLight": 1600002
+    }
+  }
+}
