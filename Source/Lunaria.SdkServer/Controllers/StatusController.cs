@@ -1,4 +1,3 @@
-using System.Text.Json;
 using Lunaria.SdkServer.Services;
 using Lunaria.SdkServer.Wire;
 using Microsoft.AspNetCore.Mvc;
@@ -17,37 +16,6 @@ public sealed class StatusController(
 ) : ControllerBase
 {
 
-    [HttpGet("/queryversionres")]
-    public IActionResult QueryVersionRes([FromQuery] string? ver)
-    {
-        if (hotupdate.TryReadManifest(out var scanned, out var source))
-        {
-            logger.LogDebug("serving hotupdate manifest from {Source}", source);
-            return File(scanned, "application/json");
-        }
-
-        var legacy = options.Value.HotupdateManifestPath;
-
-        foreach (var candidate in new[] { legacy, Path.Combine(AppContext.BaseDirectory, legacy) })
-        {
-            if (System.IO.File.Exists(candidate))
-                return File(System.IO.File.ReadAllBytes(candidate), "application/json");
-        }
-
-        var target = string.IsNullOrWhiteSpace(ver) ? "0.09.70.4" : ver;
-        logger.LogDebug("no hotupdate manifest on disk, returning version-pass stub for ver {Ver}", target);
-
-        // The client's Lua reads PascalCase keys (Data, ReqResult), so bypass the default camelCase policy.
-        return new JsonResult(new {
-            ReqResult = "OK",
-            ErrorCode = "",
-            Ext = "",
-            Data = new[] {
-                new { ver = target, addr = "", totalsize = 0, fileinfo = Array.Empty<object>() }
-            }
-        }, new JsonSerializerOptions());
-    }
-
     [HttpGet("/hotupdate/{**path}")]
     public IActionResult HotupdateFile(string? path)
     {
@@ -60,6 +28,7 @@ public sealed class StatusController(
     }
 
     [HttpGet("/AddQueue")]
+    [HttpGet("/{branch}/{tag}/AddQueue")]
     public IActionResult AddQueue()
     {
         var (index, indexoffset, waitMinutes, interval) = queue.NextPosition();
@@ -76,6 +45,7 @@ public sealed class StatusController(
 
 
     [HttpGet("/GetIndex")]
+    [HttpGet("/{branch}/{tag}/GetIndex")]
     public IActionResult GetIndex()
     {
         var (index, indexoffset, waitMinutes, interval) = queue.CurrentPosition();
@@ -91,6 +61,7 @@ public sealed class StatusController(
     }
 
     [HttpGet("/CleanPlayer")]
+    [HttpGet("/{branch}/{tag}/CleanPlayer")]
     public IActionResult CleanPlayer() =>
         Ok(new QueueResponse {
             Statuscode = 0,
@@ -107,6 +78,7 @@ public sealed class StatusController(
     public IActionResult Collect() => Ok(new { code = 0 });
 
     [HttpGet("/server_info")]
+    [HttpGet("/{branch}/{tag}/server_info")]
     public async Task<IActionResult> ServerInfo()
     {
         var gatewayUrl = options.Value.GatewayUrl.TrimEnd('/');
@@ -132,12 +104,12 @@ public sealed class StatusController(
                 inst.Addrs.Select(a => new ServerAddr { Ip = a.Ip, Port = a.Port }).ToList();
 
             return new ServerInfoEntry {
-                Id = 0,
-                WorldId = 0,
-                Name = $"{inst.Ip}:{inst.Port}",
+                Id = options.Value.WorldId,
+                WorldId = options.Value.WorldId,
+                Name = options.Value.WorldName,
                 Addr = new ServerAddr { Ip = inst.Ip, Port = inst.Port },
                 Addrs = addrs,
-                Branch = "0.09",
+                Branch = "1.0",
                 Private = 0,
                 Tag = "Release",
                 Status = inst.State is "Ready" or "Allocated" ? 1 : 0

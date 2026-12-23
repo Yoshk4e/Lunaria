@@ -14,6 +14,12 @@ public sealed class SdkServerOptions
 
     public string HotupdateDir { get; set; } = "hotupdate";
 
+    public bool SkipHotupdate { get; set; } = true;
+
+    public int WorldId { get; set; } = 1;
+
+    public string WorldName { get; set; } = "Lunaria";
+
     public QueueOptions Queue { get; set; } = new();
 
     public DatabaseOptions Database { get; set; } = new();
