@@ -3,247 +3,96 @@ using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
-/// <summary>Banner pools come from assets/banners.json because the recovered tables omit pools and rates.</summary>
-public sealed record GachaBanner(
-    uint BannerId,
-    uint PoolId,
-    string Kind,
-    uint FeaturedFiveStar,
-    uint[] StandardFiveStar,
-    uint[] FourStar,
-    uint[] ThreeStar
-);
-
 public sealed class GachaAssets
 {
-    private readonly Dictionary<uint, GachaBanner> _banners = [];
-    private readonly Dictionary<uint, uint> _costItems = [];
-    private readonly Dictionary<uint, PGachaTable> _pools = [];
-    private readonly Dictionary<uint, RebateMilestone[]> _rebates = [];
+    public const int RateScale = 10000;
+    public const int MultiDrawCount = 10;
+    private readonly Dictionary<uint, GachaBanner> _banners;
+    private readonly Dictionary<uint, GachaRebate[]> _rebates;
+    private readonly ItemAssets _items;
 
-    public GachaAssets(
-        IReadOnlyDictionary<string, PGachaTable> pools,
-        IReadOnlyDictionary<string, PGachaRebateTable> rebates,
-        CharacterAssets characters,
-        MotiveAssets motives,
-        ItemAssets items,
-        string bannerFile
-    )
+    public GachaAssets(IReadOnlyDictionary<string, CGachaTable> pools,
+        IReadOnlyDictionary<string, CGachaRebateTable> rebates, ItemAssets items, string bannerFile)
     {
-        foreach (var row in pools.Values)
+        _items = items;
+        var file = JsonSerializer.Deserialize<BannerFile>(File.ReadAllBytes(bannerFile), ResourceJson.Options)
+            ?? throw new ResourceException("banners.json", "missing banner configuration");
+        Bonuses = file.Bonuses;
+        Tutorial = file.Tutorial;
+        _banners = file.Banners.ToDictionary(availability => availability.PoolId, availability => {
+            var row = pools.Values.SingleOrDefault(row => row.Id == availability.PoolId)
+                ?? throw new ResourceException("banners.json", $"unknown native pool {availability.PoolId}");
+            if (!file.Rules.TryGetValue(row.GachaTypeShare, out var rules))
+                throw new ResourceException("banners.json", $"missing rules for {row.GachaTypeShare}");
+            return new GachaBanner(row, rules, availability);
+        });
+        _rebates = rebates.Values.GroupBy(row => row.GroupId).ToDictionary(group => group.Key,
+            group => group.OrderBy(row => row.CountTrigger).Select(Rebate).ToArray());
+        foreach (var banner in _banners.Values) Validate(banner);
+        if (_banners.Count == 0 || !items.Exists(Bonuses.MindShardItem) || !items.Exists(Bonuses.MindGrainItem)
+            || !_banners.ContainsKey(Tutorial.PoolId) || !items.Exists(Tutorial.ItemId) || Tutorial.Level == 0)
+            throw new ResourceException("banners.json", "invalid bonuses or tutorial configuration");
+        if (Tutorial.StepId == 0 || Tutorial.Level != Starter.CharacterLevel
+            || !_banners[Tutorial.PoolId].FourStarItems.Contains(Tutorial.ItemId)
+            || Bonuses.FiveStar == 0 || Bonuses.FourStar == 0 || Bonuses.ThreeStar == 0
+            || Bonuses.DuplicateTraitLimit == 0 || Bonuses.ExcessFiveStar == 0 || Bonuses.ExcessFourStar == 0)
+            throw new ResourceException("banners.json", "invalid tutorial reward or duplicate conversion");
+    }
+
+    public GachaBonuses Bonuses { get; }
+    public GachaTutorial Tutorial { get; }
+    public int Count => _banners.Count;
+    public IReadOnlyList<GachaBanner> Banners => _banners.Values.OrderBy(banner => banner.Id).ToArray();
+    public GachaBanner? Get(uint id) => _banners.GetValueOrDefault(id);
+    public IReadOnlyList<GachaRebate> Rebates(uint id) => Get(id) is { } banner
+        ? _rebates.GetValueOrDefault(banner.Row.RebateGroupId) ?? [] : [];
+    public uint CharacterOf(uint itemId) => _items.Get(itemId) is { UseType: (int)ItemUseType.AddCharacter, Param.Count: > 0 } row ? row.Param[0] : 0;
+    public Rarity RarityOf(uint itemId) => (Rarity)(_items.Get(itemId)?.Rare ?? 0);
+    public bool Featured(GachaBanner banner, uint itemId, Rarity rarity)
+    {
+        var characters = rarity == Rarity.FiveStar ? banner.Row.SsrCharacters : banner.Row.SrCharacters;
+        var motives = rarity == Rarity.FiveStar ? banner.Row.SsrMotives : banner.Row.SrMotives;
+        return CharacterOf(itemId) is not 0 and var character ? characters.Contains(character) : motives.Contains(itemId);
+    }
+
+    private GachaRebate Rebate(CGachaRebateTable row)
+    {
+        if (row.CountTrigger == 0 || row.TriggerRewardItemid.Count != row.TriggerRewardItemCount.Count
+            || row.TriggerRewardItemid.Count == 0)
+            throw new ResourceException("C_GachaRebateTable.json", $"invalid rewards at {row.Id}");
+        var items = row.TriggerRewardItemid.Zip(row.TriggerRewardItemCount, (id, count) => new ItemGrant(id, count)).ToArray();
+        if (items.Any(item => !_items.Exists(item.ItemId) || item.Count == 0))
+            throw new ResourceException("C_GachaRebateTable.json", $"unknown or empty reward at {row.Id}");
+        return new GachaRebate(row.CountTrigger, items);
+    }
+
+    private void Validate(GachaBanner banner)
+    {
+        var rules = banner.Rules;
+        var hardPity = rules.FeaturedFiveStarPity != 0 ? rules.FeaturedFiveStarPity : rules.FiveStarPity;
+        if (rules.SoftPity is { } curve && (curve.StartDraw == 0 || curve.StartDraw >= hardPity
+            || curve.FiveStarRateIncrease <= 0 || curve.FiveStarRateIncrease > RateScale))
+            throw new ResourceException("banners.json", $"invalid soft-pity curve for pool {banner.Id}");
+        if (!Enum.IsDefined(banner.Family) || rules.SingleCost == 0 || rules.MultiCost == 0 || rules.CurrencyIds.Count == 0
+            || rules.CurrencyIds.Distinct().Count() != rules.CurrencyIds.Count || rules.CurrencyIds.Any(id => !_items.Exists(id))
+            || rules.FiveStarRate + (ulong)rules.FourStarRate > RateScale || rules.FeaturedShare > RateScale
+            || rules.FourStarPity == 0 || rules.FiveStarPity == 0 && rules.FeaturedFiveStarPity == 0
+            || banner.Availability.Start is { } start && banner.Availability.End <= start)
+            throw new ResourceException("banners.json", $"invalid rules for pool {banner.Id}");
+        foreach (var (rarity, pool) in new[] { (Rarity.FiveStar, banner.FiveStarItems), (Rarity.FourStar, banner.FourStarItems), (Rarity.ThreeStar, banner.ThreeStarItems) })
         {
-            _pools[row.Id] = row;
+            if (pool.Count == 0 || pool.Distinct().Count() != pool.Count || pool.Any(id => RarityOf(id) != rarity))
+                throw new ResourceException("C_GachaTable.json", $"invalid {rarity}-star items in pool {banner.Id}");
+            if (banner.Limited && rarity >= Rarity.FourStar && (!pool.Any(id => Featured(banner, id, rarity)) || pool.All(id => Featured(banner, id, rarity))))
+                throw new ResourceException("C_GachaTable.json", $"missing featured or standard {rarity}-star items in pool {banner.Id}");
         }
-
-        foreach (var group in rebates.Values.GroupBy(r => r.TemplateId))
-        {
-            _rebates[group.Key] = group
-                .OrderBy(r => r.DrawCount)
-                .Select((r, index) => new RebateMilestone(index, r.DrawCount, new ItemGrant(r.ItemId, r.ItemCount)))
-                .ToArray();
-        }
-
-        if (_pools.Count == 0)
-            throw new ResourceException("P_GachaTable.json", "p_gachatable has no rows");
-
-        foreach (var pool in _pools.Values)
-        {
-            _costItems[pool.Id] = items.CurrencyItemFor((int)pool.CurrencyId)
-                                  ?? throw new ResourceException("P_GachaTable.json",
-                                      $"p_gachatable pool {pool.Id} charges currency {pool.CurrencyId} " +
-                                      "which no p_itemtable row credits");
-        }
-
-        LoadBanners(bannerFile, characters, motives);
+        if (banner.Row.RebateGroupId != 0 && !_rebates.ContainsKey(banner.Row.RebateGroupId))
+            throw new ResourceException("C_GachaTable.json", $"missing rebate group for pool {banner.Id}");
+        var currencies = rules.CurrencyIds.Select(_items.MoneyTypeOf).Where(type => type is not null).ToArray();
+        if (currencies.Distinct().Count() != currencies.Length)
+            throw new ResourceException("banners.json", $"pool {banner.Id} repeats the same wallet currency");
     }
 
-    public IReadOnlyList<uint> PoolIds => _pools.Keys.Order().ToList();
-
-    public int Count => _pools.Count;
-
-    public IReadOnlyList<GachaBanner> Banners => _banners.Values.OrderBy(b => b.BannerId).ToList();
-
-    public bool PoolExists(uint poolId) => _pools.ContainsKey(poolId);
-
-    /// <summary>This column holds a money type from p_moneytable, despite its currency name.</summary>
-    public int CostMoneyType(uint poolId) => (int)(_pools.GetValueOrDefault(poolId)?.CurrencyId ?? 0);
-
-    public uint PullCost(uint poolId) => _pools.GetValueOrDefault(poolId)?.CurrencyCount ?? 0;
-
-    public uint FiveStarPity(uint poolId) => _pools.GetValueOrDefault(poolId)?.SsrMaxDrawCount ?? 0;
-
-    public uint FourStarPity(uint poolId) => _pools.GetValueOrDefault(poolId)?.SrMaxDrawCount ?? 0;
-
-    /// <summary>Daily draw limit, or 0 for unlimited draws.</summary>
-    public uint DailyLimit(uint poolId) => _pools.GetValueOrDefault(poolId)?.DailyDrawLimit ?? 0;
-
-    public IReadOnlyList<RebateMilestone> Rebates(uint poolId)
-    {
-        if (_pools.GetValueOrDefault(poolId) is not {} pool)
-            return [];
-
-        return _rebates.GetValueOrDefault(pool.RebateTemplateId) ?? [];
-    }
-
-    public uint CostCurrencyItem(uint poolId) => _costItems[poolId];
-
-    public bool BannerExists(uint bannerId) => _banners.ContainsKey(bannerId);
-
-    public bool TryGetBanner(uint bannerId, out GachaBanner? banner) =>
-        _banners.TryGetValue(bannerId, out banner);
-
-    private void LoadBanners(string bannerFile, CharacterAssets characters, MotiveAssets motives)
-    {
-        if (!File.Exists(bannerFile))
-            return;
-
-        BannerFile? file;
-
-        try
-        {
-            file = JsonSerializer.Deserialize<BannerFile>(
-                File.ReadAllBytes(bannerFile), ResourceJson.Options);
-        }
-        catch (JsonException ex)
-        {
-            throw new ResourceException("banners.json", $"malformed banner JSON in {bannerFile}: {ex.Message}", ex);
-        }
-
-        if (file?.Banners is null)
-            throw new ResourceException("banners.json", $"banner file {bannerFile} has no banners array");
-
-        foreach (var row in file.Banners)
-        {
-            var banner = ValidateBanner(row, characters, motives);
-
-            if (!_banners.TryAdd(banner.BannerId, banner))
-                throw new ResourceException("banners.json", $"banners.json names banner {banner.BannerId} twice");
-        }
-    }
-
-    private GachaBanner ValidateBanner(BannerJson row, CharacterAssets characters, MotiveAssets motives)
-    {
-        const string file = "banners.json";
-
-        if (row.BannerId == 0)
-            throw new ResourceException(file, "banners.json has a banner with id 0");
-
-        if (!_pools.ContainsKey(row.PoolId))
-            throw new ResourceException(file,
-                $"banners.json banner {row.BannerId} names unknown p_gachatable pool {row.PoolId}");
-
-        var isCharacter = row.Kind.Equals("character", StringComparison.OrdinalIgnoreCase);
-        var isMotive = row.Kind.Equals("motive", StringComparison.OrdinalIgnoreCase);
-
-        if (!isCharacter && !isMotive)
-            throw new ResourceException(file,
-                $"banners.json banner {row.BannerId} has unknown kind '{row.Kind}'; want character or motive");
-
-        var standardFive = row.StandardFiveStar ?? [];
-        var fourStar = row.FourStar ?? [];
-        var threeStar = row.ThreeStar ?? [];
-
-        if (isCharacter)
-        {
-            DemandCharacter(characters, file, row.BannerId, row.FeaturedFiveStar, rarity: 5, "featured 5-star");
-
-            if (standardFive.Length == 0)
-                throw new ResourceException(file, $"banners.json banner {row.BannerId} has an empty standard 5-star pool");
-
-            foreach (var id in standardFive)
-            {
-                DemandCharacter(characters, file, row.BannerId, id, rarity: 5, "standard 5-star");
-            }
-
-            if (fourStar.Length == 0)
-                throw new ResourceException(file, $"banners.json banner {row.BannerId} has an empty 4-star pool");
-
-            foreach (var id in fourStar)
-            {
-                DemandCharacter(characters, file, row.BannerId, id, rarity: 4, "4-star");
-            }
-
-            if (threeStar.Length == 0)
-                throw new ResourceException(file, $"banners.json banner {row.BannerId} has an empty 3-star pool");
-
-            foreach (var id in threeStar)
-            {
-                DemandMotive(motives, file, row.BannerId, id, rarity: 3, "3-star");
-            }
-        } else
-        {
-            DemandMotive(motives, file, row.BannerId, row.FeaturedFiveStar, rarity: 5, "featured 5-star");
-
-            foreach (var id in standardFive)
-            {
-                DemandMotive(motives, file, row.BannerId, id, rarity: 5, "standard 5-star");
-            }
-
-            if (fourStar.Length == 0)
-                throw new ResourceException(file, $"banners.json banner {row.BannerId} has an empty 4-star pool");
-
-            foreach (var id in fourStar)
-            {
-                DemandMotive(motives, file, row.BannerId, id, rarity: 4, "4-star");
-            }
-
-            if (threeStar.Length == 0)
-                throw new ResourceException(file, $"banners.json banner {row.BannerId} has an empty 3-star pool");
-
-            foreach (var id in threeStar)
-            {
-                DemandMotive(motives, file, row.BannerId, id, rarity: 3, "3-star");
-            }
-        }
-
-        return new GachaBanner(
-            row.BannerId, row.PoolId, isCharacter ? "character" : "motive",
-            row.FeaturedFiveStar, standardFive, fourStar, threeStar);
-    }
-
-    private static void DemandCharacter(
-        CharacterAssets characters,
-        string file,
-        uint bannerId,
-        uint characterId,
-        uint rarity,
-        string slot
-    )
-    {
-        var actual = characters.Get(characterId)?.Rarity ?? 0;
-
-        if (actual != rarity)
-            throw new ResourceException(file,
-                $"banners.json banner {bannerId} names unknown or non-{rarity}-star character {characterId} as {slot}");
-    }
-
-    private static void DemandMotive(
-        MotiveAssets motives,
-        string file,
-        uint bannerId,
-        uint motiveId,
-        uint rarity,
-        string slot
-    )
-    {
-        if (!motives.Exists(motiveId) || motives.Rarity(motiveId) != rarity)
-            throw new ResourceException(file,
-                $"banners.json banner {bannerId} names unknown or non-{rarity}-star motive {motiveId} as {slot}");
-    }
-
-    private sealed class BannerFile
-    {
-        public List<BannerJson>? Banners { get; set; }
-    }
-
-    private sealed class BannerJson
-    {
-        public uint BannerId { get; set; }
-        public uint PoolId { get; set; }
-        public string Kind { get; init; } = "";
-        public uint FeaturedFiveStar { get; set; }
-        public uint[]? StandardFiveStar { get; set; }
-        public uint[]? FourStar { get; set; }
-        public uint[]? ThreeStar { get; set; }
-    }
+    private sealed record BannerFile(Dictionary<GachaFamily, GachaRules> Rules, List<GachaAvailability> Banners,
+        GachaBonuses Bonuses, GachaTutorial Tutorial);
 }

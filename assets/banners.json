@@ -1,23 +1,47 @@
 {
-  "_note": "Server-side gacha banner config. OURS, not from the dump: the dump (p_gachatable / p_gacharebatetable) carries banner economics but no pool and no rates anywhere, so the pools live here. Banner ids ride the wire as pool_id; poolId joins each banner to its p_gachatable economics row (cost, pity caps, daily cap, rebate template). Every id below is validated against the tables at startup and an unknown one aborts startup.",
-  "banners": [
-    {
-      "bannerId": 1,
-      "poolId": 1,
-      "kind": "character",
-      "featuredFiveStar": 1001,
-      "standardFiveStar": [1501, 1502],
-      "fourStar": [1003, 1004, 1006, 1007],
-      "threeStar": [12031001, 12032001, 12033001, 12034001, 12035001, 12036001]
+  "_note": "Server rules from the 1.0 client banner disclosures. Item pools and rebate links come from C_GachaTable. UTC dates follow the published 1.0 schedule. Soft pity uses community estimates of 80/75, with assumed linear five-star ramps fitted to 1.4%/1.5% overall featured rates. Rates and increments are per 10,000. The ramp follows the featured counter and keeps the configured featured split; it is an approximation.",
+  "rules": {
+    "StandardCharacter": {
+      "currencyIds": [21100001], "singleCost": 1, "multiCost": 10,
+      "fiveStarRate": 80, "fourStarRate": 600, "featuredShare": 0,
+      "fiveStarPity": 80, "fourStarPity": 10, "selfSelectDraws": 200
     },
-    {
-      "bannerId": 2,
-      "poolId": 1,
-      "kind": "motive",
-      "featuredFiveStar": 12051001,
-      "standardFiveStar": [12056001],
-      "fourStar": [12041001, 12042001, 12046001],
-      "threeStar": [12031001, 12032001, 12033001]
+    "StandardMotive": {
+      "currencyIds": [21100001], "singleCost": 1, "multiCost": 10,
+      "fiveStarRate": 80, "fourStarRate": 600, "featuredShare": 0,
+      "fiveStarPity": 80, "fourStarPity": 10
+    },
+    "LimitedCharacter": {
+      "currencyIds": [21100002], "singleCost": 1, "multiCost": 10,
+      "fiveStarRate": 80, "fourStarRate": 600, "featuredShare": 5000,
+      "featuredFiveStarPity": 100, "fourStarPity": 10, "featuredFourStarPity": 20,
+      "softPity": { "startDraw": 80, "fiveStarRateIncrease": 1137.5 }
+    },
+    "LimitedMotive": {
+      "currencyIds": [21100005], "singleCost": 1, "multiCost": 10,
+      "fiveStarRate": 80, "fourStarRate": 600, "featuredShare": 5000,
+      "featuredFiveStarPity": 80, "fourStarPity": 10, "featuredFourStarPity": 20,
+      "softPity": { "startDraw": 75, "fiveStarRateIncrease": 2281.5 }
+    },
+    "Beginner": {
+      "currencyIds": [21100001], "singleCost": 1, "multiCost": 8,
+      "fiveStarRate": 80, "fourStarRate": 600, "featuredShare": 0,
+      "fiveStarPity": 50, "fourStarPity": 10, "maxDrawCount": 50
     }
+  },
+  "bonuses": {
+    "mindShardItem": 21100003, "mindGrainItem": 21100006,
+    "fiveStar": 15, "fourStar": 3, "threeStar": 15,
+    "duplicateTraitLimit": 6, "excessFiveStar": 40, "excessFourStar": 8
+  },
+  "tutorial": { "poolId": 1001, "stepId": 11002061, "itemId": 11041004, "level": 1 },
+  "banners": [
+    { "poolId": 1001 },
+    { "poolId": 1002 },
+    { "poolId": 4001 },
+    { "poolId": 2001, "start": "2026-12-14T03:00:00Z", "end": "2027-01-04T04:00:00Z" },
+    { "poolId": 3001, "start": "2026-12-14T03:00:00Z", "end": "2027-01-04T04:00:00Z" },
+    { "poolId": 2002, "start": "2027-01-04T04:00:00Z", "end": "2027-01-24T22:00:00Z" },
+    { "poolId": 3002, "start": "2027-01-04T04:00:00Z", "end": "2027-01-24T22:00:00Z" }
   ]
 }

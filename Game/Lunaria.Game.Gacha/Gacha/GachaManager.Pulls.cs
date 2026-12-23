@@ -1,125 +1,64 @@
-using Lunaria.Common.Tracking;
-using Lunaria.Game.Logging;
-using Microsoft.Extensions.Logging;
+using Lunaria.Game.Resources;
 
 namespace Lunaria.Game.Gacha;
 
-/// <summary>Rates and soft pity are inferred because the dump supplies no rates.</summary>
-public sealed partial class GachaManager : TrackedObject
+public sealed partial class GachaManager
 {
-    private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Gacha");
-    internal const double BaseFiveStarRate = 0.008;
-
-    internal const int SoftPityStart = 70;
-
-    internal const double BaseFourStarRate = 0.05;
-
-    internal const double RateUpShare = 0.5;
-
-    internal const int FeaturedGuaranteePulls = 120;
-
-    public IReadOnlyList<PullOutcome> Pull(uint bannerId, int count, DateTimeOffset now, Random rng)
+    public IReadOnlyList<PullOutcome> Pull(uint id, bool multi, DateTimeOffset now, Random random, uint? forcedItem = null)
     {
-        if (!_banners.TryGetValue(bannerId, out var banner))
-        {
-            Log.Flag("gacha pull refused, banner {PoolId} does not exist", bannerId);
-            throw new InvalidOperationException($"unknown gacha banner {bannerId}");
-        }
-
-        ArgumentOutOfRangeException.ThrowIfLessThan(count, other: 1);
-
-        var state = _states.GetValueOrDefault(bannerId)
-                    ?? new GachaBannerState(Total: 0, SinceFive: 0, SinceFour: 0, FeaturedSince: 0, Guaranteed: false, ClaimedMask: 0,
-                        DailyCount: 0, now);
-
-        if (HasReset(state.DailyAnchor, now))
-            state = state with { DailyCount = 0, DailyAnchor = now };
-        else if (state.DailyAnchor == default)
-            state = state with { DailyAnchor = now };
-
-        state = state with {
-            Total = state.Total + (uint)count,
-            DailyCount = state.DailyCount + (uint)count
-        };
-
+        var code = CheckDraw(id, multi, now);
+        if (code != 0) throw new InvalidOperationException($"gacha pool {id} cannot draw: {code}");
+        var banner = assets.Get(id)!;
+        if (forcedItem is { } forced && (multi || forced != assets.Tutorial.ItemId
+            || id != assets.Tutorial.PoolId || !banner.FourStarItems.Contains(forced)))
+            throw new InvalidOperationException("invalid tutorial draw");
+        var state = State(id);
+        var pity = Pity(banner.Family);
+        var count = multi ? GachaAssets.MultiDrawCount : 1;
         var outcomes = new List<PullOutcome>(count);
-
-        for (var i = 0; i < count; i++)
-            outcomes.Add(PullOne(banner, ref state, rng));
-
-        _states[bannerId] = state;
-
-        var fives = outcomes.Count(o => o.Rarity >= 5);
-        var fours = outcomes.Count(o => o.Rarity == 4);
-        Log.Event("gacha banner {PoolId} rolled {Count} pulls, {Fives} five star and {Fours} four star", bannerId, count, fives, fours);
+        for (var draw = 0; draw < count; draw++)
+        {
+            var outcome = forcedItem is { } item ? new PullOutcome(item, assets.RarityOf(item), false) : Roll(banner, pity, random);
+            outcomes.Add(outcome);
+            pity = Advance(pity, outcome);
+        }
+        _pity[banner.Family] = pity;
+        var day = GameDay.Start(now).ToUnixTimeSeconds();
+        _pools[id] = state with {
+            Total = checked(state.Total + (uint)count),
+            DailyCount = checked(DailyCount(state, now) + (uint)count),
+            DayAnchor = Math.Max(state.DayAnchor, day)
+        };
+        if (multi) HasMultiDraw = true;
+        else HasSingleDraw = true;
         return outcomes;
     }
 
-    private PullOutcome PullOne(BannerConfig banner, ref GachaBannerState state, Random rng)
+    private PullOutcome Roll(GachaBanner banner, GachaPityState pity, Random random)
     {
-        var pityFive = PityFive(banner);
-        var pityFour = PityFour(banner);
-
-        var pityHit = pityFive > 0 && state.SinceFive + 1 >= pityFive;
-        var featureDue = state.FeaturedSince + 1 >= FeaturedGuaranteePulls;
-        var isFive = pityHit || featureDue || rng.NextDouble() < FiveStarRate(state.SinceFive, pityFive);
-
-        if (isFive)
-        {
-            var featured = banner.Kind == BannerKind.Motive
-                           || featureDue
-                           || state.Guaranteed
-                           || rng.NextDouble() < RateUpShare;
-            var id = featured ? banner.FeaturedFiveStar : Pick(banner.StandardFiveStar, rng);
-
-            state = state with {
-                SinceFive = 0,
-                SinceFour = 0,
-                FeaturedSince = featured ? 0 : state.FeaturedSince + 1,
-                Guaranteed = !featured && banner.Kind == BannerKind.Character
-            };
-
-            var kind = banner.Kind == BannerKind.Motive ? PullKind.Motive : PullKind.Character;
-            return new PullOutcome(kind, id, Rarity: 5, featured);
-        }
-
-        var fourPityHit = pityFour > 0 && state.SinceFour + 1 >= pityFour;
-        var isFour = fourPityHit || rng.NextDouble() < BaseFourStarRate;
-
-        if (isFour)
-        {
-            state = state with { SinceFive = state.SinceFive + 1, SinceFour = 0, FeaturedSince = state.FeaturedSince + 1 };
-            var id = Pick(banner.FourStar, rng);
-            var kind = banner.Kind == BannerKind.Motive ? PullKind.Motive : PullKind.Character;
-            return new PullOutcome(kind, id, Rarity: 4, IsFeatured: false);
-        }
-
-        state = state with {
-            SinceFive = state.SinceFive + 1,
-            SinceFour = state.SinceFour + 1,
-            FeaturedSince = state.FeaturedSince + 1
-        };
-        return new PullOutcome(PullKind.Motive, Pick(banner.ThreeStar, rng), Rarity: 3, IsFeatured: false);
+        var rules = banner.Rules;
+        var progress = rules.FeaturedFiveStarPity != 0 ? pity.SinceFeaturedFive : pity.SinceFive;
+        var fiveStarRate = rules.FiveStarRateAt(progress);
+        var roll = random.Next(GachaAssets.RateScale);
+        var featuredFiveDue = Due(rules.FeaturedFiveStarPity, pity.SinceFeaturedFive);
+        var five = featuredFiveDue || Due(rules.FiveStarPity, pity.SinceFive) || roll < fiveStarRate;
+        var featuredFourDue = Due(rules.FeaturedFourStarPity, pity.SinceFeaturedFour);
+        var four = !five && (featuredFourDue || Due(rules.FourStarPity, pity.SinceFour)
+            || roll < fiveStarRate + rules.FourStarRate);
+        var rarity = five ? Rarity.FiveStar : four ? Rarity.FourStar : Rarity.ThreeStar;
+        var pool = five ? banner.FiveStarItems : four ? banner.FourStarItems : banner.ThreeStarItems;
+        var featured = banner.Limited && rarity >= Rarity.FourStar && (five && featuredFiveDue || four && featuredFourDue
+            || random.Next(GachaAssets.RateScale) < rules.FeaturedShare);
+        var eligible = banner.Limited && rarity >= Rarity.FourStar
+            ? pool.Where(item => assets.Featured(banner, item, rarity) == featured).ToArray() : pool;
+        return new PullOutcome(eligible[random.Next(eligible.Count)], rarity, featured);
     }
 
-    internal static double FiveStarRate(uint sinceFive, uint pityFive)
-    {
-        if (pityFive == 0 || sinceFive < SoftPityStart)
-            return BaseFiveStarRate;
-
-        var span = pityFive > SoftPityStart ? pityFive - SoftPityStart : 0;
-
-        if (span == 0)
-            return 1.0;
-
-        var t = Math.Min((double)(sinceFive - SoftPityStart + 1) / span, val2: 1.0);
-        return BaseFiveStarRate + (1.0 - BaseFiveStarRate) * t;
-    }
-
-    private uint PityFive(BannerConfig banner) => assets.Gacha.FiveStarPity(banner.PoolId);
-
-    private uint PityFour(BannerConfig banner) => assets.Gacha.FourStarPity(banner.PoolId);
-
-    private static uint Pick(uint[] pool, Random rng) =>
-        pool.Length == 0 ? throw new InvalidOperationException("gacha banner pool is empty") : pool[rng.Next(pool.Length)];
+    private static bool Due(uint limit, uint progress) => limit != 0 && progress + 1UL >= limit;
+    private static GachaPityState Advance(GachaPityState state, PullOutcome outcome) => state with {
+        SinceFive = outcome.Rarity == Rarity.FiveStar ? 0 : checked(state.SinceFive + 1),
+        SinceFour = outcome.Rarity >= Rarity.FourStar ? 0 : checked(state.SinceFour + 1),
+        SinceFeaturedFive = outcome.Rarity == Rarity.FiveStar && outcome.IsFeatured ? 0 : checked(state.SinceFeaturedFive + 1),
+        SinceFeaturedFour = outcome.Rarity == Rarity.FourStar && outcome.IsFeatured ? 0 : checked(state.SinceFeaturedFour + 1)
+    };
 }

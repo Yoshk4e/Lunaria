@@ -4,111 +4,89 @@ using Msg;
 
 namespace Lunaria.Game.Gacha;
 
-public sealed record GachaBannerState(
-    uint Total,
-    uint SinceFive,
-    uint SinceFour,
-    uint FeaturedSince,
-    bool Guaranteed,
-    uint ClaimedMask,
-    uint DailyCount,
-    DateTimeOffset DailyAnchor
-);
-
-public sealed partial class GachaManager(GameData assets) : TrackedObject
+public sealed partial class GachaManager(GachaAssets assets) : TrackedObject
 {
-    [Untracked]
-    private readonly SortedDictionary<uint, BannerConfig> _banners = BuildBanners(assets);
-    private readonly TrackedSortedDictionary<uint, GachaBannerState> __tracked_states = [];
+    private readonly TrackedSortedDictionary<uint, GachaPoolState> __tracked_pools = [];
     [Tracked]
-    private partial TrackedSortedDictionary<uint, GachaBannerState> _states { get; }
+    private partial TrackedSortedDictionary<uint, GachaPoolState> _pools { get; }
+    private readonly TrackedSortedDictionary<GachaFamily, GachaPityState> __tracked_pity = [];
+    [Tracked]
+    private partial TrackedSortedDictionary<GachaFamily, GachaPityState> _pity { get; }
+    private readonly TrackedSortedDictionary<uint, uint> __tracked_copies = [];
+    [Tracked]
+    private partial TrackedSortedDictionary<uint, uint> _copies { get; }
+    private bool __trackedHasSingleDraw;
+    [Tracked]
+    public partial bool HasSingleDraw { get; private set; }
+    private bool __trackedHasMultiDraw;
+    [Tracked]
+    public partial bool HasMultiDraw { get; private set; }
 
-    public IReadOnlyDictionary<uint, GachaBannerState> Entries => _states;
+    public GachaSave Save => new(_pools.Values.ToArray(), _pity.Values.ToArray(), HasSingleDraw, HasMultiDraw,
+        _copies.ToDictionary(pair => pair.Key, pair => pair.Value));
 
-    public void Load(
-        IEnumerable<(uint Banner, uint Total, uint SinceFive, uint SinceFour, uint FeaturedSince,
-            bool Guaranteed, uint ClaimedMask, uint DailyCount, DateTimeOffset Anchor)> persisted
-    )
+    public void Load(GachaSave? saved)
     {
-        _states.Clear();
-
-        foreach (var row in persisted)
-        {
-            if (_banners.ContainsKey(row.Banner))
-                _states[row.Banner] = new GachaBannerState(
-                    row.Total, row.SinceFive, row.SinceFour, row.FeaturedSince,
-                    row.Guaranteed, row.ClaimedMask, row.DailyCount, row.Anchor);
-        }
+        _pools.Clear();
+        _pity.Clear();
+        _copies.Clear();
+        foreach (var state in saved?.Pools ?? [])
+            if (assets.Get(state.PoolId) is not null) _pools[state.PoolId] = state;
+        foreach (var state in saved?.Pity ?? [])
+            if (Enum.IsDefined(state.Family)) _pity[state.Family] = state;
+        foreach (var pair in saved?.CharacterCopies ?? new Dictionary<uint, uint>())
+            _copies[pair.Key] = pair.Value;
+        HasSingleDraw = saved?.HasSingleDraw ?? false;
+        HasMultiDraw = saved?.HasMultiDraw ?? false;
         AcceptLoadedState();
     }
 
-    public bool BannerExists(uint bannerId) => _banners.ContainsKey(bannerId);
+    public GachaPoolState State(uint id) => _pools.GetValueOrDefault(id) ?? new(id, 0, 0, false, 0, 0);
+    public GachaPityState Pity(GachaFamily family) => _pity.GetValueOrDefault(family) ?? new(family);
+    private static uint Remaining(uint limit, uint progress) => limit == 0 ? 0 : limit - Math.Min(limit, progress);
+    private static uint DailyCount(GachaPoolState state, DateTimeOffset now) =>
+        GameDay.Start(now).ToUnixTimeSeconds() > state.DayAnchor ? 0 : state.DailyCount;
 
-    public BannerConfig Banner(uint bannerId) => _banners[bannerId];
-
-    public bool TryGetBanner(uint bannerId, out BannerConfig? banner) =>
-        _banners.TryGetValue(bannerId, out banner);
-
-    public uint DailyCountOf(uint bannerId, DateTimeOffset now)
+    public int CheckDraw(uint id, bool multi, DateTimeOffset now)
     {
-        if (!_states.TryGetValue(bannerId, out var state))
-            return 0;
-
-        if (HasReset(state.DailyAnchor, now))
-        {
-            _states[bannerId] = state with { DailyCount = 0, DailyAnchor = now };
-
-            return 0;
-        }
-
-        return state.DailyCount;
+        if (assets.Get(id) is not { } banner) return (int)EnmTextCode.EnmTextGachaDropErr;
+        if (!banner.Open(now)) return (int)EnmTextCode.EnmTextGachaTimeErr;
+        var state = State(id);
+        var count = multi ? GachaAssets.MultiDrawCount : 1;
+        var total = state.Total + (ulong)count;
+        if (banner.Family == GachaFamily.Beginner && !multi) return (int)EnmTextCode.EnmTextWrongParam;
+        if (total > uint.MaxValue || banner.Rules.MaxDrawCount != 0 && total > banner.Rules.MaxDrawCount)
+            return (int)EnmTextCode.EnmTextGachaNewbieClosed;
+        if (banner.Rules.DailyDrawLimit != 0 && DailyCount(state, now) + (ulong)count > banner.Rules.DailyDrawLimit)
+            return (int)EnmTextCode.EnmTextGachaDailyLimit;
+        return 0;
     }
 
-    public uint ClaimedMaskOf(uint bannerId) =>
-        _states.TryGetValue(bannerId, out var state) ? state.ClaimedMask : 0;
-
-    /// <summary>Pity counts include the pull that guarantees the rarity.</summary>
-    public GachaPoolInfo PoolInfo(uint bannerId, DateTimeOffset now)
+    public GachaPoolInfo PoolInfo(uint id, DateTimeOffset now, bool locked = false)
     {
-        if (!_banners.TryGetValue(bannerId, out var banner))
-            return new GachaPoolInfo {
-                PoolId = bannerId,
-                Ret = (int)EnmTextCode.EnmTextGachaDropErr
-            };
-
-        var state = _states.GetValueOrDefault(bannerId)
-                    ?? new GachaBannerState(Total: 0, SinceFive: 0, SinceFour: 0, FeaturedSince: 0, Guaranteed: false, ClaimedMask: 0,
-                        DailyCount: 0, now);
-        // The client reads daily_count as the pulls left today (DailyDrawRemain in s_CSM_G_GachaData) and refuses a
-        // pull above it, so send the daily limit minus today's pulls rather than the pulls done.
-        var limit = assets.Gacha.DailyLimit(banner.PoolId);
-        var daily = limit == 0 ? 0 : limit - Math.Min(DailyCountOf(bannerId, now), limit);
-        var pityFive = assets.Gacha.FiveStarPity(banner.PoolId);
-        var pityFour = assets.Gacha.FourStarPity(banner.PoolId);
-
+        if (assets.Get(id) is not { } banner) return new GachaPoolInfo { PoolId = id, Ret = (uint)EnmTextCode.EnmTextGachaDropErr };
+        var state = State(id);
+        var pity = Pity(banner.Family);
+        var rules = banner.Rules;
         return new GachaPoolInfo {
-            PoolId = bannerId,
-            TotalCount = state.Total,
-            Level4ItemRemain = pityFour == 0 ? 0 : pityFour - Math.Min(state.SinceFour, pityFour),
-            Level5ItemRemain = pityFive == 0 ? 0 : pityFive - Math.Min(state.SinceFive, pityFive),
-            ClaimedRewardsMask = state.ClaimedMask,
-            DailyCount = daily,
-            Ret = 0
+            Ret = locked ? 1u : banner.Open(now) ? 0u : (uint)EnmTextCode.EnmTextGachaTimeErr,
+            PoolId = id, ActivityId = banner.Row.JumpActivityId, CurrencyId = { rules.CurrencyIds },
+            SingleCost = rules.SingleCost, MultCost = rules.MultiCost,
+            StartTime = banner.Availability.Start is { } start ? checked((ulong)start.ToUnixTimeSeconds()) : 0,
+            EndTime = banner.Availability.End is { } end ? checked((ulong)end.ToUnixTimeSeconds()) : 0,
+            DailyDrawLimit = rules.DailyDrawLimit,
+            SsrTriggerLeftDraw = Remaining(rules.FiveStarPity, pity.SinceFive),
+            SsrupTriggerLeftDraw = Remaining(rules.FeaturedFiveStarPity, pity.SinceFeaturedFive),
+            MaxDrawCount = rules.MaxDrawCount, TakeRebateMaxDraws = state.ClaimedRebateThrough,
+            TakeSelfSelectDraws = rules.SelfSelectDraws, IsTakeSelfSelectReward = state.SelfSelectClaimed,
+            SelfSelectItemList = { rules.SelfSelectDraws == 0 ? [] : banner.FiveStarItems }, AccumulateDrawCount = state.Total
         };
     }
 
-    private static SortedDictionary<uint, BannerConfig> BuildBanners(GameData assets)
+    public uint RecordCharacterCopy(uint character, uint knownCopies)
     {
-        var banners = new SortedDictionary<uint, BannerConfig>();
-
-        foreach (var row in assets.Gacha.Banners)
-        {
-            banners[row.BannerId] = BannerConfig.FromBanner(row, assets.Gacha.CostCurrencyItem(row.PoolId));
-        }
-        return banners;
+        var copies = checked(Math.Max(_copies.GetValueOrDefault(character), knownCopies) + 1);
+        _copies[character] = copies;
+        return copies;
     }
-
-    private static bool HasReset(DateTimeOffset anchor, DateTimeOffset now) =>
-        now.UtcDateTime.Date > anchor.UtcDateTime.Date;
-
 }
