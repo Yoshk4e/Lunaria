@@ -1,0 +1,22 @@
+{
+  "P_BlindBoxTable": {
+    "1": {
+      "id": 1,
+      "blindBoxId": 101,
+      "activityId": 1020,
+      "pullCount": 10,
+      "coinCosts": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        12,
+        15,
+        18
+      ]
+    }
+  }
+}

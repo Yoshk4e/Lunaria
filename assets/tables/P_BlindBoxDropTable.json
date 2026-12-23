@@ -1,0 +1,194 @@
+{
+  "P_BlindBoxDropTable": {
+    "1001": {
+      "id": 1001,
+      "blindBoxId": 101,
+      "itemId": 60100010,
+      "itemCount": 1,
+      "pullWeights": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "tierType": 1
+    },
+    "1002": {
+      "id": 1002,
+      "blindBoxId": 101,
+      "itemId": 22315011,
+      "itemCount": 1,
+      "pullWeights": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "tierType": 1
+    },
+    "1003": {
+      "id": 1003,
+      "blindBoxId": 101,
+      "itemId": 21100002,
+      "itemCount": 10,
+      "pullWeights": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "tierType": 2
+    },
+    "1004": {
+      "id": 1004,
+      "blindBoxId": 101,
+      "itemId": 21100001,
+      "itemCount": 5,
+      "pullWeights": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tierType": 2
+    },
+    "1005": {
+      "id": 1005,
+      "blindBoxId": 101,
+      "itemId": 21100005,
+      "itemCount": 5,
+      "pullWeights": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "tierType": 2
+    },
+    "1006": {
+      "id": 1006,
+      "blindBoxId": 101,
+      "itemId": 22240008,
+      "itemCount": 1,
+      "pullWeights": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "tierType": 3
+    },
+    "1007": {
+      "id": 1007,
+      "blindBoxId": 101,
+      "itemId": 22230010,
+      "itemCount": 1,
+      "pullWeights": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "tierType": 3
+    },
+    "1008": {
+      "id": 1008,
+      "blindBoxId": 101,
+      "itemId": 22220006,
+      "itemCount": 1,
+      "pullWeights": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "tierType": 3
+    },
+    "1009": {
+      "id": 1009,
+      "blindBoxId": 101,
+      "itemId": 11201004,
+      "itemCount": 10,
+      "pullWeights": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "tierType": 3
+    },
+    "1010": {
+      "id": 1010,
+      "blindBoxId": 101,
+      "itemId": 12250001,
+      "itemCount": 10,
+      "pullWeights": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "tierType": 3
+    }
+  }
+}
