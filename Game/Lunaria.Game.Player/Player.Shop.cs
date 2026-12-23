@@ -14,6 +14,8 @@ public sealed partial class Player
     )
     {
         using var operationTime = BeginOperation(now);
+        if (!IsGlobalConditionMet(assets.Shops.UnlockCondition(shopId)))
+            return ((int)EnmTextCode.EnmTextShopGoodsNotExsit, null);
         var (checkedCode, lines) = Shop.CheckBasket(shopId, basket);
 
         if (checkedCode != 0 || lines is null)
@@ -24,6 +26,8 @@ public sealed partial class Player
 
         foreach (var line in lines)
         {
+            if (!line.Good.Available(now) || !Shop.MeetsPrecondition(line.Good, Houses.System.IntelLevel))
+                return ((int)EnmTextCode.EnmTextShopGoodsNotExsit, null);
             var quota = Shop.CheckQuota(line.Good, line.Count, now);
 
             if (quota != 0)

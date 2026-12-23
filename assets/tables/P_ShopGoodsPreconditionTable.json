@@ -1,0 +1,212 @@
+{
+  "P_ShopGoodsPreconditionTable": {
+    "30201001": {
+      "id": 30201001,
+      "precondType1": 2,
+      "params1": [
+        1
+      ],
+      "showLockGoods": true
+    },
+    "30201002": {
+      "id": 30201002,
+      "precondType1": 2,
+      "params1": [
+        3
+      ],
+      "showLockGoods": true
+    },
+    "30201003": {
+      "id": 30201003,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201004": {
+      "id": 30201004,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201007": {
+      "id": 30201007,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201046": {
+      "id": 30201046,
+      "precondType1": 2,
+      "params1": [
+        1
+      ],
+      "showLockGoods": true
+    },
+    "30201047": {
+      "id": 30201047,
+      "precondType1": 2,
+      "params1": [
+        2
+      ],
+      "showLockGoods": true
+    },
+    "30201048": {
+      "id": 30201048,
+      "precondType1": 2,
+      "params1": [
+        3
+      ],
+      "showLockGoods": true
+    },
+    "30201049": {
+      "id": 30201049,
+      "precondType1": 2,
+      "params1": [
+        4
+      ],
+      "showLockGoods": true
+    },
+    "30201050": {
+      "id": 30201050,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201068": {
+      "id": 30201068,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201069": {
+      "id": 30201069,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201070": {
+      "id": 30201070,
+      "precondType1": 2,
+      "params1": [
+        3
+      ],
+      "showLockGoods": true
+    },
+    "30201071": {
+      "id": 30201071,
+      "precondType1": 2,
+      "params1": [
+        3
+      ],
+      "showLockGoods": true
+    },
+    "30201005": {
+      "id": 30201005,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201006": {
+      "id": 30201006,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201009": {
+      "id": 30201009,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201052": {
+      "id": 30201052,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201057": {
+      "id": 30201057,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201063": {
+      "id": 30201063,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201086": {
+      "id": 30201086,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201089": {
+      "id": 30201089,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201080": {
+      "id": 30201080,
+      "precondType1": 2,
+      "params1": [
+        10
+      ],
+      "showLockGoods": true
+    },
+    "30201081": {
+      "id": 30201081,
+      "precondType1": 2,
+      "params1": [
+        8
+      ],
+      "showLockGoods": true
+    },
+    "30201082": {
+      "id": 30201082,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    },
+    "30201083": {
+      "id": 30201083,
+      "precondType1": 2,
+      "params1": [
+        5
+      ],
+      "showLockGoods": true
+    }
+  }
+}

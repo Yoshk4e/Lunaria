@@ -8,4 +8,6 @@ public record PShopTable : TableRow
     public List<uint> GoodsGroupArray { get; init; } = [];
     public uint ElapsedTime { get; init; }
     public bool NeedDecSatiety { get; init; }
+    public uint UnlockCondition { get; init; }
+    public bool ShowLockShop { get; init; }
 }

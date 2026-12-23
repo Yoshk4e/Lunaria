@@ -37,15 +37,15 @@ public sealed partial class ShopManager : TrackedObject
 
         foreach (var (goodId, count) in wants)
         {
-            if (GoodInShop(shopId, goodId) is not {} good)
+            if (GoodInShop(shopId, goodId) is not { } good)
             {
                 Log.Flag("shop basket refused, good {GoodId} is not stocked in shop {ShopId}", goodId, shopId);
                 return ((int)EnmTextCode.EnmTextShopGoodsNotExsit, null);
             }
 
-            if (!assets.Items.IsMoneyType(good.MoneyType))
+            if (WalletCurrency(good.CostId) is null)
             {
-                Log.Flag("shop basket refused, good {GoodId} uses unknown money type {MoneyType}", goodId, good.MoneyType);
+                Log.Flag("shop basket refused, good {GoodId} cost {CostId} is excluded by wallet-only checkout", goodId, good.CostId);
                 return ((int)EnmTextCode.EnmTextShopGoodsPayTypeError, null);
             }
 
@@ -74,8 +74,9 @@ public sealed partial class ShopManager : TrackedObject
         {
             UInt128 units = line.Count;
 
-            currencies[line.Good.MoneyType] =
-                currencies.GetValueOrDefault(line.Good.MoneyType) + line.Good.CostNum * units;
+            var currency = WalletCurrency(line.Good.CostId)
+                ?? throw new InvalidOperationException($"Good {line.Good.Id} cannot use wallet-only checkout.");
+            currencies[currency] = currencies.GetValueOrDefault(currency) + line.Good.CostNum * units;
             grants.Add(new ItemGrant(line.Good.ItemId, line.Good.ItemNum * line.Count));
             satiety += units;
         }
@@ -87,6 +88,10 @@ public sealed partial class ShopManager : TrackedObject
         return new BasketPrice(price, grants, satietyCost,
             currencies.Values.Any(v => v > (UInt128)long.MaxValue) || needsSatiety && satiety > (UInt128)long.MaxValue);
     }
+
+    // Monetization is disabled; checkout accepts only currencies backed by the local wallet.
+    private int? WalletCurrency(uint costId) => assets.Items.MoneyTypeOf(costId)
+        ?? (costId <= int.MaxValue && assets.Items.IsMoneyType((int)costId) ? (int)costId : null);
 
     public sealed record BasketLine(uint GoodId, uint Count, ShopGood Good);
 

@@ -1,4 +1,5 @@
 using Lunaria.Game.Resources.Tables;
+using System.Globalization;
 
 namespace Lunaria.Game.Resources;
 
@@ -7,17 +8,22 @@ public sealed class ShopAssets
     private readonly Dictionary<uint, ShopGood[]> _goodsByGroup = [];
     private readonly Dictionary<uint, ShopGood> _goodsById = [];
     private readonly Dictionary<uint, PShopTable> _shops = [];
+    private readonly Dictionary<uint, PShopGoodsPreconditionTable> _preconditions;
 
     public ShopAssets(
         IReadOnlyDictionary<string, PShopTable> shops,
         IReadOnlyDictionary<string, PShopGoodsTable> goods,
-        IReadOnlyDictionary<string, PShopBuffTable>? buffGoods = null
+        IReadOnlyDictionary<string, PShopBuffTable> buffGoods,
+        IReadOnlyDictionary<string, PShopGoodsPreconditionTable> preconditions
     )
     {
         // Type 1 shops (cafes) list P_ShopBuffTable groups, which have no ItemNum: each purchase gives one item.
-        var all = goods.Values.Select(ToGood).Concat((buffGoods ?? new Dictionary<string, PShopBuffTable>()).Values
-            .Select(row => new ShopGood(row.Id, row.Group, row.ItemId, 1, row.MoneyType, row.CostNum, row.Priority,
-                row.LimitNum, row.LimitType)));
+        _preconditions = preconditions.Values.ToDictionary(row => row.Id);
+        foreach (var condition in _preconditions.Values)
+            ValidateCondition(condition);
+        var all = goods.Values.Select(ToGood).Concat(buffGoods.Values
+            .Select(row => new ShopGood(row.Id, row.Group, row.ItemId, 1, row.CostId, row.CostNum, row.Priority,
+                row.LimitNum, row.LimitType, Timestamp(row.StartTime, row.StartTimeType), Timestamp(row.EndTime, row.EndTimeType))));
 
         foreach (var row in shops.Values)
         {
@@ -54,34 +60,52 @@ public sealed class ShopAssets
 
     public bool NeedsSatiety(uint shopId) => _shops.GetValueOrDefault(shopId)?.NeedDecSatiety ?? false;
 
+    public uint UnlockCondition(uint shopId) => _shops.GetValueOrDefault(shopId)?.UnlockCondition ?? 0;
+
+    public PShopGoodsPreconditionTable? Precondition(uint goodId) => _preconditions.GetValueOrDefault(goodId);
+
     public IReadOnlyList<ShopGood> Goods(uint shopId)
     {
-        if (_shops.GetValueOrDefault(shopId) is not {} shop)
+        if (_shops.GetValueOrDefault(shopId) is not { } shop)
             return [];
 
         return shop.GoodsGroupArray.SelectMany(group => _goodsByGroup.GetValueOrDefault(group) ?? [])
             .ToList();
     }
 
-    public ShopGood? GoodInShop(uint shopId, uint goodId)
-    {
-        if (_goodsById.GetValueOrDefault(goodId) is not {} good)
-            return null;
-
-        if (_shops.GetValueOrDefault(shopId) is not {} shop)
-            return null;
-
-        return shop.GoodsGroupArray.Contains(good.Group) ? good : null;
-    }
+    // The item and cafe tables reuse six IDs for different items and prices.
+    public ShopGood? GoodInShop(uint shopId, uint goodId) =>
+        Goods(shopId).FirstOrDefault(good => good.Id == goodId);
 
     private static ShopGood ToGood(PShopGoodsTable row) => new(
         row.Id,
         row.Group,
         row.ItemId,
         row.ItemNum,
-        row.MoneyType,
+        row.CostId,
         row.CostNum,
         row.Priority,
-        row.LimitNum,
-        row.LimitType);
+        (uint)Math.Max(0, row.LimitNum),
+        row.LimitType,
+        Timestamp(row.StartTime, row.StartTimeType),
+        Timestamp(row.EndTime, row.EndTimeType));
+
+    private static ulong Timestamp(string value, uint timeZoneType)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return 0;
+        if (!DateTime.TryParseExact(value, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var local) || timeZoneType > 1)
+            throw new ResourceException("P_ShopGoodsTable.json", $"invalid shop time '{value}' or zone {timeZoneType}");
+        var offset = timeZoneType == 1 ? TimeSpan.FromHours(8) : TimeSpan.Zero;
+        return checked((ulong)new DateTimeOffset(local, offset).ToUnixTimeSeconds());
+    }
+
+    private static void ValidateCondition(PShopGoodsPreconditionTable condition)
+    {
+        // The recovered catalog only uses institute level. Reject new, unsupported rules instead of unlocking them.
+        if (condition.PrecondType1 != ShopPreconditionType.IntelCenterLevel || condition.Params1.Count != 1
+            || condition.PrecondType2 != ShopPreconditionType.None)
+            throw new ResourceException("P_ShopGoodsPreconditionTable.json", $"unsupported precondition on good {condition.Id}");
+    }
 }

@@ -5,4 +5,6 @@ public record PMoneyTable : TableRow
 {
     public uint Id { get; init; }
     public int MoneyType { get; init; }
+    public uint ItemId { get; init; }
+    public uint PremiumCurrency { get; init; }
 }

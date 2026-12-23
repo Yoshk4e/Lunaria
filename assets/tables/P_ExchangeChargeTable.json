@@ -1,0 +1,46 @@
+{
+  "P_ExchangeChargeTable": {
+    "1": {
+      "id": 1,
+      "destItemId": 21100001,
+      "destItemCount": 1,
+      "needItemId": 770002,
+      "needItemCount": 160
+    },
+    "2": {
+      "id": 2,
+      "destItemId": 21100002,
+      "destItemCount": 1,
+      "needItemId": 770002,
+      "needItemCount": 160
+    },
+    "3": {
+      "id": 3,
+      "destItemId": 21100004,
+      "destItemCount": 1,
+      "needItemId": 770002,
+      "needItemCount": 160
+    },
+    "4": {
+      "id": 4,
+      "destItemId": 21100005,
+      "destItemCount": 1,
+      "needItemId": 770002,
+      "needItemCount": 160
+    },
+    "1001": {
+      "id": 1001,
+      "destItemId": 770002,
+      "destItemCount": 1,
+      "needItemId": 770001,
+      "needItemCount": 1
+    },
+    "1002": {
+      "id": 1002,
+      "destItemId": 21100012,
+      "destItemCount": 1,
+      "needItemId": 770001,
+      "needItemCount": 90
+    }
+  }
+}

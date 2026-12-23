@@ -15,5 +15,10 @@ public enum MoneyType
     Coin3 = 10,
     Coin4 = 11,
     Coin5 = 12,
-    ThoughtSand = 13
+    ThoughtSand = 13,
+    WeaponStableRaffleTicket = 14,
+    WeaponActivityRaffleTicket = 15,
+    GachaByproducts = 16,
+    IntelCoin = 17,
+    HuntCoin = 18
 }

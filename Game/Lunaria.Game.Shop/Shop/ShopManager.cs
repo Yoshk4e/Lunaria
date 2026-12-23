@@ -46,16 +46,30 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
 
     public ShopGood? GoodInShop(uint shopId, uint goodId) => assets.Shops.GoodInShop(shopId, goodId);
 
-    public IReadOnlyList<ShopGoodsInfo> GoodsInfo(uint shopId, DateTimeOffset now) =>
-        Goods(shopId).Select(good => ToGoodsInfo(good, good.LimitNum - Math.Min(BoughtOf(good, now), good.LimitNum))).ToList();
+    public IReadOnlyList<ShopGoodsInfo> GoodsInfo(uint shopId, DateTimeOffset now, uint? intelCenterLevel = null) =>
+        Goods(shopId).Where(good => good.Available(now)
+                && (assets.Shops.Precondition(good.Id) is null || intelCenterLevel.HasValue)
+                && (MeetsPrecondition(good, intelCenterLevel) || assets.Shops.Precondition(good.Id)?.ShowLockGoods == true))
+            .Select(good => ToGoodsInfo(good, good.LimitNum - Math.Min(BoughtOf(good, now), good.LimitNum), intelCenterLevel))
+            .ToList();
+
+    public bool MeetsPrecondition(ShopGood good, uint? intelCenterLevel = null) =>
+        assets.Shops.Precondition(good.Id) is not { } condition
+        || intelCenterLevel is { } level && level >= condition.Params1[0];
 
     /// <summary>The client shows period_num as the stock left (StoreNum) over the table's LimitNum.</summary>
-    public static ShopGoodsInfo ToGoodsInfo(ShopGood good, uint left) => new() {
+    private ShopGoodsInfo ToGoodsInfo(ShopGood good, uint left, uint? intelCenterLevel) => new() {
         Id = good.Id,
-        MoneyId = unchecked((uint)good.MoneyType),
+        MoneyId = good.CostId,
         MoneyNum = good.CostNum,
         PeriodType = ToPeriodType(good.LimitType),
-        PeriodNum = left
+        PeriodNum = left,
+        StartTime = good.StartTime,
+        EndTime = good.EndTime,
+        PrecondMet = MeetsPrecondition(good, intelCenterLevel),
+        PrecondType = (uint)(assets.Shops.Precondition(good.Id)?.PrecondType1 ?? Resources.Tables.ShopPreconditionType.None),
+        PrecondTarget = assets.Shops.Precondition(good.Id)?.Params1[0] ?? 0,
+        PrecondCurrent = assets.Shops.Precondition(good.Id) is null ? 0 : intelCenterLevel!.Value
     };
 
     public uint BoughtOf(ShopGood good, DateTimeOffset now)
@@ -113,7 +127,7 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
 
     private static bool HasReset(int limitType, DateTimeOffset anchor, DateTimeOffset now) =>
         ToPeriodType(limitType) switch {
-            EnmPeriodType.EnmPeriodDaily => now.UtcDateTime.Date > anchor.UtcDateTime.Date,
+            EnmPeriodType.EnmPeriodDaily => GameDay.Start(now) > GameDay.Start(anchor),
             EnmPeriodType.EnmPeriodWeekly => WeekOf(now) > WeekOf(anchor),
             EnmPeriodType.EnmPeriodMonthly => MonthOf(now) > MonthOf(anchor),
             _ => false
@@ -129,13 +143,32 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
 
     private static int WeekOf(DateTimeOffset moment)
     {
-        var date = moment.UtcDateTime;
+        var date = GameDay.Start(moment).UtcDateTime;
 
         return ISOWeek.GetYear(date) * 100
                + ISOWeek.GetWeekOfYear(date);
     }
 
     private static int MonthOf(DateTimeOffset moment) =>
-        moment.UtcDateTime.Year * 12 + moment.UtcDateTime.Month;
+        GameDay.Start(moment).Year * 12 + GameDay.Start(moment).Month;
+
+    public ulong NextRefreshTime(uint shopId, DateTimeOffset now)
+    {
+        var refreshes = Goods(shopId).Select(good => NextReset(ToPeriodType(good.LimitType), now))
+            .Where(time => time is not null).Select(time => time!.Value);
+        var next = refreshes.Cast<DateTimeOffset?>().Min();
+        return next is { } at ? checked((ulong)at.ToUnixTimeSeconds()) : 0;
+    }
+
+    private static DateTimeOffset? NextReset(EnmPeriodType period, DateTimeOffset now)
+    {
+        var day = GameDay.Start(now);
+        return period switch {
+            EnmPeriodType.EnmPeriodDaily => day.AddDays(1),
+            EnmPeriodType.EnmPeriodWeekly => day.AddDays(7 - ((int)day.DayOfWeek + 6) % 7),
+            EnmPeriodType.EnmPeriodMonthly => new DateTimeOffset(day.Year, day.Month, 1, GameDay.ResetHour, 0, 0, TimeSpan.Zero).AddMonths(1),
+            _ => null
+        };
+    }
 
 }
