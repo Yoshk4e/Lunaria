@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 namespace Lunaria.SdkServer.Services;
 
 
-public sealed class SessionStore(TimeProvider? timeProvider = null)
+public sealed partial class SessionStore(TimeProvider? timeProvider = null)
 {
     private readonly TimeProvider _time = timeProvider ?? TimeProvider.System;
     private readonly ConcurrentDictionary<string, SessionEntry> _sessions = [];
@@ -77,6 +77,7 @@ public sealed class SessionStore(TimeProvider? timeProvider = null)
     public int RemoveExpired()
     {
         var now = _time.GetUtcNow().ToUnixTimeSeconds();
+        RemoveExpiredPassportTickets(now);
         var expired = _sessions.Values.Where(entry => entry.ExpiresAtUnixSeconds <= now).ToList();
 
         foreach (var entry in expired)

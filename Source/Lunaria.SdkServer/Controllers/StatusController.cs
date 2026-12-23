@@ -72,7 +72,7 @@ public sealed class StatusController(
 
     [HttpGet("/collect")]
     [HttpPost("/collect")]
-    public IActionResult Collect() => Ok(new { code = 0 });
+    public IActionResult Collect() => NoContent();
 
     [HttpGet("/server_info")]
     [HttpGet("/{branch}/{tag}/server_info")]

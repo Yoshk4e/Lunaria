@@ -43,6 +43,9 @@ public sealed partial class SdkHttpTests : IAsyncLifetime
         builder.Services.AddSingleton<TimeProvider>(_clock);
         builder.Services.AddSingleton<PasswordHasher>();
         builder.Services.AddSingleton<LastLoginTracker>();
+        builder.Services.AddHttpClient();
+        builder.Services.AddSingleton(new QueueState(10000, 5));
+        builder.Services.AddSingleton<HotupdateStore>();
         builder.Services.Configure<SdkServerOptions>(_ => { });
         builder.Services.AddControllersWithViews().AddApplicationPart(typeof(AuthController).Assembly);
         builder.Services.AddRateLimiter(options => {
