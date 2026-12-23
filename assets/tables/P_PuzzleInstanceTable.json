@@ -1,0 +1,20 @@
+{
+  "P_PuzzleInstanceTable": {
+    "1001": {
+      "id": 1001,
+      "puzzleType": 1,
+      "puzzleTemplateId": 1001,
+      "locatedMapId": 101001001001,
+      "location": "FVector$-14578.10$59379.84$504.14",
+      "rotation": "FRotator$0.00$0.00$0.00"
+    },
+    "1002": {
+      "id": 1002,
+      "puzzleType": 1,
+      "puzzleTemplateId": 1002,
+      "locatedMapId": 101001001001,
+      "location": "FVector$-18287.43$46751.85$507.71",
+      "rotation": "FRotator$0.00$90.00$0.00"
+    }
+  }
+}

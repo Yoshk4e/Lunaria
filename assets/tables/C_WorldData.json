@@ -1,0 +1,90 @@
+{
+  "C_WorldData": {
+    "101": {
+      "id": 101,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "100": {
+      "id": 100,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "206": {
+      "id": 206,
+      "nameId": 1010500101,
+      "mapCfgId": 2,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "211": {
+      "id": 211,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "213": {
+      "id": 213,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "232": {
+      "id": 232,
+      "nameId": 1010500101,
+      "mapCfgId": 2,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "230": {
+      "id": 230,
+      "nameId": 1010500101,
+      "mapCfgId": 2,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "205": {
+      "id": 205,
+      "bDisableQuit": true,
+      "bDisableQuitBattle": true
+    },
+    "106": {
+      "id": 106,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "belongWorldId": 100,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "103": {
+      "id": 103,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "belongWorldId": 100,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "104": {
+      "id": 104,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "belongWorldId": 100,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    },
+    "105": {
+      "id": 105,
+      "nameId": 1010500101,
+      "mapCfgId": 1,
+      "belongWorldId": 100,
+      "bDisableQuit": false,
+      "bDisableQuitBattle": false
+    }
+  }
+}

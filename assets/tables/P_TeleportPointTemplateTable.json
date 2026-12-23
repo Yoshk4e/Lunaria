@@ -3,7 +3,14 @@
     "241406001": {
       "id": 241406001,
       "interactingEntityId": 241406001,
-      "activateRange": 400
+      "activateRange": 350,
+      "lockInfoId": 14,
+      "unLockInfoId": 13
+    },
+    "241406002": {
+      "id": 241406002,
+      "interactingEntityId": 241406002,
+      "activateRange": 0
     }
   }
 }

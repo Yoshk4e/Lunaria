@@ -6,7 +6,7 @@
       "bDefault": true,
       "activateRange": 2000,
       "loginGameEffectId": 360003,
-      "locationOffset": "0,80,0",
+      "locationOffset": "0,50,0",
       "loginGameEffectLength": 1.5
     },
     "1010002": {
@@ -15,7 +15,7 @@
       "bDefault": false,
       "activateRange": 7000,
       "loginGameEffectId": 360003,
-      "locationOffset": "0,80,0",
+      "locationOffset": "0,50,0",
       "loginGameEffectLength": 1.5
     },
     "1010003": {
@@ -237,10 +237,10 @@
     "1002000": {
       "id": 1002000,
       "interactingEntityId": 6009,
-      "bDefault": true,
-      "activateRange": 1500,
+      "bDefault": false,
+      "activateRange": 1000,
       "loginGameEffectId": 360003,
-      "locationOffset": "0,48,75",
+      "locationOffset": "0,50,0",
       "loginGameEffectLength": 1.5
     },
     "1003000": {
@@ -251,6 +251,14 @@
       "loginGameEffectId": 360003,
       "locationOffset": "0,48,75",
       "loginGameEffectLength": 1.5
+    },
+    "1004000": {
+      "id": 1004000,
+      "interactingEntityId": 10000,
+      "bDefault": false,
+      "activateRange": 1000,
+      "locationOffset": "0,50,0",
+      "loginGameEffectLength": 0.0
     }
   }
 }

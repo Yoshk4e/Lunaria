@@ -15,9 +15,8 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "101001001001": {
       "id": 101001001001,
@@ -34,9 +33,11 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "101001001002": {
       "id": 101001001002,
@@ -53,9 +54,10 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "backgroundMusicIds": [
+        30018
+      ],
+      "presetTod": 0
     },
     "901001001001": {
       "id": 901001001001,
@@ -64,16 +66,20 @@
       "regionId": 1,
       "subRegionId": 1,
       "levelPath": "/Game/Maps/WC/QuestMain/dun_crematorium01_PV1_0.dun_crematorium01_PV1_0",
-      "moduleType": 2,
+      "moduleType": 33,
       "bClientOnly": 0,
-      "bManipulateRole": 0,
+      "bManipulateRole": 1,
       "bsubregion": 0,
-      "defaultPos": "1564.76,-1896.36,98.15",
+      "defaultPos": "1564.76,-1896.36,8.15",
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
-      "worldType": 1,
-      "backgroundMusicId": 30019,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30019,
+        30187
+      ],
       "presetTod": 1,
+      "loadingGroupId": 22601,
       "mapTeamId": 16
     },
     "999001001001": {
@@ -91,9 +97,8 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "998001001001": {
       "id": 998001001001,
@@ -110,9 +115,8 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "997001001001": {
       "id": 997001001001,
@@ -129,9 +133,8 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "300001001001": {
       "id": 300001001001,
@@ -148,9 +151,11 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30023,
+      "backgroundMusicIds": [
+        30023
+      ],
       "presetTod": 1,
-      "mapTeamId": 0
+      "loadingGroupId": 20101
     },
     "301001001001": {
       "id": 301001001001,
@@ -167,8 +172,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30047,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
       "presetTod": 2,
+      "loadingGroupId": 20301,
       "mapTeamId": 1
     },
     "302001001001": {
@@ -186,9 +195,11 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30046,
+      "backgroundMusicIds": [
+        30046
+      ],
       "presetTod": 1,
-      "mapTeamId": 0
+      "loadingGroupId": 20101
     },
     "200001001001": {
       "id": 200001001001,
@@ -205,9 +216,10 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30046,
-      "presetTod": 1,
-      "mapTeamId": 0
+      "backgroundMusicIds": [
+        30046
+      ],
+      "presetTod": 1
     },
     "201001001001": {
       "id": 201001001001,
@@ -224,9 +236,11 @@
       "defaultRot": "0,180,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30046,
+      "backgroundMusicIds": [
+        30046
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 20101
     },
     "201001001002": {
       "id": 201001001002,
@@ -243,9 +257,10 @@
       "defaultRot": "0,178.19,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30046,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "backgroundMusicIds": [
+        30046
+      ],
+      "presetTod": 0
     },
     "201001001003": {
       "id": 201001001003,
@@ -262,9 +277,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30110,
+      "backgroundMusicIds": [
+        30110,
+        30187
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10301
     },
     "201001001004": {
       "id": 201001001004,
@@ -281,9 +299,15 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30110,
+      "backgroundMusicIds": [
+        30110,
+        30187
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10301,
+      "subLevelIds": [
+        1009
+      ]
     },
     "201001001005": {
       "id": 201001001005,
@@ -300,9 +324,15 @@
       "defaultRot": "0,90,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30110,
+      "backgroundMusicIds": [
+        30110,
+        30187
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10301,
+      "subLevelIds": [
+        1006
+      ]
     },
     "202001001001": {
       "id": 202001001001,
@@ -315,13 +345,16 @@
       "bClientOnly": 0,
       "bManipulateRole": 1,
       "bsubregion": 0,
-      "defaultPos": "1564.76,-1896.36,0.500084",
-      "defaultRot": "0,138,0",
+      "defaultPos": "457.988321,-525.182728,8.15",
+      "defaultRot": "0,130,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30111,
+      "backgroundMusicIds": [
+        30111,
+        30187
+      ],
       "presetTod": 1,
-      "mapTeamId": 0
+      "loadingGroupId": 20101
     },
     "203001001001": {
       "id": 203001001001,
@@ -338,9 +371,12 @@
       "defaultRot": "0,180,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30046,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
       "presetTod": 4,
-      "mapTeamId": 0
+      "loadingGroupId": 20302
     },
     "205001001001": {
       "id": 205001001001,
@@ -349,17 +385,72 @@
       "regionId": 1,
       "subRegionId": 1,
       "levelPath": "/Game/Maps/WC/Dungeon/Dun_Airship_P.Dun_Airship_P",
-      "moduleType": 2,
+      "moduleType": 33,
       "bClientOnly": 0,
       "bManipulateRole": 1,
       "bsubregion": 0,
-      "defaultPos": "0,0,0",
+      "defaultPos": "571.5,7.5,10",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30293,
+        30187
+      ],
+      "presetTod": 26,
+      "loadingGroupId": 21601,
+      "subLevelIds": [
+        1008
+      ]
+    },
+    "205002001001": {
+      "id": 205002001001,
+      "worldId": 205,
+      "zoneId": 2,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Airship_P.Dun_Airship_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-1465,-109945,-9973",
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "backgroundMusicIds": [
+        30120,
+        30187
+      ],
+      "presetTod": 27,
+      "subLevelIds": [
+        1008
+      ]
+    },
+    "205003001001": {
+      "id": 205003001001,
+      "worldId": 205,
+      "zoneId": 3,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Airship_P.Dun_Airship_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-366.0,76.5,-21492.0",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30293,
+        30187
+      ],
+      "presetTod": 30,
+      "loadingGroupId": 111,
+      "subLevelIds": [
+        1008
+      ]
     },
     "206001001001": {
       "id": 206001001001,
@@ -376,9 +467,11 @@
       "defaultRot": "0,145,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018
+      ],
       "presetTod": 13,
-      "mapTeamId": 0
+      "loadingGroupId": 10102
     },
     "207001001001": {
       "id": 207001001001,
@@ -395,8 +488,35 @@
       "defaultRot": "0,227,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30109,
+      "backgroundMusicIds": [
+        30109,
+        30187
+      ],
       "presetTod": 9,
+      "loadingGroupId": 20601,
+      "mapTeamId": 10
+    },
+    "207002001001": {
+      "id": 207002001001,
+      "worldId": 207,
+      "zoneId": 2,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_STATS_P.Dun_STATS_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-3472.00,-9944.50,105",
+      "defaultRot": "0.00,-180.12,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30121,
+        30187
+      ],
+      "presetTod": 9,
+      "loadingGroupId": 20601,
       "mapTeamId": 10
     },
     "209001001001": {
@@ -414,8 +534,12 @@
       "defaultRot": "0,-176,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30104,
+      "backgroundMusicIds": [
+        30104,
+        30187
+      ],
       "presetTod": 5,
+      "loadingGroupId": 20701,
       "mapTeamId": 2
     },
     "210001001001": {
@@ -433,9 +557,7 @@
       "defaultRot": "0,95,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 0,
-      "presetTod": 4,
-      "mapTeamId": 0
+      "presetTod": 4
     },
     "100001001001": {
       "id": 100001001001,
@@ -452,9 +574,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 9,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10601
     },
     "100001001002": {
       "id": 100001001002,
@@ -471,9 +596,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 8,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10201
     },
     "100001001003": {
       "id": 100001001003,
@@ -490,9 +618,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10901
     },
     "100001001004": {
       "id": 100001001004,
@@ -509,9 +640,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 11101
     },
     "100001002001": {
       "id": 100001002001,
@@ -528,9 +662,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 7,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10401
     },
     "100001002002": {
       "id": 100001002002,
@@ -547,9 +684,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 6,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10301
     },
     "100001002003": {
       "id": 100001002003,
@@ -566,9 +706,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 11001
     },
     "100001002004": {
       "id": 100001002004,
@@ -585,9 +728,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 11201
     },
     "100001002005": {
       "id": 100001002005,
@@ -604,9 +750,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10801
     },
     "100001002006": {
       "id": 100001002006,
@@ -623,9 +772,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 11301
     },
     "100001003001": {
       "id": 100001003001,
@@ -642,9 +794,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "100001004001": {
       "id": 100001004001,
@@ -661,9 +816,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 4,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10501
     },
     "100001004002": {
       "id": 100001004002,
@@ -680,9 +838,12 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 5,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10701
     },
     "100001005001": {
       "id": 100001005001,
@@ -699,9 +860,34 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 30018,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
+    },
+    "100001005002": {
+      "id": 100001005002,
+      "worldId": 100,
+      "zoneId": 1,
+      "regionId": 5,
+      "subRegionId": 2,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "10500,70990,36946",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30018,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10101
     },
     "303001001001": {
       "id": 303001001001,
@@ -718,9 +904,7 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1000,
       "worldType": 1,
-      "backgroundMusicId": 0,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "presetTod": 0
     },
     "500001001001": {
       "id": 500001001001,
@@ -737,9 +921,7 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "presetTod": 0
     },
     "500001001002": {
       "id": 500001001002,
@@ -752,13 +934,11 @@
       "bClientOnly": 0,
       "bManipulateRole": 0,
       "bsubregion": 0,
-      "defaultPos": "0,0,0",
+      "defaultPos": "0,0,100",
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "presetTod": 0
     },
     "304001001001": {
       "id": 304001001001,
@@ -775,9 +955,8 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
       "presetTod": 1,
-      "mapTeamId": 0
+      "loadingGroupId": 20101
     },
     "501001001001": {
       "id": 501001001001,
@@ -794,9 +973,7 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "presetTod": 0
     },
     "502001001001": {
       "id": 502001001001,
@@ -813,9 +990,7 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
-      "presetTod": 0,
-      "mapTeamId": 0
+      "presetTod": 0
     },
     "503001001001": {
       "id": 503001001001,
@@ -832,9 +1007,25 @@
       "defaultRot": "0,0,0",
       "npcFlowDistributeId": 1,
       "worldType": 1,
-      "backgroundMusicId": 0,
+      "presetTod": 0
+    },
+    "504001001001": {
+      "id": 504001001001,
+      "worldId": 504,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/InteractingObjectTest/InteractingObjectTest.InteractingObjectTest",
+      "moduleType": 18,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
       "presetTod": 0,
-      "mapTeamId": 0
+      "loadingGroupId": 10101
     },
     "211001001001": {
       "id": 211001001001,
@@ -851,12 +1042,15 @@
       "defaultRot": "0,11.25,0",
       "npcFlowDistributeId": 101,
       "worldType": 1,
-      "backgroundMusicId": 30106,
+      "backgroundMusicIds": [
+        30106,
+        30187
+      ],
       "presetTod": 6,
+      "loadingGroupId": 20401,
       "subLevelIds": [
         1002
-      ],
-      "mapTeamId": 0
+      ]
     },
     "212001001001": {
       "id": 212001001001,
@@ -873,8 +1067,12 @@
       "defaultRot": "0,99.786812,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30047,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
       "presetTod": 2,
+      "loadingGroupId": 20201,
       "mapTeamId": 3
     },
     "213001001001": {
@@ -892,8 +1090,12 @@
       "defaultRot": "0,90,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30108,
+      "backgroundMusicIds": [
+        30108,
+        30187
+      ],
       "presetTod": 8,
+      "loadingGroupId": 20501,
       "subLevelIds": [
         1003
       ],
@@ -914,9 +1116,2732 @@
       "defaultRot": "0,126,0",
       "npcFlowDistributeId": 1,
       "worldType": 2,
-      "backgroundMusicId": 30047,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
       "presetTod": 2,
+      "loadingGroupId": 20201,
       "mapTeamId": 18
+    },
+    "215001001001": {
+      "id": 215001001001,
+      "worldId": 215,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Cemetery_P.Dun_Cemetery_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-1465,-109945,-9973",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30292,
+        30187
+      ],
+      "presetTod": 27,
+      "loadingGroupId": 22701
+    },
+    "216001001001": {
+      "id": 216001001001,
+      "worldId": 216,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Room_P.Dun_Room_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "5050,170,596",
+      "defaultRot": "0,-180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30121,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 20301,
+      "mapTeamId": 5
+    },
+    "217001001001": {
+      "id": 217001001001,
+      "worldId": 217,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_LightFactory_P.Dun_LightFactory_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1700,7010,112",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30122,
+        30187
+      ],
+      "presetTod": 28,
+      "loadingGroupId": 21801,
+      "mapTeamId": 13
+    },
+    "218001001001": {
+      "id": 218001001001,
+      "worldId": 218,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_DarkFactory_P.Dun_DarkFactory_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1700,7010,112",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30123,
+        30187
+      ],
+      "presetTod": 29,
+      "loadingGroupId": 21901,
+      "mapTeamId": 12
+    },
+    "520001001001": {
+      "id": 520001001001,
+      "worldId": 520,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_DarkFactory_Reh_P.Dun_DarkFactory_Reh_P",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-2142,3077,69",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30123,
+        30187
+      ],
+      "presetTod": 29,
+      "loadingGroupId": 21901
+    },
+    "219001001001": {
+      "id": 219001001001,
+      "worldId": 219,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "95805,58279,33466",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30124,
+        30187
+      ],
+      "presetTod": 20,
+      "loadingGroupId": 21201,
+      "mapTeamId": 8
+    },
+    "220001001001": {
+      "id": 220001001001,
+      "worldId": 220,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "53190,37543,38195",
+      "defaultRot": "0,74,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30125,
+        30187
+      ],
+      "presetTod": 32,
+      "loadingGroupId": 21501,
+      "subLevelIds": [
+        1014
+      ],
+      "mapTeamId": 9
+    },
+    "221001001001": {
+      "id": 221001001001,
+      "worldId": 221,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_BankVipRoom_P.Dun_BankVipRoom_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "5.018459,485.792646,146.168952",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30287,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "222001001001": {
+      "id": 222001001001,
+      "worldId": 222,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Train_Main_P.Dun_Train_Main_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "97182.27,8262.55,295.99",
+      "defaultRot": "0.00,-90.00,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30288,
+        30187
+      ],
+      "presetTod": 44,
+      "loadingGroupId": 22501,
+      "mapTeamId": 21
+    },
+    "222002001001": {
+      "id": 222002001001,
+      "worldId": 222,
+      "zoneId": 2,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Train_Main_P.Dun_Train_Main_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-25658.20,169.31,26.55",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30288,
+        30187
+      ],
+      "presetTod": 2,
+      "loadingGroupId": 20301,
+      "mapTeamId": 21
+    },
+    "222003001001": {
+      "id": 222003001001,
+      "worldId": 222,
+      "zoneId": 3,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Train_Main_P.Dun_Train_Main_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "29978.99,-11740.97,22.00",
+      "defaultRot": "0,90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30288,
+        30051,
+        30069,
+        30251,
+        30187
+      ],
+      "presetTod": 49,
+      "loadingGroupId": 20301,
+      "mapTeamId": 21
+    },
+    "224001001001": {
+      "id": 224001001001,
+      "worldId": 224,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_AshleyMindPalace_P.Dun_AshleyMindPalace_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-12017.848983,15.297544,8550.817472",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30289,
+        30187
+      ],
+      "presetTod": 0
+    },
+    "225001001001": {
+      "id": 225001001001,
+      "worldId": 225,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "68853,24245,36152",
+      "defaultRot": "0,140,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30290,
+        30187
+      ],
+      "presetTod": 15,
+      "loadingGroupId": 22001
+    },
+    "226001001001": {
+      "id": 226001001001,
+      "worldId": 226,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Test/Dun_MindPalace_Abyss_Test.Dun_MindPalace_Abyss_Test",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046
+      ],
+      "presetTod": 25,
+      "loadingGroupId": 10101
+    },
+    "227001001001": {
+      "id": 227001001001,
+      "worldId": 227,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "157126,91430,34708",
+      "defaultRot": "0,84,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30292,
+        30187
+      ],
+      "presetTod": 20,
+      "loadingGroupId": 22001
+    },
+    "228001001001": {
+      "id": 228001001001,
+      "worldId": 228,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_ResearchLab_P.Dun_ResearchLab_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-2200,195,0",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30299,
+        30187
+      ],
+      "presetTod": 36,
+      "loadingGroupId": 21301,
+      "mapTeamId": 11
+    },
+    "229001001001": {
+      "id": 229001001001,
+      "worldId": 229,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun Apartment01_P.Dun Apartment01_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-4685,800,97",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 21401
+    },
+    "230001001001": {
+      "id": 230001001001,
+      "worldId": 230,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_DarkFactory_P.Dun_DarkFactory_P",
+      "moduleType": 31,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1700,7010,112",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30018
+      ],
+      "presetTod": 8
+    },
+    "900001001001": {
+      "id": 900001001001,
+      "worldId": 900,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/CreateRole/SP_CreateRole_P.SP_CreateRole_P",
+      "moduleType": 38,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 30,
+      "loadingGroupId": 21701
+    },
+    "231001001001": {
+      "id": 231001001001,
+      "worldId": 231,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "73346.17,82397.83,33473.27",
+      "defaultRot": "0,0,30",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30295,
+        30187
+      ],
+      "presetTod": 12,
+      "loadingGroupId": 22101,
+      "subLevelIds": [
+        1010
+      ],
+      "mapTeamId": 15
+    },
+    "232001001001": {
+      "id": 232001001001,
+      "worldId": 232,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_HilbertHotel_P.Dun_HilbertHotel_P",
+      "moduleType": 31,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "87,655,4840",
+      "defaultRot": "0,0,-90",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30294,
+        30187
+      ],
+      "presetTod": 37,
+      "loadingGroupId": 20901
+    },
+    "233001001001": {
+      "id": 233001001001,
+      "worldId": 233,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "57199,18106,36173",
+      "defaultRot": "0,0,-105",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30296,
+        30187
+      ],
+      "presetTod": 17,
+      "loadingGroupId": 22201,
+      "mapTeamId": 4
+    },
+    "234001001001": {
+      "id": 234001001001,
+      "worldId": 234,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "67954,26108,36173",
+      "defaultRot": "0,0,-65",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30298,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10201
+    },
+    "240001001001": {
+      "id": 240001001001,
+      "worldId": 203,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 24001
+    },
+    "241001001001": {
+      "id": 241001001001,
+      "worldId": 203,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 24001
+    },
+    "242001001001": {
+      "id": 242001001001,
+      "worldId": 203,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 24001
+    },
+    "243001001001": {
+      "id": 243001001001,
+      "worldId": 203,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 24001
+    },
+    "244001001001": {
+      "id": 244001001001,
+      "worldId": 203,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 24001
+    },
+    "245001001001": {
+      "id": 245001001001,
+      "worldId": 203,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 24001
+    },
+    "251001001001": {
+      "id": 251001001001,
+      "worldId": 251,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "79894.0,37073.0,38916.0",
+      "defaultRot": "0,225,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "252001001001": {
+      "id": 252001001001,
+      "worldId": 252,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "114121.854922,103265.41471,32366.751552",
+      "defaultRot": "0,190,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "253001001001": {
+      "id": 253001001001,
+      "worldId": 253,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "75180.598155,82979.928362,33255",
+      "defaultRot": "0,135,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "254001001001": {
+      "id": 254001001001,
+      "worldId": 254,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "69400.508166,69613.51737,33612.272521",
+      "defaultRot": "0,235,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "255001001001": {
+      "id": 255001001001,
+      "worldId": 255,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "118168.719306,73955.067516,32435.217263",
+      "defaultRot": "0,10,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "256001001001": {
+      "id": 256001001001,
+      "worldId": 256,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "110155.522295,73878.469998,36017.217263",
+      "defaultRot": "0,90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "257001001001": {
+      "id": 257001001001,
+      "worldId": 257,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "179535.0,61010.000019,33955.0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "258001001001": {
+      "id": 258001001001,
+      "worldId": 258,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "158362,12936,30665",
+      "defaultRot": "0,-179,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 15,
+      "loadingGroupId": 22001
+    },
+    "260001001001": {
+      "id": 260001001001,
+      "worldId": 260,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_AirshipBattle_P.Dun_AirshipBattle_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-5590,0,-65",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30300,
+        30187
+      ],
+      "presetTod": 35,
+      "loadingGroupId": 22301
+    },
+    "505001001001": {
+      "id": 505001001001,
+      "worldId": 505,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/FeatureTest/DungeonSubLevelRegionTest/DungeonSubLevelRegionTest.DungeonSubLevelRegionTest",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "505002001001": {
+      "id": 505002001001,
+      "worldId": 505,
+      "zoneId": 2,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/FeatureTest/DungeonSubLevelRegionTest/DungeonSubLevelRegionTest.DungeonSubLevelRegionTest",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "305001001001": {
+      "id": 305001001001,
+      "worldId": 305,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Cemetery_P.Dun_Cemetery_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "468,0,-9",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30306,
+        30187
+      ],
+      "presetTod": 27,
+      "loadingGroupId": 111
+    },
+    "259001001001": {
+      "id": 259001001001,
+      "worldId": 259,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/MindPalace/MindPalaceFinal_P.MindPalaceFinal_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-24.00,-1796.00,11.00",
+      "defaultRot": "0.00,92.10,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
+      "presetTod": 2,
+      "loadingGroupId": 20201,
+      "mapTeamId": 18
+    },
+    "261001001001": {
+      "id": 261001001001,
+      "worldId": 261,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/MindPalace/MindPalaceFinal_P.MindPalaceFinal_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "160.00,-6750.00,12.00",
+      "defaultRot": "0.00,80.00,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
+      "presetTod": 2,
+      "loadingGroupId": 20201,
+      "mapTeamId": 18
+    },
+    "235001001001": {
+      "id": 235001001001,
+      "worldId": 235,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "104117.060639,109080.999568,32459.000102",
+      "defaultRot": "0,0,-152",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 12,
+      "loadingGroupId": 22001
+    },
+    "262001001001": {
+      "id": 262001001001,
+      "worldId": 262,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "67991.88,24831.09,36060.80",
+      "defaultRot": "0.00,129.375,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30297,
+        30187
+      ],
+      "presetTod": 18,
+      "loadingGroupId": 10201,
+      "subLevelIds": [
+        1015,
+        1086
+      ],
+      "mapTeamId": 14
+    },
+    "263001123001": {
+      "id": 263001123001,
+      "worldId": 263,
+      "zoneId": 1,
+      "regionId": 123,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "98473,133361,33416",
+      "defaultRot": "0,0,165",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30298
+      ],
+      "presetTod": 20,
+      "loadingGroupId": 22001
+    },
+    "506001001001": {
+      "id": 506001001001,
+      "worldId": 506,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/PerformanceTest/Maps/ClosePOIMap.ClosePOIMap",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30018
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "800001001001": {
+      "id": 800001001001,
+      "worldId": 800,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/InterCenter/IC_BalatroGame_P.IC_BalatroGame_P",
+      "moduleType": 42,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30023
+      ],
+      "presetTod": 40,
+      "loadingGroupId": 21001
+    },
+    "801001001001": {
+      "id": 801001001001,
+      "worldId": 801,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/InterCenter/IC_VoicepipeCafeGame_P.IC_VoicepipeCafeGame_P",
+      "moduleType": 41,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30290
+      ],
+      "presetTod": 40,
+      "loadingGroupId": 21101
+    },
+    "265001001001": {
+      "id": 265001001001,
+      "worldId": 265,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_SleepingBeauty_P.Dun_SleepingBeauty_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1357.299850,-5.299810,106.902075",
+      "defaultRot": "0,0,-180",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 20301
+    },
+    "266001001001": {
+      "id": 266001001001,
+      "worldId": 266,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_SoullessOne_P.Dun_SoullessOne_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,2870.365067,82.285997",
+      "defaultRot": "0,0,-90",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30291,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 20301
+    },
+    "267001001001": {
+      "id": 267001001001,
+      "worldId": 267,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "158592.68,55530.00,29310.00",
+      "defaultRot": "0.00,-150.00,0.00",
+      "npcFlowDistributeId": 101,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30018,
+        30034,
+        30038
+      ],
+      "presetTod": 33,
+      "loadingGroupId": 21401,
+      "subLevelIds": [
+        1016
+      ],
+      "mapTeamId": 14
+    },
+    "268001001001": {
+      "id": 268001001001,
+      "worldId": 268,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Test/Dun_MindPalace_Abyss_iOS_P.Dun_MindPalace_Abyss_iOS_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 25,
+      "loadingGroupId": 20301
+    },
+    "269001001001": {
+      "id": 269001001001,
+      "worldId": 269,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Test/Dun_IOSRayTracing_P.Dun_IOSRayTracing_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30294,
+        30187
+      ],
+      "presetTod": 37,
+      "loadingGroupId": 20901
+    },
+    "270001141001": {
+      "id": 270001141001,
+      "worldId": 270,
+      "zoneId": 1,
+      "regionId": 141,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "155579,37303,32092",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30298
+      ],
+      "presetTod": 21,
+      "loadingGroupId": 22001
+    },
+    "271001125001": {
+      "id": 271001125001,
+      "worldId": 271,
+      "zoneId": 1,
+      "regionId": 125,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "88128,52391,33295",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30298
+      ],
+      "presetTod": 12,
+      "loadingGroupId": 22001
+    },
+    "507001001001": {
+      "id": 507001001001,
+      "worldId": 507,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/FeatureTest/Story/StoryTest.StoryTest",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1000,
+      "worldType": 1,
+      "presetTod": 0
+    },
+    "272001001001": {
+      "id": 272001001001,
+      "worldId": 272,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_NobleManoir_P.Dun_NobleManoir_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "9662.0,-4935.0,5325.0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30301,
+        30187
+      ],
+      "presetTod": 52,
+      "loadingGroupId": 23001,
+      "mapTeamId": 19
+    },
+    "996001001001": {
+      "id": 996001001001,
+      "worldId": 996,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Gym_Battle/Gym_Battle_DungeonTest.Gym_Battle_DungeonTest",
+      "moduleType": 46,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "995001001001": {
+      "id": 995001001001,
+      "worldId": 995,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/FeatureTest/BattleSandbox/BattleSandBoxTest.BattleSandBoxTest",
+      "moduleType": 46,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "273001001001": {
+      "id": 273001001001,
+      "worldId": 273,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_LunariusVilla_P.Dun_LunariusVilla_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "131.75,1787.61,30075.41",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0
+    },
+    "274001001001": {
+      "id": 274001001001,
+      "worldId": 274,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "36100,54200,37000",
+      "defaultRot": "0.00,75.00,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 20
+    },
+    "275001001001": {
+      "id": 275001001001,
+      "worldId": 275,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/ArtRes/LD/Airship_OB_Test/Dun_Airship_OB_P.Dun_Airship_OB_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-3572.75,-15.21,1027.28",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "backgroundMusicIds": [
+        30293,
+        30187
+      ],
+      "presetTod": 26,
+      "loadingGroupId": 21601
+    },
+    "276001001001": {
+      "id": 276001001001,
+      "worldId": 276,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Snowball/Dun_Snowball_P.Dun_Snowball_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30298,
+        30187
+      ],
+      "presetTod": 17,
+      "loadingGroupId": 22801
+    },
+    "277001001001": {
+      "id": 277001001001,
+      "worldId": 277,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/SocialNightmare/Dun_SocialNightmare01_P.Dun_SocialNightmare01_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-3706.09,5276.22,2220.00",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30303,
+        30187
+      ],
+      "presetTod": 50,
+      "loadingGroupId": 22901,
+      "mapTeamId": 14
+    },
+    "278001001001": {
+      "id": 278001001001,
+      "worldId": 278,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/SocialNightmare/Dun_SocialNightmare02_P.Dun_SocialNightmare02_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "6067.504986,-1957.009547,2515.666317",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30303,
+        30187
+      ],
+      "presetTod": 50,
+      "loadingGroupId": 22901,
+      "mapTeamId": 14
+    },
+    "279001001001": {
+      "id": 279001001001,
+      "worldId": 279,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/SocialNightmare/Dun_SocialNightmare03_P.Dun_SocialNightmare03_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-22565,6088,-2308",
+      "defaultRot": "0,0,-120",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30303,
+        30187
+      ],
+      "presetTod": 50,
+      "loadingGroupId": 22901,
+      "mapTeamId": 14
+    },
+    "280001001001": {
+      "id": 280001001001,
+      "worldId": 280,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/SocialNightmare/Dun_SocialNightmare04_P.Dun_SocialNightmare04_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-6980,-450,-920",
+      "defaultRot": "0,14,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30303,
+        30187
+      ],
+      "presetTod": 50,
+      "loadingGroupId": 22901,
+      "mapTeamId": 14
+    },
+    "281001001001": {
+      "id": 281001001001,
+      "worldId": 281,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/SocialNightmare/Dun_SocialNightmare05_P.Dun_SocialNightmare05_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-15805.0,4350.0,2485.0",
+      "defaultRot": "0,-45,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30303,
+        30187
+      ],
+      "presetTod": 50,
+      "loadingGroupId": 22901,
+      "mapTeamId": 14
+    },
+    "282001001001": {
+      "id": 282001001001,
+      "worldId": 282,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/SocialNightmare/Dun_SocialNightmare06_P.Dun_SocialNightmare06_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-212.0,12208.0,1956.653569",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30303,
+        30187
+      ],
+      "presetTod": 50,
+      "loadingGroupId": 22901,
+      "mapTeamId": 14
+    },
+    "283001001001": {
+      "id": 283001001001,
+      "worldId": 283,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "37946.00,42757.00,37636.00",
+      "defaultRot": "0.00,168.01,0.00",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 20
+    },
+    "284001001001": {
+      "id": 284001001001,
+      "worldId": 284,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_NavalPrison_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "9664,4977,5322",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 23101
+    },
+    "508001001001": {
+      "id": 508001001001,
+      "worldId": 508,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/FeatureTest/DScenarioTest/DScenarioTest.DScenarioTest",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1000,
+      "worldType": 1,
+      "presetTod": 0
+    },
+    "509001001001": {
+      "id": 509001001001,
+      "worldId": 509,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/LogicRes/FeatureTest/PortalTest/PortalTest.PortalTest",
+      "moduleType": 50,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0
+    },
+    "285001001001": {
+      "id": 285001001001,
+      "worldId": 285,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/TheModernCubeGallery/Dun_CubeGallery_Second_P.Dun_CubeGallery_Second_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "103799,172044,35300",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30123,
+        30187
+      ],
+      "presetTod": 28,
+      "loadingGroupId": 21801,
+      "mapTeamId": 13
+    },
+    "286001001001": {
+      "id": 286001001001,
+      "worldId": 286,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/TheModernCubeGallery/Dun_CubeGallery_Third_P.Dun_CubeGallery_Third_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "108501.19,176546.813,35234.89",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30123,
+        30187
+      ],
+      "presetTod": 28,
+      "loadingGroupId": 21801,
+      "mapTeamId": 13
+    },
+    "510001001001": {
+      "id": 510001001001,
+      "worldId": 510,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/TrackableTest/TrackableTest.TrackableTest",
+      "moduleType": 51,
+      "bClientOnly": 0,
+      "bManipulateRole": 0,
+      "bsubregion": 0,
+      "defaultPos": "1600,500,122",
+      "defaultRot": "0,-45,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "289001001001": {
+      "id": 289001001001,
+      "worldId": 289,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_OldEmbassy_P.Dun_OldEmbassy_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-3003,-4251,128",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0
+    },
+    "287001001001": {
+      "id": 287001001001,
+      "worldId": 287,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_TinsleyMindPalace_First_P.Dun_TinsleyMindPalace_First_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-260,-2500,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0
+    },
+    "288001001001": {
+      "id": 288001001001,
+      "worldId": 288,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_TinsleyMindPalace_Second_P.Dun_TinsleyMindPalace_Second_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-50,-390,10",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0
+    },
+    "290001001001": {
+      "id": 290001001001,
+      "worldId": 290,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 37,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "67954,26108,36173",
+      "defaultRot": "0,0,-65",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30298
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 22001
+    },
+    "291001001001": {
+      "id": 291001001001,
+      "worldId": 291,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_DeathOmenPalace_P.Dun_DeathOmenPalace_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10101
+    },
+    "292001001001": {
+      "id": 292001001001,
+      "worldId": 292,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/ArtRes/LD/Dungeon/Charactor_Dungeon_SuoShan/LD_Dun_SuoShan.LD_Dun_SuoShan",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0
+    },
+    "103001001001": {
+      "id": 103001001001,
+      "worldId": 103,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "86226,95426,32358",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 11001
+    },
+    "103001001002": {
+      "id": 103001001002,
+      "worldId": 103,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 2,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "86226,95426,32358",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 11201
+    },
+    "103001001003": {
+      "id": 103001001003,
+      "worldId": 103,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 3,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "111066,91287,33027",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10401
+    },
+    "103001001004": {
+      "id": 103001001004,
+      "worldId": 103,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 4,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "86226,95426,32358",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 11301
+    },
+    "104001001001": {
+      "id": 104001001001,
+      "worldId": 104,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "143835,84579,28601",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10701
+    },
+    "105001001001": {
+      "id": 105001001001,
+      "worldId": 105,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "164992,18321,30137",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10501
+    },
+    "102001001001": {
+      "id": 102001001001,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001001002": {
+      "id": 102001001002,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 2,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001001003": {
+      "id": 102001001003,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 3,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001001004": {
+      "id": 102001001004,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 4,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001001005": {
+      "id": 102001001005,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 5,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002001": {
+      "id": 102001002001,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002002": {
+      "id": 102001002002,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 2,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002003": {
+      "id": 102001002003,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 3,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002004": {
+      "id": 102001002004,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 4,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002005": {
+      "id": 102001002005,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 5,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002006": {
+      "id": 102001002006,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 6,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001002007": {
+      "id": 102001002007,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 7,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001003001": {
+      "id": 102001003001,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 3,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001003002": {
+      "id": 102001003002,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 3,
+      "subRegionId": 2,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001003003": {
+      "id": 102001003003,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 3,
+      "subRegionId": 3,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001003004": {
+      "id": 102001003004,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 3,
+      "subRegionId": 4,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001003005": {
+      "id": 102001003005,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 3,
+      "subRegionId": 5,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001003006": {
+      "id": 102001003006,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 3,
+      "subRegionId": 6,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001004001": {
+      "id": 102001004001,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 4,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001005001": {
+      "id": 102001005001,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 5,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001005002": {
+      "id": 102001005002,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 5,
+      "subRegionId": 2,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001005003": {
+      "id": 102001005003,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 5,
+      "subRegionId": 3,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "102001005004": {
+      "id": 102001005004,
+      "worldId": 102,
+      "zoneId": 1,
+      "regionId": 5,
+      "subRegionId": 4,
+      "levelPath": "/Game/Maps/WP/SP_OW_Gravelkin/SP_OW_Gravelkin.SP_OW_Gravelkin",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 1,
+      "presetTod": 0,
+      "loadingGroupId": 10601
+    },
+    "294001001001": {
+      "id": 294001001001,
+      "worldId": 294,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Laboratory_P.Dun_Laboratory_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "2915,2245,1630",
+      "defaultRot": "0,110,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 28,
+      "loadingGroupId": 10501,
+      "mapTeamId": 14
+    },
+    "802001001001": {
+      "id": 802001001001,
+      "worldId": 802,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/HomeDecoration/Dun_HomeDecoraionS_02_P.Dun_HomeDecoraionS_02_P",
+      "moduleType": 52,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "210,420,92",
+      "defaultRot": "0,-90,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30304,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 22401
+    },
+    "803001001001": {
+      "id": 803001001001,
+      "worldId": 803,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/HomeDecoration/Dun_HomeDecoraionS_01_P.Dun_HomeDecoraionS_01_P",
+      "moduleType": 52,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "880,-680,82",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30304,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 22401
+    },
+    "804001001001": {
+      "id": 804001001001,
+      "worldId": 804,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/HomeDecoration/Dun_HomeDecoraionM_01_P.Dun_HomeDecoraionM_01_P",
+      "moduleType": 52,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-1460,220,92",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30304,
+        30187
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 22401
+    },
+    "292002001001": {
+      "id": 292002001001,
+      "worldId": 292,
+      "zoneId": 2,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/ArtRes/LD/Dungeon/Charactor_Dungeon_SuoShan/LD_Dun_SuoShan.LD_Dun_SuoShan",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "10320,13810,1740",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 1,
+      "presetTod": 0
+    },
+    "295001001001": {
+      "id": 295001001001,
+      "worldId": 295,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_PastChurch_P.Dun_PastChurch_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1331,-12132,179",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10701
+    },
+    "296001001001": {
+      "id": 296001001001,
+      "worldId": 296,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/ArtRes/LD/Dungeon/Ghost_prism/Dun_Depot_Ghost_Prism_LD.Dun_Depot_Ghost_Prism_LD",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10801
+    },
+    "297001001001": {
+      "id": 297001001001,
+      "worldId": 297,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/ArtRes/LD/Dungeon/PastPrison/Dun_PastPrison_LD_P.Dun_PastPrison_LD_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-1546,-2816,370",
+      "defaultRot": "0,0,90",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10501
+    },
+    "298001001001": {
+      "id": 298001001001,
+      "worldId": 298,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_FireExecution_P.Dun_FireExecution_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10701
+    },
+    "299001001001": {
+      "id": 299001001001,
+      "worldId": 299,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/MindPalace/MindPalaceFinal_P.MindPalaceFinal_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "-56,764,14.5",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 20301
+    },
+    "236001001001": {
+      "id": 236001001001,
+      "worldId": 236,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_PastChurch_P.Dun_PastChurch_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "7,-12985,586",
+      "defaultRot": "0,0,90",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0,
+      "loadingGroupId": 10701
+    },
+    "106001001001": {
+      "id": 106001001001,
+      "worldId": 106,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 2,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 1,
+      "defaultPos": "93150,31350,31250",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 9,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10901
+    },
+    "222004001001": {
+      "id": 222004001001,
+      "worldId": 222,
+      "zoneId": 4,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_Train_Main_P.Dun_Train_Main_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "29631.730000,16733.790000,7998.370000",
+      "defaultRot": "0.000000,84.790000,0.000000",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30288,
+        30051,
+        30069,
+        30251,
+        30187
+      ],
+      "presetTod": 45,
+      "loadingGroupId": 22601,
+      "mapTeamId": 21
+    },
+    "237001001001": {
+      "id": 237001001001,
+      "worldId": 237,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/MindPalace/MindPalaceFinal_P.MindPalaceFinal_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1086,-6380,20",
+      "defaultRot": "0,126,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
+      "presetTod": 2,
+      "loadingGroupId": 20201,
+      "mapTeamId": 18
+    },
+    "238001001001": {
+      "id": 238001001001,
+      "worldId": 238,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/MindPalace/MindPalaceFinal_P.MindPalaceFinal_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1086,-6380,20",
+      "defaultRot": "0,126,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
+      "presetTod": 2,
+      "loadingGroupId": 20201,
+      "mapTeamId": 18
+    },
+    "239001001001": {
+      "id": 239001001001,
+      "worldId": 239,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/Dungeon/Dun_MissingLoverMP_P.Dun_MissingLoverMP_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30047,
+        30187
+      ],
+      "presetTod": 0
+    },
+    "246001001001": {
+      "id": 246001001001,
+      "worldId": 246,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/ArtRes/EnvRes/Dungeon/OperaHouse/Dun_OperaHouseMindPalace_P",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "0,0,0",
+      "defaultRot": "0,0,90",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "presetTod": 0
+    },
+    "400001001001": {
+      "id": 400001001001,
+      "worldId": 400,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "75242.195369,121735.358068,35486.533024",
+      "defaultRot": "0,-72.060375,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30305,
+        30186
+      ],
+      "presetTod": 5,
+      "loadingGroupId": 11001,
+      "subLevelIds": [
+        1096
+      ],
+      "mapTeamId": 2
+    },
+    "401001002005": {
+      "id": 401001002005,
+      "worldId": 401,
+      "zoneId": 1,
+      "regionId": 2,
+      "subRegionId": 5,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "90980,70940,33030",
+      "defaultRot": "0,-176,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30305,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10801,
+      "subLevelIds": [
+        1065
+      ],
+      "mapTeamId": 20
+    },
+    "402001001001": {
+      "id": 402001001001,
+      "worldId": 402,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.SP_OW_Main",
+      "moduleType": 33,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "93010.000000,24930.000000,30110.000000",
+      "defaultRot": "0.000000,-90.000000,0.000000",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30302,
+        30186
+      ],
+      "presetTod": 0,
+      "loadingGroupId": 10901,
+      "subLevelIds": [
+        1094,
+        1100
+      ],
+      "mapTeamId": 20
+    },
+    "403001001001": {
+      "id": 403001001001,
+      "worldId": 403,
+      "zoneId": 1,
+      "regionId": 1,
+      "subRegionId": 1,
+      "levelPath": "/Game/Maps/WC/RepeatableDungeon/Dun_MindPalace_Abyss_P.Dun_MindPalace_Abyss_P",
+      "moduleType": 23,
+      "bClientOnly": 0,
+      "bManipulateRole": 1,
+      "bsubregion": 0,
+      "defaultPos": "1330.000000,0.000000,0.000000",
+      "defaultRot": "0,180,0",
+      "npcFlowDistributeId": 1,
+      "worldType": 2,
+      "backgroundMusicIds": [
+        30046,
+        30187
+      ],
+      "presetTod": 4,
+      "loadingGroupId": 25001
     }
   }
 }

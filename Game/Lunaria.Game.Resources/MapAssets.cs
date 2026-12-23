@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using Lunaria.Game.Resources.Tables;
+using Msg;
 
 namespace Lunaria.Game.Resources;
 
@@ -7,6 +8,8 @@ public sealed class MapAssets
 {
     private const uint SavepointNpcType = 101;
     private const uint TeleportNpcType = 106;
+    // cs_npc.proto encodes both position and rotation at 100 times their native values.
+    private const int NpcCoordinateScale = 100;
 
     private const int OpenWorldType = 1;
     private const int WantedPosterModuleType = 31;
@@ -80,6 +83,27 @@ public sealed class MapAssets
 
     public bool MapExists(ulong mapId) => _maps.ContainsKey(mapId);
 
+    public IEnumerable<NpcPos> NpcPositions(IEnumerable<ulong> mapIds)
+    {
+        var requested = mapIds.ToHashSet();
+        return _functionalNpcs.Values.Where(npc => requested.Contains(npc.MapId))
+            .OrderBy(npc => npc.Id).Select(ToNpcPosition);
+    }
+
+    public IEnumerable<NpcPos> NpcPositionsById(IEnumerable<ulong> npcIds) => npcIds.Distinct().Order()
+        .Where(_functionalNpcs.ContainsKey).Select(id => ToNpcPosition(_functionalNpcs[id]));
+
+    private static NpcPos ToNpcPosition(PFunctionalNPCTable npc)
+    {
+        var pos = FVectorText.Parse(npc.Position, "P_FunctionalNPCTable.json", NpcCoordinateScale);
+        var rot = FVectorText.Parse(npc.Rotation, "P_FunctionalNPCTable.json", NpcCoordinateScale);
+        return new NpcPos {
+            Id = npc.Id,
+            Pos = new Vector3Int { X = pos.X, Y = pos.Y, Z = pos.Z },
+            Rot = new Vector3Int { X = rot.X, Y = rot.Y, Z = rot.Z }
+        };
+    }
+
     public PMapDataTable? Map(ulong mapId) => _maps.GetValueOrDefault(mapId);
 
     public (int X, int Y, int Z)? SpawnPos(ulong mapId) =>
@@ -88,7 +112,7 @@ public sealed class MapAssets
     public bool IsPlayable(ulong mapId) => _maps.GetValueOrDefault(mapId)?.BManipulateRole != 0;
 
     /// <summary>Scripted levels skip the map handshake, so their arrival objectives rely on client reports.</summary>
-    public bool IsScriptedWorld(ulong mapId) => Map(mapId) is {} row && row.WorldType != OpenWorldType;
+    public bool IsScriptedWorld(ulong mapId) => Map(mapId) is { } row && row.WorldType != OpenWorldType;
 
     /// <summary>ModuleType 31 is GameLuaModuleType.WantedPoster in the client's DataEnumTypeConfig.</summary>
     public bool IsWantedPosterMap(ulong mapId) => Map(mapId)?.ModuleType == WantedPosterModuleType;

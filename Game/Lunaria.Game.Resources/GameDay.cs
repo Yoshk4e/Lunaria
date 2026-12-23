@@ -4,6 +4,7 @@ public static class GameDay
 {
     // GameTimeClockSystem refreshes at 04:00 in the server zone; this server advertises UTC.
     public const int ResetHour = 4;
+    public const int TimeZoneOffsetSeconds = 0;
 
     public static DateTimeOffset Start(DateTimeOffset now)
     {

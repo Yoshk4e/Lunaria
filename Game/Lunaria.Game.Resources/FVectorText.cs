@@ -2,10 +2,10 @@ using System.Globalization;
 
 namespace Lunaria.Game.Resources;
 
-/// <summary>Read comma-separated UE vectors and round coordinates to whole centimetres for the wire.</summary>
+/// <summary>Read comma-separated UE vectors and round after applying the wire format's scale.</summary>
 internal static class FVectorText
 {
-    public static (int X, int Y, int Z) Parse(string blob, string file)
+    public static (int X, int Y, int Z) Parse(string blob, string file, int scale = 1)
     {
         var parts = blob.Split(separator: ',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
@@ -18,17 +18,15 @@ internal static class FVectorText
         {
             var s = parts[i];
 
-            if (int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n))
-            {
-                nums[i] = n;
-                continue;
-            }
-
             if (double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
-                && !double.IsNaN(d) && !double.IsInfinity(d))
+                && double.IsFinite(d))
             {
-                nums[i] = (int)Math.Round(d, MidpointRounding.AwayFromZero);
-                continue;
+                var rounded = Math.Round(d * scale, MidpointRounding.AwayFromZero);
+                if (rounded >= int.MinValue && rounded <= int.MaxValue)
+                {
+                    nums[i] = (int)rounded;
+                    continue;
+                }
             }
 
             throw new ResourceException(file, $"malformed FVector blob: {blob}");
