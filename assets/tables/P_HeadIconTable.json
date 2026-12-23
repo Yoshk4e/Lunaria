@@ -1,0 +1,410 @@
+{
+  "P_HeadIconTable": {
+    "22210001": {
+      "id": 22210001,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1001.icon_character_head_1001",
+      "showStrategy": 1,
+      "order": 1
+    },
+    "22210002": {
+      "id": 22210002,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1502.icon_character_head_1502",
+      "showStrategy": 1,
+      "order": 2
+    },
+    "22210003": {
+      "id": 22210003,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1004.icon_character_head_1004",
+      "showStrategy": 1,
+      "order": 3
+    },
+    "22210004": {
+      "id": 22210004,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1501.icon_character_head_1501",
+      "showStrategy": 1,
+      "order": 4
+    },
+    "22210005": {
+      "id": 22210005,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1003.icon_character_head_1003",
+      "showStrategy": 1,
+      "order": 5
+    },
+    "22210006": {
+      "id": 22210006,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1505.icon_character_head_1505",
+      "showStrategy": 1,
+      "order": 6
+    },
+    "22210007": {
+      "id": 22210007,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1006.icon_character_head_1006",
+      "showStrategy": 1,
+      "order": 7
+    },
+    "22210008": {
+      "id": 22210008,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1007.icon_character_head_1007",
+      "showStrategy": 1,
+      "order": 8
+    },
+    "22210009": {
+      "id": 22210009,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1503.icon_character_head_1503",
+      "showStrategy": 1,
+      "order": 9
+    },
+    "22210010": {
+      "id": 22210010,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1005.icon_character_head_1005",
+      "showStrategy": 1,
+      "order": 10
+    },
+    "22210011": {
+      "id": 22210011,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1504.icon_character_head_1504",
+      "showStrategy": 1,
+      "order": 11
+    },
+    "22210012": {
+      "id": 22210012,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1002.icon_character_head_1002",
+      "showStrategy": 1,
+      "order": 12
+    },
+    "22210013": {
+      "id": 22210013,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1016.icon_character_head_1016",
+      "showStrategy": 1,
+      "order": 13
+    },
+    "22210014": {
+      "id": 22210014,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1009.icon_character_head_1009",
+      "showStrategy": 1,
+      "order": 14
+    },
+    "22210015": {
+      "id": 22210015,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1008.icon_character_head_1008",
+      "showStrategy": 1,
+      "order": 15
+    },
+    "22210016": {
+      "id": 22210016,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1508.icon_character_head_1508",
+      "showStrategy": 2,
+      "order": 16
+    },
+    "22210017": {
+      "id": 22210017,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_15011.icon_character_head_15011",
+      "showStrategy": 2,
+      "order": 17
+    },
+    "22210018": {
+      "id": 22210018,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1011.icon_character_head_1011",
+      "showStrategy": 1,
+      "order": 18
+    },
+    "22210019": {
+      "id": 22210019,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1010.icon_character_head_1010",
+      "showStrategy": 1,
+      "order": 19
+    },
+    "22210020": {
+      "id": 22210020,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1509.icon_character_head_1509",
+      "showStrategy": 1,
+      "order": 20
+    },
+    "22210021": {
+      "id": 22210021,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1013.icon_character_head_1013",
+      "showStrategy": 1,
+      "order": 21
+    },
+    "22210022": {
+      "id": 22210022,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1014.icon_character_head_1014",
+      "showStrategy": 1,
+      "order": 22
+    },
+    "22210023": {
+      "id": 22210023,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 1,
+      "order": 23
+    },
+    "22210024": {
+      "id": 22210024,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 24
+    },
+    "22210025": {
+      "id": 22210025,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 25
+    },
+    "22210026": {
+      "id": 22210026,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerAvatar/T_PlayerAvatar_Img_02.T_PlayerAvatar_Img_02",
+      "showStrategy": 1,
+      "order": 1001
+    },
+    "22210027": {
+      "id": 22210027,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerAvatar/T_PlayerAvatar_Img_01.T_PlayerAvatar_Img_01",
+      "showStrategy": 1,
+      "order": 1002
+    },
+    "22210028": {
+      "id": 22210028,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_15011_skin_1.icon_character_head_15011_skin_1",
+      "showStrategy": 1,
+      "order": 1003
+    },
+    "22210029": {
+      "id": 22210029,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Vehicle/Item/T_Vehicle_Item_02.T_Vehicle_Item_02",
+      "showStrategy": 2,
+      "order": 1004
+    },
+    "22210030": {
+      "id": 22210030,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1502.T_CharacterAvatar_1502",
+      "showStrategy": 1,
+      "order": 501
+    },
+    "22210031": {
+      "id": 22210031,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1004.T_CharacterAvatar_1004",
+      "showStrategy": 1,
+      "order": 502
+    },
+    "22210032": {
+      "id": 22210032,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1501.T_CharacterAvatar_1501",
+      "showStrategy": 1,
+      "order": 503
+    },
+    "22210033": {
+      "id": 22210033,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1003.T_CharacterAvatar_1003",
+      "showStrategy": 1,
+      "order": 504
+    },
+    "22210034": {
+      "id": 22210034,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1505.T_CharacterAvatar_1505",
+      "showStrategy": 1,
+      "order": 505
+    },
+    "22210035": {
+      "id": 22210035,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1006.T_CharacterAvatar_1006",
+      "showStrategy": 1,
+      "order": 506
+    },
+    "22210036": {
+      "id": 22210036,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1007.T_CharacterAvatar_1007",
+      "showStrategy": 1,
+      "order": 507
+    },
+    "22210037": {
+      "id": 22210037,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1503.T_CharacterAvatar_1503",
+      "showStrategy": 1,
+      "order": 508
+    },
+    "22210038": {
+      "id": 22210038,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1005.T_CharacterAvatar_1005",
+      "showStrategy": 1,
+      "order": 509
+    },
+    "22210039": {
+      "id": 22210039,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1504.T_CharacterAvatar_1504",
+      "showStrategy": 1,
+      "order": 510
+    },
+    "22210040": {
+      "id": 22210040,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1009.T_CharacterAvatar_1009",
+      "showStrategy": 1,
+      "order": 511
+    },
+    "22210041": {
+      "id": 22210041,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1016.T_CharacterAvatar_1016",
+      "showStrategy": 1,
+      "order": 512
+    },
+    "22210042": {
+      "id": 22210042,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1008.T_CharacterAvatar_1008",
+      "showStrategy": 1,
+      "order": 513
+    },
+    "22210043": {
+      "id": 22210043,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1011.T_CharacterAvatar_1011",
+      "showStrategy": 1,
+      "order": 514
+    },
+    "22210044": {
+      "id": 22210044,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1010.T_CharacterAvatar_1010",
+      "showStrategy": 1,
+      "order": 515
+    },
+    "22210045": {
+      "id": 22210045,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1509.T_CharacterAvatar_1509",
+      "showStrategy": 1,
+      "order": 516
+    },
+    "22210046": {
+      "id": 22210046,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1013.T_CharacterAvatar_1013",
+      "showStrategy": 1,
+      "order": 517
+    },
+    "22210047": {
+      "id": 22210047,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1014.T_CharacterAvatar_1014",
+      "showStrategy": 1,
+      "order": 518
+    },
+    "22210048": {
+      "id": 22210048,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1507.T_CharacterAvatar_1507",
+      "showStrategy": 1,
+      "order": 519
+    },
+    "22210049": {
+      "id": 22210049,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_15011_skin_2.icon_character_head_15011_skin_2",
+      "showStrategy": 1,
+      "order": 1005
+    },
+    "22210050": {
+      "id": 22210050,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 26
+    },
+    "22210051": {
+      "id": 22210051,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 27
+    },
+    "22210052": {
+      "id": 22210052,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 28
+    },
+    "22210053": {
+      "id": 22210053,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 29
+    },
+    "22210054": {
+      "id": 22210054,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 30
+    },
+    "22210055": {
+      "id": 22210055,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 31
+    },
+    "22210056": {
+      "id": 22210056,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 32
+    },
+    "22210057": {
+      "id": 22210057,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterHead/icon_character_head_1507.icon_character_head_1507",
+      "showStrategy": 2,
+      "order": 33
+    },
+    "22210058": {
+      "id": 22210058,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Character/CharacterAvatar/T_CharacterAvatar_1508.T_CharacterAvatar_1508",
+      "showStrategy": 2,
+      "order": 520
+    }
+  }
+}

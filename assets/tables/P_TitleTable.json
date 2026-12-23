@@ -1,0 +1,100 @@
+{
+  "P_TitleTable": {
+    "22230001": {
+      "id": 22230001,
+      "defaultUnlock": false,
+      "text": 1122230001,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerTitle/T_PlayerTitle_Bg_Title_01.T_PlayerTitle_Bg_Title_01",
+      "showStrategy": 1,
+      "order": 1
+    },
+    "22230002": {
+      "id": 22230002,
+      "defaultUnlock": false,
+      "text": 1122230002,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerTitle/T_PlayerTitle_Bg_Title_02.T_PlayerTitle_Bg_Title_02",
+      "showStrategy": 1,
+      "order": 2
+    },
+    "22230003": {
+      "id": 22230003,
+      "defaultUnlock": false,
+      "text": 1011200073,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_Explanation.T_Balatro_Run_Bg_Explanation",
+      "showStrategy": 2,
+      "order": 3
+    },
+    "22230004": {
+      "id": 22230004,
+      "defaultUnlock": false,
+      "text": 1011200074,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_GainMoney.T_Balatro_Run_Bg_GainMoney",
+      "showStrategy": 2,
+      "order": 4
+    },
+    "22230005": {
+      "id": 22230005,
+      "defaultUnlock": false,
+      "text": 1011200075,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_Multiplier.T_Balatro_Run_Bg_Multiplier",
+      "showStrategy": 2,
+      "order": 5
+    },
+    "22230006": {
+      "id": 22230006,
+      "defaultUnlock": false,
+      "text": 1011200076,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_Stone.T_Balatro_Run_Bg_Stone",
+      "showStrategy": 2,
+      "order": 6
+    },
+    "22230007": {
+      "id": 22230007,
+      "defaultUnlock": false,
+      "text": 1011200077,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_GainMoney.T_Balatro_Run_Bg_GainMoney",
+      "showStrategy": 2,
+      "order": 7
+    },
+    "22230008": {
+      "id": 22230008,
+      "defaultUnlock": false,
+      "text": 1011200078,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_Multiplier.T_Balatro_Run_Bg_Multiplier",
+      "showStrategy": 2,
+      "order": 8
+    },
+    "22230009": {
+      "id": 22230009,
+      "defaultUnlock": false,
+      "text": 1011200079,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/Balatro/PopupText/T_Balatro_Run_Bg_Stone.T_Balatro_Run_Bg_Stone",
+      "showStrategy": 2,
+      "order": 9
+    },
+    "22230010": {
+      "id": 22230010,
+      "defaultUnlock": false,
+      "text": 1412044017,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerTitle/T_PlayerTitle_Bg_Title_03.T_PlayerTitle_Bg_Title_03",
+      "showStrategy": 1,
+      "order": 10
+    },
+    "22230011": {
+      "id": 22230011,
+      "defaultUnlock": false,
+      "text": 1412044019,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerTitle/T_PlayerTitle_Bg_Title_04.T_PlayerTitle_Bg_Title_04",
+      "showStrategy": 1,
+      "order": 11
+    },
+    "22230012": {
+      "id": 22230012,
+      "defaultUnlock": false,
+      "text": 1412044031,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerTitle/T_PlayerTitle_Bg_Title_05.T_PlayerTitle_Bg_Title_05",
+      "showStrategy": 2,
+      "order": 12
+    }
+  }
+}

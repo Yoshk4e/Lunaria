@@ -1,0 +1,60 @@
+{
+  "P_HeadFrameTable": {
+    "22220001": {
+      "id": 22220001,
+      "defaultUnlock": true,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Common.T_PlayerHead_Img_Common",
+      "showStrategy": 1,
+      "order": 1
+    },
+    "22220002": {
+      "id": 22220002,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_01.T_PlayerHead_Img_Style_01",
+      "showStrategy": 2,
+      "order": 2
+    },
+    "22220003": {
+      "id": 22220003,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_02.T_PlayerHead_Img_Style_02",
+      "showStrategy": 1,
+      "order": 3
+    },
+    "22220004": {
+      "id": 22220004,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_03.T_PlayerHead_Img_Style_03",
+      "showStrategy": 1,
+      "order": 4
+    },
+    "22220005": {
+      "id": 22220005,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_04.T_PlayerHead_Img_Style_04",
+      "showStrategy": 1,
+      "order": 5
+    },
+    "22220006": {
+      "id": 22220006,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_05.T_PlayerHead_Img_Style_05",
+      "showStrategy": 1,
+      "order": 6
+    },
+    "22220007": {
+      "id": 22220007,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_06.T_PlayerHead_Img_Style_06",
+      "showStrategy": 1,
+      "order": 7
+    },
+    "22220008": {
+      "id": 22220008,
+      "defaultUnlock": false,
+      "assetPath": "/Game/UI/Common/Atlas/Icon/PlayerHead/T_PlayerHead_Img_Style_07.T_PlayerHead_Img_Style_07",
+      "showStrategy": 2,
+      "order": 8
+    }
+  }
+}

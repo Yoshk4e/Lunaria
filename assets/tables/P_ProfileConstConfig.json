@@ -1,0 +1,79 @@
+{
+  "P_ProfileConstConfig": {
+    "1": {
+      "id": 1,
+      "key": "NameLengthLimit",
+      "value": "14"
+    },
+    "2": {
+      "id": 2,
+      "key": "NameByteLengthLimit",
+      "value": "22"
+    },
+    "3": {
+      "id": 3,
+      "key": "IntroductionLengthLimit",
+      "value": "40"
+    },
+    "4": {
+      "id": 4,
+      "key": "IntroductionByteLengthLimit",
+      "value": "61"
+    },
+    "5": {
+      "id": 5,
+      "key": "DisplayCharacterCountLimit",
+      "value": "3"
+    },
+    "6": {
+      "id": 6,
+      "key": "ChangeNameIntervalSeconds",
+      "value": "259200"
+    },
+    "7": {
+      "id": 7,
+      "key": "ProfileCacheSeconds",
+      "value": "180"
+    },
+    "8": {
+      "id": 8,
+      "key": "PSIntroductionLengthLimit",
+      "value": "14"
+    },
+    "9": {
+      "id": 9,
+      "key": "PSIntroductionByteLengthLimit",
+      "value": "43"
+    },
+    "10": {
+      "id": 10,
+      "key": "PSIntroductionNumberLengthLimit",
+      "value": "6"
+    },
+    "11": {
+      "id": 11,
+      "key": "DefaultHeadIconMale",
+      "value": "22210012"
+    },
+    "12": {
+      "id": 12,
+      "key": "DefaultHeadIconFemale",
+      "value": "22210001"
+    },
+    "13": {
+      "id": 13,
+      "key": "DefaultHeadFrame",
+      "value": "22220001"
+    },
+    "14": {
+      "id": 14,
+      "key": "DefaultTitle",
+      "value": "0"
+    },
+    "15": {
+      "id": 15,
+      "key": "DefaultProfileDecoration",
+      "value": "22240001"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "P_ProfileDecorationTable": {
+    "22240001": {
+      "id": 22240001,
+      "defaultUnlock": true,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_Common.T_Profile_Bg_Common",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Common.T_FriendPersonalization_Bg_Common",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_CommonMask.T_FriendPersonalization_Bg_CommonMask",
+      "showStrategy": 1,
+      "order": 1
+    },
+    "22240002": {
+      "id": 22240002,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_01.T_Profile_Bg_01",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_01.T_FriendPersonalization_Bg_Style_01",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_01.T_FriendPersonalization_Bg_StyleMask_01",
+      "showStrategy": 1,
+      "order": 2
+    },
+    "22240003": {
+      "id": 22240003,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_02.T_Profile_Bg_02",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_02.T_FriendPersonalization_Bg_Style_02",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_02.T_FriendPersonalization_Bg_StyleMask_02",
+      "showStrategy": 1,
+      "order": 3
+    },
+    "22240004": {
+      "id": 22240004,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_03.T_Profile_Bg_03",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_03.T_FriendPersonalization_Bg_Style_03",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_03.T_FriendPersonalization_Bg_StyleMask_03",
+      "showStrategy": 1,
+      "order": 4
+    },
+    "22240005": {
+      "id": 22240005,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_04.T_Profile_Bg_04",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_04.T_FriendPersonalization_Bg_Style_04",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_04.T_FriendPersonalization_Bg_StyleMask_04",
+      "showStrategy": 1,
+      "order": 5
+    },
+    "22240006": {
+      "id": 22240006,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_05.T_Profile_Bg_05",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_05.T_FriendPersonalization_Bg_Style_05",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_05.T_FriendPersonalization_Bg_StyleMask_05",
+      "showStrategy": 1,
+      "order": 6
+    },
+    "22240007": {
+      "id": 22240007,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_06.T_Profile_Bg_06",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_06.T_FriendPersonalization_Bg_Style_06",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_06.T_FriendPersonalization_Bg_StyleMask_06",
+      "showStrategy": 1,
+      "order": 7
+    },
+    "22240008": {
+      "id": 22240008,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_11.T_Profile_Bg_11",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_11.T_FriendPersonalization_Bg_Style_11",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_11.T_FriendPersonalization_Bg_StyleMask_11",
+      "showStrategy": 1,
+      "order": 8
+    },
+    "22240009": {
+      "id": 22240009,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_12.T_Profile_Bg_12",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_12.T_FriendPersonalization_Bg_Style_12",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_12.T_FriendPersonalization_Bg_StyleMask_12",
+      "showStrategy": 1,
+      "order": 9
+    },
+    "22240010": {
+      "id": 22240010,
+      "defaultUnlock": false,
+      "artworkPath": "/Game/UI/Common/Atlas/Icon/ProfileBg/T_Profile_Bg_13.T_Profile_Bg_13",
+      "strapPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/T_FriendPersonalization_Bg_Style_13.T_FriendPersonalization_Bg_Style_13",
+      "decalPath": "/Game/UI/Common/Atlas/Icon/Friend/FriendPersonalization/Mask/T_FriendPersonalization_Bg_StyleMask_13.T_FriendPersonalization_Bg_StyleMask_13",
+      "showStrategy": 2,
+      "order": 10
+    }
+  }
+}
