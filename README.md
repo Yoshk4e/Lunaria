@@ -20,7 +20,7 @@ Request a refund immediately and report the seller with any relevant proof.
   - Postgres with automatic SQLite fallback, so a single machine works out of the box
 - `GameServer`
   - TCP + UDP game connections over SilverNet v2 (X25519 and AES-GCM)
-  - The full gameplay loop and SQLite (WAL) save persistence via EF Core migrations
+  - Gameplay systems and SQLite (WAL) save persistence via EF Core migrations
 - `QueryGateway`
   - Instance registry: game servers register, heartbeat, and get allocated round-robin
 - `assets/`
@@ -66,28 +66,98 @@ LUNARIA_SdkServer__Database__PostgresUrl=postgres://user:pass@db:5432/lun
 
 All options are validated at startup.
 
+Configure server-disabled UI systems in `assets/gameplay-policy.json` under `disabledSystems`, using names from
+[SystemFunction.cs](Game/Lunaria.Game.Resources/SystemFunction.cs). The default is empty. Restart the server to apply changes.
+
 ## Feature List
 
-* [x] Signup, login, session tokens, login queue
-* [x] Role select and character roster with starter grant
-* [x] Characters, level/exp growth, vitals, skills, talent nodes
-* [x] Deployment teams and temporary teams (liquid pool)
-* [x] Item bag and multi-currency wallet (change-tracked, item cooldowns)
-* [x] Equipment (motives), growth, break, refine, equip
-* [x] Gacha, banners, pity, rebate mask, newcomer grants
-* [x] Shop with per-good quotas, charge rebate milestones, month card
-* [x] Mail, delivery, claiming, expiry sweep, overflow sink
-* [x] Quests, daily missions, achievements, battle pass, sign-in attendance
-* [x] World, maps, sub-regions, savepoints, teleport unlocks, NPC groups
-* [x] Gathering collections (distance and quota gates)
-* [x] Wanted bounties, bless / relic / bond / bionic awards
-* [x] Dungeons
-* [x] House purchase and upgrade, silver creatures
-* [x] Stamina and satiety meters, team level and world level progression
-* [x] Guide/handbook unlocks and red-point notifications
-* [x] Save persistence
-* [ ] Friends, chat, and multiplayer systems (future if they do)
-* [x] Full command coverage
+Checked entries have server implementations. Unchecked entries list remaining work.
+
+* [x] SDK signup, login, sessions and queue; SilverNet v2 transport
+* [x] Character growth, vitals, skills, constellations and talents
+* [x] Deployment and temporary teams, including liquid pools
+* [x] Inventory, currencies, item use, cooldowns, expiry and overflow handling
+* [x] Consumable effects
+* [ ] Special stamina buffs (**pending attribute mappings**)
+* [x] Motive growth, break, refine, equipment and skins
+* [x] Equipment growth, wear, locking, refinement and enchantment
+* [x] Mail delivery, claims, expiry and questionnaire status
+* [x] Main quest progression, daily missions and achievements
+* [x] Cases: clues, evidence, deductions, publishing and reward claims
+* [x] Activity catalog and sign-in calendars with bulk reward claims
+* [x] Silver creature roster, battle selection and institute progression
+* [x] Guides, rookie guides, global unlocks and red points
+* [x] Notices and save persistence
+* [x] Role creation, selection, login, naming and role information
+* [x] Profiles, cosmetics and character showcases with friends-only visibility
+* [x] Client settings and custom preferences
+* [ ] Remaining account APIs, language and snapshots
+* [x] Server disabled-system list
+* [x] Character guidebook and guiding character
+* [ ] Character break rewards and skins
+* [ ] Character override activation and effects
+* [x] Task tracking
+* [x] Task acceptance and conditions
+* [ ] Task local variables and remaining case stage types
+* [x] Battle entry, settlement and attributes
+* [x] Battle data APIs, report ingestion, blackboards and attribute details
+* [ ] Encoded battle rows, combat-rule verification and remaining battle progress events
+* [x] World progression, gathering rewards, caps and region rewards
+* [ ] Remaining collection unlock conditions and pickup effects
+* [x] Wind roads and paid regional unlocks
+* [ ] Additional map, NPC and region APIs
+* [ ] Patrol monster transforms
+* [x] NPC exposure pools and daily line and region limits
+* [x] Gacha banners, pity, rebates and selectable rewards
+* [x] Shops and month cards, including stock resets and daily login rewards
+* [x] Local bind-diamond checkout and charge debt status
+* [ ] Real-money payments
+* [ ] Month-card item activation and reminder mails
+* [ ] Stores and cumulative sign-in gifts
+* [x] Wanted and Scarlet Gambit battle passes
+* [x] Big month card and combined month-card rewards
+* [x] Wanted runs, Catalysts, Memento effects, shops and weekly rewards
+* [x] Wanted gems, talents, credit and NPC interactions
+* [x] Wanted reward preselection and saved choices
+* [ ] Native payouts for all Wanted reward choices
+* [x] Dungeons, reward selection and claims, replays, limits and horde scores
+* [x] Dungeon sweeping and weekly allowances
+* [x] Abyss rooms, teams, stars, rewards and saved progress
+* [ ] Native challenge stages and rewards
+* [x] Hunt boards and investigations
+* [x] House discovery, purchases, upgrades, income, XP and targets
+* [x] Housing dispatch, expeditions and rewards
+* [x] Intel production, upgrades, claims and risk regeneration
+* [x] Butler services, effects and periodic rewards
+* [x] Furniture inventory, editing and saved placements
+* [x] Interior tasks, chapter milestones and furniture interactions
+* [x] Favorite activities and text-mask records
+* [x] Newspapers and one-time rewards
+* [x] Affinity gifts, level rewards, visits, interactions and memoirs
+* [x] Affinity Rambles, dates and Letters
+* [x] Activity Trust from battles, dungeons, cases and property dispatch
+* [x] Newbie journeys, task activities and Abyss objectives
+* [x] Blind boxes and multi-reward activities
+* [x] Compendium acquisition history, books, NPC gossip and claim handling
+* [ ] Native Compendium reward tiers
+* [x] Urban Memories, observations, submissions and core tracking
+* [x] World skill trees and player level rewards
+* [x] Crafting, material selection and recipe tokens
+* [ ] Remaining crafting recipe unlock sources
+* [x] Item decomposition and bulk exchanges
+* [x] Horse racing, podium rewards and replay claims
+* [x] Coffee stages, ingredients and reward claims
+* [x] Scarlet Gambit runs, shops, snapshots and nightmare continuation
+* [x] Lock picking pins, durability, recovery and skill points
+* [ ] Native lock picking action XP payouts
+* [ ] Other card games
+* [x] Vehicles, horse skins and butler riding modifiers
+* [x] Friends, search, recommendations, remarks and chat
+* [ ] Platform social sync
+* [x] Follow rewards
+* [x] Puzzle and interaction records
+* [ ] Redeem codes and remaining reward APIs
+* [ ] GM commands and marquee notifications
 
 ## Legal Disclaimer
 
