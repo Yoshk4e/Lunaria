@@ -1,370 +1,2873 @@
 {
   "C_RepeatableDungeonsBattleTable": {
-    "10000201": {
-      "id": 10000201,
-      "battleFieldId": 100100702,
-      "battleAreaId": 10000201,
-      "limitTime": 90
-    },
-    "11120201": {
-      "id": 11120201,
-      "battleFieldId": 100100705,
-      "battleAreaId": 11120201,
-      "limitTime": 90
-    },
-    "11420201": {
-      "id": 11420201,
-      "battleFieldId": 100100706,
-      "battleAreaId": 11420201,
-      "limitTime": 90
-    },
-    "50000101": {
-      "id": 50000101,
-      "battleFieldId": 50000101,
-      "battleAreaId": 5000010101,
-      "limitTime": 180
-    },
-    "99999006": {
-      "id": 99999006,
-      "battleFieldId": 99999006,
-      "battleAreaId": 99999006,
-      "limitTime": 180
-    },
-    "99999007": {
-      "id": 99999007,
-      "battleFieldId": 99999007,
-      "battleAreaId": 99999007,
-      "limitTime": 180
-    },
-    "200001001": {
-      "id": 200001001,
-      "battleFieldId": 201021001,
-      "battleAreaId": 201001001001,
-      "limitTime": 180
-    },
-    "200002001": {
-      "id": 200002001,
-      "battleFieldId": 201022001,
-      "battleAreaId": 201001001001,
-      "limitTime": 180
-    },
-    "200003001": {
-      "id": 200003001,
-      "battleFieldId": 201023001,
-      "battleAreaId": 201001001001,
-      "limitTime": 180
-    },
-    "200004001": {
-      "id": 200004001,
-      "battleFieldId": 201024001,
-      "battleAreaId": 201001001001,
-      "limitTime": 180
-    },
-    "200005001": {
-      "id": 200005001,
-      "battleFieldId": 201025001,
-      "battleAreaId": 201001001001,
-      "limitTime": 180
-    },
-    "200006001": {
-      "id": 200006001,
-      "battleFieldId": 201026001,
-      "battleAreaId": 201001001001,
-      "limitTime": 180
-    },
-    "200007001": {
-      "id": 200007001,
-      "battleFieldId": 201027001,
-      "battleAreaId": 201001001001,
-      "limitTime": 300
-    },
-    "200008001": {
-      "id": 200008001,
-      "battleFieldId": 201001001,
-      "battleAreaId": 20111110801,
-      "limitTime": 180
-    },
-    "200008002": {
-      "id": 200008002,
-      "battleFieldId": 201001001,
-      "battleAreaId": 20111110801,
-      "limitTime": 180
-    },
-    "200009001": {
-      "id": 200009001,
-      "battleFieldId": 201001001,
-      "battleAreaId": 20111120701,
-      "limitTime": 180
-    },
-    "201001002": {
-      "id": 201001002,
-      "battleFieldId": 201001001,
-      "battleAreaId": 20111120701,
-      "limitTime": 180
-    },
-    "201111001": {
-      "id": 201111001,
-      "battleFieldId": 201111001,
-      "battleAreaId": 201111001001,
-      "limitTime": 180
-    },
-    "201121002": {
-      "id": 201121002,
-      "battleFieldId": 201121002,
-      "battleAreaId": 201121001002,
-      "limitTime": 180
-    },
-    "201122002": {
-      "id": 201122002,
-      "battleFieldId": 201122002,
-      "battleAreaId": 201122001002,
-      "limitTime": 180
-    },
-    "202001001": {
-      "id": 202001001,
-      "battleFieldId": 202001001,
-      "battleAreaId": 202001001001,
-      "limitTime": 600
-    },
-    "202001002": {
-      "id": 202001002,
-      "battleFieldId": 202001002,
-      "battleAreaId": 202001001001,
-      "limitTime": 600
-    },
-    "202001003": {
-      "id": 202001003,
-      "battleFieldId": 202001003,
-      "battleAreaId": 202001001001,
-      "limitTime": 600
-    },
-    "203001001": {
-      "id": 203001001,
-      "battleFieldId": 203001001,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001002": {
-      "id": 203001002,
-      "battleFieldId": 203001002,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001003": {
-      "id": 203001003,
-      "battleFieldId": 203001003,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001004": {
-      "id": 203001004,
-      "battleFieldId": 203001004,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001005": {
-      "id": 203001005,
-      "battleFieldId": 203001005,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001006": {
-      "id": 203001006,
-      "battleFieldId": 203001006,
-      "battleAreaId": 2030010101,
-      "limitTime": 300
-    },
-    "203001007": {
-      "id": 203001007,
-      "battleFieldId": 203001007,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001008": {
-      "id": 203001008,
-      "battleFieldId": 203001008,
-      "battleAreaId": 2030010101,
-      "limitTime": 180
-    },
-    "203001009": {
-      "id": 203001009,
-      "battleFieldId": 203001009,
-      "battleAreaId": 2030010101,
-      "limitTime": 240
-    },
-    "203001010": {
-      "id": 203001010,
-      "battleFieldId": 203001010,
-      "battleAreaId": 202001001001,
-      "limitTime": 240
-    },
     "203002001": {
       "id": 203002001,
       "battleFieldId": 203002001,
       "battleAreaId": 2030010102,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
     },
     "203002002": {
       "id": 203002002,
       "battleFieldId": 203002002,
       "battleAreaId": 2030010102,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203002003": {
       "id": 203002003,
       "battleFieldId": 203002003,
       "battleAreaId": 2030010102,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203003001": {
       "id": 203003001,
       "battleFieldId": 203003001,
       "battleAreaId": 2030010103,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203003002": {
       "id": 203003002,
       "battleFieldId": 203003002,
       "battleAreaId": 2030010103,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203003003": {
       "id": 203003003,
       "battleFieldId": 203003003,
       "battleAreaId": 2030010103,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203004001": {
       "id": 203004001,
       "battleFieldId": 203004001,
       "battleAreaId": 2030010104,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203004002": {
       "id": 203004002,
       "battleFieldId": 203004002,
       "battleAreaId": 2030010104,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203004003": {
       "id": 203004003,
       "battleFieldId": 203004003,
       "battleAreaId": 2030010104,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203005001": {
       "id": 203005001,
       "battleFieldId": 203005001,
       "battleAreaId": 2030010105,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
     },
     "203005002": {
       "id": 203005002,
       "battleFieldId": 203005002,
       "battleAreaId": 2030010105,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203005003": {
       "id": 203005003,
       "battleFieldId": 203005003,
       "battleAreaId": 2030010105,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203006001": {
       "id": 203006001,
       "battleFieldId": 203006001,
       "battleAreaId": 2030010106,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203006002": {
       "id": 203006002,
       "battleFieldId": 203006002,
       "battleAreaId": 2030010106,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203006003": {
       "id": 203006003,
       "battleFieldId": 203006003,
       "battleAreaId": 2030010106,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203007001": {
       "id": 203007001,
       "battleFieldId": 203007001,
       "battleAreaId": 2030010107,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203007002": {
       "id": 203007002,
       "battleFieldId": 203007002,
       "battleAreaId": 2030010107,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203007003": {
       "id": 203007003,
       "battleFieldId": 203007003,
       "battleAreaId": 2030010107,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203008001": {
       "id": 203008001,
       "battleFieldId": 203008001,
       "battleAreaId": 2030010108,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203008002": {
       "id": 203008002,
       "battleFieldId": 203008002,
       "battleAreaId": 2030010108,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203008003": {
       "id": 203008003,
       "battleFieldId": 203008003,
       "battleAreaId": 2030010108,
-      "limitTime": 180
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203009001": {
       "id": 203009001,
       "battleFieldId": 203009001,
-      "battleAreaId": 2030010109,
-      "limitTime": 300
+      "battleAreaId": 201122001002,
+      "npcLocation": [
+        "126520.00,102820.00,32425.0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203009002": {
       "id": 203009002,
       "battleFieldId": 203009002,
-      "battleAreaId": 2030010109,
-      "limitTime": 300
+      "battleAreaId": 201122001002,
+      "npcLocation": [
+        "126520.00,102820.00,32425.0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203009003": {
       "id": 203009003,
       "battleFieldId": 203009003,
-      "battleAreaId": 2030010109,
-      "limitTime": 300
+      "battleAreaId": 201122001002,
+      "npcLocation": [
+        "126520.00,102820.00,32425.0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203010001": {
       "id": 203010001,
       "battleFieldId": 203010001,
       "battleAreaId": 2030010110,
-      "limitTime": 300
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203010002": {
       "id": 203010002,
       "battleFieldId": 203010002,
       "battleAreaId": 2030010110,
-      "limitTime": 300
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
     },
     "203010003": {
       "id": 203010003,
       "battleFieldId": 203010003,
       "battleAreaId": 2030010110,
-      "limitTime": 300
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "201001002": {
+      "id": 201001002,
+      "battleFieldId": 201001001,
+      "battleAreaId": 20111120701,
+      "npcLocation": [
+        "126659,54180,32156"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "202001001": {
+      "id": 202001001,
+      "battleFieldId": 202001001,
+      "battleAreaId": 202001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600053,
+      "environmentControl": false
+    },
+    "202001002": {
+      "id": 202001002,
+      "battleFieldId": 202001002,
+      "battleAreaId": 202001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600053,
+      "environmentControl": false
+    },
+    "202001003": {
+      "id": 202001003,
+      "battleFieldId": 202001003,
+      "battleAreaId": 202001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600053,
+      "environmentControl": false
+    },
+    "203001001": {
+      "id": 203001001,
+      "battleFieldId": 203001001,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001002": {
+      "id": 203001002,
+      "battleFieldId": 203001002,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001003": {
+      "id": 203001003,
+      "battleFieldId": 203001003,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001004": {
+      "id": 203001004,
+      "battleFieldId": 203001004,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001005": {
+      "id": 203001005,
+      "battleFieldId": 203001005,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001006": {
+      "id": 203001006,
+      "battleFieldId": 203001006,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001007": {
+      "id": 203001007,
+      "battleFieldId": 203001007,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001008": {
+      "id": 203001008,
+      "battleFieldId": 203001008,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001009": {
+      "id": 203001009,
+      "battleFieldId": 203001009,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203001010": {
+      "id": 203001010,
+      "battleFieldId": 203001010,
+      "battleAreaId": 202001001001,
+      "npcLocation": [
+        "750.0,-920.0,0.50"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600053,
+      "environmentControl": true
+    },
+    "201121002": {
+      "id": 201121002,
+      "battleFieldId": 201121002,
+      "battleAreaId": 201121001002,
+      "npcLocation": [
+        "119900.00,74040.00,32558.28"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "201111001": {
+      "id": 201111001,
+      "battleFieldId": 201111001,
+      "battleAreaId": 201111001001,
+      "npcLocation": [
+        "155450.00,53990.00,31970.0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "201122002": {
+      "id": 201122002,
+      "battleFieldId": 201122002,
+      "battleAreaId": 201122001002,
+      "npcLocation": [
+        "126520.00,102820.00,32425.0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
     },
     "204001001": {
       "id": 204001001,
       "battleFieldId": 1000103,
       "battleAreaId": 11220501,
-      "limitTime": 600
+      "limitTime": 600,
+      "battleTarget": 1010600054,
+      "environmentControl": false
+    },
+    "200001001": {
+      "id": 200001001,
+      "battleFieldId": 201021001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200002001": {
+      "id": 200002001,
+      "battleFieldId": 201022001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200003001": {
+      "id": 200003001,
+      "battleFieldId": 201023001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200004001": {
+      "id": 200004001,
+      "battleFieldId": 201024001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200005001": {
+      "id": 200005001,
+      "battleFieldId": 201025001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200006001": {
+      "id": 200006001,
+      "battleFieldId": 201026001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200007001": {
+      "id": 200007001,
+      "battleFieldId": 201027001,
+      "battleAreaId": 201001001001,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,180,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 300,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200008001": {
+      "id": 200008001,
+      "battleFieldId": 201001001,
+      "battleAreaId": 20111110801,
+      "npcLocation": [
+        "155312.0,53933.0,31978.0",
+        "158535.45,51889.51,32129.29"
+      ],
+      "npcRotation": [
+        "0,0,0",
+        "0,86,0"
+      ],
+      "npcTemplateId": [
+        102019,
+        191304013
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "scenarioId": 60000,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200008002": {
+      "id": 200008002,
+      "battleFieldId": 201001001,
+      "battleAreaId": 20111110801,
+      "npcLocation": [
+        "155312.0,53933.0,31978.0",
+        "158535.45,51889.51,32129.29"
+      ],
+      "npcRotation": [
+        "0,0,0",
+        "0,86,0"
+      ],
+      "npcTemplateId": [
+        102019,
+        191304013
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "scenarioId": 60000,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "200009001": {
+      "id": 200009001,
+      "battleFieldId": 201001001,
+      "battleAreaId": 20111120701,
+      "npcLocation": [
+        "126659,54180,32156",
+        "125735.51,51875.07,32163.35"
+      ],
+      "npcRotation": [
+        "0,0,0",
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019,
+        191304014
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "10000201": {
+      "id": 10000201,
+      "battleFieldId": 100100702,
+      "battleAreaId": 10000201,
+      "limitTime": 90,
+      "environmentControl": false
+    },
+    "11420201": {
+      "id": 11420201,
+      "battleFieldId": 100100706,
+      "battleAreaId": 11420201,
+      "limitTime": 90,
+      "environmentControl": false
+    },
+    "11410201": {
+      "id": 11410201,
+      "battleFieldId": 100100705,
+      "battleAreaId": 11410201,
+      "limitTime": 90,
+      "environmentControl": false
+    },
+    "99999006": {
+      "id": 99999006,
+      "battleFieldId": 99999006,
+      "battleAreaId": 99999006,
+      "limitTime": 180,
+      "environmentControl": false
+    },
+    "99999007": {
+      "id": 99999007,
+      "battleFieldId": 99999007,
+      "battleAreaId": 99999007,
+      "limitTime": 180,
+      "environmentControl": false
+    },
+    "50000101": {
+      "id": 50000101,
+      "battleFieldId": 50000101,
+      "battleAreaId": 5000010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "226001010": {
+      "id": 226001010,
+      "battleFieldId": 226001010,
+      "battleAreaId": 226001010,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "11411101": {
+      "id": 11411101,
+      "battleFieldId": 100103001,
+      "battleAreaId": 1113101,
+      "npcLocation": [
+        "155451.918603,53974.594012,31972.243661"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11411102": {
+      "id": 11411102,
+      "battleFieldId": 100103002,
+      "battleAreaId": 1113101,
+      "npcLocation": [
+        "155451.918603,53974.594012,31972.243661"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11411103": {
+      "id": 11411103,
+      "battleFieldId": 100103003,
+      "battleAreaId": 1113101,
+      "npcLocation": [
+        "155451.918603,53974.594012,31972.243661"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11411104": {
+      "id": 11411104,
+      "battleFieldId": 100103004,
+      "battleAreaId": 1113101,
+      "npcLocation": [
+        "155451.918603,53974.594012,31972.243661"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11411105": {
+      "id": 11411105,
+      "battleFieldId": 100103005,
+      "battleAreaId": 1113101,
+      "npcLocation": [
+        "155451.918603,53974.594012,31972.243661"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11412101": {
+      "id": 11412101,
+      "battleFieldId": 100104001,
+      "battleAreaId": 1423101,
+      "npcLocation": [
+        "138941.437500,93959.429688,32287.096408"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11412102": {
+      "id": 11412102,
+      "battleFieldId": 100104002,
+      "battleAreaId": 1423101,
+      "npcLocation": [
+        "138941.437500,93959.429688,32287.096352"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11412103": {
+      "id": 11412103,
+      "battleFieldId": 100104003,
+      "battleAreaId": 1423101,
+      "npcLocation": [
+        "138941.437500,93959.429688,32287.096352"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11412104": {
+      "id": 11412104,
+      "battleFieldId": 100104004,
+      "battleAreaId": 1423101,
+      "npcLocation": [
+        "138941.437500,93959.429688,32287.096352"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11412105": {
+      "id": 11412105,
+      "battleFieldId": 100104005,
+      "battleAreaId": 1423101,
+      "npcLocation": [
+        "138941.437500,93959.429688,32287.096352"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11413101": {
+      "id": 11413101,
+      "battleFieldId": 100105001,
+      "battleAreaId": 11413102,
+      "npcLocation": [
+        "194820.590791,25411.623184,32700"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11413102": {
+      "id": 11413102,
+      "battleFieldId": 100105002,
+      "battleAreaId": 11413102,
+      "npcLocation": [
+        "194820.590791,25411.623184,32700"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11413103": {
+      "id": 11413103,
+      "battleFieldId": 100105003,
+      "battleAreaId": 11413102,
+      "npcLocation": [
+        "194820.590791,25411.623184,32700"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11413104": {
+      "id": 11413104,
+      "battleFieldId": 100105004,
+      "battleAreaId": 11413102,
+      "npcLocation": [
+        "194820.590791,25411.623184,32700"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11413105": {
+      "id": 11413105,
+      "battleFieldId": 100105005,
+      "battleAreaId": 11413102,
+      "npcLocation": [
+        "194820.590791,25411.623184,32700"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 150,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11220201": {
+      "id": 11220201,
+      "battleFieldId": 100100706,
+      "battleAreaId": 11220201,
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 90,
+      "environmentControl": false
+    },
+    "11110501": {
+      "id": 11110501,
+      "battleFieldId": 100101001,
+      "battleAreaId": 11110501,
+      "npcLocation": [
+        "142462.375812,19572.400383,31866.790757"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11410502": {
+      "id": 11410502,
+      "battleFieldId": 100101002,
+      "battleAreaId": 11130704,
+      "npcLocation": [
+        "92800.205068,54479.024235,33238.660900"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11210501": {
+      "id": 11210501,
+      "battleFieldId": 100101003,
+      "battleAreaId": 11210501,
+      "npcLocation": [
+        "110157.658240,74731.364814,36079.096957"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11250901": {
+      "id": 11250901,
+      "battleFieldId": 100101004,
+      "battleAreaId": 11250501,
+      "npcLocation": [
+        "65654.842082,64407.778368,41696.518519"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11240501": {
+      "id": 11240501,
+      "battleFieldId": 100101005,
+      "battleAreaId": 11240501,
+      "npcLocation": [
+        "40627.492041,105045.422968,32960.651109"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11143901": {
+      "id": 11143901,
+      "battleFieldId": 100101006,
+      "battleAreaId": 11143901,
+      "npcLocation": [
+        "51720.939504,15109.006252,38135.200092"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11120501": {
+      "id": 11120501,
+      "battleFieldId": 100102001,
+      "battleAreaId": 11120501,
+      "npcLocation": [
+        "111682.000000,41841.000000,31788.000000"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11220501": {
+      "id": 11220501,
+      "battleFieldId": 100102002,
+      "battleAreaId": 11220501,
+      "npcLocation": [
+        "126567.821311,102821.022957,32630.731263"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11420303": {
+      "id": 11420303,
+      "battleFieldId": 100102003,
+      "battleAreaId": 11420303,
+      "npcLocation": [
+        "153557.991376,101591.325166,33942.660486"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11230501": {
+      "id": 11230501,
+      "battleFieldId": 100102004,
+      "battleAreaId": 11230501,
+      "npcLocation": [
+        "55099.568595,127219.860353,35637.246056"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "11130501": {
+      "id": 11130501,
+      "battleFieldId": 100102005,
+      "battleAreaId": 11130501,
+      "npcLocation": [
+        "87444.098527,23620.889824,36065"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "112205021": {
+      "id": 112205021,
+      "battleFieldId": 100102006,
+      "battleAreaId": 11220502,
+      "npcLocation": [
+        "114483.066371,103463.129735,32629.99997"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "1111011402": {
+      "id": 1111011402,
+      "battleFieldId": 100102007,
+      "battleAreaId": 1111011402,
+      "npcLocation": [
+        "66072.90625,48585.421875,35318.0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "114105021": {
+      "id": 114105021,
+      "battleFieldId": 100102008,
+      "battleAreaId": 11410502,
+      "npcLocation": [
+        "179518.031243,17558.34961,30776.116433"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "203002011": {
+      "id": 203002011,
+      "battleFieldId": 203002011,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002021": {
+      "id": 203002021,
+      "battleFieldId": 203002021,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002031": {
+      "id": 203002031,
+      "battleFieldId": 203002031,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002041": {
+      "id": 203002041,
+      "battleFieldId": 203002041,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002051": {
+      "id": 203002051,
+      "battleFieldId": 203002051,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002052": {
+      "id": 203002052,
+      "battleFieldId": 203002052,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002061": {
+      "id": 203002061,
+      "battleFieldId": 203002061,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002062": {
+      "id": 203002062,
+      "battleFieldId": 203002062,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002071": {
+      "id": 203002071,
+      "battleFieldId": 203002071,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002072": {
+      "id": 203002072,
+      "battleFieldId": 203002072,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002081": {
+      "id": 203002081,
+      "battleFieldId": 203002081,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002082": {
+      "id": 203002082,
+      "battleFieldId": 203002082,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002091": {
+      "id": 203002091,
+      "battleFieldId": 203002091,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002092": {
+      "id": 203002092,
+      "battleFieldId": 203002092,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002101": {
+      "id": 203002101,
+      "battleFieldId": 203002101,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203002102": {
+      "id": 203002102,
+      "battleFieldId": 203002102,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003011": {
+      "id": 203003011,
+      "battleFieldId": 203003011,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003012": {
+      "id": 203003012,
+      "battleFieldId": 203003012,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003021": {
+      "id": 203003021,
+      "battleFieldId": 203003021,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003022": {
+      "id": 203003022,
+      "battleFieldId": 203003022,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003031": {
+      "id": 203003031,
+      "battleFieldId": 203003031,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003032": {
+      "id": 203003032,
+      "battleFieldId": 203003032,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003041": {
+      "id": 203003041,
+      "battleFieldId": 203003041,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003042": {
+      "id": 203003042,
+      "battleFieldId": 203003042,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003051": {
+      "id": 203003051,
+      "battleFieldId": 203003051,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003052": {
+      "id": 203003052,
+      "battleFieldId": 203003052,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003061": {
+      "id": 203003061,
+      "battleFieldId": 203003061,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003062": {
+      "id": 203003062,
+      "battleFieldId": 203003062,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003071": {
+      "id": 203003071,
+      "battleFieldId": 203003071,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203003072": {
+      "id": 203003072,
+      "battleFieldId": 203003072,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004011": {
+      "id": 203004011,
+      "battleFieldId": 203004011,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004012": {
+      "id": 203004012,
+      "battleFieldId": 203004012,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004021": {
+      "id": 203004021,
+      "battleFieldId": 203004021,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004022": {
+      "id": 203004022,
+      "battleFieldId": 203004022,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004031": {
+      "id": 203004031,
+      "battleFieldId": 203004031,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004032": {
+      "id": 203004032,
+      "battleFieldId": 203004032,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004041": {
+      "id": 203004041,
+      "battleFieldId": 203004041,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004042": {
+      "id": 203004042,
+      "battleFieldId": 203004042,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004051": {
+      "id": 203004051,
+      "battleFieldId": 203004051,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004052": {
+      "id": 203004052,
+      "battleFieldId": 203004052,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004061": {
+      "id": 203004061,
+      "battleFieldId": 203004061,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004062": {
+      "id": 203004062,
+      "battleFieldId": 203004062,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004071": {
+      "id": 203004071,
+      "battleFieldId": 203004071,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "203004072": {
+      "id": 203004072,
+      "battleFieldId": 203004072,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 240,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "91133901": {
+      "id": 91133901,
+      "battleFieldId": 200101001,
+      "battleAreaId": 11133901,
+      "npcLocation": [
+        "96141.378275,31796.384616,33468.26203"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "91223901": {
+      "id": 91223901,
+      "battleFieldId": 200101002,
+      "battleAreaId": 11220901,
+      "npcLocation": [
+        "112120.062500,114034.601562,32036.539062"
+      ],
+      "npcRotation": [
+        "0,0,5"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "91263901": {
+      "id": 91263901,
+      "battleFieldId": 200101003,
+      "battleAreaId": 11260601,
+      "npcLocation": [
+        "96908.921043,87944.050117,32061.693448"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "91253901": {
+      "id": 91253901,
+      "battleFieldId": 200101004,
+      "battleAreaId": 11253901,
+      "npcLocation": [
+        "98539.296106,74340.105049,32249.757540"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "91213901": {
+      "id": 91213901,
+      "battleFieldId": 200101005,
+      "battleAreaId": 11233901,
+      "npcLocation": [
+        "47670.001253,114497.362695,33588.623416"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "91213902": {
+      "id": 91213902,
+      "battleFieldId": 200101006,
+      "battleAreaId": 11413901,
+      "npcLocation": [
+        "176284.344042,61016.965763,33656.980875"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "91413901": {
+      "id": 91413901,
+      "battleFieldId": 200101007,
+      "battleAreaId": 11260604,
+      "npcLocation": [
+        "75998.983243,108846.499681,32108.945330"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "202002000": {
+      "id": 202002000,
+      "battleFieldId": 202002001,
+      "battleAreaId": 260001,
+      "npcLocation": [
+        "-6090.0,-15.0,-65.0"
+      ],
+      "npcRotation": [
+        "0,0,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010610039,
+      "environmentControl": false
+    },
+    "240111351": {
+      "id": 240111351,
+      "battleFieldId": 240111351,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "241122351": {
+      "id": 241122351,
+      "battleFieldId": 241122351,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "242126351": {
+      "id": 242126351,
+      "battleFieldId": 242126351,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "243114351": {
+      "id": 243114351,
+      "battleFieldId": 243114351,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "244142351": {
+      "id": 244142351,
+      "battleFieldId": 244142351,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "245142351": {
+      "id": 245142351,
+      "battleFieldId": 245142351,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 180,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "11260201": {
+      "id": 11260201,
+      "battleFieldId": 100100706,
+      "battleAreaId": 11260201,
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 90,
+      "environmentControl": false
+    },
+    "25001011": {
+      "id": 25001011,
+      "battleFieldId": 25001011,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        106001
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 18000,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "25001012": {
+      "id": 25001012,
+      "battleFieldId": 25001012,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        106002
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 18000,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "25001013": {
+      "id": 25001013,
+      "battleFieldId": 25001013,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        106003
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 18000,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "25001014": {
+      "id": 25001014,
+      "battleFieldId": 25001014,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        106004
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 18000,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "268111051": {
+      "id": 268111051,
+      "battleFieldId": 268111051,
+      "battleAreaId": 92680501,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "269111051": {
+      "id": 269111051,
+      "battleFieldId": 269111051,
+      "battleAreaId": 92690501,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": false
+    },
+    "250301502": {
+      "id": 250301502,
+      "battleFieldId": 250301502,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250301503": {
+      "id": 250301503,
+      "battleFieldId": 250301503,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250301505": {
+      "id": 250301505,
+      "battleFieldId": 250301505,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250301501": {
+      "id": 250301501,
+      "battleFieldId": 250301501,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401501": {
+      "id": 250401501,
+      "battleFieldId": 250401501,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401009": {
+      "id": 250401009,
+      "battleFieldId": 250401009,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401008": {
+      "id": 250401008,
+      "battleFieldId": 250401008,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401003": {
+      "id": 250401003,
+      "battleFieldId": 250401003,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401504": {
+      "id": 250401504,
+      "battleFieldId": 250401504,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401006": {
+      "id": 250401006,
+      "battleFieldId": 250401004,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401016": {
+      "id": 250401016,
+      "battleFieldId": 250401016,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "250401011": {
+      "id": 250401011,
+      "battleFieldId": 250401011,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
+    },
+    "202002002": {
+      "id": 202002002,
+      "battleFieldId": 202002002,
+      "battleAreaId": 2030010101,
+      "npcLocation": [
+        "0,0,0"
+      ],
+      "npcRotation": [
+        "0,275,0"
+      ],
+      "npcTemplateId": [
+        102019
+      ],
+      "rewardNpcTemplateId": 6064,
+      "limitTime": 600,
+      "battleTarget": 1010600051,
+      "environmentControl": true
     }
   }
 }

@@ -1,127 +1,112 @@
 using Lunaria.Game.Dungeons;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    public DungeonEntryOutcome EnterDungeon(ulong dungeonId)
+    public DungeonEntryOutcome EnterDungeon(ulong dungeonId, uint dropId, uint times)
     {
-        using var operationTime = BeginOperation();
-        if (dungeonId > uint.MaxValue || InWantedRun || Battles.Current is not null
-            || QueryTemporaryTeam((int)EnmTmpTeamType.Dungeon, DungeonTeamSource(dungeonId))?.MemberData.Count is not > 0)
-        {
-            Log.Flag("dungeon {DungeonId} entry refused, wanted or battle active or no dungeon team", dungeonId);
-            return new DungeonEntryOutcome((int)EnmTextCode.EnmTextWrongParam, dungeonId, 0);
-        }
-        var now = UtcNow;
-        var code = Dungeons.CheckEnter(dungeonId, now);
-
-        if (code != 0)
-            return new DungeonEntryOutcome(code, dungeonId, StaminaSpent: 0);
-
-        var cost = assets.Dungeons.Type(assets.Dungeons.Dungeon(dungeonId)!.DungeonType)?.VitalityCost ?? 0;
-
-        if (cost > 0 && SpendDungeonStamina(cost, now) != 0)
-        {
-            Log.Flag("dungeon {DungeonId} entry refused, stamina {Cost} not affordable", dungeonId, cost);
-            return new DungeonEntryOutcome((int)EnmTextCode.EnmTextStaminaNotEnough, dungeonId, StaminaSpent: 0);
-        }
-
-        Dungeons.Enter(dungeonId, now);
+        using var operation = BeginOperation();
+        times = Math.Max(1, times);
+        InstallQuestGates();
+        if (dungeonId > uint.MaxValue || InWantedRun || InAbyss || Battles.Current is not null)
+            return new((int)EnmTextCode.EnmTextWrongParam, dungeonId, 0);
+        var code = Dungeons.CheckEnter(dungeonId, UtcNow);
+        if (code == 0) code = Dungeons.CheckSelection(dungeonId, dropId, times, UtcNow);
+        if (code != 0) return new(code, dungeonId, 0);
+        if (!PrepareDungeonTeam(dungeonId)) return new((int)EnmTextCode.EnmTextWrongParam, dungeonId, 0);
+        var instance = assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(dungeonId)!.DungeonTypeId)!;
+        var cost = instance.RewardMethod == DungeonRewardMethod.Direct ? (ulong)instance.VitalityCost * times : 0;
+        if (cost > int.MaxValue || cost > 0 && SpendDungeonStamina((uint)cost, UtcNow) != 0)
+            return new((int)EnmTextCode.EnmTextStaminaNotEnough, dungeonId, 0);
+        Dungeons.Enter(dungeonId, dropId, times);
         ReconcileTemporaryTeam();
-        // The run's stamina only counts as spent once it is won (see FinishDungeon); entry just syncs the meter.
         if (cost > 0) Gameplay.Publish(new StaminaChanged(Progress.Stamina));
-        return new DungeonEntryOutcome(Code: 0, dungeonId, cost);
+        return new(0, dungeonId, (uint)cost);
     }
 
-    public DungeonEntryOutcome AdoptDungeonCurrent(ulong dungeonId, uint battleId)
+    public int AdoptDungeonCurrent(DungeonsCurrentData data)
     {
-        using var operationTime = BeginOperation();
-        if (dungeonId > uint.MaxValue || InWantedRun
-            || Dungeons.Current is null && Battles.Current is not null
-            || QueryTemporaryTeam((int)EnmTmpTeamType.Dungeon, DungeonTeamSource(dungeonId))?.MemberData.Count is not > 0)
-            return new DungeonEntryOutcome((int)EnmTextCode.EnmTextWrongParam, dungeonId, 0);
-        var now = UtcNow;
-        var (code, opened) = Dungeons.AdoptCurrent(dungeonId, battleId, now);
+        using var operation = BeginOperation();
+        if (InWantedRun || InAbyss || Battles.Current is not null) return (int)EnmTextCode.EnmTextWrongParam;
+        var code = Dungeons.AdoptCurrent(data.DungeonsId, data.BattleId);
+        if (code == 0) ReconcileTemporaryTeam();
+        return code;
+    }
 
-        if (code != 0 || !opened)
+    public SCDungeonsReplay ReplayDungeon(ulong id)
+    {
+        using var operation = BeginOperation();
+        if (Battles.Current is not null || InWantedRun || InAbyss)
+            return new() { Result = (int)EnmTextCode.EnmTextWrongParam, DungeonsId = id };
+        var result = Dungeons.CheckReplay(id);
+        if (result != 0) return new() { Result = result, DungeonsId = id };
+        if (Dungeons.Current is not null)
         {
-            if (code == 0) ReconcileTemporaryTeam();
-            return new DungeonEntryOutcome(code, dungeonId, StaminaSpent: 0);
-        }
-
-        var cost = assets.Dungeons.Type(assets.Dungeons.Dungeon(dungeonId)!.DungeonType)?.VitalityCost ?? 0;
-
-        if (cost > 0 && SpendDungeonStamina(cost, now) != 0)
+            Dungeons.RestartCurrent();
+            if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Dungeon } active)
+                ActiveTemporaryTeam = active with { Runs = DungeonRunVitals((uint)active.Source, active.Members) };
+        } else
         {
-            Dungeons.AbandonCurrent();
-            return new DungeonEntryOutcome((int)EnmTextCode.EnmTextStaminaNotEnough, dungeonId, StaminaSpent: 0);
+            var selection = Dungeons.Selection(id);
+            result = EnterDungeon(id, selection.SelectDropId, selection.ContinuousTimes).Code;
         }
-
-        ReconcileTemporaryTeam();
-        // The run's stamina only counts as spent once it is won (see FinishDungeon); entry just syncs the meter.
-        if (cost > 0) Gameplay.Publish(new StaminaChanged(Progress.Stamina));
-        return new DungeonEntryOutcome(Code: 0, dungeonId, cost);
+        return new() { Result = result, DungeonsId = id, PlayId = result == 0 ? Dungeons.Current!.PlayId : 0 };
     }
 
     public (int Code, RewardDelivery? Delivery, HordeState? Horde) FinishDungeon(
-        ulong dungeonId,
-        bool victory,
-        bool leave,
-        uint hordeKills
-    )
+        ulong dungeonId, bool victory, bool leave, uint hordeKills, bool replay)
     {
-        using var operationTime = BeginOperation();
+        using var operation = BeginOperation();
         if (Battles.Current is not null) return ((int)EnmTextCode.EnmTextWrongParam, null, null);
+        var first = Dungeons.Finishes.GetValueOrDefault(dungeonId) == 0;
         var result = Dungeons.Finish(dungeonId, victory, leave, hordeKills, RandomSources.Loot, UtcNow);
-
-        if (result.Result != 0)
-            return (result.Result, null, null);
-
+        if (result.Result != 0) return (result.Result, null, null);
+        var trustMembers = CurrentTeamMembers().ToArray();
         ReconcileTemporaryTeam();
-
         var delivery = result.Settled
-            ? GrantRewards(result.Rewards, result.Victory ? EnmItemReason.EnmItemChangeDungeonsEnd : default)
-            : null;
-        Log.State("dungeon {DungeonId} settled, victory {Victory}, leave {Leave}, rewards {RewardLines}",
-            dungeonId, result.Victory, leave, result.Rewards.Count);
-        if (result.Victory) Gameplay.Publish(new DungeonCleared(dungeonId));
-        SettleDungeonStamina(dungeonId, result.Victory);
+            ? GrantRewards(result.Rewards, result.Victory ? EnmItemReason.EnmItemChangeDungeonsEnd : default) : null;
+        if (result.Victory) Gameplay.Publish(new DungeonCleared(dungeonId, result.ContinuousTimes, first, trustMembers));
+        SettleDungeonStamina(result.StaminaPaid, result.Victory);
+        Log.State("dungeon {DungeonId} settled, victory {Victory}, leave {Leave}, replay {Replay}, rewards {RewardLines}",
+            dungeonId, result.Victory, leave, replay, result.Rewards.Count);
         return (0, delivery, result.Horde);
+    }
+
+    public SCDungeonsSelectRewardRsp SelectDungeonReward(ulong id, uint drop, uint times)
+    {
+        using var operation = BeginOperation();
+        times = Math.Max(1, times);
+        var result = Dungeons.SelectReward(id, drop, times, UtcNow);
+        return new() { Result = result, DungeonsId = id, SelectDropId = drop, ContinuousTimes = times };
+    }
+
+    public SCDungeonsGroupUnlockRsp UnlockDungeonGroup(uint id)
+    {
+        using var operation = BeginOperation();
+        InstallQuestGates();
+        return new() { Result = Dungeons.UnlockGroup(id), DungeonsGroupId = id };
     }
 
     public readonly record struct DungeonEntryOutcome(int Code, ulong DungeonId, uint StaminaSpent);
 
-    /// <summary>
-    /// Stamina is paid on entry. A won run keeps it; a lost or abandoned run gives it back, as the client's exit prompt
-    /// promises ("Stamina will be returned"), and defeats are refunded the same way.
-    /// </summary>
-    private void SettleDungeonStamina(ulong dungeonId, bool victory)
+    private void SettleDungeonStamina(uint cost, bool victory)
     {
-        var cost = assets.Dungeons.Dungeon(dungeonId) is {} dungeon ? assets.Dungeons.Type(dungeon.DungeonType)?.VitalityCost ?? 0 : 0;
-        if (cost == 0 || cost > int.MaxValue) return;
-
-        if (victory)
-        {
-            Gameplay.Publish(new StaminaSpent(cost));
-            return;
-        }
-
-        if (Progress.AddStamina((int)cost, UtcNow) == 0)
+        if (cost == 0) return;
+        if (victory) Gameplay.Publish(new StaminaSpent(cost));
+        else if (Progress.AddStamina(checked((int)cost), UtcNow) == 0)
             Gameplay.Publish(new StaminaChanged(Progress.Stamina));
-        Log.State("dungeon {DungeonId} not won, stamina {Cost} refunded", dungeonId, cost);
     }
 
     private int SpendDungeonStamina(uint cost, DateTimeOffset now)
     {
-        if (cost > int.MaxValue) return (int)EnmTextCode.EnmTextStaminaNotEnough;
         var before = Progress.Stamina;
-        var code = Progress.SpendStamina((int)cost, now);
-        if (code != 0 && Progress.Stamina != before)
-            Gameplay.Publish(new StaminaChanged(Progress.Stamina));
+        var code = Progress.SpendStamina(checked((int)cost), now);
+        if (code != 0 && Progress.Stamina != before) Gameplay.Publish(new StaminaChanged(Progress.Stamina));
         return code;
     }
 }

@@ -1,721 +1,3179 @@
 {
   "P_RepeatableDungeonsTable": {
-    "201001": {
-      "id": 201001,
-      "dungeonType": 1,
-      "battleId": [
-        203002001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 332101,
-      "showSpotLight": 1
-    },
-    "201002": {
-      "id": 201002,
-      "dungeonType": 1,
-      "battleId": [
-        203002002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 332102,
-      "unlockCondition": 402001101,
-      "showSpotLight": 1
-    },
-    "201003": {
-      "id": 201003,
-      "dungeonType": 1,
-      "battleId": [
-        203002003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 332103,
-      "unlockCondition": 402002101,
-      "showSpotLight": 1
-    },
-    "201011": {
-      "id": 201011,
-      "dungeonType": 1,
-      "battleId": [
-        203003001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 332201,
-      "showSpotLight": 1
-    },
-    "201012": {
-      "id": 201012,
-      "dungeonType": 1,
-      "battleId": [
-        203003002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 332202,
-      "unlockCondition": 402003101,
-      "showSpotLight": 1
-    },
-    "201013": {
-      "id": 201013,
-      "dungeonType": 1,
-      "battleId": [
-        203003003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 332203,
-      "unlockCondition": 402004101,
-      "showSpotLight": 1
-    },
-    "201021": {
-      "id": 201021,
-      "dungeonType": 1,
-      "battleId": [
-        203004001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 332301,
-      "showSpotLight": 1
-    },
-    "201022": {
-      "id": 201022,
-      "dungeonType": 1,
-      "battleId": [
-        203004002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 332302,
-      "unlockCondition": 402005101,
-      "showSpotLight": 1
-    },
-    "201023": {
-      "id": 201023,
-      "dungeonType": 1,
-      "battleId": [
-        203004003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 332303,
-      "unlockCondition": 402006101,
-      "showSpotLight": 1
-    },
-    "201111": {
-      "id": 201111,
-      "dungeonType": 1,
-      "battleId": [
-        203005001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 331101,
-      "showSpotLight": 1
-    },
-    "201112": {
-      "id": 201112,
-      "dungeonType": 1,
-      "battleId": [
-        203005002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 331102,
-      "unlockCondition": 402007101,
-      "showSpotLight": 1
-    },
-    "201113": {
-      "id": 201113,
-      "dungeonType": 1,
-      "battleId": [
-        203005003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 331103,
-      "unlockCondition": 402008101,
-      "showSpotLight": 1
-    },
-    "201121": {
-      "id": 201121,
-      "dungeonType": 1,
-      "battleId": [
-        203006001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 331201,
-      "showSpotLight": 1
-    },
-    "201122": {
-      "id": 201122,
-      "dungeonType": 1,
-      "battleId": [
-        203006002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 331202,
-      "unlockCondition": 402009101,
-      "showSpotLight": 1
-    },
-    "201123": {
-      "id": 201123,
-      "dungeonType": 1,
-      "battleId": [
-        203006003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 331203,
-      "unlockCondition": 402010101,
-      "showSpotLight": 1
-    },
-    "201131": {
-      "id": 201131,
-      "dungeonType": 1,
-      "battleId": [
-        203007001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 331301,
-      "showSpotLight": 1
-    },
-    "201132": {
-      "id": 201132,
-      "dungeonType": 1,
-      "battleId": [
-        203007002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 331302,
-      "unlockCondition": 402011101,
-      "showSpotLight": 1
-    },
-    "201133": {
-      "id": 201133,
-      "dungeonType": 1,
-      "battleId": [
-        203007003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 331303,
-      "unlockCondition": 402012101,
-      "showSpotLight": 1
-    },
-    "201141": {
-      "id": 201141,
-      "dungeonType": 1,
-      "battleId": [
-        203008001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 20,
-      "rewardDrop": 331601,
-      "showSpotLight": 1
-    },
-    "201142": {
-      "id": 201142,
-      "dungeonType": 1,
-      "battleId": [
-        203008002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 25,
-      "rewardDrop": 331602,
-      "unlockCondition": 402013101,
-      "showSpotLight": 1
-    },
-    "201143": {
-      "id": 201143,
-      "dungeonType": 1,
-      "battleId": [
-        203008003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 35,
-      "rewardDrop": 331603,
-      "unlockCondition": 402014101,
-      "showSpotLight": 1
-    },
-    "202001": {
-      "id": 202001,
-      "dungeonType": 2,
-      "battleId": [
-        202001001
-      ],
-      "mapId": 202001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 20,
-      "rewardDrop": 333101,
-      "showSpotLight": 0
-    },
-    "202002": {
-      "id": 202002,
-      "dungeonType": 2,
-      "battleId": [
-        202001002
-      ],
-      "mapId": 202001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 30,
-      "rewardDrop": 333102,
-      "unlockCondition": 402023101,
-      "showSpotLight": 0
-    },
-    "202003": {
-      "id": 202003,
-      "dungeonType": 2,
-      "battleId": [
-        202001003
-      ],
-      "mapId": 202001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 40,
-      "rewardDrop": 333103,
-      "unlockCondition": 402024101,
-      "showSpotLight": 0
-    },
-    "203001": {
-      "id": 203001,
-      "dungeonType": 3,
-      "battleId": [
-        203001001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 15,
-      "firstPassRewardDrop": 333201,
-      "showSpotLight": 1
-    },
-    "203002": {
-      "id": 203002,
-      "dungeonType": 3,
-      "battleId": [
-        203001002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 25,
-      "firstPassRewardDrop": 333202,
-      "unlockCondition": 402015101,
-      "showSpotLight": 1
-    },
-    "203003": {
-      "id": 203003,
-      "dungeonType": 3,
-      "battleId": [
-        203001003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 3000,
-      "monsterLevel": 30,
-      "firstPassRewardDrop": 333203,
-      "unlockCondition": 402016101,
-      "showSpotLight": 1
-    },
-    "203004": {
-      "id": 203004,
-      "dungeonType": 3,
-      "battleId": [
-        203001004
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 35,
-      "firstPassRewardDrop": 333204,
-      "unlockCondition": 402017101,
-      "showSpotLight": 1
-    },
-    "203005": {
-      "id": 203005,
-      "dungeonType": 3,
-      "battleId": [
-        203001005
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 40,
-      "firstPassRewardDrop": 333205,
-      "unlockCondition": 402018101,
-      "showSpotLight": 1
-    },
-    "203006": {
-      "id": 203006,
-      "dungeonType": 3,
-      "battleId": [
-        203001006
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 3000,
-      "monsterLevel": 45,
-      "firstPassRewardDrop": 333206,
-      "unlockCondition": 402025101,
-      "showSpotLight": 1
-    },
-    "203007": {
-      "id": 203007,
-      "dungeonType": 3,
-      "battleId": [
-        203001007
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 50,
-      "firstPassRewardDrop": 333207,
-      "unlockCondition": 402026101,
-      "showSpotLight": 1
-    },
-    "203008": {
-      "id": 203008,
-      "dungeonType": 3,
-      "battleId": [
-        203001008
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 1800,
-      "monsterLevel": 60,
-      "firstPassRewardDrop": 333208,
-      "unlockCondition": 402027101,
-      "showSpotLight": 1
-    },
-    "203009": {
-      "id": 203009,
-      "dungeonType": 3,
-      "battleId": [
-        203001009
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 2400,
-      "monsterLevel": 65,
-      "firstPassRewardDrop": 333209,
-      "unlockCondition": 402028101,
-      "showSpotLight": 1
-    },
-    "203010": {
-      "id": 203010,
-      "dungeonType": 3,
-      "battleId": [
-        203001010
-      ],
-      "mapId": 202001001001,
-      "dungeonTime": 2400,
-      "monsterLevel": 70,
-      "firstPassRewardDrop": 333210,
-      "unlockCondition": 402029101,
-      "showSpotLight": 0
-    },
-    "200001": {
-      "id": 200001,
-      "dungeonType": 3,
-      "battleId": [
-        200001001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "200002": {
-      "id": 200002,
-      "dungeonType": 3,
-      "battleId": [
-        200002001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "200003": {
-      "id": 200003,
-      "dungeonType": 3,
-      "battleId": [
-        200003001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "200004": {
-      "id": 200004,
-      "dungeonType": 3,
-      "battleId": [
-        200004001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "200005": {
-      "id": 200005,
-      "dungeonType": 3,
-      "battleId": [
-        200005001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "200006": {
-      "id": 200006,
-      "dungeonType": 3,
-      "battleId": [
-        200006001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "200007": {
-      "id": 200007,
-      "dungeonType": 3,
-      "battleId": [
-        200007001
-      ],
-      "mapId": 200001001001,
-      "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
     "200008": {
       "id": 200008,
-      "dungeonType": 3,
+      "dungeonTypeId": 3,
+      "dungeonGroupId": 20001,
       "battleId": [
         200008001,
         200008002
       ],
       "mapId": 201001001001,
       "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
+      "monsterLevel": 10
     },
     "200009": {
       "id": 200009,
-      "dungeonType": 3,
+      "dungeonTypeId": 3,
+      "dungeonGroupId": 20001,
       "battleId": [
         200009001
       ],
       "mapId": 201001001002,
       "dungeonTime": 900,
-      "monsterLevel": 10,
-      "rewardDrop": 201012,
-      "showSpotLight": 0
-    },
-    "204001": {
-      "id": 204001,
-      "dungeonType": 4,
-      "battleId": [
-        204001001
-      ],
-      "mapId": 100001001001,
-      "monsterLevel": 10,
-      "rewardDrop": 334001,
-      "showSpotLight": 0
-    },
-    "205001": {
-      "id": 205001,
-      "dungeonType": 6,
-      "battleId": [
-        203009001
-      ],
-      "mapId": 201001001005,
-      "dungeonTime": 3000,
-      "monsterLevel": 20,
-      "rewardDrop": 334001,
-      "showSpotLight": 1
-    },
-    "205002": {
-      "id": 205002,
-      "dungeonType": 6,
-      "battleId": [
-        203009002
-      ],
-      "mapId": 201001001005,
-      "dungeonTime": 3000,
-      "monsterLevel": 30,
-      "rewardDrop": 334002,
-      "unlockCondition": 402019101,
-      "showSpotLight": 1
-    },
-    "205003": {
-      "id": 205003,
-      "dungeonType": 6,
-      "battleId": [
-        203009003
-      ],
-      "mapId": 201001001005,
-      "dungeonTime": 3000,
-      "monsterLevel": 40,
-      "rewardDrop": 334003,
-      "unlockCondition": 402020101,
-      "showSpotLight": 1
-    },
-    "206001": {
-      "id": 206001,
-      "dungeonType": 6,
-      "battleId": [
-        203010001
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 3000,
-      "monsterLevel": 20,
-      "rewardDrop": 334011,
-      "showSpotLight": 1
-    },
-    "206002": {
-      "id": 206002,
-      "dungeonType": 6,
-      "battleId": [
-        203010002
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 3000,
-      "monsterLevel": 30,
-      "rewardDrop": 334012,
-      "unlockCondition": 402021101,
-      "showSpotLight": 1
-    },
-    "206003": {
-      "id": 206003,
-      "dungeonType": 6,
-      "battleId": [
-        203010003
-      ],
-      "mapId": 203001001001,
-      "dungeonTime": 3000,
-      "monsterLevel": 40,
-      "rewardDrop": 334013,
-      "unlockCondition": 402022101,
-      "showSpotLight": 1
+      "monsterLevel": 10
     },
     "207001": {
       "id": 207001,
-      "dungeonType": 9,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
       "battleId": [
         201121002
       ],
       "mapId": 201001001003,
       "dungeonTime": 900,
-      "monsterLevel": 25,
-      "showSpotLight": 0
+      "monsterLevel": 25
     },
     "207002": {
       "id": 207002,
-      "dungeonType": 9,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
       "battleId": [
         201111001
       ],
       "mapId": 201001001004,
       "dungeonTime": 900,
-      "monsterLevel": 25,
-      "showSpotLight": 0
+      "monsterLevel": 20,
+      "rewardDrop": [
+        606001
+      ]
     },
     "207003": {
       "id": 207003,
-      "dungeonType": 9,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
       "battleId": [
         201122002
       ],
       "mapId": 201001001005,
       "dungeonTime": 900,
-      "monsterLevel": 35,
-      "showSpotLight": 0
+      "monsterLevel": 30,
+      "rewardDrop": [
+        606002
+      ]
     },
     "10000201": {
       "id": 10000201,
-      "dungeonType": 5,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20500,
       "battleId": [
         10000201
       ],
       "mapId": 100001001001,
       "dungeonTime": 90,
-      "monsterLevel": 15,
-      "showSpotLight": 0
+      "monsterLevel": 15
     },
     "11420201": {
       "id": 11420201,
-      "dungeonType": 5,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20500,
       "battleId": [
         11420201
       ],
       "mapId": 100001001001,
       "dungeonTime": 90,
-      "monsterLevel": 25,
-      "showSpotLight": 0
+      "monsterLevel": 25
     },
     "11120201": {
       "id": 11120201,
-      "dungeonType": 5,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20500,
       "battleId": [
         11120201
       ],
       "mapId": 100001001001,
       "dungeonTime": 90,
-      "monsterLevel": 35,
-      "showSpotLight": 0
+      "monsterLevel": 35
+    },
+    "11410201": {
+      "id": 11410201,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20500,
+      "battleId": [
+        11410201
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 90,
+      "monsterLevel": 35
+    },
+    "11220201": {
+      "id": 11220201,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20500,
+      "battleId": [
+        11220201
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 90,
+      "monsterLevel": 35
     },
     "99999006": {
       "id": 99999006,
-      "dungeonType": 5,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20400,
       "battleId": [
         99999006
       ],
       "mapId": 100001002001,
       "dungeonTime": 180,
-      "monsterLevel": 15,
-      "showSpotLight": 0
+      "monsterLevel": 15
     },
     "99999007": {
       "id": 99999007,
-      "dungeonType": 5,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20400,
       "battleId": [
         99999007
       ],
       "mapId": 100001002001,
       "dungeonTime": 180,
-      "monsterLevel": 15,
-      "showSpotLight": 0
+      "monsterLevel": 15
+    },
+    "50000101": {
+      "id": 50000101,
+      "dungeonTypeId": 1,
+      "dungeonGroupId": 20100,
+      "battleId": [
+        50000101
+      ],
+      "mapId": 500001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 15
+    },
+    "226001": {
+      "id": 226001,
+      "dungeonTypeId": 3,
+      "dungeonGroupId": 20300,
+      "battleId": [
+        226001010
+      ],
+      "mapId": 226001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 15
+    },
+    "226002": {
+      "id": 226002,
+      "dungeonTypeId": 3,
+      "dungeonGroupId": 20300,
+      "battleId": [
+        268111051
+      ],
+      "mapId": 268001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 15
+    },
+    "226003": {
+      "id": 226003,
+      "dungeonTypeId": 3,
+      "dungeonGroupId": 20300,
+      "battleId": [
+        269111051
+      ],
+      "mapId": 269001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 15
+    },
+    "208001": {
+      "id": 208001,
+      "dungeonTypeId": 10,
+      "dungeonGroupId": 20800,
+      "battleId": [
+        11413102
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 25
+    },
+    "208002": {
+      "id": 208002,
+      "dungeonTypeId": 10,
+      "dungeonGroupId": 20800,
+      "battleId": [
+        11413102
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 35,
+      "unlockCondition": 402019101
+    },
+    "208003": {
+      "id": 208003,
+      "dungeonTypeId": 10,
+      "dungeonGroupId": 20800,
+      "battleId": [
+        11413102
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "unlockCondition": 402020101
+    },
+    "201011": {
+      "id": 201011,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20101,
+      "battleId": [
+        11411101
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 5,
+      "rewardDrop": [
+        332101
+      ],
+      "unlockCondition": 40102001
+    },
+    "201012": {
+      "id": 201012,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20101,
+      "battleId": [
+        11411102
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 29,
+      "rewardDrop": [
+        332102
+      ],
+      "unlockCondition": 40102002
+    },
+    "201013": {
+      "id": 201013,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20101,
+      "battleId": [
+        11411103
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 35,
+      "rewardDrop": [
+        332103
+      ],
+      "unlockCondition": 40102003
+    },
+    "201014": {
+      "id": 201014,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20101,
+      "battleId": [
+        11411104
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 41,
+      "rewardDrop": [
+        332104
+      ],
+      "unlockCondition": 40102004
+    },
+    "201015": {
+      "id": 201015,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20101,
+      "battleId": [
+        11411105
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 53,
+      "rewardDrop": [
+        332105
+      ],
+      "unlockCondition": 40102005
+    },
+    "201016": {
+      "id": 201016,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20101,
+      "battleId": [
+        11411105
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 61,
+      "rewardDrop": [
+        332106
+      ],
+      "unlockCondition": 40102006
+    },
+    "201021": {
+      "id": 201021,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20102,
+      "battleId": [
+        11412101
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 5,
+      "rewardDrop": [
+        332301
+      ],
+      "unlockCondition": 40102001
+    },
+    "201022": {
+      "id": 201022,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20102,
+      "battleId": [
+        11412102
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 29,
+      "rewardDrop": [
+        332302
+      ],
+      "unlockCondition": 40102002
+    },
+    "201023": {
+      "id": 201023,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20102,
+      "battleId": [
+        11412103
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 35,
+      "rewardDrop": [
+        332303
+      ],
+      "unlockCondition": 40102003
+    },
+    "201024": {
+      "id": 201024,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20102,
+      "battleId": [
+        11412104
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 41,
+      "rewardDrop": [
+        332304
+      ],
+      "unlockCondition": 40102004
+    },
+    "201025": {
+      "id": 201025,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20102,
+      "battleId": [
+        11412105
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 53,
+      "rewardDrop": [
+        332305
+      ],
+      "unlockCondition": 40102005
+    },
+    "201026": {
+      "id": 201026,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20102,
+      "battleId": [
+        11412105
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 61,
+      "rewardDrop": [
+        332306
+      ],
+      "unlockCondition": 40102006
+    },
+    "201031": {
+      "id": 201031,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20103,
+      "battleId": [
+        11413101
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 5,
+      "rewardDrop": [
+        332201
+      ],
+      "unlockCondition": 40102001
+    },
+    "201032": {
+      "id": 201032,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20103,
+      "battleId": [
+        11413102
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 29,
+      "rewardDrop": [
+        332202
+      ],
+      "unlockCondition": 40102002
+    },
+    "201033": {
+      "id": 201033,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20103,
+      "battleId": [
+        11413103
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 35,
+      "rewardDrop": [
+        332203
+      ],
+      "unlockCondition": 40102003
+    },
+    "201034": {
+      "id": 201034,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20103,
+      "battleId": [
+        11413104
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 41,
+      "rewardDrop": [
+        332204
+      ],
+      "unlockCondition": 40102004
+    },
+    "201035": {
+      "id": 201035,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20103,
+      "battleId": [
+        11413105
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 53,
+      "rewardDrop": [
+        332205
+      ],
+      "unlockCondition": 40102005
+    },
+    "201036": {
+      "id": 201036,
+      "dungeonTypeId": 11,
+      "dungeonGroupId": 20103,
+      "battleId": [
+        11413105
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 61,
+      "rewardDrop": [
+        332206
+      ],
+      "unlockCondition": 40102006
+    },
+    "203011": {
+      "id": 203011,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20301,
+      "battleId": [
+        11110501
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        331101
+      ],
+      "unlockCondition": 40102001
+    },
+    "203012": {
+      "id": 203012,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20301,
+      "battleId": [
+        11110501
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        331102
+      ],
+      "unlockCondition": 40102002
+    },
+    "203013": {
+      "id": 203013,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20301,
+      "battleId": [
+        11110501
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        331103
+      ],
+      "unlockCondition": 40102003
+    },
+    "203014": {
+      "id": 203014,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20301,
+      "battleId": [
+        11110501
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        331104
+      ],
+      "unlockCondition": 40102004
+    },
+    "203015": {
+      "id": 203015,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20301,
+      "battleId": [
+        11110501
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        331105
+      ],
+      "unlockCondition": 40102005
+    },
+    "203016": {
+      "id": 203016,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20301,
+      "battleId": [
+        11110501
+      ],
+      "mapId": 100001001001,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        331106
+      ],
+      "unlockCondition": 40102006
+    },
+    "203021": {
+      "id": 203021,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20302,
+      "battleId": [
+        11410502
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        331201
+      ],
+      "unlockCondition": 40102001
+    },
+    "203022": {
+      "id": 203022,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20302,
+      "battleId": [
+        11410502
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        331202
+      ],
+      "unlockCondition": 40102002
+    },
+    "203023": {
+      "id": 203023,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20302,
+      "battleId": [
+        11410502
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        331203
+      ],
+      "unlockCondition": 40102003
+    },
+    "203024": {
+      "id": 203024,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20302,
+      "battleId": [
+        11410502
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        331204
+      ],
+      "unlockCondition": 40102004
+    },
+    "203025": {
+      "id": 203025,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20302,
+      "battleId": [
+        11410502
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        331205
+      ],
+      "unlockCondition": 40102005
+    },
+    "203026": {
+      "id": 203026,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20302,
+      "battleId": [
+        11410502
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        331206
+      ],
+      "unlockCondition": 40102006
+    },
+    "203031": {
+      "id": 203031,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20303,
+      "battleId": [
+        11250901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        331301
+      ],
+      "unlockCondition": 40102001
+    },
+    "203032": {
+      "id": 203032,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20303,
+      "battleId": [
+        11250901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        331302
+      ],
+      "unlockCondition": 40102002
+    },
+    "203033": {
+      "id": 203033,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20303,
+      "battleId": [
+        11250901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        331303
+      ],
+      "unlockCondition": 40102003
+    },
+    "203034": {
+      "id": 203034,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20303,
+      "battleId": [
+        11250901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        331304
+      ],
+      "unlockCondition": 40102004
+    },
+    "203035": {
+      "id": 203035,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20303,
+      "battleId": [
+        11250901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        331305
+      ],
+      "unlockCondition": 40102005
+    },
+    "203036": {
+      "id": 203036,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20303,
+      "battleId": [
+        11250901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        331306
+      ],
+      "unlockCondition": 40102006
+    },
+    "203041": {
+      "id": 203041,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20304,
+      "battleId": [
+        11240501
+      ],
+      "mapId": 100001002004,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        331401
+      ],
+      "unlockCondition": 40102001
+    },
+    "203042": {
+      "id": 203042,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20304,
+      "battleId": [
+        11240501
+      ],
+      "mapId": 100001002004,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        331402
+      ],
+      "unlockCondition": 40102002
+    },
+    "203043": {
+      "id": 203043,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20304,
+      "battleId": [
+        11240501
+      ],
+      "mapId": 100001002004,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        331403
+      ],
+      "unlockCondition": 40102003
+    },
+    "203044": {
+      "id": 203044,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20304,
+      "battleId": [
+        11240501
+      ],
+      "mapId": 100001002004,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        331404
+      ],
+      "unlockCondition": 40102004
+    },
+    "203045": {
+      "id": 203045,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20304,
+      "battleId": [
+        11240501
+      ],
+      "mapId": 100001002004,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        331405
+      ],
+      "unlockCondition": 40102005
+    },
+    "203046": {
+      "id": 203046,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20304,
+      "battleId": [
+        11240501
+      ],
+      "mapId": 100001002004,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        331406
+      ],
+      "unlockCondition": 40102006
+    },
+    "203051": {
+      "id": 203051,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20305,
+      "battleId": [
+        11143901
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        331501
+      ],
+      "unlockCondition": 40102001
+    },
+    "203052": {
+      "id": 203052,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20305,
+      "battleId": [
+        11143901
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        331502
+      ],
+      "unlockCondition": 40102002
+    },
+    "203053": {
+      "id": 203053,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20305,
+      "battleId": [
+        11143901
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        331503
+      ],
+      "unlockCondition": 40102003
+    },
+    "203054": {
+      "id": 203054,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20305,
+      "battleId": [
+        11143901
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        331504
+      ],
+      "unlockCondition": 40102004
+    },
+    "203055": {
+      "id": 203055,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20305,
+      "battleId": [
+        11143901
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        331505
+      ],
+      "unlockCondition": 40102005
+    },
+    "203056": {
+      "id": 203056,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20305,
+      "battleId": [
+        11143901
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        331506
+      ],
+      "unlockCondition": 40102006
+    },
+    "203061": {
+      "id": 203061,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20306,
+      "battleId": [
+        11210501
+      ],
+      "mapId": 100001002001,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        331601
+      ],
+      "unlockCondition": 40102001
+    },
+    "203062": {
+      "id": 203062,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20306,
+      "battleId": [
+        11210501
+      ],
+      "mapId": 100001002001,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        331602
+      ],
+      "unlockCondition": 40102002
+    },
+    "203063": {
+      "id": 203063,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20306,
+      "battleId": [
+        11210501
+      ],
+      "mapId": 100001002001,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        331603
+      ],
+      "unlockCondition": 40102003
+    },
+    "203064": {
+      "id": 203064,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20306,
+      "battleId": [
+        11210501
+      ],
+      "mapId": 100001002001,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        331604
+      ],
+      "unlockCondition": 40102004
+    },
+    "203065": {
+      "id": 203065,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20306,
+      "battleId": [
+        11210501
+      ],
+      "mapId": 100001002001,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        331605
+      ],
+      "unlockCondition": 40102005
+    },
+    "203066": {
+      "id": 203066,
+      "dungeonTypeId": 12,
+      "dungeonGroupId": 20306,
+      "battleId": [
+        11210501
+      ],
+      "mapId": 100001002001,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        331606
+      ],
+      "unlockCondition": 40102006
+    },
+    "204011": {
+      "id": 204011,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20401,
+      "battleId": [
+        11120501
+      ],
+      "mapId": 100001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337011
+      ],
+      "unlockCondition": 40102002
+    },
+    "204012": {
+      "id": 204012,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20401,
+      "battleId": [
+        11120501
+      ],
+      "mapId": 100001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337012
+      ],
+      "unlockCondition": 40102003
+    },
+    "204013": {
+      "id": 204013,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20401,
+      "battleId": [
+        11120501
+      ],
+      "mapId": 100001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337013
+      ],
+      "unlockCondition": 40102004
+    },
+    "204014": {
+      "id": 204014,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20401,
+      "battleId": [
+        11120501
+      ],
+      "mapId": 100001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337014
+      ],
+      "unlockCondition": 40102005
+    },
+    "204015": {
+      "id": 204015,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20401,
+      "battleId": [
+        11120501
+      ],
+      "mapId": 100001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337015
+      ],
+      "unlockCondition": 40102006
+    },
+    "204016": {
+      "id": 204016,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20401,
+      "battleId": [
+        11120501
+      ],
+      "mapId": 100001001002,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337016
+      ],
+      "unlockCondition": 40102007
+    },
+    "204021": {
+      "id": 204021,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20402,
+      "battleId": [
+        11220501
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337021
+      ],
+      "unlockCondition": 40102002
+    },
+    "204022": {
+      "id": 204022,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20402,
+      "battleId": [
+        11220501
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337022
+      ],
+      "unlockCondition": 40102003
+    },
+    "204023": {
+      "id": 204023,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20402,
+      "battleId": [
+        11220501
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337023
+      ],
+      "unlockCondition": 40102004
+    },
+    "204024": {
+      "id": 204024,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20402,
+      "battleId": [
+        11220501
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337024
+      ],
+      "unlockCondition": 40102005
+    },
+    "204025": {
+      "id": 204025,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20402,
+      "battleId": [
+        11220501
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337025
+      ],
+      "unlockCondition": 40102006
+    },
+    "204026": {
+      "id": 204026,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20402,
+      "battleId": [
+        11220501
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337026
+      ],
+      "unlockCondition": 40102007
+    },
+    "204031": {
+      "id": 204031,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20403,
+      "battleId": [
+        11420303
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337031
+      ],
+      "unlockCondition": 40102002
+    },
+    "204032": {
+      "id": 204032,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20403,
+      "battleId": [
+        11420303
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337032
+      ],
+      "unlockCondition": 40102003
+    },
+    "204033": {
+      "id": 204033,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20403,
+      "battleId": [
+        11420303
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337033
+      ],
+      "unlockCondition": 40102004
+    },
+    "204034": {
+      "id": 204034,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20403,
+      "battleId": [
+        11420303
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337034
+      ],
+      "unlockCondition": 40102005
+    },
+    "204035": {
+      "id": 204035,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20403,
+      "battleId": [
+        11420303
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337035
+      ],
+      "unlockCondition": 40102006
+    },
+    "204036": {
+      "id": 204036,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20403,
+      "battleId": [
+        11420303
+      ],
+      "mapId": 100001004002,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337036
+      ],
+      "unlockCondition": 40102007
+    },
+    "204041": {
+      "id": 204041,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20404,
+      "battleId": [
+        11230501
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337041
+      ],
+      "unlockCondition": 40102002
+    },
+    "204042": {
+      "id": 204042,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20404,
+      "battleId": [
+        11230501
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337042
+      ],
+      "unlockCondition": 40102003
+    },
+    "204043": {
+      "id": 204043,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20404,
+      "battleId": [
+        11230501
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337043
+      ],
+      "unlockCondition": 40102004
+    },
+    "204044": {
+      "id": 204044,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20404,
+      "battleId": [
+        11230501
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337044
+      ],
+      "unlockCondition": 40102005
+    },
+    "204045": {
+      "id": 204045,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20404,
+      "battleId": [
+        11230501
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337045
+      ],
+      "unlockCondition": 40102006
+    },
+    "204046": {
+      "id": 204046,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20404,
+      "battleId": [
+        11230501
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337046
+      ],
+      "unlockCondition": 40102007
+    },
+    "204051": {
+      "id": 204051,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20405,
+      "battleId": [
+        11130501
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337051
+      ],
+      "unlockCondition": 40102002
+    },
+    "204052": {
+      "id": 204052,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20405,
+      "battleId": [
+        11130501
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337052
+      ],
+      "unlockCondition": 40102003
+    },
+    "204053": {
+      "id": 204053,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20405,
+      "battleId": [
+        11130501
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337053
+      ],
+      "unlockCondition": 40102004
+    },
+    "204054": {
+      "id": 204054,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20405,
+      "battleId": [
+        11130501
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337054
+      ],
+      "unlockCondition": 40102005
+    },
+    "204055": {
+      "id": 204055,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20405,
+      "battleId": [
+        11130501
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337055
+      ],
+      "unlockCondition": 40102006
+    },
+    "204056": {
+      "id": 204056,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20405,
+      "battleId": [
+        11130501
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337056
+      ],
+      "unlockCondition": 40102007
+    },
+    "204061": {
+      "id": 204061,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20406,
+      "battleId": [
+        112205021
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337061
+      ],
+      "unlockCondition": 40102002
+    },
+    "204062": {
+      "id": 204062,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20406,
+      "battleId": [
+        112205021
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337062
+      ],
+      "unlockCondition": 40102003
+    },
+    "204063": {
+      "id": 204063,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20406,
+      "battleId": [
+        112205021
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337063
+      ],
+      "unlockCondition": 40102004
+    },
+    "204064": {
+      "id": 204064,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20406,
+      "battleId": [
+        112205021
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337064
+      ],
+      "unlockCondition": 40102005
+    },
+    "204065": {
+      "id": 204065,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20406,
+      "battleId": [
+        112205021
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337065
+      ],
+      "unlockCondition": 40102006
+    },
+    "204066": {
+      "id": 204066,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20406,
+      "battleId": [
+        112205021
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337066
+      ],
+      "unlockCondition": 40102007
+    },
+    "204071": {
+      "id": 204071,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20407,
+      "battleId": [
+        1111011402
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337071
+      ],
+      "unlockCondition": 40102002
+    },
+    "204072": {
+      "id": 204072,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20407,
+      "battleId": [
+        1111011402
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337072
+      ],
+      "unlockCondition": 40102003
+    },
+    "204073": {
+      "id": 204073,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20407,
+      "battleId": [
+        1111011402
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337073
+      ],
+      "unlockCondition": 40102004
+    },
+    "204074": {
+      "id": 204074,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20407,
+      "battleId": [
+        1111011402
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337074
+      ],
+      "unlockCondition": 40102005
+    },
+    "204075": {
+      "id": 204075,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20407,
+      "battleId": [
+        1111011402
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337075
+      ],
+      "unlockCondition": 40102006
+    },
+    "204076": {
+      "id": 204076,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20407,
+      "battleId": [
+        1111011402
+      ],
+      "mapId": 100001001004,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337076
+      ],
+      "unlockCondition": 40102007
+    },
+    "204081": {
+      "id": 204081,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20408,
+      "battleId": [
+        114105021
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        337081
+      ],
+      "unlockCondition": 40102002
+    },
+    "204082": {
+      "id": 204082,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20408,
+      "battleId": [
+        114105021
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        337082
+      ],
+      "unlockCondition": 40102003
+    },
+    "204083": {
+      "id": 204083,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20408,
+      "battleId": [
+        114105021
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        337083
+      ],
+      "unlockCondition": 40102004
+    },
+    "204084": {
+      "id": 204084,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20408,
+      "battleId": [
+        114105021
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        337084
+      ],
+      "unlockCondition": 40102005
+    },
+    "204085": {
+      "id": 204085,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20408,
+      "battleId": [
+        114105021
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        337085
+      ],
+      "unlockCondition": 40102006
+    },
+    "204086": {
+      "id": 204086,
+      "dungeonTypeId": 13,
+      "dungeonGroupId": 20408,
+      "battleId": [
+        114105021
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        337086
+      ],
+      "unlockCondition": 40102007
+    },
+    "206011": {
+      "id": 206011,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20601,
+      "battleId": [
+        91133901
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333011
+      ],
+      "unlockCondition": 40102001
+    },
+    "206012": {
+      "id": 206012,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20601,
+      "battleId": [
+        91133901
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333012
+      ],
+      "unlockCondition": 40102002
+    },
+    "206013": {
+      "id": 206013,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20601,
+      "battleId": [
+        91133901
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333013
+      ],
+      "unlockCondition": 40102003
+    },
+    "206014": {
+      "id": 206014,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20601,
+      "battleId": [
+        91133901
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333014
+      ],
+      "unlockCondition": 40102004
+    },
+    "206015": {
+      "id": 206015,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20601,
+      "battleId": [
+        91133901
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333015
+      ],
+      "unlockCondition": 40102005
+    },
+    "206016": {
+      "id": 206016,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20601,
+      "battleId": [
+        91133901
+      ],
+      "mapId": 100001001003,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333016
+      ],
+      "unlockCondition": 40102006
+    },
+    "206021": {
+      "id": 206021,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20602,
+      "battleId": [
+        91223901
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333021
+      ],
+      "unlockCondition": 40102001
+    },
+    "206022": {
+      "id": 206022,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20602,
+      "battleId": [
+        91223901
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333022
+      ],
+      "unlockCondition": 40102002
+    },
+    "206023": {
+      "id": 206023,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20602,
+      "battleId": [
+        91223901
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333023
+      ],
+      "unlockCondition": 40102003
+    },
+    "206024": {
+      "id": 206024,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20602,
+      "battleId": [
+        91223901
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333024
+      ],
+      "unlockCondition": 40102004
+    },
+    "206025": {
+      "id": 206025,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20602,
+      "battleId": [
+        91223901
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333025
+      ],
+      "unlockCondition": 40102005
+    },
+    "206026": {
+      "id": 206026,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20602,
+      "battleId": [
+        91223901
+      ],
+      "mapId": 100001002002,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333026
+      ],
+      "unlockCondition": 40102006
+    },
+    "206031": {
+      "id": 206031,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20603,
+      "battleId": [
+        91263901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333031
+      ],
+      "unlockCondition": 40102001
+    },
+    "206032": {
+      "id": 206032,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20603,
+      "battleId": [
+        91263901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333032
+      ],
+      "unlockCondition": 40102002
+    },
+    "206033": {
+      "id": 206033,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20603,
+      "battleId": [
+        91263901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333033
+      ],
+      "unlockCondition": 40102003
+    },
+    "206034": {
+      "id": 206034,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20603,
+      "battleId": [
+        91263901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333034
+      ],
+      "unlockCondition": 40102004
+    },
+    "206035": {
+      "id": 206035,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20603,
+      "battleId": [
+        91263901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333035
+      ],
+      "unlockCondition": 40102005
+    },
+    "206036": {
+      "id": 206036,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20603,
+      "battleId": [
+        91263901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333036
+      ],
+      "unlockCondition": 40102006
+    },
+    "206041": {
+      "id": 206041,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20604,
+      "battleId": [
+        91253901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333041
+      ],
+      "unlockCondition": 40102001
+    },
+    "206042": {
+      "id": 206042,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20604,
+      "battleId": [
+        91253901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333042
+      ],
+      "unlockCondition": 40102002
+    },
+    "206043": {
+      "id": 206043,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20604,
+      "battleId": [
+        91253901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333043
+      ],
+      "unlockCondition": 40102003
+    },
+    "206044": {
+      "id": 206044,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20604,
+      "battleId": [
+        91253901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333044
+      ],
+      "unlockCondition": 40102004
+    },
+    "206045": {
+      "id": 206045,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20604,
+      "battleId": [
+        91253901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333045
+      ],
+      "unlockCondition": 40102005
+    },
+    "206046": {
+      "id": 206046,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20604,
+      "battleId": [
+        91253901
+      ],
+      "mapId": 100001002005,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333046
+      ],
+      "unlockCondition": 40102006
+    },
+    "206051": {
+      "id": 206051,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20605,
+      "battleId": [
+        91213901
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333051
+      ],
+      "unlockCondition": 40102001
+    },
+    "206052": {
+      "id": 206052,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20605,
+      "battleId": [
+        91213901
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333052
+      ],
+      "unlockCondition": 40102002
+    },
+    "206053": {
+      "id": 206053,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20605,
+      "battleId": [
+        91213901
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333053
+      ],
+      "unlockCondition": 40102003
+    },
+    "206054": {
+      "id": 206054,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20605,
+      "battleId": [
+        91213901
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333054
+      ],
+      "unlockCondition": 40102004
+    },
+    "206055": {
+      "id": 206055,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20605,
+      "battleId": [
+        91213901
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333055
+      ],
+      "unlockCondition": 40102005
+    },
+    "206056": {
+      "id": 206056,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20605,
+      "battleId": [
+        91213901
+      ],
+      "mapId": 100001002003,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333056
+      ],
+      "unlockCondition": 40102006
+    },
+    "206061": {
+      "id": 206061,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20606,
+      "battleId": [
+        91213902
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333061
+      ],
+      "unlockCondition": 40102001
+    },
+    "206062": {
+      "id": 206062,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20606,
+      "battleId": [
+        91213902
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333062
+      ],
+      "unlockCondition": 40102002
+    },
+    "206063": {
+      "id": 206063,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20606,
+      "battleId": [
+        91213902
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333063
+      ],
+      "unlockCondition": 40102003
+    },
+    "206064": {
+      "id": 206064,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20606,
+      "battleId": [
+        91213902
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333064
+      ],
+      "unlockCondition": 40102004
+    },
+    "206065": {
+      "id": 206065,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20606,
+      "battleId": [
+        91213902
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333065
+      ],
+      "unlockCondition": 40102005
+    },
+    "206066": {
+      "id": 206066,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20606,
+      "battleId": [
+        91213902
+      ],
+      "mapId": 100001004001,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333066
+      ],
+      "unlockCondition": 40102006
+    },
+    "206071": {
+      "id": 206071,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20607,
+      "battleId": [
+        91413901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 10,
+      "rewardDrop": [
+        333071
+      ],
+      "unlockCondition": 40102001
+    },
+    "206072": {
+      "id": 206072,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20607,
+      "battleId": [
+        91413901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        333072
+      ],
+      "unlockCondition": 40102002
+    },
+    "206073": {
+      "id": 206073,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20607,
+      "battleId": [
+        91413901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 39,
+      "rewardDrop": [
+        333073
+      ],
+      "unlockCondition": 40102003
+    },
+    "206074": {
+      "id": 206074,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20607,
+      "battleId": [
+        91413901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 45,
+      "rewardDrop": [
+        333074
+      ],
+      "unlockCondition": 40102004
+    },
+    "206075": {
+      "id": 206075,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20607,
+      "battleId": [
+        91413901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 57,
+      "rewardDrop": [
+        333075
+      ],
+      "unlockCondition": 40102005
+    },
+    "206076": {
+      "id": 206076,
+      "dungeonTypeId": 14,
+      "dungeonGroupId": 20607,
+      "battleId": [
+        91413901
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 3000,
+      "monsterLevel": 66,
+      "rewardDrop": [
+        333076
+      ],
+      "unlockCondition": 40102006
+    },
+    "202011": {
+      "id": 202011,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20201,
+      "battleId": [
+        202001001
+      ],
+      "mapId": 202001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        334011
+      ],
+      "unlockCondition": 40102002
+    },
+    "202012": {
+      "id": 202012,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20201,
+      "battleId": [
+        202001002
+      ],
+      "mapId": 202001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 42,
+      "rewardDrop": [
+        334012
+      ],
+      "unlockCondition": 40102003
+    },
+    "202013": {
+      "id": 202013,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20201,
+      "battleId": [
+        202001003
+      ],
+      "mapId": 202001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 49,
+      "rewardDrop": [
+        334013
+      ],
+      "unlockCondition": 40102004
+    },
+    "202014": {
+      "id": 202014,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20201,
+      "battleId": [
+        202001003
+      ],
+      "mapId": 202001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 62,
+      "rewardDrop": [
+        334014
+      ],
+      "unlockCondition": 40102005
+    },
+    "202015": {
+      "id": 202015,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20201,
+      "battleId": [
+        202001003
+      ],
+      "mapId": 202001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 70,
+      "rewardDrop": [
+        334015
+      ],
+      "unlockCondition": 40102006
+    },
+    "202016": {
+      "id": 202016,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20201,
+      "battleId": [
+        202001003
+      ],
+      "mapId": 202001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        334016
+      ],
+      "unlockCondition": 40102007
+    },
+    "202021": {
+      "id": 202021,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20202,
+      "battleId": [
+        202002000
+      ],
+      "mapId": 260001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 32,
+      "rewardDrop": [
+        334021
+      ],
+      "unlockCondition": 40102002
+    },
+    "202022": {
+      "id": 202022,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20202,
+      "battleId": [
+        202002000
+      ],
+      "mapId": 260001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 42,
+      "rewardDrop": [
+        334022
+      ],
+      "unlockCondition": 40102003
+    },
+    "202023": {
+      "id": 202023,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20202,
+      "battleId": [
+        202002000
+      ],
+      "mapId": 260001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 49,
+      "rewardDrop": [
+        334023
+      ],
+      "unlockCondition": 40102004
+    },
+    "202024": {
+      "id": 202024,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20202,
+      "battleId": [
+        202002000
+      ],
+      "mapId": 260001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 62,
+      "rewardDrop": [
+        334024
+      ],
+      "unlockCondition": 40102005
+    },
+    "202025": {
+      "id": 202025,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20202,
+      "battleId": [
+        202002000
+      ],
+      "mapId": 260001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 70,
+      "rewardDrop": [
+        334025
+      ],
+      "unlockCondition": 40102006
+    },
+    "202026": {
+      "id": 202026,
+      "dungeonTypeId": 15,
+      "dungeonGroupId": 20202,
+      "battleId": [
+        202002000
+      ],
+      "mapId": 260001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        334026
+      ],
+      "unlockCondition": 40102007
+    },
+    "202031": {
+      "id": 202031,
+      "dungeonTypeId": 19,
+      "dungeonGroupId": 20203,
+      "battleId": [
+        202002002
+      ],
+      "mapId": 203001001001,
+      "dungeonTime": 1800,
+      "monsterLevel": 60,
+      "rewardDrop": [
+        6000401
+      ]
+    },
+    "207004": {
+      "id": 207004,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
+      "battleId": [
+        240111351
+      ],
+      "mapId": 240001001001,
+      "dungeonTime": 900,
+      "monsterLevel": 30,
+      "rewardDrop": [
+        606001
+      ]
+    },
+    "207005": {
+      "id": 207005,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
+      "battleId": [
+        241122351
+      ],
+      "mapId": 241001001001,
+      "dungeonTime": 900,
+      "monsterLevel": 40,
+      "rewardDrop": [
+        606002
+      ]
+    },
+    "207006": {
+      "id": 207006,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
+      "battleId": [
+        242126351
+      ],
+      "mapId": 242001001001,
+      "dungeonTime": 900,
+      "monsterLevel": 50,
+      "rewardDrop": [
+        606003
+      ]
+    },
+    "207007": {
+      "id": 207007,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
+      "battleId": [
+        243114351
+      ],
+      "mapId": 243001001001,
+      "dungeonTime": 900,
+      "monsterLevel": 60,
+      "rewardDrop": [
+        606004
+      ]
+    },
+    "207008": {
+      "id": 207008,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
+      "battleId": [
+        244142351
+      ],
+      "mapId": 244001001001,
+      "dungeonTime": 900,
+      "monsterLevel": 70,
+      "rewardDrop": [
+        606005
+      ]
+    },
+    "207009": {
+      "id": 207009,
+      "dungeonTypeId": 9,
+      "dungeonGroupId": 20700,
+      "battleId": [
+        245142351
+      ],
+      "mapId": 245001001001,
+      "dungeonTime": 900,
+      "monsterLevel": 80,
+      "rewardDrop": [
+        606006
+      ]
+    },
+    "11260201": {
+      "id": 11260201,
+      "dungeonTypeId": 5,
+      "dungeonGroupId": 20500,
+      "battleId": [
+        11260201
+      ],
+      "mapId": 100001002006,
+      "dungeonTime": 90,
+      "monsterLevel": 35
+    },
+    "301001": {
+      "id": 301001,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001001,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111001101
+    },
+    "301502": {
+      "id": 301502,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001502,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111002101
+    },
+    "301004": {
+      "id": 301004,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001004,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111003101
+    },
+    "301501": {
+      "id": 301501,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001501,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111004101
+    },
+    "301003": {
+      "id": 301003,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001003,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111005101
+    },
+    "301505": {
+      "id": 301505,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001505,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111006101
+    },
+    "301006": {
+      "id": 301006,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001006,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111007101
+    },
+    "301007": {
+      "id": 301007,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001007,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111008101
+    },
+    "301503": {
+      "id": 301503,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001503,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111009101
+    },
+    "301005": {
+      "id": 301005,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001005,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111010101
+    },
+    "301504": {
+      "id": 301504,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001504,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111011101
+    },
+    "301002": {
+      "id": 301002,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001001,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111012101
+    },
+    "301009": {
+      "id": 301009,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001009,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111013101
+    },
+    "301016": {
+      "id": 301016,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001016,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111014101
+    },
+    "301008": {
+      "id": 301008,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1001008,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111015101
+    },
+    "301508": {
+      "id": 301508,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1508101,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111016101
+    },
+    "301507": {
+      "id": 301507,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1507101,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111017101
+    },
+    "301011": {
+      "id": 301011,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1011101,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111018101
+    },
+    "301013": {
+      "id": 301013,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1013101,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111019101
+    },
+    "301014": {
+      "id": 301014,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1014101,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111020101
+    },
+    "301010": {
+      "id": 301010,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1010101,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111021101
+    },
+    "301509": {
+      "id": 301509,
+      "dungeonTypeId": 16,
+      "dungeonGroupId": 30001,
+      "battleId": [
+        25001011,
+        25001012
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 150980,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301001,
+      "unlockCondition": 111509101
+    },
+    "310001": {
+      "id": 310001,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401501
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001501,
+      "monsterLevel": 70
+    },
+    "310002": {
+      "id": 310002,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401009
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001007,
+      "monsterLevel": 70
+    },
+    "310003": {
+      "id": 310003,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401008
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001008,
+      "monsterLevel": 70
+    },
+    "310004": {
+      "id": 310004,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401003
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001003,
+      "monsterLevel": 70
+    },
+    "310005": {
+      "id": 310005,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401504
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001504,
+      "monsterLevel": 70
+    },
+    "310006": {
+      "id": 310006,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401006
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001006,
+      "monsterLevel": 70
+    },
+    "310007": {
+      "id": 310007,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401016
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001016,
+      "monsterLevel": 70
+    },
+    "310008": {
+      "id": 310008,
+      "dungeonTypeId": 17,
+      "dungeonGroupId": 20801,
+      "battleId": [
+        250401011
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 2001011,
+      "monsterLevel": 70
+    },
+    "320000": {
+      "id": 320000,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000003,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320001": {
+      "id": 320001,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000001,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320002": {
+      "id": 320002,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000001,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320003": {
+      "id": 320003,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000002,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320005": {
+      "id": 320005,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000004,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320006": {
+      "id": 320006,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000005,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320007": {
+      "id": 320007,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000006,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
+    },
+    "320008": {
+      "id": 320008,
+      "dungeonTypeId": 18,
+      "dungeonGroupId": 30002,
+      "battleId": [
+        25001013,
+        25001014
+      ],
+      "mapId": 203001001001,
+      "tmpTeamId": 1000007,
+      "monsterLevel": 35,
+      "firstPassRewardDrop": 301002,
+      "unlockCondition": 415004101
     }
   }
 }

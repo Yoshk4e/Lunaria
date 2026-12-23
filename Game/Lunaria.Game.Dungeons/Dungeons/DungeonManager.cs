@@ -1,4 +1,5 @@
 using Lunaria.Common.Tracking;
+using Lunaria.Common;
 using System.Globalization;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Resources.Tables;
@@ -12,7 +13,7 @@ public sealed record DungeonTypeState(uint TypeId, uint UsedDay, uint UsedWeek, 
 
 public sealed record HordeState(uint HordeId, uint KillCount, uint StarAward);
 
-public sealed partial class DungeonManager(GameData assets) : TrackedObject
+public sealed partial class DungeonManager(GameData assets, GuidManager ids) : TrackedObject
 {
     private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Dungeons");
 
@@ -26,9 +27,9 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
     [Tracked]
     private partial TrackedDictionary<uint, DungeonTypeState> _types { get; }
 
-    private (ulong DungeonId, uint BattleId)? __tracked_current = default!;
+    private DungeonRun? __tracked_current;
     [Tracked]
-    private partial (ulong DungeonId, uint BattleId)? _current { get; set; }
+    private partial DungeonRun? _current { get; set; }
 
     public IReadOnlyDictionary<ulong, uint> Finishes => _finishes;
 
@@ -36,13 +37,19 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
     public IReadOnlyDictionary<uint, HordeState> Hordes => _hordes;
 
-    public (ulong DungeonId, uint BattleId)? Current => _current;
+    public DungeonRun? Current => _current;
+
+    [Untracked]
+    public Func<uint, bool> IsConditionMet { get; set; } = id => id == 0;
+    [Untracked] public Func<uint, uint> ExtraWeeklyAttempts { get; set; } = _ => 0;
 
     public void Load(
         IEnumerable<(ulong DungeonId, uint Count)> finishes,
         IEnumerable<(uint TypeId, uint UsedDay, uint UsedWeek, long AnchorUnix)> types,
         IEnumerable<(uint HordeId, uint KillCount, uint StarAward)> hordes,
-        (ulong DungeonId, uint BattleId)? current,
+        DungeonRun? current,
+        IEnumerable<DungeonRewardSelection> selections,
+        IEnumerable<uint> unlockedGroups,
         DateTimeOffset now
     )
     {
@@ -50,6 +57,13 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
         _types.Clear();
         _hordes.Clear();
         _current = null;
+        _selections.Clear();
+        _unlockedGroups.Clear();
+        _pending.Clear();
+        _lastRun = null;
+        _lastVictory = false;
+        _groupsQueried = false;
+        _reportedGroups.Clear();
 
         foreach (var (dungeonId, count) in finishes)
         {
@@ -59,29 +73,47 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
         foreach (var (typeId, usedDay, usedWeek, anchorUnix) in types)
         {
-            if (assets.Dungeons.Type(typeId) is null)
+            if (assets.Dungeons.TypeInstance(typeId) is null)
                 continue;
 
             _types[typeId] = new DungeonTypeState(typeId, usedDay, usedWeek, DateTimeOffset.FromUnixTimeSeconds(anchorUnix));
             RollOver(_types[typeId], now);
         }
 
-        // Saves may hold horde states of non-horde dungeons written before HordeOf existed.
         foreach (var (hordeId, killCount, starAward) in hordes)
         {
             if (HordeOf(hordeId) is not null)
                 _hordes[hordeId] = new HordeState(hordeId, killCount, starAward);
         }
 
-        if (current is {} run && assets.Dungeons.Dungeon(run.DungeonId) is not null)
+        if (current is { } run)
+        {
+            if (assets.Dungeons.Dungeon(run.DungeonId) is null || run.PlayId == 0
+                || CheckSelection(run.DungeonId, run.SelectDropId, run.ContinuousTimes, now, checkAttempts: false) != 0
+                || !assets.Dungeons.Dungeon(run.DungeonId)!.BattleId.Contains(run.BattleId)
+                || run.LastCompletedBattle != 0 && !assets.Dungeons.Dungeon(run.DungeonId)!.BattleId.Contains(run.LastCompletedBattle))
+                throw new InvalidDataException("Invalid saved dungeon run.");
             _current = run;
+            ids.Adopt(run.PlayId);
+        }
+        foreach (var selection in selections)
+        {
+            if (CheckSelection(selection.DungeonId, selection.SelectDropId, selection.ContinuousTimes, now, checkAttempts: false) != 0)
+                throw new InvalidDataException($"Invalid saved dungeon reward selection {selection.DungeonId}.");
+            _selections[selection.DungeonId] = selection;
+        }
+        foreach (var group in unlockedGroups)
+        {
+            if (assets.Dungeons.Group(group) is null) throw new InvalidDataException($"Unknown saved dungeon group {group}.");
+            _unlockedGroups.Add(group);
+        }
 
         AcceptLoadedState();
     }
 
     public (uint CountDay, uint CountWeek) RemainingAttempts(uint typeId, DateTimeOffset now)
     {
-        var type = assets.Dungeons.Type(typeId);
+        var type = assets.Dungeons.TypeInstance(typeId);
 
         if (type is null)
             return (0, 0);
@@ -89,15 +121,21 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
         var state = StateOf(typeId, now);
 
         return type.LimitType switch {
-            DungeonAssets.LimitDay => (Math.Max(val1: 0, type.LimitParam - state.UsedDay), 0u),
-            DungeonAssets.LimitWeek => (0u, Math.Max(val1: 0, type.LimitParam - state.UsedWeek)),
+            DungeonLimit.Day => (state.UsedDay >= type.LimitParam ? 0 : type.LimitParam - state.UsedDay, 0u),
+            DungeonLimit.Week => (0u, RemainingWeeklyAttempts(type, state.UsedWeek)),
             _ => (0, 0)
         };
     }
 
+    private uint RemainingWeeklyAttempts(PDungeonsTypeTable type, uint used)
+    {
+        var limit = type.LimitParam + ExtraWeeklyAttempts(type.Id);
+        return used >= limit ? 0 : limit - used;
+    }
+
     /// <summary>
     /// Attempts used in the current day and week. The client shows LimitParam - count_day (and count_week) as the chances
-    /// left, so CSDungeonsTypeData carries these, not the remaining attempts.
+    /// left, so CSDungeonsTypeInstanceData carries these, not the remaining attempts.
     /// </summary>
     public (uint UsedDay, uint UsedWeek) UsedAttempts(uint typeId, DateTimeOffset now)
     {
@@ -107,7 +145,7 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
     public int CheckEnter(ulong dungeonId, DateTimeOffset now)
     {
-        if (assets.Dungeons.Dungeon(dungeonId) is not {} dungeon)
+        if (assets.Dungeons.Dungeon(dungeonId) is not { } dungeon)
         {
             Log.Flag("dungeon enter refused, id {DungeonId} has no table row", dungeonId);
             return (int)EnmTextCode.EnmTextDungeonsFail;
@@ -115,85 +153,93 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
         if (_current is not null)
         {
-            Log.Flag("dungeon enter refused, dungeon {DungeonId} is already in progress", _current.Value.DungeonId);
+            Log.Flag("dungeon enter refused, dungeon {DungeonId} is already in progress", _current.DungeonId);
             return (int)EnmTextCode.EnmTextDungeonsIn;
         }
 
-        if (assets.Dungeons.Type(dungeon.DungeonType) is { LimitType: not DungeonAssets.LimitNone } type)
-        {
-            var (day, week) = RemainingAttempts(dungeon.DungeonType, now);
+        var instance = assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!;
+        ExpireRewards(now);
+        if (_pending.Values.Any(reward => assets.Dungeons.Dungeon(reward.DungeonId)!.DungeonGroupId == dungeon.DungeonGroupId))
+            return (int)EnmTextCode.EnmTextDungeonsGroupRewardPending;
+        if (!IsConditionMet(dungeon.UnlockCondition) || !IsConditionMet(instance.UnlockCondition)
+            || !IsConditionMet(assets.Dungeons.Group(dungeon.DungeonGroupId)!.UnlockCondition))
+            return (int)EnmTextCode.EnmTextDungeonsGroupCannotUnlock;
+        if (instance.Type is DungeonKind.WorldBoss or DungeonKind.WorldRepeatable or DungeonKind.WorldSpecialTime
+            && GroupState(dungeon.DungeonGroupId) != EnmDungeonsGroupState.EdgsUnlock)
+            return (int)EnmTextCode.EnmTextDungeonsGroupCannotUnlock;
 
-            if (type.LimitType == DungeonAssets.LimitDay && day == 0)
+        if (instance is { LimitType: not DungeonLimit.None } type)
+        {
+            var (day, week) = RemainingAttempts(dungeon.DungeonTypeId, now);
+
+            if (type.LimitType == DungeonLimit.Day && day == 0)
                 return (int)EnmTextCode.EnmTextDungeonsCountMax;
 
-            if (type.LimitType == DungeonAssets.LimitWeek && week == 0)
+            if (type.LimitType == DungeonLimit.Week && week == 0)
                 return (int)EnmTextCode.EnmTextDungeonsCountMax;
         }
 
         return 0;
     }
 
-    public void Enter(ulong dungeonId, DateTimeOffset now)
+    public void Enter(ulong dungeonId, uint selectDropId, uint times)
     {
         var dungeon = assets.Dungeons.Dungeon(dungeonId)!;
-        _current = (dungeonId, dungeon.BattleId.FirstOrDefault());
-        Log.State("dungeon {DungeonId} entered, battle {BattleId}", dungeonId, _current.Value.BattleId);
+        var instance = assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!;
+        var cost = instance.RewardMethod == DungeonRewardMethod.Direct ? checked(instance.VitalityCost * times) : 0;
+        _current = new DungeonRun(dungeonId, checked((uint)dungeon.BattleId.FirstOrDefault()), ids.Next(), selectDropId, times, cost);
+        _selections[dungeonId] = new(dungeonId, selectDropId, times);
+        Log.State("dungeon {DungeonId} entered, battle {BattleId}, play {PlayId}, runs {Times}", dungeonId, _current.BattleId, _current.PlayId, times);
 
     }
 
     /// <summary>
-    /// The CBT1 client exchanges the last finished battle of the run (0 before the first one) and derives its
+    /// The client exchanges the last finished battle of the run (0 before the first one) and derives its
     /// progress as that battle's position plus one, so sending the running battle reads as a finished run.
     /// </summary>
     public uint CompletedBattle()
     {
-        if (_current is not {} current || assets.Dungeons.Dungeon(current.DungeonId) is not {} dungeon)
-            return 0;
-
-        var index = dungeon.BattleId.IndexOf(current.BattleId);
-        return index > 0 ? dungeon.BattleId[index - 1] : 0;
+        return _current?.LastCompletedBattle ?? 0;
     }
 
     /// <summary>The battle that follows <paramref name="completed"/> in the run, or the first one.</summary>
     private uint NextBattle(ulong dungeonId, uint completed)
     {
-        var battles = assets.Dungeons.Dungeon(dungeonId)?.BattleId ?? [];
+        var battles = assets.Dungeons.Dungeon(dungeonId)!.BattleId;
         var index = completed == 0 ? -1 : battles.IndexOf(completed);
-        return index + 1 < battles.Count ? battles[index + 1] : battles.LastOrDefault();
+        return checked((uint)(index + 1 < battles.Count ? battles[index + 1] : battles.LastOrDefault()));
     }
 
-    public bool IsCurrent(ulong dungeonId) => _current is {} current && current.DungeonId == dungeonId;
+    public bool IsCurrent(ulong dungeonId) => _current is { } current && current.DungeonId == dungeonId;
 
-    /// <summary>Resuming is free. A true result means a new run that the caller must charge for.</summary>
-    public (int Result, bool Opened) AdoptCurrent(ulong dungeonId, uint battleId, DateTimeOffset now)
+    public int AdoptCurrent(ulong dungeonId, uint battleId)
     {
-        if (assets.Dungeons.Dungeon(dungeonId) is null)
-            return ((int)EnmTextCode.EnmTextDungeonsFail, false);
-
-        if (_current is {} current)
-        {
-            if (current.DungeonId != dungeonId)
-                return ((int)EnmTextCode.EnmTextDungeonsIn, false);
-
-            // The client reports its last finished battle; the run moves on to the next one.
-            _current = (dungeonId, NextBattle(dungeonId, battleId));
-            return (0, false);
-        }
-
-        var code = CheckEnter(dungeonId, now);
-
-        if (code != 0)
-            return (code, false);
-
-        _current = (dungeonId, NextBattle(dungeonId, battleId));
-
-        Log.Stage("dungeon {DungeonId} adopted as current with battle {BattleId}", dungeonId, battleId);
-        return (0, true);
+        if (_current is not { } current || current.DungeonId != dungeonId)
+            return (int)EnmTextCode.EnmTextDungeonsNotIn;
+        if (battleId != current.LastCompletedBattle && battleId != current.BattleId)
+            return (int)EnmTextCode.EnmTextWrongParam;
+        return 0;
     }
+
+    public void OnBattleEnded(uint fieldId, bool victory)
+    {
+        if (_current is not { } run) return;
+        var kind = assets.Dungeons.KindOf(run.DungeonId);
+        var battle = kind is DungeonKind.CharacterTutorial or DungeonKind.CharacterTrial
+            ? assets.Dungeons.Dungeon(run.DungeonId)!.BattleId.FirstOrDefault(id => assets.Dungeons.BattleMatches(id, fieldId))
+            : assets.Dungeons.BattleMatches(run.BattleId, fieldId) ? run.BattleId : 0;
+        if (battle == 0 || !victory && kind != DungeonKind.ZombieWave) return;
+        _current = run with { LastCompletedBattle = checked((uint)battle), BattleId = NextBattle(run.DungeonId, checked((uint)battle)) };
+    }
+
+    public DungeonsCurrentData? ToCurrentData() => _current is not { } run ? null : new() {
+        DungeonsId = checked((uint)run.DungeonId), BattleId = run.LastCompletedBattle,
+        PlayId = run.PlayId, ContinuousTimes = run.ContinuousTimes
+    };
 
     public void AbandonCurrent()
     {
-        if (_current is {} current)
+        if (_current is { } current)
             Log.Stage("dungeon {DungeonId} abandoned with battle {BattleId}", current.DungeonId, current.BattleId);
         _current = null;
 
@@ -208,10 +254,10 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
         DateTimeOffset now
     )
     {
-        if (assets.Dungeons.Dungeon(dungeonId) is not {} dungeon)
+        if (assets.Dungeons.Dungeon(dungeonId) is not { } dungeon)
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsFail);
 
-        if (_current is not {} current || current.DungeonId != dungeonId)
+        if (_current is not { } current || current.DungeonId != dungeonId)
         {
             Log.Stage("dungeon {DungeonId} settlement refused, current dungeon {CurrentDungeonId}", dungeonId, _current?.DungeonId);
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsNotIn);
@@ -219,33 +265,45 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
         var settled = !leave;
 
-        if (settled && !CanConsumeAttempt(dungeon, now))
+        if (settled && victory && !CanConsumeAttempt(dungeon, current.ContinuousTimes, now))
         {
             Log.Flag("dungeon {DungeonId} settlement refused, no attempts left", dungeonId);
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsCountMax);
         }
 
+        if (settled && victory && dungeon.BattleId.Count > 0 && current.LastCompletedBattle != dungeon.BattleId[^1])
+            return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsFail);
+
+        _lastRun = current;
+        _lastVictory = settled && victory;
         _current = null;
         var rewards = new List<ItemGrant>();
 
         if (settled)
         {
-            ConsumeAttempt(dungeon.DungeonType, now);
-
             if (victory)
             {
                 var finished = _finishes.GetValueOrDefault(dungeonId);
-                _finishes[dungeonId] = finished + 1;
+                _finishes[dungeonId] = checked(finished + current.ContinuousTimes);
 
                 if (finished == 0)
-                    rewards.AddRange(assets.DropTable.Roll(dungeon.FirstPassRewardDrop, random));
-                rewards.AddRange(assets.DropTable.Roll(dungeon.RewardDrop, random));
+                    rewards.AddRange(assets.DungeonRewards.Roll(dungeon.FirstPassRewardDrop, random));
+                var instance = assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!;
+                if (instance.RewardMethod == DungeonRewardMethod.Interact && current.SelectDropId != 0)
+                    _pending[dungeonId] = new(dungeonId, current.SelectDropId, current.ContinuousTimes,
+                        now.AddSeconds(assets.Policy.Dungeons.PendingRewardLifetimeSeconds));
+                else
+                {
+                    ConsumeAttempt(dungeon.DungeonTypeId, current.ContinuousTimes, now);
+                    for (uint index = 0; index < current.ContinuousTimes; index++)
+                        rewards.AddRange(assets.DungeonRewards.Roll(current.SelectDropId, random));
+                }
             }
         }
 
         HordeState? horde = null;
 
-        if (settled && HordeOf(dungeonId) is {} hordeRow)
+        if (settled && HordeOf(dungeonId) is { } hordeRow)
         {
             var state = _hordes.GetValueOrDefault((uint)dungeonId) ?? new HordeState((uint)dungeonId, KillCount: 0, StarAward: 0);
             var stars = StarsFor(hordeRow, hordeKills);
@@ -255,7 +313,7 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
                 var index = (int)star - 1;
 
                 if (index < hordeRow.FirstDrop.Count)
-                    rewards.AddRange(assets.DropTable.Roll(hordeRow.FirstDrop[index], random));
+                    rewards.AddRange(assets.DungeonRewards.Roll(hordeRow.FirstDrop[index], random));
             }
 
             if (stars > 0 && stars <= state.StarAward)
@@ -263,7 +321,7 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
                 var index = (int)stars - 1;
 
                 if (index < hordeRow.CommonDrop.Count)
-                    rewards.AddRange(assets.DropTable.Roll(hordeRow.CommonDrop[index], random));
+                    rewards.AddRange(assets.DungeonRewards.Roll(hordeRow.CommonDrop[index], random));
             }
 
             state = state with { KillCount = Math.Max(state.KillCount, hordeKills), StarAward = Math.Max(state.StarAward, stars) };
@@ -273,7 +331,7 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
         Log.State("dungeon {DungeonId} finished, victory {Victory}, leave {Leave}, horde kills {Kills}, reward lines {RewardCount}",
             dungeonId, victory, leave, hordeKills, rewards.Count);
-        return new DungeonSettlement(0, settled, settled && victory, rewards, horde);
+        return new DungeonSettlement(0, settled, settled && victory, rewards, horde, current.ContinuousTimes, current.StaminaPaid);
     }
 
     /// <summary>
@@ -281,23 +339,37 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
     /// by ZombieWave dungeons only and fails to load the world when it receives one for another dungeon.
     /// </summary>
     private PHordeTable? HordeOf(ulong dungeonId) =>
-        assets.Dungeons.Dungeon(dungeonId)?.DungeonType == DungeonAssets.ZombieWaveType
-            ? assets.Dungeons.Horde((uint)dungeonId)
-            : null;
+        assets.Dungeons.Horde(dungeonId);
 
     public CSDungeonsData ToFullData(DateTimeOffset now)
     {
+        ExpireRewards(now);
+        _reportedGroups.UnionWith(assets.Dungeons.Groups.Where(group => GroupState(group.Id) != EnmDungeonsGroupState.EdgsDefault)
+            .Select(group => group.Id));
+        _groupsQueried = true;
         var data = new CSDungeonsData {
             CommonData = new CSDungeonsCommonData(),
-            HordeData = new CSHordeData()
+            HordeData = new CSHordeData(),
+            WaitRewardData = new CSDungeonsWaitReward {
+                List = { _pending.Values.Select(reward => new CSOneDungeonsWaitReward {
+                DungeonsId = reward.DungeonId, SelectDropId = reward.SelectDropId,
+                ContinuousTimes = reward.ContinuousTimes, ExpireTs = checked((ulong)reward.ExpiresAt.ToUnixTimeSeconds())
+            }) }
+            },
+            GroupStateData = ToGroups(),
+            SelectRewardData = new CSDungeonsSelectReward {
+                List = { _selections.Values.Select(choice => new CSOneDungeonsSelectReward {
+                    DungeonsId = choice.DungeonId, SelectDropId = choice.SelectDropId, ContinuousTimes = choice.ContinuousTimes
+                }) }
+            }
         };
 
-        foreach (var type in assets.Dungeons.Types)
+        foreach (var type in assets.Dungeons.TypeInstances)
         {
             var (day, week) = UsedAttempts(type.Id, now);
 
-            data.CommonData.TypeData.Add(new CSDungeonsTypeData {
-                Type = type.Id,
+            data.CommonData.TypeInstanceData.Add(new CSDungeonsTypeInstanceData {
+                TypeInstance = type.Id,
                 CountDay = day,
                 CountWeek = week
             });
@@ -327,12 +399,12 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
     {
         var ntf = new SCDungeonsDataNtf();
 
-        foreach (var type in assets.Dungeons.Types)
+        foreach (var type in assets.Dungeons.TypeInstances)
         {
             var (day, week) = UsedAttempts(type.Id, now);
 
-            ntf.Info.Add(new CSDungeonsTypeData {
-                Type = type.Id,
+            ntf.Info.Add(new CSDungeonsTypeInstanceData {
+                TypeInstance = type.Id,
                 CountDay = day,
                 CountWeek = week
             });
@@ -361,24 +433,24 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
         return stars;
     }
 
-    private bool CanConsumeAttempt(PRepeatableDungeonsTable dungeon, DateTimeOffset now)
+    private bool CanConsumeAttempt(PRepeatableDungeonsTable dungeon, uint count, DateTimeOffset now)
     {
-        if (assets.Dungeons.Type(dungeon.DungeonType) is not { LimitType: not DungeonAssets.LimitNone } type)
+        if (assets.Dungeons.TypeInstance(dungeon.DungeonTypeId) is not { LimitType: not DungeonLimit.None } type)
             return true;
 
-        var (day, week) = RemainingAttempts(dungeon.DungeonType, now);
+        var (day, week) = RemainingAttempts(dungeon.DungeonTypeId, now);
 
         return type.LimitType switch {
-            DungeonAssets.LimitDay => day > 0,
-            DungeonAssets.LimitWeek => week > 0,
+            DungeonLimit.Day => day >= count,
+            DungeonLimit.Week => week >= count,
             _ => true
         };
     }
 
-    private void ConsumeAttempt(uint typeId, DateTimeOffset now)
+    private void ConsumeAttempt(uint typeId, uint count, DateTimeOffset now)
     {
         var state = StateOf(typeId, now);
-        _types[typeId] = state with { UsedDay = state.UsedDay + 1, UsedWeek = state.UsedWeek + 1 };
+        _types[typeId] = state with { UsedDay = checked(state.UsedDay + count), UsedWeek = checked(state.UsedWeek + count) };
 
     }
 
@@ -397,7 +469,7 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
     private void RollOver(DungeonTypeState state, DateTimeOffset now)
     {
-        var newDay = now.UtcDateTime.Date > state.Anchor.UtcDateTime.Date;
+        var newDay = GameDay.Start(now) > GameDay.Start(state.Anchor);
         var newWeek = WeekOf(now) > WeekOf(state.Anchor);
 
         if (!newDay && !newWeek)
@@ -413,7 +485,7 @@ public sealed partial class DungeonManager(GameData assets) : TrackedObject
 
     private static int WeekOf(DateTimeOffset moment)
     {
-        var date = moment.UtcDateTime;
+        var date = GameDay.Start(moment).UtcDateTime;
         return ISOWeek.GetYear(date) * 100 + ISOWeek.GetWeekOfYear(date);
     }
 

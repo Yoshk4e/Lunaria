@@ -9,8 +9,10 @@ public sealed class HandleDungeonsFinish
     [GameHandler(EClientServerCmds.CsDungeonsFinish)]
     public async Task<SCDungeonsFinish> OnPacket(NetContext ctx, CSDungeonsFinish req)
     {
+        var run = ctx.Player.Dungeons.Current;
+        var levelBefore = ctx.Player.Progress.TeamLevel;
         var (code, delivery, horde) = ctx.Player.FinishDungeon(
-            req.DungeonsId, req.Victory, req.Leave, req.HordeData?.KillCount ?? 0);
+            req.DungeonsId, req.Victory, req.Leave, req.HordeData?.KillCount ?? 0, req.Replay);
 
         if (code != 0)
             return new SCDungeonsFinish { Result = code };
@@ -18,6 +20,9 @@ public sealed class HandleDungeonsFinish
         // The settlement screen shows this run's kills (s_CSM_WDG_ZombieWaveGameplaySystem); the best one stays saved.
         var reply = new SCDungeonsFinish {
             Result = 0,
+            ContinuousTimes = run!.ContinuousTimes,
+            TeamLvBefore = levelBefore, TeamLvAfter = ctx.Player.Progress.TeamLevel,
+            RemainCount = ctx.Player.Dungeons.RemainingClaims(req.DungeonsId, ctx.Player.UtcNow),
             HordeData = new HordeFinishDataRes { KillCount = req.HordeData?.KillCount ?? 0 }
         };
 

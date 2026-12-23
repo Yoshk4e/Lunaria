@@ -4,81 +4,46 @@ namespace Lunaria.Game.Resources;
 
 public sealed class DungeonAssets
 {
-    public const uint LimitNone = 1;
+    private readonly Dictionary<ulong, PRepeatableDungeonsTable> _dungeons;
+    private readonly Dictionary<ulong, PHordeTable> _hordes;
+    private readonly Dictionary<uint, PDungeonsTypeTable> _types;
+    private readonly Dictionary<uint, PRepeatableDungeonsGroupTable> _groups;
+    private readonly Dictionary<ulong, ulong> _battleFields;
 
-    public const uint LimitWeek = 2;
-
-    public const uint LimitDay = 3;
-
-    public const uint ZombieWaveType = 5;
-
-    private readonly Dictionary<ulong, PRepeatableDungeonsTable> _dungeons = [];
-    private readonly Dictionary<uint, PHordeTable> _hordes = [];
-    private readonly Dictionary<uint, PDungeonsTypeTable> _types = [];
-    private readonly Dictionary<uint, uint> _battleFields = [];
-
-    public DungeonAssets(
-        IReadOnlyDictionary<string, PRepeatableDungeonsTable> dungeons,
-        IReadOnlyDictionary<string, PDungeonsTypeTable> types,
-        IReadOnlyDictionary<string, PHordeTable> hordes,
+    public DungeonAssets(IReadOnlyDictionary<string, PRepeatableDungeonsTable> dungeons,
+        IReadOnlyDictionary<string, PDungeonsTypeTable> types, IReadOnlyDictionary<string, PHordeTable> hordes,
         IReadOnlyDictionary<string, CRepeatableDungeonsBattleTable> battles,
-        DropTableAssets drops
-    )
+        IReadOnlyDictionary<string, PRepeatableDungeonsGroupTable> groups, DungeonRewardAssets rewards)
     {
-        foreach (var row in dungeons.Values)
-        {
-            _dungeons[row.Id] = row;
-        }
-
-        foreach (var row in types.Values)
-        {
-            _types[row.Id] = row;
-        }
-
-        foreach (var row in hordes.Values)
-        {
-            _hordes[row.Id] = row;
-        }
-
-        foreach (var row in battles.Values)
-        {
-            _battleFields[row.Id] = row.BattleFieldId;
-        }
-
-        if (_dungeons.Count == 0)
-            throw new ResourceException("P_RepeatableDungeonsTable.json", "p_repeatabledungeonstable has no rows");
-
-        if (_types.Count == 0)
-            throw new ResourceException("P_DungeonsTypeTable.json", "p_dungeonstypestable has no rows");
-
+        _dungeons = dungeons.Values.ToDictionary(row => row.Id);
+        _types = types.Values.ToDictionary(row => row.Id);
+        _hordes = hordes.Values.ToDictionary(row => row.Id);
+        _groups = groups.Values.ToDictionary(row => row.Id);
+        _battleFields = battles.Values.ToDictionary(row => (ulong)row.Id, row => row.BattleFieldId);
+        if (_dungeons.Count == 0 || _types.Count == 0)
+            throw new ResourceException("P_RepeatableDungeonsTable.json", "Dungeon catalog is empty.");
         foreach (var dungeon in _dungeons.Values)
         {
-            if (!_types.ContainsKey(dungeon.DungeonType))
-                throw new ResourceException(
-                    "P_DungeonsTypeTable.json", $"dungeon {dungeon.Id} references missing type {dungeon.DungeonType}");
-
-            if (dungeon.RewardDrop != 0 && !drops.Exists(dungeon.RewardDrop))
-                continue;
+            if (!_types.ContainsKey(dungeon.DungeonTypeId) || !_groups.ContainsKey(dungeon.DungeonGroupId))
+                throw new ResourceException("P_RepeatableDungeonsTable.json", $"Unknown type instance or group on dungeon {dungeon.Id}.");
+            if (dungeon.BattleId.Any(id => id > uint.MaxValue))
+                throw new ResourceException("P_RepeatableDungeonsTable.json", $"Dungeon {dungeon.Id} cannot fit the current-data battle field.");
+            foreach (var drop in dungeon.RewardDrop.Append(dungeon.FirstPassRewardDrop).Where(id => id != 0))
+                if (!rewards.Exists(drop))
+                    throw new ResourceException("S_DungeonDropTable.json", $"Dungeon {dungeon.Id} references missing payout {drop}.");
         }
     }
 
-    public IReadOnlyList<PRepeatableDungeonsTable> Dungeons =>
-        _dungeons.Values.OrderBy(row => row.Id).ToList();
-
-    public IReadOnlyList<PDungeonsTypeTable> Types =>
-        _types.Values.OrderBy(row => row.Id).ToList();
-
+    public IEnumerable<PRepeatableDungeonsTable> Dungeons => _dungeons.Values.OrderBy(row => row.Id);
+    public IEnumerable<PDungeonsTypeTable> TypeInstances => _types.Values.OrderBy(row => row.Id);
+    public IEnumerable<PRepeatableDungeonsGroupTable> Groups => _groups.Values.OrderBy(row => row.Id);
     public PRepeatableDungeonsTable? Dungeon(ulong id) => _dungeons.GetValueOrDefault(id);
-
+    public PDungeonsTypeTable? TypeInstance(uint id) => _types.GetValueOrDefault(id);
+    public PRepeatableDungeonsGroupTable? Group(uint id) => _groups.GetValueOrDefault(id);
+    public DungeonKind? KindOf(ulong id) => Dungeon(id) is { } row ? TypeInstance(row.DungeonTypeId)?.Type : null;
     public bool IsDungeonMap(ulong mapId) => _dungeons.Values.Any(row => row.MapId == mapId);
-    public PDungeonsTypeTable? Type(uint id) => _types.GetValueOrDefault(id);
-    public PHordeTable? Horde(uint id) => _hordes.GetValueOrDefault(id);
-
-    /// <summary>
-    /// Whether <paramref name="battleFieldId"/> is one of the dungeon's battles, by battle row or by the
-    /// BattleFieldID the client fights on (s_CSM_D_DungeonProcessState_Fighting.DungeonStartBattleReq).
-    /// </summary>
-    public bool FightsOn(ulong dungeonId, uint battleFieldId) =>
-        Dungeon(dungeonId)?.BattleId.Any(battle =>
-            battle == battleFieldId || _battleFields.TryGetValue(battle, out var field) && field == battleFieldId) == true;
+    public PHordeTable? Horde(ulong id) => KindOf(id) == DungeonKind.ZombieWave ? _hordes.GetValueOrDefault(id) : null;
+    public bool FightsOn(ulong dungeonId, uint fieldId) => Dungeon(dungeonId)?.BattleId.Any(battle =>
+        battle == fieldId || _battleFields.GetValueOrDefault(battle) == fieldId) == true;
+    public bool BattleMatches(ulong battle, uint fieldId) => battle == fieldId || _battleFields.GetValueOrDefault(battle) == fieldId;
 }

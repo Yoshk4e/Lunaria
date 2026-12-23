@@ -1,0 +1,206 @@
+{
+  "P_RepeatableDungeonsGroupTable": {
+    "20001": {
+      "id": 20001,
+      "bAutoUnlock": false
+    },
+    "20100": {
+      "id": 20100,
+      "bAutoUnlock": false
+    },
+    "20300": {
+      "id": 20300,
+      "bAutoUnlock": false
+    },
+    "20400": {
+      "id": 20400,
+      "bAutoUnlock": false
+    },
+    "20500": {
+      "id": 20500,
+      "bAutoUnlock": false
+    },
+    "20700": {
+      "id": 20700,
+      "bAutoUnlock": false
+    },
+    "20800": {
+      "id": 20800,
+      "bAutoUnlock": false
+    },
+    "20801": {
+      "id": 20801,
+      "bAutoUnlock": false
+    },
+    "20802": {
+      "id": 20802,
+      "bAutoUnlock": false
+    },
+    "20101": {
+      "id": 20101,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1112463,
+      "bAutoUnlock": true
+    },
+    "20102": {
+      "id": 20102,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1422461,
+      "bAutoUnlock": false
+    },
+    "20103": {
+      "id": 20103,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1412461,
+      "bAutoUnlock": false
+    },
+    "20301": {
+      "id": 20301,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1112461,
+      "bAutoUnlock": false
+    },
+    "20302": {
+      "id": 20302,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1412462,
+      "bAutoUnlock": false
+    },
+    "20303": {
+      "id": 20303,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1252461,
+      "bAutoUnlock": false
+    },
+    "20304": {
+      "id": 20304,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1242461,
+      "bAutoUnlock": false
+    },
+    "20305": {
+      "id": 20305,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1222461,
+      "bAutoUnlock": false
+    },
+    "20306": {
+      "id": 20306,
+      "unlockCondition": 415004101,
+      "teleportPointId": 1122461,
+      "bAutoUnlock": false
+    },
+    "20401": {
+      "id": 20401,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1112462,
+      "bAutoUnlock": false
+    },
+    "20402": {
+      "id": 20402,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1222462,
+      "bAutoUnlock": false
+    },
+    "20403": {
+      "id": 20403,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1422463,
+      "bAutoUnlock": false
+    },
+    "20404": {
+      "id": 20404,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1232461,
+      "bAutoUnlock": false
+    },
+    "20405": {
+      "id": 20405,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1132461,
+      "bAutoUnlock": false
+    },
+    "20406": {
+      "id": 20406,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1412463,
+      "bAutoUnlock": false
+    },
+    "20407": {
+      "id": 20407,
+      "unlockCondition": 415009102,
+      "teleportPointId": 11142403,
+      "bAutoUnlock": false
+    },
+    "20408": {
+      "id": 20408,
+      "unlockCondition": 415009102,
+      "teleportPointId": 1412462,
+      "bAutoUnlock": false
+    },
+    "20601": {
+      "id": 20601,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11132481,
+      "bAutoUnlock": false
+    },
+    "20602": {
+      "id": 20602,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11222463,
+      "bAutoUnlock": false
+    },
+    "20603": {
+      "id": 20603,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11262402,
+      "bAutoUnlock": false
+    },
+    "20604": {
+      "id": 20604,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11252402,
+      "bAutoUnlock": false
+    },
+    "20605": {
+      "id": 20605,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11232402,
+      "bAutoUnlock": false
+    },
+    "20606": {
+      "id": 20606,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11412402,
+      "bAutoUnlock": false
+    },
+    "20607": {
+      "id": 20607,
+      "unlockCondition": 415004101,
+      "teleportPointId": 11262403,
+      "bAutoUnlock": false
+    },
+    "20201": {
+      "id": 20201,
+      "unlockCondition": 30400101,
+      "bAutoUnlock": false
+    },
+    "20202": {
+      "id": 20202,
+      "unlockCondition": 415004101,
+      "bAutoUnlock": false
+    },
+    "20203": {
+      "id": 20203,
+      "bAutoUnlock": false
+    },
+    "30001": {
+      "id": 30001,
+      "bAutoUnlock": false
+    },
+    "30002": {
+      "id": 30002,
+      "bAutoUnlock": false
+    }
+  }
+}
