@@ -17,6 +17,7 @@ public sealed partial class Player
 
     private ActivityContext ActivityContext() => new(Progress.TeamLevel,
         id => Tasks.IsFinished(TaskAssets.QuestMain, id), id => GlobalEvents.FeatureMet(id, CurrentGlobalProgress), UtcNow);
+    private bool ActivityCompleted(uint id) => SignIn.IsComplete(id) || TaskActivities.IsComplete(id);
 
     private void ClearActivitySession()
     {
@@ -29,7 +30,8 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         RefreshSignInAttendance();
-        var list = Activities.Query(ActivityContext(), SignIn.IsComplete);
+        RefreshTaskActivities();
+        var list = Activities.Query(ActivityContext(), ActivityCompleted);
         _lastActivityList = list.Clone();
         return new SCActivityListRes { Result = 0, ActivityList = list };
     }
@@ -49,7 +51,7 @@ public sealed partial class Player
     private void RefreshActivitySnapshot()
     {
         if (_lastActivityList is null) return;
-        var list = Activities.Query(ActivityContext(), SignIn.IsComplete);
+        var list = Activities.Query(ActivityContext(), ActivityCompleted);
         if (!list.Equals(_lastActivityList)) _changes.Add(new SCActivityListNtf { ActivityList = list });
         _lastActivityList = list.Clone();
     }

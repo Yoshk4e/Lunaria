@@ -17,11 +17,18 @@ public sealed class ActivityAssets
     private readonly Dictionary<uint, IReadOnlyList<ActivityPreviewItem>> _previews;
     private readonly Dictionary<uint, IReadOnlyList<ActivityPreviewItem>> _currencies;
 
-    public ActivityAssets(IReadOnlyDictionary<string, PNewActivityTable> rows, ItemAssets items)
+    public ActivityAssets(IReadOnlyDictionary<string, PNewActivityTable> rows, ItemAssets items,
+        IReadOnlyDictionary<uint, DateTimeOffset> taskActivityStarts)
     {
         _rows = rows.Values.ToDictionary(row => row.Id);
         All = _rows.Values.OrderByDescending(row => row.SortId).ThenBy(row => row.Id).ToArray();
         _windows = All.ToDictionary(row => row.Id, row => new ActivityWindow(ParseTime(row.StartTime, row.StartTimeType), ParseTime(row.EndTime, row.EndTimeType)));
+        foreach (var (id, start) in taskActivityStarts)
+        {
+            if (!_rows.TryGetValue(id, out var row) || row.Type != ActivityType.Task || _windows[id].Start is not null || start < DateTimeOffset.UnixEpoch)
+                throw new ResourceException("Task activity start times", $"Invalid override for activity {id}");
+            _windows[id] = _windows[id] with { Start = start };
+        }
         _previews = All.ToDictionary(row => row.Id, row => ParseItems(row.RewardPreview));
         _currencies = All.ToDictionary(row => row.Id, row => ParseItems(row.CurrencyDisplay));
         foreach (var row in All)

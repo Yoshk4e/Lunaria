@@ -9,10 +9,14 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         if (count == 0) return;
+        RefreshTaskActivities();
+        var taskContext = TaskActivityContext();
         var dailyChanged = false;
         foreach (var rule in rules.DistinctBy(rule => UnlockAssets.Key(rule.SubType, rule.Args)))
         {
             GlobalEvents.Record(rule.SubType, rule.Args, count);
+            TaskActivities.Record(rule, count, taskContext);
+            BigMonthCards.Record(rule, count, UtcNow, BigMonthCardFeature);
             dailyChanged |= DailyMissions.Record(rule.SubType, rule.Args, count);
         }
         if (dailyChanged) _changes.Add(new SCDailyMissionNtf { Data = DailyMissions.ToDailyMissionData() });

@@ -1,0 +1,675 @@
+{
+  "P_ActivityTaskTable": {
+    "10101": {
+      "id": 10101,
+      "groupId": 101,
+      "subType": 3,
+      "needCount": 10,
+      "reward": [
+        "21100001=10",
+        "770002=200"
+      ],
+      "jumpSys": 10401
+    },
+    "10102": {
+      "id": 10102,
+      "groupId": 101,
+      "subType": 3,
+      "needCount": 20,
+      "reward": [
+        "21100001=10",
+        "21308001=2"
+      ],
+      "jumpSys": 10401
+    },
+    "10103": {
+      "id": 10103,
+      "groupId": 101,
+      "subType": 3,
+      "needCount": 30,
+      "reward": [
+        "21100001=10",
+        "770002=400"
+      ],
+      "jumpSys": 10401
+    },
+    "10104": {
+      "id": 10104,
+      "groupId": 101,
+      "subType": 3,
+      "needCount": 35,
+      "reward": [
+        "21100001=10",
+        "21308001=3"
+      ],
+      "jumpSys": 10401
+    },
+    "10105": {
+      "id": 10105,
+      "groupId": 101,
+      "subType": 3,
+      "needCount": 40,
+      "reward": [
+        "21100001=10",
+        "770002=600"
+      ],
+      "jumpSys": 10401
+    },
+    "10201": {
+      "id": 10201,
+      "groupId": 102,
+      "title": 1030000254,
+      "desc": 1030000255,
+      "subType": 5,
+      "needCount": 1,
+      "args": [
+        "11001001"
+      ],
+      "reward": [
+        "11041006=1"
+      ],
+      "rewardAbandon": 1
+    },
+    "10202": {
+      "id": 10202,
+      "groupId": 102,
+      "title": 1030000256,
+      "desc": 1030000257,
+      "subType": 5,
+      "needCount": 1,
+      "args": [
+        "11006036"
+      ],
+      "reward": [
+        "11041003=1"
+      ],
+      "rewardAbandon": 1
+    },
+    "10301": {
+      "id": 10301,
+      "groupId": 103,
+      "desc": 1030000262,
+      "subType": 28,
+      "needCount": 1,
+      "reward": [
+        "770002=20",
+        "11201003=6"
+      ]
+    },
+    "10302": {
+      "id": 10302,
+      "groupId": 103,
+      "desc": 1030000262,
+      "subType": 28,
+      "needCount": 2,
+      "reward": [
+        "770002=20",
+        "11201003=8"
+      ]
+    },
+    "10303": {
+      "id": 10303,
+      "groupId": 103,
+      "desc": 1030000262,
+      "subType": 28,
+      "needCount": 3,
+      "reward": [
+        "770002=30",
+        "11201003=10"
+      ]
+    },
+    "10304": {
+      "id": 10304,
+      "groupId": 103,
+      "desc": 1030000262,
+      "subType": 28,
+      "needCount": 5,
+      "reward": [
+        "770002=30",
+        "11201003=12"
+      ]
+    },
+    "10402": {
+      "id": 10402,
+      "groupId": 104,
+      "desc": 1030000280,
+      "subType": 70,
+      "needCount": 1,
+      "args": [
+        "5"
+      ],
+      "reward": [
+        "770002=30",
+        "14300002=30"
+      ],
+      "jumpSys": 13302
+    },
+    "10403": {
+      "id": 10403,
+      "groupId": 104,
+      "desc": 1030000281,
+      "subType": 72,
+      "needCount": 2,
+      "args": [
+        "3"
+      ],
+      "reward": [
+        "770002=30",
+        "14300002=30"
+      ],
+      "jumpSys": 13302
+    },
+    "10404": {
+      "id": 10404,
+      "groupId": 104,
+      "desc": 1030000295,
+      "subType": 30,
+      "needCount": 1,
+      "args": [
+        "10"
+      ],
+      "reward": [
+        "770002=20",
+        "11201003=5"
+      ]
+    },
+    "10405": {
+      "id": 10405,
+      "groupId": 104,
+      "desc": 1030000295,
+      "subType": 30,
+      "needCount": 3,
+      "args": [
+        "30"
+      ],
+      "reward": [
+        "770002=30",
+        "11201003=8"
+      ]
+    },
+    "10406": {
+      "id": 10406,
+      "groupId": 104,
+      "desc": 1030000295,
+      "subType": 30,
+      "needCount": 3,
+      "args": [
+        "50"
+      ],
+      "reward": [
+        "770002=30",
+        "11201003=10"
+      ]
+    },
+    "10407": {
+      "id": 10407,
+      "groupId": 104,
+      "desc": 1030000445,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "20"
+      ],
+      "reward": [
+        "770002=30",
+        "12240001=5"
+      ]
+    },
+    "10408": {
+      "id": 10408,
+      "groupId": 104,
+      "desc": 1030000446,
+      "subType": 107,
+      "needCount": 1,
+      "args": [
+        "19"
+      ],
+      "reward": [
+        "770002=30",
+        "12240001=8"
+      ]
+    },
+    "10409": {
+      "id": 10409,
+      "groupId": 104,
+      "desc": 1030000448,
+      "subType": 94,
+      "needCount": 1,
+      "args": [
+        "101"
+      ],
+      "reward": [
+        "770002=30",
+        "1=50000"
+      ]
+    },
+    "10410": {
+      "id": 10410,
+      "groupId": 104,
+      "desc": 1030000450,
+      "subType": 106,
+      "needCount": 3,
+      "reward": [
+        "770002=30",
+        "1=50000"
+      ]
+    },
+    "10411": {
+      "id": 10411,
+      "groupId": 104,
+      "desc": 1030000447,
+      "subType": 65,
+      "needCount": 4,
+      "reward": [
+        "770002=30",
+        "12240001=10"
+      ]
+    },
+    "10501": {
+      "id": 10501,
+      "groupId": 105,
+      "desc": 1030000278,
+      "subType": 64,
+      "needCount": 1,
+      "reward": [
+        "770002=30",
+        "1=50000"
+      ]
+    },
+    "10502": {
+      "id": 10502,
+      "groupId": 105,
+      "desc": 1030000278,
+      "subType": 64,
+      "needCount": 3,
+      "reward": [
+        "770002=30",
+        "1=50000"
+      ]
+    },
+    "10503": {
+      "id": 10503,
+      "groupId": 105,
+      "desc": 1030000278,
+      "subType": 64,
+      "needCount": 5,
+      "reward": [
+        "770002=40",
+        "1=50000"
+      ]
+    },
+    "10601": {
+      "id": 10601,
+      "groupId": 106,
+      "desc": 1030000402,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310001"
+      ],
+      "reward": [
+        "770002=20",
+        "14300002=3"
+      ],
+      "jumpSys": 10410,
+      "param": [
+        "CharacterID:1501",
+        "GachaJumpID:11106",
+        "PortraitOffset:(0,15)"
+      ]
+    },
+    "10602": {
+      "id": 10602,
+      "groupId": 106,
+      "desc": 1030000404,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310002"
+      ],
+      "reward": [
+        "14300002=3",
+        "1=20000"
+      ],
+      "jumpSys": 10411,
+      "param": [
+        "CharacterID:1007",
+        "GachaJumpID:11106",
+        "PortraitOffset:(0,35)"
+      ]
+    },
+    "10603": {
+      "id": 10603,
+      "groupId": 106,
+      "desc": 1030000451,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310003"
+      ],
+      "reward": [
+        "14300002=3",
+        "1=20000"
+      ],
+      "jumpSys": 10412,
+      "param": [
+        "CharacterID:1008",
+        "GachaJumpID:11106",
+        "PortraitOffset:(0,-50)"
+      ]
+    },
+    "10604": {
+      "id": 10604,
+      "groupId": 106,
+      "desc": 1030000452,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310004"
+      ],
+      "reward": [
+        "14300002=3",
+        "1=20000"
+      ],
+      "jumpSys": 10413,
+      "param": [
+        "CharacterID:1003",
+        "GachaJumpID:11106",
+        "PortraitOffset:(0,60)"
+      ]
+    },
+    "10701": {
+      "id": 10701,
+      "groupId": 107,
+      "title": 1570100301,
+      "desc": 1570100302,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "70126"
+      ],
+      "reward": [
+        "770004=1200",
+        "770002=150",
+        "1=40000",
+        "11201003=5",
+        "12240001=5",
+        "12400001=1",
+        "21800006=1",
+        "21900065=1"
+      ],
+      "rewardAbandon": 1,
+      "jumpSys": 10916,
+      "unlockTaskId": 70100,
+      "unlockTaskDesc": 1030000327
+    },
+    "10801": {
+      "id": 10801,
+      "groupId": 108,
+      "title": 1521125001,
+      "desc": 1521125003,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21125"
+      ],
+      "jumpSys": 10918,
+      "param": [
+        "CharacterID:1009"
+      ],
+      "unlockTaskId": 21125,
+      "unlockTaskDesc": 1030000328
+    },
+    "10802": {
+      "id": 10802,
+      "groupId": 108,
+      "title": 1533101147,
+      "desc": 1533101149,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "31011"
+      ],
+      "jumpSys": 10915,
+      "param": [
+        "CharacterID:1006"
+      ],
+      "unlockTaskId": 31011,
+      "unlockTaskDesc": 1030000328
+    },
+    "10901": {
+      "id": 10901,
+      "groupId": 109,
+      "desc": 1030000403,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310005"
+      ],
+      "reward": [
+        "770002=20",
+        "14300002=3"
+      ],
+      "jumpSys": 10414,
+      "param": [
+        "CharacterID:1504",
+        "GachaJumpID:11107"
+      ]
+    },
+    "10902": {
+      "id": 10902,
+      "groupId": 109,
+      "desc": 1030000455,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310006"
+      ],
+      "reward": [
+        "14300002=3",
+        "1=20000"
+      ],
+      "jumpSys": 10415,
+      "param": [
+        "CharacterID:1006",
+        "GachaJumpID:11107",
+        "PortraitOffset:(0,85)"
+      ]
+    },
+    "10903": {
+      "id": 10903,
+      "groupId": 109,
+      "desc": 1030000405,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310007"
+      ],
+      "reward": [
+        "14300002=3",
+        "1=20000"
+      ],
+      "jumpSys": 10416,
+      "param": [
+        "CharacterID:1016",
+        "GachaJumpID:11107",
+        "PortraitOffset:(0,-50)"
+      ]
+    },
+    "10904": {
+      "id": 10904,
+      "groupId": 109,
+      "desc": 1030000419,
+      "subType": 10,
+      "needCount": 1,
+      "args": [
+        "310008"
+      ],
+      "reward": [
+        "14300002=3",
+        "1=20000"
+      ],
+      "jumpSys": 10417,
+      "param": [
+        "CharacterID:1011",
+        "GachaJumpID:11107",
+        "PortraitOffset:(0,10)"
+      ]
+    },
+    "10905": {
+      "id": 10905,
+      "groupId": 110,
+      "desc": 1890000162,
+      "subType": 144,
+      "needCount": 5,
+      "args": [
+        "1000"
+      ],
+      "reward": [
+        "11051013=1"
+      ],
+      "jumpSys": 20701,
+      "param": [
+        "CharacterID:1013"
+      ]
+    },
+    "11101": {
+      "id": 11101,
+      "groupId": 111,
+      "title": 1521135001,
+      "desc": 1521135007,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21137"
+      ],
+      "jumpSys": 10920,
+      "param": [
+        "CharacterID:1504"
+      ],
+      "unlockTaskId": 21135,
+      "unlockTaskDesc": 1030000328
+    },
+    "11201": {
+      "id": 11201,
+      "groupId": 112,
+      "desc": 1030000602,
+      "subType": 138,
+      "needCount": 1,
+      "reward": [
+        "770002=20",
+        "1=50000"
+      ]
+    },
+    "11202": {
+      "id": 11202,
+      "groupId": 112,
+      "desc": 1030000604,
+      "subType": 145,
+      "needCount": 1,
+      "args": [
+        "100"
+      ],
+      "reward": [
+        "770002=20",
+        "12240001=5"
+      ],
+      "jumpSys": 10104
+    },
+    "11203": {
+      "id": 11203,
+      "groupId": 112,
+      "desc": 1030000604,
+      "subType": 145,
+      "needCount": 3,
+      "args": [
+        "100"
+      ],
+      "reward": [
+        "770002=30",
+        "12240001=8"
+      ],
+      "jumpSys": 10104
+    },
+    "11204": {
+      "id": 11204,
+      "groupId": 112,
+      "desc": 1030000603,
+      "subType": 22,
+      "needCount": 240,
+      "reward": [
+        "770002=20",
+        "11201003=5"
+      ],
+      "jumpSys": 10105
+    },
+    "11205": {
+      "id": 11205,
+      "groupId": 112,
+      "desc": 1030000603,
+      "subType": 22,
+      "needCount": 720,
+      "reward": [
+        "770002=30",
+        "11201003=8"
+      ],
+      "jumpSys": 10105
+    },
+    "11301": {
+      "id": 11301,
+      "groupId": 113,
+      "title": 1030000901,
+      "desc": 1030000903,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11034"
+      ],
+      "reward": [
+        "12400002=1",
+        "770004=11200",
+        "11801001=1",
+        "770002=900",
+        "1=720000",
+        "11201003=90",
+        "12240001=90"
+      ],
+      "rewardAbandon": 1,
+      "jumpSys": 10922
+    },
+    "11701": {
+      "id": 11701,
+      "groupId": 117,
+      "title": 1521120030,
+      "desc": 1521120035,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21122"
+      ],
+      "jumpSys": 10912,
+      "param": [
+        "CharacterID:1502"
+      ],
+      "unlockTaskId": 21120,
+      "unlockTaskDesc": 1030000328
+    },
+    "11702": {
+      "id": 11702,
+      "groupId": 117,
+      "title": 1521001001,
+      "desc": 1540000055,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "21001"
+      ],
+      "jumpSys": 10914,
+      "param": [
+        "CharacterID:1505"
+      ],
+      "unlockTaskId": 21001,
+      "unlockTaskDesc": 1030000328
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "P_ActivityTaskGroupTable": {
+    "101": {
+      "id": 101,
+      "activityId": 1002,
+      "bShowDailyReddot": false
+    },
+    "102": {
+      "id": 102,
+      "activityId": 1003,
+      "bShowDailyReddot": false
+    },
+    "103": {
+      "id": 103,
+      "activityId": 1005,
+      "bShowDailyReddot": false
+    },
+    "104": {
+      "id": 104,
+      "activityId": 1006,
+      "bShowDailyReddot": false
+    },
+    "105": {
+      "id": 105,
+      "activityId": 1007,
+      "bShowDailyReddot": false
+    },
+    "106": {
+      "id": 106,
+      "activityId": 1008,
+      "bShowDailyReddot": false
+    },
+    "107": {
+      "id": 107,
+      "activityId": 1010,
+      "bShowDailyReddot": true
+    },
+    "108": {
+      "id": 108,
+      "activityId": 1011,
+      "bShowDailyReddot": true
+    },
+    "109": {
+      "id": 109,
+      "activityId": 1012,
+      "bShowDailyReddot": false
+    },
+    "110": {
+      "id": 110,
+      "activityId": 1013,
+      "bShowDailyReddot": false
+    },
+    "111": {
+      "id": 111,
+      "activityId": 1015,
+      "bShowDailyReddot": true
+    },
+    "112": {
+      "id": 112,
+      "activityId": 1021,
+      "bShowDailyReddot": false,
+      "resetDuration": 7
+    },
+    "113": {
+      "id": 113,
+      "activityId": 1022,
+      "bShowDailyReddot": false
+    },
+    "117": {
+      "id": 117,
+      "activityId": 1031,
+      "bShowDailyReddot": false
+    }
+  }
+}
