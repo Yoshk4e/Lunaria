@@ -1,0 +1,1532 @@
+{
+  "P_HouseInteriorButlerSkillTable": {
+    "1": {
+      "id": 1,
+      "skillGroup": 1,
+      "skillLevel": 1,
+      "defaultUnlock": true,
+      "skillEffectType": 3,
+      "skillEffectDes": 1925100058
+    },
+    "2": {
+      "id": 2,
+      "skillGroup": 2,
+      "skillLevel": 1,
+      "defaultUnlock": true,
+      "skillEffectType": 9,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "10"
+      ],
+      "skillEffectDes": 1925100091,
+      "skillEffectDesParam": [
+        "24",
+        "10"
+      ],
+      "skillEffectCompareValue": "10"
+    },
+    "3": {
+      "id": 3,
+      "skillGroup": 2,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=5000"
+      ],
+      "conditionDescribe": 1925100101,
+      "conditionDescribeParam": [
+        "1",
+        "5"
+      ],
+      "subType": 70,
+      "needCount": 1,
+      "args": [
+        "5"
+      ],
+      "skillEffectType": 9,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "20"
+      ],
+      "skillEffectDes": 1925100091,
+      "skillEffectDesParam": [
+        "24",
+        "20"
+      ],
+      "skillEffectCompareValue": "20"
+    },
+    "4": {
+      "id": 4,
+      "skillGroup": 2,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=10000"
+      ],
+      "conditionDescribe": 1925100101,
+      "conditionDescribeParam": [
+        "3",
+        "5"
+      ],
+      "subType": 70,
+      "needCount": 3,
+      "args": [
+        "5"
+      ],
+      "skillEffectType": 9,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "30"
+      ],
+      "skillEffectDes": 1925100091,
+      "skillEffectDesParam": [
+        "24",
+        "30"
+      ],
+      "skillEffectCompareValue": "30"
+    },
+    "5": {
+      "id": 5,
+      "skillGroup": 2,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=20000"
+      ],
+      "conditionDescribe": 1925100101,
+      "conditionDescribeParam": [
+        "2",
+        "10"
+      ],
+      "subType": 70,
+      "needCount": 2,
+      "args": [
+        "10"
+      ],
+      "skillEffectType": 9,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "40"
+      ],
+      "skillEffectDes": 1925100091,
+      "skillEffectDesParam": [
+        "24",
+        "40"
+      ],
+      "skillEffectCompareValue": "40"
+    },
+    "6": {
+      "id": 6,
+      "skillGroup": 2,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=30000"
+      ],
+      "conditionDescribe": 1925100101,
+      "conditionDescribeParam": [
+        "3",
+        "10"
+      ],
+      "subType": 70,
+      "needCount": 3,
+      "args": [
+        "10"
+      ],
+      "skillEffectType": 9,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "50"
+      ],
+      "skillEffectDes": 1925100091,
+      "skillEffectDesParam": [
+        "24",
+        "50"
+      ],
+      "skillEffectCompareValue": "50"
+    },
+    "7": {
+      "id": 7,
+      "skillGroup": 3,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100097,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11007"
+      ],
+      "skillEffectType": 2,
+      "skillEffectParam": [
+        "19",
+        "1"
+      ],
+      "skillEffectDes": 1925100064,
+      "skillEffectDesParam": [
+        "1",
+        "1"
+      ],
+      "skillEffectCompareValue": "1"
+    },
+    "8": {
+      "id": 8,
+      "skillGroup": 4,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100097,
+      "subType": 4,
+      "needCount": 1,
+      "args": [
+        "11007"
+      ],
+      "skillEffectType": 4,
+      "skillEffectParam": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "2"
+      ],
+      "skillEffectDes": 1925100067,
+      "skillEffectDesParam": [
+        "2"
+      ],
+      "skillEffectCompareValue": "2"
+    },
+    "9": {
+      "id": 9,
+      "skillGroup": 4,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=5000"
+      ],
+      "skillEffectType": 4,
+      "skillEffectParam": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "3"
+      ],
+      "skillEffectDes": 1925100067,
+      "skillEffectDesParam": [
+        "3"
+      ],
+      "skillEffectCompareValue": "3"
+    },
+    "10": {
+      "id": 10,
+      "skillGroup": 4,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=10000"
+      ],
+      "skillEffectType": 4,
+      "skillEffectParam": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "4"
+      ],
+      "skillEffectDes": 1925100067,
+      "skillEffectDesParam": [
+        "4"
+      ],
+      "skillEffectCompareValue": "4"
+    },
+    "11": {
+      "id": 11,
+      "skillGroup": 4,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=20000"
+      ],
+      "skillEffectType": 4,
+      "skillEffectParam": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "5"
+      ],
+      "skillEffectDes": 1925100067,
+      "skillEffectDesParam": [
+        "5"
+      ],
+      "skillEffectCompareValue": "5"
+    },
+    "12": {
+      "id": 12,
+      "skillGroup": 4,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=30000"
+      ],
+      "skillEffectType": 4,
+      "skillEffectParam": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "6"
+      ],
+      "skillEffectDes": 1925100067,
+      "skillEffectDesParam": [
+        "6"
+      ],
+      "skillEffectCompareValue": "6"
+    },
+    "13": {
+      "id": 13,
+      "skillGroup": 5,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "100000"
+      ],
+      "subType": 140,
+      "needCount": 100000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "12"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "600",
+        "72"
+      ],
+      "skillEffectCompareValue": "600"
+    },
+    "14": {
+      "id": 14,
+      "skillGroup": 5,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "200000"
+      ],
+      "subType": 140,
+      "needCount": 200000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "14"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "700",
+        "72"
+      ],
+      "skillEffectCompareValue": "700"
+    },
+    "15": {
+      "id": 15,
+      "skillGroup": 5,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "350000"
+      ],
+      "subType": 140,
+      "needCount": 350000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "16"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "800",
+        "72"
+      ],
+      "skillEffectCompareValue": "800"
+    },
+    "16": {
+      "id": 16,
+      "skillGroup": 5,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "500000"
+      ],
+      "subType": 140,
+      "needCount": 500000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "18"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "900",
+        "72"
+      ],
+      "skillEffectCompareValue": "900"
+    },
+    "17": {
+      "id": 17,
+      "skillGroup": 5,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "750000"
+      ],
+      "subType": 140,
+      "needCount": 750000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "20"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "1000",
+        "72"
+      ],
+      "skillEffectCompareValue": "1000"
+    },
+    "18": {
+      "id": 18,
+      "skillGroup": 5,
+      "skillLevel": 6,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "1000000"
+      ],
+      "subType": 140,
+      "needCount": 1000000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "24"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "1200",
+        "72"
+      ],
+      "skillEffectCompareValue": "1200"
+    },
+    "19": {
+      "id": 19,
+      "skillGroup": 5,
+      "skillLevel": 7,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "1250000"
+      ],
+      "subType": 140,
+      "needCount": 1250000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "28"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "1400",
+        "72"
+      ],
+      "skillEffectCompareValue": "1400"
+    },
+    "20": {
+      "id": 20,
+      "skillGroup": 5,
+      "skillLevel": 8,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "1500000"
+      ],
+      "subType": 140,
+      "needCount": 1500000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "32"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "1600",
+        "72"
+      ],
+      "skillEffectCompareValue": "1600"
+    },
+    "21": {
+      "id": 21,
+      "skillGroup": 5,
+      "skillLevel": 9,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "1750000"
+      ],
+      "subType": 140,
+      "needCount": 1750000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "36"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "1800",
+        "72"
+      ],
+      "skillEffectCompareValue": "1800"
+    },
+    "22": {
+      "id": 22,
+      "skillGroup": 5,
+      "skillLevel": 10,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100096,
+      "conditionDescribeParam": [
+        "2000000"
+      ],
+      "subType": 140,
+      "needCount": 2000000,
+      "args": [
+        "17"
+      ],
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "86400",
+        "259200",
+        "6000301",
+        "40"
+      ],
+      "skillEffectDes": 1925100061,
+      "skillEffectDesParam": [
+        "24",
+        "2000",
+        "72"
+      ],
+      "skillEffectCompareValue": "2000"
+    },
+    "23": {
+      "id": 23,
+      "skillGroup": 6,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100102,
+      "conditionDescribeParam": [
+        "3"
+      ],
+      "subType": 139,
+      "needCount": 3,
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "21600",
+        "259200",
+        "6000101",
+        "1"
+      ],
+      "skillEffectDes": 1925100094,
+      "skillEffectDesParam": [
+        "6",
+        "1",
+        "1121100011",
+        "72"
+      ]
+    },
+    "24": {
+      "id": 24,
+      "skillGroup": 6,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=5000"
+      ],
+      "conditionDescribe": 1925100102,
+      "conditionDescribeParam": [
+        "6"
+      ],
+      "subType": 139,
+      "needCount": 6,
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "21600",
+        "259200",
+        "6000102",
+        "1"
+      ],
+      "skillEffectDes": 1925100094,
+      "skillEffectDesParam": [
+        "6",
+        "1",
+        "1121100011",
+        "72"
+      ]
+    },
+    "25": {
+      "id": 25,
+      "skillGroup": 6,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=10000"
+      ],
+      "conditionDescribe": 1925100102,
+      "conditionDescribeParam": [
+        "10"
+      ],
+      "subType": 139,
+      "needCount": 10,
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "21600",
+        "259200",
+        "6000103",
+        "1"
+      ],
+      "skillEffectDes": 1925100094,
+      "skillEffectDesParam": [
+        "6",
+        "1",
+        "1121100011",
+        "72"
+      ]
+    },
+    "26": {
+      "id": 26,
+      "skillGroup": 6,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=20000"
+      ],
+      "conditionDescribe": 1925100102,
+      "conditionDescribeParam": [
+        "15"
+      ],
+      "subType": 139,
+      "needCount": 15,
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "21600",
+        "259200",
+        "6000104",
+        "1"
+      ],
+      "skillEffectDes": 1925100094,
+      "skillEffectDesParam": [
+        "6",
+        "1",
+        "1121100011",
+        "72"
+      ]
+    },
+    "27": {
+      "id": 27,
+      "skillGroup": 6,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=30000"
+      ],
+      "conditionDescribe": 1925100102,
+      "conditionDescribeParam": [
+        "20"
+      ],
+      "subType": 139,
+      "needCount": 20,
+      "skillEffectType": 1,
+      "skillEffectParam": [
+        "21600",
+        "259200",
+        "6000105",
+        "1"
+      ],
+      "skillEffectDes": 1925100094,
+      "skillEffectDesParam": [
+        "6",
+        "1",
+        "1121100011",
+        "72"
+      ]
+    },
+    "28": {
+      "id": 28,
+      "skillGroup": 7,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=3000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "300"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "300"
+      ],
+      "skillEffectCompareValue": "300"
+    },
+    "29": {
+      "id": 29,
+      "skillGroup": 7,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=5000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "600"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "600"
+      ],
+      "skillEffectCompareValue": "600"
+    },
+    "30": {
+      "id": 30,
+      "skillGroup": 7,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=7500"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "900"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "900"
+      ],
+      "skillEffectCompareValue": "900"
+    },
+    "31": {
+      "id": 31,
+      "skillGroup": 7,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=10000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "1200"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "1200"
+      ],
+      "skillEffectCompareValue": "1200"
+    },
+    "32": {
+      "id": 32,
+      "skillGroup": 7,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=15000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "1500"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "1500"
+      ],
+      "skillEffectCompareValue": "1500"
+    },
+    "33": {
+      "id": 33,
+      "skillGroup": 7,
+      "skillLevel": 6,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=20000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "1800"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "1800"
+      ],
+      "skillEffectCompareValue": "1800"
+    },
+    "34": {
+      "id": 34,
+      "skillGroup": 7,
+      "skillLevel": 7,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=25000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "2100"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "2100"
+      ],
+      "skillEffectCompareValue": "2100"
+    },
+    "35": {
+      "id": 35,
+      "skillGroup": 7,
+      "skillLevel": 8,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=30000"
+      ],
+      "skillEffectType": 8,
+      "skillEffectParam": [
+        "1080",
+        "2400"
+      ],
+      "skillEffectDes": 1925100088,
+      "skillEffectDesParam": [
+        "18",
+        "1",
+        "2400"
+      ],
+      "skillEffectCompareValue": "2400"
+    },
+    "36": {
+      "id": 36,
+      "skillGroup": 8,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=3000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "100"
+      ],
+      "subType": 142,
+      "needCount": 100,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "25"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "25"
+      ],
+      "skillEffectCompareValue": "25"
+    },
+    "37": {
+      "id": 37,
+      "skillGroup": 8,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=5000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "250"
+      ],
+      "subType": 142,
+      "needCount": 250,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "50"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "50"
+      ],
+      "skillEffectCompareValue": "50"
+    },
+    "38": {
+      "id": 38,
+      "skillGroup": 8,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=7500"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "400"
+      ],
+      "subType": 142,
+      "needCount": 400,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "75"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "75"
+      ],
+      "skillEffectCompareValue": "75"
+    },
+    "39": {
+      "id": 39,
+      "skillGroup": 8,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=10000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "700"
+      ],
+      "subType": 142,
+      "needCount": 700,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "100"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "100"
+      ],
+      "skillEffectCompareValue": "100"
+    },
+    "40": {
+      "id": 40,
+      "skillGroup": 8,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=15000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "1000"
+      ],
+      "subType": 142,
+      "needCount": 1000,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "125"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "125"
+      ],
+      "skillEffectCompareValue": "125"
+    },
+    "41": {
+      "id": 41,
+      "skillGroup": 8,
+      "skillLevel": 6,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=20000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "1500"
+      ],
+      "subType": 142,
+      "needCount": 1500,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "150"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "150"
+      ],
+      "skillEffectCompareValue": "150"
+    },
+    "42": {
+      "id": 42,
+      "skillGroup": 8,
+      "skillLevel": 7,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=25000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "2000"
+      ],
+      "subType": 142,
+      "needCount": 2000,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "175"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "175"
+      ],
+      "skillEffectCompareValue": "175"
+    },
+    "43": {
+      "id": 43,
+      "skillGroup": 8,
+      "skillLevel": 8,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=30000"
+      ],
+      "conditionDescribe": 1925100098,
+      "conditionDescribeParam": [
+        "2500"
+      ],
+      "subType": 142,
+      "needCount": 2500,
+      "skillEffectType": 6,
+      "skillEffectParam": [
+        "200"
+      ],
+      "skillEffectDes": 1925100082,
+      "skillEffectDesParam": [
+        "200"
+      ],
+      "skillEffectCompareValue": "200"
+    },
+    "44": {
+      "id": 44,
+      "skillGroup": 9,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "conditionDescribe": 1925100103,
+      "conditionDescribeParam": [
+        "2"
+      ],
+      "subType": 158,
+      "needCount": 2,
+      "skillEffectType": 7,
+      "skillEffectParam": [
+        "1"
+      ],
+      "skillEffectDes": 1925100085,
+      "skillEffectDesParam": [
+        "1"
+      ],
+      "skillEffectCompareValue": "1"
+    },
+    "45": {
+      "id": 45,
+      "skillGroup": 9,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=5000"
+      ],
+      "skillEffectType": 7,
+      "skillEffectParam": [
+        "2"
+      ],
+      "skillEffectDes": 1925100085,
+      "skillEffectDesParam": [
+        "2"
+      ],
+      "skillEffectCompareValue": "2"
+    },
+    "46": {
+      "id": 46,
+      "skillGroup": 9,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=10000"
+      ],
+      "skillEffectType": 7,
+      "skillEffectParam": [
+        "3"
+      ],
+      "skillEffectDes": 1925100085,
+      "skillEffectDesParam": [
+        "3"
+      ],
+      "skillEffectCompareValue": "3"
+    },
+    "47": {
+      "id": 47,
+      "skillGroup": 9,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=20000"
+      ],
+      "skillEffectType": 7,
+      "skillEffectParam": [
+        "4"
+      ],
+      "skillEffectDes": 1925100085,
+      "skillEffectDesParam": [
+        "4"
+      ],
+      "skillEffectCompareValue": "4"
+    },
+    "48": {
+      "id": 48,
+      "skillGroup": 9,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "costMoney": [
+        "17=30000"
+      ],
+      "skillEffectType": 7,
+      "skillEffectParam": [
+        "5"
+      ],
+      "skillEffectDes": 1925100085,
+      "skillEffectDesParam": [
+        "5"
+      ],
+      "skillEffectCompareValue": "5"
+    },
+    "49": {
+      "id": 49,
+      "skillGroup": 10,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "cost": [
+        "14020001=1"
+      ],
+      "costMoney": [
+        "17=3000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "3"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "3"
+      ],
+      "skillEffectCompareValue": "3"
+    },
+    "50": {
+      "id": 50,
+      "skillGroup": 10,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "cost": [
+        "14020001=4"
+      ],
+      "costMoney": [
+        "17=5000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "6"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "6"
+      ],
+      "skillEffectCompareValue": "6"
+    },
+    "51": {
+      "id": 51,
+      "skillGroup": 10,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "cost": [
+        "14030001=3"
+      ],
+      "costMoney": [
+        "17=7500"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "9"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "9"
+      ],
+      "skillEffectCompareValue": "9"
+    },
+    "52": {
+      "id": 52,
+      "skillGroup": 10,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "cost": [
+        "14030001=5"
+      ],
+      "costMoney": [
+        "17=10000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "13"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "13"
+      ],
+      "skillEffectCompareValue": "13"
+    },
+    "53": {
+      "id": 53,
+      "skillGroup": 10,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "cost": [
+        "14040001=3"
+      ],
+      "costMoney": [
+        "17=15000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "17"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "17"
+      ],
+      "skillEffectCompareValue": "17"
+    },
+    "54": {
+      "id": 54,
+      "skillGroup": 10,
+      "skillLevel": 6,
+      "defaultUnlock": false,
+      "cost": [
+        "14040001=5"
+      ],
+      "costMoney": [
+        "17=20000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "21"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "21"
+      ],
+      "skillEffectCompareValue": "21"
+    },
+    "55": {
+      "id": 55,
+      "skillGroup": 10,
+      "skillLevel": 7,
+      "defaultUnlock": false,
+      "cost": [
+        "14050001=2"
+      ],
+      "costMoney": [
+        "17=25000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "25"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "25"
+      ],
+      "skillEffectCompareValue": "25"
+    },
+    "56": {
+      "id": 56,
+      "skillGroup": 10,
+      "skillLevel": 8,
+      "defaultUnlock": false,
+      "cost": [
+        "14050001=4"
+      ],
+      "costMoney": [
+        "17=30000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "ATK_Add",
+        "30"
+      ],
+      "skillEffectDes": 1925100079,
+      "skillEffectDesParam": [
+        "30"
+      ],
+      "skillEffectCompareValue": "30"
+    },
+    "57": {
+      "id": 57,
+      "skillGroup": 11,
+      "skillLevel": 1,
+      "defaultUnlock": false,
+      "cost": [
+        "14020003=1"
+      ],
+      "costMoney": [
+        "17=3000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "2"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "2"
+      ],
+      "skillEffectCompareValue": "2"
+    },
+    "58": {
+      "id": 58,
+      "skillGroup": 11,
+      "skillLevel": 2,
+      "defaultUnlock": false,
+      "cost": [
+        "14020003=4"
+      ],
+      "costMoney": [
+        "17=5000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "4"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "4"
+      ],
+      "skillEffectCompareValue": "4"
+    },
+    "59": {
+      "id": 59,
+      "skillGroup": 11,
+      "skillLevel": 3,
+      "defaultUnlock": false,
+      "cost": [
+        "14030003=3"
+      ],
+      "costMoney": [
+        "17=7500"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "6"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "6"
+      ],
+      "skillEffectCompareValue": "6"
+    },
+    "60": {
+      "id": 60,
+      "skillGroup": 11,
+      "skillLevel": 4,
+      "defaultUnlock": false,
+      "cost": [
+        "14030003=5"
+      ],
+      "costMoney": [
+        "17=10000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "8"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "8"
+      ],
+      "skillEffectCompareValue": "8"
+    },
+    "61": {
+      "id": 61,
+      "skillGroup": 11,
+      "skillLevel": 5,
+      "defaultUnlock": false,
+      "cost": [
+        "14040003=3"
+      ],
+      "costMoney": [
+        "17=15000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "11"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "11"
+      ],
+      "skillEffectCompareValue": "11"
+    },
+    "62": {
+      "id": 62,
+      "skillGroup": 11,
+      "skillLevel": 6,
+      "defaultUnlock": false,
+      "cost": [
+        "14040003=5"
+      ],
+      "costMoney": [
+        "17=20000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "14"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "14"
+      ],
+      "skillEffectCompareValue": "14"
+    },
+    "63": {
+      "id": 63,
+      "skillGroup": 11,
+      "skillLevel": 7,
+      "defaultUnlock": false,
+      "cost": [
+        "14050003=2"
+      ],
+      "costMoney": [
+        "17=25000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "17"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "17"
+      ],
+      "skillEffectCompareValue": "17"
+    },
+    "64": {
+      "id": 64,
+      "skillGroup": 11,
+      "skillLevel": 8,
+      "defaultUnlock": false,
+      "cost": [
+        "14050003=4"
+      ],
+      "costMoney": [
+        "17=30000"
+      ],
+      "skillEffectType": 5,
+      "skillEffectParam": [
+        "DEF_Add",
+        "20"
+      ],
+      "skillEffectDes": 1925100070,
+      "skillEffectDesParam": [
+        "20"
+      ],
+      "skillEffectCompareValue": "20"
+    }
+  }
+}

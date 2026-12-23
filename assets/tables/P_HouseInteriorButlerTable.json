@@ -1,0 +1,64 @@
+{
+  "P_HouseInteriorButlerTable": {
+    "1": {
+      "id": 1,
+      "houseId": 100100221,
+      "skillGroupIdList": [
+        1,
+        2,
+        6,
+        9,
+        10
+      ],
+      "skillGroupLevelCapList": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    "2": {
+      "id": 2,
+      "houseId": 100100311,
+      "skillGroupIdList": [
+        1,
+        2,
+        5,
+        8,
+        9,
+        11
+      ],
+      "skillGroupLevelCapList": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "3": {
+      "id": 3,
+      "houseId": 100200621,
+      "skillGroupIdList": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        11
+      ],
+      "skillGroupLevelCapList": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  }
+}

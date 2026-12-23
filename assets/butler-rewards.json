@@ -1,0 +1,10 @@
+{
+  "source": "Inferred configurable balance. Native Daily Operations drops 6000101-6000105 are empty. Launch guides confirm one unknown item per six hours and increasing quality, but do not reveal item identities or weights. These pools use existing study books and Motive materials, with equal weights within each quality tier. They are not recovered retail payouts.",
+  "pools": [
+    { "dropId": 6000101, "entries": [ { "itemId": 11201001, "count": 1, "weight": 1 }, { "itemId": 11401001, "count": 1, "weight": 1 } ] },
+    { "dropId": 6000102, "entries": [ { "itemId": 11201001, "count": 1, "weight": 1 }, { "itemId": 11401001, "count": 1, "weight": 1 }, { "itemId": 11201002, "count": 1, "weight": 1 }, { "itemId": 11401002, "count": 1, "weight": 1 } ] },
+    { "dropId": 6000103, "entries": [ { "itemId": 11201002, "count": 1, "weight": 1 }, { "itemId": 11401002, "count": 1, "weight": 1 } ] },
+    { "dropId": 6000104, "entries": [ { "itemId": 11201002, "count": 1, "weight": 1 }, { "itemId": 11401002, "count": 1, "weight": 1 }, { "itemId": 11201003, "count": 1, "weight": 1 }, { "itemId": 11401003, "count": 1, "weight": 1 } ] },
+    { "dropId": 6000105, "entries": [ { "itemId": 11201003, "count": 1, "weight": 1 }, { "itemId": 11401003, "count": 1, "weight": 1 } ] }
+  ]
+}
