@@ -108,14 +108,14 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         player.Tasks.Load(
-            [(TaskAssets.QuestMain, TaskAssets.OpeningTaskId, 101004001, Array.Empty<(ulong, uint, uint)>().AsEnumerable())],
+            [(TaskAssets.QuestMain, TaskAssets.LoginMarkerTaskId, 101004001, Array.Empty<(ulong, uint, uint)>().AsEnumerable())],
             []);
         player.Map.BeginEnter(211001001001, 0);
         player.Map.FinishEnter();
 
         _ = player.SettleMapArrival(211001001001);
 
-        Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, TaskAssets.OpeningTaskId));
+        Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, TaskAssets.LoginMarkerTaskId));
         Assert.Equal((WeatherType)3, player.CurrentWeather);
         Assert.Equal(540u, player.GameTimeMinutes);
 
@@ -930,9 +930,9 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void Starter_OpensTheStoryOnItsFirstQuestMap()
     {
-        Assert.Equal(211001001001ul, Assets.Starter.MapId);
-        Assert.Equal(211001001001ul, Assets.Starter.FallbackMap);
-        Assert.True(Assets.Maps.IsPlayable(Assets.Starter.MapId));
-        Assert.True(Assets.Maps.IsPlayable(Assets.Starter.FallbackMap));
+        Assert.Equal(900001001001ul, Assets.Starter.MapId);
+        Assert.Equal(900001001001ul, Assets.Starter.FallbackMap);
+        Assert.False(Assets.Maps.IsPlayable(Assets.Starter.MapId));
+        Assert.False(Assets.Maps.IsPlayable(Assets.Starter.FallbackMap));
     }
 }

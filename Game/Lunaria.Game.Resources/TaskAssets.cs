@@ -10,7 +10,8 @@ public sealed class TaskAssets
     public const uint Wanted = 3;
     public const uint DailyTask = 4;
 
-    public const uint OpeningTaskId = 101004;
+    public const uint OpeningTaskId = 10001;
+    public const uint LoginMarkerTaskId = 101004;
 
     private readonly Dictionary<uint, Namespace> _namespaces = [];
     private readonly Dictionary<(uint Type, ulong Step), TaskStepEnvironment> _environments = [];
