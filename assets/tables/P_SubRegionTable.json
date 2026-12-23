@@ -3,26 +3,74 @@
     "100001001001": {
       "id": 100001001001,
       "subRegionName": 1010500121,
-      "regionIcon": "Img_RegionalExploration_RiversideDistrict",
-      "regionBgIcon": "Img_RegionalExploration_RiversideDistrict_BIG"
+      "regionIcon": "T_RegionalExploration_Linhe",
+      "regionBgIcon": "T_Loading_100001001001"
     },
     "100001001002": {
       "id": 100001001002,
       "subRegionName": 1010500122,
-      "regionIcon": "Img_RegionalExploration_FoodSection",
-      "regionBgIcon": "Img_RegionalExploration_FoodSection_BIG"
+      "regionIcon": "T_RegionalExploration_Furong",
+      "regionBgIcon": "T_Loading_100001001002"
+    },
+    "100001001003": {
+      "id": 100001001003,
+      "subRegionName": 1010500131,
+      "regionIcon": "T_RegionalExploration_Fengtai",
+      "regionBgIcon": "T_Loading_100001001003"
+    },
+    "100001001004": {
+      "id": 100001001004,
+      "subRegionName": 1010500132,
+      "regionIcon": "T_RegionalExploration_Qiaoqian",
+      "regionBgIcon": "T_Loading_100001001004"
+    },
+    "100001004001": {
+      "id": 100001004001,
+      "subRegionName": 1010500124,
+      "regionIcon": "T_RegionalExploration_Jiaotangbei",
+      "regionBgIcon": "T_Loading_100001004001"
     },
     "100001004002": {
       "id": 100001004002,
       "subRegionName": 1010500123,
-      "regionIcon": "Img_RegionalExploration_South_Of_The_Church",
-      "regionBgIcon": "Img_RegionalExploration_South_Of_The_Church_BIG"
+      "regionIcon": "T_RegionalExploration_Jiaotangnan",
+      "regionBgIcon": "T_Loading_100001004002"
     },
     "100001002001": {
       "id": 100001002001,
       "subRegionName": 1010500126,
-      "regionIcon": "Img_RegionalExploration_FashionDistrict",
-      "regionBgIcon": "Img_RegionalExploration_FashionDistrict_BIG"
+      "regionIcon": "T_RegionalExploration_Buke",
+      "regionBgIcon": "T_Loading_BuKeQu_2"
+    },
+    "100001002002": {
+      "id": 100001002002,
+      "subRegionName": 1010500125,
+      "regionIcon": "T_RegionalExploration_DetailedSecurityZone",
+      "regionBgIcon": "T_Loading_100001002002"
+    },
+    "100001002003": {
+      "id": 100001002003,
+      "subRegionName": 1010500127,
+      "regionIcon": "T_RegionalExploration_Jinrong",
+      "regionBgIcon": "T_Loading_100001002003"
+    },
+    "100001002004": {
+      "id": 100001002004,
+      "subRegionName": 1010500128,
+      "regionIcon": "T_RegionalExploration_Shouguan",
+      "regionBgIcon": "T_Loading_100001002004"
+    },
+    "100001002005": {
+      "id": 100001002005,
+      "subRegionName": 1010500129,
+      "regionIcon": "T_RegionalExploration_Gongsifenbu",
+      "regionBgIcon": "T_Loading_100001002005"
+    },
+    "100001002006": {
+      "id": 100001002006,
+      "subRegionName": 1010500130,
+      "regionIcon": "T_RegionalExploration_Huanta",
+      "regionBgIcon": "T_Loading_100001002006"
     }
   }
 }

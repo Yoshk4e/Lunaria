@@ -43,7 +43,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
             foreach (var (sequenceId, count) in row.Sequences)
             {
                 // Older saves stored uncapped silvercraft counts.
-                if (assets.RegionProgress.SequenceRow(row.SubRegionId, sequenceId) is {} sequence)
+                if (assets.RegionProgress.SequenceRow(row.SubRegionId, sequenceId) is { } sequence)
                     sequences[sequenceId] = Math.Min(count, sequence.ParamNum);
             }
 
@@ -130,7 +130,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
     }
 
     public IReadOnlyList<ItemGrant> RewardOf(PRegionRewardDataTable reward) =>
-        assets.Drops.Bundle(reward.DropId);
+        assets.RegionProgress.RewardsOf(reward.Id);
 
     public bool SetSequence(ulong subRegionId, uint sequenceId, uint count)
     {
@@ -171,7 +171,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
 
             foreach (var sequenceId in assets.RegionProgress.Sequences(subRegionId))
             {
-                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not {} sequence
+                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not { } sequence
                     || !assets.RegionProgress.CountsGathers(sequence)
                     || !sequence.ParamId.Contains(cfg))
                     continue;
@@ -195,7 +195,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
         foreach (var (subRegionId, state) in _subregions.ToList())
         {
             var kept = new SortedDictionary<uint, uint>(state.Sequences
-                .Where(pair => assets.RegionProgress.SequenceRow(subRegionId, pair.Key) is not {} sequence
+                .Where(pair => assets.RegionProgress.SequenceRow(subRegionId, pair.Key) is not { } sequence
                     || !assets.RegionProgress.CountsGathers(sequence))
                 .ToDictionary(pair => pair.Key, pair => pair.Value));
 
@@ -207,8 +207,13 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
     public uint SubRegionsAtPercent(uint percent) =>
         (uint)_subregions.Keys.Count(id => CompletionPercent(id) >= percent);
 
-    /// <summary>Match the client's weighted completion ratio, rounded down to 0, 25, 50, 75, or 100.</summary>
-    public uint CompletionPercent(ulong subRegionId)
+    public uint CompletionPercent(ulong subRegionId) => CompletionValue(subRegionId) / ProgressUnitsPerPercent;
+    public uint CompletionPercentForBattles(ulong subRegionId) => CompletionValue(subRegionId, battleOnly: true) / ProgressUnitsPerPercent;
+
+    private const uint ProgressMaximum = 10000;
+    private const uint ProgressUnitsPerPercent = 100;
+
+    public uint CompletionValue(ulong subRegionId, bool battleOnly = false)
     {
         long needed = 0;
         long attained = 0;
@@ -216,10 +221,13 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
 
         foreach (var sequenceId in assets.RegionProgress.Sequences(subRegionId))
         {
-            if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not {} sequence)
+            if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not { } sequence)
                 continue;
 
-            var weight = assets.RegionProgress.RegistOf(sequence.Type)?.Weight ?? 1;
+            var registration = assets.RegionProgress.RegistOf(sequence.Type);
+            if (battleOnly && registration?.IsBattleTask != 1)
+                continue;
+            var weight = (long)(registration?.Weight ?? 1);
             needed += weight * sequence.ParamNum;
             var count = state?.Sequences.GetValueOrDefault(sequenceId) ?? 0;
             attained += weight * Math.Min(count, sequence.ParamNum);
@@ -228,21 +236,17 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
         if (needed <= 0)
             return 0;
 
-        var percent = (uint)Math.Clamp(attained * 100 / needed, min: 0, max: 100);
-
-        return percent switch {
-            >= 100 => 100,
-            >= 75 => 75,
-            >= 50 => 50,
-            >= 25 => 25,
-            _ => 0
-        };
+        return (uint)Math.Clamp(attained * ProgressMaximum / needed, min: 0, max: ProgressMaximum);
     }
 
     private SubRegionProgress ToSubRegionProgress(ulong subRegionId)
     {
         var state = _subregions.GetValueOrDefault(subRegionId);
-        var sub = new SubRegionProgress { SubRegionId = subRegionId };
+        var sub = new SubRegionProgress {
+            SubRegionId = subRegionId,
+            CurProgress = CompletionValue(subRegionId),
+            SecurityLevel = assets.RegionProgress.SecurityLevel(CompletionValue(subRegionId, battleOnly: true) / ProgressUnitsPerPercent)
+        };
 
         if (state is not null)
         {
@@ -253,7 +257,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
 
             foreach (var value in state.ClaimedValues)
             {
-                sub.ProgressValue.Add((EnmProgressValue)value);
+                sub.ClaimedProgressValue.Add(value);
             }
         }
         return sub;

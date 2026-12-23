@@ -3,7 +3,7 @@ using Lunaria.Game.Resources.Tables;
 namespace Lunaria.Game.Resources;
 
 /// <summary>Type determines whether ParamId lists POI tasks, collections, teleports, or creature growth IDs.</summary>
-public sealed record RegionSequence(uint Id, uint Type, IReadOnlyList<uint> ParamId, uint ParamNum);
+public sealed record RegionSequence(uint Id, uint Type, IReadOnlyList<ulong> ParamId, uint ParamNum, RegionCountMode CountMode);
 
 public sealed class RegionProgressAssets
 {
@@ -17,6 +17,8 @@ public sealed class RegionProgressAssets
     private readonly Dictionary<ulong, List<ulong>> _blockSubRegions = [];
 
     private readonly Dictionary<ulong, uint> _subRegionNames = [];
+    private readonly PRegionalSecurityLevel[] _securityLevels;
+    private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _payouts = [];
 
     public RegionProgressAssets(
         IReadOnlyDictionary<string, PRegionProgressTable> progress,
@@ -34,9 +36,13 @@ public sealed class RegionProgressAssets
         IReadOnlyDictionary<string, PRegionSequenceTableFour> fourSequences,
         IReadOnlyDictionary<string, PRegionSequenceTableDayfair> dayfairSequences,
         IReadOnlyDictionary<string, PCollectionSubRegionMapping> collectionBlocks,
-        DropAssets drops
+        ItemAssets items,
+        IEnumerable<PRegionalSecurityLevel> securityLevels
     )
     {
+        _securityLevels = securityLevels.OrderBy(row => row.SafetyVal).ToArray();
+        if (_securityLevels.Length == 0 || _securityLevels[0].SafetyVal != 0)
+            throw new ResourceException("P_RegionalSecurityLevel.json", "security levels need a zero-progress starting tier");
         foreach (var row in collectionBlocks.Values)
         {
             _blockSubRegions[row.Id] = row.SubRegionList;
@@ -50,11 +56,17 @@ public sealed class RegionProgressAssets
         foreach (var row in rewardData.Values)
         {
             _rewardData[row.Id] = row;
+            if (row.RewardId.Count != row.RewardNum.Count || row.RewardId.Count == 0)
+                throw new ResourceException("P_RegionRewardDataTable.json", $"reward {row.Id} has invalid item/count columns");
+            _payouts[row.Id] = row.RewardId.Select((id, index) => new ItemGrant(
+                items.Exists(id) ? id : items.CurrencyItemFor(checked((int)id))
+                    ?? throw new ResourceException("P_RegionRewardDataTable.json", $"reward {row.Id} has unknown item {id}"),
+                row.RewardNum[index])).ToArray();
         }
 
         foreach (var row in regist.Values)
         {
-            _registByType[row.RegistType] = row;
+            _registByType[row.SequenceType] = row;
         }
 
         foreach (var row in subRegions.Values)
@@ -108,13 +120,13 @@ public sealed class RegionProgressAssets
             switch (target.RegionSequenceSheet)
             {
                 case "P_RegionSequenceTable_Morgue":
-                    Sheet(morgueSequences, row => new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum));
+                    Sheet(morgueSequences, row => new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum, row.CountMode));
                     break;
                 case "P_RegionSequenceTable_Four":
-                    Sheet(fourSequences, row => new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum));
+                    Sheet(fourSequences, row => new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum, row.CountMode));
                     break;
                 case "P_RegionSequenceTable_Dayfair":
-                    Sheet(dayfairSequences, row => new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum));
+                    Sheet(dayfairSequences, row => new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum, row.CountMode));
                     break;
             }
         }
@@ -127,7 +139,7 @@ public sealed class RegionProgressAssets
         foreach (var row in sequences.Values)
         {
             _sequenceRows.TryAdd((SubRegionOfName((uint)row.SubRegionName), row.Id),
-                new RegionSequence(row.Id, row.Type, row.ParamId, row.ParamNum.FirstOrDefault()));
+                new RegionSequence(row.Id, row.Type, row.ParamId.Select(id => (ulong)id).ToArray(), row.ParamNum.FirstOrDefault(), RegionCountMode.Incremental));
         }
 
         foreach (var subRegionId in _rewards.Keys)
@@ -148,13 +160,9 @@ public sealed class RegionProgressAssets
 
             foreach (var reward in _rewards[subRegionId].Reward)
             {
-                if (!_rewardData.TryGetValue(reward, out var data))
+                if (!_rewardData.ContainsKey(reward))
                     throw new ResourceException(
                         "P_RegionRewardDataTable.json", $"subregion {subRegionId} references missing reward {reward}");
-
-                if (data.DropId != 0 && !drops.Exists(data.DropId))
-                    throw new ResourceException(
-                        "P_FixedDropTable.json", $"region reward {reward} references missing drop {data.DropId}");
             }
         }
     }
@@ -170,6 +178,11 @@ public sealed class RegionProgressAssets
         _sequenceRows.GetValueOrDefault((subRegionId, sequenceId));
 
     public PRegionProgressTypeRegistTable? RegistOf(uint type) => _registByType.GetValueOrDefault(type);
+
+    public uint SecurityLevel(uint completionPercent) =>
+        _securityLevels.Last(row => row.SafetyVal <= completionPercent).Id;
+
+    public IReadOnlyList<ItemGrant> RewardsOf(uint rewardId) => _payouts[rewardId];
 
     /// <summary>Chest and resource objectives (P_CollectionTable registries) count gathers, not distinct templates.</summary>
     public bool CountsGathers(RegionSequence sequence) => RegistOf(sequence.Type)?.RegistType is 2 or 7;
@@ -195,11 +208,11 @@ public sealed class RegionProgressAssets
     private ulong SubRegionOfName(uint subRegionName)
     {
         foreach (var region in _regions.Values)
-        foreach (var subRegion in region.SubRegionId)
-        {
-            if (_subRegionNames.TryGetValue(subRegion, out var name) && name == subRegionName)
-                return subRegion;
-        }
+            foreach (var subRegion in region.SubRegionId)
+            {
+                if (_subRegionNames.TryGetValue(subRegion, out var name) && name == subRegionName)
+                    return subRegion;
+            }
         return 0;
     }
 }

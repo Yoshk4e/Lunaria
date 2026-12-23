@@ -4,75 +4,154 @@
       "id": 1,
       "typeName": 1820100001,
       "registTableName": "P_Task_POIQuest",
+      "sequenceType": 1,
       "registType": 1,
       "weight": 5,
       "isTask": 1,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Explore"
+      "sortIndex": 5,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Explore",
+      "registTypeIcon": "T_POITask_Explore"
     },
     "2": {
       "id": 2,
-      "typeName": 1820100002,
+      "typeName": 1820100007,
       "registTableName": "P_CollectionTable",
+      "sequenceType": 2,
       "registType": 2,
-      "weight": 1,
+      "weight": 2,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Box"
+      "sortIndex": 6,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Box",
+      "registTypeIcon": "T_POITask_Chest"
     },
     "3": {
       "id": 3,
       "typeName": 1820100003,
       "registTableName": "P_TeleportPointTemplate",
+      "sequenceType": 3,
       "registType": 3,
-      "weight": 1,
+      "weight": 5,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Transmission_Close"
+      "sortIndex": 2,
+      "registTypeSmallIcon": "T_Navigation_Hud_Transmission_Close",
+      "registTypeIcon": "T_POITask_Teleport"
     },
     "4": {
       "id": 4,
       "typeName": 1820100004,
+      "registTableName": "P_Task_POIQuest",
+      "sequenceType": 4,
       "registType": 4,
-      "weight": 5,
-      "registShowType": 1,
-      "registTypeSmallIcon": "T_Navigation_Hud_Boss"
+      "weight": 15,
+      "isTask": 1,
+      "isBattleTask": 1,
+      "registShowType": 2,
+      "sortIndex": 1,
+      "registTypeSmallIcon": "T_Navigation_Hud_Boss",
+      "registTypeIcon": "T_POITask_Chieftain"
     },
     "5": {
       "id": 5,
       "typeName": 1820100005,
       "registTableName": "P_Task_POIQuest",
+      "sequenceType": 5,
       "registType": 5,
-      "weight": 5,
+      "weight": 4,
       "isTask": 1,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Decrypt"
+      "sortIndex": 4,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Decrypt",
+      "registTypeIcon": "T_POITask_Puzzle"
     },
     "6": {
       "id": 6,
       "typeName": 1820100006,
       "registTableName": "P_SilverCreatureGrowth",
+      "sequenceType": 6,
       "registType": 6,
       "weight": 1,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Regional_SilverBiology"
+      "sortIndex": 7,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_SilverBiology",
+      "registTypeIcon": "T_POITask_SilverCreatures"
     },
     "7": {
       "id": 7,
-      "typeName": 1820100007,
+      "typeName": 1862006143,
       "registTableName": "P_CollectionTable",
+      "sequenceType": 7,
       "registType": 7,
-      "weight": 1,
+      "weight": 3,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Collecting"
+      "sortIndex": 8,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Collecting",
+      "registTypeIcon": "T_POITask_Collectible"
     },
     "8": {
       "id": 8,
       "typeName": 1820100008,
       "registTableName": "P_Task_POIQuest",
+      "sequenceType": 8,
       "registType": 8,
       "weight": 5,
       "isTask": 1,
+      "isBattleTask": 1,
       "registShowType": 2,
-      "registTypeSmallIcon": "T_Navigation_Hud_Challenge"
+      "sortIndex": 3,
+      "registTypeSmallIcon": "T_Navigation_Hud_Challenge",
+      "registTypeIcon": "T_POITask_Clear"
+    },
+    "9": {
+      "id": 9,
+      "typeName": 1820100005,
+      "registTableName": "P_Task_POIQuest",
+      "sequenceType": 9,
+      "registType": 5,
+      "weight": 4,
+      "isTask": 1,
+      "registShowType": 2,
+      "sortIndex": 4,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Decrypt",
+      "registTypeIcon": "T_POITask_Puzzle"
+    },
+    "11": {
+      "id": 11,
+      "typeName": 1820100036,
+      "registTableName": "P_ObserveCollectionTable",
+      "sequenceType": 11,
+      "registType": 10,
+      "weight": 1,
+      "registShowType": 2,
+      "sortIndex": 10,
+      "registTypeSmallIcon": "T_Navigation_Hud_Regional_Box",
+      "registTypeIcon": "T_POITask_Message"
+    },
+    "13": {
+      "id": 13,
+      "typeName": 1820100037,
+      "registTableName": "P_Task_POIQuest",
+      "sequenceType": 13,
+      "registType": 13,
+      "weight": 15,
+      "isTask": 1,
+      "registShowType": 2,
+      "sortIndex": 13,
+      "registTypeSmallIcon": "T_Navigation_Hud_Stronghold",
+      "registTypeIcon": "T_POITask_Stronghold"
+    },
+    "14": {
+      "id": 14,
+      "typeName": 1820100038,
+      "registTableName": "P_Task_POIQuest",
+      "sequenceType": 14,
+      "registType": 14,
+      "weight": 20,
+      "isTask": 1,
+      "registShowType": 2,
+      "sortIndex": 14,
+      "registTypeSmallIcon": "T_Navigation_Hud_Nightmare",
+      "registTypeIcon": "T_POITask_Nightmare"
     }
   }
 }

@@ -2,123 +2,771 @@
   "P_RegionRewardDataTable": {
     "12101": {
       "id": 12101,
-      "prograssValue": 25,
-      "prograssName": 25,
-      "dropId": 99010101
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710001,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
     },
     "12102": {
       "id": 12102,
-      "prograssValue": 50,
-      "prograssName": 50,
-      "dropId": 99010102
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710002,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
     },
     "12103": {
       "id": 12103,
-      "prograssValue": 75,
-      "prograssName": 75,
-      "dropId": 99010103
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710003,
+      "rewardlD": [
+        1,
+        22100001,
+        33700014
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
     },
     "12104": {
       "id": 12104,
-      "prograssValue": 100,
-      "prograssName": 100,
-      "dropId": 99010104
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710004,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
     },
     "12201": {
       "id": 12201,
-      "prograssValue": 25,
-      "prograssName": 25,
-      "dropId": 99010101
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710005,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
     },
     "12202": {
       "id": 12202,
-      "prograssValue": 50,
-      "prograssName": 50,
-      "dropId": 99010102
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710006,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
     },
     "12203": {
       "id": 12203,
-      "prograssValue": 75,
-      "prograssName": 75,
-      "dropId": 99010103
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710007,
+      "rewardlD": [
+        1,
+        22100001,
+        33700018
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
     },
     "12204": {
       "id": 12204,
-      "prograssValue": 100,
-      "prograssName": 100,
-      "dropId": 99010104
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710008,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
     },
     "12301": {
       "id": 12301,
-      "prograssValue": 25,
-      "prograssName": 25,
-      "dropId": 99010101
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710009,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
     },
     "12302": {
       "id": 12302,
-      "prograssValue": 50,
-      "prograssName": 50,
-      "dropId": 99010102
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710010,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
     },
     "12303": {
       "id": 12303,
-      "prograssValue": 75,
-      "prograssName": 75,
-      "dropId": 99010103
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710011,
+      "rewardlD": [
+        1,
+        22100001,
+        33700022
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
     },
     "12304": {
       "id": 12304,
-      "prograssValue": 100,
-      "prograssName": 100,
-      "dropId": 99010104
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710012,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
     },
     "12601": {
       "id": 12601,
-      "prograssValue": 25,
-      "prograssName": 25,
-      "dropId": 99010101
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710013,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
     },
     "12602": {
       "id": 12602,
-      "prograssValue": 50,
-      "prograssName": 50,
-      "dropId": 99010102
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710014,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
     },
     "12603": {
       "id": 12603,
-      "prograssValue": 75,
-      "prograssName": 75,
-      "dropId": 99010103
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710015,
+      "rewardlD": [
+        1,
+        22100001,
+        33700030
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
     },
     "12604": {
       "id": 12604,
-      "prograssValue": 100,
-      "prograssName": 100,
-      "dropId": 99010104
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710016,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
     },
     "12501": {
       "id": 12501,
-      "prograssValue": 25,
-      "prograssName": 25,
-      "dropId": 99010101
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710045,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
     },
     "12502": {
       "id": 12502,
-      "prograssValue": 50,
-      "prograssName": 50,
-      "dropId": 99010102
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710046,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
     },
     "12503": {
       "id": 12503,
-      "prograssValue": 75,
-      "prograssName": 75,
-      "dropId": 99010103
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710047,
+      "rewardlD": [
+        1,
+        22100001,
+        33700049
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
     },
     "12504": {
       "id": 12504,
-      "prograssValue": 100,
-      "prograssName": 100,
-      "dropId": 99010104
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710048,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "12401": {
+      "id": 12401,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710025,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "12402": {
+      "id": 12402,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710026,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "12403": {
+      "id": 12403,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710027,
+      "rewardlD": [
+        1,
+        22100001,
+        33700050
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "12404": {
+      "id": 12404,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710028,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "13001": {
+      "id": 13001,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710033,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "13002": {
+      "id": 13002,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710034,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "13003": {
+      "id": 13003,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710035,
+      "rewardlD": [
+        1,
+        22100001,
+        33700051
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "13004": {
+      "id": 13004,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710036,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "12901": {
+      "id": 12901,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710017,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "12902": {
+      "id": 12902,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710018,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "12903": {
+      "id": 12903,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710019,
+      "rewardlD": [
+        1,
+        22100001,
+        33700083
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "12904": {
+      "id": 12904,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710020,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "12801": {
+      "id": 12801,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710037,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "12802": {
+      "id": 12802,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710038,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "12803": {
+      "id": 12803,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710039,
+      "rewardlD": [
+        1,
+        22100001,
+        33700086
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "12804": {
+      "id": 12804,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710040,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "12701": {
+      "id": 12701,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710041,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "12702": {
+      "id": 12702,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710042,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "12703": {
+      "id": 12703,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710043,
+      "rewardlD": [
+        1,
+        22100001,
+        33700137
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "12704": {
+      "id": 12704,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710044,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "13201": {
+      "id": 13201,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710029,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "13202": {
+      "id": 13202,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710030,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "13203": {
+      "id": 13203,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710031,
+      "rewardlD": [
+        1,
+        22100001,
+        33700146
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "13204": {
+      "id": 13204,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710032,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
+    },
+    "13101": {
+      "id": 13101,
+      "prograssValue": 20,
+      "prograssName": 20,
+      "dropId": 710021,
+      "rewardlD": [
+        1,
+        22100001,
+        21100008
+      ],
+      "rewardNum": [
+        5000,
+        3,
+        30000
+      ]
+    },
+    "13102": {
+      "id": 13102,
+      "prograssValue": 40,
+      "prograssName": 40,
+      "dropId": 710022,
+      "rewardlD": [
+        1,
+        22100001,
+        770002
+      ],
+      "rewardNum": [
+        10000,
+        3,
+        20
+      ]
+    },
+    "13103": {
+      "id": 13103,
+      "prograssValue": 60,
+      "prograssName": 60,
+      "dropId": 710023,
+      "rewardlD": [
+        1,
+        22100001,
+        33700160
+      ],
+      "rewardNum": [
+        10000,
+        1,
+        1
+      ]
+    },
+    "13104": {
+      "id": 13104,
+      "prograssValue": 80,
+      "prograssName": 80,
+      "dropId": 710024,
+      "rewardlD": [
+        1,
+        22100001,
+        21100001
+      ],
+      "rewardNum": [
+        20000,
+        1,
+        1
+      ]
     }
   }
 }

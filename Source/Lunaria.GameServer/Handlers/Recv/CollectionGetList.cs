@@ -11,11 +11,11 @@ public sealed class HandleCollectionGetList(ILogger<HandleCollectionGetList> log
     public Task<SCCollectionGetList> OnPacket(NetContext ctx, CSCollectionGetList req)
     {
         var now = ctx.Player.UtcNow;
-        var items = ctx.Player.GetCollections(req.BlockId, now);
+        var items = ctx.Player.GetCollections(req.BlockList, req.SkipDynamic, now);
 
         var res = new SCCollectionGetList { Result = 0 };
         res.ItemList.AddRange(items);
-        logger.LogDebug("collection list: block {BlockId}, {Count} nodes", req.BlockId, items.Count);
+        logger.LogDebug("collection list: blocks {Blocks}, static only {StaticOnly}, {Count} nodes", req.BlockList, req.SkipDynamic, items.Count);
         return Task.FromResult(res);
     }
 }

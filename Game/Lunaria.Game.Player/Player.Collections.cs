@@ -1,6 +1,8 @@
 using Lunaria.Game.Logging;
+using Lunaria.Game.Collections;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Lunaria.Game.Tasks;
 using Msg;
 
@@ -10,15 +12,15 @@ public sealed record CollectionOutcome(OneCollectionData Item, RewardDelivery De
 
 public sealed partial class Player
 {
-    /// <summary>
-    /// Objects of a block, plus the quest collectables of the current map. The client spawns task objects from any
-    /// list and keys them by uniq_id, so repeating them in every block reply is harmless.
-    /// </summary>
-    public IReadOnlyList<OneCollectionData> GetCollections(ulong blockId, DateTimeOffset now)
+    public IReadOnlyList<OneCollectionData> GetCollections(IEnumerable<ulong> blockIds, bool skipDynamic, DateTimeOffset now)
     {
         using var operationTime = BeginOperation(now);
-        return Collections.ListBlock(blockId, now)
-            .Concat(ActiveTaskCollections().Select(task => Collections.Get(task.Id)!))
+        var blocks = blockIds.ToHashSet();
+        var nodes = blocks.SelectMany(block => Collections.ListBlock(block, now));
+        if (!skipDynamic)
+            nodes = nodes.Concat(ActiveTaskCollections().Where(task => blocks.Contains(task.MapId))
+                .Select(task => Collections.Get(task.Id)!));
+        return nodes.DistinctBy(node => node.Uniq)
             .Select(Collections.ToOneCollectionData)
             .ToList();
     }
@@ -70,12 +72,12 @@ public sealed partial class Player
 
     /// <summary>Latest state of an object, sent with refusals so the client does not stay in the opening state.</summary>
     public OneCollectionData? CollectionData(ulong uniq) =>
-        Collections.Get(uniq) is {} node ? Collections.ToOneCollectionData(node) : null;
+        Collections.Get(uniq) is { } node ? Collections.ToOneCollectionData(node) : null;
 
-    public (int Code, CollectionOutcome? Outcome) Collect(ulong uniq, EnmCollectionOp op, DateTimeOffset now)
+    public (int Code, CollectionOutcome? Outcome) Collect(ulong uniq, ENU_COLLECTION_OP op, DateTimeOffset now)
     {
         using var operationTime = BeginOperation(now);
-        if (op is not (EnmCollectionOp.EnCollectionOpCollect or EnmCollectionOp.EnCollectionOpDestroy))
+        if (op is not (ENU_COLLECTION_OP.EnCollectionOpCollect or ENU_COLLECTION_OP.EnCollectionOpDestroy))
             return ((int)EnmTextCode.EnmTextCollectionOpIlegal, null);
 
         if (Collections.Get(uniq) is null)
@@ -86,44 +88,10 @@ public sealed partial class Player
         if (Collections.Get(uniq) is not { Status: EnmCollectionStatus.EcsCanCollect } node)
             return ((int)EnmTextCode.EnmTextCollectionAlreadyOp, null);
 
-        if (assets.Collections.TaskCollection(uniq) is {} task)
-        {
-            if (!IsTaskCollectionActive(task))
-            {
-                Log.Flag("collection {Uniq} refused: task {TaskType} {TaskId} is not on steps {Start}-{End} of map {TaskMap} (map {Map})",
-                    uniq, task.TaskType, task.TaskId, task.StepStart, task.StepEnd, task.MapId, Map.MapId);
-                return ((int)EnmTextCode.EnmTextCollectionCondUnmeet, null);
-            }
-        }
-        else
-        {
-            var level = assets.Maps.Map(node.Block)?.LevelPath;
-            if (node.Block != Map.MapId && (string.IsNullOrEmpty(level) || level != assets.Maps.Map(Map.MapId)?.LevelPath))
-            {
-                Log.Flag("collection {Uniq} refused: block {Block} is not on map {Map} ({Phase})", uniq, node.Block, Map.MapId, Map.Phase);
-                return ((int)EnmTextCode.EnmTextCollectionCondUnmeet, null);
-            }
-        }
-
-        // P_CollectionTable.Radius is the client's interaction sphere, but objects are also absorbed from afar (a
-        // mailbox was taken at 8 m) and the synced position lags half a second, so UnlockCollectionRange is the floor.
-        var range = Math.Max(
-            assets.Collections.Radius(node.Cfg, assets.GlobalConfig.UnlockCollectionRange),
-            assets.GlobalConfig.UnlockCollectionRange);
-        var at = Map.Position;
-        var dx = (double)at.X - node.X;
-        var dy = (double)at.Y - node.Y;
-        var dz = (double)at.Z - node.Z;
-
-        if (dx * dx + dy * dy + dz * dz > (double)range * range)
-        {
-            Log.Flag(
-                "collection {Uniq} refused: player at {Player} ({Phase}), object at {Object}, distance {Distance:F0} > range {Range}",
-                uniq, at, Map.Phase, (node.X, node.Y, node.Z), Math.Sqrt(dx * dx + dy * dy + dz * dz), range);
+        if (!CanReachCollection(node))
             return ((int)EnmTextCode.EnmTextCollectionCondUnmeet, null);
-        }
 
-        if (op == EnmCollectionOp.EnCollectionOpDestroy)
+        if (op == ENU_COLLECTION_OP.EnCollectionOpDestroy)
         {
             var (destroyCode, destroyed) = Collections.ApplyDestroyed(uniq, now);
 
@@ -143,10 +111,23 @@ public sealed partial class Player
             return ((int)EnmTextCode.EnmTextCollectionCondUnmeet, null);
         }
 
+        var template = assets.Collections.Get(node.Cfg)!;
+        var staminaCode = CheckCollectionStamina(template, now);
+        if (staminaCode != 0)
+            return (staminaCode, null);
+
         var quota = Limits.Consume(assets.Collections.RewardLimitGroup(node.Cfg), count: 1, now);
 
         if (quota != 0)
             return (quota, null);
+
+        if (template.StaminaCost > 0)
+        {
+            var spent = Progress.SpendStamina(checked((int)template.StaminaCost), now);
+            if (spent != 0)
+                throw new InvalidOperationException("Collection stamina changed after validation.");
+            Gameplay.Publish(new StaminaSpent(template.StaminaCost));
+        }
 
         var delivery = GrantRewards(assets.Collections.Rewards(node.Cfg, RandomSources.Loot), EnmItemReason.EnmItemChangeCollect);
 
@@ -154,6 +135,7 @@ public sealed partial class Player
 
         if (collectCode != 0 || collected is null)
             return (collectCode, null);
+        if (Memories.Save.TrackedCore == uniq) Memories.SetTrack(0);
 
         Gameplay.Publish(new CollectionGathered(assets.Collections.Get(collected.Cfg)?.CollectionType ?? 0, collected.Cfg, collected.Block));
 
@@ -161,5 +143,53 @@ public sealed partial class Player
             Collections.ToOneCollectionData(collected),
             delivery,
             assets.Collections.Get(collected.Cfg)?.CollectionType ?? 0));
+    }
+
+    private bool CanReachCollection(CollectionState node)
+    {
+        if (assets.Collections.TaskCollection(node.Uniq) is { } task)
+        {
+            if (!IsTaskCollectionActive(task))
+            {
+                Log.Flag("collection {Uniq} refused: task {TaskType} {TaskId} is not on steps {Start}-{End} of map {TaskMap} (map {Map})",
+                    node.Uniq, task.TaskType, task.TaskId, task.StepStart, task.StepEnd, task.MapId, Map.MapId);
+                return false;
+            }
+        } else
+        {
+            var level = assets.Maps.Map(node.Block)?.LevelPath;
+            if (node.Block != Map.MapId && (string.IsNullOrEmpty(level) || level != assets.Maps.Map(Map.MapId)?.LevelPath))
+            {
+                Log.Flag("collection {Uniq} refused: block {Block} is not on map {Map} ({Phase})", node.Uniq, node.Block, Map.MapId, Map.Phase);
+                return false;
+            }
+        }
+
+        // Synced positions lag behind absorption, so the server's interaction range is the minimum radius.
+        var range = Math.Max(assets.Collections.Radius(node.Cfg, assets.GlobalConfig.UnlockCollectionRange),
+            assets.GlobalConfig.UnlockCollectionRange);
+        var at = Map.Position;
+        var dx = (double)at.X - node.X;
+        var dy = (double)at.Y - node.Y;
+        var dz = (double)at.Z - node.Z;
+        if (dx * dx + dy * dy + dz * dz <= (double)range * range)
+            return true;
+        Log.Flag("collection {Uniq} refused: distance {Distance:F0} exceeds range {Range}",
+            node.Uniq, Math.Sqrt(dx * dx + dy * dy + dz * dz), range);
+        return false;
+    }
+
+    private int CheckCollectionStamina(PCollectionTable template, DateTimeOffset now)
+    {
+        if (template.StaminaCost == 0)
+            return 0;
+        if (template.StaminaType != CollectionStaminaType.Common)
+        {
+            Log.Flag("collection template {Template} uses unavailable stamina type {StaminaType}", template.Id, template.StaminaType);
+            return (int)EnmTextCode.EnmTextCmdForbiddenByServer;
+        }
+        if (Progress.Regenerate(now) > 0)
+            Gameplay.Publish(new StaminaChanged(Progress.Stamina));
+        return template.StaminaCost <= Progress.Stamina ? 0 : (int)EnmTextCode.EnmTextStaminaNotEnough;
     }
 }

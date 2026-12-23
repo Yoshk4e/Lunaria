@@ -2,7 +2,8 @@
   "P_RegionSequenceTable_Dayfair": {
     "1142042101": {
       "id": 1142042101,
-      "subRegionName": "1010500123.0",
+      "countMode": 1,
+      "subRegionName": "1010500123",
       "type": 1,
       "paramId": [
         9002
@@ -10,43 +11,21 @@
       "paramNum": 1,
       "icon": "T_Navigation_Hud_Regional_Explore"
     },
-    "1142031001": {
-      "id": 1142031001,
-      "subRegionName": "1010500123.0",
-      "type": 5,
+    "1142041901": {
+      "id": 1142041901,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 1,
       "paramId": [
-        9011
+        11421901
       ],
       "paramNum": 1,
-      "icon": "T_Navigation_Hud_Regional_Decrypt"
-    },
-    "1142079601": {
-      "id": 1142079601,
-      "subRegionName": "1010500123.0",
-      "type": 6,
-      "paramId": [
-        81001,
-        81002,
-        81003
-      ],
-      "paramNum": 4,
-      "icon": "T_Navigation_Hud_Regional_SilverBiology"
-    },
-    "1142079603": {
-      "id": 1142079603,
-      "subRegionName": "1010500123.0",
-      "type": 6,
-      "paramId": [
-        83001,
-        83002,
-        83003
-      ],
-      "paramNum": 3,
-      "icon": "T_Navigation_Hud_Regional_SilverBiology"
+      "icon": "T_Navigation_Hud_Regional_Explore"
     },
     "1142089701": {
       "id": 1142089701,
-      "subRegionName": "1010500123.0",
+      "countMode": 0,
+      "subRegionName": "1010500123",
       "type": 7,
       "paramId": [
         1010101,
@@ -58,7 +37,8 @@
     },
     "1142089702": {
       "id": 1142089702,
-      "subRegionName": "1010500123.0",
+      "countMode": 0,
+      "subRegionName": "1010500123",
       "type": 7,
       "paramId": [
         1010201
@@ -68,7 +48,8 @@
     },
     "1142089703": {
       "id": 1142089703,
-      "subRegionName": "1010500123.0",
+      "countMode": 0,
+      "subRegionName": "1010500123",
       "type": 7,
       "paramId": [
         1010301
@@ -78,7 +59,8 @@
     },
     "1142089704": {
       "id": 1142089704,
-      "subRegionName": "1010500123.0",
+      "countMode": 0,
+      "subRegionName": "1010500123",
       "type": 7,
       "paramId": [
         1010401,
@@ -90,7 +72,8 @@
     },
     "1142089705": {
       "id": 1142089705,
-      "subRegionName": "1010500123.0",
+      "countMode": 0,
+      "subRegionName": "1010500123",
       "type": 7,
       "paramId": [
         2010401
@@ -98,71 +81,439 @@
       "paramNum": 5,
       "icon": "T_Navigation_Hud_Regional_Collecting"
     },
-    "1142069901": {
-      "id": 1142069901,
-      "subRegionName": "1010500123.0",
-      "type": 2,
+    "1142069903": {
+      "id": 1142069903,
+      "countMode": 0,
+      "subRegionName": "1010500123",
+      "type": 7,
       "paramId": [
-        200,
-        201,
-        202,
-        203
+        3002
       ],
-      "paramNum": 30,
-      "icon": "T_Navigation_Hud_Regional_Box"
+      "paramNum": 12,
+      "icon": "T_Navigation_Hud_Regional_LostackPage"
     },
-    "1142069801": {
-      "id": 1142069801,
-      "subRegionName": "1010500123.0",
-      "type": 2,
+    "1141069903": {
+      "id": 1141069903,
+      "countMode": 0,
+      "subRegionName": "1010500124",
+      "type": 7,
       "paramId": [
-        301
+        3002
       ],
-      "paramNum": 15,
-      "icon": "T_Navigation_Hud_Regional_Box"
-    },
-    "1142050101": {
-      "id": 1142050101,
-      "subRegionName": "1010500123.0",
-      "type": 8,
-      "paramId": [
-        11420101
-      ],
-      "paramNum": 1,
-      "icon": "T_Navigation_Hud_Clearance"
-    },
-    "1142050401": {
-      "id": 1142050401,
-      "subRegionName": "1010500123.0",
-      "type": 8,
-      "paramId": [
-        11420401,
-        11420402,
-        11420403,
-        11420404
-      ],
-      "paramNum": 4,
-      "icon": "T_Navigation_Hud_Clearance"
-    },
-    "1142050701": {
-      "id": 1142050701,
-      "subRegionName": "1010500123.0",
-      "type": 8,
-      "paramId": [
-        11420701
-      ],
-      "paramNum": 1,
-      "icon": "T_Navigation_Hud_Clearance"
+      "paramNum": 18,
+      "icon": "T_Navigation_Hud_Regional_LostackPage"
     },
     "1142012401": {
       "id": 1142012401,
-      "subRegionName": "1010500123.0",
+      "countMode": 1,
+      "subRegionName": "1010500123",
       "type": 3,
       "paramId": [
         241406001
       ],
-      "paramNum": 1,
+      "paramNum": 2,
       "icon": "T_Navigation_Hud_Transmission_Close"
+    },
+    "1141012401": {
+      "id": 1141012401,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 3,
+      "paramId": [
+        241406001
+      ],
+      "paramNum": 2,
+      "icon": "T_Navigation_Hud_Transmission_Close"
+    },
+    "1142031001": {
+      "id": 1142031001,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 5,
+      "paramId": [
+        9011,
+        9012
+      ],
+      "paramNum": 2,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1142031201": {
+      "id": 1142031201,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 5,
+      "paramId": [
+        11421201,
+        11421202,
+        11421203
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1142031301": {
+      "id": 1142031301,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 5,
+      "paramId": [
+        9023,
+        11421302,
+        11421303
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1142050401": {
+      "id": 1142050401,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 8,
+      "paramId": [
+        11420401,
+        11420402,
+        11420403
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Clearance"
+    },
+    "1142050901": {
+      "id": 1142050901,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 4,
+      "paramId": [
+        11420901
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Boss"
+    },
+    "1141031001": {
+      "id": 1141031001,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 5,
+      "paramId": [
+        11411001,
+        11411002,
+        11411003
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1141031201": {
+      "id": 1141031201,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 5,
+      "paramId": [
+        11411201,
+        11411202,
+        11411203
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1141031501": {
+      "id": 1141031501,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 5,
+      "paramId": [
+        11411501
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1141031301": {
+      "id": 1141031301,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 5,
+      "paramId": [
+        11411301,
+        11411302,
+        11411303,
+        11411304
+      ],
+      "paramNum": 4,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1141050401": {
+      "id": 1141050401,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 8,
+      "paramId": [
+        11410401,
+        11410402,
+        11410403,
+        11410404,
+        11410405,
+        11410311
+      ],
+      "paramNum": 6,
+      "icon": "T_Navigation_Hud_Clearance"
+    },
+    "1141050901": {
+      "id": 1141050901,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 4,
+      "paramId": [
+        11410901
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Boss"
+    },
+    "1141050201": {
+      "id": 1141050201,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 8,
+      "paramId": [
+        11410201
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Clearance"
+    },
+    "1142050201": {
+      "id": 1142050201,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 8,
+      "paramId": [
+        11420201
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Clearance"
+    },
+    "1111004001": {
+      "id": 1111004001,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 11,
+      "paramId": [
+        1010257,
+        1010262,
+        1010263
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Message"
+    },
+    "1111004002": {
+      "id": 1111004002,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 11,
+      "paramId": [
+        1010004,
+        1010005,
+        1010039,
+        1010040,
+        1010041,
+        1010042,
+        1010043,
+        1010044,
+        1010082,
+        1010083,
+        1010084,
+        1010085,
+        1010086,
+        1010087,
+        1010088,
+        1010089,
+        1010090,
+        1010251
+      ],
+      "paramNum": 18,
+      "icon": "T_Navigation_Hud_Regional_Message"
+    },
+    "1104019901": {
+      "id": 1104019901,
+      "countMode": 0,
+      "subRegionName": "1010500124",
+      "type": 2,
+      "paramId": [
+        200
+      ],
+      "paramNum": 25,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104019902": {
+      "id": 1104019902,
+      "countMode": 0,
+      "subRegionName": "1010500124",
+      "type": 2,
+      "paramId": [
+        201,
+        203,
+        304,
+        6204
+      ],
+      "paramNum": 10,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104019903": {
+      "id": 1104019903,
+      "countMode": 0,
+      "subRegionName": "1010500124",
+      "type": 2,
+      "paramId": [
+        202
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104019904": {
+      "id": 1104019904,
+      "countMode": 0,
+      "subRegionName": "1010500124",
+      "type": 2,
+      "paramId": [
+        301
+      ],
+      "paramNum": 7,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104019905": {
+      "id": 1104019905,
+      "countMode": 0,
+      "subRegionName": "1010500124",
+      "type": 2,
+      "paramId": [
+        302
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104019906": {
+      "id": 1104019906,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 5,
+      "paramId": [
+        11414501,
+        11414502,
+        11414503,
+        11414504
+      ],
+      "paramNum": 4,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1104029901": {
+      "id": 1104029901,
+      "countMode": 0,
+      "subRegionName": "1010500123",
+      "type": 2,
+      "paramId": [
+        200
+      ],
+      "paramNum": 28,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104029902": {
+      "id": 1104029902,
+      "countMode": 0,
+      "subRegionName": "1010500123",
+      "type": 2,
+      "paramId": [
+        201,
+        203,
+        304,
+        6204
+      ],
+      "paramNum": 8,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104029903": {
+      "id": 1104029903,
+      "countMode": 0,
+      "subRegionName": "1010500123",
+      "type": 2,
+      "paramId": [
+        202
+      ],
+      "paramNum": 2,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104029904": {
+      "id": 1104029904,
+      "countMode": 0,
+      "subRegionName": "1010500123",
+      "type": 2,
+      "paramId": [
+        301
+      ],
+      "paramNum": 6,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104029905": {
+      "id": 1104029905,
+      "countMode": 0,
+      "subRegionName": "1010500123",
+      "type": 2,
+      "paramId": [
+        302
+      ],
+      "paramNum": 4,
+      "icon": "T_Navigation_Hud_Regional_Box"
+    },
+    "1104029906": {
+      "id": 1104029906,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 5,
+      "paramId": [
+        11424501,
+        11424502,
+        11424503
+      ],
+      "paramNum": 3,
+      "icon": "T_Navigation_Hud_Regional_Decrypt"
+    },
+    "1141370101": {
+      "id": 1141370101,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 1,
+      "paramId": [
+        11413701
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Regional_Explore"
+    },
+    "1142370101": {
+      "id": 1142370101,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 1,
+      "paramId": [
+        11423701
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Regional_Explore"
+    },
+    "1141140601": {
+      "id": 1141140601,
+      "countMode": 1,
+      "subRegionName": "1010500124",
+      "type": 14,
+      "paramId": [
+        25200601
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Nightmare"
+    },
+    "1142130450": {
+      "id": 1142130450,
+      "countMode": 1,
+      "subRegionName": "1010500123",
+      "type": 13,
+      "paramId": [
+        11420450
+      ],
+      "paramNum": 1,
+      "icon": "T_Navigation_Hud_Stronghold"
     }
   }
 }

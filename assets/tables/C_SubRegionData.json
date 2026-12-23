@@ -5,49 +5,160 @@
       "nameId": 1010500121,
       "worldLocation": "142917.509920,32612.494668,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 34
+      "whiteBarrageGroupId": 34,
+      "districtLevelCorrectionId": 1001
     },
     "100001001002": {
       "id": 100001001002,
       "nameId": 1010500122,
       "worldLocation": "128296.191958,49672.583448,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 35
+      "whiteBarrageGroupId": 35,
+      "districtLevelCorrectionId": 1001
+    },
+    "100001001003": {
+      "id": 100001001003,
+      "nameId": 1010500131,
+      "worldLocation": "86182.591688,47012.619276,0",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 36,
+      "districtLevelCorrectionId": 1005
+    },
+    "100001001004": {
+      "id": 100001001004,
+      "nameId": 1010500132,
+      "worldLocation": "55187.191424,43736.565817,0",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 37,
+      "districtLevelCorrectionId": 1005
     },
     "100001002001": {
       "id": 100001002001,
       "nameId": 1010500126,
       "worldLocation": "123760.858553,80057.466225,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 36
+      "whiteBarrageGroupId": 36,
+      "districtLevelCorrectionId": 1002
     },
     "100001002002": {
       "id": 100001002002,
       "nameId": 1010500125,
-      "worldLocation": "126837.833162,101596.292580,0",
+      "worldLocation": "122969.580902,120408.920763,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 37
+      "whiteBarrageGroupId": 37,
+      "districtLevelCorrectionId": 1002
+    },
+    "100001002003": {
+      "id": 100001002003,
+      "nameId": 1010500127,
+      "worldLocation": "69626.785174,127618.059197,0",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 35,
+      "districtLevelCorrectionId": 1004
+    },
+    "100001002004": {
+      "id": 100001002004,
+      "nameId": 1010500128,
+      "worldLocation": "47818.955913,93620.720747,0",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 36,
+      "districtLevelCorrectionId": 1004
+    },
+    "100001002005": {
+      "id": 100001002005,
+      "nameId": 1010500129,
+      "worldLocation": "82101.83781,69943.324221,0",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 38,
+      "districtLevelCorrectionId": 1004
+    },
+    "100001002006": {
+      "id": 100001002006,
+      "nameId": 1010500130,
+      "worldLocation": "84700.723749,106396.221363,0",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 39,
+      "districtLevelCorrectionId": 1003
     },
     "100001004001": {
       "id": 100001004001,
       "nameId": 1010500124,
       "worldLocation": "164456.336092,36781.300271,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 38
+      "whiteBarrageGroupId": 38,
+      "districtLevelCorrectionId": 1004
     },
     "100001004002": {
       "id": 100001004002,
       "nameId": 1010500123,
       "worldLocation": "151552.891939,86012.902749,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 39
+      "whiteBarrageGroupId": 39,
+      "districtLevelCorrectionId": 1003
     },
     "211001001001": {
       "id": 211001001001,
       "nameId": 1010500121,
       "worldLocation": "142917.509920,32612.494668,0",
       "redBarrageGroupId": 40,
-      "whiteBarrageGroupId": 34
+      "whiteBarrageGroupId": 34,
+      "districtLevelCorrectionId": 1002
+    },
+    "103001001001": {
+      "id": 103001001001,
+      "nameId": 1010500130,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 35,
+      "districtLevelCorrectionId": 1004
+    },
+    "103001001002": {
+      "id": 103001001002,
+      "nameId": 1010500130,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 36,
+      "districtLevelCorrectionId": 1004
+    },
+    "103001001003": {
+      "id": 103001001003,
+      "nameId": 1010500130,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 36,
+      "districtLevelCorrectionId": 1004
+    },
+    "103001001004": {
+      "id": 103001001004,
+      "nameId": 1010500130,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 39,
+      "districtLevelCorrectionId": 1003
+    },
+    "104001001001": {
+      "id": 104001001001,
+      "nameId": 1010500123,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 39,
+      "districtLevelCorrectionId": 1003
+    },
+    "105001001001": {
+      "id": 105001001001,
+      "nameId": 1010500124,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 38,
+      "districtLevelCorrectionId": 1004
+    },
+    "106001001001": {
+      "id": 106001001001,
+      "nameId": 1010500131,
+      "worldLocation": "",
+      "redBarrageGroupId": 40,
+      "whiteBarrageGroupId": 36,
+      "districtLevelCorrectionId": 1005
     }
   }
 }

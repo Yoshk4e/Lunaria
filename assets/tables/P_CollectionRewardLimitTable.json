@@ -1,0 +1,28 @@
+{
+  "P_CollectionRewardLimitTable": {
+    "1": {
+      "id": 1,
+      "rewardLimit": 0
+    },
+    "10101": {
+      "id": 10101,
+      "rewardLimit": 10,
+      "rewardLimitRefreshConfigId": 2001
+    },
+    "10102": {
+      "id": 10102,
+      "rewardLimit": 10,
+      "rewardLimitRefreshConfigId": 2001
+    },
+    "10103": {
+      "id": 10103,
+      "rewardLimit": 10,
+      "rewardLimitRefreshConfigId": 2001
+    },
+    "10104": {
+      "id": 10104,
+      "rewardLimit": 10,
+      "rewardLimitRefreshConfigId": 2002
+    }
+  }
+}

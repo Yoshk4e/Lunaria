@@ -48,11 +48,17 @@
       "regionSequenceSheet": "P_RegionSequenceTable_Four",
       "sequenceUiSheet": "C_RegionSequenceUITable_Four"
     },
+    "100001002005": {
+      "id": 100001002005,
+      "regionProgressSheet": "P_RegionProgressTable_Four",
+      "regionSequenceSheet": "P_RegionSequenceTable_Four",
+      "sequenceUiSheet": "C_RegionSequenceUITable_Four"
+    },
     "100001002006": {
       "id": 100001002006,
-      "regionProgressSheet": "P_RegionProgressTable_Dayfair",
-      "regionSequenceSheet": "P_RegionSequenceTable_Dayfair",
-      "sequenceUiSheet": "C_RegionSequenceUITable_Dayfair"
+      "regionProgressSheet": "P_RegionProgressTable_Four",
+      "regionSequenceSheet": "P_RegionSequenceTable_Four",
+      "sequenceUiSheet": "C_RegionSequenceUITable_Four"
     },
     "100001004001": {
       "id": 100001004001,

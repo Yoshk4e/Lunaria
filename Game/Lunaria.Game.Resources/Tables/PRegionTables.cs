@@ -44,7 +44,8 @@ public record PRegionSequenceTableMorgue : TableRow
     public uint Id { get; init; }
     public string SubRegionName { get; init; } = "";
     public uint Type { get; init; }
-    public List<uint> ParamId { get; init; } = [];
+    public List<ulong> ParamId { get; init; } = [];
+    public RegionCountMode CountMode { get; init; }
     public uint ParamNum { get; init; }
 }
 
@@ -54,7 +55,8 @@ public record PRegionSequenceTableFour : TableRow
     public uint Id { get; init; }
     public string SubRegionName { get; init; } = "";
     public uint Type { get; init; }
-    public List<uint> ParamId { get; init; } = [];
+    public List<ulong> ParamId { get; init; } = [];
+    public RegionCountMode CountMode { get; init; }
     public uint ParamNum { get; init; }
 }
 
@@ -64,7 +66,8 @@ public record PRegionSequenceTableDayfair : TableRow
     public uint Id { get; init; }
     public string SubRegionName { get; init; } = "";
     public uint Type { get; init; }
-    public List<uint> ParamId { get; init; } = [];
+    public List<ulong> ParamId { get; init; } = [];
+    public RegionCountMode CountMode { get; init; }
     public uint ParamNum { get; init; }
 }
 
@@ -73,7 +76,22 @@ public record PRegionProgressTypeRegistTable : TableRow
 {
     public uint Id { get; init; }
     public uint RegistType { get; init; }
+    public uint SequenceType { get; init; }
     public uint Weight { get; init; }
     public int IsTask { get; init; }
+    public int IsBattleTask { get; init; }
     public string RegistTableName { get; init; } = "";
+}
+
+public enum RegionCountMode
+{
+    Incremental = 0,
+    Cumulative = 1
+}
+
+[GameTable("P_RegionalSecurityLevel.json", Root = "P_RegionalSecurityLevel")]
+public record PRegionalSecurityLevel : TableRow
+{
+    public uint Id { get; init; }
+    public uint SafetyVal { get; init; }
 }

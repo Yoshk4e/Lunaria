@@ -17,7 +17,7 @@ public sealed partial class Player
             foreach (var sequenceId in assets.RegionProgress.Sequences(subRegionId))
             {
                 // Gather counts only grow from CollectionGathered and cannot be recounted from the save.
-                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not {} sequence
+                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not { } sequence
                     || assets.RegionProgress.CountsGathers(sequence))
                     continue;
 
@@ -64,16 +64,16 @@ public sealed partial class Player
 
         // The registry lists completed POI quests, not main quests.
         if (regist.IsTask == 1)
-            return (uint)sequence.ParamId.Count(taskId => Tasks.IsFinished(TaskAssets.POIQuest, taskId));
+            return (uint)sequence.ParamId.Count(taskId => taskId <= uint.MaxValue && Tasks.IsFinished(TaskAssets.POIQuest, (uint)taskId));
 
         // ParamId holds the teleport template (P_TeleportPointTemplate). The unlocked points are P_FunctionalNPCTable
         // instances of that template, each placed on one sub-region.
         if (regist.RegistType == 3)
-            return (uint)Map.UnlockedTeleports.Count(id => assets.Maps.Teleport(id) is {} point
+            return (uint)Map.UnlockedTeleports.Count(id => assets.Maps.Teleport(id) is { } point
                 && point.MapId == subRegionId && sequence.ParamId.Any(template => template == point.TemplateId));
 
         if (regist.RegistType == 6)
-            return (uint)sequence.ParamId.Distinct().Sum(SilverCreatures.CountOfGrowth);
+            return (uint)sequence.ParamId.Where(id => id <= uint.MaxValue).Distinct().Sum(id => SilverCreatures.CountOfGrowth((uint)id));
 
         return 0;
     }

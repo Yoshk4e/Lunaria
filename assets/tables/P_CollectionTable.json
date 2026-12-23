@@ -13,7 +13,11 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "rewardLevel": "1#2#3",
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "101": {
       "id": 101,
@@ -28,7 +32,11 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "rewardLevel": "1#2#3",
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "102": {
       "id": 102,
@@ -43,7 +51,11 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "rewardLevel": "1#2#3",
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "200": {
       "id": 200,
@@ -56,7 +68,12 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "iconId": 3,
+      "isSkyCollection": false,
+      "collectionCategory": 1,
+      "antiCheatId": 1
     },
     "201": {
       "id": 201,
@@ -69,7 +86,12 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "iconId": 3,
+      "isSkyCollection": false,
+      "collectionCategory": 2,
+      "antiCheatId": 1
     },
     "202": {
       "id": 202,
@@ -82,12 +104,33 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "iconId": 3,
+      "isSkyCollection": false,
+      "collectionCategory": 3,
+      "antiCheatId": 1
     },
     "203": {
       "id": 203,
       "collectionType": 1,
-      "uuid": 5004,
+      "uuid": 5002,
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "collectionDropId": 9001,
+      "autoDestroy": true,
+      "angle": 45.0,
+      "radius": 200.0,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "204": {
+      "id": 204,
+      "collectionType": 1,
+      "uuid": 5003,
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "collectionDropId": 9002,
@@ -95,7 +138,2011 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "iconId": 1,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "205": {
+      "id": 205,
+      "collectionType": 1,
+      "uuid": 110015,
+      "dropId": [
+        320031
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "iconId": 1,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "206": {
+      "id": 206,
+      "collectionType": 1,
+      "uuid": 110016,
+      "dropId": [
+        320011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "iconId": 1,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20601": {
+      "id": 20601,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        320011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20602": {
+      "id": 20602,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        320011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20603": {
+      "id": 20603,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        320011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20604": {
+      "id": 20604,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20605": {
+      "id": 20605,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20606": {
+      "id": 20606,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20607": {
+      "id": 20607,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20608": {
+      "id": 20608,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20609": {
+      "id": 20609,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20610": {
+      "id": 20610,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20611": {
+      "id": 20611,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20612": {
+      "id": 20612,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20613": {
+      "id": 20613,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20614": {
+      "id": 20614,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20615": {
+      "id": 20615,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20616": {
+      "id": 20616,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20617": {
+      "id": 20617,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20618": {
+      "id": 20618,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20619": {
+      "id": 20619,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20620": {
+      "id": 20620,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20621": {
+      "id": 20621,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20622": {
+      "id": 20622,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20623": {
+      "id": 20623,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20624": {
+      "id": 20624,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20625": {
+      "id": 20625,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20626": {
+      "id": 20626,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20627": {
+      "id": 20627,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20628": {
+      "id": 20628,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20629": {
+      "id": 20629,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20630": {
+      "id": 20630,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20631": {
+      "id": 20631,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20632": {
+      "id": 20632,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20633": {
+      "id": 20633,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20634": {
+      "id": 20634,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20635": {
+      "id": 20635,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20636": {
+      "id": 20636,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20637": {
+      "id": 20637,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20638": {
+      "id": 20638,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20639": {
+      "id": 20639,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20640": {
+      "id": 20640,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20641": {
+      "id": 20641,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20642": {
+      "id": 20642,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20643": {
+      "id": 20643,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20644": {
+      "id": 20644,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20645": {
+      "id": 20645,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20646": {
+      "id": 20646,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20647": {
+      "id": 20647,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20648": {
+      "id": 20648,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20649": {
+      "id": 20649,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20650": {
+      "id": 20650,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20651": {
+      "id": 20651,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20652": {
+      "id": 20652,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20653": {
+      "id": 20653,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20654": {
+      "id": 20654,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20655": {
+      "id": 20655,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20656": {
+      "id": 20656,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20657": {
+      "id": 20657,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20658": {
+      "id": 20658,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20659": {
+      "id": 20659,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20660": {
+      "id": 20660,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20661": {
+      "id": 20661,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20662": {
+      "id": 20662,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20663": {
+      "id": 20663,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20664": {
+      "id": 20664,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20665": {
+      "id": 20665,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20666": {
+      "id": 20666,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20667": {
+      "id": 20667,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20668": {
+      "id": 20668,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20669": {
+      "id": 20669,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20670": {
+      "id": 20670,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332202
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20671": {
+      "id": 20671,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332203
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20672": {
+      "id": 20672,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332204
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20673": {
+      "id": 20673,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20674": {
+      "id": 20674,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20675": {
+      "id": 20675,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20676": {
+      "id": 20676,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20677": {
+      "id": 20677,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20678": {
+      "id": 20678,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20679": {
+      "id": 20679,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20680": {
+      "id": 20680,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20681": {
+      "id": 20681,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20682": {
+      "id": 20682,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332302
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20683": {
+      "id": 20683,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332303
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20684": {
+      "id": 20684,
+      "collectionType": 1,
+      "uuid": 110101,
+      "dropId": [
+        332304
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20685": {
+      "id": 20685,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20686": {
+      "id": 20686,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20687": {
+      "id": 20687,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        332104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 1,
+      "staminaCost": 30,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20688": {
+      "id": 20688,
+      "collectionType": 1,
+      "uuid": 110102,
+      "dropId": [
+        6000001
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 10,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "20689": {
+      "id": 20689,
+      "collectionType": 1,
+      "uuid": 110103,
+      "dropId": [
+        6000002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "autoCollectTime": 120,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1
+      ],
+      "staminaType": 2,
+      "staminaCost": 20,
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "210": {
       "id": 210,
@@ -107,7 +2154,10 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "211": {
       "id": 211,
@@ -119,7 +2169,10 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "212": {
       "id": 212,
@@ -131,7 +2184,10 @@
       "angle": 45.0,
       "radius": 200.0,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "301": {
       "id": 301,
@@ -144,7 +2200,60 @@
       "angle": 30.0,
       "radius": 200.0,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "302": {
+      "id": 302,
+      "collectionType": 1,
+      "uuid": 101104036,
+      "dropId": [
+        500004
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "staminaType": 1,
+      "isSkyCollection": true,
+      "antiCheatId": 1
+    },
+    "303": {
+      "id": 303,
+      "collectionType": 1,
+      "uuid": 5005,
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "collectionDropId": 9000,
+      "autoDestroy": true,
+      "angle": 45.0,
+      "radius": 200.0,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "304": {
+      "id": 304,
+      "collectionType": 1,
+      "uuid": 5006,
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "collectionDropId": 9001,
+      "autoDestroy": true,
+      "angle": 45.0,
+      "radius": 200.0,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "iconId": 3,
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "2001": {
       "id": 2001,
@@ -157,7 +2266,16 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "healthTeamValue": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2002": {
       "id": 2002,
@@ -169,7 +2287,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2003": {
       "id": 2003,
@@ -181,7 +2302,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2004": {
       "id": 2004,
@@ -193,7 +2317,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2005": {
       "id": 2005,
@@ -205,7 +2332,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2006": {
       "id": 2006,
@@ -217,7 +2347,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3001": {
       "id": 3001,
@@ -229,7 +2362,75 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "3002": {
+      "id": 3002,
+      "collectionType": 0,
+      "uuid": 101104037,
+      "dropId": [
+        413010
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 2,
+      "dropCoreCollectionId": 21800001,
+      "wantedPosterUsed": false,
+      "iconId": 2,
+      "isSkyCollection": false,
+      "antiCheatId": 1
+    },
+    "3003": {
+      "id": 3003,
+      "collectionType": 0,
+      "uuid": 101104027,
+      "dropId": [
+        413011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "6203": {
+      "id": 6203,
+      "collectionType": 0,
+      "uuid": 6203,
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "angle": 45.0,
+      "radius": 200.0,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "6204": {
+      "id": 6204,
+      "collectionType": 1,
+      "uuid": 6204,
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "collectionDropId": 9001,
+      "autoDestroy": true,
+      "angle": 45.0,
+      "radius": 200.0,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "iconId": 3,
+      "isSkyCollection": false,
+      "antiCheatId": 1
     },
     "1010101": {
       "id": 1010101,
@@ -239,10 +2440,13 @@
         94100001
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10101,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010102": {
       "id": 1010102,
@@ -252,10 +2456,13 @@
         94100001
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10101,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010103": {
       "id": 1010103,
@@ -265,10 +2472,13 @@
         94100001
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10101,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010201": {
       "id": 1010201,
@@ -278,10 +2488,13 @@
         94100002
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10102,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010301": {
       "id": 1010301,
@@ -291,10 +2504,13 @@
         94100003
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10103,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010401": {
       "id": 1010401,
@@ -304,10 +2520,13 @@
         94100004
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10104,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010402": {
       "id": 1010402,
@@ -317,10 +2536,13 @@
         94100004
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10104,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "1010403": {
       "id": 1010403,
@@ -330,114 +2552,861 @@
         94100004
       ],
       "refreshConfigId": 1003,
-      "rewardLimitId": 10104,
+      "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 2
     },
     "2010101": {
       "id": 2010101,
       "collectionType": 0,
       "uuid": 101104010,
       "dropId": [
-        413006
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010201": {
       "id": 2010201,
       "collectionType": 0,
       "uuid": 101104018,
       "dropId": [
-        413007
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010202": {
       "id": 2010202,
       "collectionType": 0,
       "uuid": 101104024,
       "dropId": [
-        413008
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010203": {
       "id": 2010203,
       "collectionType": 0,
       "uuid": 101104025,
       "dropId": [
-        413009
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010204": {
+      "id": 2010204,
+      "collectionType": 0,
+      "uuid": 101104073,
+      "dropId": [
+        41300035
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010205": {
+      "id": 2010205,
+      "collectionType": 0,
+      "uuid": 101104074,
+      "dropId": [
+        41300036
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010206": {
+      "id": 2010206,
+      "collectionType": 0,
+      "uuid": 101104075,
+      "dropId": [
+        41300037
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010207": {
+      "id": 2010207,
+      "collectionType": 0,
+      "uuid": 101104076,
+      "dropId": [
+        41300038
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010208": {
+      "id": 2010208,
+      "collectionType": 0,
+      "uuid": 101104077,
+      "dropId": [
+        41300039
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010209": {
+      "id": 2010209,
+      "collectionType": 0,
+      "uuid": 101104078,
+      "dropId": [
+        41300040
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010210": {
+      "id": 2010210,
+      "collectionType": 0,
+      "uuid": 101104079,
+      "dropId": [
+        41300041
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010211": {
+      "id": 2010211,
+      "collectionType": 0,
+      "uuid": 101104080,
+      "dropId": [
+        41300042
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010212": {
+      "id": 2010212,
+      "collectionType": 0,
+      "uuid": 101104081,
+      "dropId": [
+        41300043
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010213": {
+      "id": 2010213,
+      "collectionType": 0,
+      "uuid": 101104082,
+      "dropId": [
+        41300044
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010214": {
+      "id": 2010214,
+      "collectionType": 0,
+      "uuid": 101104083,
+      "dropId": [
+        41300045
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010215": {
+      "id": 2010215,
+      "collectionType": 0,
+      "uuid": 101104084,
+      "dropId": [
+        41300046
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010216": {
+      "id": 2010216,
+      "collectionType": 0,
+      "uuid": 101104085,
+      "dropId": [
+        41300047
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010217": {
+      "id": 2010217,
+      "collectionType": 0,
+      "uuid": 101104086,
+      "dropId": [
+        41300048
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010218": {
+      "id": 2010218,
+      "collectionType": 0,
+      "uuid": 101104087,
+      "dropId": [
+        41300049
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010219": {
+      "id": 2010219,
+      "collectionType": 0,
+      "uuid": 101104088,
+      "dropId": [
+        41300050
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010220": {
+      "id": 2010220,
+      "collectionType": 0,
+      "uuid": 101104089,
+      "dropId": [
+        41300051
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010221": {
+      "id": 2010221,
+      "collectionType": 0,
+      "uuid": 101104090,
+      "dropId": [
+        41300052
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010222": {
+      "id": 2010222,
+      "collectionType": 0,
+      "uuid": 101104091,
+      "dropId": [
+        41300053
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010223": {
+      "id": 2010223,
+      "collectionType": 0,
+      "uuid": 101104092,
+      "dropId": [
+        41300054
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010301": {
       "id": 2010301,
       "collectionType": 0,
       "uuid": 101104020,
       "dropId": [
-        413002
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010302": {
       "id": 2010302,
       "collectionType": 0,
       "uuid": 101104021,
       "dropId": [
-        413003
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010303": {
       "id": 2010303,
       "collectionType": 0,
       "uuid": 101104022,
       "dropId": [
-        413001
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010304": {
+      "id": 2010304,
+      "collectionType": 0,
+      "uuid": 101104048,
+      "dropId": [
+        41300027
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010305": {
+      "id": 2010305,
+      "collectionType": 0,
+      "uuid": 101104049,
+      "dropId": [
+        41300034
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010306": {
+      "id": 2010306,
+      "collectionType": 0,
+      "uuid": 101104050,
+      "dropId": [
+        41300025
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010307": {
+      "id": 2010307,
+      "collectionType": 0,
+      "uuid": 101104051,
+      "dropId": [
+        41300021
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010308": {
+      "id": 2010308,
+      "collectionType": 0,
+      "uuid": 101104052,
+      "dropId": [
+        41300031
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010309": {
+      "id": 2010309,
+      "collectionType": 0,
+      "uuid": 101104053,
+      "dropId": [
+        41300032
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010310": {
+      "id": 2010310,
+      "collectionType": 0,
+      "uuid": 101104054,
+      "dropId": [
+        41300024
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010311": {
+      "id": 2010311,
+      "collectionType": 0,
+      "uuid": 101104055,
+      "dropId": [
+        41300033
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010312": {
+      "id": 2010312,
+      "collectionType": 0,
+      "uuid": 101104056,
+      "dropId": [
+        41300020
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010313": {
+      "id": 2010313,
+      "collectionType": 0,
+      "uuid": 101104057,
+      "dropId": [
+        41300010
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010314": {
+      "id": 2010314,
+      "collectionType": 0,
+      "uuid": 101104058,
+      "dropId": [
+        41300015
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010315": {
+      "id": 2010315,
+      "collectionType": 0,
+      "uuid": 101104059,
+      "dropId": [
+        41300014
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010316": {
+      "id": 2010316,
+      "collectionType": 0,
+      "uuid": 101104060,
+      "dropId": [
+        41300019
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010317": {
+      "id": 2010317,
+      "collectionType": 0,
+      "uuid": 101104061,
+      "dropId": [
+        41300016
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010318": {
+      "id": 2010318,
+      "collectionType": 0,
+      "uuid": 101104062,
+      "dropId": [
+        41300017
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010319": {
+      "id": 2010319,
+      "collectionType": 0,
+      "uuid": 101104063,
+      "dropId": [
+        41300011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010320": {
+      "id": 2010320,
+      "collectionType": 0,
+      "uuid": 101104064,
+      "dropId": [
+        41300012
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010321": {
+      "id": 2010321,
+      "collectionType": 0,
+      "uuid": 101104065,
+      "dropId": [
+        41300013
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010322": {
+      "id": 2010322,
+      "collectionType": 0,
+      "uuid": 101104066,
+      "dropId": [
+        41300018
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010323": {
+      "id": 2010323,
+      "collectionType": 0,
+      "uuid": 101104067,
+      "dropId": [
+        41300022
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010324": {
+      "id": 2010324,
+      "collectionType": 0,
+      "uuid": 101104068,
+      "dropId": [
+        41300023
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010325": {
+      "id": 2010325,
+      "collectionType": 0,
+      "uuid": 101104069,
+      "dropId": [
+        41300030
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010326": {
+      "id": 2010326,
+      "collectionType": 0,
+      "uuid": 101104070,
+      "dropId": [
+        41300028
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010327": {
+      "id": 2010327,
+      "collectionType": 0,
+      "uuid": 101104071,
+      "dropId": [
+        41300029
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2010328": {
+      "id": 2010328,
+      "collectionType": 0,
+      "uuid": 101104072,
+      "dropId": [
+        41300026
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 2,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "2010401": {
       "id": 2010401,
       "collectionType": 0,
       "uuid": 101104019,
       "dropId": [
-        413005
+        411014
       ],
       "refreshConfigId": 1001,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "111": {
       "id": 111,
@@ -449,7 +3418,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "112": {
       "id": 112,
@@ -461,7 +3433,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "113": {
       "id": 113,
@@ -473,7 +3448,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "121": {
       "id": 121,
@@ -485,7 +3463,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "122": {
       "id": 122,
@@ -497,7 +3478,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "123": {
       "id": 123,
@@ -509,7 +3493,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "124": {
       "id": 124,
@@ -521,7 +3508,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "131": {
       "id": 131,
@@ -533,7 +3523,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "132": {
       "id": 132,
@@ -545,7 +3538,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "133": {
       "id": 133,
@@ -557,7 +3553,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "134": {
       "id": 134,
@@ -569,7 +3568,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010100": {
       "id": 3010100,
@@ -578,11 +3580,14 @@
       "dropId": [
         410012
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010101": {
       "id": 3010101,
@@ -591,11 +3596,14 @@
       "dropId": [
         410013
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010102": {
       "id": 3010102,
@@ -604,11 +3612,14 @@
       "dropId": [
         410014
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010103": {
       "id": 3010103,
@@ -617,11 +3628,14 @@
       "dropId": [
         410015
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010104": {
       "id": 3010104,
@@ -630,11 +3644,14 @@
       "dropId": [
         410016
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010110": {
       "id": 3010110,
@@ -643,11 +3660,14 @@
       "dropId": [
         410017
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010111": {
       "id": 3010111,
@@ -656,11 +3676,14 @@
       "dropId": [
         410018
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010112": {
       "id": 3010112,
@@ -669,11 +3692,14 @@
       "dropId": [
         410019
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010113": {
       "id": 3010113,
@@ -682,11 +3708,14 @@
       "dropId": [
         410020
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010114": {
       "id": 3010114,
@@ -695,11 +3724,14 @@
       "dropId": [
         410021
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010120": {
       "id": 3010120,
@@ -708,11 +3740,14 @@
       "dropId": [
         410022
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010121": {
       "id": 3010121,
@@ -721,11 +3756,14 @@
       "dropId": [
         410023
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010122": {
       "id": 3010122,
@@ -734,11 +3772,14 @@
       "dropId": [
         410024
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010123": {
       "id": 3010123,
@@ -747,11 +3788,14 @@
       "dropId": [
         410025
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010124": {
       "id": 3010124,
@@ -760,11 +3804,14 @@
       "dropId": [
         410026
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010200": {
       "id": 3010200,
@@ -773,11 +3820,14 @@
       "dropId": [
         410027
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010201": {
       "id": 3010201,
@@ -786,11 +3836,14 @@
       "dropId": [
         410028
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010202": {
       "id": 3010202,
@@ -799,11 +3852,14 @@
       "dropId": [
         410029
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010203": {
       "id": 3010203,
@@ -812,11 +3868,14 @@
       "dropId": [
         410030
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010204": {
       "id": 3010204,
@@ -825,11 +3884,14 @@
       "dropId": [
         410031
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010210": {
       "id": 3010210,
@@ -838,11 +3900,14 @@
       "dropId": [
         410032
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010211": {
       "id": 3010211,
@@ -851,11 +3916,14 @@
       "dropId": [
         410033
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010212": {
       "id": 3010212,
@@ -864,11 +3932,14 @@
       "dropId": [
         410034
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010213": {
       "id": 3010213,
@@ -877,11 +3948,14 @@
       "dropId": [
         410035
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010214": {
       "id": 3010214,
@@ -890,11 +3964,14 @@
       "dropId": [
         410036
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010300": {
       "id": 3010300,
@@ -903,11 +3980,14 @@
       "dropId": [
         410037
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010301": {
       "id": 3010301,
@@ -916,11 +3996,14 @@
       "dropId": [
         410038
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010302": {
       "id": 3010302,
@@ -929,11 +4012,14 @@
       "dropId": [
         410039
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010303": {
       "id": 3010303,
@@ -942,11 +4028,14 @@
       "dropId": [
         410040
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010304": {
       "id": 3010304,
@@ -955,11 +4044,14 @@
       "dropId": [
         410041
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010310": {
       "id": 3010310,
@@ -968,11 +4060,14 @@
       "dropId": [
         410042
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010311": {
       "id": 3010311,
@@ -981,11 +4076,14 @@
       "dropId": [
         410043
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010312": {
       "id": 3010312,
@@ -994,11 +4092,14 @@
       "dropId": [
         410044
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010313": {
       "id": 3010313,
@@ -1007,11 +4108,14 @@
       "dropId": [
         410045
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010314": {
       "id": 3010314,
@@ -1020,11 +4124,14 @@
       "dropId": [
         410046
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010320": {
       "id": 3010320,
@@ -1033,11 +4140,14 @@
       "dropId": [
         410047
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010321": {
       "id": 3010321,
@@ -1046,11 +4156,14 @@
       "dropId": [
         410048
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010322": {
       "id": 3010322,
@@ -1059,11 +4172,14 @@
       "dropId": [
         410049
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010323": {
       "id": 3010323,
@@ -1072,11 +4188,14 @@
       "dropId": [
         410050
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010324": {
       "id": 3010324,
@@ -1085,44 +4204,50 @@
       "dropId": [
         410051
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "13010": {
       "id": 13010,
       "collectionType": 0,
       "uuid": 4816,
       "dropId": [
-        411001
+        500006
       ],
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "13020": {
       "id": 13020,
       "collectionType": 0,
       "uuid": 4812,
-      "dropId": [
-        411002
-      ],
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "13031": {
       "id": 13031,
       "collectionType": 0,
-      "uuid": 4814,
-      "dropId": [
-        411003
-      ],
+      "uuid": 4815,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "13032": {
       "id": 13032,
@@ -1130,18 +4255,21 @@
       "uuid": 4814,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "13041": {
       "id": 13041,
       "collectionType": 0,
-      "uuid": 4814,
-      "dropId": [
-        411005
-      ],
+      "uuid": 4815,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "13042": {
       "id": 13042,
@@ -1149,40 +4277,46 @@
       "uuid": 4814,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "12010": {
       "id": 12010,
       "collectionType": 0,
       "uuid": 4816,
       "dropId": [
-        411007
+        500005
       ],
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "12020": {
       "id": 12020,
       "collectionType": 0,
       "uuid": 4812,
-      "dropId": [
-        411008
-      ],
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "12031": {
       "id": 12031,
       "collectionType": 0,
-      "uuid": 4813,
-      "dropId": [
-        411009
-      ],
+      "uuid": 4814,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "12032": {
       "id": 12032,
@@ -1190,18 +4324,21 @@
       "uuid": 4813,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "12041": {
       "id": 12041,
       "collectionType": 0,
-      "uuid": 4813,
-      "dropId": [
-        411011
-      ],
+      "uuid": 4814,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "12042": {
       "id": 12042,
@@ -1209,29 +4346,35 @@
       "uuid": 4813,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "11010": {
       "id": 11010,
       "collectionType": 0,
       "uuid": 4816,
       "dropId": [
-        411013
+        500004
       ],
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "11020": {
       "id": 11020,
       "collectionType": 0,
       "uuid": 4812,
-      "dropId": [
-        411014
-      ],
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "11030": {
       "id": 11030,
@@ -1239,7 +4382,10 @@
       "uuid": 4813,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "11040": {
       "id": 11040,
@@ -1247,7 +4393,10 @@
       "uuid": 4813,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "20000": {
       "id": 20000,
@@ -1260,7 +4409,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": true
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": true,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "20001": {
       "id": 20001,
@@ -1273,7 +4425,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": true
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": true,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "20002": {
       "id": 20002,
@@ -1286,7 +4441,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": true
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": true,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "20003": {
       "id": 20003,
@@ -1299,7 +4457,10 @@
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 0,
-      "wantedPosterUsed": true
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": true,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "30000": {
       "id": 30000,
@@ -1308,10 +4469,14 @@
       "dropId": [
         410001
       ],
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010331": {
       "id": 3010331,
@@ -1320,11 +4485,14 @@
       "dropId": [
         410052
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010332": {
       "id": 3010332,
@@ -1333,11 +4501,14 @@
       "dropId": [
         410053
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010333": {
       "id": 3010333,
@@ -1346,11 +4517,14 @@
       "dropId": [
         410054
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010334": {
       "id": 3010334,
@@ -1359,11 +4533,14 @@
       "dropId": [
         410055
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010335": {
       "id": 3010335,
@@ -1372,11 +4549,14 @@
       "dropId": [
         410056
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010336": {
       "id": 3010336,
@@ -1385,11 +4565,14 @@
       "dropId": [
         410057
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     },
     "3010337": {
       "id": 3010337,
@@ -1398,11 +4581,2803 @@
       "dropId": [
         410058
       ],
-      "refreshConfigId": 1001,
+      "refreshConfigId": 1004,
       "rewardLimitId": 1,
       "autoDestroy": true,
       "radarId": 2,
-      "wantedPosterUsed": false
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40000": {
+      "id": 40000,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414001
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40001": {
+      "id": 40001,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40002": {
+      "id": 40002,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414003
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40003": {
+      "id": 40003,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414004
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40004": {
+      "id": 40004,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414005
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40005": {
+      "id": 40005,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414006
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40006": {
+      "id": 40006,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414007
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40007": {
+      "id": 40007,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414008
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40008": {
+      "id": 40008,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414009
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40009": {
+      "id": 40009,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414010
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40010": {
+      "id": 40010,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40011": {
+      "id": 40011,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414012
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40012": {
+      "id": 40012,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414013
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40013": {
+      "id": 40013,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414014
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40014": {
+      "id": 40014,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414015
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40015": {
+      "id": 40015,
+      "collectionType": 0,
+      "uuid": 101103001,
+      "dropId": [
+        104
+      ],
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "liquidValue": [
+        1,
+        100000
+      ],
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40016": {
+      "id": 40016,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414016
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40017": {
+      "id": 40017,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414017
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40018": {
+      "id": 40018,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414018
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40019": {
+      "id": 40019,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414019
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40020": {
+      "id": 40020,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414020
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40021": {
+      "id": 40021,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414021
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40022": {
+      "id": 40022,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414022
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40023": {
+      "id": 40023,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414023
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40024": {
+      "id": 40024,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414024
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40025": {
+      "id": 40025,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414025
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40026": {
+      "id": 40026,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414026
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40027": {
+      "id": 40027,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414027
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40028": {
+      "id": 40028,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414028
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40029": {
+      "id": 40029,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414029
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40030": {
+      "id": 40030,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414030
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40031": {
+      "id": 40031,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414031
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40032": {
+      "id": 40032,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414032
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40033": {
+      "id": 40033,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414033
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40034": {
+      "id": 40034,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414034
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40035": {
+      "id": 40035,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414035
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40036": {
+      "id": 40036,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414036
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40037": {
+      "id": 40037,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414037
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40038": {
+      "id": 40038,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414038
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40039": {
+      "id": 40039,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414039
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40040": {
+      "id": 40040,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414040
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40041": {
+      "id": 40041,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414041
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40042": {
+      "id": 40042,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414042
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40043": {
+      "id": 40043,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414043
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40044": {
+      "id": 40044,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414044
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40045": {
+      "id": 40045,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414045
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40046": {
+      "id": 40046,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414046
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40047": {
+      "id": 40047,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414047
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40048": {
+      "id": 40048,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414048
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40049": {
+      "id": 40049,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414049
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40050": {
+      "id": 40050,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414050
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40051": {
+      "id": 40051,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414051
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40052": {
+      "id": 40052,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414052
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40053": {
+      "id": 40053,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414053
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40054": {
+      "id": 40054,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414054
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40055": {
+      "id": 40055,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414055
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40056": {
+      "id": 40056,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414056
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40057": {
+      "id": 40057,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414057
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40058": {
+      "id": 40058,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414058
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40059": {
+      "id": 40059,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414059
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40060": {
+      "id": 40060,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414060
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40061": {
+      "id": 40061,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414061
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40062": {
+      "id": 40062,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414062
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40063": {
+      "id": 40063,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414063
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40064": {
+      "id": 40064,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414064
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40065": {
+      "id": 40065,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414065
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40066": {
+      "id": 40066,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414066
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40067": {
+      "id": 40067,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414067
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40068": {
+      "id": 40068,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414068
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40069": {
+      "id": 40069,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414069
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40070": {
+      "id": 40070,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414070
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40071": {
+      "id": 40071,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414071
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40072": {
+      "id": 40072,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414072
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40073": {
+      "id": 40073,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414073
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40074": {
+      "id": 40074,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414074
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40075": {
+      "id": 40075,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414075
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40076": {
+      "id": 40076,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414076
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40077": {
+      "id": 40077,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        40077
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40078": {
+      "id": 40078,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        40078
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40079": {
+      "id": 40079,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414077
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40080": {
+      "id": 40080,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414078
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40081": {
+      "id": 40081,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414079
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40082": {
+      "id": 40082,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        40082
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40083": {
+      "id": 40083,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        40083
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40084": {
+      "id": 40084,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414080
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40085": {
+      "id": 40085,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414081
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40086": {
+      "id": 40086,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414082
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40087": {
+      "id": 40087,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414083
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40088": {
+      "id": 40088,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414084
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40089": {
+      "id": 40089,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414085
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40090": {
+      "id": 40090,
+      "collectionType": 0,
+      "uuid": 101104034,
+      "dropId": [
+        414086
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40091": {
+      "id": 40091,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414087
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40092": {
+      "id": 40092,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414088
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40093": {
+      "id": 40093,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414089
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40094": {
+      "id": 40094,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414090
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40095": {
+      "id": 40095,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414091
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40096": {
+      "id": 40096,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414092
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40097": {
+      "id": 40097,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414093
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40098": {
+      "id": 40098,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414094
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40099": {
+      "id": 40099,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414095
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40100": {
+      "id": 40100,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414096
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40101": {
+      "id": 40101,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414097
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40102": {
+      "id": 40102,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414098
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40103": {
+      "id": 40103,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414099
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40104": {
+      "id": 40104,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414100
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40105": {
+      "id": 40105,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414101
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40106": {
+      "id": 40106,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414102
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40107": {
+      "id": 40107,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414103
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40108": {
+      "id": 40108,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414104
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40109": {
+      "id": 40109,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414105
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40110": {
+      "id": 40110,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414106
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40111": {
+      "id": 40111,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414106
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40112": {
+      "id": 40112,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414107
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40113": {
+      "id": 40113,
+      "collectionType": 0,
+      "uuid": 101104045,
+      "dropId": [
+        414109
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40114": {
+      "id": 40114,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414110
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40115": {
+      "id": 40115,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414111
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40116": {
+      "id": 40116,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414112
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40117": {
+      "id": 40117,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414113
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40118": {
+      "id": 40118,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414114
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40119": {
+      "id": 40119,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414115
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40120": {
+      "id": 40120,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414116
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40121": {
+      "id": 40121,
+      "collectionType": 0,
+      "uuid": 101104032,
+      "dropId": [
+        414117
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40122": {
+      "id": 40122,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414118
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40123": {
+      "id": 40123,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414119
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40124": {
+      "id": 40124,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414120
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40127": {
+      "id": 40127,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414121
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40128": {
+      "id": 40128,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414122
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40129": {
+      "id": 40129,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414123
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40130": {
+      "id": 40130,
+      "collectionType": 0,
+      "uuid": 101104028,
+      "dropId": [
+        414124
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40131": {
+      "id": 40131,
+      "collectionType": 0,
+      "uuid": 101104029,
+      "dropId": [
+        414125
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40132": {
+      "id": 40132,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414126
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40133": {
+      "id": 40133,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414127
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40134": {
+      "id": 40134,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414128
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40135": {
+      "id": 40135,
+      "collectionType": 0,
+      "uuid": 101104033,
+      "dropId": [
+        414129
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40136": {
+      "id": 40136,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414130
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40137": {
+      "id": 40137,
+      "collectionType": 0,
+      "uuid": 101104044,
+      "dropId": [
+        414131
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40138": {
+      "id": 40138,
+      "collectionType": 0,
+      "uuid": 101104093,
+      "dropId": [
+        414132
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40139": {
+      "id": 40139,
+      "collectionType": 0,
+      "uuid": 101104046,
+      "dropId": [
+        414133
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40140": {
+      "id": 40140,
+      "collectionType": 0,
+      "uuid": 101104031,
+      "dropId": [
+        414134
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40141": {
+      "id": 40141,
+      "collectionType": 0,
+      "uuid": 101104030,
+      "dropId": [
+        414135
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40142": {
+      "id": 40142,
+      "collectionType": 0,
+      "uuid": 101104046,
+      "dropId": [
+        414136
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020001": {
+      "id": 2020001,
+      "collectionType": 0,
+      "uuid": 101104096,
+      "dropId": [
+        415011
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020002": {
+      "id": 2020002,
+      "collectionType": 0,
+      "uuid": 101104097,
+      "dropId": [
+        415012
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020003": {
+      "id": 2020003,
+      "collectionType": 0,
+      "uuid": 101104098,
+      "dropId": [
+        415013
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020004": {
+      "id": 2020004,
+      "collectionType": 0,
+      "uuid": 101104099,
+      "dropId": [
+        415014
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020005": {
+      "id": 2020005,
+      "collectionType": 0,
+      "uuid": 101104100,
+      "dropId": [
+        415015
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020006": {
+      "id": 2020006,
+      "collectionType": 0,
+      "uuid": 101104101,
+      "dropId": [
+        415016
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020007": {
+      "id": 2020007,
+      "collectionType": 0,
+      "uuid": 101104102,
+      "dropId": [
+        415017
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020008": {
+      "id": 2020008,
+      "collectionType": 0,
+      "uuid": 101104103,
+      "dropId": [
+        415018
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020009": {
+      "id": 2020009,
+      "collectionType": 0,
+      "uuid": 101104104,
+      "dropId": [
+        415019
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020010": {
+      "id": 2020010,
+      "collectionType": 0,
+      "uuid": 101104105,
+      "dropId": [
+        415020
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020011": {
+      "id": 2020011,
+      "collectionType": 0,
+      "uuid": 101104106,
+      "dropId": [
+        415001
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020012": {
+      "id": 2020012,
+      "collectionType": 0,
+      "uuid": 101104106,
+      "dropId": [
+        415002
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020013": {
+      "id": 2020013,
+      "collectionType": 0,
+      "uuid": 101104106,
+      "dropId": [
+        415003
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020014": {
+      "id": 2020014,
+      "collectionType": 0,
+      "uuid": 101104106,
+      "dropId": [
+        415004
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020015": {
+      "id": 2020015,
+      "collectionType": 0,
+      "uuid": 101104106,
+      "dropId": [
+        415005
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020016": {
+      "id": 2020016,
+      "collectionType": 0,
+      "uuid": 101104107,
+      "dropId": [
+        415006
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020017": {
+      "id": 2020017,
+      "collectionType": 0,
+      "uuid": 101104107,
+      "dropId": [
+        415007
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020018": {
+      "id": 2020018,
+      "collectionType": 0,
+      "uuid": 101104107,
+      "dropId": [
+        415008
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020019": {
+      "id": 2020019,
+      "collectionType": 0,
+      "uuid": 101104107,
+      "dropId": [
+        415009
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020020": {
+      "id": 2020020,
+      "collectionType": 0,
+      "uuid": 101104107,
+      "dropId": [
+        415010
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020021": {
+      "id": 2020021,
+      "collectionType": 0,
+      "uuid": 101104095,
+      "refreshConfigId": 1003,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "liquidValue": [
+        1,
+        5000
+      ],
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020022": {
+      "id": 2020022,
+      "collectionType": 0,
+      "uuid": 101104110,
+      "dropId": [
+        415021
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020023": {
+      "id": 2020023,
+      "collectionType": 0,
+      "uuid": 101104111,
+      "dropId": [
+        415022
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020024": {
+      "id": 2020024,
+      "collectionType": 0,
+      "uuid": 101104112,
+      "dropId": [
+        415023
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020025": {
+      "id": 2020025,
+      "collectionType": 0,
+      "uuid": 101104113,
+      "dropId": [
+        415024
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020026": {
+      "id": 2020026,
+      "collectionType": 0,
+      "uuid": 101104114,
+      "dropId": [
+        415025
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020027": {
+      "id": 2020027,
+      "collectionType": 0,
+      "uuid": 101104115,
+      "dropId": [
+        415026
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "2020028": {
+      "id": 2020028,
+      "collectionType": 0,
+      "uuid": 101104195,
+      "refreshConfigId": 1003,
+      "rewardLimitId": 1,
+      "autoDestroy": false,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "liquidValue": [
+        1,
+        5000
+      ],
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40125": {
+      "id": 40125,
+      "collectionType": 0,
+      "uuid": 101104108,
+      "dropId": [
+        416006
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "40126": {
+      "id": 40126,
+      "collectionType": 0,
+      "uuid": 101104109,
+      "dropId": [
+        416004
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "50001": {
+      "id": 50001,
+      "collectionType": 0,
+      "uuid": 101104116,
+      "dropId": [
+        416028
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "50002": {
+      "id": 50002,
+      "collectionType": 0,
+      "uuid": 101104117,
+      "dropId": [
+        416029
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
+    },
+    "50003": {
+      "id": 50003,
+      "collectionType": 0,
+      "uuid": 101104118,
+      "dropId": [
+        416030
+      ],
+      "refreshConfigId": 1001,
+      "rewardLimitId": 1,
+      "autoDestroy": true,
+      "radarId": 0,
+      "dropCoreCollectionId": 0,
+      "wantedPosterUsed": false,
+      "isSkyCollection": false,
+      "antiCheatId": 0
     }
   }
 }
