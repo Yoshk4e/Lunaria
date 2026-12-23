@@ -4,140 +4,1192 @@
       "id": 1,
       "rewardGroupId": 1,
       "worldLevelLowerLimit": 1,
-      "dropId": 320011,
-      "rewardLimitId": 151,
-      "rewardShow": [
-        "1=0",
-        "14020001=0"
-      ]
+      "rewardLimitId": 151
     },
     "2": {
       "id": 2,
       "rewardGroupId": 1,
       "worldLevelLowerLimit": 2,
-      "dropId": 320012,
-      "rewardLimitId": 151,
-      "rewardShow": [
-        "1=0",
-        "14020001=0"
-      ]
+      "rewardLimitId": 151
     },
     "3": {
       "id": 3,
       "rewardGroupId": 1,
       "worldLevelLowerLimit": 3,
-      "dropId": 320013,
-      "rewardLimitId": 151,
-      "rewardShow": [
-        "1=0",
-        "14020001=0"
-      ]
+      "rewardLimitId": 151
     },
     "4": {
       "id": 4,
       "rewardGroupId": 2,
       "worldLevelLowerLimit": 1,
-      "dropId": 320041,
-      "rewardLimitId": 154,
-      "rewardShow": [
-        "1=0",
-        "14020002=0"
-      ]
+      "rewardLimitId": 154
     },
     "5": {
       "id": 5,
       "rewardGroupId": 2,
       "worldLevelLowerLimit": 2,
-      "dropId": 320042,
-      "rewardLimitId": 154,
-      "rewardShow": [
-        "1=0",
-        "14020002=0"
-      ]
+      "rewardLimitId": 154
     },
     "6": {
       "id": 6,
       "rewardGroupId": 2,
       "worldLevelLowerLimit": 3,
-      "dropId": 320043,
-      "rewardLimitId": 154,
-      "rewardShow": [
-        "1=0",
-        "14020002=0"
-      ]
+      "rewardLimitId": 154
     },
     "7": {
       "id": 7,
       "rewardGroupId": 3,
       "worldLevelLowerLimit": 1,
-      "dropId": 320021,
-      "rewardLimitId": 153,
-      "rewardShow": [
-        "1=0",
-        "14020003=0"
-      ]
+      "rewardLimitId": 153
     },
     "8": {
       "id": 8,
       "rewardGroupId": 3,
       "worldLevelLowerLimit": 2,
-      "dropId": 320022,
-      "rewardLimitId": 153,
-      "rewardShow": [
-        "1=0",
-        "14020003=0"
-      ]
+      "rewardLimitId": 153
     },
     "9": {
       "id": 9,
       "rewardGroupId": 3,
       "worldLevelLowerLimit": 3,
-      "dropId": 320023,
-      "rewardLimitId": 153,
-      "rewardShow": [
-        "1=0",
-        "14020003=0"
-      ]
+      "rewardLimitId": 153
     },
     "10": {
       "id": 10,
       "rewardGroupId": 4,
       "worldLevelLowerLimit": 1,
-      "dropId": 320031,
-      "rewardLimitId": 152,
-      "rewardShow": [
-        "1=0",
-        "14020004=0"
-      ]
+      "rewardLimitId": 152
     },
     "11": {
       "id": 11,
       "rewardGroupId": 4,
       "worldLevelLowerLimit": 2,
-      "dropId": 320032,
-      "rewardLimitId": 152,
-      "rewardShow": [
-        "1=0",
-        "14020004=0"
-      ]
+      "rewardLimitId": 152
     },
     "12": {
       "id": 12,
       "rewardGroupId": 4,
       "worldLevelLowerLimit": 3,
-      "dropId": 320033,
-      "rewardLimitId": 152,
-      "rewardShow": [
-        "1=0",
-        "14020004=0"
-      ]
+      "rewardLimitId": 152
     },
     "13": {
       "id": 13,
       "rewardGroupId": 5,
       "worldLevelLowerLimit": 1,
-      "dropId": 311001,
       "rewardLimitId": 201
+    },
+    "14": {
+      "id": 14,
+      "rewardGroupId": 6,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "15": {
+      "id": 15,
+      "rewardGroupId": 6,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "16": {
+      "id": 16,
+      "rewardGroupId": 6,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "17": {
+      "id": 17,
+      "rewardGroupId": 7,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "18": {
+      "id": 18,
+      "rewardGroupId": 7,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "19": {
+      "id": 19,
+      "rewardGroupId": 7,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "20": {
+      "id": 20,
+      "rewardGroupId": 8,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "21": {
+      "id": 21,
+      "rewardGroupId": 8,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "22": {
+      "id": 22,
+      "rewardGroupId": 8,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "23": {
+      "id": 23,
+      "rewardGroupId": 9,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "24": {
+      "id": 24,
+      "rewardGroupId": 9,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "25": {
+      "id": 25,
+      "rewardGroupId": 9,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "26": {
+      "id": 26,
+      "rewardGroupId": 10,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "27": {
+      "id": 27,
+      "rewardGroupId": 10,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "28": {
+      "id": 28,
+      "rewardGroupId": 10,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "29": {
+      "id": 29,
+      "rewardGroupId": 11,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "30": {
+      "id": 30,
+      "rewardGroupId": 11,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "31": {
+      "id": 31,
+      "rewardGroupId": 11,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "32": {
+      "id": 32,
+      "rewardGroupId": 12,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "33": {
+      "id": 33,
+      "rewardGroupId": 12,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "34": {
+      "id": 34,
+      "rewardGroupId": 12,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "35": {
+      "id": 35,
+      "rewardGroupId": 13,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "36": {
+      "id": 36,
+      "rewardGroupId": 13,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "37": {
+      "id": 37,
+      "rewardGroupId": 13,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "38": {
+      "id": 38,
+      "rewardGroupId": 14,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "39": {
+      "id": 39,
+      "rewardGroupId": 14,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "40": {
+      "id": 40,
+      "rewardGroupId": 14,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "41": {
+      "id": 41,
+      "rewardGroupId": 15,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "42": {
+      "id": 42,
+      "rewardGroupId": 15,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "43": {
+      "id": 43,
+      "rewardGroupId": 15,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "44": {
+      "id": 44,
+      "rewardGroupId": 16,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "45": {
+      "id": 45,
+      "rewardGroupId": 16,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "46": {
+      "id": 46,
+      "rewardGroupId": 16,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "47": {
+      "id": 47,
+      "rewardGroupId": 17,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "48": {
+      "id": 48,
+      "rewardGroupId": 17,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "49": {
+      "id": 49,
+      "rewardGroupId": 17,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "50": {
+      "id": 50,
+      "rewardGroupId": 18,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "51": {
+      "id": 51,
+      "rewardGroupId": 18,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "52": {
+      "id": 52,
+      "rewardGroupId": 18,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "53": {
+      "id": 53,
+      "rewardGroupId": 19,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "54": {
+      "id": 54,
+      "rewardGroupId": 19,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "55": {
+      "id": 55,
+      "rewardGroupId": 19,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "56": {
+      "id": 56,
+      "rewardGroupId": 20,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "57": {
+      "id": 57,
+      "rewardGroupId": 20,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "58": {
+      "id": 58,
+      "rewardGroupId": 20,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "59": {
+      "id": 59,
+      "rewardGroupId": 21,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "60": {
+      "id": 60,
+      "rewardGroupId": 21,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "61": {
+      "id": 61,
+      "rewardGroupId": 21,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "62": {
+      "id": 62,
+      "rewardGroupId": 22,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "63": {
+      "id": 63,
+      "rewardGroupId": 22,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "64": {
+      "id": 64,
+      "rewardGroupId": 22,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "65": {
+      "id": 65,
+      "rewardGroupId": 23,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "66": {
+      "id": 66,
+      "rewardGroupId": 23,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "67": {
+      "id": 67,
+      "rewardGroupId": 23,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "68": {
+      "id": 68,
+      "rewardGroupId": 24,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "69": {
+      "id": 69,
+      "rewardGroupId": 24,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "70": {
+      "id": 70,
+      "rewardGroupId": 24,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "71": {
+      "id": 71,
+      "rewardGroupId": 25,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "72": {
+      "id": 72,
+      "rewardGroupId": 25,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "73": {
+      "id": 73,
+      "rewardGroupId": 25,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "74": {
+      "id": 74,
+      "rewardGroupId": 26,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "75": {
+      "id": 75,
+      "rewardGroupId": 26,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "76": {
+      "id": 76,
+      "rewardGroupId": 26,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "77": {
+      "id": 77,
+      "rewardGroupId": 27,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "78": {
+      "id": 78,
+      "rewardGroupId": 27,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "79": {
+      "id": 79,
+      "rewardGroupId": 27,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "80": {
+      "id": 80,
+      "rewardGroupId": 28,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "81": {
+      "id": 81,
+      "rewardGroupId": 28,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "82": {
+      "id": 82,
+      "rewardGroupId": 28,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "83": {
+      "id": 83,
+      "rewardGroupId": 29,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "84": {
+      "id": 84,
+      "rewardGroupId": 29,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "85": {
+      "id": 85,
+      "rewardGroupId": 29,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "86": {
+      "id": 86,
+      "rewardGroupId": 30,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "87": {
+      "id": 87,
+      "rewardGroupId": 30,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "88": {
+      "id": 88,
+      "rewardGroupId": 30,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "89": {
+      "id": 89,
+      "rewardGroupId": 31,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "90": {
+      "id": 90,
+      "rewardGroupId": 31,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "91": {
+      "id": 91,
+      "rewardGroupId": 31,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20689,
+      "rewardLimitId": 1
+    },
+    "92": {
+      "id": 92,
+      "rewardGroupId": 32,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "93": {
+      "id": 93,
+      "rewardGroupId": 32,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "94": {
+      "id": 94,
+      "rewardGroupId": 32,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "95": {
+      "id": 95,
+      "rewardGroupId": 33,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "96": {
+      "id": 96,
+      "rewardGroupId": 33,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "97": {
+      "id": 97,
+      "rewardGroupId": 33,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320602,
+      "chestCollectionId": 20688,
+      "rewardLimitId": 1
+    },
+    "98": {
+      "id": 98,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320101,
+      "rewardLimitId": 1
+    },
+    "99": {
+      "id": 99,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320102,
+      "rewardLimitId": 1
+    },
+    "100": {
+      "id": 100,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320103,
+      "rewardLimitId": 1
+    },
+    "101": {
+      "id": 101,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320104,
+      "rewardLimitId": 1
+    },
+    "102": {
+      "id": 102,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320105,
+      "rewardLimitId": 1
+    },
+    "103": {
+      "id": 103,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320106,
+      "rewardLimitId": 1
+    },
+    "104": {
+      "id": 104,
+      "rewardGroupId": 34,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320107,
+      "rewardLimitId": 1
+    },
+    "105": {
+      "id": 105,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320201,
+      "rewardLimitId": 1
+    },
+    "106": {
+      "id": 106,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320202,
+      "rewardLimitId": 1
+    },
+    "107": {
+      "id": 107,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320203,
+      "rewardLimitId": 1
+    },
+    "108": {
+      "id": 108,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320204,
+      "rewardLimitId": 1
+    },
+    "109": {
+      "id": 109,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320205,
+      "rewardLimitId": 1
+    },
+    "110": {
+      "id": 110,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320206,
+      "rewardLimitId": 1
+    },
+    "111": {
+      "id": 111,
+      "rewardGroupId": 35,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320207,
+      "rewardLimitId": 1
+    },
+    "112": {
+      "id": 112,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320301,
+      "rewardLimitId": 1
+    },
+    "113": {
+      "id": 113,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320302,
+      "rewardLimitId": 1
+    },
+    "114": {
+      "id": 114,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320303,
+      "rewardLimitId": 1
+    },
+    "115": {
+      "id": 115,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320304,
+      "rewardLimitId": 1
+    },
+    "116": {
+      "id": 116,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320305,
+      "rewardLimitId": 1
+    },
+    "117": {
+      "id": 117,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320306,
+      "rewardLimitId": 1
+    },
+    "118": {
+      "id": 118,
+      "rewardGroupId": 36,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320307,
+      "rewardLimitId": 1
+    },
+    "119": {
+      "id": 119,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320401,
+      "rewardLimitId": 1
+    },
+    "120": {
+      "id": 120,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320402,
+      "rewardLimitId": 1
+    },
+    "121": {
+      "id": 121,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320403,
+      "rewardLimitId": 1
+    },
+    "122": {
+      "id": 122,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320404,
+      "rewardLimitId": 1
+    },
+    "123": {
+      "id": 123,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320405,
+      "rewardLimitId": 1
+    },
+    "124": {
+      "id": 124,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320406,
+      "rewardLimitId": 1
+    },
+    "125": {
+      "id": 125,
+      "rewardGroupId": 37,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320407,
+      "rewardLimitId": 1
+    },
+    "126": {
+      "id": 126,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320501,
+      "rewardLimitId": 1
+    },
+    "127": {
+      "id": 127,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320502,
+      "rewardLimitId": 1
+    },
+    "128": {
+      "id": 128,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320503,
+      "rewardLimitId": 1
+    },
+    "129": {
+      "id": 129,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320504,
+      "rewardLimitId": 1
+    },
+    "130": {
+      "id": 130,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320505,
+      "rewardLimitId": 1
+    },
+    "131": {
+      "id": 131,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320506,
+      "rewardLimitId": 1
+    },
+    "132": {
+      "id": 132,
+      "rewardGroupId": 38,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320507,
+      "rewardLimitId": 1
+    },
+    "133": {
+      "id": 133,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "134": {
+      "id": 134,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "135": {
+      "id": 135,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "136": {
+      "id": 136,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "137": {
+      "id": 137,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "138": {
+      "id": 138,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "139": {
+      "id": 139,
+      "rewardGroupId": 39,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "140": {
+      "id": 140,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "141": {
+      "id": 141,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "142": {
+      "id": 142,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "143": {
+      "id": 143,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "144": {
+      "id": 144,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "145": {
+      "id": 145,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "146": {
+      "id": 146,
+      "rewardGroupId": 40,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "147": {
+      "id": 147,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "148": {
+      "id": 148,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "149": {
+      "id": 149,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "150": {
+      "id": 150,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "151": {
+      "id": 151,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "152": {
+      "id": 152,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "153": {
+      "id": 153,
+      "rewardGroupId": 41,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "154": {
+      "id": 154,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 1,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "155": {
+      "id": 155,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 2,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "156": {
+      "id": 156,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 3,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "157": {
+      "id": 157,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 4,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "158": {
+      "id": 158,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 5,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "159": {
+      "id": 159,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 6,
+      "dropId": 320601,
+      "rewardLimitId": 1
+    },
+    "160": {
+      "id": 160,
+      "rewardGroupId": 42,
+      "worldLevelLowerLimit": 7,
+      "dropId": 320601,
+      "rewardLimitId": 1
     }
   }
 }

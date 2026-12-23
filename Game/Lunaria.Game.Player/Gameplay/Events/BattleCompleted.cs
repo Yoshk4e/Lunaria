@@ -1,3 +1,3 @@
 namespace Lunaria.Game.Player.Gameplay;
 
-public readonly record struct BattleCompleted(uint BattleId) : IGameplayEvent;
+public readonly record struct BattleCompleted(uint BattleId, Msg.EBattleType Type, IReadOnlyList<ulong> Members) : IGameplayEvent;

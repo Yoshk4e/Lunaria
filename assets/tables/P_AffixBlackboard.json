@@ -1,0 +1,811 @@
+{
+  "P_AffixBlackboard": {
+    "1": {
+      "id": 1,
+      "groupId": 101,
+      "key": "WantedCoinCount",
+      "type": 3
+    },
+    "2": {
+      "id": 2,
+      "groupId": 101,
+      "key": "WantedGemRandomTypeCount_1",
+      "type": 4,
+      "params": [
+        1
+      ]
+    },
+    "3": {
+      "id": 3,
+      "groupId": 101,
+      "key": "WantedBlessLeagueCount_1",
+      "type": 5,
+      "params": [
+        1
+      ]
+    },
+    "4": {
+      "id": 4,
+      "groupId": 101,
+      "key": "Rogue_TriggerProb_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "5": {
+      "id": 5,
+      "groupId": 101,
+      "key": "Rogue_TriggerProb_Multi",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "6": {
+      "id": 6,
+      "groupId": 101,
+      "key": "Rogue_HighFreq_BaseScale",
+      "type": 1,
+      "initValue": 6.25
+    },
+    "7": {
+      "id": 7,
+      "groupId": 101,
+      "key": "Rogue_LowFreq_BaseScale",
+      "type": 1,
+      "initValue": 25.0
+    },
+    "8": {
+      "id": 8,
+      "groupId": 101,
+      "key": "Rogue_Break_BaseScale",
+      "type": 1,
+      "initValue": 62.5
+    },
+    "9": {
+      "id": 9,
+      "groupId": 101,
+      "key": "Rogue_Dot_BaseScale",
+      "type": 1,
+      "initValue": 12.5
+    },
+    "10": {
+      "id": 10,
+      "groupId": 101,
+      "key": "Rogue_HighFreq_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "11": {
+      "id": 11,
+      "groupId": 101,
+      "key": "Rogue_LowFreq_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "12": {
+      "id": 12,
+      "groupId": 101,
+      "key": "Rogue_Break_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "13": {
+      "id": 13,
+      "groupId": 101,
+      "key": "Rogue_Dot_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "14": {
+      "id": 14,
+      "groupId": 101,
+      "key": "Rogue_HighFreq_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "15": {
+      "id": 15,
+      "groupId": 101,
+      "key": "Rogue_LowFreq_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "16": {
+      "id": 16,
+      "groupId": 101,
+      "key": "Rogue_Break_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "17": {
+      "id": 17,
+      "groupId": 101,
+      "key": "Rogue_Dot_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "18": {
+      "id": 18,
+      "groupId": 101,
+      "key": "Rogue_Dot_Interval",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "19": {
+      "id": 19,
+      "groupId": 101,
+      "key": "Rogue_Dot_StackLimit",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "20": {
+      "id": 20,
+      "groupId": 101,
+      "key": "Rogue_TaskTrigger_Mul",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "21": {
+      "id": 21,
+      "groupId": 101,
+      "key": "Rogue_RoleLevel_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "22": {
+      "id": 22,
+      "groupId": 101,
+      "key": "Rogue_Shield_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "23": {
+      "id": 23,
+      "groupId": 101,
+      "key": "Rogue_ATK_CriticalChance",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "24": {
+      "id": 24,
+      "groupId": 101,
+      "key": "Rogue_ATK_CriticalDamage",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "25": {
+      "id": 25,
+      "groupId": 101,
+      "key": "RogueATK_Abn_CriticalChance",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "26": {
+      "id": 26,
+      "groupId": 101,
+      "key": "Rogue_ATK_Abn_CriticalDamage",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "27": {
+      "id": 27,
+      "groupId": 101,
+      "key": "Rogue_ATK_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "28": {
+      "id": 28,
+      "groupId": 101,
+      "key": "Rogue_MAXHP_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "29": {
+      "id": 29,
+      "groupId": 101,
+      "key": "Rogue_SHIELD_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "30": {
+      "id": 30,
+      "groupId": 101,
+      "key": "Rogue_HighFreq_FinalScale",
+      "type": 1,
+      "initValue": 6.25
+    },
+    "31": {
+      "id": 31,
+      "groupId": 101,
+      "key": "Rogue_LowFreq_FinalScale",
+      "type": 1,
+      "initValue": 25.0
+    },
+    "32": {
+      "id": 32,
+      "groupId": 101,
+      "key": "Rogue_Break_FinalScale",
+      "type": 1,
+      "initValue": 62.5
+    },
+    "33": {
+      "id": 33,
+      "groupId": 101,
+      "key": "Rogue_Dot_FinalScale",
+      "type": 1,
+      "initValue": 12.5
+    },
+    "34": {
+      "id": 34,
+      "groupId": 101,
+      "key": "Rogue_18136Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "35": {
+      "id": 35,
+      "groupId": 101,
+      "key": "Rogue_18144Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "36": {
+      "id": 36,
+      "groupId": 101,
+      "key": "Rogue_18153Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "37": {
+      "id": 37,
+      "groupId": 101,
+      "key": "Rogue_18161Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "38": {
+      "id": 38,
+      "groupId": 101,
+      "key": "Rogue_18240Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "39": {
+      "id": 39,
+      "groupId": 102,
+      "key": "WantedCoinCount",
+      "type": 3
+    },
+    "40": {
+      "id": 40,
+      "groupId": 102,
+      "key": "WantedGemRandomTypeCount_1",
+      "type": 4,
+      "params": [
+        1
+      ]
+    },
+    "41": {
+      "id": 41,
+      "groupId": 102,
+      "key": "WantedBlessLeagueCount_1",
+      "type": 5,
+      "params": [
+        1
+      ]
+    },
+    "42": {
+      "id": 42,
+      "groupId": 102,
+      "key": "Rogue_TriggerProb_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "43": {
+      "id": 43,
+      "groupId": 102,
+      "key": "Rogue_TriggerProb_Multi",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "44": {
+      "id": 44,
+      "groupId": 102,
+      "key": "Rogue_HighFreq_BaseScale",
+      "type": 1,
+      "initValue": 6.25
+    },
+    "45": {
+      "id": 45,
+      "groupId": 102,
+      "key": "Rogue_LowFreq_BaseScale",
+      "type": 1,
+      "initValue": 25.0
+    },
+    "46": {
+      "id": 46,
+      "groupId": 102,
+      "key": "Rogue_Break_BaseScale",
+      "type": 1,
+      "initValue": 62.5
+    },
+    "47": {
+      "id": 47,
+      "groupId": 102,
+      "key": "Rogue_Dot_BaseScale",
+      "type": 1,
+      "initValue": 12.5
+    },
+    "48": {
+      "id": 48,
+      "groupId": 102,
+      "key": "Rogue_HighFreq_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "49": {
+      "id": 49,
+      "groupId": 102,
+      "key": "Rogue_LowFreq_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "50": {
+      "id": 50,
+      "groupId": 102,
+      "key": "Rogue_Break_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "51": {
+      "id": 51,
+      "groupId": 102,
+      "key": "Rogue_Dot_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "52": {
+      "id": 52,
+      "groupId": 102,
+      "key": "Rogue_HighFreq_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "53": {
+      "id": 53,
+      "groupId": 102,
+      "key": "Rogue_LowFreq_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "54": {
+      "id": 54,
+      "groupId": 102,
+      "key": "Rogue_Break_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "55": {
+      "id": 55,
+      "groupId": 102,
+      "key": "Rogue_Dot_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "56": {
+      "id": 56,
+      "groupId": 102,
+      "key": "Rogue_Dot_Interval",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "57": {
+      "id": 57,
+      "groupId": 102,
+      "key": "Rogue_Dot_StackLimit",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "58": {
+      "id": 58,
+      "groupId": 102,
+      "key": "Rogue_TaskTrigger_Mul",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "59": {
+      "id": 59,
+      "groupId": 102,
+      "key": "Rogue_RoleLevel_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "60": {
+      "id": 60,
+      "groupId": 102,
+      "key": "Rogue_Shield_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "61": {
+      "id": 61,
+      "groupId": 102,
+      "key": "Rogue_ATK_CriticalChance",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "62": {
+      "id": 62,
+      "groupId": 102,
+      "key": "Rogue_ATK_CriticalDamage",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "63": {
+      "id": 63,
+      "groupId": 102,
+      "key": "RogueATK_Abn_CriticalChance",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "64": {
+      "id": 64,
+      "groupId": 102,
+      "key": "Rogue_ATK_Abn_CriticalDamage",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "65": {
+      "id": 65,
+      "groupId": 102,
+      "key": "Rogue_ATK_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "66": {
+      "id": 66,
+      "groupId": 102,
+      "key": "Rogue_MAXHP_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "67": {
+      "id": 67,
+      "groupId": 102,
+      "key": "Rogue_SHIELD_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "68": {
+      "id": 68,
+      "groupId": 102,
+      "key": "Rogue_HighFreq_FinalScale",
+      "type": 1,
+      "initValue": 6.25
+    },
+    "69": {
+      "id": 69,
+      "groupId": 102,
+      "key": "Rogue_LowFreq_FinalScale",
+      "type": 1,
+      "initValue": 25.0
+    },
+    "70": {
+      "id": 70,
+      "groupId": 102,
+      "key": "Rogue_Break_FinalScale",
+      "type": 1,
+      "initValue": 62.5
+    },
+    "71": {
+      "id": 71,
+      "groupId": 102,
+      "key": "Rogue_Dot_FinalScale",
+      "type": 1,
+      "initValue": 12.5
+    },
+    "72": {
+      "id": 72,
+      "groupId": 102,
+      "key": "Rogue_18136Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "73": {
+      "id": 73,
+      "groupId": 102,
+      "key": "Rogue_18144Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "74": {
+      "id": 74,
+      "groupId": 102,
+      "key": "Rogue_18153Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "75": {
+      "id": 75,
+      "groupId": 102,
+      "key": "Rogue_18161Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "76": {
+      "id": 76,
+      "groupId": 102,
+      "key": "Rogue_18240Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "77": {
+      "id": 77,
+      "groupId": 103,
+      "key": "WantedCoinCount",
+      "type": 3
+    },
+    "78": {
+      "id": 78,
+      "groupId": 103,
+      "key": "WantedGemRandomTypeCount_1",
+      "type": 4,
+      "params": [
+        1
+      ]
+    },
+    "79": {
+      "id": 79,
+      "groupId": 103,
+      "key": "WantedBlessLeagueCount_1",
+      "type": 5,
+      "params": [
+        1
+      ]
+    },
+    "80": {
+      "id": 80,
+      "groupId": 103,
+      "key": "Rogue_TriggerProb_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "81": {
+      "id": 81,
+      "groupId": 103,
+      "key": "Rogue_TriggerProb_Multi",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "82": {
+      "id": 82,
+      "groupId": 103,
+      "key": "Rogue_HighFreq_BaseScale",
+      "type": 1,
+      "initValue": 6.25
+    },
+    "83": {
+      "id": 83,
+      "groupId": 103,
+      "key": "Rogue_LowFreq_BaseScale",
+      "type": 1,
+      "initValue": 25.0
+    },
+    "84": {
+      "id": 84,
+      "groupId": 103,
+      "key": "Rogue_Break_BaseScale",
+      "type": 1,
+      "initValue": 62.5
+    },
+    "85": {
+      "id": 85,
+      "groupId": 103,
+      "key": "Rogue_Dot_BaseScale",
+      "type": 1,
+      "initValue": 12.5
+    },
+    "86": {
+      "id": 86,
+      "groupId": 103,
+      "key": "Rogue_HighFreq_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "87": {
+      "id": 87,
+      "groupId": 103,
+      "key": "Rogue_LowFreq_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "88": {
+      "id": 88,
+      "groupId": 103,
+      "key": "Rogue_Break_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "89": {
+      "id": 89,
+      "groupId": 103,
+      "key": "Rogue_Dot_BaseScale_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "90": {
+      "id": 90,
+      "groupId": 103,
+      "key": "Rogue_HighFreq_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "91": {
+      "id": 91,
+      "groupId": 103,
+      "key": "Rogue_LowFreq_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "92": {
+      "id": 92,
+      "groupId": 103,
+      "key": "Rogue_Break_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "93": {
+      "id": 93,
+      "groupId": 103,
+      "key": "Rogue_Dot_BaseScale_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "94": {
+      "id": 94,
+      "groupId": 103,
+      "key": "Rogue_Dot_Interval",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "95": {
+      "id": 95,
+      "groupId": 103,
+      "key": "Rogue_Dot_StackLimit",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "96": {
+      "id": 96,
+      "groupId": 103,
+      "key": "Rogue_TaskTrigger_Mul",
+      "type": 1,
+      "initValue": 1.0
+    },
+    "97": {
+      "id": 97,
+      "groupId": 103,
+      "key": "Rogue_RoleLevel_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "98": {
+      "id": 98,
+      "groupId": 103,
+      "key": "Rogue_Shield_Add",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "99": {
+      "id": 99,
+      "groupId": 103,
+      "key": "Rogue_ATK_CriticalChance",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "100": {
+      "id": 100,
+      "groupId": 103,
+      "key": "Rogue_ATK_CriticalDamage",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "101": {
+      "id": 101,
+      "groupId": 103,
+      "key": "RogueATK_Abn_CriticalChance",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "102": {
+      "id": 102,
+      "groupId": 103,
+      "key": "Rogue_ATK_Abn_CriticalDamage",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "103": {
+      "id": 103,
+      "groupId": 103,
+      "key": "Rogue_ATK_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "104": {
+      "id": 104,
+      "groupId": 103,
+      "key": "Rogue_MAXHP_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "105": {
+      "id": 105,
+      "groupId": 103,
+      "key": "Rogue_SHIELD_Multi",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "106": {
+      "id": 106,
+      "groupId": 103,
+      "key": "Rogue_HighFreq_FinalScale",
+      "type": 1,
+      "initValue": 6.25
+    },
+    "107": {
+      "id": 107,
+      "groupId": 103,
+      "key": "Rogue_LowFreq_FinalScale",
+      "type": 1,
+      "initValue": 25.0
+    },
+    "108": {
+      "id": 108,
+      "groupId": 103,
+      "key": "Rogue_Break_FinalScale",
+      "type": 1,
+      "initValue": 62.5
+    },
+    "109": {
+      "id": 109,
+      "groupId": 103,
+      "key": "Rogue_Dot_FinalScale",
+      "type": 1,
+      "initValue": 12.5
+    },
+    "110": {
+      "id": 110,
+      "groupId": 103,
+      "key": "Rogue_18136Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "111": {
+      "id": 111,
+      "groupId": 103,
+      "key": "Rogue_18144Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "112": {
+      "id": 112,
+      "groupId": 103,
+      "key": "Rogue_18153Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "113": {
+      "id": 113,
+      "groupId": 103,
+      "key": "Rogue_18161Count",
+      "type": 1,
+      "initValue": 0.0
+    },
+    "114": {
+      "id": 114,
+      "groupId": 103,
+      "key": "Rogue_18240Count",
+      "type": 1,
+      "initValue": 0.0
+    }
+  }
+}

@@ -28,6 +28,16 @@ public sealed class AttributeColumns
         _multipliers = _flat.ToDictionary(pair => pair.Key + "multi", pair => pair.Value);
     }
 
+    public AttributeModifier Parse(string name, int value)
+    {
+        var key = Normalize(name);
+        if (_flat.TryGetValue(key, out var flat)) return new(flat, value, 0, 0);
+        if (_increase.TryGetValue(key, out var increase)) return new(increase, 0, 0, value);
+        if (_additive.TryGetValue(key, out var additive)) return new(additive, 0, value, 0);
+        if (_multipliers.TryGetValue(key, out var multiplier)) return new(multiplier, 0, 0, value);
+        throw new ResourceException("Attribute columns", $"Unknown attribute {name}.");
+    }
+
     public AttributeModifier[] Of<T>(T row) where T : class
     {
         if (!_columns.TryGetValue(typeof(T), out var columns))

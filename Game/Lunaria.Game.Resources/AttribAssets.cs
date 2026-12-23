@@ -1,16 +1,18 @@
 using Lunaria.Game.Resources.Tables;
+using Msg;
 
 namespace Lunaria.Game.Resources;
 
 /// <summary>
 /// The client merges fixed attributes in OutsideAttributeData.lua. Sending them here would double their values.
 /// </summary>
-public sealed class AttribAssets
+public sealed partial class AttribAssets
 {
     private const uint AttributeScale = 10_000;
     private readonly Dictionary<uint, PDevelopAttributeTable> _develop = [];
     private readonly Dictionary<uint, AttributeModifier[]> _developStats = [];
     private readonly Dictionary<uint, CFixedAttributeTable> _fixed = [];
+    private readonly Dictionary<uint, AttributeModifier[]> _fixedStats = [];
     private readonly InsideAttributeAssets _inside;
     private readonly (int Id, int Value)[] _outsideDefaults;
 
@@ -31,6 +33,7 @@ public sealed class AttribAssets
         foreach (var row in fixedTable.Values)
         {
             _fixed[row.Id] = row;
+            _fixedStats[row.Id] = columns.Of(row);
         }
 
         _outsideDefaults = outside.Values

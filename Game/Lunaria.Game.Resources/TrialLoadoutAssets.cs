@@ -20,17 +20,20 @@ public sealed partial class TrialLoadoutAssets
         _subLoadouts = assets.PTmpSubEquipmentTable.Values.ToDictionary(row => row.Id);
     }
 
-    public IEnumerable<AttributeModifier> Modifiers(uint character, PTmpTrainingGroupTable training, uint ownedConstellation)
+    public IEnumerable<AttributeModifier> Modifiers(uint character, PTmpTrainingGroupTable training, uint ownedConstellation) =>
+        SourcedModifiers(character, training, ownedConstellation).Select(row => row.Modifier);
+
+    public IEnumerable<SourcedAttributeModifier> SourcedModifiers(uint character, PTmpTrainingGroupTable training, uint ownedConstellation)
     {
         var constellation = training.ConstellationType switch {
             TmpCharacterConstellationType.Config => training.Constellation,
             TmpCharacterConstellationType.Mapping => ownedConstellation,
             _ => throw new ResourceException("P_TmpTrainingGroupTable.json", $"unknown constellation mode at {training.Id}")
         };
-        return TalentModifiers(character, training.TalentDataId)
-            .Concat(MotiveModifiers(training.MotiveDataId))
-            .Concat(_assets.Equipment.Modifiers(EquipmentLoadouts(training)))
-            .Concat(_assets.Constellations.Modifiers(character, constellation));
+        return TalentModifiers(character, training.TalentDataId).Select(row => new SourcedAttributeModifier(OutsideAttributeSource.Talent, row))
+            .Concat(MotiveModifiers(training.MotiveDataId).Select(row => new SourcedAttributeModifier(OutsideAttributeSource.Motive, row)))
+            .Concat(_assets.Equipment.Modifiers(EquipmentLoadouts(training)).Select(row => new SourcedAttributeModifier(OutsideAttributeSource.Equipment, row)))
+            .Concat(_assets.Constellations.Modifiers(character, constellation).Select(row => new SourcedAttributeModifier(OutsideAttributeSource.Constellation, row)));
     }
 
     private IEnumerable<AttributeModifier> TalentModifiers(uint character, uint id)

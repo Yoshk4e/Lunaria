@@ -1,4 +1,5 @@
 using Google.Protobuf;
+using Lunaria.Common.Tracking;
 using Lunaria.Game.Battle;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
@@ -8,24 +9,46 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    [Untracked] private IReadOnlyList<ulong> _battleTrustMembers = [];
     public Lunaria.Game.Battle.BattleSession? CurrentBattle => Battles.Current;
     /// <summary>Patrol clusters still cooling down, as SC_PATROL_MONSTER_RES lists them.</summary>
     public IReadOnlyList<long> PatrolCooldowns =>
         Battles.PatrolCooldownEnds.Where(pair => pair.Value > UtcNow).Select(pair => pair.Key).ToArray();
 
-    public int EnterBattle(EBattleType type, uint fieldId, uint instanceId, EnmMonsterFromType monsterFrom)
+    public int EnterBattle(CSEnterBattle request)
     {
         using var operationTime = BeginOperation();
+        var type = request.BattleType;
+        var fieldId = request.BattleFieldId;
+        var instanceId = request.BattleInstId;
+        var monsterFrom = request.MonsterFromType;
+        var playId = request.BattlePlayId;
+        if (!ValidBattleBlackboard(type, request.BlackboardGroup)) return (int)EnmTextCode.EnmTextWrongParam;
         if (!BattleContextMatches(type, fieldId, "entry")) return (int)EnmTextCode.EnmTextBattleStateNotMatch;
+        if (type == EBattleType.EnmBattleTypeAbyss && Abyss.Active?.PlayId != playId) return (int)EnmTextCode.EnmTextBattleStateNotMatch;
         // Select the correct story/dungeon/Wanted team before the battle freezes it.
         if (Battles.Current is null) ReconcileTemporaryTeam();
-        return Battles.Enter(type, fieldId, instanceId, monsterFrom);
+        var before = Wanted.ToResource();
+        var wasActive = Battles.Current is not null;
+        var result = Battles.Enter(new BattleSession(type, fieldId, instanceId, monsterFrom, Started: false, Paused: false) {
+            Uid = Guid.Next(), RandomSeed = (uint)Random.Shared.Next(1, int.MaxValue), PlayId = playId
+        });
+        if (result == 0 && !wasActive) _battleTrustMembers = CurrentTeamMembers().ToArray();
+        if (result == 0 && !wasActive && type == EBattleType.EnmBattleTypeWanted)
+        {
+            Wanted.OnBattleStarted();
+            Gameplay.Publish(new WantedResourcesChanged(before));
+        }
+        return result;
     }
 
-    public int StartBattle(EBattleType type, uint fieldId)
+    public int StartBattle(CSStartBattle request)
     {
         using var operationTime = BeginOperation();
-        return BattleContextMatches(type, fieldId, "start") ? Battles.Start(type, fieldId)
+        if (Battles.Current is not { } battle || battle.Uid != request.BattleUid)
+            return (int)EnmTextCode.EnmTextBattleVerifyBattleUidMismatch;
+        if (!BattleData.Matches(request.BattleKey, request.BattleType, battle.PlayId)) return (int)EnmTextCode.EnmTextBattleDataNotExist;
+        return BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ? Battles.Start(request.BattleType, request.BattleFieldId, request.BattleKey)
             : (int)EnmTextCode.EnmTextBattleStateNotMatch;
     }
 
@@ -48,6 +71,8 @@ public sealed partial class Player
 
     private string? BattleContextRefusal(EBattleType type, uint fieldId)
     {
+        if (type == EBattleType.EnmBattleTypeAbyss) return InAbyss && Abyss.MatchesBattle(fieldId) ? null : "not the active Abyss room";
+        if (InAbyss) return "Abyss room in progress";
         if (type == EBattleType.EnmBattleTypeWanted)
             return Wanted.MatchesBattle(fieldId) ? null : $"not a battle of wanted entry {Wanted.CurrentEntryId} step {Wanted.CurrentStep}";
         if (InWantedRun) return $"wanted entry {Wanted.CurrentEntryId} in progress";
@@ -66,7 +91,11 @@ public sealed partial class Player
         if (!Enum.IsDefined(report.BattleResult)
             || !Enum.IsDefined(report.MonsterFromType)
             || Battles.Current is { } running
-            && (running.BattleInstId != 0 && running.BattleInstId != report.BattleInstId
+            && (running.Uid != report.BattleUid || running.PlayId != report.BattlePlayId || running.DataKey != report.BattleKey
+                || !BattleData.EchoMatches(report.BattleKey, report.AntiCheatData)
+                || !ValidBattleBlackboard(report.BattleType, report.BlackboardGroup)
+                || report.BlackboardGroup == 0 && report.BlackboardChars.Count != 0
+                || running.BattleInstId != 0 && running.BattleInstId != report.BattleInstId
                 || running.MonsterFrom != default && running.MonsterFrom != report.MonsterFromType))
         {
             Log.Flag("battle leave refused for type {BattleType} field {BattleFieldId} instance {BattleInstId} source {MonsterFrom} result {Result}",
@@ -74,6 +103,9 @@ public sealed partial class Player
             return new BattleLeaveOutcome((int)EnmTextCode.EnmTextBattleStateNotMatch, RewardDelivery.Empty, false,
                 RewardDelivery.Empty, []);
         }
+        var blackboard = report.BlackboardGroup == 0 ? null : BlackboardContext(report.BlackboardGroup);
+        if (blackboard is not null && Blackboards.CheckUpdate(blackboard, report.BlackboardChars) != 0)
+            return new BattleLeaveOutcome((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, false, RewardDelivery.Empty, []);
         var settlement = Battles.Leave(report.BattleType, report.BattleFieldId,
             report.BattleResult == EBattleResultType.EnmBattleResultTypeSuccess);
 
@@ -85,10 +117,16 @@ public sealed partial class Player
                 RewardDelivery.Empty, []);
         }
 
+        if (blackboard is not null) Blackboards.Apply(blackboard, report.BlackboardChars);
+        var exposeError = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeExpose
+            ? CheckExposeBattleLimits(report) : null;
+        var rewardsAllowed = settlement.Victory && exposeError is null;
+        if (report.BattleType == EBattleType.EnmBattleTypeAbyss) Abyss.RecordBattle(report.BattleFieldId, settlement.Victory);
+
         // Ignore client vitals of -1, which mean untracked.
         var changed = new List<ulong>();
         var respawn = report.BattleResult == EBattleResultType.EnmBattleResultTypeDeadFail
-            && report.BattleType != EBattleType.EnmBattleTypeWanted;
+            && report.BattleType is not (EBattleType.EnmBattleTypeWanted or EBattleType.EnmBattleTypeAbyss);
 
         foreach (var character in report.CharacterData)
         {
@@ -113,6 +151,8 @@ public sealed partial class Player
 
         // battle_inst_id names the static patrol cluster (its TemplateID). Quest-spawned groups do not cool down.
         var notifications = new List<IMessage>();
+        if (rewardsAllowed && report.BattleType == EBattleType.EnmBattleTypeExpose)
+            notifications.AddRange(SettleExposeBattle(report));
         if (settlement.Victory && report.BattleType == EBattleType.EnmBattleTypePatrol
             && report.MonsterFromType == EnmMonsterFromType.EmonsterFromTable && report.BattleInstId != 0)
         {
@@ -122,15 +162,22 @@ public sealed partial class Player
 
         var (buffUpdates, buffRemoved) = Buffs.BattleEnded(UtcNow);
 
+        Dungeons.OnBattleEnded(report.BattleFieldId, settlement.Victory);
+
         var wantedBefore = Wanted.ToResource();
+        var wantedNpcsBefore = Wanted.Npcs();
         var (stepCompleted, _, stepDrop) = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeWanted
             && Wanted.MatchesBattle(report.BattleFieldId) ?
-            Wanted.OnBattleEnded(success: true) :
+            Wanted.OnBattleEnded(success: true, defeatedEnemies: checked((uint)(report.BattleEndInfo?.Monsters.Count ?? 0))) :
             (false, null, []);
-        if (stepCompleted) Gameplay.Publish(new WantedResourcesChanged(wantedBefore));
+        if (stepCompleted)
+        {
+            Gameplay.Publish(new WantedResourcesChanged(wantedBefore));
+            NotifyWantedNpcs(wantedNpcsBefore);
+        }
 
-        if (settlement.Victory)
-            Gameplay.Publish(new BattleCompleted(report.BattleFieldId));
+        if (rewardsAllowed)
+            Gameplay.Publish(new BattleCompleted(report.BattleFieldId, report.BattleType, _battleTrustMembers));
 
         if (changed.Count > 0)
             Gameplay.Publish(new VitalsChanged(changed));
@@ -145,9 +192,9 @@ public sealed partial class Player
         ReconcileTemporaryTeam();
 
         return new BattleLeaveOutcome(
-            settlement.Result,
-            stepCompleted ? GrantRewards(stepDrop, EnmItemReason.EnmItemChangeWantedStep) : RewardDelivery.Empty, stepCompleted,
-            settlement.Victory && report.BattleType != EBattleType.EnmBattleTypeWanted ? GrantBattleLoot(report.BattleFieldId) : RewardDelivery.Empty,
+            exposeError ?? settlement.Result,
+            stepCompleted ? GrantRewards(stepDrop, EnmItemReason.EnmItemChangeWantedStepFinish) : RewardDelivery.Empty, stepCompleted,
+            rewardsAllowed && report.BattleType != EBattleType.EnmBattleTypeWanted ? GrantBattleLoot(report.BattleFieldId) : RewardDelivery.Empty,
             notifications);
     }
 

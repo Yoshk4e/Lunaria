@@ -3,23 +3,34 @@ using Msg;
 
 namespace Lunaria.GameServer.Handlers.Recv;
 
-public sealed class HandleLeaveBattle
+public sealed class HandleLeaveBattle(Lunaria.Game.Player.Persistence.BattleLogRepository reports)
 {
     [RequireLogin(Reply = typeof(SCLeaveBattle))]
     [GameHandler(EClientServerCmds.CsLeaveBattle)]
     public async Task OnPacket(NetContext ctx, CSLeaveBattle req)
     {
+        var refusal = ctx.Player.CurrentBattle?.Uid != req.BattleUid ? EnmTextCode.EnmTextBattleVerifyBattleUidMismatch
+            : !await reports.HasReportAsync(ctx.Player.Roles.Active()!.Id, req.BattleUid) ? EnmTextCode.EnmTextBattleVerifyLogMissing : EnmTextCode.EnmTextOk;
+        if (refusal != EnmTextCode.EnmTextOk)
+        {
+            await ctx.SendAsync(new SCLeaveBattle {
+                Ret = (int)refusal, BattleUid = req.BattleUid,
+                BattleType = req.BattleType, BattleFieldId = req.BattleFieldId
+            });
+            return;
+        }
         var outcome = ctx.Player.LeaveBattle(req);
         var reborn = ctx.Player.Map.RebornPoint();
 
         await ctx.SendAsync(new SCLeaveBattle {
             Ret = outcome.Result,
+            BattleUid = req.BattleUid,
             BattleType = req.BattleType,
             BattleFieldId = req.BattleFieldId,
             BattleResult = req.BattleResult,
             // A wiped hotel (Wanted) battle is retried in place, so no respawn point is sent.
             ExtraInfo = req.BattleResult == EBattleResultType.EnmBattleResultTypeDeadFail
-                && req.BattleType != EBattleType.EnmBattleTypeWanted ?
+                && req.BattleType is not (EBattleType.EnmBattleTypeWanted or EBattleType.EnmBattleTypeAbyss) ?
                 new BattleExtraInfo {
                     RebornMapId = reborn.MapId,
                     RebornSavepoint = reborn.Savepoint
@@ -40,7 +51,7 @@ public sealed class HandleLeaveBattle
                 await ctx.NotifyAsync(outcome.WantedReward.Presentation).ConfigureAwait(false);
             }
 
-            if (ctx.Player.Wanted.ToStepNotification() is {} step)
+            if (ctx.Player.Wanted.ToStepNotification() is { } step)
                 await ctx.NotifyAsync(step).ConfigureAwait(false);
         }
     }

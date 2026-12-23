@@ -12,7 +12,13 @@ public sealed record BattleSession(
     EnmMonsterFromType MonsterFrom,
     bool Started,
     bool Paused
-);
+)
+{
+    public ulong Uid { get; init; }
+    public uint RandomSeed { get; init; }
+    public ulong PlayId { get; init; }
+    public long DataKey { get; init; }
+}
 
 public sealed record BattleSettlement(int Result, bool Accepted, bool Begun, bool Victory);
 
@@ -78,8 +84,12 @@ public sealed partial class BattleManager : TrackedObject
         return expired;
     }
 
-    public int Enter(EBattleType type, uint battleFieldId, uint battleInstId, EnmMonsterFromType monsterFrom)
+    public int Enter(BattleSession session)
     {
+        var type = session.Type;
+        var battleFieldId = session.BattleFieldId;
+        var battleInstId = session.BattleInstId;
+        var monsterFrom = session.MonsterFrom;
         var code = Validate(type);
 
         if (code != 0)
@@ -91,30 +101,30 @@ public sealed partial class BattleManager : TrackedObject
             return (int)EnmTextCode.EnmTextBattleStateNotMatch;
         }
 
-        if (Current is {} running)
+        if (Current is { } running)
         {
             var same = running.Type == type && running.BattleFieldId == battleFieldId
-                && running.BattleInstId == battleInstId && running.MonsterFrom == monsterFrom;
+                && running.BattleInstId == battleInstId && running.MonsterFrom == monsterFrom && running.PlayId == session.PlayId;
             if (!same)
                 Log.Flag("battle entry refused for type {BattleType} field {BattleFieldId} instance {BattleInstId} source {MonsterFrom}, active type {ActiveType} field {ActiveFieldId} instance {ActiveInstId} source {ActiveMonsterFrom}",
                     type, battleFieldId, battleInstId, monsterFrom, running.Type, running.BattleFieldId, running.BattleInstId, running.MonsterFrom);
             return same ? 0 : (int)EnmTextCode.EnmTextBattleAleardyExist;
         }
 
-        Current = new BattleSession(type, battleFieldId, battleInstId, monsterFrom, Started: false, Paused: false);
+        Current = session;
         Log.State("battle entered with type {BattleType} field {BattleFieldId} instance {BattleInstId} source {MonsterFrom}",
             type, battleFieldId, battleInstId, monsterFrom);
         return 0;
     }
 
-    public int Start(EBattleType type, uint battleFieldId)
+    public int Start(EBattleType type, uint battleFieldId, long dataKey)
     {
         var code = Validate(type);
 
         if (code != 0)
             return code;
 
-        if (Current is not {} running
+        if (Current is not { } running
             || running.Type != type
             || running.BattleFieldId != battleFieldId)
         {
@@ -124,9 +134,9 @@ public sealed partial class BattleManager : TrackedObject
         }
 
         if (running.Started)
-            return 0;
+            return running.DataKey == dataKey ? 0 : (int)EnmTextCode.EnmTextBattleStateNotMatch;
 
-        Current = running with { Started = true };
+        Current = running with { Started = true, DataKey = dataKey };
         Log.Stage("battle started with type {BattleType} field {BattleFieldId} instance {BattleInstId}", type, battleFieldId, running.BattleInstId);
         return 0;
     }
@@ -138,7 +148,7 @@ public sealed partial class BattleManager : TrackedObject
         if (code != 0)
             return code;
 
-        if (Current is not {} running
+        if (Current is not { } running
             || running.Type != type
             || running.BattleFieldId != battleFieldId)
         {
@@ -157,7 +167,7 @@ public sealed partial class BattleManager : TrackedObject
 
     public BattleSettlement Leave(EBattleType type, uint battleFieldId, bool victory)
     {
-        if (Current is not {} running)
+        if (Current is not { } running)
             return new BattleSettlement(0, false, false, false);
 
         if (running.Type != type || running.BattleFieldId != battleFieldId)
@@ -176,6 +186,9 @@ public sealed partial class BattleManager : TrackedObject
 
     private static int Validate(EBattleType type)
     {
+        if (type == EBattleType.EnmBattleTypeAbyss)
+            return 0;
+
         var value = (int)type;
         if (value is < MinType or > MaxType)
             Log.Flag("battle request refused for unsupported type {BattleType}", value);

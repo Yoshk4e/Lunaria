@@ -1,0 +1,44 @@
+{
+  "C_OutsideAttributeSourceTable": {
+    "1": {
+      "id": 1,
+      "prefix": 1600000112,
+      "order": 1
+    },
+    "2": {
+      "id": 2,
+      "prefix": 1600000113,
+      "order": 2
+    },
+    "3": {
+      "id": 3,
+      "prefix": 1600000114,
+      "order": 3
+    },
+    "4": {
+      "id": 4,
+      "prefix": 1600000115,
+      "order": 4
+    },
+    "5": {
+      "id": 5,
+      "prefix": 1600000116,
+      "order": 5
+    },
+    "6": {
+      "id": 6,
+      "prefix": 1600000117,
+      "order": 6
+    },
+    "7": {
+      "id": 7,
+      "prefix": 1600000118,
+      "order": 7
+    },
+    "8": {
+      "id": 8,
+      "prefix": 1600000119,
+      "order": 8
+    }
+  }
+}
