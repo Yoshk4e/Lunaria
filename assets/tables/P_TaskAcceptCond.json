@@ -1,0 +1,582 @@
+{
+  "P_TaskAcceptCond": {
+    "400001": {
+      "id": 400001,
+      "conditionType": 4,
+      "conditionParams": [
+        "20"
+      ]
+    },
+    "400002": {
+      "id": 400002,
+      "conditionType": 4,
+      "conditionParams": [
+        "30"
+      ]
+    },
+    "400003": {
+      "id": 400003,
+      "conditionType": 4,
+      "conditionParams": [
+        "40"
+      ]
+    },
+    "100001": {
+      "id": 100001,
+      "conditionType": 1,
+      "conditionParams": [
+        "3000",
+        "154434",
+        "76708",
+        "32117"
+      ]
+    },
+    "300001": {
+      "id": 300001,
+      "conditionType": 3,
+      "conditionParams": [
+        "65312"
+      ]
+    },
+    "500001": {
+      "id": 500001,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11007"
+      ]
+    },
+    "500002": {
+      "id": 500002,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11003"
+      ]
+    },
+    "500003": {
+      "id": 500003,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11011"
+      ]
+    },
+    "500004": {
+      "id": 500004,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11017"
+      ]
+    },
+    "500005": {
+      "id": 500005,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11026"
+      ]
+    },
+    "500006": {
+      "id": 500006,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11001"
+      ]
+    },
+    "500007": {
+      "id": 500007,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11002"
+      ]
+    },
+    "500008": {
+      "id": 500008,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11005"
+      ]
+    },
+    "500009": {
+      "id": 500009,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11020"
+      ]
+    },
+    "1310311": {
+      "id": 1310311,
+      "conditionType": 1,
+      "conditionParams": [
+        "3000",
+        "89836",
+        "114260",
+        "32677"
+      ]
+    },
+    "1311111": {
+      "id": 1311111,
+      "conditionType": 1,
+      "conditionParams": [
+        "3000",
+        "176460",
+        "26610",
+        "32180"
+      ]
+    },
+    "3310861": {
+      "id": 3310861,
+      "conditionType": 3,
+      "conditionParams": [
+        "65233"
+      ]
+    },
+    "3310831": {
+      "id": 3310831,
+      "conditionType": 3,
+      "conditionParams": [
+        "65272"
+      ]
+    },
+    "1310631": {
+      "id": 1310631,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "55428",
+        "43802",
+        "37008"
+      ]
+    },
+    "3311221": {
+      "id": 3311221,
+      "conditionType": 3,
+      "conditionParams": [
+        "65315"
+      ]
+    },
+    "3310811": {
+      "id": 3310811,
+      "conditionType": 3,
+      "conditionParams": [
+        "65302"
+      ]
+    },
+    "3103331": {
+      "id": 3103331,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "55754",
+        "71516",
+        "33820"
+      ]
+    },
+    "3111031": {
+      "id": 3111031,
+      "conditionType": 3,
+      "conditionParams": [
+        "65290"
+      ]
+    },
+    "31106": {
+      "id": 31106,
+      "conditionType": 3,
+      "conditionParams": [
+        "65214"
+      ]
+    },
+    "31002": {
+      "id": 31002,
+      "conditionType": 3,
+      "conditionParams": [
+        "65072"
+      ]
+    },
+    "1310841": {
+      "id": 1310841,
+      "conditionType": 1,
+      "conditionParams": [
+        "3000",
+        "169187",
+        "17527",
+        "31165"
+      ]
+    },
+    "31037": {
+      "id": 31037,
+      "conditionType": 3,
+      "conditionParams": [
+        "65210"
+      ]
+    },
+    "400004": {
+      "id": 400004,
+      "conditionType": 4,
+      "conditionParams": [
+        "1"
+      ]
+    },
+    "31082": {
+      "id": 31082,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "133663.000000",
+        "48015.000000",
+        "32330.000000"
+      ]
+    },
+    "31015": {
+      "id": 31015,
+      "conditionType": 3,
+      "conditionParams": [
+        "65070"
+      ]
+    },
+    "31025": {
+      "id": 31025,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "123647.520000",
+        "37046.050000",
+        "32165.110000"
+      ]
+    },
+    "31026": {
+      "id": 31026,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "118547.600000",
+        "48822.900000",
+        "32437.600000"
+      ]
+    },
+    "31027": {
+      "id": 31027,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "140204.750000",
+        "49799.660000",
+        "32142.040000"
+      ]
+    },
+    "31028": {
+      "id": 31028,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "153561.060000",
+        "50765.030000",
+        "32110.000000"
+      ]
+    },
+    "1310251": {
+      "id": 1310251,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "31025"
+      ]
+    },
+    "1310261": {
+      "id": 1310261,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "31026"
+      ]
+    },
+    "1310271": {
+      "id": 1310271,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "31027"
+      ]
+    },
+    "31009": {
+      "id": 31009,
+      "conditionType": 3,
+      "conditionParams": [
+        "65095"
+      ]
+    },
+    "1310681": {
+      "id": 1310681,
+      "conditionType": 1,
+      "conditionParams": [
+        "3000",
+        "115932.14",
+        "126979.56",
+        "33582.6"
+      ]
+    },
+    "1311181": {
+      "id": 1311181,
+      "conditionType": 1,
+      "conditionParams": [
+        "2000",
+        "145913.767618",
+        "110899.955767",
+        "34746.797426"
+      ]
+    },
+    "400005": {
+      "id": 400005,
+      "conditionType": 4,
+      "conditionParams": [
+        "999"
+      ]
+    },
+    "400006": {
+      "id": 400006,
+      "conditionType": 4,
+      "conditionParams": [
+        "50"
+      ]
+    },
+    "400007": {
+      "id": 400007,
+      "conditionType": 4,
+      "conditionParams": [
+        "60"
+      ]
+    },
+    "400008": {
+      "id": 400008,
+      "conditionType": 4,
+      "conditionParams": [
+        "70"
+      ]
+    },
+    "180601": {
+      "id": 180601,
+      "conditionType": 3,
+      "conditionParams": [
+        "65546"
+      ]
+    },
+    "1804011": {
+      "id": 1804011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65560"
+      ]
+    },
+    "180431": {
+      "id": 180431,
+      "conditionType": 3,
+      "conditionParams": [
+        "65657"
+      ]
+    },
+    "1804012": {
+      "id": 1804012,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80729"
+      ]
+    },
+    "1812011": {
+      "id": 1812011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65616"
+      ]
+    },
+    "1815011": {
+      "id": 1815011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65693"
+      ]
+    },
+    "3805011": {
+      "id": 3805011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65506"
+      ]
+    },
+    "500010": {
+      "id": 500010,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "11004"
+      ]
+    },
+    "180461": {
+      "id": 180461,
+      "conditionType": 3,
+      "conditionParams": [
+        "65645"
+      ]
+    },
+    "1808071": {
+      "id": 1808071,
+      "conditionType": 3,
+      "conditionParams": [
+        "65612"
+      ]
+    },
+    "1808141": {
+      "id": 1808141,
+      "conditionType": 3,
+      "conditionParams": [
+        "65666"
+      ]
+    },
+    "80201": {
+      "id": 80201,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80501"
+      ]
+    },
+    "8030101": {
+      "id": 8030101,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80901"
+      ]
+    },
+    "8030102": {
+      "id": 8030102,
+      "conditionType": 1,
+      "conditionParams": [
+        "1000",
+        "107681",
+        "77477",
+        "32115"
+      ]
+    },
+    "8060101": {
+      "id": 8060101,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80406"
+      ]
+    },
+    "1809011": {
+      "id": 1809011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65554"
+      ]
+    },
+    "1803511": {
+      "id": 1803511,
+      "conditionType": 3,
+      "conditionParams": [
+        "65714"
+      ]
+    },
+    "1813011": {
+      "id": 1813011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65607"
+      ]
+    },
+    "80301": {
+      "id": 80301,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80301"
+      ]
+    },
+    "1808011": {
+      "id": 1808011,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "70108"
+      ]
+    },
+    "1808012": {
+      "id": 1808012,
+      "conditionType": 1,
+      "conditionParams": [
+        "5000",
+        "132743.199928",
+        "31838.571623",
+        "32130.850030"
+      ]
+    },
+    "1816011": {
+      "id": 1816011,
+      "conditionType": 3,
+      "conditionParams": [
+        "65706"
+      ]
+    },
+    "5807011": {
+      "id": 5807011,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80608"
+      ]
+    },
+    "3807012": {
+      "id": 3807012,
+      "conditionType": 3,
+      "conditionParams": [
+        "65589"
+      ]
+    },
+    "1814011": {
+      "id": 1814011,
+      "conditionType": 3,
+      "conditionParams": [
+        "43293"
+      ]
+    },
+    "2211351": {
+      "id": 2211351,
+      "conditionType": 7,
+      "conditionParams": [
+        "46391.5"
+      ]
+    },
+    "3104601": {
+      "id": 3104601,
+      "conditionType": 3,
+      "conditionParams": [
+        "65282"
+      ]
+    },
+    "80398": {
+      "id": 80398,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "80398"
+      ]
+    },
+    "500000": {
+      "id": 500000,
+      "conditionType": 5,
+      "conditionParams": [
+        "1",
+        "10001"
+      ]
+    }
+  }
+}

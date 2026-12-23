@@ -38,6 +38,8 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var response = Cases.Publish(id, UtcNow);
+        if (response.Result == 0 && !response.AlreadyPublished)
+            GrantActivityTrust(Resources.Tables.AffinityEventType.CaseSimulation, CurrentTeamMembers());
         FlushCaseChanges();
         return response;
     }

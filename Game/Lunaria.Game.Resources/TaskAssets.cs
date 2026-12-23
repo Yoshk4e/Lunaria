@@ -59,8 +59,8 @@ public sealed class TaskAssets
             throw new ResourceException("P_TasksList_QuestMain.json", "no task namespace loaded");
 
         foreach (var (type, ns) in _namespaces)
-        foreach (var step in ns.Steps.Values)
-            _environments[(type, step.Id)] = WorldTimeRules.ParseStep(step);
+            foreach (var step in ns.Steps.Values)
+                _environments[(type, step.Id)] = WorldTimeRules.ParseStep(step);
 
         AdoptRewards(QuestMain, questMainUi.Select(row => (CTaskTaskUIBase)row.Value), items);
         AdoptRewards(POIQuest, poiQuestUi.Select(row => (CTaskTaskUIBase)row.Value), items);
@@ -123,20 +123,20 @@ public sealed class TaskAssets
             throw new ResourceException($"P_TaskSteps_{name}.json", $"the {name} step sheet has no rows");
 
         foreach (var task in ns.Tasks.Values)
-        foreach (var stepId in task.Steps)
-        {
-            if (!ns.Steps.ContainsKey(stepId))
-                throw new ResourceException(
-                    $"P_TaskSteps_{name}.json", $"task {task.Id} references missing step {stepId}");
-        }
+            foreach (var stepId in task.Steps)
+            {
+                if (!ns.Steps.ContainsKey(stepId))
+                    throw new ResourceException(
+                        $"P_TaskSteps_{name}.json", $"task {task.Id} references missing step {stepId}");
+            }
 
         foreach (var step in ns.Steps.Values)
-        foreach (var actionId in step.Actions)
-        {
-            if (!ns.Actions.ContainsKey(actionId))
-                throw new ResourceException(
-                    $"P_TaskActions_{name}.json", $"step {step.Id} references missing action {actionId}");
-        }
+            foreach (var actionId in step.Actions)
+            {
+                if (!ns.Actions.ContainsKey(actionId))
+                    throw new ResourceException(
+                        $"P_TaskActions_{name}.json", $"step {step.Id} references missing action {actionId}");
+            }
 
         foreach (var step in ns.Steps.Values)
         {
@@ -187,6 +187,7 @@ public sealed class TaskAssets
         .Where(action => action.ServerTargetType == target);
 
     public bool TaskExists(uint type, uint taskId) => Of(type)?.Tasks.ContainsKey(taskId) ?? false;
+    public bool HasTag(uint type, uint taskId, uint tag) => Of(type)?.Tasks.GetValueOrDefault(taskId)?.Tag.Contains(tag) == true;
 
     public IReadOnlyList<ulong> Steps(uint type, uint taskId) => Of(type)?.Tasks.GetValueOrDefault(taskId)?.Steps ?? [];
 
@@ -227,7 +228,7 @@ public sealed class TaskAssets
 
     public PTaskActionsTyped? Action(uint type, ulong actionId) => Of(type)?.Actions.GetValueOrDefault(actionId);
 
-    public bool IsServerSaved(uint type, ulong actionId) => Action(type, actionId) is {} action && IsSaved(action);
+    public bool IsServerSaved(uint type, ulong actionId) => Action(type, actionId) is { } action && IsSaved(action);
 
     // Lua CheckActionIsSave includes server targets even when server_save is false.
     private static bool IsSaved(PTaskActionsTyped action) => action.ServerSave || action.ServerTargetType != 0;
@@ -243,7 +244,7 @@ public sealed class TaskAssets
         Of(type)?.Steps.GetValueOrDefault(stepId)?.FailAction ?? [];
 
     public bool IsPostAction(uint type, ulong stepId, ulong actionId) =>
-        Of(type)?.Steps.GetValueOrDefault(stepId) is {} step
+        Of(type)?.Steps.GetValueOrDefault(stepId) is { } step
         && (step.PostId.Contains(actionId) || step.PostFailaction.Contains(actionId));
 
     public ulong RollbackStep(uint type, ulong stepId)

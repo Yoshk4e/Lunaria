@@ -7,7 +7,9 @@
       "actionSheet": "P_TaskActions_QuestMain",
       "persistentSheet": "P_TaskPersistentTable_QuestMain",
       "taskUiSheet": "C_TaskTaskUITable",
-      "actionUiSheet": "C_TaskActionsUITable"
+      "stepUiSheet": "C_TaskStepUITable",
+      "actionUiSheet": "C_TaskActionsUITable",
+      "taskLocalVarSheet": "P_TaskLocalVar_QuestMain"
     },
     "2": {
       "id": 2,
@@ -16,7 +18,9 @@
       "actionSheet": "P_TaskActions_POIQuest",
       "persistentSheet": "P_TaskPersistentTable_POIQuest",
       "taskUiSheet": "C_TaskTaskUITable_POI",
-      "actionUiSheet": "C_TaskActionUITable_POI"
+      "stepUiSheet": "C_TaskStepUITable_POI",
+      "actionUiSheet": "C_TaskActionUITable_POI",
+      "taskLocalVarSheet": "P_TaskLocalVar_POIQuest"
     },
     "3": {
       "id": 3,
@@ -24,14 +28,16 @@
       "stepSheet": "P_TaskSteps_Wanted",
       "actionSheet": "P_TaskActions_Wanted",
       "persistentSheet": "P_TaskPersistentTable_Wanted",
-      "actionUiSheet": "C_TaskActionsUI_Wanted"
+      "actionUiSheet": "C_TaskActionsUI_Wanted",
+      "taskLocalVarSheet": "P_TaskLocalVar_Wanted"
     },
     "4": {
       "id": 4,
       "taskSheet": "P_TasksList_DailyTask",
       "stepSheet": "P_TaskSteps_DailyTask",
       "actionSheet": "P_TaskActions_DailyTask",
-      "persistentSheet": "P_TaskPersistentTable_DailyTask"
+      "persistentSheet": "P_TaskPersistentTable_DailyTask",
+      "taskLocalVarSheet": "P_TaskLocalVar_DailyTask"
     }
   }
 }

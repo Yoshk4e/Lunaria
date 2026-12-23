@@ -1,0 +1,552 @@
+{
+  "P_TaskAcceptTable": {
+    "31100": {
+      "id": 31100,
+      "taskType": 1,
+      "taskId": 31100,
+      "showMap": 1,
+      "unlockConditionId": 400001
+    },
+    "31101": {
+      "id": 31101,
+      "taskType": 1,
+      "taskId": 31101,
+      "showMap": 1,
+      "unlockConditionId": 400002
+    },
+    "31102": {
+      "id": 31102,
+      "taskType": 1,
+      "taskId": 31102,
+      "showMap": 1,
+      "unlockConditionId": 400003
+    },
+    "31109": {
+      "id": 31109,
+      "taskType": 1,
+      "taskId": 31109,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        300001
+      ]
+    },
+    "31031": {
+      "id": 31031,
+      "taskType": 1,
+      "taskId": 31031,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        1310311
+      ]
+    },
+    "31111": {
+      "id": 31111,
+      "taskType": 1,
+      "taskId": 31111,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        1311111
+      ]
+    },
+    "31086": {
+      "id": 31086,
+      "taskType": 1,
+      "taskId": 31086,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        3310861
+      ]
+    },
+    "31083": {
+      "id": 31083,
+      "taskType": 1,
+      "taskId": 31083,
+      "showMap": 1,
+      "unlockConditionId": 500005,
+      "acceptConditionIdList": [
+        3310831
+      ]
+    },
+    "31063": {
+      "id": 31063,
+      "taskType": 1,
+      "taskId": 31063,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        1310631
+      ]
+    },
+    "31122": {
+      "id": 31122,
+      "taskType": 1,
+      "taskId": 31122,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        3311221
+      ]
+    },
+    "31081": {
+      "id": 31081,
+      "taskType": 1,
+      "taskId": 31081,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        3310811
+      ]
+    },
+    "31033": {
+      "id": 31033,
+      "taskType": 1,
+      "taskId": 31033,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        3103331
+      ]
+    },
+    "31110": {
+      "id": 31110,
+      "taskType": 1,
+      "taskId": 31110,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        3111031
+      ]
+    },
+    "31106": {
+      "id": 31106,
+      "taskType": 1,
+      "taskId": 31106,
+      "showMap": 1,
+      "unlockConditionId": 500008,
+      "acceptConditionIdList": [
+        31106
+      ]
+    },
+    "31002": {
+      "id": 31002,
+      "taskType": 1,
+      "taskId": 31002,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        31002
+      ]
+    },
+    "31084": {
+      "id": 31084,
+      "taskType": 1,
+      "taskId": 31084,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        1310841
+      ]
+    },
+    "31037": {
+      "id": 31037,
+      "taskType": 1,
+      "taskId": 31037,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        31037
+      ]
+    },
+    "31082": {
+      "id": 31082,
+      "taskType": 1,
+      "taskId": 31004,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        31082
+      ]
+    },
+    "31015": {
+      "id": 31015,
+      "taskType": 1,
+      "taskId": 31015,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        31015
+      ]
+    },
+    "31025": {
+      "id": 31025,
+      "taskType": 1,
+      "taskId": 31025,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        31025
+      ]
+    },
+    "31026": {
+      "id": 31026,
+      "taskType": 1,
+      "taskId": 31026,
+      "showMap": 1,
+      "unlockConditionId": 1310251,
+      "acceptConditionIdList": [
+        31026
+      ]
+    },
+    "31027": {
+      "id": 31027,
+      "taskType": 1,
+      "taskId": 31027,
+      "showMap": 1,
+      "unlockConditionId": 1310261,
+      "acceptConditionIdList": [
+        31027
+      ]
+    },
+    "31028": {
+      "id": 31028,
+      "taskType": 1,
+      "taskId": 31028,
+      "showMap": 1,
+      "unlockConditionId": 1310271,
+      "acceptConditionIdList": [
+        31028
+      ]
+    },
+    "31009": {
+      "id": 31009,
+      "taskType": 1,
+      "taskId": 31009,
+      "showMap": 1,
+      "unlockConditionId": 500007,
+      "acceptConditionIdList": [
+        31009
+      ]
+    },
+    "80301": {
+      "id": 80301,
+      "taskType": 1,
+      "taskId": 80301,
+      "showMap": 1,
+      "unlockConditionId": 8030101,
+      "acceptConditionIdList": [
+        8030102
+      ]
+    },
+    "22125": {
+      "id": 22125,
+      "taskType": 1,
+      "taskId": 22125,
+      "showMap": 1,
+      "unlockConditionId": 500006
+    },
+    "31103": {
+      "id": 31103,
+      "taskType": 1,
+      "taskId": 31103,
+      "showMap": 1,
+      "unlockConditionId": 400006
+    },
+    "31104": {
+      "id": 31104,
+      "taskType": 1,
+      "taskId": 31104,
+      "showMap": 1,
+      "unlockConditionId": 400007
+    },
+    "31137": {
+      "id": 31137,
+      "taskType": 1,
+      "taskId": 31137,
+      "showMap": 1,
+      "unlockConditionId": 400008
+    },
+    "80401": {
+      "id": 80401,
+      "taskType": 1,
+      "taskId": 80401,
+      "showMap": 1,
+      "unlockConditionId": 1804012,
+      "acceptConditionIdList": [
+        1804011
+      ]
+    },
+    "80601": {
+      "id": 80601,
+      "taskType": 1,
+      "taskId": 80601,
+      "showMap": 1,
+      "unlockConditionId": 8060101,
+      "acceptConditionIdList": [
+        180601
+      ]
+    },
+    "80431": {
+      "id": 80431,
+      "taskType": 1,
+      "taskId": 80431,
+      "showMap": 1,
+      "unlockConditionId": 8030101,
+      "acceptConditionIdList": [
+        180431
+      ]
+    },
+    "81201": {
+      "id": 81201,
+      "taskType": 1,
+      "taskId": 81201,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1812011
+      ]
+    },
+    "81501": {
+      "id": 81501,
+      "taskType": 1,
+      "taskId": 81501,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1815011
+      ]
+    },
+    "80501": {
+      "id": 80501,
+      "taskType": 1,
+      "taskId": 80501,
+      "showMap": 1,
+      "unlockConditionId": 500010,
+      "acceptConditionIdList": [
+        3805011
+      ]
+    },
+    "80461": {
+      "id": 80461,
+      "taskType": 1,
+      "taskId": 80461,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        180461
+      ]
+    },
+    "80807": {
+      "id": 80807,
+      "taskType": 1,
+      "taskId": 80807,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1808071
+      ]
+    },
+    "80814": {
+      "id": 80814,
+      "taskType": 1,
+      "taskId": 80814,
+      "showMap": 1,
+      "unlockConditionId": 8030101,
+      "acceptConditionIdList": [
+        1808141
+      ]
+    },
+    "81601": {
+      "id": 81601,
+      "taskType": 1,
+      "taskId": 81607,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1816011
+      ]
+    },
+    "21125": {
+      "id": 21125,
+      "taskType": 1,
+      "taskId": 21125,
+      "showMap": 1,
+      "unlockConditionId": 500004
+    },
+    "80901": {
+      "id": 80901,
+      "taskType": 1,
+      "taskId": 80901,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1809011
+      ]
+    },
+    "80351": {
+      "id": 80351,
+      "taskType": 1,
+      "taskId": 80351,
+      "showMap": 1,
+      "unlockConditionId": 80398,
+      "acceptConditionIdList": [
+        1803511
+      ]
+    },
+    "81301": {
+      "id": 81301,
+      "taskType": 1,
+      "taskId": 81301,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1813011
+      ]
+    },
+    "80801": {
+      "id": 80801,
+      "taskType": 1,
+      "taskId": 80801,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1808012,
+        1808011
+      ]
+    },
+    "30312": {
+      "id": 30312,
+      "taskType": 1,
+      "taskId": 30312,
+      "showMap": 1,
+      "unlockConditionId": 500010,
+      "acceptConditionIdList": [
+        80201
+      ]
+    },
+    "80729": {
+      "id": 80729,
+      "taskType": 1,
+      "taskId": 80729,
+      "showMap": 1,
+      "unlockConditionId": 500010,
+      "acceptConditionIdList": [
+        80201
+      ]
+    },
+    "80728": {
+      "id": 80728,
+      "taskType": 1,
+      "taskId": 80728,
+      "showMap": 1,
+      "unlockConditionId": 500000,
+      "acceptConditionIdList": [
+        500010
+      ]
+    },
+    "80727": {
+      "id": 80727,
+      "taskType": 1,
+      "taskId": 80727,
+      "showMap": 1,
+      "unlockConditionId": 500010,
+      "acceptConditionIdList": [
+        80201
+      ]
+    },
+    "80726": {
+      "id": 80726,
+      "taskType": 1,
+      "taskId": 80726,
+      "showMap": 1,
+      "unlockConditionId": 500010,
+      "acceptConditionIdList": [
+        80201
+      ]
+    },
+    "80109": {
+      "id": 80109,
+      "taskType": 1,
+      "taskId": 80109,
+      "showMap": 1,
+      "unlockConditionId": 500010,
+      "acceptConditionIdList": [
+        500001,
+        80201
+      ]
+    },
+    "81401": {
+      "id": 81401,
+      "taskType": 1,
+      "taskId": 81401,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1814011
+      ]
+    },
+    "80701": {
+      "id": 80701,
+      "taskType": 1,
+      "taskId": 80701,
+      "showMap": 1,
+      "unlockConditionId": 5807011,
+      "acceptConditionIdList": [
+        3807012
+      ]
+    },
+    "21135": {
+      "id": 21135,
+      "taskType": 1,
+      "taskId": 21135,
+      "showMap": 1,
+      "unlockConditionId": 2211351,
+      "acceptConditionIdList": [
+        500004
+      ]
+    },
+    "21136": {
+      "id": 21136,
+      "taskType": 1,
+      "taskId": 21136,
+      "showMap": 1,
+      "unlockConditionId": 2211351,
+      "acceptConditionIdList": [
+        500004
+      ]
+    },
+    "80823": {
+      "id": 80823,
+      "taskType": 1,
+      "taskId": 80823,
+      "showMap": 1,
+      "unlockConditionId": 80201,
+      "acceptConditionIdList": [
+        1808071
+      ]
+    },
+    "80824": {
+      "id": 80824,
+      "taskType": 1,
+      "taskId": 80824,
+      "showMap": 1,
+      "unlockConditionId": 8030101,
+      "acceptConditionIdList": [
+        1808141
+      ]
+    },
+    "31046": {
+      "id": 31046,
+      "taskType": 1,
+      "taskId": 31046,
+      "showMap": 1,
+      "unlockConditionId": 500006,
+      "acceptConditionIdList": [
+        3104601
+      ]
+    }
+  }
+}

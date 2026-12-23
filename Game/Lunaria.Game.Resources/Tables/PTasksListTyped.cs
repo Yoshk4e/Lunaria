@@ -5,6 +5,7 @@ public abstract record PTasksListTyped : TableRow
     public uint Id { get; init; }
 
     public uint TaskType { get; init; }
+    public List<uint> Tag { get; init; } = [];
 
     public int LoadingType { get; init; }
 

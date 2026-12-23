@@ -40,6 +40,8 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
     {
         _processing.Clear();
         _finished.Clear();
+        _trackedTasks.Clear();
+        _acceptance.Clear();
         _appliedEffects.Clear();
         _reportedTargets.Clear();
 
@@ -125,16 +127,17 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         }
 
         foreach (var type in SeededNamespaces)
-        foreach (var task in assets.Tasks.StartingTasksOf(type))
-        {
-            if (scriptStarted.Contains((type, task))) continue;
-            if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
-            if (_processing.Count >= MaxProcessing)
-                return started;
+            foreach (var task in assets.Tasks.StartingTasksOf(type))
+            {
+                if (scriptStarted.Contains((type, task))) continue;
+                if (type == TaskAssets.QuestMain && assets.Affinity.IsDateTask(task)) continue;
+                if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
+                if (_processing.Count >= MaxProcessing)
+                    return started;
 
-            if (TryStart(type, task))
-                started.Add((type, task));
-        }
+                if (TryStart(type, task))
+                    started.Add((type, task));
+            }
 
         return started;
     }
@@ -176,8 +179,10 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         return data;
     }
 
-    private bool TryStart(uint type, uint taskId)
+    private bool TryStart(uint type, uint taskId, bool bypassAcceptance = false)
     {
+        if (!bypassAcceptance && assets.TaskAcceptance.Get(type, taskId) is not null)
+            return false;
         if (!assets.Tasks.TaskExists(type, taskId))
             return false;
 
@@ -218,7 +223,7 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
 
         foreach (var action in assets.Tasks.ServerActions(type, stepId))
         {
-            actions[action] = previous.Actions.GetValueOrDefault(action) is {} carried ?
+            actions[action] = previous.Actions.GetValueOrDefault(action) is { } carried ?
                 carried :
                 new TaskActionState(Progress: 0, Maximum(type, action));
         }
@@ -261,8 +266,7 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
 
         foreach (var action in assets.Tasks.ServerActions(type, last))
         {
-            step.Actions.Add(new TaskAction
-                { ActionId = action, Progress = Maximum(type, action), MaxProgress = Maximum(type, action) });
+            step.Actions.Add(new TaskAction { ActionId = action, Progress = Maximum(type, action), MaxProgress = Maximum(type, action) });
         }
         data.CurrentStep = step;
         return data;

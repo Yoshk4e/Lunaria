@@ -1,0 +1,46 @@
+{
+  "P_TaskAcceptCondType": {
+    "1": {
+      "id": 1,
+      "conditionType": 1,
+      "clientReport": 1,
+      "needReset": 1
+    },
+    "2": {
+      "id": 2,
+      "conditionType": 2,
+      "clientReport": 1,
+      "needReset": 1
+    },
+    "3": {
+      "id": 3,
+      "conditionType": 3,
+      "clientReport": 1,
+      "needReset": 1
+    },
+    "4": {
+      "id": 4,
+      "conditionType": 4,
+      "clientReport": 0,
+      "needReset": 0
+    },
+    "5": {
+      "id": 5,
+      "conditionType": 5,
+      "clientReport": 0,
+      "needReset": 0
+    },
+    "6": {
+      "id": 6,
+      "conditionType": 6,
+      "clientReport": 0,
+      "needReset": 0
+    },
+    "7": {
+      "id": 7,
+      "conditionType": 7,
+      "clientReport": 0,
+      "needReset": 0
+    }
+  }
+}

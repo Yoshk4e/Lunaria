@@ -31,7 +31,10 @@ public enum ServerTarget
     CompleteDungeon = 28,
     ResetMonster = 31,
     CompleteBattle = 33,
-    AdvanceCaseStage = 34
+    AdvanceCaseStage = 34,
+    ReplyLetter = 41,
+    AffinityGift = 42,
+    GrantAffinityGiftQuota = 53
 }
 
 public static class TargetParameter

@@ -16,8 +16,6 @@ public sealed partial class Player : TrackedObject
     private readonly Queue<TaskActionOutcome> _pendingTaskOutcomes = new();
     [Untracked]
     private readonly Queue<TaskProgressResult> _pendingTimeTargets = new();
-    [Untracked]
-    private uint _wantedTasksStep;
 
     private uint __trackedGameTimeMinutes = default!;
     [Tracked]
@@ -32,8 +30,6 @@ public sealed partial class Player : TrackedObject
     /// <summary>Older saves used a clock of 0. Use the table's start time for those saves.</summary>
     public void RestoreGameTime(uint minute) =>
         LoadGameTime(minute == 0 ? assets.Starter.GameTime : minute);
-
-    public void RestoreWantedTaskStep() => _wantedTasksStep = Wanted.CurrentStep;
 
     public void AdvanceGameTime(uint elapsedMinutes)
     {
@@ -69,31 +65,11 @@ public sealed partial class Player : TrackedObject
         EnsureLevelBaseline();
         var outcomes = new List<TaskActionOutcome>();
 
-        if (Assets.Wanted.Event(Wanted.CurrentEventId) is { } wantedEvent)
-        {
-            if (_wantedTasksStep != Wanted.CurrentStep)
-            {
-                Tasks.ResetNamespace(TaskAssets.Wanted);
-                _wantedTasksStep = Wanted.CurrentStep;
-            }
-
-            var run = Wanted.CaptureRun()!;
-            var completedEvent = run.Current.EventDone ? wantedEvent
-                : run.History.Count > 0 ? Assets.Wanted.Event(run.History[^1].EventId) : null;
-            var tasks = wantedEvent.EventStartAddTask.Concat(completedEvent?.EventFinishAddTask ?? []);
-            foreach (var taskId in tasks.Distinct())
-            {
-                if (Tasks.StartTask(TaskAssets.Wanted, taskId) is not { } data) continue;
-
-                outcomes.Add(CreateTaskOutcome(new TaskProgressResult(TaskAssets.Wanted, taskId, Recorded: true, Progress: 0,
-                        MaxProgress: 1, StepAdvanced: false, TaskCompleted: false, [taskId], []) { StartedTaskData = [data] }, RewardDelivery.Empty, []));
-            }
-        }
-
         while (_pendingTaskOutcomes.TryDequeue(out var outcome))
             outcomes.Add(outcome);
 
         DrainTimeTargets(outcomes);
+        RefreshTaskAcceptance(outcomes);
 
         var effects = new TargetEffects();
 
@@ -102,6 +78,7 @@ public sealed partial class Player : TrackedObject
             outcomes.Add(WithEffects(Settle(progress), effects));
 
             DrainTimeTargets(outcomes);
+            RefreshTaskAcceptance(outcomes);
 
             effects = new TargetEffects();
         }
@@ -126,6 +103,8 @@ public sealed partial class Player : TrackedObject
         var target = (ServerTarget)action.ServerTargetType;
         var command = TaskManager.IsCommand(action.ServerTargetType);
         if (command && Tasks.HasAppliedEffect(action.TaskType, action.Id)) return 1;
+        if (target == ServerTarget.ReplyLetter) return EvaluateLetterTarget(action);
+        if (target == ServerTarget.GrantAffinityGiftQuota) return GrantTaskAffinityQuota(action, effects);
 
         var hasId = TargetParameter.TryId(action.ServerParam1, out var id);
         var hasCount = TargetParameter.TryCount(action.ServerParam2, out var count);
@@ -223,6 +202,10 @@ public sealed partial class Player : TrackedObject
                 if (hasId && id > 0 && Map.Phase == MapPhase.Loaded
                     && TaskManager.MatchesMap(action.ServerParam1, Map.MapId) != (hasCount && count == 1)) result = 1;
                 break;
+            // Some purchase objectives name an item supplied by a collectible spawned for that step.
+            case ServerTarget.BuyItem when hasId && id is > 0 and <= uint.MaxValue
+                && assets.Collections.IsTaskCollectionReward(action.TaskType,
+                    assets.Tasks.TaskOfStep(action.TaskType, action.OriginStep), action.OriginStep, (uint)id):
             case ServerTarget.OwnItem:
                 if (!hasId || id == 0 || id > uint.MaxValue || !Assets.Items.Exists((uint)id)) break;
 

@@ -53,18 +53,43 @@ public sealed partial class TaskManager : TrackedObject
     }
 
     public TaskData? StartTask(uint type, uint taskId) =>
-        TryStart(type, taskId) ? TaskDataOf(type, taskId) : null;
+        // Explicit server commands also start two native acceptance tasks as part of their story scripts.
+        TryStart(type, taskId, bypassAcceptance: true) ? TaskDataOf(type, taskId) : null;
 
-    public void ResetNamespace(uint type)
+    public TaskData? CancelTask(uint type, uint id)
     {
-        foreach (var key in _processing.Keys.Where(key => key.Type == type).ToArray())
+        if (!_processing.ContainsKey((type, id))) return null;
+        var data = TaskDataOf(type, id);
+        _processing.Remove((type, id));
+        foreach (var world in _trackedTasks.Values.Where(row => row.TaskType == type && row.TaskId == id).Select(row => row.WorldId).ToArray()) _trackedTasks.Remove(world);
+        return data;
+    }
+
+    public void ResetNamespace(uint type, IReadOnlySet<uint>? preservedTasks = null)
+    {
+        bool Preserved(uint id) => preservedTasks?.Contains(id) == true;
+        bool PreservedAction(ulong id) => Preserved(assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, id)));
+        foreach (var key in _acceptance.Keys.Where(key => key.Type == type && !Preserved(key.Id)).ToArray())
+            _acceptance.Remove(key);
+        foreach (var world in _trackedTasks.Values.Where(row => row.TaskType == type && !Preserved(row.TaskId)).Select(row => row.WorldId).ToArray())
+            _trackedTasks.Remove(world);
+        foreach (var key in _processing.Keys.Where(key => key.Type == type && !Preserved(key.Id)).ToArray())
         {
             _processing.Remove(key);
         }
-        _finished.RemoveWhere(key => key.Type == type);
-        _appliedEffects.RemoveWhere(key => key.Type == type);
-        _reportedTargets.RemoveWhere(key => key.Type == type);
+        _finished.RemoveWhere(key => key.Type == type && !Preserved(key.Id));
+        _appliedEffects.RemoveWhere(key => key.Type == type && !PreservedAction(key.Action));
+        _reportedTargets.RemoveWhere(key => key.Type == type && !PreservedAction(key.Action));
 
+    }
+
+    public void ResetTask(uint type, uint id)
+    {
+        CancelTask(type, id);
+        _finished.Remove((type, id));
+        bool BelongsToTask(ulong action) => assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, action)) == id;
+        _appliedEffects.RemoveWhere(key => key.Type == type && BelongsToTask(key.Action));
+        _reportedTargets.RemoveWhere(key => key.Type == type && BelongsToTask(key.Action));
     }
 
     public uint Maximum(uint type, ulong actionId)
@@ -167,7 +192,8 @@ public sealed partial class TaskManager : TrackedObject
     public static bool IsCommand(int type) => (ServerTarget)type is
         ServerTarget.GiveItems or ServerTarget.TakeItems or ServerTarget.OpenCase
         or ServerTarget.GiveClue or ServerTarget.GiveEvidence or ServerTarget.DecryptEvidence
-        or ServerTarget.StartTask or ServerTarget.ResetMonster or ServerTarget.AdvanceCaseStage;
+        or ServerTarget.StartTask or ServerTarget.ResetMonster or ServerTarget.AdvanceCaseStage
+        or ServerTarget.GrantAffinityGiftQuota;
 
     /// <summary>
     /// Settle markers and arrivals before FinEnterMap. Later period changes remove the NPC crowd without respawning it.

@@ -63,20 +63,8 @@ public sealed partial class Player
 
         var grants = new List<ItemGrant>();
         var notifications = new List<IMessage>();
+        if (result.Recorded && result.TaskCompleted) ReconcileAffinityDates();
         ApplyTaskEnvironment(result, notifications);
-
-        if (result.TaskType == TaskAssets.Wanted)
-        {
-            var before = Wanted.ToResource();
-            var (completed, step, drop) = Wanted.OnTaskStepsPassed(result.PassedSteps);
-
-            if (completed)
-            {
-                Gameplay.Publish(new WantedResourcesChanged(before));
-                grants.AddRange(drop);
-                if (step is not null) notifications.Add(step);
-            }
-        }
 
         var rewardId = Assets.Tasks.RewardDrop(result.TaskType, result.TaskId);
         var paysCompletion = result.TaskCompleted && result.Recorded && rewardId != 0;
@@ -87,8 +75,7 @@ public sealed partial class Player
                 : Assets.Tasks.RewardItems(result.TaskType, result.TaskId));
         }
 
-        var delivery = GrantRewards(grants, paysCompletion ? EnmItemReason.EnmItemChangeTask
-            : result.TaskType == TaskAssets.Wanted && grants.Count > 0 ? EnmItemReason.EnmItemChangeWantedStep : default);
+        var delivery = GrantRewards(grants, paysCompletion ? EnmItemReason.EnmItemChangeTask : default);
         return CreateTaskOutcome(result, delivery, cases) with { ServerNotifications = notifications };
     }
 
@@ -97,6 +84,7 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         Progress.QuestGate = taskId => Tasks.IsFinished(TaskAssets.QuestMain, taskId);
         Wanted.IsConditionMet = IsGlobalConditionMet;
+        Dungeons.IsConditionMet = IsGlobalConditionMet;
     }
 
     public bool IsQuestMainFinished(uint taskId) => Tasks.IsFinished(TaskAssets.QuestMain, taskId);
