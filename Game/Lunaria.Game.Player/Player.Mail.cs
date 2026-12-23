@@ -104,8 +104,8 @@ public sealed partial class Player
     public RewardDelivery GrantRewards(IEnumerable<ItemGrant> grants, EnmItemReason reason)
     {
         using var operationTime = BeginOperation();
+        SettleHouseProduction(UtcNow);
         var delivery = GrantWithoutOverflowMail(grants, reason);
-        UseAutoBuffItems(delivery.Stored);
         if (delivery.Undelivered.Count == 0) return PresentRewards(delivery);
 
         Log.Flag("grant reason {Reason} left {Count} undelivered items, sending overflow mail", reason, delivery.Undelivered.Count);

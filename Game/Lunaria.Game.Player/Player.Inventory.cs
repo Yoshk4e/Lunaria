@@ -7,7 +7,7 @@ namespace Lunaria.Game.Player;
 public sealed partial class Player
 {
     public int InventoryCapacity => Bag.CellCap;
-    public uint InventoryCount(uint itemId) => Bag.CountOf(itemId);
+    public uint InventoryCount(uint itemId) => assets.Wanted.RunCurrencies.Contains(itemId) ? WantedCurrencyCount(itemId) : Bag.CountOf(itemId);
     public SCMotiveQuery MotiveData(uint page) => Motives.Query(page);
     public IReadOnlyList<(uint CdType, long ReadyUnix)> InventoryCooldowns() => Cooldowns.Active();
 
@@ -26,6 +26,7 @@ public sealed partial class Player
 
     public ulong OwnedItemCount(uint itemId)
     {
+        if (assets.Wanted.RunCurrencies.Contains(itemId)) return WantedCurrencyCount(itemId);
         if (assets.Items.MoneyTypeOf(itemId) is { } currency) return (ulong)Math.Max(0, Wallet.Balance(currency));
         return Bag.CountOf(itemId) + (ulong)Motives.All.Count(m => m.ItemId == itemId)
             + (ulong)Equipment.All.Count(entry => assets.Equipment.ItemId(entry.Tid) == itemId)
@@ -36,7 +37,8 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         ExpireInventory(UtcNow);
-        return Bag.ItemsData();
+        return Bag.ItemsData().Where(item => !assets.Wanted.RunCurrencies.Contains(item.ItemId))
+            .Concat(assets.Wanted.RunCurrencies.Select(WantedCurrencyItem)).ToArray();
     }
 
     private void ExpireInventory(DateTimeOffset now)

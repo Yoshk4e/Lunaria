@@ -53,6 +53,64 @@ public sealed partial class Player
         if (assets.Items.Get(itemId) is not { } item)
             return reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
 
+        if ((ItemUseType)item.UseType == ItemUseType.ConvertFurniture)
+        {
+            if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            if (assets.Furniture.Token(itemId) is not { } furniture || item.UseLimit != 0 && count > item.UseLimit)
+                return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            var code = Furniture.CheckAcquire(furniture, count, Houses.IsOwned);
+            if (code != 0) return reject with { Code = code };
+            if (Bag.Remove(itemId, count, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            ConvertFurniture(itemId, count);
+            return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
+        if ((ItemUseType)item.UseType == ItemUseType.AddLockPickingExp)
+        {
+            if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            if (item.Param is not [var experience] || item.UseLimit != 0 && count > item.UseLimit
+                || (ulong)experience * count > uint.MaxValue) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (Bag.Remove(itemId, count, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            GrantLockPickingExperience(experience * count);
+            return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
+        if ((ItemUseType)item.UseType == ItemUseType.UnlockComposeRecipe)
+        {
+            if (count != 1 || parameters.Count != 0) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (held < 1) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            var code = CheckRecipeToken(itemId);
+            if (code != 0) return reject with { Code = code };
+            if (Bag.Remove(itemId, 1, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            UnlockRecipeToken(itemId);
+            return new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
+        if ((ItemUseType)item.UseType == ItemUseType.AddVehicleSkin)
+        {
+            if (held < 1) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            var code = CheckVehicleSkinItem(itemId);
+            if (code != 0) return reject with { Code = code };
+            if (Bag.Remove(itemId, 1, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            UnlockVehicleSkinItem(itemId, EnmItemReason.EnmItemChangeNormal);
+            return new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
+        if ((ItemUseType)item.UseType == ItemUseType.AddRiskValue)
+        {
+            if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            if (item.Param.Count != 1 || item.UseLimit != 0 && count > item.UseLimit)
+                return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            IntelRiskData();
+            var amount = (ulong)item.Param[0] * count;
+            var code = IntelRisk.CheckAdd(amount);
+            if (code != 0) return reject with { Code = code };
+            if (Bag.Remove(itemId, count, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+            IntelRisk.Add(checked((uint)amount));
+            _changes.Add(IntelRiskNotification());
+            return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
         if (assets.SilverCreatures.InstituteExpOf(itemId) is { } instituteExp)
         {
             if (held < count || Bag.Remove(itemId, count, expireTime) != 0)
@@ -62,8 +120,12 @@ public sealed partial class Player
         }
 
         // Battle-pass XP items have no effect row. Each gives one XP, and UseLimit 0 means unlimited.
-        if (assets.Items.BattlePassOf(itemId) is { } passId)
+        if (assets.BattlePasses.PassForItem(itemId) is { } passId)
         {
+            if (parameters.Count != 0 || item.UseLimit != 0 && count > item.UseLimit)
+                return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            var passCode = BattlePasses.CheckOpen(passId);
+            if (passCode != 0) return reject with { Code = passCode };
             if (held < count)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
@@ -130,12 +192,12 @@ public sealed partial class Player
         if (!hasImmediate && !hasTimedBuffs)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
 
-        if (hasImmediate && plan.Kind == ItemEffectAssets.Blood && !effect.Revive)
+        if (hasImmediate && plan.Kind == ItemEffectKind.Blood && !effect.Revive)
             targets = targets.Where(id => TeamCharacterHp(id) > 0).ToArray();
 
         var usable = hasImmediate ? Math.Min(count, plan.Kind switch {
-            ItemEffectAssets.Blood => UsesUntilHpFull(targets, plan),
-            ItemEffectAssets.PermanentLiquid => UsesUntilPermanentLiquidFull(targets[0], plan),
+            ItemEffectKind.Blood => UsesUntilHpFull(targets, plan),
+            ItemEffectKind.PermanentLiquid => UsesUntilPermanentLiquidFull(targets[0], plan),
             _ => UsesUntilTemporaryLiquidFull(plan)
         }) : 0;
 
@@ -154,7 +216,7 @@ public sealed partial class Player
         var changedCharacters = new List<ulong>();
         var changedLiquid = false;
 
-        if (hasImmediate && plan.Kind == ItemEffectAssets.Blood)
+        if (hasImmediate && plan.Kind == ItemEffectKind.Blood)
         {
             foreach (var instId in targets)
             {
@@ -165,10 +227,11 @@ public sealed partial class Player
                 if (TeamCharacterHp(instId) != before)
                     changedCharacters.Add(instId);
             }
-        } else if (hasImmediate && plan.Kind == ItemEffectAssets.PermanentLiquid)
+        } else if (hasImmediate && plan.Kind == ItemEffectKind.PermanentLiquid)
         {
             var before = TeamCharacterLiquid(targets[0]);
-            SetTeamCharacterVitals(targets[0], liquid: before + checked((int)usable * plan.Value));
+            var perUse = LiquidPerUse(targets[0], plan);
+            SetTeamCharacterVitals(targets[0], liquid: (int)Math.Min(int.MaxValue, before + (long)usable * perUse));
 
             if (TeamCharacterLiquid(targets[0]) != before)
                 changedCharacters.Add(targets[0]);
@@ -230,9 +293,9 @@ public sealed partial class Player
 
         foreach (var immediate in effect.Effects)
         {
-            if (effect.Kind is ItemEffectAssets.Blood or ItemEffectAssets.PermanentLiquid)
+            if (effect.Kind is ItemEffectKind.Blood or ItemEffectKind.PermanentLiquid)
             {
-                var blood = effect.Kind == ItemEffectAssets.Blood;
+                var blood = effect.Kind == ItemEffectKind.Blood;
 
                 var firstMatches = blood ?
                     immediate.FirstAttributeId is not 0
@@ -257,9 +320,9 @@ public sealed partial class Player
                         firstMatches ? immediate.FirstValue : immediate.SecondValue,
                         firstMatches ? immediate.FirstRatio : immediate.SecondRatio,
                         Element: 0);
-                    return plan.Value > 0 || blood && plan.Ratio > 0;
+                    return plan.Value > 0 || plan.Ratio > 0;
                 }
-            } else if (effect.Kind == ItemEffectAssets.LiquidSilver
+            } else if (effect.Kind == ItemEffectKind.LiquidSilver
                        && immediate.TemporaryLiquidElement is >= 1 and <= 7
                        && immediate.TemporaryLiquidAmount > 0)
             {
@@ -309,12 +372,15 @@ public sealed partial class Player
         return usable;
     }
 
+    private int LiquidPerUse(ulong instId, ItemEffectPlan plan) =>
+        (int)Math.Clamp(plan.Value + (long)TeamCharacterMaxLiquid(instId) * plan.Ratio / 10_000, min: 0, int.MaxValue);
+
     private uint UsesUntilPermanentLiquidFull(ulong instId, ItemEffectPlan plan) =>
-        plan.Value <= 0 ?
+        LiquidPerUse(instId, plan) <= 0 ?
             0 :
             (uint)Math.Ceiling(
                 (double)Math.Max(val1: 0, TeamCharacterMaxLiquid(instId) - TeamCharacterLiquid(instId))
-                / plan.Value);
+                / LiquidPerUse(instId, plan));
 
     private uint UsesUntilTemporaryLiquidFull(ItemEffectPlan plan)
     {
@@ -345,5 +411,5 @@ public sealed partial class Player
         int? ChangedStamina = null
     );
 
-    private readonly record struct ItemEffectPlan(int Kind, int Value, int Ratio, int Element);
+    private readonly record struct ItemEffectPlan(ItemEffectKind Kind, int Value, int Ratio, int Element);
 }

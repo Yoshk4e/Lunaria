@@ -15,6 +15,7 @@ public sealed partial class Player
         var mutation = DeliverRewards(resolution, reason, UtcNow);
         PublishRewardChanges(mutation);
         var delivery = mutation.Delivery;
+        UseAutoBuffItems(delivery.Stored);
         Log.Event("grant reason {Reason} credited {CreditedCount} stored {StoredCount} undelivered {UndeliveredCount}",
             reason, delivery.Credited.Count, delivery.Stored.Count, delivery.Undelivered.Count);
         return delivery;

@@ -2,35 +2,29 @@
   "P_ItemEffectTable": {
     "7001": {
       "id": 7001,
-      "typeId": 107,
+      "typeId": 102,
       "satiety": 0,
       "buffList": [
+        150011,
         130001
-      ],
-      "desc": [
-        1040330001
       ]
     },
     "7002": {
       "id": 7002,
-      "typeId": 107,
+      "typeId": 102,
       "satiety": 0,
       "buffList": [
+        150012,
         130002
-      ],
-      "desc": [
-        1040330002
       ]
     },
     "7003": {
       "id": 7003,
-      "typeId": 107,
+      "typeId": 102,
       "satiety": 0,
       "buffList": [
+        150013,
         130003
-      ],
-      "desc": [
-        1040330003
       ]
     },
     "7010": {
@@ -38,10 +32,8 @@
       "typeId": 104,
       "satiety": 0,
       "buffList": [
+        150031,
         110001
-      ],
-      "desc": [
-        1040330010
       ]
     },
     "7011": {
@@ -49,10 +41,8 @@
       "typeId": 104,
       "satiety": 0,
       "buffList": [
+        150032,
         110002
-      ],
-      "desc": [
-        1040330011
       ]
     },
     "7012": {
@@ -60,43 +50,35 @@
       "typeId": 104,
       "satiety": 0,
       "buffList": [
+        150033,
         110003
-      ],
-      "desc": [
-        1040330012
       ]
     },
     "7004": {
       "id": 7004,
-      "typeId": 105,
+      "typeId": 101,
       "satiety": 0,
       "buffList": [
-        120001
-      ],
-      "desc": [
-        1040330004
+        120001,
+        150011
       ]
     },
     "7005": {
       "id": 7005,
-      "typeId": 105,
+      "typeId": 101,
       "satiety": 0,
       "buffList": [
-        120002
-      ],
-      "desc": [
-        1040330005
+        120002,
+        150012
       ]
     },
     "7006": {
       "id": 7006,
-      "typeId": 105,
+      "typeId": 101,
       "satiety": 0,
       "buffList": [
-        120003
-      ],
-      "desc": [
-        1040330006
+        120003,
+        150013
       ]
     },
     "7013": {
@@ -104,10 +86,8 @@
       "typeId": 104,
       "satiety": 0,
       "buffList": [
-        110004
-      ],
-      "desc": [
-        1040330013
+        110004,
+        150031
       ]
     },
     "7014": {
@@ -115,10 +95,8 @@
       "typeId": 104,
       "satiety": 0,
       "buffList": [
-        110005
-      ],
-      "desc": [
-        1040330014
+        110005,
+        150032
       ]
     },
     "7015": {
@@ -126,142 +104,248 @@
       "typeId": 104,
       "satiety": 0,
       "buffList": [
-        110006
-      ],
-      "desc": [
-        1040330015
+        110006,
+        150033
       ]
     },
     "7007": {
       "id": 7007,
-      "typeId": 105,
+      "typeId": 109,
       "satiety": 0,
       "buffList": [
         120004
-      ],
-      "desc": [
-        1040330007
       ]
     },
     "7008": {
       "id": 7008,
-      "typeId": 105,
+      "typeId": 109,
       "satiety": 0,
       "buffList": [
         120005
-      ],
-      "desc": [
-        1040330008
       ]
     },
     "7009": {
       "id": 7009,
-      "typeId": 105,
+      "typeId": 109,
       "satiety": 0,
       "buffList": [
         120006
-      ],
-      "desc": [
-        1040330009
       ]
     },
     "7016": {
       "id": 7016,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
         110007
-      ],
-      "desc": [
-        1040330016
       ]
     },
     "7017": {
       "id": 7017,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
         110008
-      ],
-      "desc": [
-        1040330017
       ]
     },
     "7018": {
       "id": 7018,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
         110009
-      ],
-      "desc": [
-        1040330018
       ]
     },
     "7019": {
       "id": 7019,
-      "typeId": 105,
+      "typeId": 109,
       "satiety": 0,
       "buffList": [
         120007
-      ],
-      "desc": [
-        1040330019
       ]
     },
     "7020": {
       "id": 7020,
-      "typeId": 105,
+      "typeId": 109,
       "satiety": 0,
       "buffList": [
         120008
-      ],
-      "desc": [
-        1040330020
       ]
     },
     "7021": {
       "id": 7021,
-      "typeId": 105,
+      "typeId": 109,
       "satiety": 0,
       "buffList": [
         120009
-      ],
-      "desc": [
-        1040330021
       ]
     },
     "7022": {
       "id": 7022,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
         110010
-      ],
-      "desc": [
-        1040330022
       ]
     },
     "7023": {
       "id": 7023,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
         110011
-      ],
-      "desc": [
-        1040330023
       ]
     },
     "7024": {
       "id": 7024,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
         110012
-      ],
-      "desc": [
-        1040330024
+      ]
+    },
+    "7025": {
+      "id": 7025,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110007
+      ]
+    },
+    "7026": {
+      "id": 7026,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110008
+      ]
+    },
+    "7027": {
+      "id": 7027,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110009
+      ]
+    },
+    "7028": {
+      "id": 7028,
+      "typeId": 109,
+      "satiety": 0,
+      "buffList": [
+        120010
+      ]
+    },
+    "7029": {
+      "id": 7029,
+      "typeId": 109,
+      "satiety": 0,
+      "buffList": [
+        120011
+      ]
+    },
+    "7030": {
+      "id": 7030,
+      "typeId": 109,
+      "satiety": 0,
+      "buffList": [
+        120012
+      ]
+    },
+    "7031": {
+      "id": 7031,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120110
+      ]
+    },
+    "7032": {
+      "id": 7032,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120111
+      ]
+    },
+    "7033": {
+      "id": 7033,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120112
+      ]
+    },
+    "7034": {
+      "id": 7034,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110116
+      ]
+    },
+    "7035": {
+      "id": 7035,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110117
+      ]
+    },
+    "7036": {
+      "id": 7036,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110118
+      ]
+    },
+    "7037": {
+      "id": 7037,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120107
+      ]
+    },
+    "7038": {
+      "id": 7038,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120108
+      ]
+    },
+    "7039": {
+      "id": 7039,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120109
+      ]
+    },
+    "7040": {
+      "id": 7040,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110113
+      ]
+    },
+    "7041": {
+      "id": 7041,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110114
+      ]
+    },
+    "7042": {
+      "id": 7042,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110115
       ]
     },
     "6001": {
@@ -270,9 +354,6 @@
       "satiety": 0,
       "buffList": [
         140001
-      ],
-      "desc": [
-        1300000001
       ]
     },
     "6002": {
@@ -281,9 +362,6 @@
       "satiety": 0,
       "buffList": [
         140002
-      ],
-      "desc": [
-        1300000002
       ]
     },
     "6003": {
@@ -292,42 +370,30 @@
       "satiety": 0,
       "buffList": [
         140003
-      ],
-      "desc": [
-        1300000003
       ]
     },
     "6004": {
       "id": 6004,
-      "typeId": 101,
+      "typeId": 102,
       "satiety": 0,
       "buffList": [
-        140004
-      ],
-      "desc": [
-        1300000004
+        140010
       ]
     },
     "6005": {
       "id": 6005,
-      "typeId": 101,
+      "typeId": 102,
       "satiety": 0,
       "buffList": [
-        140005
-      ],
-      "desc": [
-        1300000005
+        140011
       ]
     },
     "6006": {
       "id": 6006,
-      "typeId": 101,
+      "typeId": 102,
       "satiety": 0,
       "buffList": [
-        140006
-      ],
-      "desc": [
-        1300000006
+        140012
       ]
     },
     "6010": {
@@ -336,9 +402,6 @@
       "satiety": 0,
       "buffList": [
         140007
-      ],
-      "desc": [
-        1300000022
       ]
     },
     "6011": {
@@ -347,9 +410,6 @@
       "satiety": 0,
       "buffList": [
         140008
-      ],
-      "desc": [
-        1300000023
       ]
     },
     "6012": {
@@ -358,9 +418,6 @@
       "satiety": 0,
       "buffList": [
         140009
-      ],
-      "desc": [
-        1300000024
       ]
     },
     "6007": {
@@ -369,9 +426,6 @@
       "satiety": 0,
       "buffList": [
         140010
-      ],
-      "desc": [
-        1300000007
       ]
     },
     "6008": {
@@ -380,9 +434,6 @@
       "satiety": 0,
       "buffList": [
         140011
-      ],
-      "desc": [
-        1300000008
       ]
     },
     "6009": {
@@ -391,79 +442,509 @@
       "satiety": 0,
       "buffList": [
         140012
-      ],
-      "desc": [
-        1300000009
       ]
     },
     "6013": {
       "id": 6013,
-      "typeId": 103,
+      "typeId": 106,
       "satiety": 0,
       "buffList": [
-        140013
-      ],
-      "desc": [
-        1300000025
+        140127
       ]
     },
     "6014": {
       "id": 6014,
-      "typeId": 103,
+      "typeId": 106,
       "satiety": 0,
       "buffList": [
-        140014
-      ],
-      "desc": [
-        1300000026
+        140128
       ]
     },
     "6015": {
       "id": 6015,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
-        140015,
-        110013
-      ],
-      "desc": [
-        1300000027
+        110014
       ]
     },
     "6016": {
       "id": 6016,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
-        140015,
-        110014
-      ],
-      "desc": [
-        1300000028
+        110017
       ]
     },
     "6017": {
       "id": 6017,
-      "typeId": 104,
+      "typeId": 108,
       "satiety": 0,
       "buffList": [
-        140015,
         110015
-      ],
-      "desc": [
-        1300000029
       ]
     },
     "6018": {
       "id": 6018,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110016
+      ]
+    },
+    "6019": {
+      "id": 6019,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        140116
+      ]
+    },
+    "6020": {
+      "id": 6020,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        140117
+      ]
+    },
+    "6021": {
+      "id": 6021,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120113
+      ]
+    },
+    "6022": {
+      "id": 6022,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120114
+      ]
+    },
+    "6023": {
+      "id": 6023,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140115
+      ]
+    },
+    "6024": {
+      "id": 6024,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140118
+      ]
+    },
+    "6025": {
+      "id": 6025,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        140119
+      ]
+    },
+    "6026": {
+      "id": 6026,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120116
+      ]
+    },
+    "6027": {
+      "id": 6027,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140120
+      ]
+    },
+    "6028": {
+      "id": 6028,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110123
+      ]
+    },
+    "6029": {
+      "id": 6029,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150043,
+        130108
+      ]
+    },
+    "6030": {
+      "id": 6030,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150043,
+        130109
+      ]
+    },
+    "6032": {
+      "id": 6032,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150043,
+        130110
+      ]
+    },
+    "6033": {
+      "id": 6033,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150043,
+        130111
+      ]
+    },
+    "1404": {
+      "id": 1404,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140126
+      ]
+    },
+    "1402": {
+      "id": 1402,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110013
+      ]
+    },
+    "1422": {
+      "id": 1422,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120115
+      ]
+    },
+    "1423": {
+      "id": 1423,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110018
+      ]
+    },
+    "1425": {
+      "id": 1425,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120117
+      ]
+    },
+    "1426": {
+      "id": 1426,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120118
+      ]
+    },
+    "1427": {
+      "id": 1427,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120119
+      ]
+    },
+    "1415": {
+      "id": 1415,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140121
+      ]
+    },
+    "1414": {
+      "id": 1414,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140122
+      ]
+    },
+    "7043": {
+      "id": 7043,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120120
+      ]
+    },
+    "7044": {
+      "id": 7044,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120121
+      ]
+    },
+    "7045": {
+      "id": 7045,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        120122
+      ]
+    },
+    "7046": {
+      "id": 7046,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110004
+      ]
+    },
+    "7047": {
+      "id": 7047,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110005
+      ]
+    },
+    "7048": {
+      "id": 7048,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110006
+      ]
+    },
+    "7049": {
+      "id": 7049,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140123
+      ]
+    },
+    "7050": {
+      "id": 7050,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140124
+      ]
+    },
+    "7051": {
+      "id": 7051,
+      "typeId": 106,
+      "satiety": 0,
+      "buffList": [
+        140125
+      ]
+    },
+    "7052": {
+      "id": 7052,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110001
+      ]
+    },
+    "7053": {
+      "id": 7053,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110002
+      ]
+    },
+    "7054": {
+      "id": 7054,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110003
+      ]
+    },
+    "6036": {
+      "id": 6036,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110019
+      ]
+    },
+    "6037": {
+      "id": 6037,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        110020
+      ]
+    },
+    "6038": {
+      "id": 6038,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150016
+      ]
+    },
+    "6039": {
+      "id": 6039,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150017
+      ]
+    },
+    "6040": {
+      "id": 6040,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150018
+      ]
+    },
+    "6041": {
+      "id": 6041,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150011
+      ]
+    },
+    "1428": {
+      "id": 1428,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150019
+      ]
+    },
+    "1429": {
+      "id": 1429,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150020
+      ]
+    },
+    "1418": {
+      "id": 1418,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150051
+      ]
+    },
+    "1416": {
+      "id": 1416,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150016
+      ]
+    },
+    "6043": {
+      "id": 6043,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150052
+      ]
+    },
+    "6044": {
+      "id": 6044,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150018
+      ]
+    },
+    "6045": {
+      "id": 6045,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150053
+      ]
+    },
+    "1419": {
+      "id": 1419,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120123
+      ]
+    },
+    "1420": {
+      "id": 1420,
+      "typeId": 108,
+      "satiety": 0,
+      "buffList": [
+        120124
+      ]
+    },
+    "6046": {
+      "id": 6046,
+      "typeId": 109,
+      "satiety": 0,
+      "buffList": [
+        120013
+      ]
+    },
+    "6047": {
+      "id": 6047,
+      "typeId": 109,
+      "satiety": 0,
+      "buffList": [
+        120014
+      ]
+    },
+    "6042": {
+      "id": 6042,
+      "typeId": 101,
+      "satiety": 0,
+      "buffList": [
+        150019
+      ]
+    },
+    "7055": {
+      "id": 7055,
       "typeId": 104,
       "satiety": 0,
       "buffList": [
-        140015,
-        110016
-      ],
-      "desc": [
-        1300000030
+        150013,
+        110003
+      ]
+    },
+    "7056": {
+      "id": 7056,
+      "typeId": 104,
+      "satiety": 0,
+      "buffList": [
+        150013,
+        110006
+      ]
+    },
+    "7057": {
+      "id": 7057,
+      "typeId": 104,
+      "satiety": 0,
+      "buffList": [
+        150013,
+        110123
       ]
     }
   }

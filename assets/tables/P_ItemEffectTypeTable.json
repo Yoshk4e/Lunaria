@@ -4,63 +4,77 @@
       "id": 101,
       "revive": 0,
       "effectType": 1,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_life.icon_commodity_foodbuff_life",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Heal.T_BuffIcon_Heal",
       "cd": 0
     },
     "102": {
       "id": 102,
       "revive": 0,
       "effectType": 2,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_skill.icon_commodity_foodbuff_skill",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_UltimateEnergy.T_BuffIcon_UltimateEnergy",
       "cd": 0
     },
     "103": {
       "id": 103,
       "revive": 0,
       "effectType": 3,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_skill.icon_commodity_foodbuff_skill",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_UltimateEnergy.T_BuffIcon_UltimateEnergy",
       "cd": 0
     },
     "104": {
       "id": 104,
       "revive": 0,
       "effectType": 1,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_attack.icon_commodity_foodbuff_attack",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Attack.T_BuffIcon_Attack",
       "cd": 5
     },
     "105": {
       "id": 105,
       "revive": 0,
       "effectType": 1,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_defense.icon_commodity_foodbuff_defense",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Defense.T_BuffIcon_Defense",
       "cd": 5
     },
     "106": {
       "id": 106,
       "revive": 1,
       "effectType": 1,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_resurrection.icon_commodity_foodbuff_resurrection",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Revive.T_BuffIcon_Revive",
       "cd": 5
     },
     "107": {
       "id": 107,
       "revive": 0,
       "effectType": 1,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_foodbuff_other.icon_commodity_foodbuff_other",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Revive.T_BuffIcon_Revive",
       "cd": 5
     },
     "201": {
       "id": 201,
       "revive": 0,
       "effectType": 1,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_buff_reply_02.icon_commodity_buff_reply_02",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_StoreExclusive.T_BuffIcon_StoreExclusive",
       "cd": 0
     },
     "202": {
       "id": 202,
       "revive": 0,
       "effectType": 2,
-      "buffIcon": "/Game/UI/Common/Atlas/Icon/ShopItemIcon/icon_commodity_buff_skill_02.icon_commodity_buff_skill_02",
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Unknown.T_BuffIcon_Unknown",
+      "cd": 0
+    },
+    "108": {
+      "id": 108,
+      "revive": 0,
+      "effectType": 4,
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Attack.T_BuffIcon_Attack",
+      "cd": 0
+    },
+    "109": {
+      "id": 109,
+      "revive": 0,
+      "effectType": 4,
+      "buffIcon": "/Game/UI/Common/Atlas/Icon/Commodity/BuffIcon/T_BuffIcon_Heal.T_BuffIcon_Heal",
       "cd": 0
     }
   }

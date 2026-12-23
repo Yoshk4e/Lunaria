@@ -5,22 +5,25 @@ namespace Lunaria.Game.Resources;
 
 public sealed class ItemEffectAssets
 {
-    public const int Blood = 1;
-    public const int PermanentLiquid = 2;
-    public const int LiquidSilver = 3;
+    private readonly AttributeColumns _columns;
     private readonly FrozenDictionary<uint, POutsideBuffTable> _buffs;
     private readonly FrozenDictionary<uint, PItemEffectTypeTable> _effectTypes;
     private readonly FrozenDictionary<uint, PItemEffectTable> _effects;
 
     private readonly FrozenDictionary<uint, PItemTable> _items;
+    private readonly List<MissingItemEffect> _missingEffects = [];
+
+    public IReadOnlyList<MissingItemEffect> MissingEffects => _missingEffects;
 
     public ItemEffectAssets(
         IReadOnlyDictionary<string, PItemTable> items,
         IReadOnlyDictionary<string, PItemEffectTable> effects,
         IReadOnlyDictionary<string, PItemEffectTypeTable> effectTypes,
-        IReadOnlyDictionary<string, POutsideBuffTable> buffs
+        IReadOnlyDictionary<string, POutsideBuffTable> buffs,
+        AttributeColumns columns
     )
     {
+        _columns = columns;
         var itemMap = new Dictionary<uint, PItemTable>();
 
         foreach (var row in items.Values)
@@ -69,22 +72,28 @@ public sealed class ItemEffectAssets
         if (_buffs.Count == 0)
             throw new ResourceException("P_OutsideBuffTable.json", "p_outsidebufftable has no rows");
 
+        ValidateItems();
+    }
+
+    private void ValidateItems()
+    {
         foreach (var item in _items.Values)
         {
             if ((ItemUseType)item.UseType != ItemUseType.AddBuffEffect || item.Param.Count == 0)
                 continue;
 
             if (!_effects.TryGetValue(item.Param[0], out var effect))
-                throw new ResourceException(
-                    "P_ItemEffectTable.json",
-                    $"p_itemtable {item.Id} references missing item effect {item.Param[0]}");
+            {
+                _missingEffects.Add(new MissingItemEffect(item.Id, item.Param[0]));
+                continue;
+            }
 
             if (!_effectTypes.TryGetValue(effect.TypeId, out var type))
                 throw new ResourceException(
                     "P_ItemEffectTypeTable.json",
                     $"p_itemeffecttable {effect.Id} references missing effect type {effect.TypeId}");
 
-            if (type.EffectType is not (Blood or PermanentLiquid or LiquidSilver))
+            if (!Enum.IsDefined(type.EffectType))
                 throw new ResourceException(
                     "P_ItemEffectTypeTable.json",
                     $"p_itemeffecttypetable {type.Id} has unknown effect type {type.EffectType}");
@@ -120,7 +129,7 @@ public sealed class ItemEffectAssets
             var buff = _buffs[buffId];
             result.Add(ImmediateEffect(buff));
 
-            if (buff.TempAttribute1.Count > 0 || buff.TempAttribute2.Count > 0)
+            if (TemporaryModifiers(buffId).Count > 0)
                 result.AddTimed(buffId);
         }
 
@@ -140,37 +149,51 @@ public sealed class ItemEffectAssets
 
     public POutsideBuffTable? Buff(uint buffId) => _buffs.GetValueOrDefault(buffId);
 
-    private static ImmediateEffect ImmediateEffect(POutsideBuffTable buff)
+    public IReadOnlyList<AttributeModifier> TemporaryModifiers(uint buffId)
     {
-        var first = Attribute(buff.ImmediateAttribute1);
-        var second = Attribute(buff.ImmediateAttribute2);
+        var buff = _buffs[buffId];
+        var result = new List<AttributeModifier>();
+        Add(buff.TempAttributeType1, buff.TempAttributeValue1);
+        Add(buff.TempAttributeType2, buff.TempAttributeValue2);
+        Add(buff.TempAttributeType3, buff.TempAttributeValue3);
+        return result;
+
+        void Add(string name, int value)
+        {
+            if (name.Length > 0)
+                result.Add(_columns.Parse(name, value));
+        }
+    }
+
+    private ImmediateEffect ImmediateEffect(POutsideBuffTable buff)
+    {
+        var first = Attribute(buff.ImmediateAttributeType1, buff.ImmediateAttributeValue1);
+        var second = Attribute(buff.ImmediateAttributeType2, buff.ImmediateAttributeValue2);
         var element = buff.TemporaryLiquid.Count > 0 ? buff.TemporaryLiquid[0] : 0;
         var amount = buff.TemporaryLiquid.Count > 1 ? buff.TemporaryLiquid[1] : 0;
 
         return new ImmediateEffect(
             buff.Id,
             buff.TargetType,
-            first.AttributeId,
-            first.Value,
-            first.Ratio,
-            second.AttributeId,
-            second.Value,
-            second.Ratio,
+            first.AttrId,
+            checked((int)(first.Base + first.Add)),
+            checked((int)first.Multi),
+            second.AttrId,
+            checked((int)(second.Base + second.Add)),
+            checked((int)second.Multi),
             element,
             amount);
     }
 
-    private static (int AttributeId, int Value, int Ratio) Attribute(List<int> row) =>
-        row.Count switch {
-            >= 3 => (row[0], row[1], row[2]),
-            2 => (row[0], row[1], 0),
-            _ => (0, 0, 0)
-        };
+    private AttributeModifier Attribute(string name, int value) =>
+        name.Length == 0 ? default : _columns.Parse(name, value);
 }
+
+public sealed record MissingItemEffect(uint ItemId, uint EffectId);
 
 public sealed record ItemUseEffect(
     uint ItemId,
-    int Kind,
+    ItemEffectKind Kind,
     int Satiety,
     bool Revive
 )

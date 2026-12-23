@@ -15,12 +15,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        317,
-        500,
-        0
-      ],
-      "buffEffectId": 200001
+      "tempAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "tempAttributeValue1": 500
     },
     "2": {
       "id": 2,
@@ -37,12 +33,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        317,
-        1000,
-        0
-      ],
-      "buffEffectId": 200002
+      "tempAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "tempAttributeValue1": 1000
     },
     "3": {
       "id": 3,
@@ -59,12 +51,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        317,
-        1500,
-        0
-      ],
-      "buffEffectId": 200003
+      "tempAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "tempAttributeValue1": 1500
     },
     "4": {
       "id": 4,
@@ -81,12 +69,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        313,
-        500,
-        0
-      ],
-      "buffEffectId": 200004
+      "tempAttributeType1": "ATK_IceDamage_Add_Rate",
+      "tempAttributeValue1": 500
     },
     "5": {
       "id": 5,
@@ -103,12 +87,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        313,
-        1000,
-        0
-      ],
-      "buffEffectId": 200005
+      "tempAttributeType1": "ATK_IceDamage_Add_Rate",
+      "tempAttributeValue1": 1000
     },
     "6": {
       "id": 6,
@@ -125,12 +105,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        313,
-        1500,
-        0
-      ],
-      "buffEffectId": 200006
+      "tempAttributeType1": "ATK_IceDamage_Add_Rate",
+      "tempAttributeValue1": 1500
     },
     "7": {
       "id": 7,
@@ -147,12 +123,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        315,
-        500,
-        0
-      ],
-      "buffEffectId": 200007
+      "tempAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "tempAttributeValue1": 500
     },
     "8": {
       "id": 8,
@@ -169,12 +141,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        315,
-        1000,
-        0
-      ],
-      "buffEffectId": 200008
+      "tempAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "tempAttributeValue1": 1000
     },
     "9": {
       "id": 9,
@@ -191,12 +159,8 @@
         1
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        315,
-        1500,
-        3
-      ],
-      "buffEffectId": 200009
+      "tempAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "tempAttributeValue1": 1500
     },
     "10": {
       "id": 10,
@@ -213,12 +177,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        0,
-        500
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 500
     },
     "11": {
       "id": 11,
@@ -235,12 +195,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        0,
-        1000
-      ],
-      "buffEffectId": 200011
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1000
     },
     "12": {
       "id": 12,
@@ -257,12 +213,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        0,
-        1500
-      ],
-      "buffEffectId": 200012
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1500
     },
     "13": {
       "id": 13,
@@ -279,12 +231,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        500,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 500
     },
     "14": {
       "id": 14,
@@ -301,12 +249,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        800,
-        0
-      ],
-      "buffEffectId": 200014
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 800
     },
     "15": {
       "id": 15,
@@ -323,12 +267,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        1200,
-        0
-      ],
-      "buffEffectId": 200015
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1200
     },
     "16": {
       "id": 16,
@@ -345,12 +285,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        0,
-        500
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 500
     },
     "17": {
       "id": 17,
@@ -367,12 +303,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        0,
-        1000
-      ],
-      "buffEffectId": 200017
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 1000
     },
     "18": {
       "id": 18,
@@ -389,12 +321,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        0,
-        1500
-      ],
-      "buffEffectId": 200018
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 1500
     },
     "19": {
       "id": 19,
@@ -411,11 +339,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        300,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 300
     },
     "20": {
       "id": 20,
@@ -432,11 +357,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        3000
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 3000
     },
     "21": {
       "id": 21,
@@ -453,11 +375,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        3000
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 3000
     },
     "22": {
       "id": 22,
@@ -494,12 +413,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        317,
-        500,
-        0
-      ],
-      "buffEffectId": 10101
+      "tempAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "tempAttributeValue1": 500
     },
     "24": {
       "id": 24,
@@ -516,12 +431,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        500
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 500
     },
     "25": {
       "id": 25,
@@ -538,12 +449,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        1000
-      ],
-      "buffEffectId": 300002
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 1000
     },
     "26": {
       "id": 26,
@@ -560,12 +467,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        1500
-      ],
-      "buffEffectId": 300003
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 1500
     },
     "27": {
       "id": 27,
@@ -582,12 +485,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        2000
-      ],
-      "buffEffectId": 300001
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 2000
     },
     "28": {
       "id": 28,
@@ -604,12 +503,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        4000
-      ],
-      "buffEffectId": 300002
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 4000
     },
     "29": {
       "id": 29,
@@ -626,12 +521,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        6000
-      ],
-      "buffEffectId": 300003
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000
     },
     "30": {
       "id": 30,
@@ -648,12 +539,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        1000
-      ],
-      "buffEffectId": 300004
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 1000
     },
     "31": {
       "id": 31,
@@ -670,12 +557,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        2000
-      ],
-      "buffEffectId": 300005
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 2000
     },
     "32": {
       "id": 32,
@@ -692,12 +575,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        3000
-      ],
-      "buffEffectId": 300006
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 3000
     },
     "33": {
       "id": 33,
@@ -714,12 +593,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1150,
-        0,
-        3000
-      ],
-      "buffEffectId": 300007
+      "immediateAttributeType1": "PERMANENT_LIQUID_Multi",
+      "immediateAttributeValue1": 3000
     },
     "34": {
       "id": 34,
@@ -736,12 +611,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1150,
-        0,
-        6000
-      ],
-      "buffEffectId": 300008
+      "immediateAttributeType1": "PERMANENT_LIQUID_Multi",
+      "immediateAttributeValue1": 6000
     },
     "35": {
       "id": 35,
@@ -758,12 +629,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1150,
-        0,
-        3000
-      ],
-      "buffEffectId": 300009
+      "immediateAttributeType1": "PERMANENT_LIQUID_Multi",
+      "immediateAttributeValue1": 3000
     },
     "36": {
       "id": 36,
@@ -780,12 +647,10 @@
         1
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        500,
-        500
-      ],
-      "buffEffectId": 300010
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 500,
+      "immediateAttributeType2": "HP_Multi",
+      "immediateAttributeValue2": 500
     },
     "37": {
       "id": 37,
@@ -802,12 +667,10 @@
         1
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        1000,
-        1000
-      ],
-      "buffEffectId": 300011
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 1000,
+      "immediateAttributeType2": "HP_Multi",
+      "immediateAttributeValue2": 1000
     },
     "38": {
       "id": 38,
@@ -824,12 +687,10 @@
         1
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        1500,
-        2000
-      ],
-      "buffEffectId": 300012
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 2000,
+      "immediateAttributeType2": "HP_Multi",
+      "immediateAttributeValue2": 2000
     },
     "1001": {
       "id": 1001,
@@ -846,11 +707,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1150,
-        0,
-        3000
-      ]
+      "immediateAttributeType1": "PERMANENT_LIQUID_Multi",
+      "immediateAttributeValue1": 3000
     },
     "1002": {
       "id": 1002,
@@ -867,11 +725,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1150,
-        0,
-        6000
-      ]
+      "immediateAttributeType1": "PERMANENT_LIQUID_Multi",
+      "immediateAttributeValue1": 6000
     },
     "1003": {
       "id": 1003,
@@ -888,11 +743,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1150,
-        0,
-        10000
-      ]
+      "immediateAttributeType1": "PERMANENT_LIQUID_Multi",
+      "immediateAttributeValue1": 10000
     },
     "1011": {
       "id": 1011,
@@ -909,11 +761,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        3000
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 3000
     },
     "1012": {
       "id": 1012,
@@ -930,11 +779,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        6000
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000
     },
     "1013": {
       "id": 1013,
@@ -951,11 +797,8 @@
         2
       ],
       "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        0,
-        10000
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 10000
     },
     "1061": {
       "id": 1061,
@@ -972,12 +815,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        0,
-        500
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 500
     },
     "1062": {
       "id": 1062,
@@ -994,12 +833,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        0,
-        1000
-      ],
-      "buffEffectId": 200011
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1000
     },
     "1063": {
       "id": 1063,
@@ -1016,12 +851,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        0,
-        1500
-      ],
-      "buffEffectId": 200012
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1500
     },
     "1071": {
       "id": 1071,
@@ -1038,12 +869,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        0,
-        500
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 500
     },
     "1072": {
       "id": 1072,
@@ -1060,12 +887,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        0,
-        1000
-      ],
-      "buffEffectId": 200017
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 1000
     },
     "1073": {
       "id": 1073,
@@ -1082,12 +905,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        0,
-        1500
-      ],
-      "buffEffectId": 200018
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 1500
     },
     "1081": {
       "id": 1081,
@@ -1104,12 +923,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        500,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 500
     },
     "1082": {
       "id": 1082,
@@ -1126,12 +941,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        1000,
-        0
-      ],
-      "buffEffectId": 200014
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1000
     },
     "1083": {
       "id": 1083,
@@ -1148,12 +959,8 @@
         2
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        1500,
-        0
-      ],
-      "buffEffectId": 200015
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1500
     },
     "1084": {
       "id": 1084,
@@ -1170,12 +977,8 @@
         2
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        6000
-      ],
-      "buffEffectId": 100702
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000
     },
     "2001": {
       "id": 2001,
@@ -1187,12 +990,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "tempAttribute1": [
-        311,
-        2500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 2000
     },
     "2002": {
       "id": 2002,
@@ -1204,12 +1004,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "tempAttribute1": [
-        104,
-        1800,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 3000
     },
     "2003": {
       "id": 2003,
@@ -1221,12 +1018,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "tempAttribute1": [
-        105,
-        5400,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 4500
     },
     "2004": {
       "id": 2004,
@@ -1238,12 +1032,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 2000
     },
     "2005": {
       "id": 2005,
@@ -1255,12 +1046,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "tempAttribute1": [
-        315,
-        2500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 3000
     },
     "2006": {
       "id": 2006,
@@ -1272,12 +1060,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        104,
-        1200,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 4500
     },
     "2007": {
       "id": 2007,
@@ -1289,12 +1074,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        105,
-        2400,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 2000
     },
     "2008": {
       "id": 2008,
@@ -1307,11 +1089,8 @@
         3
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        1149,
-        1500,
-        0
-      ]
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 3000
     },
     "2009": {
       "id": 2009,
@@ -1323,12 +1102,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        104,
-        1800,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 4500
     },
     "2010": {
       "id": 2010,
@@ -1340,12 +1116,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        311,
-        1500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Damage_Add_Rate",
+      "tempAttributeValue1": 1800
     },
     "2011": {
       "id": 2011,
@@ -1357,17 +1130,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        104,
-        600,
-        0
-      ],
-      "tempAttribute2": [
-        311,
-        800,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Damage_Add_Rate",
+      "tempAttributeValue1": 2700
     },
     "2012": {
       "id": 2012,
@@ -1379,12 +1144,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        315,
-        1500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Damage_Add_Rate",
+      "tempAttributeValue1": 4000
     },
     "2013": {
       "id": 2013,
@@ -1396,17 +1158,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        105,
-        1200,
-        0
-      ],
-      "tempAttribute2": [
-        103,
-        0,
-        1500
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 2000
     },
     "2014": {
       "id": 2014,
@@ -1418,17 +1172,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        2700
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 3000
     },
     "2015": {
       "id": 2015,
@@ -1440,17 +1186,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 4500
     },
     "2016": {
       "id": 2016,
@@ -1462,17 +1200,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        104,
-        2000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 4000
     },
     "2017": {
       "id": 2017,
@@ -1484,17 +1214,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        104,
-        3000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 6000
     },
     "2018": {
       "id": 2018,
@@ -1506,17 +1228,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        105,
-        4000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 9000
     },
     "2019": {
       "id": 2019,
@@ -1528,17 +1242,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        105,
-        6000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FinalDamage_Add_Rate",
+      "tempAttributeValue1": 1000
     },
     "2020": {
       "id": 2020,
@@ -1550,12 +1256,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        315,
-        1500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FinalDamage_Add_Rate",
+      "tempAttributeValue1": 1500
     },
     "2021": {
       "id": 2021,
@@ -1567,12 +1270,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        133,
-        1000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FinalDamage_Add_Rate",
+      "tempAttributeValue1": 2200
     },
     "2022": {
       "id": 2022,
@@ -1584,17 +1284,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        315,
-        800,
-        0
-      ],
-      "tempAttribute2": [
-        105,
-        800,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IgnoreTargetDefence",
+      "tempAttributeValue1": 2000
     },
     "2023": {
       "id": 2023,
@@ -1606,17 +1298,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        315,
-        1500,
-        0
-      ],
-      "tempAttribute2": [
-        104,
-        1500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IgnoreTargetDefence",
+      "tempAttributeValue1": 3000
     },
     "2024": {
       "id": 2024,
@@ -1628,16 +1312,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        2700
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IgnoreTargetDefence",
+      "tempAttributeValue1": 4500
     },
     "2025": {
       "id": 2025,
@@ -1649,16 +1326,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_SelfSkillDamage_Add_Rate",
+      "tempAttributeValue1": 4000
     },
     "2026": {
       "id": 2026,
@@ -1670,16 +1340,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        104,
-        2000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_SelfSkillDamage_Add_Rate",
+      "tempAttributeValue1": 6000
     },
     "2027": {
       "id": 2027,
@@ -1691,16 +1354,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        104,
-        3000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_SelfSkillDamage_Add_Rate",
+      "tempAttributeValue1": 9000
     },
     "2028": {
       "id": 2028,
@@ -1712,16 +1368,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        105,
-        4000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_UltimateDamage_Add_Rate",
+      "tempAttributeValue1": 4000
     },
     "2029": {
       "id": 2029,
@@ -1733,16 +1382,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        105,
-        6000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_UltimateDamage_Add_Rate",
+      "tempAttributeValue1": 6000
     },
     "2030": {
       "id": 2030,
@@ -1754,12 +1396,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        311,
-        1500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_UltimateDamage_Add_Rate",
+      "tempAttributeValue1": 9000
     },
     "2031": {
       "id": 2031,
@@ -1771,12 +1410,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        131,
-        1000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BasicAttackDamage_Add_Rate",
+      "tempAttributeValue1": 4000
     },
     "2032": {
       "id": 2032,
@@ -1788,17 +1424,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        311,
-        800,
-        0
-      ],
-      "tempAttribute2": [
-        105,
-        800,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BasicAttackDamage_Add_Rate",
+      "tempAttributeValue1": 6000
     },
     "2033": {
       "id": 2033,
@@ -1810,12 +1438,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        311,
-        2500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BasicAttackDamage_Add_Rate",
+      "tempAttributeValue1": 9000
     },
     "2034": {
       "id": 2034,
@@ -1827,17 +1452,13 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        2700
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Fire_Spec",
+      "tempAttributeValue1": 2000,
+      "tempAttributeType2": "ATK_Ice_Spec",
+      "tempAttributeValue2": 2000,
+      "tempAttributeType3": "ATK_Thunder_Spec",
+      "tempAttributeValue3": 2000
     },
     "2035": {
       "id": 2035,
@@ -1849,17 +1470,13 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Gravity_Spec",
+      "tempAttributeValue1": 2000,
+      "tempAttributeType2": "ATK_Radiation_Spec",
+      "tempAttributeValue2": 2000,
+      "tempAttributeType3": "ATK_Silver_Spec",
+      "tempAttributeValue3": 2000
     },
     "2036": {
       "id": 2036,
@@ -1871,17 +1488,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
-      ],
-      "tempAttribute1": [
-        104,
-        2000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BlackIron_Spec",
+      "tempAttributeValue1": 2000
     },
     "2037": {
       "id": 2037,
@@ -1893,17 +1502,13 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
-      ],
-      "tempAttribute1": [
-        104,
-        3000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Fire_Spec",
+      "tempAttributeValue1": 3000,
+      "tempAttributeType2": "ATK_Ice_Spec",
+      "tempAttributeValue2": 3000,
+      "tempAttributeType3": "ATK_Thunder_Spec",
+      "tempAttributeValue3": 3000
     },
     "2038": {
       "id": 2038,
@@ -1915,17 +1520,13 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
-      ],
-      "tempAttribute1": [
-        105,
-        4000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Gravity_Spec",
+      "tempAttributeValue1": 3000,
+      "tempAttributeType2": "ATK_Radiation_Spec",
+      "tempAttributeValue2": 3000,
+      "tempAttributeType3": "ATK_Silver_Spec",
+      "tempAttributeValue3": 3000
     },
     "2039": {
       "id": 2039,
@@ -1937,17 +1538,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
-      ],
-      "tempAttribute1": [
-        105,
-        6000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BlackIron_Spec",
+      "tempAttributeValue1": 3000
     },
     "2040": {
       "id": 2040,
@@ -1959,12 +1552,13 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        102,
-        0,
-        1800
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Fire_Spec",
+      "tempAttributeValue1": 4500,
+      "tempAttributeType2": "ATK_Ice_Spec",
+      "tempAttributeValue2": 4500,
+      "tempAttributeType3": "ATK_Thunder_Spec",
+      "tempAttributeValue3": 4500
     },
     "2041": {
       "id": 2041,
@@ -1976,12 +1570,13 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        104,
-        1200,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Gravity_Spec",
+      "tempAttributeValue1": 4500,
+      "tempAttributeType2": "ATK_Radiation_Spec",
+      "tempAttributeValue2": 4500,
+      "tempAttributeType3": "ATK_Silver_Spec",
+      "tempAttributeValue3": 4500
     },
     "2042": {
       "id": 2042,
@@ -1993,12 +1588,9 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        105,
-        2400,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BlackIron_Spec",
+      "tempAttributeValue1": 4500
     },
     "2043": {
       "id": 2043,
@@ -2010,15 +1602,12 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        315,
-        2500,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Heal_Add_Rate_Add",
+      "tempAttributeValue1": 1500
     },
-    "2201": {
-      "id": 2201,
+    "2044": {
+      "id": 2044,
       "mutexGroup": 0,
       "durationTime": -1,
       "durationBattle": 1,
@@ -2027,15 +1616,12 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 2,
-      "tempAttribute1": [
-        104,
-        2000,
-        0
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Heal_Add_Rate_Add",
+      "tempAttributeValue1": 3000
     },
-    "2202": {
-      "id": 2202,
+    "2045": {
+      "id": 2045,
       "mutexGroup": 0,
       "durationTime": -1,
       "durationBattle": 1,
@@ -2044,20 +1630,12 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        81001,
-        81002,
-        81003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Heal_Add_Rate_Add",
+      "tempAttributeValue1": 5000
     },
-    "2203": {
-      "id": 2203,
+    "3001": {
+      "id": 3001,
       "mutexGroup": 0,
       "durationTime": -1,
       "durationBattle": 1,
@@ -2066,19 +1644,12 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        82002,
-        82003
-      ],
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 1000
     },
-    "2204": {
-      "id": 2204,
+    "3002": {
+      "id": 3002,
       "mutexGroup": 0,
       "durationTime": -1,
       "durationBattle": 1,
@@ -2087,17 +1658,647 @@
       "effectModuleType": [
         3
       ],
-      "targetType": 7,
-      "targetParams": [
-        83001,
-        83002,
-        83003
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 100
+    },
+    "3003": {
+      "id": 3003,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
       ],
-      "tempAttribute1": [
-        102,
-        0,
-        4000
-      ]
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Heal_Add_Rate_Add",
+      "tempAttributeValue1": 3500
+    },
+    "3004": {
+      "id": 3004,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 3000
+    },
+    "3005": {
+      "id": 3005,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1500
+    },
+    "3006": {
+      "id": 3006,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 2000
+    },
+    "3007": {
+      "id": 3007,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FinalDamage_Add_Rate",
+      "tempAttributeValue1": 1000
+    },
+    "3008": {
+      "id": 3008,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IgnoreTargetDefence",
+      "tempAttributeValue1": 5000
+    },
+    "3101": {
+      "id": 3101,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 1000
+    },
+    "3103": {
+      "id": 3103,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 100
+    },
+    "3104": {
+      "id": 3104,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF",
+      "tempAttributeValue1": 50
+    },
+    "3106": {
+      "id": 3106,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 500
+    },
+    "3108": {
+      "id": 3108,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 1000
+    },
+    "3110": {
+      "id": 3110,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 500
+    },
+    "3114": {
+      "id": 3114,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 100
+    },
+    "3115": {
+      "id": 3115,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF",
+      "tempAttributeValue1": 50
+    },
+    "3117": {
+      "id": 3117,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 500
+    },
+    "3119": {
+      "id": 3119,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 100
+    },
+    "3120": {
+      "id": 3120,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IgnoreTargetDefence",
+      "tempAttributeValue1": 500
+    },
+    "3121": {
+      "id": 3121,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF",
+      "tempAttributeValue1": 75
+    },
+    "3123": {
+      "id": 3123,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Heal_Add_Rate_Add",
+      "tempAttributeValue1": 2000
+    },
+    "3125": {
+      "id": 3125,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 1000
+    },
+    "3127": {
+      "id": 3127,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF",
+      "tempAttributeValue1": 50
+    },
+    "3128": {
+      "id": 3128,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FinalDamage_Add_Rate",
+      "tempAttributeValue1": 500
+    },
+    "3129": {
+      "id": 3129,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 150
+    },
+    "3131": {
+      "id": 3131,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Damage_Extra_Rate",
+      "tempAttributeValue1": 500
+    },
+    "3133": {
+      "id": 3133,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 500
+    },
+    "3134": {
+      "id": 3134,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_ElementDamage_Spec",
+      "tempAttributeValue1": 500
+    },
+    "3137": {
+      "id": 3137,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "DEF_Multi",
+      "tempAttributeValue1": 500
+    },
+    "3139": {
+      "id": 3139,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 500
+    },
+    "3140": {
+      "id": 3140,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IgnoreTargetDefence",
+      "tempAttributeValue1": 500
+    },
+    "3141": {
+      "id": 3141,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_SilverDamage_Add_Rate",
+      "tempAttributeValue2": 500
+    },
+    "3142": {
+      "id": 3142,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_ThunderDamage_Extra_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_SilverDamage_Extra_Rate",
+      "tempAttributeValue2": 500
+    },
+    "3143": {
+      "id": 3143,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Thunder_Spec",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_Silver_Spec",
+      "tempAttributeValue2": 500
+    },
+    "3144": {
+      "id": 3144,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_RadiationDamage_Add_Rate",
+      "tempAttributeValue2": 500
+    },
+    "3145": {
+      "id": 3145,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_GravityDamage_Extra_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_RadiationDamage_Extra_Rate",
+      "tempAttributeValue2": 500
+    },
+    "3146": {
+      "id": 3146,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Gravity_Spec",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_Radiation_Spec",
+      "tempAttributeValue2": 500
+    },
+    "3147": {
+      "id": 3147,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BlackIronDamage_Add_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_IceDamage_Add_Rate",
+      "tempAttributeValue2": 500
+    },
+    "3148": {
+      "id": 3148,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BlackIronDamage_Extra_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_IceDamage_Extra_Rate",
+      "tempAttributeValue2": 500
+    },
+    "3149": {
+      "id": 3149,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_BlackIron_Spec",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_Ice_Spec",
+      "tempAttributeValue2": 500
+    },
+    "3150": {
+      "id": 3150,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FireDamage_Add_Rate",
+      "tempAttributeValue1": 500,
+      "tempAttributeType2": "ATK_Fire_Spec",
+      "tempAttributeValue2": 500,
+      "tempAttributeType3": "ATK_FireDamage_Extra_Rate",
+      "tempAttributeValue3": 500
+    },
+    "3151": {
+      "id": 3151,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_ChainSkillDamage_Add_Rate",
+      "tempAttributeValue1": 1000
+    },
+    "3152": {
+      "id": 3152,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Damage_Add_Rate",
+      "tempAttributeValue1": 1000
+    },
+    "3153": {
+      "id": 3153,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "NonBreakCoefficient",
+      "tempAttributeValue1": 1000
+    },
+    "3154": {
+      "id": 3154,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_SelfSkill_Add_Rate",
+      "tempAttributeValue1": 1000
+    },
+    "3051": {
+      "id": 3051,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        3
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "Liquid_AbsorbRate_Add",
+      "tempAttributeValue1": 1700
     },
     "110001": {
       "id": 110001,
@@ -2118,17 +2319,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        600,
-        0
-      ],
-      "tempAttribute2": [
-        301,
-        350,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1000
     },
     "110002": {
       "id": 110002,
@@ -2149,17 +2341,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        600,
-        0
-      ],
-      "tempAttribute2": [
-        301,
-        350,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1500
     },
     "110003": {
       "id": 110003,
@@ -2180,17 +2363,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        600,
-        0
-      ],
-      "tempAttribute2": [
-        301,
-        700,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 2000
     },
     "110004": {
       "id": 110004,
@@ -2211,17 +2385,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        65,
-        0
-      ],
-      "tempAttribute2": [
-        105,
-        600,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 2500
     },
     "110005": {
       "id": 110005,
@@ -2242,17 +2407,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        65,
-        0
-      ],
-      "tempAttribute2": [
-        105,
-        600,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 3750
     },
     "110006": {
       "id": 110006,
@@ -2273,17 +2429,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        65,
-        0
-      ],
-      "tempAttribute2": [
-        105,
-        1200,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 5000
     },
     "110007": {
       "id": 110007,
@@ -2304,12 +2451,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        65,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 800
     },
     "110008": {
       "id": 110008,
@@ -2330,12 +2473,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        95,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1200
     },
     "110009": {
       "id": 110009,
@@ -2356,12 +2495,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        102,
-        127,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1600
     },
     "110010": {
       "id": 110010,
@@ -2382,12 +2517,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        600,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_Abn_CriticalChance",
+      "tempAttributeValue1": 1000
     },
     "110011": {
       "id": 110011,
@@ -2408,12 +2539,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        900,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_Abn_CriticalChance",
+      "tempAttributeValue1": 1500
     },
     "110012": {
       "id": 110012,
@@ -2434,12 +2561,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        104,
-        1200,
-        0
-      ],
-      "buffEffectId": 200013
+      "tempAttributeType1": "ATK_Abn_CriticalChance",
+      "tempAttributeValue1": 2000
     },
     "110013": {
       "id": 110013,
@@ -2460,12 +2583,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        339,
-        1300,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 2000
     },
     "110014": {
       "id": 110014,
@@ -2486,12 +2605,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        339,
-        1900,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 3000
     },
     "110015": {
       "id": 110015,
@@ -2512,12 +2627,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        337,
-        1600,
-        0
-      ],
-      "buffEffectId": 200010
+      "tempAttributeType1": "ATK_Abn_CriticalDamage",
+      "tempAttributeValue1": 2000
     },
     "110016": {
       "id": 110016,
@@ -2538,12 +2649,96 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        337,
-        2400,
-        0
+      "tempAttributeType1": "ATK_Abn_CriticalDamage",
+      "tempAttributeValue1": 3000
+    },
+    "110017": {
+      "id": 110017,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
       ],
-      "buffEffectId": 200010
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalDamage",
+      "tempAttributeValue1": 5000
+    },
+    "110018": {
+      "id": 110018,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Abn_CriticalDamage",
+      "tempAttributeValue1": 2500
+    },
+    "110019": {
+      "id": 110019,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 1500
+    },
+    "110020": {
+      "id": 110020,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_CriticalChance",
+      "tempAttributeValue1": 2000
     },
     "120001": {
       "id": 120001,
@@ -2564,17 +2759,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        400
-      ],
-      "tempAttribute2": [
-        103,
-        0,
-        400
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 800
     },
     "120002": {
       "id": 120002,
@@ -2595,17 +2781,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        400
-      ],
-      "tempAttribute2": [
-        103,
-        0,
-        400
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 1200
     },
     "120003": {
       "id": 120003,
@@ -2626,17 +2803,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        400
-      ],
-      "tempAttribute2": [
-        103,
-        0,
-        800
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "MAXHP_Multi",
+      "tempAttributeValue1": 1600
     },
     "120004": {
       "id": 120004,
@@ -2657,12 +2825,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        160,
-        0
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "DEF_Heal_Add_Rate",
+      "tempAttributeValue1": 750
     },
     "120005": {
       "id": 120005,
@@ -2683,17 +2847,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        160,
-        0
-      ],
-      "tempAttribute2": [
-        109,
-        250,
-        0
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "DEF_Heal_Add_Rate",
+      "tempAttributeValue1": 1050
     },
     "120006": {
       "id": 120006,
@@ -2714,17 +2869,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        103,
-        160,
-        0
-      ],
-      "tempAttribute2": [
-        109,
-        500,
-        0
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "DEF_Heal_Add_Rate",
+      "tempAttributeValue1": 1400
     },
     "120007": {
       "id": 120007,
@@ -2745,12 +2891,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        302,
-        200,
-        0
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 550
     },
     "120008": {
       "id": 120008,
@@ -2771,17 +2913,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        302,
-        200,
-        0
-      ],
-      "tempAttribute2": [
-        108,
-        250,
-        0
-      ],
-      "buffEffectId": 200016
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 750
     },
     "120009": {
       "id": 120009,
@@ -2802,17 +2935,118 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        302,
-        200,
-        0
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 1000
+    },
+    "120010": {
+      "id": 120010,
+      "mutexGroup": 1012,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
       ],
-      "tempAttribute2": [
-        108,
-        500,
-        0
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
       ],
-      "buffEffectId": 200016
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 600
+    },
+    "120011": {
+      "id": 120011,
+      "mutexGroup": 1012,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 900
+    },
+    "120012": {
+      "id": 120012,
+      "mutexGroup": 1012,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 1200
+    },
+    "120013": {
+      "id": 120013,
+      "mutexGroup": 1012,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 800
+    },
+    "120014": {
+      "id": 120014,
+      "mutexGroup": 1012,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "MAXHP",
+      "tempAttributeValue1": 1200
     },
     "130001": {
       "id": 130001,
@@ -2833,17 +3067,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        400
-      ],
-      "tempAttribute2": [
-        1149,
-        250,
-        0
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "Liquid_AbsorbRate",
+      "tempAttributeValue1": 1000
     },
     "130002": {
       "id": 130002,
@@ -2864,17 +3089,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        400
-      ],
-      "tempAttribute2": [
-        1149,
-        250,
-        0
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "Liquid_AbsorbRate",
+      "tempAttributeValue1": 1500
     },
     "130003": {
       "id": 130003,
@@ -2895,17 +3111,8 @@
         9
       ],
       "targetType": 1,
-      "tempAttribute1": [
-        101,
-        0,
-        400
-      ],
-      "tempAttribute2": [
-        1149,
-        500,
-        0
-      ],
-      "buffEffectId": 300001
+      "tempAttributeType1": "Liquid_AbsorbRate",
+      "tempAttributeValue1": 2000
     },
     "140001": {
       "id": 140001,
@@ -2919,14 +3126,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        1000,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3000
     },
     "140002": {
       "id": 140002,
@@ -2940,14 +3148,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        1500,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 4500
     },
     "140003": {
       "id": 140003,
@@ -2961,14 +3170,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        2000,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 6000
     },
     "140004": {
       "id": 140004,
@@ -2982,14 +3192,17 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        600
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 4000,
+      "immediateAttributeType2": "PERMANENT_LIQUID_Add",
+      "immediateAttributeValue2": 40
     },
     "140005": {
       "id": 140005,
@@ -3003,14 +3216,17 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        900
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000,
+      "immediateAttributeType2": "PERMANENT_LIQUID_Add",
+      "immediateAttributeValue2": 60
     },
     "140006": {
       "id": 140006,
@@ -3024,14 +3240,17 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        0,
-        1200
-      ]
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 8000,
+      "immediateAttributeType2": "PERMANENT_LIQUID_Add",
+      "immediateAttributeValue2": 80
     },
     "140007": {
       "id": 140007,
@@ -3045,14 +3264,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        250,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 2000
     },
     "140008": {
       "id": 140008,
@@ -3066,14 +3286,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        750,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3000
     },
     "140009": {
       "id": 140009,
@@ -3087,14 +3308,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        1250,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 4000
     },
     "140010": {
       "id": 140010,
@@ -3108,14 +3330,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1150,
-        3,
-        0
-      ]
+      "immediateAttributeType1": "PERMANENT_LIQUID_Add",
+      "immediateAttributeValue1": 40
     },
     "140011": {
       "id": 140011,
@@ -3129,14 +3352,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1150,
-        6,
-        0
-      ]
+      "immediateAttributeType1": "PERMANENT_LIQUID_Add",
+      "immediateAttributeValue1": 60
     },
     "140012": {
       "id": 140012,
@@ -3150,14 +3374,15 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1150,
-        9,
-        0
-      ]
+      "immediateAttributeType1": "PERMANENT_LIQUID_Add",
+      "immediateAttributeValue1": 80
     },
     "140013": {
       "id": 140013,
@@ -3171,12 +3396,16 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 1,
       "temporaryLiquid": [
         1,
-        40000
+        800000
       ]
     },
     "140014": {
@@ -3191,12 +3420,16 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 1,
       "temporaryLiquid": [
         1,
-        60000
+        1200000
       ]
     },
     "140015": {
@@ -3211,14 +3444,13 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
       ],
-      "targetType": 1,
-      "immediateAttribute1": [
-        1001,
-        200,
-        0
-      ]
+      "targetType": 1
     },
     "140016": {
       "id": 140016,
@@ -3232,14 +3464,1673 @@
         2
       ],
       "dungeonType": [
-        1
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3
+    },
+    "140017": {
+      "id": 140017,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "temporaryLiquid": [
+        1,
+        1600000
+      ]
+    },
+    "110113": {
+      "id": 110113,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Abn_CriticalDamage",
+      "tempAttributeValue1": 2500
+    },
+    "110114": {
+      "id": 110114,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Abn_CriticalDamage",
+      "tempAttributeValue1": 3750
+    },
+    "110115": {
+      "id": 110115,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Abn_CriticalDamage",
+      "tempAttributeValue1": 5000
+    },
+    "110116": {
+      "id": 110116,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_NonBreakDamage",
+      "tempAttributeValue1": 900
+    },
+    "110117": {
+      "id": 110117,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_NonBreakDamage",
+      "tempAttributeValue1": 1350
+    },
+    "110118": {
+      "id": 110118,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_NonBreakDamage",
+      "tempAttributeValue1": 1800
+    },
+    "110123": {
+      "id": 110123,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Multi",
+      "tempAttributeValue1": 1600
+    },
+    "120107": {
+      "id": 120107,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 60
+    },
+    "120108": {
+      "id": 120108,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 90
+    },
+    "120109": {
+      "id": 120109,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 120
+    },
+    "120110": {
+      "id": 120110,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Pursue_BreakDEF",
+      "tempAttributeValue1": 40
+    },
+    "120111": {
+      "id": 120111,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Pursue_BreakDEF",
+      "tempAttributeValue1": 60
+    },
+    "120112": {
+      "id": 120112,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_Pursue_BreakDEF",
+      "tempAttributeValue1": 80
+    },
+    "120113": {
+      "id": 120113,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
       ],
       "targetType": 3,
-      "immediateAttribute1": [
-        1001,
-        200,
-        0
-      ]
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 2100
+    },
+    "120114": {
+      "id": 120114,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 4200
+    },
+    "120115": {
+      "id": 120115,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 50
+    },
+    "120116": {
+      "id": 120116,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 6000
+    },
+    "120117": {
+      "id": 120117,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 800
+    },
+    "120118": {
+      "id": 120118,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3400
+    },
+    "120119": {
+      "id": 120119,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 5500
+    },
+    "120120": {
+      "id": 120120,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 1600
+    },
+    "120121": {
+      "id": 120121,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3700
+    },
+    "120122": {
+      "id": 120122,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 6300
+    },
+    "120123": {
+      "id": 120123,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 3,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 40
+    },
+    "120124": {
+      "id": 120124,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 5,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 80
+    },
+    "130107": {
+      "id": 130107,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK",
+      "tempAttributeValue1": 169
+    },
+    "130108": {
+      "id": 130108,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_FireDamage_Add_Rate",
+      "tempAttributeValue1": 1200
+    },
+    "130109": {
+      "id": 130109,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_ThunderDamage_Add_Rate",
+      "tempAttributeValue1": 1200
+    },
+    "130110": {
+      "id": 130110,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_GravityDamage_Add_Rate",
+      "tempAttributeValue1": 1200
+    },
+    "130111": {
+      "id": 130111,
+      "mutexGroup": 1011,
+      "durationTime": -1,
+      "durationBattle": 10,
+      "refreshOnReuse": true,
+      "effectType": 2,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "tempAttributeType1": "ATK_IceDamage_Add_Rate",
+      "tempAttributeValue1": 1200
+    },
+    "140115": {
+      "id": 140115,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 8000
+    },
+    "140116": {
+      "id": 140116,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 1050
+    },
+    "140117": {
+      "id": 140117,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3150
+    },
+    "140118": {
+      "id": 140118,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 10000
+    },
+    "140119": {
+      "id": 140119,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 5000
+    },
+    "140120": {
+      "id": 140120,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 8000
+    },
+    "140121": {
+      "id": 140121,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 1500
+    },
+    "140122": {
+      "id": 140122,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 4500
+    },
+    "140123": {
+      "id": 140123,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 1000
+    },
+    "140124": {
+      "id": 140124,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 4000
+    },
+    "140125": {
+      "id": 140125,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000
+    },
+    "140126": {
+      "id": 140126,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 1700
+    },
+    "140127": {
+      "id": 140127,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3200
+    },
+    "140128": {
+      "id": 140128,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 4800
+    },
+    "150001": {
+      "id": 150001,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 477
+    },
+    "150002": {
+      "id": 150002,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 716
+    },
+    "150003": {
+      "id": 150003,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 954
+    },
+    "150004": {
+      "id": 150004,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 477
+    },
+    "150005": {
+      "id": 150005,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 716
+    },
+    "150006": {
+      "id": 150006,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 954
+    },
+    "150011": {
+      "id": 150011,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 4000
+    },
+    "150012": {
+      "id": 150012,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000
+    },
+    "150013": {
+      "id": 150013,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 8000
+    },
+    "150014": {
+      "id": 150014,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 10000
+    },
+    "150015": {
+      "id": 150015,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 500
+    },
+    "150016": {
+      "id": 150016,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 2500
+    },
+    "150017": {
+      "id": 150017,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 5000
+    },
+    "150018": {
+      "id": 150018,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 2000
+    },
+    "150019": {
+      "id": 150019,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 3000
+    },
+    "150020": {
+      "id": 150020,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 5500
+    },
+    "150021": {
+      "id": 150021,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 4000
+    },
+    "150022": {
+      "id": 150022,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6000
+    },
+    "150023": {
+      "id": 150023,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 8000
+    },
+    "150024": {
+      "id": 150024,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 10000
+    },
+    "150031": {
+      "id": 150031,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 2000
+    },
+    "150032": {
+      "id": 150032,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 3000
+    },
+    "150033": {
+      "id": 150033,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 4000
+    },
+    "150041": {
+      "id": 150041,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 4234
+    },
+    "150042": {
+      "id": 150042,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 6351
+    },
+    "150043": {
+      "id": 150043,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 3,
+      "immediateAttributeType1": "HP_Add",
+      "immediateAttributeValue1": 8468
+    },
+    "150051": {
+      "id": 150051,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 6500
+    },
+    "150052": {
+      "id": 150052,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 8000
+    },
+    "150053": {
+      "id": 150053,
+      "mutexGroup": 0,
+      "durationTime": -1,
+      "durationBattle": 1,
+      "refreshOnReuse": true,
+      "effectType": 3,
+      "effectModuleType": [
+        1,
+        2
+      ],
+      "dungeonType": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "targetType": 1,
+      "immediateAttributeType1": "HP_Multi",
+      "immediateAttributeValue1": 7500
+    },
+    "160001": {
+      "id": 160001,
+      "mutexGroup": 0,
+      "durationTime": 1,
+      "durationBattle": -1,
+      "refreshOnReuse": true,
+      "effectType": 1,
+      "effectModuleType": [
+        1
+      ],
+      "targetType": 8,
+      "tempAttributeType1": "StaminaRecoverSpeed_ADD",
+      "tempAttributeValue1": 1000000,
+      "tempAttributeType2": "FlyStaminaRecoverSpeed_ADD",
+      "tempAttributeValue2": 1000000
+    },
+    "160002": {
+      "id": 160002,
+      "mutexGroup": 0,
+      "durationTime": 9999,
+      "durationBattle": -1,
+      "refreshOnReuse": true,
+      "effectType": 1,
+      "effectModuleType": [
+        1
+      ],
+      "targetType": 8,
+      "tempAttributeType1": "StaminaCostModifier_MUL",
+      "tempAttributeValue1": 2000
     }
   }
 }

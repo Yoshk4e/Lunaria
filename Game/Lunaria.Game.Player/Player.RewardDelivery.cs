@@ -43,12 +43,45 @@ public sealed partial class Player
 
             switch (useType)
             {
+                case ItemUseType.ConvertFurniture:
+                    if (ConvertFurniture(grant.ItemId, grant.Count) != 0) undelivered.Add(grant);
+                    else Acquired(grant.ItemId, grant.Count);
+                    continue;
+                case ItemUseType.UnlockComposeRecipe:
+                    var recipeCode = CheckRecipeToken(grant.ItemId);
+                    if (recipeCode == 0)
+                    {
+                        UnlockRecipeToken(grant.ItemId);
+                        Acquired(grant.ItemId, 1);
+                        if (grant.Count == 1) continue;
+                        grant = grant with { Count = grant.Count - 1 };
+                        break;
+                    }
+                    if (recipeCode == (int)EnmTextCode.EnmTextComposeRecipeAlreadyUnlocked) break;
+                    undelivered.Add(grant);
+                    continue;
+
+                case ItemUseType.AddLockPickingExp when assets.Items.Get(grant.ItemId)!.Param is [var lockExperience]:
+                    var lockExperienceTotal = (ulong)lockExperience * grant.Count;
+                    if (lockExperienceTotal > uint.MaxValue) undelivered.Add(grant);
+                    else
+                    {
+                        GrantLockPickingExperience((uint)lockExperienceTotal);
+                        Acquired(grant.ItemId, grant.Count);
+                    }
+                    continue;
+
                 case ItemUseType.AddCoin when assets.Items.MoneyTypeOf(grant.ItemId) is { } moneyType:
                     if (Wallet.Credit(moneyType, grant.Count) != 0)
                         undelivered.Add(grant);
                     else
                     {
                         credited.Add(grant);
+                        if (moneyType == (int)MoneyType.IntelCoin)
+                        {
+                            Houses.AddIntelExperience(grant.Count);
+                            _changes.Add(new SCIntelCoinEarnedNtf { TotalIntelCoinEarned = Houses.System.IntelExperience });
+                        }
                         Acquired(grant.ItemId, grant.Count);
                     }
                     continue;
@@ -65,9 +98,23 @@ public sealed partial class Player
                     }
                     continue;
 
-                case ItemUseType.AddBpExp when assets.Items.BattlePassOf(grant.ItemId) is { } passId:
+                case ItemUseType.AddWantedTalentPoints when assets.Items.Get(grant.ItemId)!.Param.Count == 1:
+                    GrantWantedTalentPoints(assets.Items.Get(grant.ItemId)!.Param[0], grant.Count);
+                    Acquired(grant.ItemId, grant.Count);
+                    continue;
+
+                case ItemUseType.AddWantedWeeklyCredit:
+                    GrantWantedCredit(grant.Count);
+                    Acquired(grant.ItemId, grant.Count);
+                    continue;
+
+                case ItemUseType.AddBpExp when assets.BattlePasses.PassForItem(grant.ItemId) is { } passId:
+                    // Preserve out-of-window XP items instead of acknowledging XP that was never applied.
+                    if (BattlePasses.CheckOpen(passId) != 0) break;
+                    var beforeExperience = BattlePasses.TotalExperience(passId);
                     if (BattlePasses.AddExp(passId, grant.Count).Changed && !changedPasses.Contains(passId))
                         changedPasses.Add(passId);
+                    if (InWantedRun) Wanted.RecordPassExperience(passId, BattlePasses.TotalExperience(passId) - beforeExperience);
                     Acquired(grant.ItemId, grant.Count);
                     continue;
 
@@ -144,10 +191,48 @@ public sealed partial class Player
                         undelivered.Add(grant);
                     continue;
 
+                case ItemUseType.AddRiskValue when assets.Items.Get(grant.ItemId)!.Param.Count == 1:
+                    IntelRiskData();
+                    var riskAmount = (ulong)assets.Items.Get(grant.ItemId)!.Param[0] * grant.Count;
+                    if (IntelRisk.CheckAdd(riskAmount) == 0)
+                    {
+                        IntelRisk.Add(checked((uint)riskAmount));
+                        Acquired(grant.ItemId, grant.Count);
+                        _changes.Add(IntelRiskNotification());
+                    } else undelivered.Add(grant);
+                    continue;
+
                 case ItemUseType.AddSilverCreatureInstituteExp when assets.SilverCreatures.InstituteExpOf(grant.ItemId) is { } instituteExp:
                     if (SilverCreatures.AddInstituteExp((ulong)instituteExp * grant.Count)) NotifySilverCreatureInstitute();
                     Acquired(grant.ItemId, grant.Count);
                     continue;
+
+                case ItemUseType.AddHouseSystemExp when assets.Items.Get(grant.ItemId)!.Param.Count == 1:
+                    Houses.AddExperience((ulong)assets.Items.Get(grant.ItemId)!.Param[0] * grant.Count);
+                    NotifyHouseSystem();
+                    Acquired(grant.ItemId, grant.Count);
+                    continue;
+
+                case ItemUseType.AddHeadIcon or ItemUseType.AddHeadFrame or ItemUseType.AddTitle or ItemUseType.AddProfileDecoration:
+                    UnlockProfileItem(useType, grant.ItemId);
+                    Acquired(grant.ItemId, grant.Count);
+                    continue;
+
+                case ItemUseType.AddVehicleSkin:
+                    var skinCode = CheckVehicleSkinItem(grant.ItemId);
+                    if (skinCode == 0)
+                    {
+                        UnlockVehicleSkinItem(grant.ItemId, reason);
+                        Acquired(grant.ItemId, 1);
+                        if (grant.Count == 1) continue;
+                        grant = grant with { Count = grant.Count - 1 };
+                    } else if (skinCode != (int)EnmTextCode.EnmTextVehicleSkinAlreadyOwned)
+                    {
+                        undelivered.Add(grant);
+                        continue;
+                    }
+                    // Duplicate skin tokens remain inventory items; no conversion reward is defined natively.
+                    break;
 
                 case ItemUseType.AddSilverCreature:
                     {
