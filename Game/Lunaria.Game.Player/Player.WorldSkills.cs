@@ -1,0 +1,70 @@
+using Lunaria.Game.Resources.Tables;
+using Msg;
+
+namespace Lunaria.Game.Player;
+
+public sealed partial class Player
+{
+    private void GrantLockPickingExperience(uint amount)
+    {
+        LockPicking.Settle(WorldSkills.LockPinDurability, UtcNow);
+        var points = LockPicking.AddExperience(amount);
+        if (points > 0)
+        {
+            WorldSkills.AddPoints(WorldSkillTreeKind.LockPicking, points);
+            _changes.Add(WorldSkills.Query());
+        }
+        _changes.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
+    }
+
+    public SCWorldSkillTreeUpgradeNodeRsp UpgradeWorldSkill(uint node, uint tree)
+    {
+        using var operation = BeginOperation();
+        var kind = (WorldSkillTreeKind)tree;
+        var code = WorldSkills.CheckUpgrade(node, kind, IsGlobalConditionMet);
+        if (code == 0)
+        {
+            var level = assets.WorldSkills.Level(node, WorldSkills.Level(node) + 1)!;
+            code = Purchase(assets.WorldSkills.Items(level), assets.WorldSkills.Coins(level), () => {
+                WorldSkills.Upgrade(node);
+                return 0;
+            }, EnmItemReason.EnmItemChangeWorldSkillTreeUpgrade);
+            if (code == (int)EnmTextCode.EnmTextItemNotEnough) code = (int)EnmTextCode.EnmTextWorldSkillTreeNoItems;
+            if (code == 0 && kind == WorldSkillTreeKind.LockPicking) RefreshLockPicking();
+            if (code == 0) RefreshGlobalUnlocks();
+        }
+        return new() { Result = code, TreeInfo = Enum.IsDefined(kind) ? WorldSkills.Tree(kind) : null };
+    }
+
+    internal void RefreshLockPicking()
+    {
+        if (LockPicking.Settle(WorldSkills.LockPinDurability, UtcNow)) _changes.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
+    }
+
+    public SCLockPickingDataRsp LockPickingData()
+    {
+        using var operation = BeginOperation();
+        LockPicking.Settle(WorldSkills.LockPinDurability, UtcNow);
+        return new() { Info = LockPicking.Info() };
+    }
+
+    public SCLockPickingActionRsp LockPickingAction(CSLockPickingActionReq request)
+    {
+        using var operation = BeginOperation();
+        LockPicking.Settle(WorldSkills.LockPinDurability, UtcNow);
+        var definition = assets.LockPicking.Instance(request.LockInstanceId);
+        var difficulty = request.LockInstanceId == 0 ? LockDifficulty.Free : definition?.Difficulty;
+        var code = difficulty is null ? (int)EnmTextCode.EnmTextLockPickingInvalidDiff : 0;
+        var consumes = definition?.IsConsumeLockPin == true && difficulty != LockDifficulty.Free;
+        if (code == 0 && consumes) code = LockPicking.Consume(request.DurabilityConsume);
+        if (code == 0 && request.IsSuccess && definition is not null)
+        {
+            LockPicking.Successful();
+            var delivery = GrantRewards(assets.LockPicking.Rewards(definition.Difficulty), EnmItemReason.EnmItemChangeLockPicking);
+            foreach (var message in delivery.Presentation) _changes.Add(message);
+            RefreshGlobalUnlocks();
+        }
+        if (code == 0 && !request.IsSuccess) code = (int)EnmTextCode.EnmTextLockPickingGameFailed;
+        return new() { Result = code, IsSuccess = code == 0 && request.IsSuccess, Info = LockPicking.Info() };
+    }
+}

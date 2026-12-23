@@ -1,0 +1,238 @@
+{
+  "P_LockInstanceTable": {
+    "1": {
+      "id": 1,
+      "difficulty": 1,
+      "isConsumeLockPin": false,
+      "lightIntensity": 50
+    },
+    "20001": {
+      "id": 20001,
+      "difficulty": 1,
+      "isConsumeLockPin": false,
+      "lightIntensity": 50
+    },
+    "20002": {
+      "id": 20002,
+      "difficulty": 2,
+      "isConsumeLockPin": false,
+      "lightIntensity": 50
+    },
+    "20003": {
+      "id": 20003,
+      "difficulty": 3,
+      "isConsumeLockPin": false,
+      "lightIntensity": 50
+    },
+    "30001": {
+      "id": 30001,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 3000
+    },
+    "30002": {
+      "id": 30002,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 3000
+    },
+    "30003": {
+      "id": 30003,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30004": {
+      "id": 30004,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30005": {
+      "id": 30005,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30006": {
+      "id": 30006,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30007": {
+      "id": 30007,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30008": {
+      "id": 30008,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30009": {
+      "id": 30009,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30010": {
+      "id": 30010,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30011": {
+      "id": 30011,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30012": {
+      "id": 30012,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30013": {
+      "id": 30013,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30014": {
+      "id": 30014,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30015": {
+      "id": 30015,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30016": {
+      "id": 30016,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30017": {
+      "id": 30017,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30018": {
+      "id": 30018,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30019": {
+      "id": 30019,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "30020": {
+      "id": 30020,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "3": {
+      "id": 3,
+      "difficulty": 1,
+      "isConsumeLockPin": false,
+      "lightIntensity": 50
+    },
+    "4": {
+      "id": 4,
+      "difficulty": 1,
+      "isConsumeLockPin": false,
+      "lightIntensity": 50
+    },
+    "5": {
+      "id": 5,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "6": {
+      "id": 6,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "7": {
+      "id": 7,
+      "difficulty": 1,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "8": {
+      "id": 8,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "9": {
+      "id": 9,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "10": {
+      "id": 10,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "11": {
+      "id": 11,
+      "difficulty": 2,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "12": {
+      "id": 12,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "13": {
+      "id": 13,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "14": {
+      "id": 14,
+      "difficulty": 3,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "15": {
+      "id": 15,
+      "difficulty": 4,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "16": {
+      "id": 16,
+      "difficulty": 4,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    },
+    "17": {
+      "id": 17,
+      "difficulty": 4,
+      "isConsumeLockPin": true,
+      "lightIntensity": 50
+    }
+  }
+}

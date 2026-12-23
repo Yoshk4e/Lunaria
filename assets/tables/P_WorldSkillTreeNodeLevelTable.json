@@ -1,0 +1,1432 @@
+{
+  "P_WorldSkillTreeNodeLevelTable": {
+    "1": {
+      "id": 1,
+      "nodeId": 1,
+      "level": 1,
+      "costPoints": 1,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "10"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "nodeId": 1,
+      "level": 2,
+      "costPoints": 2,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "20"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "nodeId": 1,
+      "level": 3,
+      "costPoints": 3,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "30"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "nodeId": 2,
+      "level": 1,
+      "costPoints": 1,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "10"
+      ]
+    },
+    "5": {
+      "id": 5,
+      "nodeId": 2,
+      "level": 2,
+      "costPoints": 2,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "25"
+      ]
+    },
+    "6": {
+      "id": 6,
+      "nodeId": 3,
+      "level": 1,
+      "costPoints": 1,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "10"
+      ]
+    },
+    "7": {
+      "id": 7,
+      "nodeId": 3,
+      "level": 2,
+      "costPoints": 2,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "20"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "nodeId": 3,
+      "level": 3,
+      "costPoints": 3,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "35"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "nodeId": 4,
+      "level": 1,
+      "costPoints": 2,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "15"
+      ]
+    },
+    "10": {
+      "id": 10,
+      "nodeId": 4,
+      "level": 2,
+      "costPoints": 3,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "30"
+      ]
+    },
+    "11": {
+      "id": 11,
+      "nodeId": 5,
+      "level": 1,
+      "costPoints": 2,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "20"
+      ]
+    },
+    "12": {
+      "id": 12,
+      "nodeId": 5,
+      "level": 2,
+      "costPoints": 4,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "45"
+      ]
+    },
+    "13": {
+      "id": 13,
+      "nodeId": 6,
+      "level": 1,
+      "costPoints": 3,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "30"
+      ]
+    },
+    "14": {
+      "id": 14,
+      "nodeId": 6,
+      "level": 2,
+      "costPoints": 5,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        1
+      ],
+      "effectParams": [
+        "60"
+      ]
+    },
+    "10011": {
+      "id": 10011,
+      "nodeId": 1001,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "effectType": [
+        19
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000079
+    },
+    "10021": {
+      "id": 10021,
+      "nodeId": 1002,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "effectType": [
+        21
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000083
+    },
+    "10031": {
+      "id": 10031,
+      "nodeId": 1003,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:3"
+      ],
+      "costCoin": [
+        "17:5000"
+      ],
+      "effectType": [
+        10,
+        11
+      ],
+      "effectParams": [
+        "1",
+        "1"
+      ],
+      "effectDescription": 1671000061
+    },
+    "10041": {
+      "id": 10041,
+      "nodeId": 1004,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:1000"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10042": {
+      "id": 10042,
+      "nodeId": 1004,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:1500"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10051": {
+      "id": 10051,
+      "nodeId": 1005,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:1000"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10052": {
+      "id": 10052,
+      "nodeId": 1005,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:1500"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10061": {
+      "id": 10061,
+      "nodeId": 1006,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:2000"
+      ],
+      "effectType": [
+        13
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000067
+    },
+    "10071": {
+      "id": 10071,
+      "nodeId": 1007,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:2000"
+      ],
+      "effectType": [
+        18
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000077
+    },
+    "10081": {
+      "id": 10081,
+      "nodeId": 1008,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:3"
+      ],
+      "costCoin": [
+        "17:5000"
+      ],
+      "effectType": [
+        15,
+        16
+      ],
+      "effectParams": [
+        "1",
+        "1"
+      ],
+      "effectDescription": 1671000071
+    },
+    "10091": {
+      "id": 10091,
+      "nodeId": 1009,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:7500"
+      ],
+      "effectType": [
+        22
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000085
+    },
+    "10101": {
+      "id": 10101,
+      "nodeId": 1010,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:7500"
+      ],
+      "effectType": [
+        27
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000089
+    },
+    "10111": {
+      "id": 10111,
+      "nodeId": 1011,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:2500"
+      ],
+      "effectType": [
+        23
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000128
+    },
+    "10121": {
+      "id": 10121,
+      "nodeId": 1012,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        26
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000087
+    },
+    "10131": {
+      "id": 10131,
+      "nodeId": 1013,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:3000"
+      ],
+      "effectType": [
+        24
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000130
+    },
+    "10141": {
+      "id": 10141,
+      "nodeId": 1014,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:3000"
+      ],
+      "effectType": [
+        26
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000134
+    },
+    "10151": {
+      "id": 10151,
+      "nodeId": 1015,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:3"
+      ],
+      "costCoin": [
+        "17:15000"
+      ],
+      "effectType": [
+        29
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000093
+    },
+    "10161": {
+      "id": 10161,
+      "nodeId": 1016,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:3000"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10162": {
+      "id": 10162,
+      "nodeId": 1016,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:4500"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10171": {
+      "id": 10171,
+      "nodeId": 1017,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        10,
+        11
+      ],
+      "effectParams": [
+        "1",
+        "1"
+      ],
+      "effectDescription": 1671000061
+    },
+    "10181": {
+      "id": 10181,
+      "nodeId": 1018,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:3000"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10182": {
+      "id": 10182,
+      "nodeId": 1018,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:4500"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10191": {
+      "id": 10191,
+      "nodeId": 1019,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:4000"
+      ],
+      "effectType": [
+        14
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000069
+    },
+    "10201": {
+      "id": 10201,
+      "nodeId": 1020,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        30
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000095
+    },
+    "10211": {
+      "id": 10211,
+      "nodeId": 1021,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        32
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000099
+    },
+    "10221": {
+      "id": 10221,
+      "nodeId": 1022,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:4500"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10222": {
+      "id": 10222,
+      "nodeId": 1022,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:5500"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10223": {
+      "id": 10223,
+      "nodeId": 1022,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:6500"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10231": {
+      "id": 10231,
+      "nodeId": 1023,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:15000"
+      ],
+      "effectType": [
+        31
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000097
+    },
+    "10241": {
+      "id": 10241,
+      "nodeId": 1024,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:4500"
+      ],
+      "effectType": [
+        34
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000140
+    },
+    "10242": {
+      "id": 10242,
+      "nodeId": 1024,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:1"
+      ],
+      "costCoin": [
+        "17:5500"
+      ],
+      "effectType": [
+        34
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000140
+    },
+    "10251": {
+      "id": 10251,
+      "nodeId": 1025,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:3"
+      ],
+      "costCoin": [
+        "17:20000"
+      ],
+      "effectType": [
+        36
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000103
+    },
+    "10261": {
+      "id": 10261,
+      "nodeId": 1026,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:5000"
+      ],
+      "effectType": [
+        13
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000067
+    },
+    "10262": {
+      "id": 10262,
+      "nodeId": 1026,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:7500"
+      ],
+      "effectType": [
+        13
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000067
+    },
+    "10271": {
+      "id": 10271,
+      "nodeId": 1027,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:5000"
+      ],
+      "effectType": [
+        23
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000128
+    },
+    "10272": {
+      "id": 10272,
+      "nodeId": 1027,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:7500"
+      ],
+      "effectType": [
+        23
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000128
+    },
+    "10281": {
+      "id": 10281,
+      "nodeId": 1028,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:6000"
+      ],
+      "effectType": [
+        14
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000069
+    },
+    "10282": {
+      "id": 10282,
+      "nodeId": 1028,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:8000"
+      ],
+      "effectType": [
+        14
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000069
+    },
+    "10291": {
+      "id": 10291,
+      "nodeId": 1029,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:6000"
+      ],
+      "effectType": [
+        24
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000130
+    },
+    "10292": {
+      "id": 10292,
+      "nodeId": 1029,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:8000"
+      ],
+      "effectType": [
+        24
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000130
+    },
+    "10301": {
+      "id": 10301,
+      "nodeId": 1030,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:6000"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10302": {
+      "id": 10302,
+      "nodeId": 1030,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:8000"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10303": {
+      "id": 10303,
+      "nodeId": 1030,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        12
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000065
+    },
+    "10311": {
+      "id": 10311,
+      "nodeId": 1031,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:6000"
+      ],
+      "effectType": [
+        25
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000132
+    },
+    "10312": {
+      "id": 10312,
+      "nodeId": 1031,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:8000"
+      ],
+      "effectType": [
+        25
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000132
+    },
+    "10313": {
+      "id": 10313,
+      "nodeId": 1031,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        25
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000132
+    },
+    "10321": {
+      "id": 10321,
+      "nodeId": 1032,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:5"
+      ],
+      "costCoin": [
+        "17:75000"
+      ],
+      "effectType": [
+        15,
+        16
+      ],
+      "effectParams": [
+        "1",
+        "1"
+      ],
+      "effectDescription": 1671000071
+    },
+    "10331": {
+      "id": 10331,
+      "nodeId": 1033,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:7500"
+      ],
+      "effectType": [
+        37
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000142
+    },
+    "10332": {
+      "id": 10332,
+      "nodeId": 1033,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        37
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000142
+    },
+    "10333": {
+      "id": 10333,
+      "nodeId": 1033,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:12500"
+      ],
+      "effectType": [
+        37
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000142
+    },
+    "10341": {
+      "id": 10341,
+      "nodeId": 1034,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:7500"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10342": {
+      "id": 10342,
+      "nodeId": 1034,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10343": {
+      "id": 10343,
+      "nodeId": 1034,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:12500"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10351": {
+      "id": 10351,
+      "nodeId": 1035,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:9000"
+      ],
+      "effectType": [
+        26
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000134
+    },
+    "10352": {
+      "id": 10352,
+      "nodeId": 1035,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:12000"
+      ],
+      "effectType": [
+        26
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000134
+    },
+    "10361": {
+      "id": 10361,
+      "nodeId": 1036,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:9000"
+      ],
+      "effectType": [
+        18
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000077
+    },
+    "10362": {
+      "id": 10362,
+      "nodeId": 1036,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:12000"
+      ],
+      "effectType": [
+        18
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000077
+    },
+    "10371": {
+      "id": 10371,
+      "nodeId": 1037,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        30
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000136
+    },
+    "10372": {
+      "id": 10372,
+      "nodeId": 1037,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:12500"
+      ],
+      "effectType": [
+        30
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000136
+    },
+    "10373": {
+      "id": 10373,
+      "nodeId": 1037,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:15000"
+      ],
+      "effectType": [
+        30
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000136
+    },
+    "10381": {
+      "id": 10381,
+      "nodeId": 1038,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:10000"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10382": {
+      "id": 10382,
+      "nodeId": 1038,
+      "level": 2,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:12500"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10383": {
+      "id": 10383,
+      "nodeId": 1038,
+      "level": 3,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:2"
+      ],
+      "costCoin": [
+        "17:15000"
+      ],
+      "effectType": [
+        17
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000075
+    },
+    "10391": {
+      "id": 10391,
+      "nodeId": 1039,
+      "level": 1,
+      "costPoints": 0,
+      "costItems": [
+        "22100001:5"
+      ],
+      "costCoin": [
+        "17:120000"
+      ],
+      "effectType": [
+        39
+      ],
+      "effectParams": [
+        "1"
+      ],
+      "effectDescription": 1671000107
+    }
+  }
+}

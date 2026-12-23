@@ -1,0 +1,39 @@
+{
+  "P_LockPinTable": {
+    "1": {
+      "id": 1,
+      "quality": 1,
+      "maxDurability": 100,
+      "maxCount": 5,
+      "recoverInterval": 60
+    },
+    "2": {
+      "id": 2,
+      "quality": 2,
+      "maxDurability": 120,
+      "maxCount": 5,
+      "recoverInterval": 50
+    },
+    "3": {
+      "id": 3,
+      "quality": 3,
+      "maxDurability": 150,
+      "maxCount": 4,
+      "recoverInterval": 40
+    },
+    "4": {
+      "id": 4,
+      "quality": 4,
+      "maxDurability": 200,
+      "maxCount": 3,
+      "recoverInterval": 30
+    },
+    "5": {
+      "id": 5,
+      "quality": 5,
+      "maxDurability": 300,
+      "maxCount": 2,
+      "recoverInterval": 20
+    }
+  }
+}
