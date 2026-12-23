@@ -1,0 +1,319 @@
+{
+  "P_HuntNodeTable": {
+    "10110611": {
+      "id": 10110611,
+      "huntId": 101106,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010601
+    },
+    "10110621": {
+      "id": 10110621,
+      "huntId": 101106,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010602
+    },
+    "10110711": {
+      "id": 10110711,
+      "huntId": 101107,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010701
+    },
+    "10110721": {
+      "id": 10110721,
+      "huntId": 101107,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010702
+    },
+    "10110811": {
+      "id": 10110811,
+      "huntId": 101108,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010801
+    },
+    "10110821": {
+      "id": 10110821,
+      "huntId": 101108,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010802
+    },
+    "10110911": {
+      "id": 10110911,
+      "huntId": 101109,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010901
+    },
+    "10110921": {
+      "id": 10110921,
+      "huntId": 101109,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1010902
+    },
+    "10111011": {
+      "id": 10111011,
+      "huntId": 101110,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1011001
+    },
+    "10111021": {
+      "id": 10111021,
+      "huntId": 101110,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1011002
+    },
+    "10111111": {
+      "id": 10111111,
+      "huntId": 101111,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1011101
+    },
+    "10111121": {
+      "id": 10111121,
+      "huntId": 101111,
+      "percent": 100,
+      "taskType": 3,
+      "taskId": 1011102
+    },
+    "10120111": {
+      "id": 10120111,
+      "huntId": 101201,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020101
+    },
+    "10120112": {
+      "id": 10120112,
+      "huntId": 101201,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020102
+    },
+    "10120113": {
+      "id": 10120113,
+      "huntId": 101201,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020103
+    },
+    "10120121": {
+      "id": 10120121,
+      "huntId": 101201,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020104
+    },
+    "10120211": {
+      "id": 10120211,
+      "huntId": 101202,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020201
+    },
+    "10120212": {
+      "id": 10120212,
+      "huntId": 101202,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020202
+    },
+    "10120221": {
+      "id": 10120221,
+      "huntId": 101202,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020203
+    },
+    "10120411": {
+      "id": 10120411,
+      "huntId": 101204,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020401
+    },
+    "10120412": {
+      "id": 10120412,
+      "huntId": 101204,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020402
+    },
+    "10120421": {
+      "id": 10120421,
+      "huntId": 101204,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020403
+    },
+    "10120511": {
+      "id": 10120511,
+      "huntId": 101205,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020501
+    },
+    "10120521": {
+      "id": 10120521,
+      "huntId": 101205,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020502
+    },
+    "10120522": {
+      "id": 10120522,
+      "huntId": 101205,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020503
+    },
+    "10120531": {
+      "id": 10120531,
+      "huntId": 101205,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020504
+    },
+    "10120611": {
+      "id": 10120611,
+      "huntId": 101206,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020601
+    },
+    "10120621": {
+      "id": 10120621,
+      "huntId": 101206,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020602
+    },
+    "10120622": {
+      "id": 10120622,
+      "huntId": 101206,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020603
+    },
+    "10120631": {
+      "id": 10120631,
+      "huntId": 101206,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020604
+    },
+    "10120711": {
+      "id": 10120711,
+      "huntId": 101207,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020701
+    },
+    "10120712": {
+      "id": 10120712,
+      "huntId": 101207,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020702
+    },
+    "10120721": {
+      "id": 10120721,
+      "huntId": 101207,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1020703
+    },
+    "10130111": {
+      "id": 10130111,
+      "huntId": 101301,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030101
+    },
+    "10130121": {
+      "id": 10130121,
+      "huntId": 101301,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030102
+    },
+    "10130211": {
+      "id": 10130211,
+      "huntId": 101302,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030201
+    },
+    "10130221": {
+      "id": 10130221,
+      "huntId": 101302,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030202
+    },
+    "10130311": {
+      "id": 10130311,
+      "huntId": 101303,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030301
+    },
+    "10130321": {
+      "id": 10130321,
+      "huntId": 101303,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030302
+    },
+    "10130411": {
+      "id": 10130411,
+      "huntId": 101304,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030401
+    },
+    "10130421": {
+      "id": 10130421,
+      "huntId": 101304,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030402
+    },
+    "10130511": {
+      "id": 10130511,
+      "huntId": 101305,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030501
+    },
+    "10130521": {
+      "id": 10130521,
+      "huntId": 101305,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030502
+    },
+    "10130611": {
+      "id": 10130611,
+      "huntId": 101306,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030601
+    },
+    "10130621": {
+      "id": 10130621,
+      "huntId": 101306,
+      "percent": 100,
+      "taskType": 1,
+      "taskId": 1030602
+    }
+  }
+}

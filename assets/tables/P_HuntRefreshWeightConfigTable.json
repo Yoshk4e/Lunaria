@@ -1,0 +1,16 @@
+{
+  "P_HuntRefreshWeightConfigTable": {
+    "1": {
+      "id": 1,
+      "weight": 10
+    },
+    "2": {
+      "id": 2,
+      "weight": 5
+    },
+    "3": {
+      "id": 3,
+      "weight": 1
+    }
+  }
+}

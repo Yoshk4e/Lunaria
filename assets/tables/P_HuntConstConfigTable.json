@@ -1,0 +1,14 @@
+{
+  "P_HuntConstConfigTable": {
+    "1": {
+      "id": 1,
+      "key": "MaxHuntEntryCount",
+      "value": 9999
+    },
+    "2": {
+      "id": 2,
+      "key": "NextRefreshHuntId",
+      "value": 101201
+    }
+  }
+}

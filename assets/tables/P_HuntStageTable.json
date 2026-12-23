@@ -1,0 +1,391 @@
+{
+  "P_HuntStageTable": {
+    "1011061": {
+      "id": 1011061,
+      "huntId": 101106,
+      "nodeIdList": [
+        10110611
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1011062": {
+      "id": 1011062,
+      "huntId": 101106,
+      "nodeIdList": [
+        10110621
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1011071": {
+      "id": 1011071,
+      "huntId": 101107,
+      "nodeIdList": [
+        10110711
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1011072": {
+      "id": 1011072,
+      "huntId": 101107,
+      "nodeIdList": [
+        10110721
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1011081": {
+      "id": 1011081,
+      "huntId": 101108,
+      "nodeIdList": [
+        10110811
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1011082": {
+      "id": 1011082,
+      "huntId": 101108,
+      "nodeIdList": [
+        10110821
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1011091": {
+      "id": 1011091,
+      "huntId": 101109,
+      "nodeIdList": [
+        10110911
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1011092": {
+      "id": 1011092,
+      "huntId": 101109,
+      "nodeIdList": [
+        10110921
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1011101": {
+      "id": 1011101,
+      "huntId": 101110,
+      "nodeIdList": [
+        10111011
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1011102": {
+      "id": 1011102,
+      "huntId": 101110,
+      "nodeIdList": [
+        10111021
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1011111": {
+      "id": 1011111,
+      "huntId": 101111,
+      "nodeIdList": [
+        10111111
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1011112": {
+      "id": 1011112,
+      "huntId": 101111,
+      "nodeIdList": [
+        10111121
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1012011": {
+      "id": 1012011,
+      "huntId": 101201,
+      "nodeIdList": [
+        10120111,
+        10120112,
+        10120113
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1012012": {
+      "id": 1012012,
+      "huntId": 101201,
+      "nodeIdList": [
+        10120121
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1012021": {
+      "id": 1012021,
+      "huntId": 101202,
+      "nodeIdList": [
+        10120211,
+        10120212
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1012022": {
+      "id": 1012022,
+      "huntId": 101202,
+      "nodeIdList": [
+        10120221
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1012041": {
+      "id": 1012041,
+      "huntId": 101204,
+      "nodeIdList": [
+        10120411,
+        10120412
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1012042": {
+      "id": 1012042,
+      "huntId": 101204,
+      "nodeIdList": [
+        10120421
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1012051": {
+      "id": 1012051,
+      "huntId": 101205,
+      "nodeIdList": [
+        10120511
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 1,
+      "autoUnlock": 0
+    },
+    "1012052": {
+      "id": 1012052,
+      "huntId": 101205,
+      "nodeIdList": [
+        10120521,
+        10120522
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1012053": {
+      "id": 1012053,
+      "huntId": 101205,
+      "nodeIdList": [
+        10120531
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1012061": {
+      "id": 1012061,
+      "huntId": 101206,
+      "nodeIdList": [
+        10120611
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 1,
+      "autoUnlock": 0
+    },
+    "1012062": {
+      "id": 1012062,
+      "huntId": 101206,
+      "nodeIdList": [
+        10120621,
+        10120622
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1012063": {
+      "id": 1012063,
+      "huntId": 101206,
+      "nodeIdList": [
+        10120631
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1012071": {
+      "id": 1012071,
+      "huntId": 101207,
+      "nodeIdList": [
+        10120711,
+        10120712
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1012072": {
+      "id": 1012072,
+      "huntId": 101207,
+      "nodeIdList": [
+        10120721
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1013011": {
+      "id": 1013011,
+      "huntId": 101301,
+      "nodeIdList": [
+        10130111
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1013012": {
+      "id": 1013012,
+      "huntId": 101301,
+      "nodeIdList": [
+        10130121
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1013021": {
+      "id": 1013021,
+      "huntId": 101302,
+      "nodeIdList": [
+        10130211
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1013022": {
+      "id": 1013022,
+      "huntId": 101302,
+      "nodeIdList": [
+        10130221
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1013031": {
+      "id": 1013031,
+      "huntId": 101303,
+      "nodeIdList": [
+        10130311
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1013032": {
+      "id": 1013032,
+      "huntId": 101303,
+      "nodeIdList": [
+        10130321
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1013041": {
+      "id": 1013041,
+      "huntId": 101304,
+      "nodeIdList": [
+        10130411
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1013042": {
+      "id": 1013042,
+      "huntId": 101304,
+      "nodeIdList": [
+        10130421
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1013051": {
+      "id": 1013051,
+      "huntId": 101305,
+      "nodeIdList": [
+        10130511
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1013052": {
+      "id": 1013052,
+      "huntId": 101305,
+      "nodeIdList": [
+        10130521
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    },
+    "1013061": {
+      "id": 1013061,
+      "huntId": 101306,
+      "nodeIdList": [
+        10130611
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 1
+    },
+    "1013062": {
+      "id": 1013062,
+      "huntId": 101306,
+      "nodeIdList": [
+        10130621
+      ],
+      "percent": 100,
+      "giveUpNodeTask": 0,
+      "autoUnlock": 0
+    }
+  }
+}

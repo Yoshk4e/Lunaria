@@ -1,0 +1,44 @@
+{
+  "P_HuntRefreshCostConfigTable": {
+    "1": {
+      "id": 1,
+      "reduceTime": 60,
+      "refreshCostMoney": [
+        1,
+        1000
+      ]
+    },
+    "2": {
+      "id": 2,
+      "reduceTime": 60,
+      "refreshCostMoney": [
+        1,
+        1500
+      ]
+    },
+    "3": {
+      "id": 3,
+      "reduceTime": 60,
+      "refreshCostMoney": [
+        1,
+        2500
+      ]
+    },
+    "4": {
+      "id": 4,
+      "reduceTime": 60,
+      "refreshCostMoney": [
+        1,
+        5000
+      ]
+    },
+    "5": {
+      "id": 5,
+      "reduceTime": 60,
+      "refreshCostMoney": [
+        1,
+        5000
+      ]
+    }
+  }
+}
