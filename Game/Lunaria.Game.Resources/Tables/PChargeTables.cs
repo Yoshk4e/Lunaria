@@ -1,26 +1,36 @@
 namespace Lunaria.Game.Resources.Tables;
 
-[GameTable("P_ChargeAwardTable.json", Root = "P_ChargeAwardTable")]
-public record PChargeAwardTable : TableRow
+[GameTable("P_ChargeTable.json", Root = "P_ChargeTable")]
+public record PChargeTable : TableRow
 {
     public uint Id { get; init; }
-    /// <summary>EnmChargeType: 1 month card, 2 week card, 3 currency pack, 4 shop gift.</summary>
-    public uint ChargeType { get; init; }
+    public ChargeType ChargeType { get; init; }
     public uint SubId { get; init; }
-    public ulong StartTime { get; init; }
-    public ulong EndTime { get; init; }
-    public string ChinaPrice { get; init; } = "";
-    public bool IsHide { get; init; }
+    public uint PriceTier { get; init; }
+    public uint RefundDeduct { get; init; }
 }
 
-[GameTable("P_ChargeMoneyTable.json", Root = "P_ChargeMoneyTable")]
-public record PChargeMoneyTable : TableRow
+[GameTable("P_NewChargeMoneyTable.json", Root = "P_NewChargeMoneyTable")]
+public record PNewChargeMoneyTable : TableRow
 {
     public uint Id { get; init; }
-    public uint MoneyItemId { get; init; }
+    public uint ItemId { get; init; }
     public uint BaseNum { get; init; }
-    public uint FirstPresentNum { get; init; }
-    public uint PresentNum { get; init; }
+    public uint DoubleBonusNum { get; init; }
+    public uint BonusNum { get; init; }
+}
+
+public enum ChargeType
+{
+    Recommended = 1,
+    ChargeMoney = 2,
+    StoreGift = 3,
+    StoreItem = 4,
+    MonthCard = 5,
+    BigMonthCard = 6,
+    CumulativeSignGift = 7,
+    CumulativePurchaseReward = 8,
+    RecommendGift = 9
 }
 
 [GameTable("P_MonthCardTable.json", Root = "P_MonthCardTable")]
@@ -29,8 +39,9 @@ public record PMonthCardTable : TableRow
     public uint Id { get; init; }
     public uint ChargeDays { get; init; }
     public uint DaysUplimit { get; init; }
-    public uint NowItemId { get; init; }
-    public uint NowNum { get; init; }
-    public uint DayItemId { get; init; }
-    public uint DayNum { get; init; }
+    public List<string> OnceRewards { get; init; } = [];
+    public List<string> DailyRewards { get; init; } = [];
+    public uint RemindMail3 { get; init; }
+    public uint RemindMail1 { get; init; }
+    public uint ExpiredEmail { get; init; }
 }

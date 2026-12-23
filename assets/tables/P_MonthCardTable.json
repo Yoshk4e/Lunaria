@@ -3,13 +3,16 @@
     "2001": {
       "id": 2001,
       "chargeDays": 30,
-      "daysUplimit": 90,
-      "nowItemId": 770001,
-      "nowNum": 300,
-      "dayItemId": 770001,
-      "dayNum": 90,
-      "name": 1040400002,
-      "desc": 14176
+      "daysUplimit": 180,
+      "onceRewards": [
+        "770001=300"
+      ],
+      "dailyRewards": [
+        "770002=90"
+      ],
+      "remindMail3": 31100040,
+      "remindMail1": 31100041,
+      "expiredEmail": 31100042
     }
   }
 }

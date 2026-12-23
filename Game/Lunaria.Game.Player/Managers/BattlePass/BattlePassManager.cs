@@ -8,7 +8,7 @@ namespace Lunaria.Game.Player.Managers;
 
 public sealed record BattlePassState(uint Level, uint Exp, uint AwardLevel);
 
-public sealed partial class BattlePassManager(GameData assets) : TrackedObject
+public sealed partial class BattlePassManager(GameData assets, TimeProvider? timeProvider = null) : TrackedObject
 {
     private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Player.BattlePass");
 
@@ -24,17 +24,12 @@ public sealed partial class BattlePassManager(GameData assets) : TrackedObject
 
         foreach (var row in persisted)
         {
-            if (!assets.BattlePasses.Exists(row.PassId))
-                continue;
-
             var maxLevel = assets.BattlePasses.MaxLevel(row.PassId);
-            var level = Math.Clamp(row.Level, min: 1, Math.Max(maxLevel, val2: 1));
-            var expNeed = assets.BattlePasses.ExpNeed(row.PassId, level + 1);
-
-            _passes[row.PassId] = new BattlePassState(
-                level,
-                Math.Min(row.Exp, expNeed),
-                Math.Min(row.AwardLevel, level));
+            var expNeed = row.Level < maxLevel ? assets.BattlePasses.ExpNeed(row.PassId, row.Level + 1) : 0;
+            if (!Exists(row.PassId) || _passes.ContainsKey(row.PassId) || row.Level > maxLevel || row.AwardLevel > row.Level
+                || (row.Level == maxLevel ? row.Exp != 0 : expNeed == 0 || row.Exp >= expNeed))
+                throw new InvalidDataException($"Invalid saved battle pass {row.PassId}");
+            _passes[row.PassId] = new BattlePassState(row.Level, row.Exp, row.AwardLevel);
         }
 
         AcceptLoadedState();
@@ -42,14 +37,13 @@ public sealed partial class BattlePassManager(GameData assets) : TrackedObject
 
     public SCBattlePassData ToBattlePassData(IReadOnlyList<uint> passIds)
     {
-        if (passIds.Any(id => !Exists(id)))
-            return new SCBattlePassData { Result = (int)EnmTextCode.EnmTextBattlePassNotExist };
-
         var data = new SCBattlePassData { Result = 0 };
-
-        foreach (var passId in passIds)
+        if (passIds.Count > (int)EnmSizeLimit.MaxBattlePassLen)
+            return new() { Result = (int)EnmTextCode.EnmTextInvalidArgs };
+        foreach (var passId in passIds.Distinct())
         {
-            data.Datas.Add(ToCmdOne(passId, StateOf(passId)));
+            if (!Exists(passId)) data.Result = (int)EnmTextCode.EnmTextBattlePassNotExist;
+            else data.Datas.Add(ToCmdOne(passId, StateOf(passId)));
         }
         return data;
     }
@@ -64,10 +58,8 @@ public sealed partial class BattlePassManager(GameData assets) : TrackedObject
 
     public (bool Changed, CmdOneBattelPassData Data) AddExp(uint passId, uint exp)
     {
-        if (!assets.BattlePasses.Exists(passId) || exp == 0)
-            return (false, ToCmdOne(passId, _passes.GetValueOrDefault(passId) ?? new BattlePassState(1, 0, 0)));
-
         var state = StateOf(passId);
+        if (CheckOpen(passId) != 0 || exp == 0) return (false, ToCmdOne(passId, state));
         var maxLevel = assets.BattlePasses.MaxLevel(passId);
         var level = state.Level;
         var remaining = (ulong)state.Exp + exp;
@@ -75,7 +67,7 @@ public sealed partial class BattlePassManager(GameData assets) : TrackedObject
         // expNeed is the XP cost to advance from this level.
         var cost = assets.BattlePasses.ExpNeed(passId, level + 1);
 
-        while (level < maxLevel && remaining >= cost && cost > 0)
+        while (level < maxLevel && remaining >= cost)
         {
             remaining -= cost;
             level++;
@@ -110,7 +102,7 @@ public sealed partial class BattlePassManager(GameData assets) : TrackedObject
     public void MarkAwardClaimed(uint passId, uint awardLevel)
     {
         if (!Exists(passId)) return;
-        var state = _passes.GetValueOrDefault(passId) ?? new BattlePassState(1, 0, 0);
+        var state = _passes.GetValueOrDefault(passId) ?? new BattlePassState(0, 0, 0);
 
         if (awardLevel <= state.AwardLevel || awardLevel > state.Level)
             return;
@@ -125,18 +117,27 @@ public sealed partial class BattlePassManager(GameData assets) : TrackedObject
 
     public bool Exists(uint passId) => assets.BattlePasses.Exists(passId);
 
+    public int CheckOpen(uint passId) => !Exists(passId) ? (int)EnmTextCode.EnmTextBattlePassNotExist
+        : assets.BattlePasses.ActiveAt(passId, (timeProvider ?? TimeProvider.System).GetUtcNow()) ? 0 : (int)EnmTextCode.EnmTextBattlePassNotOpen;
+
+    public uint TotalExperience(uint passId)
+    {
+        var state = StateOf(passId);
+        return checked(state.Exp + (uint)Enumerable.Range(1, checked((int)state.Level))
+            .Sum(level => (long)assets.BattlePasses.ExpNeed(passId, (uint)level)));
+    }
+
     private BattlePassState StateOf(uint passId)
     {
+        if (!Exists(passId)) throw new ArgumentOutOfRangeException(nameof(passId), passId, "Unknown battle pass");
         if (_passes.TryGetValue(passId, out var state))
             return state;
 
-        state = new BattlePassState(Level: 1, Exp: 0, AwardLevel: 0);
+        uint level = 0;
+        while (level < assets.BattlePasses.MaxLevel(passId) && assets.BattlePasses.ExpNeed(passId, level + 1) == 0) level++;
+        state = new BattlePassState(Level: level, Exp: 0, AwardLevel: 0);
 
-        if (assets.BattlePasses.Exists(passId))
-        {
-            _passes[passId] = state;
-
-        }
+        _passes[passId] = state;
         return state;
     }
 

@@ -1,0 +1,44 @@
+{
+  "P_BigMonthCardConstConfig": {
+    "1": {
+      "id": 1,
+      "key": "BuyLevelItemID",
+      "value": "770002"
+    },
+    "2": {
+      "id": 2,
+      "key": "BuyLevelItemCount",
+      "value": "100"
+    },
+    "3": {
+      "id": 3,
+      "key": "HighValueItemShowList",
+      "value": "12043003#12041007#12046005#12042006#12045004#12044003"
+    },
+    "4": {
+      "id": 4,
+      "key": "WeeklyEventExpLimit",
+      "value": "12000"
+    },
+    "5": {
+      "id": 5,
+      "key": "BugHighGradeLevelAdd",
+      "value": "10"
+    },
+    "6": {
+      "id": 6,
+      "key": "CirclePeriod",
+      "value": "3"
+    },
+    "7": {
+      "id": 7,
+      "key": "RecommendBuyLevel",
+      "value": "1#10#30#50"
+    },
+    "8": {
+      "id": 8,
+      "key": "ResendRewardEmail",
+      "value": "31100043"
+    }
+  }
+}

@@ -12,20 +12,20 @@ public sealed partial class Player
         var notifications = new List<IMessage>();
         foreach (var (cardId, grant) in MonthCards.DueDailyGrants(now))
             notifications.AddRange(DeliverMonthCardReward(cardId, grant));
-        foreach (var id in MonthCards.LapsedCards(now))
-            notifications.Add(new SCMonthCardOverdueNtf { Id = id });
         return notifications;
     }
 
     private IReadOnlyList<IMessage> DeliverMonthCardReward(uint cardId, IReadOnlyList<ItemGrant> grants)
     {
         var notifications = new List<IMessage>();
-        foreach (var grant in grants)
-        {
-            var delivery = GrantRewards([grant], EnmItemReason.EnmItemChangeMonthcardDeliver);
-            notifications.AddRange(delivery.Presentation);
-            notifications.Add(new SCMonthCardRewardNtf { Id = cardId, ItemId = grant.ItemId, ItemNum = grant.Count });
-        }
+        if (grants.Count == 0)
+            return notifications;
+        var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeMonthcardDeliver);
+        notifications.AddRange(delivery.Presentation);
+        notifications.Add(new SCMonthCardDailyRewardNtf {
+            CardId = cardId,
+            Rewards = { grants.Select(grant => new ItemIdCount { ItemId = grant.ItemId, Count = grant.Count }) }
+        });
         return notifications;
     }
 }

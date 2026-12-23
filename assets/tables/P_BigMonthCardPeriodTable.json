@@ -1,0 +1,71 @@
+{
+  "P_BigMonthCardPeriodTable": {
+    "1": {
+      "id": 1,
+      "startTime": "2026-08-01 04:00:00",
+      "endTime": "2026-08-31 00:00:00",
+      "buyEndTime": "2026-08-30 22:00:00",
+      "lowChargeId": 3001,
+      "highChargeId": 3002,
+      "upgradeChargeId": 3003,
+      "highChargeAwardList": [
+        11801001,
+        11801002,
+        11801003
+      ],
+      "highChargeAwardCount": [
+        1,
+        2,
+        1
+      ]
+    },
+    "2": {
+      "id": 2,
+      "startTime": "2026-09-26 12:00:00",
+      "endTime": "2027-02-17 03:59:59",
+      "buyEndTime": "2027-02-17 02:59:59",
+      "lowChargeId": 3001,
+      "highChargeId": 3002,
+      "upgradeChargeId": 3003,
+      "highChargeAwardList": [
+        770002,
+        22210027,
+        22220003,
+        22240007,
+        11201004,
+        12250001,
+        60200007
+      ],
+      "highChargeAwardCount": [
+        600,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "3": {
+      "id": 3,
+      "startTime": "2027-02-18 06:00:00",
+      "endTime": "2027-03-30 00:00:00",
+      "buyEndTime": "2027-03-29 22:00:00",
+      "lowChargeId": 3001,
+      "highChargeId": 3002,
+      "upgradeChargeId": 3003,
+      "highChargeAwardList": [
+        11801004,
+        22210027,
+        22220004,
+        22240005
+      ],
+      "highChargeAwardCount": [
+        1,
+        2,
+        1,
+        5
+      ]
+    }
+  }
+}

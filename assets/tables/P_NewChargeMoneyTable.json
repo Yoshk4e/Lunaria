@@ -1,0 +1,64 @@
+{
+  "P_NewChargeMoneyTable": {
+    "1001": {
+      "id": 1001,
+      "itemId": 770001,
+      "baseNum": 60,
+      "doubleBonusNum": 60,
+      "bonusNum": 0,
+      "name": 1010700272,
+      "decoVeinIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Bg/TopUp/T_Bg_TopUp_DecoDraw_1.T_Bg_TopUp_DecoDraw_1",
+      "chargeRewardIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Prop/TopUp/T_Prop_TopUp_1.T_Prop_TopUp_1"
+    },
+    "1002": {
+      "id": 1002,
+      "itemId": 770001,
+      "baseNum": 300,
+      "doubleBonusNum": 300,
+      "bonusNum": 30,
+      "name": 1010700273,
+      "decoVeinIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Bg/TopUp/T_Bg_TopUp_DecoDraw_2.T_Bg_TopUp_DecoDraw_2",
+      "chargeRewardIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Prop/TopUp/T_Prop_TopUp_2.T_Prop_TopUp_2"
+    },
+    "1003": {
+      "id": 1003,
+      "itemId": 770001,
+      "baseNum": 980,
+      "doubleBonusNum": 980,
+      "bonusNum": 110,
+      "name": 1010700274,
+      "decoVeinIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Bg/TopUp/T_Bg_TopUp_DecoDraw_3.T_Bg_TopUp_DecoDraw_3",
+      "chargeRewardIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Prop/TopUp/T_Prop_TopUp_3.T_Prop_TopUp_3"
+    },
+    "1004": {
+      "id": 1004,
+      "itemId": 770001,
+      "baseNum": 1980,
+      "doubleBonusNum": 1980,
+      "bonusNum": 260,
+      "name": 1010700275,
+      "decoVeinIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Bg/TopUp/T_Bg_TopUp_DecoDraw_4.T_Bg_TopUp_DecoDraw_4",
+      "chargeRewardIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Prop/TopUp/T_Prop_TopUp_4.T_Prop_TopUp_4"
+    },
+    "1005": {
+      "id": 1005,
+      "itemId": 770001,
+      "baseNum": 3280,
+      "doubleBonusNum": 3280,
+      "bonusNum": 600,
+      "name": 1010700276,
+      "decoVeinIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Bg/TopUp/T_Bg_TopUp_DecoDraw_5.T_Bg_TopUp_DecoDraw_5",
+      "chargeRewardIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Prop/TopUp/T_Prop_TopUp_5.T_Prop_TopUp_5"
+    },
+    "1006": {
+      "id": 1006,
+      "itemId": 770001,
+      "baseNum": 6480,
+      "doubleBonusNum": 6480,
+      "bonusNum": 1600,
+      "name": 1010700277,
+      "decoVeinIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Bg/TopUp/T_Bg_TopUp_DecoDraw_6.T_Bg_TopUp_DecoDraw_6",
+      "chargeRewardIconPath": "/Game/UI/Common/Atlas/Icon/Commodity/Prop/TopUp/T_Prop_TopUp_6.T_Prop_TopUp_6"
+    }
+  }
+}

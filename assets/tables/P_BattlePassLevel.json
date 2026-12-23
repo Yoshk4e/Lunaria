@@ -4,9 +4,9 @@
       "id": 100101,
       "bp": 1001,
       "level": 1,
-      "expNeed": 0,
+      "expNeed": 100,
       "award": [
-        "11201001=5"
+        "770002=100"
       ],
       "landmarkOrNot": false
     },
@@ -16,7 +16,7 @@
       "level": 2,
       "expNeed": 100,
       "award": [
-        "1=10000"
+        "11201002=5"
       ],
       "landmarkOrNot": false
     },
@@ -26,7 +26,7 @@
       "level": 3,
       "expNeed": 100,
       "award": [
-        "12220001=5"
+        "21100001=1"
       ],
       "landmarkOrNot": false
     },
@@ -36,7 +36,7 @@
       "level": 4,
       "expNeed": 100,
       "award": [
-        "21308001=1"
+        "12230001=5"
       ],
       "landmarkOrNot": false
     },
@@ -46,7 +46,7 @@
       "level": 5,
       "expNeed": 100,
       "award": [
-        "12032001=1"
+        "1=20000"
       ],
       "landmarkOrNot": true
     },
@@ -56,7 +56,7 @@
       "level": 6,
       "expNeed": 100,
       "award": [
-        "11201001=6"
+        "21100005=1"
       ],
       "landmarkOrNot": false
     },
@@ -66,7 +66,7 @@
       "level": 7,
       "expNeed": 100,
       "award": [
-        "1=15000"
+        "11201003=3"
       ],
       "landmarkOrNot": false
     },
@@ -76,7 +76,7 @@
       "level": 8,
       "expNeed": 100,
       "award": [
-        "12220001=6"
+        "770002=150"
       ],
       "landmarkOrNot": false
     },
@@ -86,7 +86,7 @@
       "level": 9,
       "expNeed": 100,
       "award": [
-        "21308001=1"
+        "12240001=3"
       ],
       "landmarkOrNot": false
     },
@@ -96,7 +96,7 @@
       "level": 10,
       "expNeed": 100,
       "award": [
-        "12046001=1"
+        "1=30000"
       ],
       "landmarkOrNot": true
     },
@@ -106,7 +106,7 @@
       "level": 11,
       "expNeed": 100,
       "award": [
-        "11201001=7"
+        "21100005=1"
       ],
       "landmarkOrNot": false
     },
@@ -116,7 +116,7 @@
       "level": 12,
       "expNeed": 100,
       "award": [
-        "1=20000"
+        "14300002=15"
       ],
       "landmarkOrNot": false
     },
@@ -126,7 +126,7 @@
       "level": 13,
       "expNeed": 100,
       "award": [
-        "12220001=7"
+        "21100001=1"
       ],
       "landmarkOrNot": false
     },
@@ -136,7 +136,7 @@
       "level": 14,
       "expNeed": 100,
       "award": [
-        "21308001=1"
+        "11201003=5"
       ],
       "landmarkOrNot": false
     },
@@ -146,7 +146,7 @@
       "level": 15,
       "expNeed": 100,
       "award": [
-        "12031001=1"
+        "22220004=1"
       ],
       "landmarkOrNot": true
     },
@@ -156,7 +156,7 @@
       "level": 16,
       "expNeed": 100,
       "award": [
-        "11201001=8"
+        "12240001=5"
       ],
       "landmarkOrNot": false
     },
@@ -166,7 +166,7 @@
       "level": 17,
       "expNeed": 100,
       "award": [
-        "1=25000"
+        "770002=200"
       ],
       "landmarkOrNot": false
     },
@@ -176,7 +176,7 @@
       "level": 18,
       "expNeed": 100,
       "award": [
-        "12220001=8"
+        "1=50000"
       ],
       "landmarkOrNot": false
     },
@@ -186,7 +186,7 @@
       "level": 19,
       "expNeed": 100,
       "award": [
-        "21308001=1"
+        "14300002=25"
       ],
       "landmarkOrNot": false
     },
@@ -196,7 +196,313 @@
       "level": 20,
       "expNeed": 100,
       "award": [
-        "12056001=1"
+        "21100001=2"
+      ],
+      "landmarkOrNot": true
+    },
+    "1002001": {
+      "id": 1002001,
+      "bp": 1002,
+      "level": 1,
+      "expNeed": 100,
+      "award": [
+        "11201001=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002002": {
+      "id": 1002002,
+      "bp": 1002,
+      "level": 2,
+      "expNeed": 100,
+      "award": [
+        "32000003=1",
+        "1=10000"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002003": {
+      "id": 1002003,
+      "bp": 1002,
+      "level": 3,
+      "expNeed": 100,
+      "award": [
+        "12220001=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002004": {
+      "id": 1002004,
+      "bp": 1002,
+      "level": 4,
+      "expNeed": 100,
+      "award": [
+        "770002=100"
+      ],
+      "landmarkOrNot": true
+    },
+    "1002005": {
+      "id": 1002005,
+      "bp": 1002,
+      "level": 5,
+      "expNeed": 100,
+      "award": [
+        "11201001=3"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002006": {
+      "id": 1002006,
+      "bp": 1002,
+      "level": 6,
+      "expNeed": 100,
+      "award": [
+        "32000001=1",
+        "1=15000"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002007": {
+      "id": 1002007,
+      "bp": 1002,
+      "level": 7,
+      "expNeed": 100,
+      "award": [
+        "12220001=3"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002008": {
+      "id": 1002008,
+      "bp": 1002,
+      "level": 8,
+      "expNeed": 100,
+      "award": [
+        "21100001=1"
+      ],
+      "landmarkOrNot": true
+    },
+    "1002009": {
+      "id": 1002009,
+      "bp": 1002,
+      "level": 9,
+      "expNeed": 100,
+      "award": [
+        "11201002=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002010": {
+      "id": 1002010,
+      "bp": 1002,
+      "level": 10,
+      "expNeed": 100,
+      "award": [
+        "32000004=1",
+        "1=20000"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002011": {
+      "id": 1002011,
+      "bp": 1002,
+      "level": 11,
+      "expNeed": 100,
+      "award": [
+        "12230001=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002012": {
+      "id": 1002012,
+      "bp": 1002,
+      "level": 12,
+      "expNeed": 100,
+      "award": [
+        "770002=100"
+      ],
+      "landmarkOrNot": true
+    },
+    "1002013": {
+      "id": 1002013,
+      "bp": 1002,
+      "level": 13,
+      "expNeed": 100,
+      "award": [
+        "11201002=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002014": {
+      "id": 1002014,
+      "bp": 1002,
+      "level": 14,
+      "expNeed": 100,
+      "award": [
+        "32000005=1",
+        "1=25000"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002015": {
+      "id": 1002015,
+      "bp": 1002,
+      "level": 15,
+      "expNeed": 100,
+      "award": [
+        "12230001=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002016": {
+      "id": 1002016,
+      "bp": 1002,
+      "level": 16,
+      "expNeed": 100,
+      "award": [
+        "770002=100"
+      ],
+      "landmarkOrNot": true
+    },
+    "1002017": {
+      "id": 1002017,
+      "bp": 1002,
+      "level": 17,
+      "expNeed": 100,
+      "award": [
+        "11201002=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002018": {
+      "id": 1002018,
+      "bp": 1002,
+      "level": 18,
+      "expNeed": 100,
+      "award": [
+        "32000006=1",
+        "1=25000"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002019": {
+      "id": 1002019,
+      "bp": 1002,
+      "level": 19,
+      "expNeed": 100,
+      "award": [
+        "12230001=2"
+      ],
+      "landmarkOrNot": false
+    },
+    "1002020": {
+      "id": 1002020,
+      "bp": 1002,
+      "level": 20,
+      "expNeed": 100,
+      "award": [
+        "21100001=2",
+        "22230001=1"
+      ],
+      "landmarkOrNot": true
+    },
+    "100121": {
+      "id": 100121,
+      "bp": 1001,
+      "level": 21,
+      "expNeed": 100,
+      "award": [
+        "11201003=8"
+      ],
+      "landmarkOrNot": false
+    },
+    "100122": {
+      "id": 100122,
+      "bp": 1001,
+      "level": 22,
+      "expNeed": 100,
+      "award": [
+        "12240001=8"
+      ],
+      "landmarkOrNot": false
+    },
+    "100123": {
+      "id": 100123,
+      "bp": 1001,
+      "level": 23,
+      "expNeed": 100,
+      "award": [
+        "1=80000"
+      ],
+      "landmarkOrNot": false
+    },
+    "100124": {
+      "id": 100124,
+      "bp": 1001,
+      "level": 24,
+      "expNeed": 100,
+      "award": [
+        "14300002=40"
+      ],
+      "landmarkOrNot": false
+    },
+    "100125": {
+      "id": 100125,
+      "bp": 1001,
+      "level": 25,
+      "expNeed": 100,
+      "award": [
+        "21100005=2"
+      ],
+      "landmarkOrNot": true
+    },
+    "100126": {
+      "id": 100126,
+      "bp": 1001,
+      "level": 26,
+      "expNeed": 100,
+      "award": [
+        "11201003=8"
+      ],
+      "landmarkOrNot": false
+    },
+    "100127": {
+      "id": 100127,
+      "bp": 1001,
+      "level": 27,
+      "expNeed": 100,
+      "award": [
+        "12240001=8"
+      ],
+      "landmarkOrNot": false
+    },
+    "100128": {
+      "id": 100128,
+      "bp": 1001,
+      "level": 28,
+      "expNeed": 100,
+      "award": [
+        "1=80000"
+      ],
+      "landmarkOrNot": false
+    },
+    "100129": {
+      "id": 100129,
+      "bp": 1001,
+      "level": 29,
+      "expNeed": 100,
+      "award": [
+        "14300002=40"
+      ],
+      "landmarkOrNot": false
+    },
+    "100130": {
+      "id": 100130,
+      "bp": 1001,
+      "level": 30,
+      "expNeed": 100,
+      "award": [
+        "22240004=1"
       ],
       "landmarkOrNot": true
     }

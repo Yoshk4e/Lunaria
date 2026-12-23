@@ -7,22 +7,20 @@ namespace Lunaria.GameServer.Handlers.Recv;
 public sealed class HandleChargeGoodsList
 {
     [RequireLogin]
-    [GameHandler(EClientServerCmds.CsChaegrGoodsList)]
+    [GameHandler(EClientServerCmds.CsChargeGoodsList)]
     public Task<SCChargeGoodsList> OnPacket(NetContext ctx, CSChargeGoodsList req)
     {
         var reply = new SCChargeGoodsList { Result = 0 };
 
         foreach (var good in ctx.Assets.Charge.Offered)
         {
+            var offer = ctx.Assets.Charge.Offer(good.Id, ctx.Player.IsFirstChargeOf(good.Id), ctx.Assets.Policy.MonthCardBindDiamondPrice)!;
             reply.GoodsList.Add(new ChargeGoodsCfg {
-                Id = good.Id,
-                ChargeType = good.ChargeType,
+                GoodsId = good.Id,
+                ChargeType = (uint)good.ChargeType,
                 SubId = good.SubId,
                 Currency = ByteString.CopyFromUtf8("GEM"),
-                IsShow = true,
-                StartTime = (uint)good.StartTime,
-                EndTime = (uint)good.EndTime,
-                IsFirstCharge = ctx.Player.IsFirstChargeOf(good.Id)
+                Price = ByteString.CopyFromUtf8(offer.Price.ToString(System.Globalization.CultureInfo.InvariantCulture))
             });
         }
 

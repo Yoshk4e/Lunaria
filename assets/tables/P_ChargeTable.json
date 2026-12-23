@@ -1,0 +1,165 @@
+{
+  "P_ChargeTable": {
+    "100001": {
+      "id": 100001,
+      "chargeType": 2,
+      "subId": 1001,
+      "priceTier": 6,
+      "goodsName": 1010700272,
+      "refundDeduct": 60,
+      "doubleRefundDeduct": 120,
+      "overCharge": 60,
+      "paidFlagId": 770001,
+      "paidFlagCount": 60
+    },
+    "100002": {
+      "id": 100002,
+      "chargeType": 2,
+      "subId": 1002,
+      "priceTier": 30,
+      "goodsName": 1010700273,
+      "refundDeduct": 330,
+      "doubleRefundDeduct": 600,
+      "overCharge": 330,
+      "paidFlagId": 770001,
+      "paidFlagCount": 300
+    },
+    "100003": {
+      "id": 100003,
+      "chargeType": 2,
+      "subId": 1003,
+      "priceTier": 98,
+      "goodsName": 1010700274,
+      "refundDeduct": 1090,
+      "doubleRefundDeduct": 1960,
+      "overCharge": 1090,
+      "paidFlagId": 770001,
+      "paidFlagCount": 980
+    },
+    "100004": {
+      "id": 100004,
+      "chargeType": 2,
+      "subId": 1004,
+      "priceTier": 198,
+      "goodsName": 1010700275,
+      "refundDeduct": 2240,
+      "doubleRefundDeduct": 3960,
+      "overCharge": 2240,
+      "paidFlagId": 770001,
+      "paidFlagCount": 1980
+    },
+    "100005": {
+      "id": 100005,
+      "chargeType": 2,
+      "subId": 1005,
+      "priceTier": 328,
+      "goodsName": 1010700276,
+      "refundDeduct": 3880,
+      "doubleRefundDeduct": 6560,
+      "overCharge": 3880,
+      "paidFlagId": 770001,
+      "paidFlagCount": 3280
+    },
+    "100006": {
+      "id": 100006,
+      "chargeType": 2,
+      "subId": 1006,
+      "priceTier": 648,
+      "goodsName": 1010700277,
+      "refundDeduct": 8080,
+      "doubleRefundDeduct": 12960,
+      "overCharge": 8080,
+      "paidFlagId": 770001,
+      "paidFlagCount": 6480
+    },
+    "210001": {
+      "id": 210001,
+      "chargeType": 3,
+      "subId": 11001,
+      "priceTier": 98,
+      "goodsName": 1460100003,
+      "refundDeduct": 1090,
+      "overCharge": 1090,
+      "paidFlagId": 21100002,
+      "paidFlagCount": 612500
+    },
+    "210002": {
+      "id": 210002,
+      "chargeType": 3,
+      "subId": 11002,
+      "priceTier": 98,
+      "goodsName": 1460100004,
+      "refundDeduct": 1090,
+      "overCharge": 1090,
+      "paidFlagId": 21100005,
+      "paidFlagCount": 612500
+    },
+    "210003": {
+      "id": 210003,
+      "chargeType": 3,
+      "subId": 11008,
+      "priceTier": 98,
+      "goodsName": 1460100003,
+      "refundDeduct": 1090,
+      "overCharge": 1090,
+      "paidFlagId": 21100002,
+      "paidFlagCount": 612500
+    },
+    "210004": {
+      "id": 210004,
+      "chargeType": 3,
+      "subId": 11009,
+      "priceTier": 98,
+      "goodsName": 1460100004,
+      "refundDeduct": 1090,
+      "overCharge": 1090,
+      "paidFlagId": 21100005,
+      "paidFlagCount": 612500
+    },
+    "300001": {
+      "id": 300001,
+      "chargeType": 5,
+      "subId": 2001,
+      "priceTier": 30,
+      "goodsName": 1010100015,
+      "refundDeduct": 630,
+      "overCharge": 330
+    },
+    "300002": {
+      "id": 300002,
+      "chargeType": 6,
+      "subId": 3001,
+      "priceTier": 68,
+      "goodsName": 1010700169,
+      "refundDeduct": 750,
+      "overCharge": 750
+    },
+    "300003": {
+      "id": 300003,
+      "chargeType": 6,
+      "subId": 3002,
+      "priceTier": 128,
+      "goodsName": 1010700170,
+      "refundDeduct": 1420,
+      "overCharge": 1420
+    },
+    "300004": {
+      "id": 300004,
+      "chargeType": 6,
+      "subId": 3003,
+      "priceTier": 78,
+      "goodsName": 1010700285,
+      "refundDeduct": 860,
+      "overCharge": 860
+    },
+    "400001": {
+      "id": 400001,
+      "chargeType": 7,
+      "subId": 1001,
+      "priceTier": 6,
+      "goodsName": 1040500032,
+      "refundDeduct": 60,
+      "overCharge": 60
+    }
+  }
+}

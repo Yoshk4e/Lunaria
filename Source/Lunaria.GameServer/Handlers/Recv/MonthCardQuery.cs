@@ -13,7 +13,7 @@ public sealed class HandleMonthCardQuery
 
         return new SCMonthCardQuery {
             Result = 0,
-            Data = ctx.Player.MonthCards.ToMonthCardData()
+            Cards = { ctx.Player.MonthCards.Query() }
         };
     }
 }

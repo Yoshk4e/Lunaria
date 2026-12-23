@@ -7,13 +7,13 @@ namespace Lunaria.GameServer.Handlers.Recv;
 public sealed class HandleChargeGoodsOrder
 {
     [RequireLogin]
-    [GameHandler(EClientServerCmds.CsChaegrGoodsOrder)]
+    [GameHandler(EClientServerCmds.CsChargeGoodsOrder)]
     public async Task<SCChargeGoodsOrder> OnPacket(NetContext ctx, CSChargeGoodsOrder req)
     {
-        var outcome = ctx.Player.BuyChargeGoods(req.GoodsId);
+        var outcome = ctx.Player.BuyChargeGoods(req.GoodsId, req.RequestId);
 
         if (outcome.Code != 0)
-            return new SCChargeGoodsOrder { Result = outcome.Code, GoodsId = req.GoodsId };
+            return new SCChargeGoodsOrder { Result = outcome.Code, GoodsId = req.GoodsId, RequestId = req.RequestId };
 
         if (outcome.Delivery is not null)
         {
@@ -24,8 +24,9 @@ public sealed class HandleChargeGoodsOrder
         return new SCChargeGoodsOrder {
             Result = 0,
             GoodsId = req.GoodsId,
+            RequestId = req.RequestId,
             Currency = ByteString.CopyFromUtf8(outcome.Currency),
-            Price = ByteString.CopyFromUtf8(outcome.Price.ToString())
+            Price = ByteString.CopyFromUtf8(outcome.Price.ToString(System.Globalization.CultureInfo.InvariantCulture))
         };
     }
 }

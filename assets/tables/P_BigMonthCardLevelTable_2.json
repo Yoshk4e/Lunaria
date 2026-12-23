@@ -1,0 +1,1199 @@
+{
+  "P_BigMonthCardLevelTable_2": {
+    "20001": {
+      "id": 20001,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        770002,
+        21100001
+      ],
+      "chargeAwardCount": [
+        680,
+        2
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20002": {
+      "id": 20002,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20003": {
+      "id": 20003,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20004": {
+      "id": 20004,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20005": {
+      "id": 20005,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        60200009,
+        60200010
+      ],
+      "chargeAwardCount": [
+        5,
+        5
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20006": {
+      "id": 20006,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20007": {
+      "id": 20007,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20008": {
+      "id": 20008,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20009": {
+      "id": 20009,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20010": {
+      "id": 20010,
+      "needExp": 1000,
+      "freeAwardList": [
+        21308001
+      ],
+      "freeAwardCount": [
+        1
+      ],
+      "chargeAwardList": [
+        21100002,
+        13000005
+      ],
+      "chargeAwardCount": [
+        1,
+        20
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20011": {
+      "id": 20011,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20012": {
+      "id": 20012,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20013": {
+      "id": 20013,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20014": {
+      "id": 20014,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20015": {
+      "id": 20015,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        21308001,
+        60200010
+      ],
+      "chargeAwardCount": [
+        2,
+        5
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20016": {
+      "id": 20016,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20017": {
+      "id": 20017,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20018": {
+      "id": 20018,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20019": {
+      "id": 20019,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200006
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        60200006
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20020": {
+      "id": 20020,
+      "needExp": 1000,
+      "freeAwardList": [
+        21100001
+      ],
+      "freeAwardCount": [
+        1
+      ],
+      "chargeAwardList": [
+        21100002,
+        21308001
+      ],
+      "chargeAwardCount": [
+        1,
+        2
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20021": {
+      "id": 20021,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20022": {
+      "id": 20022,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20023": {
+      "id": 20023,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20024": {
+      "id": 20024,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20025": {
+      "id": 20025,
+      "needExp": 1000,
+      "freeAwardList": [
+        21308001
+      ],
+      "freeAwardCount": [
+        1
+      ],
+      "chargeAwardList": [
+        11201004,
+        12250001
+      ],
+      "chargeAwardCount": [
+        6,
+        6
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20026": {
+      "id": 20026,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20027": {
+      "id": 20027,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20028": {
+      "id": 20028,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20029": {
+      "id": 20029,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20030": {
+      "id": 20030,
+      "needExp": 1000,
+      "freeAwardList": [
+        21100001
+      ],
+      "freeAwardCount": [
+        2
+      ],
+      "chargeAwardList": [
+        21100002,
+        60200008
+      ],
+      "chargeAwardCount": [
+        1,
+        1
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20031": {
+      "id": 20031,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20032": {
+      "id": 20032,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20033": {
+      "id": 20033,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20034": {
+      "id": 20034,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20035": {
+      "id": 20035,
+      "needExp": 1000,
+      "freeAwardList": [
+        21308001
+      ],
+      "freeAwardCount": [
+        1
+      ],
+      "chargeAwardList": [
+        21308001,
+        13000005
+      ],
+      "chargeAwardCount": [
+        2,
+        20
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20036": {
+      "id": 20036,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20037": {
+      "id": 20037,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20038": {
+      "id": 20038,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20039": {
+      "id": 20039,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200006
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        60200006
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20040": {
+      "id": 20040,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        21100002,
+        60200010
+      ],
+      "chargeAwardCount": [
+        1,
+        5
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20041": {
+      "id": 20041,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20042": {
+      "id": 20042,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20043": {
+      "id": 20043,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20044": {
+      "id": 20044,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20045": {
+      "id": 20045,
+      "needExp": 1000,
+      "freeAwardList": [
+        21308001
+      ],
+      "freeAwardCount": [
+        1
+      ],
+      "chargeAwardList": [
+        11201004,
+        12250001
+      ],
+      "chargeAwardCount": [
+        6,
+        6
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20046": {
+      "id": 20046,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20047": {
+      "id": 20047,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20048": {
+      "id": 20048,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20049": {
+      "id": 20049,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20050": {
+      "id": 20050,
+      "needExp": 1000,
+      "freeAwardList": [
+        21100001
+      ],
+      "freeAwardCount": [
+        2
+      ],
+      "chargeAwardList": [
+        21100002,
+        60200010
+      ],
+      "chargeAwardCount": [
+        1,
+        5
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20051": {
+      "id": 20051,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20052": {
+      "id": 20052,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20053": {
+      "id": 20053,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20054": {
+      "id": 20054,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20055": {
+      "id": 20055,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        11201004,
+        12250001
+      ],
+      "chargeAwardCount": [
+        6,
+        6
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20056": {
+      "id": 20056,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20057": {
+      "id": 20057,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20058": {
+      "id": 20058,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20059": {
+      "id": 20059,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200006
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        60200006
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20060": {
+      "id": 20060,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        11201004,
+        12250001
+      ],
+      "chargeAwardCount": [
+        6,
+        6
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20061": {
+      "id": 20061,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20062": {
+      "id": 20062,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20063": {
+      "id": 20063,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20064": {
+      "id": 20064,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200004
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        60200005
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20065": {
+      "id": 20065,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        11201004,
+        12250001
+      ],
+      "chargeAwardCount": [
+        6,
+        6
+      ],
+      "highValueLevel": [
+        true
+      ]
+    },
+    "20066": {
+      "id": 20066,
+      "needExp": 1000,
+      "freeAwardList": [
+        1
+      ],
+      "freeAwardCount": [
+        25000
+      ],
+      "chargeAwardList": [
+        1
+      ],
+      "chargeAwardCount": [
+        150000
+      ]
+    },
+    "20067": {
+      "id": 20067,
+      "needExp": 1000,
+      "freeAwardList": [
+        11201002
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        11201003
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20068": {
+      "id": 20068,
+      "needExp": 1000,
+      "freeAwardList": [
+        12230001
+      ],
+      "freeAwardCount": [
+        6
+      ],
+      "chargeAwardList": [
+        12240001
+      ],
+      "chargeAwardCount": [
+        10
+      ]
+    },
+    "20069": {
+      "id": 20069,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200006
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        60200006
+      ],
+      "chargeAwardCount": [
+        12
+      ]
+    },
+    "20070": {
+      "id": 20070,
+      "needExp": 1000,
+      "freeAwardList": [
+        60200009
+      ],
+      "freeAwardCount": [
+        4
+      ],
+      "chargeAwardList": [
+        11201004,
+        12250001
+      ],
+      "chargeAwardCount": [
+        6,
+        6
+      ],
+      "highValueLevel": [
+        true
+      ]
+    }
+  }
+}
