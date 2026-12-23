@@ -1,0 +1,6304 @@
+{
+  "P_BalatroPVEFieldTable": {
+    "10101": {
+      "id": 10101,
+      "fieldId": 101,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 0,
+      "battlePassExpNum": 0,
+      "firstShopId": 300,
+      "decKid": 101
+    },
+    "10102": {
+      "id": 10102,
+      "fieldId": 101,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 20,
+      "firstShopId": 400,
+      "decKid": 102
+    },
+    "10103": {
+      "id": 10103,
+      "fieldId": 101,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 40,
+      "firstShopId": 500,
+      "decKid": 103
+    },
+    "10104": {
+      "id": 10104,
+      "fieldId": 101,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 60,
+      "decKid": 104
+    },
+    "10105": {
+      "id": 10105,
+      "fieldId": 101,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 80,
+      "decKid": 105
+    },
+    "10106": {
+      "id": 10106,
+      "fieldId": 101,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 100
+    },
+    "10201": {
+      "id": 10201,
+      "fieldId": 102,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 0,
+      "battlePassExpNum": 20
+    },
+    "10202": {
+      "id": 10202,
+      "fieldId": 102,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 30
+    },
+    "10203": {
+      "id": 10203,
+      "fieldId": 102,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 40
+    },
+    "10204": {
+      "id": 10204,
+      "fieldId": 102,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 50
+    },
+    "10205": {
+      "id": 10205,
+      "fieldId": 102,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 60
+    },
+    "10206": {
+      "id": 10206,
+      "fieldId": 102,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 70
+    },
+    "10207": {
+      "id": 10207,
+      "fieldId": 102,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 5,
+      "battlePassExpNum": 80
+    },
+    "10208": {
+      "id": 10208,
+      "fieldId": 102,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4500,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 100
+    },
+    "10301": {
+      "id": 10301,
+      "fieldId": 103,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 0,
+      "battlePassExpNum": 10
+    },
+    "10302": {
+      "id": 10302,
+      "fieldId": 103,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 20
+    },
+    "10303": {
+      "id": 10303,
+      "fieldId": 103,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 30
+    },
+    "10304": {
+      "id": 10304,
+      "fieldId": 103,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 40
+    },
+    "10305": {
+      "id": 10305,
+      "fieldId": 103,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 50
+    },
+    "10306": {
+      "id": 10306,
+      "fieldId": 103,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 60
+    },
+    "10307": {
+      "id": 10307,
+      "fieldId": 103,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 5,
+      "battlePassExpNum": 70
+    },
+    "10308": {
+      "id": 10308,
+      "fieldId": 103,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4500,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 80
+    },
+    "10309": {
+      "id": 10309,
+      "fieldId": 103,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 90
+    },
+    "10310": {
+      "id": 10310,
+      "fieldId": 103,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 4,
+      "shopId": 100,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 100
+    },
+    "10401": {
+      "id": 10401,
+      "fieldId": 104,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "10402": {
+      "id": 10402,
+      "fieldId": 104,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "10403": {
+      "id": 10403,
+      "fieldId": 104,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "10404": {
+      "id": 10404,
+      "fieldId": 104,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "10405": {
+      "id": 10405,
+      "fieldId": 104,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 5,
+      "battlePassExpNum": 50
+    },
+    "10406": {
+      "id": 10406,
+      "fieldId": 104,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 60
+    },
+    "10407": {
+      "id": 10407,
+      "fieldId": 104,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 70
+    },
+    "10408": {
+      "id": 10408,
+      "fieldId": 104,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 80
+    },
+    "10409": {
+      "id": 10409,
+      "fieldId": 104,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 90
+    },
+    "10410": {
+      "id": 10410,
+      "fieldId": 104,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 11,
+      "battlePassExpNum": 100
+    },
+    "10411": {
+      "id": 10411,
+      "fieldId": 104,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 13,
+      "battlePassExpNum": 110
+    },
+    "10412": {
+      "id": 10412,
+      "fieldId": 104,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 14000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 15,
+      "battlePassExpNum": 120
+    },
+    "10413": {
+      "id": 10413,
+      "fieldId": 104,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 125
+    },
+    "10414": {
+      "id": 10414,
+      "fieldId": 104,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 24000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 17,
+      "battlePassExpNum": 130
+    },
+    "10415": {
+      "id": 10415,
+      "fieldId": 104,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 32000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 135
+    },
+    "10416": {
+      "id": 10416,
+      "fieldId": 104,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 35000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 19,
+      "battlePassExpNum": 140
+    },
+    "10417": {
+      "id": 10417,
+      "fieldId": 104,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 52500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 145
+    },
+    "10418": {
+      "id": 10418,
+      "fieldId": 104,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 70000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "10419": {
+      "id": 10419,
+      "fieldId": 104,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 75000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 155
+    },
+    "10420": {
+      "id": 10420,
+      "fieldId": 104,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 112500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 160
+    },
+    "10501": {
+      "id": 10501,
+      "fieldId": 105,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "10502": {
+      "id": 10502,
+      "fieldId": 105,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "10503": {
+      "id": 10503,
+      "fieldId": 105,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "10504": {
+      "id": 10504,
+      "fieldId": 105,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "10505": {
+      "id": 10505,
+      "fieldId": 105,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 5,
+      "battlePassExpNum": 50
+    },
+    "10506": {
+      "id": 10506,
+      "fieldId": 105,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 60
+    },
+    "10507": {
+      "id": 10507,
+      "fieldId": 105,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 70
+    },
+    "10508": {
+      "id": 10508,
+      "fieldId": 105,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 80
+    },
+    "10509": {
+      "id": 10509,
+      "fieldId": 105,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 90
+    },
+    "10510": {
+      "id": 10510,
+      "fieldId": 105,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 11,
+      "battlePassExpNum": 100
+    },
+    "10511": {
+      "id": 10511,
+      "fieldId": 105,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 13,
+      "battlePassExpNum": 110
+    },
+    "10512": {
+      "id": 10512,
+      "fieldId": 105,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 15,
+      "battlePassExpNum": 120
+    },
+    "10513": {
+      "id": 10513,
+      "fieldId": 105,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 125
+    },
+    "10514": {
+      "id": 10514,
+      "fieldId": 105,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 17,
+      "battlePassExpNum": 130
+    },
+    "10515": {
+      "id": 10515,
+      "fieldId": 105,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 135
+    },
+    "10516": {
+      "id": 10516,
+      "fieldId": 105,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 19,
+      "battlePassExpNum": 140
+    },
+    "10517": {
+      "id": 10517,
+      "fieldId": 105,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 145
+    },
+    "10518": {
+      "id": 10518,
+      "fieldId": 105,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "10519": {
+      "id": 10519,
+      "fieldId": 105,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 155
+    },
+    "10520": {
+      "id": 10520,
+      "fieldId": 105,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 100,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 160
+    },
+    "10601": {
+      "id": 10601,
+      "fieldId": 106,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "10602": {
+      "id": 10602,
+      "fieldId": 106,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "10603": {
+      "id": 10603,
+      "fieldId": 106,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "10604": {
+      "id": 10604,
+      "fieldId": 106,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "10605": {
+      "id": 10605,
+      "fieldId": 106,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 5,
+      "battlePassExpNum": 50
+    },
+    "10606": {
+      "id": 10606,
+      "fieldId": 106,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 60
+    },
+    "10607": {
+      "id": 10607,
+      "fieldId": 106,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 70
+    },
+    "10608": {
+      "id": 10608,
+      "fieldId": 106,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 80
+    },
+    "10609": {
+      "id": 10609,
+      "fieldId": 106,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 90
+    },
+    "10610": {
+      "id": 10610,
+      "fieldId": 106,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 11,
+      "battlePassExpNum": 100
+    },
+    "10611": {
+      "id": 10611,
+      "fieldId": 106,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 13,
+      "battlePassExpNum": 110
+    },
+    "10612": {
+      "id": 10612,
+      "fieldId": 106,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 15,
+      "battlePassExpNum": 120
+    },
+    "10613": {
+      "id": 10613,
+      "fieldId": 106,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 125
+    },
+    "10614": {
+      "id": 10614,
+      "fieldId": 106,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 17,
+      "battlePassExpNum": 130
+    },
+    "10615": {
+      "id": 10615,
+      "fieldId": 106,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 135
+    },
+    "10616": {
+      "id": 10616,
+      "fieldId": 106,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 19,
+      "battlePassExpNum": 140
+    },
+    "10617": {
+      "id": 10617,
+      "fieldId": 106,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 145
+    },
+    "10618": {
+      "id": 10618,
+      "fieldId": 106,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "10619": {
+      "id": 10619,
+      "fieldId": 106,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 155
+    },
+    "10620": {
+      "id": 10620,
+      "fieldId": 106,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 160
+    },
+    "10621": {
+      "id": 10621,
+      "fieldId": 106,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 165
+    },
+    "10622": {
+      "id": 10622,
+      "fieldId": 106,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 170
+    },
+    "10701": {
+      "id": 10701,
+      "fieldId": 107,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "10702": {
+      "id": 10702,
+      "fieldId": 107,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "10703": {
+      "id": 10703,
+      "fieldId": 107,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "10704": {
+      "id": 10704,
+      "fieldId": 107,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "10705": {
+      "id": 10705,
+      "fieldId": 107,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "10706": {
+      "id": 10706,
+      "fieldId": 107,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "10707": {
+      "id": 10707,
+      "fieldId": 107,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "10708": {
+      "id": 10708,
+      "fieldId": 107,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "10709": {
+      "id": 10709,
+      "fieldId": 107,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "10710": {
+      "id": 10710,
+      "fieldId": 107,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "10711": {
+      "id": 10711,
+      "fieldId": 107,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "10712": {
+      "id": 10712,
+      "fieldId": 107,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "10713": {
+      "id": 10713,
+      "fieldId": 107,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "10714": {
+      "id": 10714,
+      "fieldId": 107,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "10715": {
+      "id": 10715,
+      "fieldId": 107,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "10716": {
+      "id": 10716,
+      "fieldId": 107,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "10717": {
+      "id": 10717,
+      "fieldId": 107,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "10718": {
+      "id": 10718,
+      "fieldId": 107,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "10719": {
+      "id": 10719,
+      "fieldId": 107,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "10720": {
+      "id": 10720,
+      "fieldId": 107,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "10721": {
+      "id": 10721,
+      "fieldId": 107,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "10722": {
+      "id": 10722,
+      "fieldId": 107,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "10723": {
+      "id": 10723,
+      "fieldId": 107,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 315000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "10724": {
+      "id": 10724,
+      "fieldId": 107,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 420000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "10801": {
+      "id": 10801,
+      "fieldId": 108,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "10802": {
+      "id": 10802,
+      "fieldId": 108,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "10803": {
+      "id": 10803,
+      "fieldId": 108,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "10804": {
+      "id": 10804,
+      "fieldId": 108,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "10805": {
+      "id": 10805,
+      "fieldId": 108,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2250,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "10806": {
+      "id": 10806,
+      "fieldId": 108,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "10807": {
+      "id": 10807,
+      "fieldId": 108,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "10808": {
+      "id": 10808,
+      "fieldId": 108,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "10809": {
+      "id": 10809,
+      "fieldId": 108,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "10810": {
+      "id": 10810,
+      "fieldId": 108,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "10811": {
+      "id": 10811,
+      "fieldId": 108,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 15000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "10812": {
+      "id": 10812,
+      "fieldId": 108,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "10813": {
+      "id": 10813,
+      "fieldId": 108,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 25000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "10814": {
+      "id": 10814,
+      "fieldId": 108,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 37500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "10815": {
+      "id": 10815,
+      "fieldId": 108,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 50000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "10816": {
+      "id": 10816,
+      "fieldId": 108,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 60000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "10817": {
+      "id": 10817,
+      "fieldId": 108,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 90000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "10818": {
+      "id": 10818,
+      "fieldId": 108,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "10819": {
+      "id": 10819,
+      "fieldId": 108,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 110000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "10820": {
+      "id": 10820,
+      "fieldId": 108,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 165000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "10821": {
+      "id": 10821,
+      "fieldId": 108,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 220000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "10822": {
+      "id": 10822,
+      "fieldId": 108,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 230000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "10823": {
+      "id": 10823,
+      "fieldId": 108,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 345000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "10824": {
+      "id": 10824,
+      "fieldId": 108,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 460000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "20101": {
+      "id": 20101,
+      "fieldId": 201,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "20102": {
+      "id": 20102,
+      "fieldId": 201,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "20103": {
+      "id": 20103,
+      "fieldId": 201,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "20104": {
+      "id": 20104,
+      "fieldId": 201,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "20105": {
+      "id": 20105,
+      "fieldId": 201,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "20106": {
+      "id": 20106,
+      "fieldId": 201,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "20107": {
+      "id": 20107,
+      "fieldId": 201,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "20108": {
+      "id": 20108,
+      "fieldId": 201,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "20109": {
+      "id": 20109,
+      "fieldId": 201,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "20110": {
+      "id": 20110,
+      "fieldId": 201,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "20111": {
+      "id": 20111,
+      "fieldId": 201,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "20112": {
+      "id": 20112,
+      "fieldId": 201,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "20113": {
+      "id": 20113,
+      "fieldId": 201,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 125
+    },
+    "20114": {
+      "id": 20114,
+      "fieldId": 201,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 130
+    },
+    "20115": {
+      "id": 20115,
+      "fieldId": 201,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 135
+    },
+    "20116": {
+      "id": 20116,
+      "fieldId": 201,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 140
+    },
+    "20117": {
+      "id": 20117,
+      "fieldId": 201,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 145
+    },
+    "20118": {
+      "id": 20118,
+      "fieldId": 201,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 150
+    },
+    "20119": {
+      "id": 20119,
+      "fieldId": 201,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 155
+    },
+    "20120": {
+      "id": 20120,
+      "fieldId": 201,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 160
+    },
+    "20121": {
+      "id": 20121,
+      "fieldId": 201,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 165
+    },
+    "20122": {
+      "id": 20122,
+      "fieldId": 201,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 170
+    },
+    "20201": {
+      "id": 20201,
+      "fieldId": 202,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "20202": {
+      "id": 20202,
+      "fieldId": 202,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "20203": {
+      "id": 20203,
+      "fieldId": 202,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "20204": {
+      "id": 20204,
+      "fieldId": 202,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "20205": {
+      "id": 20205,
+      "fieldId": 202,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "20206": {
+      "id": 20206,
+      "fieldId": 202,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "20207": {
+      "id": 20207,
+      "fieldId": 202,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "20208": {
+      "id": 20208,
+      "fieldId": 202,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "20209": {
+      "id": 20209,
+      "fieldId": 202,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "20210": {
+      "id": 20210,
+      "fieldId": 202,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "20211": {
+      "id": 20211,
+      "fieldId": 202,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "20212": {
+      "id": 20212,
+      "fieldId": 202,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "20213": {
+      "id": 20213,
+      "fieldId": 202,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "20214": {
+      "id": 20214,
+      "fieldId": 202,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "20215": {
+      "id": 20215,
+      "fieldId": 202,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "20216": {
+      "id": 20216,
+      "fieldId": 202,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "20217": {
+      "id": 20217,
+      "fieldId": 202,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "20218": {
+      "id": 20218,
+      "fieldId": 202,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "20219": {
+      "id": 20219,
+      "fieldId": 202,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "20220": {
+      "id": 20220,
+      "fieldId": 202,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "20221": {
+      "id": 20221,
+      "fieldId": 202,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "20222": {
+      "id": 20222,
+      "fieldId": 202,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "20223": {
+      "id": 20223,
+      "fieldId": 202,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 315000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "20224": {
+      "id": 20224,
+      "fieldId": 202,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 420000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "20301": {
+      "id": 20301,
+      "fieldId": 203,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "20302": {
+      "id": 20302,
+      "fieldId": 203,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "20303": {
+      "id": 20303,
+      "fieldId": 203,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "20304": {
+      "id": 20304,
+      "fieldId": 203,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "20305": {
+      "id": 20305,
+      "fieldId": 203,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2250,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "20306": {
+      "id": 20306,
+      "fieldId": 203,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "20307": {
+      "id": 20307,
+      "fieldId": 203,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "20308": {
+      "id": 20308,
+      "fieldId": 203,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "20309": {
+      "id": 20309,
+      "fieldId": 203,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "20310": {
+      "id": 20310,
+      "fieldId": 203,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "20311": {
+      "id": 20311,
+      "fieldId": 203,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 15000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "20312": {
+      "id": 20312,
+      "fieldId": 203,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "20313": {
+      "id": 20313,
+      "fieldId": 203,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 25000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "20314": {
+      "id": 20314,
+      "fieldId": 203,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 37500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "20315": {
+      "id": 20315,
+      "fieldId": 203,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 50000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "20316": {
+      "id": 20316,
+      "fieldId": 203,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 60000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "20317": {
+      "id": 20317,
+      "fieldId": 203,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 90000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "20318": {
+      "id": 20318,
+      "fieldId": 203,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "20319": {
+      "id": 20319,
+      "fieldId": 203,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 110000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "20320": {
+      "id": 20320,
+      "fieldId": 203,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 165000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "20321": {
+      "id": 20321,
+      "fieldId": 203,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 220000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "20322": {
+      "id": 20322,
+      "fieldId": 203,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 230000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "20323": {
+      "id": 20323,
+      "fieldId": 203,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 345000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "20324": {
+      "id": 20324,
+      "fieldId": 203,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 460000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "30101": {
+      "id": 30101,
+      "fieldId": 301,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "30102": {
+      "id": 30102,
+      "fieldId": 301,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "30103": {
+      "id": 30103,
+      "fieldId": 301,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "30104": {
+      "id": 30104,
+      "fieldId": 301,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "30105": {
+      "id": 30105,
+      "fieldId": 301,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "30106": {
+      "id": 30106,
+      "fieldId": 301,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "30107": {
+      "id": 30107,
+      "fieldId": 301,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "30108": {
+      "id": 30108,
+      "fieldId": 301,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "30109": {
+      "id": 30109,
+      "fieldId": 301,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "30110": {
+      "id": 30110,
+      "fieldId": 301,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "30111": {
+      "id": 30111,
+      "fieldId": 301,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "30112": {
+      "id": 30112,
+      "fieldId": 301,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "30113": {
+      "id": 30113,
+      "fieldId": 301,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 125
+    },
+    "30114": {
+      "id": 30114,
+      "fieldId": 301,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 130
+    },
+    "30115": {
+      "id": 30115,
+      "fieldId": 301,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 135
+    },
+    "30116": {
+      "id": 30116,
+      "fieldId": 301,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 140
+    },
+    "30117": {
+      "id": 30117,
+      "fieldId": 301,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 145
+    },
+    "30118": {
+      "id": 30118,
+      "fieldId": 301,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 150
+    },
+    "30119": {
+      "id": 30119,
+      "fieldId": 301,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 155
+    },
+    "30120": {
+      "id": 30120,
+      "fieldId": 301,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 160
+    },
+    "30121": {
+      "id": 30121,
+      "fieldId": 301,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 165
+    },
+    "30122": {
+      "id": 30122,
+      "fieldId": 301,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 170
+    },
+    "30201": {
+      "id": 30201,
+      "fieldId": 302,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "30202": {
+      "id": 30202,
+      "fieldId": 302,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "30203": {
+      "id": 30203,
+      "fieldId": 302,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "30204": {
+      "id": 30204,
+      "fieldId": 302,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "30205": {
+      "id": 30205,
+      "fieldId": 302,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "30206": {
+      "id": 30206,
+      "fieldId": 302,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "30207": {
+      "id": 30207,
+      "fieldId": 302,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "30208": {
+      "id": 30208,
+      "fieldId": 302,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "30209": {
+      "id": 30209,
+      "fieldId": 302,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "30210": {
+      "id": 30210,
+      "fieldId": 302,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "30211": {
+      "id": 30211,
+      "fieldId": 302,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "30212": {
+      "id": 30212,
+      "fieldId": 302,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "30213": {
+      "id": 30213,
+      "fieldId": 302,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "30214": {
+      "id": 30214,
+      "fieldId": 302,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "30215": {
+      "id": 30215,
+      "fieldId": 302,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "30216": {
+      "id": 30216,
+      "fieldId": 302,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "30217": {
+      "id": 30217,
+      "fieldId": 302,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "30218": {
+      "id": 30218,
+      "fieldId": 302,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "30219": {
+      "id": 30219,
+      "fieldId": 302,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "30220": {
+      "id": 30220,
+      "fieldId": 302,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "30221": {
+      "id": 30221,
+      "fieldId": 302,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "30222": {
+      "id": 30222,
+      "fieldId": 302,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "30223": {
+      "id": 30223,
+      "fieldId": 302,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 315000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "30224": {
+      "id": 30224,
+      "fieldId": 302,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 420000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "30301": {
+      "id": 30301,
+      "fieldId": 303,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "30302": {
+      "id": 30302,
+      "fieldId": 303,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "30303": {
+      "id": 30303,
+      "fieldId": 303,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "30304": {
+      "id": 30304,
+      "fieldId": 303,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "30305": {
+      "id": 30305,
+      "fieldId": 303,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2250,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "30306": {
+      "id": 30306,
+      "fieldId": 303,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "30307": {
+      "id": 30307,
+      "fieldId": 303,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "30308": {
+      "id": 30308,
+      "fieldId": 303,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "30309": {
+      "id": 30309,
+      "fieldId": 303,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "30310": {
+      "id": 30310,
+      "fieldId": 303,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "30311": {
+      "id": 30311,
+      "fieldId": 303,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 15000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "30312": {
+      "id": 30312,
+      "fieldId": 303,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "30313": {
+      "id": 30313,
+      "fieldId": 303,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 25000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "30314": {
+      "id": 30314,
+      "fieldId": 303,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 37500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "30315": {
+      "id": 30315,
+      "fieldId": 303,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 50000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "30316": {
+      "id": 30316,
+      "fieldId": 303,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 60000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "30317": {
+      "id": 30317,
+      "fieldId": 303,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 90000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "30318": {
+      "id": 30318,
+      "fieldId": 303,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "30319": {
+      "id": 30319,
+      "fieldId": 303,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 110000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "30320": {
+      "id": 30320,
+      "fieldId": 303,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 165000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "30321": {
+      "id": 30321,
+      "fieldId": 303,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 220000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "30322": {
+      "id": 30322,
+      "fieldId": 303,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 230000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "30323": {
+      "id": 30323,
+      "fieldId": 303,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 345000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "30324": {
+      "id": 30324,
+      "fieldId": 303,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 460000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "40101": {
+      "id": 40101,
+      "fieldId": 401,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "40102": {
+      "id": 40102,
+      "fieldId": 401,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "40103": {
+      "id": 40103,
+      "fieldId": 401,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "40104": {
+      "id": 40104,
+      "fieldId": 401,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "40105": {
+      "id": 40105,
+      "fieldId": 401,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "40106": {
+      "id": 40106,
+      "fieldId": 401,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "40107": {
+      "id": 40107,
+      "fieldId": 401,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "40108": {
+      "id": 40108,
+      "fieldId": 401,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "40109": {
+      "id": 40109,
+      "fieldId": 401,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "40110": {
+      "id": 40110,
+      "fieldId": 401,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "40111": {
+      "id": 40111,
+      "fieldId": 401,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "40112": {
+      "id": 40112,
+      "fieldId": 401,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "40113": {
+      "id": 40113,
+      "fieldId": 401,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 125
+    },
+    "40114": {
+      "id": 40114,
+      "fieldId": 401,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 130
+    },
+    "40115": {
+      "id": 40115,
+      "fieldId": 401,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 135
+    },
+    "40116": {
+      "id": 40116,
+      "fieldId": 401,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 140
+    },
+    "40117": {
+      "id": 40117,
+      "fieldId": 401,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 145
+    },
+    "40118": {
+      "id": 40118,
+      "fieldId": 401,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 150
+    },
+    "40119": {
+      "id": 40119,
+      "fieldId": 401,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 155
+    },
+    "40120": {
+      "id": 40120,
+      "fieldId": 401,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 160
+    },
+    "40121": {
+      "id": 40121,
+      "fieldId": 401,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 165
+    },
+    "40122": {
+      "id": 40122,
+      "fieldId": 401,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 170
+    },
+    "40201": {
+      "id": 40201,
+      "fieldId": 402,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "40202": {
+      "id": 40202,
+      "fieldId": 402,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "40203": {
+      "id": 40203,
+      "fieldId": 402,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "40204": {
+      "id": 40204,
+      "fieldId": 402,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "40205": {
+      "id": 40205,
+      "fieldId": 402,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "40206": {
+      "id": 40206,
+      "fieldId": 402,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "40207": {
+      "id": 40207,
+      "fieldId": 402,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "40208": {
+      "id": 40208,
+      "fieldId": 402,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "40209": {
+      "id": 40209,
+      "fieldId": 402,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "40210": {
+      "id": 40210,
+      "fieldId": 402,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "40211": {
+      "id": 40211,
+      "fieldId": 402,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "40212": {
+      "id": 40212,
+      "fieldId": 402,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "40213": {
+      "id": 40213,
+      "fieldId": 402,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "40214": {
+      "id": 40214,
+      "fieldId": 402,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "40215": {
+      "id": 40215,
+      "fieldId": 402,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "40216": {
+      "id": 40216,
+      "fieldId": 402,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "40217": {
+      "id": 40217,
+      "fieldId": 402,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "40218": {
+      "id": 40218,
+      "fieldId": 402,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "40219": {
+      "id": 40219,
+      "fieldId": 402,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "40220": {
+      "id": 40220,
+      "fieldId": 402,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "40221": {
+      "id": 40221,
+      "fieldId": 402,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "40222": {
+      "id": 40222,
+      "fieldId": 402,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "40223": {
+      "id": 40223,
+      "fieldId": 402,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 315000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "40224": {
+      "id": 40224,
+      "fieldId": 402,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 420000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "40301": {
+      "id": 40301,
+      "fieldId": 403,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "40302": {
+      "id": 40302,
+      "fieldId": 403,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "40303": {
+      "id": 40303,
+      "fieldId": 403,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "40304": {
+      "id": 40304,
+      "fieldId": 403,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "40305": {
+      "id": 40305,
+      "fieldId": 403,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2250,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "40306": {
+      "id": 40306,
+      "fieldId": 403,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "40307": {
+      "id": 40307,
+      "fieldId": 403,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "40308": {
+      "id": 40308,
+      "fieldId": 403,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "40309": {
+      "id": 40309,
+      "fieldId": 403,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "40310": {
+      "id": 40310,
+      "fieldId": 403,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "40311": {
+      "id": 40311,
+      "fieldId": 403,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 15000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "40312": {
+      "id": 40312,
+      "fieldId": 403,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "40313": {
+      "id": 40313,
+      "fieldId": 403,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 25000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "40314": {
+      "id": 40314,
+      "fieldId": 403,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 37500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "40315": {
+      "id": 40315,
+      "fieldId": 403,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 50000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "40316": {
+      "id": 40316,
+      "fieldId": 403,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 60000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "40317": {
+      "id": 40317,
+      "fieldId": 403,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 90000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "40318": {
+      "id": 40318,
+      "fieldId": 403,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "40319": {
+      "id": 40319,
+      "fieldId": 403,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 110000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "40320": {
+      "id": 40320,
+      "fieldId": 403,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 165000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "40321": {
+      "id": 40321,
+      "fieldId": 403,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 220000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "40322": {
+      "id": 40322,
+      "fieldId": 403,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 230000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "40323": {
+      "id": 40323,
+      "fieldId": 403,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 345000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "40324": {
+      "id": 40324,
+      "fieldId": 403,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 460000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "50101": {
+      "id": 50101,
+      "fieldId": 501,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "50102": {
+      "id": 50102,
+      "fieldId": 501,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "50103": {
+      "id": 50103,
+      "fieldId": 501,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "50104": {
+      "id": 50104,
+      "fieldId": 501,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "50105": {
+      "id": 50105,
+      "fieldId": 501,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "50106": {
+      "id": 50106,
+      "fieldId": 501,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "50107": {
+      "id": 50107,
+      "fieldId": 501,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "50108": {
+      "id": 50108,
+      "fieldId": 501,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "50109": {
+      "id": 50109,
+      "fieldId": 501,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "50110": {
+      "id": 50110,
+      "fieldId": 501,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "50111": {
+      "id": 50111,
+      "fieldId": 501,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "50112": {
+      "id": 50112,
+      "fieldId": 501,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "50113": {
+      "id": 50113,
+      "fieldId": 501,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 125
+    },
+    "50114": {
+      "id": 50114,
+      "fieldId": 501,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 130
+    },
+    "50115": {
+      "id": 50115,
+      "fieldId": 501,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 135
+    },
+    "50116": {
+      "id": 50116,
+      "fieldId": 501,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 140
+    },
+    "50117": {
+      "id": 50117,
+      "fieldId": 501,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 145
+    },
+    "50118": {
+      "id": 50118,
+      "fieldId": 501,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 150
+    },
+    "50119": {
+      "id": 50119,
+      "fieldId": 501,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 155
+    },
+    "50120": {
+      "id": 50120,
+      "fieldId": 501,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 160
+    },
+    "50121": {
+      "id": 50121,
+      "fieldId": 501,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 165
+    },
+    "50122": {
+      "id": 50122,
+      "fieldId": 501,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 170
+    },
+    "50201": {
+      "id": 50201,
+      "fieldId": 502,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "50202": {
+      "id": 50202,
+      "fieldId": 502,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "50203": {
+      "id": 50203,
+      "fieldId": 502,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "50204": {
+      "id": 50204,
+      "fieldId": 502,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "50205": {
+      "id": 50205,
+      "fieldId": 502,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "50206": {
+      "id": 50206,
+      "fieldId": 502,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "50207": {
+      "id": 50207,
+      "fieldId": 502,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "50208": {
+      "id": 50208,
+      "fieldId": 502,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "50209": {
+      "id": 50209,
+      "fieldId": 502,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "50210": {
+      "id": 50210,
+      "fieldId": 502,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "50211": {
+      "id": 50211,
+      "fieldId": 502,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "50212": {
+      "id": 50212,
+      "fieldId": 502,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "50213": {
+      "id": 50213,
+      "fieldId": 502,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "50214": {
+      "id": 50214,
+      "fieldId": 502,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "50215": {
+      "id": 50215,
+      "fieldId": 502,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "50216": {
+      "id": 50216,
+      "fieldId": 502,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "50217": {
+      "id": 50217,
+      "fieldId": 502,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "50218": {
+      "id": 50218,
+      "fieldId": 502,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "50219": {
+      "id": 50219,
+      "fieldId": 502,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "50220": {
+      "id": 50220,
+      "fieldId": 502,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "50221": {
+      "id": 50221,
+      "fieldId": 502,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "50222": {
+      "id": 50222,
+      "fieldId": 502,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "50223": {
+      "id": 50223,
+      "fieldId": 502,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 315000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "50224": {
+      "id": 50224,
+      "fieldId": 502,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 420000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "50301": {
+      "id": 50301,
+      "fieldId": 503,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "50302": {
+      "id": 50302,
+      "fieldId": 503,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "50303": {
+      "id": 50303,
+      "fieldId": 503,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "50304": {
+      "id": 50304,
+      "fieldId": 503,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "50305": {
+      "id": 50305,
+      "fieldId": 503,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2250,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "50306": {
+      "id": 50306,
+      "fieldId": 503,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "50307": {
+      "id": 50307,
+      "fieldId": 503,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "50308": {
+      "id": 50308,
+      "fieldId": 503,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "50309": {
+      "id": 50309,
+      "fieldId": 503,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "50310": {
+      "id": 50310,
+      "fieldId": 503,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "50311": {
+      "id": 50311,
+      "fieldId": 503,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 15000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "50312": {
+      "id": 50312,
+      "fieldId": 503,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "50313": {
+      "id": 50313,
+      "fieldId": 503,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 25000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "50314": {
+      "id": 50314,
+      "fieldId": 503,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 37500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "50315": {
+      "id": 50315,
+      "fieldId": 503,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 50000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "50316": {
+      "id": 50316,
+      "fieldId": 503,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 60000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "50317": {
+      "id": 50317,
+      "fieldId": 503,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 90000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "50318": {
+      "id": 50318,
+      "fieldId": 503,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "50319": {
+      "id": 50319,
+      "fieldId": 503,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 110000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "50320": {
+      "id": 50320,
+      "fieldId": 503,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 165000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "50321": {
+      "id": 50321,
+      "fieldId": 503,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 220000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "50322": {
+      "id": 50322,
+      "fieldId": 503,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 230000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "50323": {
+      "id": 50323,
+      "fieldId": 503,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 345000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "50324": {
+      "id": 50324,
+      "fieldId": 503,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 460000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "60101": {
+      "id": 60101,
+      "fieldId": 601,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "60102": {
+      "id": 60102,
+      "fieldId": 601,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "60103": {
+      "id": 60103,
+      "fieldId": 601,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "60104": {
+      "id": 60104,
+      "fieldId": 601,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "60105": {
+      "id": 60105,
+      "fieldId": 601,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "60106": {
+      "id": 60106,
+      "fieldId": 601,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "60107": {
+      "id": 60107,
+      "fieldId": 601,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "60108": {
+      "id": 60108,
+      "fieldId": 601,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "60109": {
+      "id": 60109,
+      "fieldId": 601,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "60110": {
+      "id": 60110,
+      "fieldId": 601,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "60111": {
+      "id": 60111,
+      "fieldId": 601,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "60112": {
+      "id": 60112,
+      "fieldId": 601,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "60113": {
+      "id": 60113,
+      "fieldId": 601,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 125
+    },
+    "60114": {
+      "id": 60114,
+      "fieldId": 601,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 130
+    },
+    "60115": {
+      "id": 60115,
+      "fieldId": 601,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 135
+    },
+    "60116": {
+      "id": 60116,
+      "fieldId": 601,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 140
+    },
+    "60117": {
+      "id": 60117,
+      "fieldId": 601,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 145
+    },
+    "60118": {
+      "id": 60118,
+      "fieldId": 601,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 150
+    },
+    "60119": {
+      "id": 60119,
+      "fieldId": 601,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 155
+    },
+    "60120": {
+      "id": 60120,
+      "fieldId": 601,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 160
+    },
+    "60121": {
+      "id": 60121,
+      "fieldId": 601,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 165
+    },
+    "60122": {
+      "id": 60122,
+      "fieldId": 601,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 106,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 170
+    },
+    "60201": {
+      "id": 60201,
+      "fieldId": 602,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "60202": {
+      "id": 60202,
+      "fieldId": 602,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "60203": {
+      "id": 60203,
+      "fieldId": 602,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "60204": {
+      "id": 60204,
+      "fieldId": 602,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1100,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "60205": {
+      "id": 60205,
+      "fieldId": 602,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1650,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "60206": {
+      "id": 60206,
+      "fieldId": 602,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2200,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "60207": {
+      "id": 60207,
+      "fieldId": 602,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "60208": {
+      "id": 60208,
+      "fieldId": 602,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 5250,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "60209": {
+      "id": 60209,
+      "fieldId": 602,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 7000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "60210": {
+      "id": 60210,
+      "fieldId": 602,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "60211": {
+      "id": 60211,
+      "fieldId": 602,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 12000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "60212": {
+      "id": 60212,
+      "fieldId": 602,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 16000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "60213": {
+      "id": 60213,
+      "fieldId": 602,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "60214": {
+      "id": 60214,
+      "fieldId": 602,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 30000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "60215": {
+      "id": 60215,
+      "fieldId": 602,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 40000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "60216": {
+      "id": 60216,
+      "fieldId": 602,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 43000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "60217": {
+      "id": 60217,
+      "fieldId": 602,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 64500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "60218": {
+      "id": 60218,
+      "fieldId": 602,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 86000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "60219": {
+      "id": 60219,
+      "fieldId": 602,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 95000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "60220": {
+      "id": 60220,
+      "fieldId": 602,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 142500,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "60221": {
+      "id": 60221,
+      "fieldId": 602,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 190000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "60222": {
+      "id": 60222,
+      "fieldId": 602,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 210000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "60223": {
+      "id": 60223,
+      "fieldId": 602,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 315000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "60224": {
+      "id": 60224,
+      "fieldId": 602,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 420000,
+      "rewardId": 3,
+      "shopId": 107,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    },
+    "60301": {
+      "id": 60301,
+      "fieldId": 603,
+      "roundIndex": 1,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 150,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 1,
+      "battlePassExpNum": 10
+    },
+    "60302": {
+      "id": 60302,
+      "fieldId": 603,
+      "roundIndex": 2,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 225,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 2,
+      "battlePassExpNum": 20
+    },
+    "60303": {
+      "id": 60303,
+      "fieldId": 603,
+      "roundIndex": 3,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 300,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 3,
+      "battlePassExpNum": 30
+    },
+    "60304": {
+      "id": 60304,
+      "fieldId": 603,
+      "roundIndex": 4,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 1500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 4,
+      "battlePassExpNum": 40
+    },
+    "60305": {
+      "id": 60305,
+      "fieldId": 603,
+      "roundIndex": 5,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 2250,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 6,
+      "battlePassExpNum": 50
+    },
+    "60306": {
+      "id": 60306,
+      "fieldId": 603,
+      "roundIndex": 6,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 3000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 7,
+      "battlePassExpNum": 60
+    },
+    "60307": {
+      "id": 60307,
+      "fieldId": 603,
+      "roundIndex": 7,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 4000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 8,
+      "battlePassExpNum": 70
+    },
+    "60308": {
+      "id": 60308,
+      "fieldId": 603,
+      "roundIndex": 8,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 6000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 9,
+      "battlePassExpNum": 80
+    },
+    "60309": {
+      "id": 60309,
+      "fieldId": 603,
+      "roundIndex": 9,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 8000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 10,
+      "battlePassExpNum": 90
+    },
+    "60310": {
+      "id": 60310,
+      "fieldId": 603,
+      "roundIndex": 10,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 10000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 12,
+      "battlePassExpNum": 100
+    },
+    "60311": {
+      "id": 60311,
+      "fieldId": 603,
+      "roundIndex": 11,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 15000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 14,
+      "battlePassExpNum": 110
+    },
+    "60312": {
+      "id": 60312,
+      "fieldId": 603,
+      "roundIndex": 12,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 20000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 16,
+      "battlePassExpNum": 120
+    },
+    "60313": {
+      "id": 60313,
+      "fieldId": 603,
+      "roundIndex": 13,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 25000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 18,
+      "battlePassExpNum": 130
+    },
+    "60314": {
+      "id": 60314,
+      "fieldId": 603,
+      "roundIndex": 14,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 37500,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 20,
+      "battlePassExpNum": 140
+    },
+    "60315": {
+      "id": 60315,
+      "fieldId": 603,
+      "roundIndex": 15,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 50000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 21,
+      "battlePassExpNum": 145
+    },
+    "60316": {
+      "id": 60316,
+      "fieldId": 603,
+      "roundIndex": 16,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 60000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 22,
+      "battlePassExpNum": 150
+    },
+    "60317": {
+      "id": 60317,
+      "fieldId": 603,
+      "roundIndex": 17,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 90000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 23,
+      "battlePassExpNum": 155
+    },
+    "60318": {
+      "id": 60318,
+      "fieldId": 603,
+      "roundIndex": 18,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 120000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 24,
+      "battlePassExpNum": 160
+    },
+    "60319": {
+      "id": 60319,
+      "fieldId": 603,
+      "roundIndex": 19,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 110000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 26,
+      "battlePassExpNum": 165
+    },
+    "60320": {
+      "id": 60320,
+      "fieldId": 603,
+      "roundIndex": 20,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 165000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 28,
+      "battlePassExpNum": 170
+    },
+    "60321": {
+      "id": 60321,
+      "fieldId": 603,
+      "roundIndex": 21,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 220000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 30,
+      "battlePassExpNum": 175
+    },
+    "60322": {
+      "id": 60322,
+      "fieldId": 603,
+      "roundIndex": 22,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 230000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 32,
+      "battlePassExpNum": 180
+    },
+    "60323": {
+      "id": 60323,
+      "fieldId": 603,
+      "roundIndex": 23,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 345000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 34,
+      "battlePassExpNum": 185
+    },
+    "60324": {
+      "id": 60324,
+      "fieldId": 603,
+      "roundIndex": 24,
+      "npcResources": [
+        11114701
+      ],
+      "goalPoint": 460000,
+      "rewardId": 3,
+      "shopId": 108,
+      "repeatedDropNum": 36,
+      "battlePassExpNum": 190
+    }
+  }
+}

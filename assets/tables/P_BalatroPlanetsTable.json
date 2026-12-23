@@ -1,0 +1,121 @@
+{
+  "P_BalatroPlanetsTable": {
+    "1": {
+      "id": 1,
+      "type": 1,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        11
+      ],
+      "cardName": 1693000011,
+      "descId": 1693000012,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Mercury.T_PlanetCards_Mercury"
+    },
+    "2": {
+      "id": 2,
+      "type": 2,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        9
+      ],
+      "cardName": 1693000021,
+      "descId": 1693000022,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Venus.T_PlanetCards_Venus"
+    },
+    "3": {
+      "id": 3,
+      "type": 3,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        6
+      ],
+      "cardName": 1693000031,
+      "descId": 1693000032,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Earth.T_PlanetCards_Earth"
+    },
+    "4": {
+      "id": 4,
+      "type": 4,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        5
+      ],
+      "cardName": 1693000041,
+      "descId": 1693000042,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Mars.T_PlanetCards_Mars"
+    },
+    "5": {
+      "id": 5,
+      "type": 5,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        7
+      ],
+      "cardName": 1693000051,
+      "descId": 1693000052,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Jupiter.T_PlanetCards_Jupiter"
+    },
+    "6": {
+      "id": 6,
+      "type": 6,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        8
+      ],
+      "cardName": 1693000061,
+      "descId": 1693000062,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Saturn.T_PlanetCards_Saturn"
+    },
+    "7": {
+      "id": 7,
+      "type": 7,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        10
+      ],
+      "cardName": 1693000071,
+      "descId": 1693000072,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Uranus.T_PlanetCards_Uranus"
+    },
+    "8": {
+      "id": 8,
+      "type": 8,
+      "quality": 4,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        4
+      ],
+      "cardName": 1693000081,
+      "descId": 1693000082,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Neptune.T_PlanetCards_Neptune"
+    },
+    "9": {
+      "id": 9,
+      "type": 9,
+      "quality": 3,
+      "buyPrice": 3,
+      "sellPrice": 1,
+      "targetHandType": [
+        12
+      ],
+      "cardName": 1693000091,
+      "descId": 1693000092,
+      "descImgPath": "/Game/UI/Common/Atlas/Icon/Balatro/PlanetCards/T_PlanetCards_Pluto.T_PlanetCards_Pluto"
+    }
+  }
+}

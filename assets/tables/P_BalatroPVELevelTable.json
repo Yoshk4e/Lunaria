@@ -1,0 +1,432 @@
+{
+  "P_BalatroPVELevelTable": {
+    "101": {
+      "id": 101,
+      "characterId": 1,
+      "fieldId": 101,
+      "bestPoint": 100,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=3"
+      ],
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 0,
+      "name": 1690000003
+    },
+    "102": {
+      "id": 102,
+      "characterId": 1,
+      "fieldId": 102,
+      "bestPoint": 100,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "14300002=3"
+      ],
+      "unlockId": 101,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 0,
+      "name": 1690000004
+    },
+    "103": {
+      "id": 103,
+      "characterId": 1,
+      "fieldId": 103,
+      "bestPoint": 100,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=3"
+      ],
+      "unlockId": 102,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 0,
+      "name": 1690000005
+    },
+    "104": {
+      "id": 104,
+      "characterId": 1,
+      "fieldId": 104,
+      "bestPoint": 160,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=30000"
+      ],
+      "unlockId": 103,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000006,
+      "desc": 1690000040
+    },
+    "105": {
+      "id": 105,
+      "characterId": 1,
+      "fieldId": 105,
+      "bestPoint": 160,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=5"
+      ],
+      "unlockId": 104,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000007,
+      "desc": 1690000041
+    },
+    "106": {
+      "id": 106,
+      "characterId": 1,
+      "fieldId": 106,
+      "bestPoint": 170,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "14300002=5"
+      ],
+      "unlockId": 105,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000084,
+      "desc": 1690000087
+    },
+    "107": {
+      "id": 107,
+      "characterId": 1,
+      "fieldId": 107,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=5"
+      ],
+      "unlockId": 106,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000085,
+      "desc": 1690000088
+    },
+    "108": {
+      "id": 108,
+      "characterId": 1,
+      "fieldId": 108,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=50000"
+      ],
+      "unlockId": 107,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000086,
+      "desc": 1690000089
+    },
+    "201": {
+      "id": 201,
+      "characterId": 2,
+      "fieldId": 201,
+      "bestPoint": 170,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=3"
+      ],
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000084,
+      "desc": 1690000087
+    },
+    "202": {
+      "id": 202,
+      "characterId": 2,
+      "fieldId": 202,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=3"
+      ],
+      "unlockId": 201,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000085,
+      "desc": 1690000088
+    },
+    "203": {
+      "id": 203,
+      "characterId": 2,
+      "fieldId": 203,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=30000"
+      ],
+      "unlockId": 202,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000086,
+      "desc": 1690000089
+    },
+    "301": {
+      "id": 301,
+      "characterId": 3,
+      "fieldId": 301,
+      "bestPoint": 170,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=3"
+      ],
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000084,
+      "desc": 1690000087
+    },
+    "302": {
+      "id": 302,
+      "characterId": 3,
+      "fieldId": 302,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=3"
+      ],
+      "unlockId": 301,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000085,
+      "desc": 1690000088
+    },
+    "303": {
+      "id": 303,
+      "characterId": 3,
+      "fieldId": 303,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=30000"
+      ],
+      "unlockId": 302,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000086,
+      "desc": 1690000089
+    },
+    "401": {
+      "id": 401,
+      "characterId": 4,
+      "fieldId": 401,
+      "bestPoint": 170,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=3"
+      ],
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000084,
+      "desc": 1690000087
+    },
+    "402": {
+      "id": 402,
+      "characterId": 4,
+      "fieldId": 402,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=3"
+      ],
+      "unlockId": 401,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000085,
+      "desc": 1690000088
+    },
+    "403": {
+      "id": 403,
+      "characterId": 4,
+      "fieldId": 403,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=30000"
+      ],
+      "unlockId": 402,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000086,
+      "desc": 1690000089
+    },
+    "501": {
+      "id": 501,
+      "characterId": 5,
+      "fieldId": 501,
+      "bestPoint": 170,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=3"
+      ],
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000084,
+      "desc": 1690000087
+    },
+    "502": {
+      "id": 502,
+      "characterId": 5,
+      "fieldId": 502,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=3"
+      ],
+      "unlockId": 501,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000085,
+      "desc": 1690000088
+    },
+    "503": {
+      "id": 503,
+      "characterId": 5,
+      "fieldId": 503,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=30000"
+      ],
+      "unlockId": 502,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000086,
+      "desc": 1690000089
+    },
+    "601": {
+      "id": 601,
+      "characterId": 6,
+      "fieldId": 601,
+      "bestPoint": 170,
+      "effectId": [
+        0
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "11201003=3"
+      ],
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 13,
+      "name": 1690000084,
+      "desc": 1690000087
+    },
+    "602": {
+      "id": 602,
+      "characterId": 6,
+      "fieldId": 602,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "12240001=3"
+      ],
+      "unlockId": 601,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000085,
+      "desc": 1690000088
+    },
+    "603": {
+      "id": 603,
+      "characterId": 6,
+      "fieldId": 603,
+      "bestPoint": 190,
+      "effectId": [
+        4
+      ],
+      "tacticalEquipNum": 0,
+      "reward": [
+        "770002=30",
+        "1=30000"
+      ],
+      "unlockId": 602,
+      "intelCenterLevel": 1,
+      "hellStartRoundIndex": 15,
+      "name": 1690000086,
+      "desc": 1690000089
+    }
+  }
+}

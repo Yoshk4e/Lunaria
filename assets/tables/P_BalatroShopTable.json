@@ -1,0 +1,60 @@
+{
+  "P_BalatroShopTable": {
+    "1": {
+      "id": 1,
+      "shopId": 100,
+      "slot1DropId": 10001,
+      "slot2DropId": 10001,
+      "slot3DropId": 102,
+      "slot4DropId": 103
+    },
+    "2": {
+      "id": 2,
+      "shopId": 106,
+      "slot1DropId": 10601,
+      "slot2DropId": 10601,
+      "slot3DropId": 102,
+      "slot4DropId": 103
+    },
+    "3": {
+      "id": 3,
+      "shopId": 107,
+      "slot1DropId": 10701,
+      "slot2DropId": 10701,
+      "slot3DropId": 102,
+      "slot4DropId": 103
+    },
+    "4": {
+      "id": 4,
+      "shopId": 108,
+      "slot1DropId": 10801,
+      "slot2DropId": 10801,
+      "slot3DropId": 102,
+      "slot4DropId": 103
+    },
+    "5": {
+      "id": 5,
+      "shopId": 300,
+      "slot1DropId": 301,
+      "slot2DropId": 10001,
+      "slot3DropId": 102,
+      "slot4DropId": 103
+    },
+    "6": {
+      "id": 6,
+      "shopId": 400,
+      "slot1DropId": 10001,
+      "slot2DropId": 10001,
+      "slot3DropId": 402,
+      "slot4DropId": 103
+    },
+    "7": {
+      "id": 7,
+      "shopId": 500,
+      "slot1DropId": 501,
+      "slot2DropId": 502,
+      "slot3DropId": 102,
+      "slot4DropId": 103
+    }
+  }
+}

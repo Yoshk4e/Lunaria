@@ -1,0 +1,70 @@
+{
+  "P_BalatroPlayerTable": {
+    "1": {
+      "id": 1,
+      "effect": 1,
+      "effectParam": [
+        "10"
+      ],
+      "isOpen": true,
+      "puzzleId": 11114701,
+      "cylinderCameraId": 11114701
+    },
+    "2": {
+      "id": 2,
+      "levelDiff": 105,
+      "effect": 2,
+      "effectParam": [
+        "1",
+        "1"
+      ],
+      "isOpen": true,
+      "puzzleId": 11114702,
+      "cylinderCameraId": 11114701
+    },
+    "3": {
+      "id": 3,
+      "intelCenterLevel": 4,
+      "levelDiff": 105,
+      "effect": 3,
+      "isOpen": true,
+      "puzzleId": 11114703,
+      "cylinderCameraId": 11114701
+    },
+    "4": {
+      "id": 4,
+      "intelCenterLevel": 5,
+      "levelDiff": 105,
+      "effect": 4,
+      "effectParam": [
+        "1",
+        "1"
+      ],
+      "isOpen": true,
+      "puzzleId": 11114704,
+      "cylinderCameraId": 11114701
+    },
+    "5": {
+      "id": 5,
+      "intelCenterLevel": 6,
+      "levelDiff": 105,
+      "effect": 5,
+      "effectParam": [
+        "2",
+        "1"
+      ],
+      "isOpen": true,
+      "puzzleId": 11114705,
+      "cylinderCameraId": 11114701
+    },
+    "6": {
+      "id": 6,
+      "intelCenterLevel": 8,
+      "levelDiff": 105,
+      "effect": 6,
+      "isOpen": true,
+      "puzzleId": 11114706,
+      "cylinderCameraId": 11114701
+    }
+  }
+}
