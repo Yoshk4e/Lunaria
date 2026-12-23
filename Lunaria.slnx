@@ -35,6 +35,7 @@
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="Tests/Lunaria.Sdk.Tests/Lunaria.Sdk.Tests.csproj" />
+    <Project Path="Tests/Lunaria.Quest.Tests/Lunaria.Quest.Tests.csproj" />
     <Project Path="Tests/Lunaria.Proto.Analyzers.Tests/Lunaria.Proto.Analyzers.Tests.csproj" />
     <Project Path="Tests/Lunaria.Tests/Lunaria.Tests.csproj" />
   </Folder>

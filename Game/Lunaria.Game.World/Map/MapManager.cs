@@ -58,6 +58,11 @@ public sealed partial class MapManager : TrackedObject
     [Tracked]
     public partial MapReturnPoint? ReturnPoint { get; private set; }
 
+    private TaskSpawnPoint? __trackedPreparedSpawn;
+    [Tracked] public partial TaskSpawnPoint? PreparedSpawn { get; private set; }
+    private TaskSpawnPoint? __trackedArrivedSpawn;
+    [Tracked] public partial TaskSpawnPoint? ArrivedSpawn { get; private set; }
+
     public void Load(
         ulong mapId,
         ulong savepoint,
@@ -65,7 +70,9 @@ public sealed partial class MapManager : TrackedObject
         IEnumerable<ulong> unlockedTeleports,
         (int X, int Y, int Z) position,
         IEnumerable<(ulong MapId, ulong TagId, uint TagType)>? trackedTargets = null,
-        MapReturnPoint? returnPoint = null
+        MapReturnPoint? returnPoint = null,
+        TaskSpawnPoint? preparedSpawn = null,
+        TaskSpawnPoint? arrivedSpawn = null
     )
     {
         SpawnMap = _assets.Maps.MapExists(mapId) ? mapId : _assets.Starter.FallbackMap;
@@ -101,6 +108,8 @@ public sealed partial class MapManager : TrackedObject
             }
 
         TeleportId = 0;
+        PreparedSpawn = preparedSpawn is not null && _assets.Maps.MapExists(preparedSpawn.MapId) ? preparedSpawn : null;
+        ArrivedSpawn = arrivedSpawn is not null && arrivedSpawn.MapId == SpawnMap ? arrivedSpawn : null;
         Phase = MapPhase.Idle;
         AcceptLoadedState();
     }

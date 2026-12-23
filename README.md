@@ -98,7 +98,7 @@ Checked entries have server implementations. Unchecked entries list remaining wo
 * [ ] Character override activation and effects
 * [x] Task tracking
 * [x] Task acceptance and conditions
-* [ ] Task local variables and remaining case stage types
+* [x] Task activation, reset, local variables and case clue-stage advancement
 * [x] Battle entry, settlement and attributes
 * [x] Battle data APIs, report ingestion, blackboards and attribute details
 * [ ] Encoded battle rows, combat-rule verification and remaining battle progress events

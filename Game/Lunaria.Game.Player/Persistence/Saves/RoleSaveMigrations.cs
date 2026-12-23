@@ -5,7 +5,8 @@ namespace Lunaria.Game.Player.Persistence.Saves;
 /// <summary>Payload migrations are independent of database schema migrations.</summary>
 internal static class RoleSaveMigrations
 {
-    public const int CurrentVersion = 32;
+    public const int CurrentVersion = 33;
+    private const int PreviousVersion = 32;
 
     public static void CheckVersion(string json)
     {
@@ -19,7 +20,7 @@ internal static class RoleSaveMigrations
             && (value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out version)))
             throw new JsonException("Invalid role save version.");
 
-        if (version != CurrentVersion)
+        if (version != CurrentVersion && version != PreviousVersion)
             throw new InvalidDataException($"Unsupported role save version {version}; this server requires {CurrentVersion}.");
     }
 
@@ -28,7 +29,9 @@ internal static class RoleSaveMigrations
         // Inspect the version before deserializing fields whose shape may change in a future format.
         CheckVersion(json);
 
-        return JsonSerializer.Deserialize<RoleSaveDocument>(json, SaveJson.Options)
-               ?? throw new JsonException("Empty role save.");
+        var document = JsonSerializer.Deserialize<RoleSaveDocument>(json, SaveJson.Options)
+            ?? throw new JsonException("Empty role save.");
+        // Absent activation in version 32 adopts the native initial state when tasks load.
+        return document with { SchemaVersion = CurrentVersion };
     }
 }

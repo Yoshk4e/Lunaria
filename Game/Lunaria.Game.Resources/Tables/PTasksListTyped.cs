@@ -14,6 +14,10 @@ public abstract record PTasksListTyped : TableRow
     public List<uint> NextTasks { get; init; } = [];
 
     public uint RewardId { get; init; }
+
+    public uint ActiveState { get; init; }
+    public uint Resettable { get; init; }
+    public uint TaskGroup { get; init; }
 }
 
 [GameTable("P_TasksList_QuestMain.json", Root = "P_TasksList_QuestMain")]

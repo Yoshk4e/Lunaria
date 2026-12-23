@@ -12,13 +12,16 @@ public sealed partial class Player
         var notifications = new List<IMessage>();
         if (progress.Recorded)
         {
+            if (progress.TaskFailed) Map.ClearQuestSpawn(progress.TaskType, progress.TaskId);
+            if ((progress.TaskFailed || progress.TaskCompleted) && Settings.ReleaseQuest(progress.TaskType, progress.TaskId))
+                notifications.Add(Settings.Query());
             Gameplay.Publish(new TaskProgressed(progress));
             foreach (var action in progress.SettledActions)
                 notifications.Add(new SCTaskActionUpdate {
                     TaskType = progress.TaskType, ActionId = action.ActionId,
                     Progress = action.Progress, MaxProgress = action.MaxProgress
                 });
-            if (progress.UpdatedData is {} updated)
+            if (progress.UpdatedData is { } updated)
                 notifications.Add(new SCTaskProgressUpdateNtf {
                     UpdatedData = updated,
                     UpdateType = progress.TaskFailed ? EnmTaskActionUpdateType.EtaskActionUpdateTypeFail

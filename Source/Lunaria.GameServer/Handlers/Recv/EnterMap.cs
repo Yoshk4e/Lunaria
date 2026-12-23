@@ -38,6 +38,7 @@ public sealed class HandleEnterMap(ILogger<HandleEnterMap> logger)
         var notification = new SCMapReadyNtf {
             MapId = entry.MapId,
             LastLogoutLocation = ctx.Player.Map.SpawnPosition(),
+            Rotation = ctx.Player.Map.SpawnRotation(),
             CurrentSavepoint = ctx.Player.Map.Savepoint,
             BornPosType = ctx.Player.Map.BornPosType,
             UnlockedSavepoints = { ctx.Player.Map.UnlockedSavepoints },

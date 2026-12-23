@@ -50,13 +50,27 @@ public sealed partial class CaseManager(GameData assets) : TrackedObject
     }
 
     public SCCaseData ToCaseData() => new() {
-        ProcessingCase = { _states.Values.Select(state => state.ToProto()) }, FinishedCase = { Finished.Select(id => (ulong)id) }
+        ProcessingCase = { _states.Values.Where(state => !state.Hidden).Select(state => state.ToProto()) },
+        FinishedCase = { Finished.Select(id => (ulong)id) }
     };
+
+    public int HideCase(uint id)
+    {
+        if (!assets.Cases.CaseExists(id)) return (int)EnmTextCode.EnmTextCaseNotExist;
+        if (_states.TryGetValue(id, out var state) && !state.Hidden)
+        {
+            _states[id] = state with { Hidden = true };
+            _notifications.Enqueue(new SCCaseHideNtf { CaseId = id });
+        }
+        return 0;
+    }
 
     public bool OpenCase(uint id, DateTimeOffset now)
     {
-        if (!assets.Cases.CaseExists(id) || _states.ContainsKey(id)) return false;
-        var state = new CaseState { CaseId = id, Evidence = assets.Cases.Evidence(id).Select(row => row.Id).ToImmutableSortedSet() };
+        if (!assets.Cases.CaseExists(id)) return false;
+        if (_states.TryGetValue(id, out var previous) && !previous.Hidden) return false;
+        var state = previous is not null ? previous with { Hidden = false }
+            : new CaseState { CaseId = id, Evidence = assets.Cases.Evidence(id).Select(row => row.Id).ToImmutableSortedSet() };
         _states[id] = state;
         _notifications.Enqueue(new SCCaseReceiveNtf { CaseId = id, ClueStatus = { state.Clues.Values.Select(clue => clue.ToProto()) }, EvidenceIds = { state.Evidence } });
         AdvanceAutomatic(id, now);

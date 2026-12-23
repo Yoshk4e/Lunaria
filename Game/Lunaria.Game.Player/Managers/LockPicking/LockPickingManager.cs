@@ -13,6 +13,7 @@ public sealed record LockPickingSave
     public uint MaxDurability { get; init; }
     public long RecoverTick { get; init; }
     public uint Successes { get; init; }
+    public IReadOnlyList<uint> CompletedLocks { get; init; } = [];
 }
 
 public sealed partial class LockPickingManager(LockPickingAssets assets) : TrackedObject
@@ -94,7 +95,11 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
         return checked((uint)assets.Levels.Where(row => row.Id > before && row.Id <= after).Sum(row => (long)row.TalentPointReward));
     }
 
-    public void Successful() => _state = _state with { Successes = (uint)Math.Min(uint.MaxValue, (ulong)_state.Successes + 1) };
+    public void Successful(uint instance = 0) => _state = _state with {
+        Successes = (uint)Math.Min(uint.MaxValue, (ulong)_state.Successes + 1),
+        CompletedLocks = instance == 0 || _state.CompletedLocks.Contains(instance) ? _state.CompletedLocks
+            : _state.CompletedLocks.Append(instance).Order().ToArray()
+    };
 
     public LockPickingInfo Info()
     {
@@ -115,6 +120,9 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
 
     public void Load(LockPickingSave state)
     {
+        if (state.CompletedLocks.Distinct().Count() != state.CompletedLocks.Count
+            || state.CompletedLocks.Any(id => assets.Instance(id) is null))
+            throw new InvalidDataException("Invalid saved completed locks");
         if (state.Experience > assets.Levels[^1].ExpRequired || state.RecoverTick < 0
                                                              || state.Initialized && (state.MaxDurability < assets.InitialPin.MaxDurability ||
                                                                                       state.Pins > assets.InitialPin.MaxCount

@@ -15,7 +15,8 @@ public sealed partial class CaseManager
         {
             var state = _states[id];
             var next = assets.Cases.Candidates(id, state.FinishedPhase).FirstOrDefault(stage =>
-                assets.Cases.Stage(stage)!.StageAdvanceType == CaseStageAdvanceType.Auto && StageReady(state, stage)
+                assets.Cases.Stage(stage)!.StageAdvanceType is CaseStageAdvanceType.Auto or CaseStageAdvanceType.AutoClue
+                    && StageReady(state, stage)
                 || assets.Cases.Stage(stage)!.StageAdvanceType == CaseStageAdvanceType.Task && state.CompletedStages.Contains(stage));
             if (next == 0) break;
             FinishStage(id, next, now);

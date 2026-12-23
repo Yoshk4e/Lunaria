@@ -102,9 +102,16 @@ public sealed partial class Player : TrackedObject
     {
         var target = (ServerTarget)action.ServerTargetType;
         var command = TaskManager.IsCommand(action.ServerTargetType);
-        if (command && Tasks.HasAppliedEffect(action.TaskType, action.Id)) return 1;
+        if (TaskManager.IsPersistentCommand(action.ServerTargetType) && Tasks.HasAppliedEffect(action.TaskType, action.Id)) return 1;
         if (target == ServerTarget.ReplyLetter) return EvaluateLetterTarget(action);
-        if (target == ServerTarget.GrantAffinityGiftQuota) return GrantTaskAffinityQuota(action, effects);
+        if (command)
+        {
+            var applied = EvaluateTaskCommand(action, effects);
+            if (applied is > 0 && TaskManager.IsPersistentCommand(action.ServerTargetType))
+                Tasks.MarkEffectApplied(action.TaskType, action.Id);
+            return applied;
+        }
+        if (TryEvaluateQuestCondition(action, out var condition)) return condition;
 
         var hasId = TargetParameter.TryId(action.ServerParam1, out var id);
         var hasCount = TargetParameter.TryCount(action.ServerParam2, out var count);
@@ -112,84 +119,16 @@ public sealed partial class Player : TrackedObject
 
         switch (target)
         {
-            case ServerTarget.GiveItems:
-                if (!TargetParameter.TryItems(action.ServerParam1, out var grants)
-                    || grants.Any(g => !Assets.Items.Exists(g.ItemId))) break;
-
-                effects.Delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeTaskActionAdd);
-                result = 1;
-                break;
-            case ServerTarget.TakeItems:
-                if (!TargetParameter.TryItems(action.ServerParam1, out var costs)
-                    || costs.Any(g => !Assets.Items.Exists(g.ItemId))) break;
-
-                var bagCosts = costs.Where(g => Assets.Items.MoneyTypeOf(g.ItemId) is null).ToArray();
-
-                var prices = costs.Where(g => Assets.Items.MoneyTypeOf(g.ItemId) is not null)
-                    .Select(g => (Assets.Items.MoneyTypeOf(g.ItemId)!.Value, (long)g.Count)).ToArray();
-                if (Purchase(bagCosts, prices, () => 0, EnmItemReason.EnmItemChangeTaskActionCost) != 0) break;
-
-                result = 1;
-                break;
             case ServerTarget.ArriveMap:
                 if (hasId && Map.Phase == MapPhase.Loaded && Map.MapId == id) result = 1;
                 break;
             case ServerTarget.TeamLevel:
                 if (hasId && id > 0 && Progress.TeamLevel >= id) result = 1;
                 break;
-            case ServerTarget.OpenCase:
-                if (!hasId || id > uint.MaxValue || !Assets.Cases.CaseExists((uint)id)) break;
-
-                OpenTargetCase((uint)id, effects);
-                result = 1;
-                break;
-            case ServerTarget.GiveClue:
-                if (!hasId || Assets.Cases.Clue(id) is not {} clue) break;
-
-                OpenTargetCase(clue.CaseId, effects);
-                if (!Cases.GiveClue(id, UtcNow)) break;
-
-                FlushCaseChanges(effects.Notifications);
-                result = 1;
-                break;
-            case ServerTarget.GiveEvidence:
-                if (!hasId || Assets.Cases.Evidence(id) is not {} evidence) break;
-
-                OpenTargetCase(evidence.CaseId, effects);
-                if (!Cases.GiveEvidence(id)) break;
-
-                FlushCaseChanges(effects.Notifications);
-                result = 1;
-                break;
-            case ServerTarget.DecryptEvidence:
-                if (!hasId || Cases.DecryptEvidence(id) != 0) break;
-
-                effects.Notifications.Add(new SCCaseEvidenceDecrypted { EvidenceId = id });
-                FlushCaseChanges(effects.Notifications);
-                result = 1;
-                break;
-            case ServerTarget.StartTask:
-                if (!hasId || id == 0 || id > uint.MaxValue) break;
-
-                var taskType = hasCount && count != 0 ? count : TaskAssets.QuestMain;
-                if (!Assets.Tasks.TaskExists(taskType, (uint)id)) break;
-
-                if (Tasks.StartTask(taskType, (uint)id) is {} started)
-                    effects.Notifications.Add(new SCTaskProgressUpdateNtf
-                        { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
-                if (Tasks.IsProcessing(taskType, (uint)id) || Tasks.IsFinished(taskType, (uint)id)) result = 1;
-                break;
             case ServerTarget.CompleteCaseStage:
                 if (!hasId) break;
 
                 if (Cases.IsStageFinished(id)) result = 1;
-                break;
-            case ServerTarget.AdvanceCaseStage:
-                if (!hasId || id > uint.MaxValue || !hasCount || count == 0) break;
-                if (Cases.AdvanceTaskStage((uint)id, count, UtcNow) != 0) break;
-
-                FlushCaseChanges(effects.Notifications);
-                result = 1;
                 break;
             case ServerTarget.CompleteTask:
                 if (hasId && id <= uint.MaxValue
@@ -209,11 +148,10 @@ public sealed partial class Player : TrackedObject
             case ServerTarget.BuyItem when hasId && id is > 0 and <= uint.MaxValue
                                                  && assets.Collections.IsTaskCollectionReward(action.TaskType,
                                                      assets.Tasks.TaskOfStep(action.TaskType, action.OriginStep), action.OriginStep, (uint)id):
+                result = (uint)Math.Min(OwnedItemCount((uint)id), Tasks.Maximum(action.TaskType, action.Id));
+                break;
             case ServerTarget.OwnItem:
-                if (!hasId || id == 0 || id > uint.MaxValue || !Assets.Items.Exists((uint)id)) break;
-
-                var held = OwnedItemCount((uint)id);
-                result = (uint)Math.Min(held, Tasks.Maximum(action.TaskType, action.Id));
+                result = EvaluateCollectionTarget(action);
                 break;
             case ServerTarget.CompleteDungeon:
                 if (hasId && id > 0) result = Dungeons.Finishes.GetValueOrDefault(id);
@@ -221,25 +159,11 @@ public sealed partial class Player : TrackedObject
             case ServerTarget.ReachGameTime:
                 if (hasId && id <= 1440 && GameTimeMinutes == id % 1440) result = 1;
                 break;
-            case ServerTarget.ResetMonster:
-                if (!TargetParameter.TryId(action.ServerParam2, out var monster) || monster == 0
-                                                                                 || monster > uint.MaxValue || Map.Phase != MapPhase.Loaded
-                                                                                 || hasId && id != 0 &&
-                                                                                 !TaskManager.MatchesMap(action.ServerParam1, Map.MapId))
-                    break;
-
-                Battles.ResetMonster((long)monster);
-                var patrol = new SCPatrolMonsterRes();
-                patrol.CdMonsters.AddRange(PatrolCooldowns.Select(m => (uint)m));
-                effects.Notifications.Add(patrol);
-                result = 1;
-                break;
             // Only accepted gameplay events advance counters. Task reports and historical totals do not.
             case ServerTarget.BuyItem:
             case ServerTarget.CompleteBattle:
                 break;
         }
-        if (command && result is > 0) Tasks.MarkEffectApplied(action.TaskType, action.Id);
         return result;
     }
 

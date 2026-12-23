@@ -114,6 +114,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PLetterReplyContent> PLetterReplyContent = [];
     internal readonly Dictionary<string, PHouseInteriorButlerSkillTable> PHouseInteriorButlerSkillTable = [];
     internal readonly Dictionary<string, PTaskAcceptTable> PTaskAcceptTable = [];
+    internal readonly Dictionary<string, PTaskLocalVarQuestMain> PTaskLocalVarQuestMain = [];
+    internal readonly Dictionary<string, PTaskLocalVarPOIQuest> PTaskLocalVarPOIQuest = [];
+    internal readonly Dictionary<string, PTaskLocalVarWanted> PTaskLocalVarWanted = [];
+    internal readonly Dictionary<string, PTaskLocalVarDailyTask> PTaskLocalVarDailyTask = [];
     internal readonly Dictionary<string, PTaskAcceptCond> PTaskAcceptCond = [];
     internal readonly Dictionary<string, PTaskAcceptCondType> PTaskAcceptCondType = [];
     internal readonly Dictionary<string, CSettingTypeDiscreteDisplay> CSettingTypeDiscreteDisplay = [];
@@ -547,6 +551,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PTasksListDailyTask, PTaskStepsDailyTask, PTaskActionsDailyTask,
             Items);
 
+        Tasks.LoadVariables(PTaskLocalVarQuestMain.Values.Cast<PTaskLocalVariable>()
+            .Concat(PTaskLocalVarPOIQuest.Values).Concat(PTaskLocalVarWanted.Values).Concat(PTaskLocalVarDailyTask.Values));
         Hunts = new HuntAssets(this);
         PlayerLevelRewards = new PlayerLevelRewardAssets(this);
         InteriorTasks = new InteriorTaskAssets(this);

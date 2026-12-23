@@ -59,9 +59,14 @@ public abstract record PTaskActionsTyped : TableRow
 
     public string ClientParam2 { get; init; } = "";
 
+    public string ClientParam3 { get; init; } = "";
+    public string ClientParam4 { get; init; } = "";
+
     public string ServerParam1 { get; init; } = "";
 
     public string ServerParam2 { get; init; } = "";
+
+    public string ServerParam3 { get; init; } = "";
 
     public ulong MapId { get; init; }
 }

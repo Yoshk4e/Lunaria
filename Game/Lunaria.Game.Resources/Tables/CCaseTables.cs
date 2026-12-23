@@ -1,7 +1,7 @@
 namespace Lunaria.Game.Resources.Tables;
 
 public enum CaseType : uint { Main = 1, Side = 2, Deduction = 3, Region = 4 }
-public enum CaseStageAdvanceType : uint { Auto = 1, Task = 2, Publish = 3 }
+public enum CaseStageAdvanceType : uint { Auto = 1, Task = 2, Publish = 3, AutoClue = 4 }
 public enum CaseEndingType : uint { None = 0, Real = 1, Fake = 2 }
 public enum CaseCluePutType : uint { Manual = 1, Auto = 2 }
 public enum CaseClueSourceType : uint { External = 1, System = 2 }

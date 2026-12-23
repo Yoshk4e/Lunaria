@@ -15,6 +15,7 @@ public sealed partial class CollectionManager : TrackedObject
         var next = node with { Status = status, StatusTime = now };
         _nodes[uniq] = next;
         _gathered.Add(node.Cfg);
+        _collectedInstances.Add(uniq);
 
         Log.Event("collection {UniqId} with config {ConfigId} collected, new status {Status}", uniq, node.Cfg, status);
         return (0, next);
@@ -33,7 +34,7 @@ public sealed partial class CollectionManager : TrackedObject
 
     private bool TryGetOperable(ulong uniq, out CollectionState node, out int code)
     {
-        if (Get(uniq) is not {} found)
+        if (Get(uniq) is not { } found)
         {
             node = null!;
             Log.Stage("collection operation refused for unknown object {UniqId}", uniq);

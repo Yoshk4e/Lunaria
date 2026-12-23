@@ -21,6 +21,7 @@ public sealed record CaseState
     public ImmutableSortedSet<uint> VideoPlayedIds { get; init; } = [];
     public ImmutableSortedSet<uint> CompletedStages { get; init; } = [];
     public bool RewardClaimed { get; init; }
+    public bool Hidden { get; init; }
 
     [JsonIgnore]
     public uint FinishedPhase => Path.LastOrDefault();

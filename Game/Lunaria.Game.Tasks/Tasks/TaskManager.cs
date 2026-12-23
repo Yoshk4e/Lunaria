@@ -44,6 +44,8 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         _acceptance.Clear();
         _appliedEffects.Clear();
         _reportedTargets.Clear();
+        _persistentVariables.Clear();
+        _sessionVariables.Clear();
 
         foreach (var row in persisted)
         {
@@ -65,7 +67,9 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
             if (step == 0)
                 continue;
 
-            _processing[(row.Type, row.Task)] = new TaskState(row.Type, row.Task, AdoptStep(row.Type, step, row.Actions));
+            _processing[(row.Type, row.Task)] = new TaskState(row.Type, row.Task, AdoptStep(row.Type, step, row.Actions)) {
+                IsActivated = assets.Tasks.Definition(row.Type, row.Task)!.ActiveState != 0
+            };
             Log.Event("restored task {TaskType} {TaskId} at step {StepId}", row.Type, row.Task, step);
         }
 
@@ -130,18 +134,18 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         }
 
         foreach (var type in SeededNamespaces)
-        foreach (var task in assets.Tasks.StartingTasksOf(type))
-        {
-            if (scriptStarted.Contains((type, task))) continue;
-            if (type == TaskAssets.QuestMain && assets.Affinity.IsDateTask(task)) continue;
-            if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
+            foreach (var task in assets.Tasks.StartingTasksOf(type))
+            {
+                if (scriptStarted.Contains((type, task))) continue;
+                if (type == TaskAssets.QuestMain && assets.Affinity.IsDateTask(task)) continue;
+                if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
 
-            if (_processing.Count >= MaxProcessing)
-                return started;
+                if (_processing.Count >= MaxProcessing)
+                    return started;
 
-            if (TryStart(type, task))
-                started.Add((type, task));
-        }
+                if (TryStart(type, task))
+                    started.Add((type, task));
+            }
 
         return started;
     }
@@ -205,7 +209,9 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         if (first == 0)
             return false;
 
-        _processing[(type, taskId)] = new TaskState(type, taskId, FreshStep(type, first));
+        _processing[(type, taskId)] = new TaskState(type, taskId, FreshStep(type, first)) {
+            IsActivated = assets.Tasks.Definition(type, taskId)!.ActiveState != 0
+        };
         Log.Event("started task {TaskType} {TaskId} at step {StepId}", type, taskId, first);
 
         return true;
@@ -228,7 +234,7 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
 
         foreach (var action in assets.Tasks.ServerActions(type, stepId))
         {
-            actions[action] = previous.Actions.GetValueOrDefault(action) is {} carried ?
+            actions[action] = previous.Actions.GetValueOrDefault(action) is { } carried ?
                 carried :
                 new TaskActionState(Progress: 0, Maximum(type, action));
         }
@@ -239,7 +245,9 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
     {
         var data = new TaskData {
             TaskId = state.TaskId,
-            TaskType = state.Type
+            TaskType = state.Type,
+            IsActivated = state.IsActivated,
+            LocalVariables = { WorkingVariables(state.Type, state.TaskId) }
         };
         var step = new TaskStep { StepId = state.CurrentStep.StepId };
 
@@ -259,7 +267,9 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
     {
         var data = new TaskData {
             TaskId = taskId,
-            TaskType = type
+            TaskType = type,
+            IsActivated = false,
+            LocalVariables = { WorkingVariables(type, taskId) }
         };
         var steps = assets.Tasks.Steps(type, taskId);
 

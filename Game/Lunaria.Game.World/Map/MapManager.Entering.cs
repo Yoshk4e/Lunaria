@@ -1,5 +1,6 @@
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Logging;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.Game.World;
@@ -53,12 +54,11 @@ public sealed partial class MapManager : TrackedObject
                 ReturnPoint = new MapReturnPoint(SpawnMap, _position.X, _position.Y, _position.Z, _positionIsSynced);
 
             SpawnMap = target;
-            if (teleportId == 0 && ReturnPoint is {} origin && origin.MapId == target)
+            if (teleportId == 0 && ReturnPoint is { } origin && origin.MapId == target)
             {
                 _position = (origin.X, origin.Y, origin.Z);
                 _positionIsSynced = origin.IsSynced;
-            }
-            else
+            } else
             {
                 _position = DefaultSpawnPos(target);
                 _positionIsSynced = false;
@@ -68,6 +68,13 @@ public sealed partial class MapManager : TrackedObject
                 ReturnPoint = null;
         }
 
+        if (PreparedSpawn is { } spawn && spawn.MapId == target && teleportId == 0)
+        {
+            _position = (spawn.X, spawn.Y, spawn.Z);
+            _positionIsSynced = true;
+            ArrivedSpawn = spawn;
+            PreparedSpawn = null;
+        }
         Log.Stage("map entry prepared for map {MapId} teleport {TeleportId} savepoint {Savepoint}, saved position {PositionSynced}, return map {ReturnMapId}",
             target, teleportId, Savepoint, _positionIsSynced, ReturnPoint?.MapId);
         TeleportId = teleportId;
@@ -78,8 +85,8 @@ public sealed partial class MapManager : TrackedObject
 
     private (int X, int Y, int Z) DefaultSpawnPos(ulong mapId)
     {
-        if (_assets.Maps.Savepoint(Savepoint) is {} npc && npc.MapId == mapId
-                                                        && _assets.Maps.SavepointPos(Savepoint) is {} pos)
+        if (_assets.Maps.Savepoint(Savepoint) is { } npc && npc.MapId == mapId
+                                                        && _assets.Maps.SavepointPos(Savepoint) is { } pos)
             return pos;
 
         return _assets.Maps.SpawnPos(mapId) ?? _position;
@@ -103,6 +110,30 @@ public sealed partial class MapManager : TrackedObject
         Y = _position.Y,
         Z = _position.Z
     };
+
+    public Vector3Int SpawnRotation() => ArrivedSpawn is { } spawn && spawn.MapId == MapId
+        ? new Vector3Int { X = spawn.Pitch, Y = spawn.Yaw, Z = spawn.Roll } : new Vector3Int();
+
+    public int PrepareQuestSpawn(TaskSpawnPoint point)
+    {
+        if (!_assets.Maps.MapExists(point.MapId)) return (int)EnmTextCode.EnmTextMapConfNotFound;
+        PreparedSpawn = point;
+        return 0;
+    }
+
+    public void RestoreQuestFacing(TaskSpawnPoint point)
+    {
+        if (point.MapId != MapId) throw new InvalidOperationException("Quest facing belongs to another map");
+        ArrivedSpawn = point;
+        PreparedSpawn = null;
+    }
+
+    public void ClearQuestSpawn(uint type, uint task)
+    {
+        if (PreparedSpawn is not { } point || point.TaskType != type) return;
+        var owner = _assets.Tasks.TaskOfStep(type, _assets.Tasks.StepOfAction(type, point.ActionId));
+        if (owner == task) PreparedSpawn = null;
+    }
 
     public bool RestoreReturnPosition(ulong mapId, (int X, int Y, int Z) position)
     {
@@ -149,7 +180,7 @@ public sealed partial class MapManager : TrackedObject
 
     private bool IsOnLevelOf(ulong savepoint, ulong mapId)
     {
-        if (_assets.Maps.Savepoint(savepoint) is not {} npc)
+        if (_assets.Maps.Savepoint(savepoint) is not { } npc)
             return false;
 
         if (npc.MapId == mapId)
@@ -161,7 +192,7 @@ public sealed partial class MapManager : TrackedObject
 
     public void Respawn()
     {
-        if (_assets.Maps.SavepointPos(Savepoint) is not {} pos)
+        if (_assets.Maps.SavepointPos(Savepoint) is not { } pos)
             return;
 
         _position = pos;
@@ -169,7 +200,7 @@ public sealed partial class MapManager : TrackedObject
         ReturnPoint = null;
         TeleportId = 0;
 
-        if (_assets.Maps.Savepoint(Savepoint) is {} npc && npc.MapId != SpawnMap)
+        if (_assets.Maps.Savepoint(Savepoint) is { } npc && npc.MapId != SpawnMap)
             SpawnMap = npc.MapId;
 
     }

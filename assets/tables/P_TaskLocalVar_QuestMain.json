@@ -1,0 +1,11 @@
+{
+  "P_TaskLocalVar_QuestMain": {
+    "10010": {
+      "id": 10010,
+      "taskType": 1,
+      "taskId": 11002,
+      "varValue": 10086,
+      "varName": "你的名字"
+    }
+  }
+}

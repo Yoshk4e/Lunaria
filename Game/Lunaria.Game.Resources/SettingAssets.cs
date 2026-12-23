@@ -5,6 +5,10 @@ namespace Lunaria.Game.Resources;
 
 public sealed class SettingAssets
 {
+    public const string DisabledToggleValue = "2";
+
+    public bool IsToggle(uint key) => _settings.TryGetValue(key, out var row) && row.Type == SettingValueType.Discrete
+        && row.OptionId.Count > 0 && _discrete.TryGetValue(row.OptionId[0], out var choices) && choices.OptionDisplay.Count == 2;
     // s_CSM_GSC_GameSettingCenter.lua: LocalCacheInfo.GAME_SETTING_VERSION.
     public const uint CurrentVersion = 1;
     private readonly Dictionary<uint, CSettingConfig> _settings;

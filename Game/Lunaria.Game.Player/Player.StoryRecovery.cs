@@ -1,6 +1,7 @@
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Lunaria.Game.Tasks;
 
 namespace Lunaria.Game.Player;
@@ -14,7 +15,7 @@ public sealed partial class Player
     /// </summary>
     internal void DropHordeRunOnLogin()
     {
-        if (Dungeons.Current is not {} current
+        if (Dungeons.Current is not { } current
             || Assets.Dungeons.KindOf(current.DungeonId) != DungeonKind.ZombieWave)
             return;
 
@@ -58,44 +59,60 @@ public sealed partial class Player
 
     private void ReturnToOpenWorld(string left)
     {
-        if (Map.ReturnPoint is {} origin)
+        if (Map.ReturnPoint is { } origin)
         {
             var position = origin.IsSynced ? (origin.X, origin.Y, origin.Z) : Assets.Maps.SpawnPos(origin.MapId);
 
-            if (position is {} resume && Map.RestoreReturnPosition(origin.MapId, resume))
+            if (position is { } resume && Map.RestoreReturnPosition(origin.MapId, resume))
             {
                 Log.Flag("left {Left} map at login, back to map {MapId}", left, origin.MapId);
                 return;
             }
         }
 
-        if (Assets.Maps.Savepoint(Map.Savepoint) is {} savepoint && Assets.Maps.SavepointPos(Map.Savepoint) is {} at
+        if (Assets.Maps.Savepoint(Map.Savepoint) is { } savepoint && Assets.Maps.SavepointPos(Map.Savepoint) is { } at
                                                                  && Map.RestoreReturnPosition(savepoint.MapId, at))
             Log.Flag("left {Left} map at login, back to savepoint {Savepoint}", left, Map.Savepoint);
     }
 
-    /// <summary>Repair only the Mind Palace continuation stranded by the old return bug.</summary>
-    internal void RestoreCompletedMindPalaceReturn()
+    /// <summary>Restore a completed story visit whose parent is waiting at its return boundary.</summary>
+    internal void RestoreCompletedStoryReturn()
     {
-        const uint type = TaskAssets.QuestMain;
-        const uint parent = 11002;
-        const uint visit = 91001;
-        const ulong continuation = 1100211;
+        if (!assets.Maps.IsScriptedWorld(Map.MapId)) return;
+        foreach (var state in Tasks.Processing.Values)
+        {
+            if (!state.IsActivated) continue;
+            if (!state.IsActivated) continue;
+            var steps = assets.Tasks.Steps(state.Type, state.TaskId);
+            var index = assets.Tasks.StepIndex(state.Type, state.TaskId, state.CurrentStep.StepId);
+            var boundary = steps.Skip(Math.Max(0, index - 1)).Take(index > 0 ? 2 : 1);
+            foreach (var action in boundary.SelectMany(step => assets.Tasks.Actions(state.Type, step))
+                         .Select(id => assets.Tasks.Action(state.Type, id)!))
+            {
+                if (StoryReturnPoint(action) is not { } point) continue;
+                if (Map.RestoreReturnPosition(point.MapId, (point.X, point.Y, point.Z)))
+                {
+                    Map.RestoreQuestFacing(point);
+                    return;
+                }
+            }
+        }
+    }
 
-        if (!Tasks.IsFinished(type, visit)
-            || Tasks.TaskDataOf(type, parent)?.CurrentStep.StepId != continuation
-            || Assets.Tasks.Action(type, 110020601) is not {} entry
-            || !TargetParameter.TryId(entry.ServerParam1, out var palaceMap)
-            || Map.MapId != palaceMap
-            || Assets.Tasks.Action(type, 110021002) is not {} exit
-            || !TargetParameter.TryId(exit.ServerParam1, out var returnMap))
-            return;
-
-        var position = Map.ReturnPoint is {} point && point.MapId == returnMap && point.IsSynced ?
-            (point.X, point.Y, point.Z) :
-            Assets.Tasks.PositionAfterStep(type, continuation);
-
-        if (position is {} resume)
-            Map.RestoreReturnPosition(returnMap, resume);
+    private TaskSpawnPoint? StoryReturnPoint(PTaskActionsTyped dependency)
+    {
+        if (dependency.ServerTargetType != (int)ServerTarget.CompleteTask
+            || !TargetParameter.TryCount(dependency.ServerParam1, out var task)) return null;
+        var type = TargetParameter.TryCount(dependency.ServerParam2, out var configured) && configured != 0
+            ? configured : TaskAssets.QuestMain;
+        if (!Tasks.IsFinished(type, task)) return null;
+        var actions = assets.Tasks.Steps(type, task).SelectMany(step => assets.Tasks.Actions(type, step))
+            .Select(id => assets.Tasks.Action(type, id)!).ToArray();
+        if (!actions.Any(action => action.ServerTargetType == (int)ServerTarget.ArriveMap
+                && TargetParameter.TryId(action.ServerParam1, out var entered) && entered == Map.MapId)) return null;
+        var exit = actions.LastOrDefault(action => action.ServerTargetType == (int)ServerTarget.PrepareMapSpawn);
+        if (exit is null) return null;
+        var point = TaskSpawnPoint.Parse(exit);
+        return assets.Maps.IsPlayable(point.MapId) && !assets.Maps.IsScriptedWorld(point.MapId) ? point : null;
     }
 }

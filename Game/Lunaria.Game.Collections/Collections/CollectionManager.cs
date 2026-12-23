@@ -27,6 +27,19 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
 
     public IReadOnlySet<uint> Gathered => _gathered;
 
+    private readonly TrackedSet<ulong> __tracked_collectedInstances = [];
+    [Tracked] private partial TrackedSet<ulong> _collectedInstances { get; }
+    public IReadOnlyCollection<ulong> CollectedInstances => _collectedInstances;
+
+    public void LoadCollectedInstances(IEnumerable<ulong> saved)
+    {
+        _collectedInstances.Clear();
+        _collectedInstances.UnionWith(saved.Where(id => PlacementOf(id) is not null));
+        _collectedInstances.UnionWith(_nodes.Values.Where(node => node.Status == EnmCollectionStatus.EcsCollected)
+            .Select(node => node.Uniq));
+        AcceptLoadedState();
+    }
+
     public IReadOnlyDictionary<ulong, CollectionState> Entries => _nodes;
 
     public int Count => _nodes.Count;
@@ -49,13 +62,14 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
     {
         _nodes.Clear();
         _gathered.Clear();
+        _collectedInstances.Clear();
 
         foreach (var row in persisted
                      .DistinctBy(r => r.Uniq)
                      .OrderBy(r => r.Uniq)
                      .Take(MaxNodes))
         {
-            if (PlacementOf(row.Uniq) is not {} placed || placed.Template != row.Cfg)
+            if (PlacementOf(row.Uniq) is not { } placed || placed.Template != row.Cfg)
                 continue;
 
             if (!Enum.IsDefined(typeof(EnmCollectionStatus), row.Status))
@@ -73,7 +87,7 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
         if (_nodes.TryGetValue(uniq, out var node))
             return node;
 
-        return PlacementOf(uniq) is {} placed
+        return PlacementOf(uniq) is { } placed
             ? FromPlacement(placed, EnmCollectionStatus.EcsCanCollect, DateTimeOffset.UnixEpoch)
             : null;
     }
@@ -136,7 +150,7 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
             StatusTime = ToStatusTime(node.StatusTime),
             BlockId = node.Block,
             Location = new Vector3Int { X = node.X, Y = node.Y, Z = node.Z },
-            Rotation = placed is {} at ? new Rotator { Yaw = at.Yaw, Pitch = at.Pitch, Roll = at.Roll } : new Rotator(),
+            Rotation = placed is { } at ? new Rotator { Yaw = at.Yaw, Pitch = at.Pitch, Roll = at.Roll } : new Rotator(),
             // The client files table objects under StaticServerLocateItemMap[from_id] and matches the level placement.
             // Task objects go to DynamicTaskServerItemMap and are spawned from location and rotation alone.
             FromType = placed is { Task: true } ? EnmCollectionFromType.EcollectFromTask : EnmCollectionFromType.EcollectFromTable,
@@ -148,7 +162,7 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
     /// <summary>Where an object stands: a p_worldcollectobjtable row, or a quest collectable on its task map.</summary>
     private Placement? PlacementOf(ulong uniq)
     {
-        if (assets.Collections.WorldObject(uniq) is {} world)
+        if (assets.Collections.WorldObject(uniq) is { } world)
         {
             return new Placement(world.Id, world.TemplateId, world.BlockId,
                 (int)MathF.Round(world.PosX), (int)MathF.Round(world.PosY), (int)MathF.Round(world.PosZ),
@@ -156,7 +170,7 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
                 Locked: world.CollectUnlockType != 0, Task: false);
         }
 
-        return assets.Collections.TaskCollection(uniq) is {} task
+        return assets.Collections.TaskCollection(uniq) is { } task
             ? new Placement(task.Id, task.TemplateId, task.MapId, task.X, task.Y, task.Z, task.Yaw, task.Pitch, task.Roll,
                 Locked: false, Task: true)
             : null;

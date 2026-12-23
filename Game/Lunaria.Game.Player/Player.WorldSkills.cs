@@ -63,7 +63,7 @@ public sealed partial class Player
 
         if (code == 0 && request.IsSuccess && definition is not null)
         {
-            LockPicking.Successful();
+            LockPicking.Successful(request.LockInstanceId);
             var delivery = GrantRewards(assets.LockPicking.Rewards(definition.Difficulty), EnmItemReason.EnmItemChangeLockPicking);
             foreach (var message in delivery.Presentation) _changes.Add(message);
             RefreshGlobalUnlocks();

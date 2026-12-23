@@ -118,6 +118,7 @@ public sealed record RoleSaveDocument
     public IReadOnlyList<CollectionSave> Collections { get; init; } = [];
 
     public IReadOnlyList<uint> GatheredCollections { get; init; } = [];
+    public IReadOnlyList<ulong> CollectedInstances { get; init; } = [];
 
     public uint GameTimeMinutes { get; init; }
     public uint? CurrentWeather { get; init; }
@@ -225,6 +226,8 @@ public sealed record RoleSaveDocument
     {
         [JsonPropertyName("return_point")]
         public MapReturnPoint? ReturnPoint { get; init; }
+        public TaskSpawnPoint? PreparedSpawn { get; init; }
+        public TaskSpawnPoint? ArrivedSpawn { get; init; }
 
         [JsonPropertyName("map_id")]
         public ulong MapId { get; init; }
@@ -418,6 +421,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("reported_targets")]
         public IReadOnlyList<TaskTargetRefSave> ReportedTargets { get; init; } = [];
 
+        [JsonPropertyName("local_variables")]
+        public IReadOnlyList<Lunaria.Game.Tasks.TaskVariableState> LocalVariables { get; init; } = [];
+
         [JsonPropertyName("processing")]
         public IReadOnlyList<QuestSave> Processing { get; init; } = [];
 
@@ -427,6 +433,9 @@ public sealed record RoleSaveDocument
 
     public sealed record QuestSave
     {
+        [JsonPropertyName("is_activated")]
+        public bool? IsActivated { get; init; }
+
         [JsonPropertyName("task_type")]
         public uint TaskType { get; init; }
 

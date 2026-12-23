@@ -79,6 +79,7 @@ public sealed partial class Player
 
             foreach (var grant in price.Grants)
                 RecordTaskEvent(ServerTarget.BuyItem, grant.ItemId, (uint)grant.Count);
+            RecordTaskEvent(ServerTarget.ShopPurchase, shopId);
             return 0;
         });
 

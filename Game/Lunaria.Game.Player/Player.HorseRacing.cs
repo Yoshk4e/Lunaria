@@ -1,5 +1,6 @@
 using Lunaria.Game.Resources;
 using Lunaria.Game.Resources.Tables;
+using Lunaria.Game.Tasks;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -60,6 +61,7 @@ public sealed partial class Player
 
         if (result.Settled)
         {
+            RecordTaskEvent(ServerTarget.CompleteHorseRace, id);
             var delivery = GrantRewards(result.Rewards, EnmItemReason.EnmItemChangeHorseRacing);
             foreach (var notification in delivery.Presentation) _changes.Add(notification);
             _changes.Add(new SCHorseTrackInfoNtf { TrackInfo = HorseRaces.Info(id) });

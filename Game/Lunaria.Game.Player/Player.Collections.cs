@@ -30,6 +30,7 @@ public sealed partial class Player
     /// <summary>A quest collectable exists while its task runs one of its steps, on the map it was placed on.</summary>
     private bool IsTaskCollectionActive(TaskCollection task) =>
         Tasks.Processing.TryGetValue((task.TaskType, task.TaskId), out var state)
+        && state.IsActivated
         && task.CoversStep(state.CurrentStep.StepId)
         && TaskManager.MatchesMap(task.MapId, Map.MapId);
 
@@ -74,7 +75,7 @@ public sealed partial class Player
 
     /// <summary>Latest state of an object, sent with refusals so the client does not stay in the opening state.</summary>
     public OneCollectionData? CollectionData(ulong uniq) =>
-        Collections.Get(uniq) is {} node ? Collections.ToOneCollectionData(node) : null;
+        Collections.Get(uniq) is { } node ? Collections.ToOneCollectionData(node) : null;
 
     public (int Code, CollectionOutcome? Outcome) Collect(ulong uniq, ENU_COLLECTION_OP op, DateTimeOffset now)
     {
@@ -154,7 +155,7 @@ public sealed partial class Player
 
     private bool CanReachCollection(CollectionState node)
     {
-        if (assets.Collections.TaskCollection(node.Uniq) is {} task)
+        if (assets.Collections.TaskCollection(node.Uniq) is { } task)
         {
             if (!IsTaskCollectionActive(task))
             {

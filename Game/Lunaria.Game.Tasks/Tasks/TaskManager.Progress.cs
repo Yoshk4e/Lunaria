@@ -68,6 +68,8 @@ public sealed partial class TaskManager : TrackedObject
             return ((int)EnmTextCode.EnmTextTaskNotProcessing, null);
         }
 
+        if (!state.IsActivated) return ((int)EnmTextCode.EnmTextTaskNotActivated, null);
+
         // Cleanup actions must not skip ahead or complete a task.
         if (assets.Tasks.IsPostAction(taskType, stepId, actionId))
         {
@@ -90,7 +92,7 @@ public sealed partial class TaskManager : TrackedObject
         }
 
         if (!failure && evaluateTarget is null && action.ServerTargetType == ArriveMapTarget
-            && (currentMapId is not {} mapId || !MatchesArrival(action.ServerParam1, mapId)))
+            && (currentMapId is not { } mapId || !MatchesArrival(action.ServerParam1, mapId)))
             return ((int)EnmTextCode.EnmTextActionNotProcessing, null);
 
         var advanced = false;
@@ -215,7 +217,7 @@ public sealed partial class TaskManager : TrackedObject
         {
             _processing.Remove((taskType, taskId));
 
-            if (_finished.Count >= MaxFinished && _finished.Min is {} oldest)
+            if (_finished.Count >= MaxFinished && _finished.Min is { } oldest)
                 _finished.Remove(oldest);
             _finished.Add((taskType, taskId));
 

@@ -11,12 +11,14 @@ namespace Lunaria.Game.Player.Managers;
 public sealed record SettingValue(uint Key, string Value);
 public sealed record ModuleSettingState(SettingModule Module, uint Version, IReadOnlyList<SettingValue> Values);
 public sealed record CustomSettingState(CustomSettingId Key, string Value, uint Version);
+public sealed record QuestSettingOverride(uint TaskType, uint TaskId, IReadOnlyList<uint> Keys);
 
 public sealed record SettingState
 {
     public uint Version { get; init; } = SettingAssets.CurrentVersion;
     public IReadOnlyList<ModuleSettingState> Modules { get; init; } = [];
     public IReadOnlyList<CustomSettingState> Customs { get; init; } = [];
+    public IReadOnlyList<QuestSettingOverride> QuestOverrides { get; init; } = [];
 }
 
 public sealed partial class SettingManager(SettingAssets assets) : TrackedObject
@@ -37,8 +39,10 @@ public sealed partial class SettingManager(SettingAssets assets) : TrackedObject
             var data = new ModuleSetting { ModuleType = (uint)module, SubVersion = saved?.Version ?? 0 };
 
             foreach (var row in assets.OfModule(module))
-                data.Settings.Add(new SettingEntry
-                    { Key = row.Id, Value = ByteString.CopyFromUtf8(values?.GetValueOrDefault(row.Id) ?? row.Default) });
+                data.Settings.Add(new SettingEntry {
+                    Key = row.Id, Value = ByteString.CopyFromUtf8(IsQuestOverridden(row.Id) ? SettingAssets.DisabledToggleValue
+                        : values?.GetValueOrDefault(row.Id) ?? row.Default)
+                });
             reply.Modules.Add(data);
         }
 
@@ -78,6 +82,10 @@ public sealed partial class SettingManager(SettingAssets assets) : TrackedObject
             {
                 if (!seenKeys.Add(entry.Key) || !TryText(entry.Value, EnmSizeLimit.MaxSettingValueLen, out var value)
                                              || !assets.Valid(module, entry.Key, value)) return (int)EnmTextCode.EnmTextWrongParam;
+                if (IsQuestOverridden(entry.Key) && value != SettingAssets.DisabledToggleValue)
+                    return (int)EnmTextCode.EnmTextWrongParam;
+                if (IsQuestOverridden(entry.Key)) continue;
+                if (IsQuestOverridden(entry.Key)) continue;
 
                 if (assets.IsDefault(entry.Key, value)) values.Remove(entry.Key);
                 else values[entry.Key] = value;
@@ -102,6 +110,7 @@ public sealed partial class SettingManager(SettingAssets assets) : TrackedObject
         if (customs.Count > (int)EnmSizeLimit.MaxCustomSettingNum) return (int)EnmTextCode.EnmTextWrongParam;
 
         _state = new SettingState {
+            QuestOverrides = _state.QuestOverrides,
             Version = request.Version,
             Modules = modules.Values.OrderBy(row => row.Module).ToArray(),
             Customs = customs.Values.OrderBy(row => row.Key).ToArray()
@@ -121,8 +130,7 @@ public sealed partial class SettingManager(SettingAssets assets) : TrackedObject
             {
                 var data = new ModuleSetting { ModuleType = (uint)module.Module, SubVersion = module.Version };
 
-                data.Settings.AddRange(module.Values.Select(row => new SettingEntry
-                    { Key = row.Key, Value = ByteString.CopyFromUtf8(row.Value) }));
+                data.Settings.AddRange(module.Values.Select(row => new SettingEntry { Key = row.Key, Value = ByteString.CopyFromUtf8(row.Value) }));
                 request.Changes.Add(data);
             }
 
@@ -131,7 +139,35 @@ public sealed partial class SettingManager(SettingAssets assets) : TrackedObject
             }));
             if (Set(request) != 0) throw new InvalidDataException("Invalid saved client settings");
         }
+        if (saved is not null)
+        {
+            if (saved.QuestOverrides.DistinctBy(row => (row.TaskType, row.TaskId)).Count() != saved.QuestOverrides.Count
+                || saved.QuestOverrides.Any(row => row.TaskType == 0 || row.TaskId == 0 || row.Keys.Count == 0
+                    || row.Keys.Distinct().Count() != row.Keys.Count || row.Keys.Any(key => !assets.IsToggle(key))))
+                throw new InvalidDataException("Invalid saved quest setting overrides");
+            _state = _state with { QuestOverrides = saved.QuestOverrides };
+        }
         AcceptLoadedState();
+    }
+
+    private bool IsQuestOverridden(uint key) => _state.QuestOverrides.Any(row => row.Keys.Contains(key));
+
+    public int OverrideForQuest(uint type, uint task, IReadOnlyList<uint> keys)
+    {
+        if (keys.Count == 0 || keys.Any(key => !assets.IsToggle(key))) return (int)EnmTextCode.EnmTextInvalidArgs;
+        var previous = _state.QuestOverrides.FirstOrDefault(row => row.TaskType == type && row.TaskId == task);
+        var merged = (previous?.Keys ?? []).Concat(keys).Distinct().Order().ToArray();
+        var others = _state.QuestOverrides.Where(row => row.TaskType != type || row.TaskId != task);
+        _state = _state with { QuestOverrides = others.Append(new(type, task, merged)).ToArray() };
+        return 0;
+    }
+
+    public bool ReleaseQuest(uint type, uint task)
+    {
+        var remaining = _state.QuestOverrides.Where(row => row.TaskType != type || row.TaskId != task).ToArray();
+        if (remaining.Length == _state.QuestOverrides.Count) return false;
+        _state = _state with { QuestOverrides = remaining };
+        return true;
     }
 
     private static bool TryText(ByteString bytes, EnmSizeLimit limit, out string value)
