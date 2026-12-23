@@ -1,4 +1,5 @@
 using Lunaria.Game.Characters;
+using Lunaria.Game.Dungeons;
 using Lunaria.Game.Inventory;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Wanted;
@@ -40,6 +41,42 @@ internal static class RoleSaveMapper
         Cases = CaptureCases(player),
         Achievements = CaptureAchievements(player),
         Houses = CaptureHouses(player),
+        Profile = player.Profiles.State,
+        Settings = player.Settings.State,
+        CharacterGuideBook = player.CharacterGuideBook.State,
+        Vehicles = player.Vehicles.State,
+        ButlerSkills = player.Butlers.State,
+        ButlerProduction = player.Butlers.Production,
+        Affinity = player.Affinities.Save,
+        Memories = player.Memories.Save,
+        Expose = player.Expose.Save,
+        Crafting = player.Crafting.Save,
+        WindRoads = player.WindRoads.Save,
+        Interactions = player.Interactions.Save,
+        WorldSkills = player.WorldSkills.Save,
+        LockPicking = player.LockPicking.Save,
+        FavoriteGameplayIds = player.FavoriteGameplayIds,
+        RevealedTextMaskIds = player.RevealedTextMaskIds,
+        FollowRewards = player.FollowRewards.Save,
+        Newspapers = player.Newspapers.Save,
+        Furniture = player.Furniture.Save,
+        BlindBoxes = player.BlindBoxes.Save,
+        Coffee = player.Coffee.Save,
+        Balatro = player.Balatro.Save,
+        Abyss = player.Abyss.Save,
+        BattleData = player.BattleData.Save,
+        Blackboards = player.Blackboards.Save,
+        FriendDiscovery = player.FriendDiscovery.Save,
+        ChallengeStages = player.ChallengeStages.Save,
+        MultiRewards = player.MultiRewards.Save,
+        BigMonthCards = player.BigMonthCards.Save,
+        Hunts = player.Hunts.Save,
+        PlayerLevelRewards = player.PlayerLevelRewards.Save,
+        InteriorTasks = player.InteriorTasks.Save,
+        Newbies = player.Newbies.Save,
+        TaskActivities = player.TaskActivities.Save,
+        IntelRisk = player.IntelRisk.State,
+        HorseRacing = player.HorseRaces.State,
         DailyMissions = CaptureDailyMissions(player),
         SignIn = CaptureSignIn(player),
         BattlePasses = CaptureBattlePasses(player),
@@ -52,13 +89,88 @@ internal static class RoleSaveMapper
         RedPoint = CaptureRedPoint(player),
         MonthCards = CaptureMonthCards(player),
         ChargePurchases = CaptureChargePurchases(player),
+        ChargeReceipts = player.ChargeReceipts,
         Dungeons = CaptureDungeons(player),
         Wanted = CaptureWanted(player),
         WantedRun = CaptureWantedRun(player),
+        WantedProgress = player.Wanted.Progress,
+        WantedObtainedGems = player.Wanted.ObtainedGems.Order().ToArray(),
         PatrolCooldowns = CapturePatrolCooldowns(player)
     };
 
     internal static readonly SaveSection[] Sections = [
+        new("Vehicles", player => System.Text.Json.JsonSerializer.Serialize(player.Vehicles.State, SaveJson.Options),
+            player => player.Changes.IsChanged("Vehicles")),
+        new("ButlerSkills", player => System.Text.Json.JsonSerializer.Serialize(player.Butlers.State, SaveJson.Options),
+            player => player.Changes.IsChanged("Butlers")),
+        new("ButlerProduction", player => System.Text.Json.JsonSerializer.Serialize(player.Butlers.Production, SaveJson.Options),
+            player => player.Changes.IsChanged("Butlers")),
+        new("Affinity", player => System.Text.Json.JsonSerializer.Serialize(player.Affinities.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Affinities")),
+        new("Memories", player => System.Text.Json.JsonSerializer.Serialize(player.Memories.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Memories")),
+        new("Expose", player => System.Text.Json.JsonSerializer.Serialize(player.Expose.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Expose")),
+        new("Crafting", player => System.Text.Json.JsonSerializer.Serialize(player.Crafting.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Crafting")),
+        new("WindRoads", player => System.Text.Json.JsonSerializer.Serialize(player.WindRoads.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("WindRoads")),
+        new("Interactions", player => System.Text.Json.JsonSerializer.Serialize(player.Interactions.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Interactions")),
+        new("WorldSkills", player => System.Text.Json.JsonSerializer.Serialize(player.WorldSkills.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("WorldSkills")),
+        new("LockPicking", player => System.Text.Json.JsonSerializer.Serialize(player.LockPicking.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("LockPicking")),
+        new("FavoriteGameplayIds", player => System.Text.Json.JsonSerializer.Serialize(player.FavoriteGameplayIds, SaveJson.Options),
+            player => player.Changes.IsChanged("FavoriteGameplayIds")),
+        new("RevealedTextMaskIds", player => System.Text.Json.JsonSerializer.Serialize(player.RevealedTextMaskIds, SaveJson.Options),
+            player => player.Changes.IsChanged("RevealedTextMaskIds")),
+        new("FollowRewards", player => System.Text.Json.JsonSerializer.Serialize(player.FollowRewards.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("FollowRewards")),
+        new("Newspapers", player => System.Text.Json.JsonSerializer.Serialize(player.Newspapers.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Newspapers")),
+        new("Furniture", player => System.Text.Json.JsonSerializer.Serialize(player.Furniture.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Furniture")),
+        new("BlindBoxes", player => System.Text.Json.JsonSerializer.Serialize(player.BlindBoxes.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("BlindBoxes")),
+        new("Coffee", player => System.Text.Json.JsonSerializer.Serialize(player.Coffee.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Coffee")),
+        new("Balatro", player => System.Text.Json.JsonSerializer.Serialize(player.Balatro.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Balatro")),
+        new("Abyss", player => System.Text.Json.JsonSerializer.Serialize(player.Abyss.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Abyss")),
+        new("BattleData", player => System.Text.Json.JsonSerializer.Serialize(player.BattleData.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("BattleData")),
+        new("Blackboards", player => System.Text.Json.JsonSerializer.Serialize(player.Blackboards.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Blackboards")),
+        new("FriendDiscovery", player => System.Text.Json.JsonSerializer.Serialize(player.FriendDiscovery.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("FriendDiscovery")),
+        new("ChallengeStages", player => System.Text.Json.JsonSerializer.Serialize(player.ChallengeStages.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("ChallengeStages")),
+        new("MultiRewards", player => System.Text.Json.JsonSerializer.Serialize(player.MultiRewards.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("MultiRewards")),
+        new("BigMonthCards", player => System.Text.Json.JsonSerializer.Serialize(player.BigMonthCards.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("BigMonthCards")),
+        new("Hunts", player => System.Text.Json.JsonSerializer.Serialize(player.Hunts.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Hunts")),
+        new("PlayerLevelRewards", player => System.Text.Json.JsonSerializer.Serialize(player.PlayerLevelRewards.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("PlayerLevelRewards")),
+        new("InteriorTasks", player => System.Text.Json.JsonSerializer.Serialize(player.InteriorTasks.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("InteriorTasks")),
+        new("Newbies", player => System.Text.Json.JsonSerializer.Serialize(player.Newbies.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("Newbies")),
+        new("TaskActivities", player => System.Text.Json.JsonSerializer.Serialize(player.TaskActivities.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("TaskActivities")),
+        new("IntelRisk", player => System.Text.Json.JsonSerializer.Serialize(player.IntelRisk.State, SaveJson.Options),
+            player => player.Changes.IsChanged("IntelRisk")),
+        new("HorseRacing", player => System.Text.Json.JsonSerializer.Serialize(player.HorseRaces.State, SaveJson.Options),
+            player => player.Changes.IsChanged("HorseRaces")),
+        new("CharacterGuideBook", player => System.Text.Json.JsonSerializer.Serialize(player.CharacterGuideBook.State, SaveJson.Options),
+            player => player.Changes.IsChanged("CharacterGuideBook")),
+        new("Settings", player => System.Text.Json.JsonSerializer.Serialize(player.Settings.State, SaveJson.Options),
+            player => player.Changes.IsChanged("Settings")),
+        new("Profile", player => System.Text.Json.JsonSerializer.Serialize(player.Profiles.State, SaveJson.Options),
+            player => player.Changes.IsChanged("Profiles")),
         new("rookie_guides", player => System.Text.Json.JsonSerializer.Serialize(player.Guides.RookieSave, SaveJson.Options),
             player => player.Changes.IsChanged("Guides")),
         new("global_events", player => System.Text.Json.JsonSerializer.Serialize(player.GlobalEvents.Save, SaveJson.Options),
@@ -145,11 +257,17 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("MonthCards")),
         new("charge_purchases", player => System.Text.Json.JsonSerializer.Serialize(CaptureChargePurchases(player), SaveJson.Options),
             player => player.Changes.IsChanged("_boughtMoneyPacks")),
+        new("charge_receipts", player => System.Text.Json.JsonSerializer.Serialize(player.ChargeReceipts, SaveJson.Options),
+            player => player.Changes.IsChanged("_chargeReceipts")),
         new("dungeons", player => System.Text.Json.JsonSerializer.Serialize(CaptureDungeons(player), SaveJson.Options),
             player => player.Changes.IsChanged("Dungeons")),
         new("wanted", player => System.Text.Json.JsonSerializer.Serialize(CaptureWanted(player), SaveJson.Options),
             player => player.Changes.IsChanged("Wanted")),
         new("wanted_run", player => System.Text.Json.JsonSerializer.Serialize(CaptureWantedRun(player), SaveJson.Options),
+            player => player.Changes.IsChanged("Wanted")),
+        new("wanted_progress", player => System.Text.Json.JsonSerializer.Serialize(player.Wanted.Progress, SaveJson.Options),
+            player => player.Changes.IsChanged("Wanted")),
+        new("wanted_obtained_gems", player => System.Text.Json.JsonSerializer.Serialize(player.Wanted.ObtainedGems.Order().ToArray(), SaveJson.Options),
             player => player.Changes.IsChanged("Wanted")),
         new("patrol_cooldowns", player => System.Text.Json.JsonSerializer.Serialize(CapturePatrolCooldowns(player), SaveJson.Options),
             player => player.Changes.IsChanged("Battles"))
@@ -286,20 +404,7 @@ internal static class RoleSaveMapper
             })
             .ToList();
 
-    internal static IReadOnlyList<RoleSaveDocument.GachaSave> CaptureGacha(Player player) =>
-        player.Gacha.Entries
-            .Select(pair => new RoleSaveDocument.GachaSave {
-                Banner = pair.Key,
-                Total = pair.Value.Total,
-                SinceFive = pair.Value.SinceFive,
-                SinceFour = pair.Value.SinceFour,
-                FeaturedSince = pair.Value.FeaturedSince,
-                Guaranteed = pair.Value.Guaranteed,
-                ClaimedMask = pair.Value.ClaimedMask,
-                DailyCount = pair.Value.DailyCount,
-                Anchor = pair.Value.DailyAnchor.ToUnixTimeSeconds()
-            })
-            .ToList();
+    internal static Lunaria.Game.Gacha.GachaSave CaptureGacha(Player player) => player.Gacha.Save;
 
     internal static IReadOnlyList<RoleSaveDocument.CollectionSave> CaptureCollections(Player player) =>
         player.Collections.Entries
@@ -317,6 +422,8 @@ internal static class RoleSaveMapper
 
     internal static RoleSaveDocument.QuestsSave? CaptureQuests(Player player) =>
         new RoleSaveDocument.QuestsSave {
+            Acceptance = player.Tasks.PendingAcceptance,
+            Tracked = player.Tasks.TrackedTasks,
             AppliedEffects = player.Tasks.AppliedEffects.Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
             ReportedTargets = player.Tasks.ReportedTargets.Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
             Processing = player.Tasks.Processing.Values
@@ -351,15 +458,8 @@ internal static class RoleSaveMapper
 
     internal static RoleSaveDocument.HouseSave? CaptureHouses(Player player) =>
         new RoleSaveDocument.HouseSave {
-            Houses = player.Houses.Houses.Values
-                .Select(state => new RoleSaveDocument.HouseEntrySave {
-                    HouseId = state.HouseId,
-                    State = (int)state.State,
-                    Level = state.Level,
-                    IncomeAnchor = state.IncomeAnchor.ToUnixTimeSeconds(),
-                    BankedIncome = state.BankedIncome
-                })
-                .ToList()
+            Houses = player.Houses.Houses.Values.ToArray(),
+            System = player.Houses.System
         };
 
     internal static RoleSaveDocument.DailyMissionSave? CaptureDailyMissions(Player player) =>
@@ -439,7 +539,8 @@ internal static class RoleSaveMapper
 
     internal static RoleSaveDocument.RedPointSave? CaptureRedPoint(Player player) =>
         new RoleSaveDocument.RedPointSave {
-            ExchangeActivityRead = player.RedPoints.ExchangeActivityRead
+            Static = player.RedPoints.Static.Order().ToArray(),
+            Dynamic = player.RedPoints.Dynamic.ToArray()
         };
 
     internal static IReadOnlyList<RoleSaveDocument.MonthCardSave> CaptureMonthCards(Player player) =>
@@ -456,6 +557,9 @@ internal static class RoleSaveMapper
 
     internal static RoleSaveDocument.DungeonSave? CaptureDungeons(Player player) =>
         new RoleSaveDocument.DungeonSave {
+            PendingRewards = player.Dungeons.PendingRewards.ToArray(),
+            Selections = player.Dungeons.Selections.Values.ToArray(),
+            UnlockedGroups = player.Dungeons.UnlockedGroups.Order().ToArray(),
             Finishes = player.Dungeons.Finishes
                 .Select(pair => new RoleSaveDocument.DungeonFinishSave {
                     DungeonId = pair.Key,
@@ -480,7 +584,9 @@ internal static class RoleSaveMapper
             Current = player.Dungeons.Current is { } current ?
                 new RoleSaveDocument.DungeonCurrentSave {
                     DungeonId = current.DungeonId,
-                    BattleId = current.BattleId
+                    BattleId = current.BattleId, PlayId = current.PlayId, SelectDropId = current.SelectDropId,
+                    ContinuousTimes = current.ContinuousTimes, StaminaPaid = current.StaminaPaid,
+                    LastCompletedBattle = current.LastCompletedBattle
                 } :
                 null
         };
@@ -568,10 +674,7 @@ internal static class RoleSaveMapper
         player.Shop.Load(document.Shop.Select(row =>
             (row.Good, row.Count, DateTimeOffset.FromUnixTimeSeconds(row.Anchor))));
 
-        player.Gacha.Load(document.Gacha.Select(row =>
-            (row.Banner, row.Total, row.SinceFive, row.SinceFour, row.FeaturedSince,
-                row.Guaranteed, row.ClaimedMask, row.DailyCount,
-                DateTimeOffset.FromUnixTimeSeconds(row.Anchor))));
+        player.Gacha.Load(document.Gacha);
 
         player.Collections.Load(document.Collections.Select(row =>
             (row.Uniq, row.Cfg, row.Status,
@@ -588,6 +691,8 @@ internal static class RoleSaveMapper
                     row.Actions.Select(action => (action.Id, action.Progress, action.Max)))) ?? [],
             document.Quests?.Finished.Select(row => (row.TaskType, row.Task)) ?? []);
         player.Tasks.LoadAppliedEffects(document.Quests?.AppliedEffects.Select(e => (e.TaskType, e.Action)) ?? []);
+        player.Tasks.LoadTracking(document.Quests?.Tracked ?? []);
+        player.Tasks.LoadAcceptance(document.Quests?.Acceptance ?? []);
         player.Tasks.LoadReportedTargets(document.Quests?.ReportedTargets.Select(e => (e.TaskType, e.Action)) ?? []);
         player.RestoreCompletedMindPalaceReturn();
         player.ClearTaskEvents();
@@ -596,10 +701,42 @@ internal static class RoleSaveMapper
 
         player.Achievements.Load(document.Achievements);
 
-        player.Houses.Load(
-            document.Houses?.Houses.Select(row =>
-                (row.HouseId, (EnmHouseState)row.State, row.Level, row.IncomeAnchor)) ?? [],
-            document.Houses?.Houses.ToDictionary(row => row.HouseId, row => row.BankedIncome));
+        player.Houses.Load(document.Houses?.Houses ?? [], document.Houses?.System);
+        player.Profiles.Load(document.Profile);
+        player.Settings.Load(document.Settings);
+        player.CharacterGuideBook.Load(document.CharacterGuideBook);
+        player.Vehicles.Load(document.Vehicles, player.Guid);
+        player.Butlers.Load(document.ButlerSkills);
+        player.Affinities.Load(document.Affinity, uid => player.Characters.Get(uid)?.CharacterId);
+        player.Memories.Load(document.Memories);
+        player.Expose.Load(document.Expose);
+        player.Crafting.Load(document.Crafting);
+        player.WindRoads.Load(document.WindRoads);
+        player.Interactions.Load(document.Interactions);
+        player.WorldSkills.Load(document.WorldSkills);
+        player.LockPicking.Load(document.LockPicking);
+        player.LoadClientRecords(document.FavoriteGameplayIds, document.RevealedTextMaskIds);
+        player.FollowRewards.Load(document.FollowRewards);
+        player.Newspapers.Load(document.Newspapers);
+        player.Furniture.Load(document.Furniture, player.Houses.IsOwned);
+        player.BlindBoxes.Load(document.BlindBoxes);
+        player.Coffee.Load(document.Coffee);
+        player.Balatro.Load(document.Balatro);
+        player.Abyss.Load(document.Abyss);
+        player.BattleData.Load(document.BattleData);
+        player.Blackboards.Load(document.Blackboards);
+        player.FriendDiscovery.Load(document.FriendDiscovery);
+        player.ChallengeStages.Load(document.ChallengeStages);
+        player.MultiRewards.Load(document.MultiRewards);
+        player.BigMonthCards.Load(document.BigMonthCards);
+        player.Hunts.Load(document.Hunts);
+        player.PlayerLevelRewards.Load(document.PlayerLevelRewards);
+        player.InteriorTasks.Load(document.InteriorTasks);
+        player.Newbies.Load(document.Newbies);
+        player.TaskActivities.Load(document.TaskActivities);
+        player.Butlers.LoadProduction(document.ButlerProduction, uid => player.Characters.Get(uid)?.CharacterId, player.Assets.Items.Exists);
+        player.IntelRisk.Load(document.IntelRisk);
+        player.HorseRaces.Load(document.HorseRacing);
 
         player.DailyMissions.Load(
             document.DailyMissions?.DayAnchor ?? 0,
@@ -635,29 +772,32 @@ internal static class RoleSaveMapper
             document.Buffs.Select(row => (row.BuffId, row.AttachUnix, row.LeftBattle)),
             player.UtcNow);
 
-        player.RedPoints.Load(document.RedPoint?.ExchangeActivityRead ?? false);
+        player.RedPoints.Load(document.RedPoint?.Static ?? [], document.RedPoint?.Dynamic ?? []);
 
         player.MonthCards.Load(
             document.MonthCards.Select(card => (card.CardId, card.OverdueUnix, card.RewardUnix)));
 
-        player.LoadChargePurchases(document.ChargePurchases);
+        player.LoadChargePurchases(document.ChargePurchases, document.ChargeReceipts);
 
         player.Dungeons.Load(
             document.Dungeons?.Finishes.Select(row => (row.DungeonId, row.Count)) ?? [],
             document.Dungeons?.Types.Select(row => (row.TypeId, row.UsedDay, row.UsedWeek, row.Anchor)) ?? [],
             document.Dungeons?.Hordes.Select(row => (row.HordeId, row.KillCount, row.StarAward)) ?? [],
-            document.Dungeons?.Current is { } current ? (current.DungeonId, current.BattleId) : null,
+            document.Dungeons?.Current is { } current ? new DungeonRun(current.DungeonId, current.BattleId,
+                current.PlayId, current.SelectDropId, current.ContinuousTimes, current.StaminaPaid, current.LastCompletedBattle) : null,
+            document.Dungeons?.Selections ?? [], document.Dungeons?.UnlockedGroups ?? [],
             player.UtcNow);
+        player.Dungeons.LoadPendingRewards(document.Dungeons?.PendingRewards ?? [], player.UtcNow);
         player.DropHordeRunOnLogin();
         player.LeaveStrandedDungeonMap();
 
         player.Wanted.Load(
             document.Wanted.Select(row => (row.EntryId, row.Count)),
-            FromWantedRunSave(document.WantedRun));
+            FromWantedRunSave(document.WantedRun), document.WantedObtainedGems);
+        player.Wanted.LoadProgress(document.WantedProgress);
         player.LeaveWantedMapOnLogin();
         player.Battles.LoadPatrolCooldowns(document.PatrolCooldowns
             .Select(row => (row.ClusterId, DateTimeOffset.FromUnixTimeSeconds(row.UntilUnix))));
-        player.RestoreWantedTaskStep();
         player.LoadTemporaryTeams(document.TemporarySelections, document.ActiveTemporaryTeam, document.SuspendedStoryTeam);
     }
 
@@ -665,6 +805,10 @@ internal static class RoleSaveMapper
         run is null ?
             null :
             new RoleSaveDocument.WantedRunSave {
+                Gems = run.Gems ?? new(),
+                Effects = run.Effects ?? new(),
+                Rewards = run.Rewards ?? new(),
+                UnlimitedNum = run.UnlimitedNum,
                 Suspended = run.Suspended,
                 EntryId = run.EntryId,
                 RouteId = run.RouteId,
@@ -678,18 +822,16 @@ internal static class RoleSaveMapper
                     Awards = run.Current.Awards
                         .Select(award => new RoleSaveDocument.WantedStepAwardSave {
                             AwardId = award.AwardId,
+                            Uid = award.Uid,
                             Type = award.Type,
                             Options = award.Options.ToList(),
+                            Gems = award.Gems,
+                            RefreshNum = award.RefreshNum,
                             Chosen = award.Chosen
                         })
                         .ToList()
                 },
-                History = run.History
-                    .Select(pair => new RoleSaveDocument.WantedEventPairSave {
-                        ProcessId = pair.ProcessId,
-                        EventId = pair.EventId
-                    })
-                    .ToList(),
+                History = run.History.ToList(),
                 Blesses = run.Blesses.ToList(),
                 Bionics = run.Bionics
                     .Select(bionics => new RoleSaveDocument.WantedBionicsSave {
@@ -698,9 +840,11 @@ internal static class RoleSaveMapper
                     })
                     .ToList(),
                 Relics = run.Relics.ToList(),
-                LastBionicsId = run.LastBionicsId,
+                Uid = run.Uid,
+                NextEvents = run.NextEvents,
                 RedeemedSteps = run.RedeemedSteps ?? [],
                 CoinsTotal = run.CoinsTotal,
+                CoinsCurrent = run.CoinsCurrent,
                 ReviveCount = run.ReviveCount,
                 ResetPoint = run.ResetPoint is { } point ?
                     new RoleSaveDocument.WantedResetPointSave {
@@ -718,12 +862,7 @@ internal static class RoleSaveMapper
                         OptionResult = adventure.OptionResult
                     })
                     .ToList(),
-                ShopBuys = run.ShopBuys
-                    .Select(pair => new RoleSaveDocument.WantedShopBuySave {
-                        GoodsId = pair.Key,
-                        Count = pair.Value
-                    })
-                    .ToList()
+                Shops = run.Shops
             };
 
     private static WantedRunSnapshot? FromWantedRunSave(RoleSaveDocument.WantedRunSave? run) =>
@@ -740,9 +879,9 @@ internal static class RoleSaveMapper
                     run.Current.EventId,
                     run.Current.EventDone,
                     run.Current.Awards
-                        .Select(award => new WantedStepAward(award.AwardId, award.Type, award.Options.ToList(), award.Chosen))
+                        .Select(award => new WantedStepAward(award.AwardId, award.Uid, award.Type, award.Options.ToList(), award.Chosen) { Gems = award.Gems, RefreshNum = award.RefreshNum })
                         .ToList()),
-                run.History.Select(pair => (pair.ProcessId, pair.EventId)).ToList(),
+                run.History.ToList(),
                 run.Blesses.ToList(),
                 run.Bionics
                     .Select(bionics => new WantedBionics(bionics.EntryId, bionics.UniqId))
@@ -755,8 +894,8 @@ internal static class RoleSaveMapper
                     .Select(adventure => new WantedAdventure(
                         adventure.AdventureId, adventure.ContentId, adventure.DialogId, adventure.OptionResult))
                     .ToList(),
-                new SortedDictionary<uint, uint>(
-                    run.ShopBuys.ToDictionary(pair => pair.GoodsId, pair => pair.Count)), run.LastBionicsId, run.RedeemedSteps, run.Suspended);
+                run.Shops, run.Uid, run.NextEvents, run.RedeemedSteps, run.Suspended,
+                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards);
 
     private static TeamState ToTeamState(RoleSaveDocument.TeamSave team) => new() {
         TeamId = team.TeamId,

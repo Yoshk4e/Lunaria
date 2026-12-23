@@ -13,9 +13,44 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
     public DbSet<RoleMail> RoleMails => Set<RoleMail>();
     public DbSet<RoleSave> RoleSaves => Set<RoleSave>();
     public DbSet<RoleSaveSection> RoleSaveSections => Set<RoleSaveSection>();
+    public DbSet<BattleLogSegment> BattleLogSegments => Set<BattleLogSegment>();
+    public DbSet<SocialRelation> SocialRelations => Set<SocialRelation>();
+    public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+    public DbSet<ChatMute> ChatMutes => Set<ChatMute>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<ChatMute>(entity => {
+            entity.ToTable("chat_mutes");
+            entity.HasKey(row => row.RoleId);
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<SocialRelation>(entity => {
+            entity.ToTable("social_relations");
+            entity.HasKey(row => new { row.RoleId, row.PeerId, row.Kind });
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.PeerId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(row => new { row.PeerId, row.Kind });
+        });
+        modelBuilder.Entity<ChatConversation>(entity => {
+            entity.ToTable("chat_conversations");
+            entity.HasKey(row => new { row.RoleId, row.PeerId });
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.PeerId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<ChatMessage>(entity => {
+            entity.ToTable("chat_messages");
+            entity.HasKey(row => row.Id);
+            entity.HasIndex(row => new { row.Sender, row.Receiver, row.Id });
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.Sender).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.Receiver).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<BattleLogSegment>(entity => {
+            entity.ToTable("battle_log_segments");
+            entity.HasKey(row => new { row.RoleId, row.BattleUid, row.SegmentId });
+            entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
+        });
         modelBuilder.Entity<RoleSaveSection>(entity => {
             entity.ToTable("role_save_sections");
             entity.HasKey(s => new { s.RoleId, s.Name });
@@ -50,13 +85,17 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.Property(r => r.SecondName).HasColumnName("second_name");
             entity.Property(r => r.Gender).HasColumnName("gender");
             entity.Property(r => r.Initialized).HasColumnName("initialized");
+            entity.Property(r => r.NameCode).HasColumnName("name_code");
+            entity.Property(r => r.NextRenameTime).HasColumnName("next_rename_time");
+            entity.Property(r => r.NextSecondRenameTime).HasColumnName("next_second_rename_time");
+            entity.Property(r => r.LastLoginAt).HasColumnName("last_login_at");
             entity.Property(r => r.LastMintedInstId).HasColumnName("last_minted_inst_id");
             entity.Property(r => r.CreatedAt).HasColumnName("created_at");
             entity.Property(r => r.UpdatedAt).HasColumnName("updated_at");
             entity.HasIndex(r => r.AccountId);
             entity.HasIndex(r => new { r.AccountId, r.Slot }).IsUnique();
             // The partial index allows duplicate placeholder names until naming is complete.
-            entity.HasIndex(r => r.Name).IsUnique().HasFilter("initialized = 1");
+            entity.HasIndex(r => new { r.Name, r.NameCode }).IsUnique().HasFilter("initialized = 1");
 
             entity.HasOne(r => r.Account)
                 .WithMany(a => a.Roles)

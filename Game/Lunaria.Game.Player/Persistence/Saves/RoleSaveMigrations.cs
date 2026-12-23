@@ -5,7 +5,7 @@ namespace Lunaria.Game.Player.Persistence.Saves;
 /// <summary>Payload migrations are independent of database schema migrations.</summary>
 internal static class RoleSaveMigrations
 {
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 32;
 
     public static void CheckVersion(string json)
     {

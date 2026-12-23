@@ -68,6 +68,115 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                     b.ToTable("accounts", (string)null);
                 });
 
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.BattleLogSegment", b =>
+                {
+                    b.Property<long>("RoleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<ulong>("BattleUid")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("SegmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("EndFrame")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Final")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte[]>("Payload")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.Property<DateTime>("ReceivedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("RoleId", "BattleUid", "SegmentId");
+
+                    b.ToTable("battle_log_segments", (string)null);
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.ChatConversation", b =>
+                {
+                    b.Property<long>("RoleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("PeerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("LastMessageTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("LastRead")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("LastReceived")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("LastSentMilliseconds")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RoleId", "PeerId");
+
+                    b.HasIndex("PeerId");
+
+                    b.ToTable("chat_conversations", (string)null);
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.ChatMessage", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<uint>("Emoji")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Receiver")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Sender")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("SentAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Receiver");
+
+                    b.HasIndex("Sender", "Receiver", "Id");
+
+                    b.ToTable("chat_messages", (string)null);
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.ChatMute", b =>
+                {
+                    b.Property<long>("RoleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("EndTime")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<uint>("Reason")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RoleId");
+
+                    b.ToTable("chat_mutes", (string)null);
+                });
+
             modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.Role", b =>
                 {
                     b.Property<long>("Id")
@@ -91,6 +200,10 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                         .HasColumnType("INTEGER")
                         .HasColumnName("initialized");
 
+                    b.Property<DateTime?>("LastLoginAt")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("last_login_at");
+
                     b.Property<long>("LastMintedInstId")
                         .HasColumnType("INTEGER")
                         .HasColumnName("last_minted_inst_id");
@@ -99,6 +212,18 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT COLLATE NOCASE")
                         .HasColumnName("name");
+
+                    b.Property<int>("NameCode")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("name_code");
+
+                    b.Property<long>("NextRenameTime")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("next_rename_time");
+
+                    b.Property<long>("NextSecondRenameTime")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("next_second_rename_time");
 
                     b.Property<string>("SecondName")
                         .IsRequired()
@@ -117,12 +242,12 @@ namespace Lunaria.Game.Player.Persistence.Migrations
 
                     b.HasIndex("AccountId");
 
-                    b.HasIndex("Name")
-                        .IsUnique()
-                        .HasFilter("initialized = 1");
-
                     b.HasIndex("AccountId", "Slot")
                         .IsUnique();
+
+                    b.HasIndex("Name", "NameCode")
+                        .IsUnique()
+                        .HasFilter("initialized = 1");
 
                     b.ToTable("roles", (string)null);
                 });
@@ -206,13 +331,6 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                         .HasDefaultValue("[]")
                         .HasColumnName("contents");
 
-                    b.Property<string>("Questionnaires")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT")
-                        .HasDefaultValue("[]")
-                        .HasColumnName("questionnaires");
-
                     b.Property<long>("ExpireTime")
                         .HasColumnType("INTEGER")
                         .HasColumnName("expire_time");
@@ -237,6 +355,13 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                     b.Property<bool>("Open")
                         .HasColumnType("INTEGER")
                         .HasColumnName("open");
+
+                    b.Property<string>("Questionnaires")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("[]")
+                        .HasColumnName("questionnaires");
 
                     b.Property<long>("RoleId")
                         .HasColumnType("INTEGER")
@@ -376,6 +501,79 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                     b.ToTable("role_save_sections", (string)null);
                 });
 
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.SocialRelation", b =>
+                {
+                    b.Property<long>("RoleId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("PeerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte[]>("Remark")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.Property<long>("Since")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RoleId", "PeerId", "Kind");
+
+                    b.HasIndex("PeerId", "Kind");
+
+                    b.ToTable("social_relations", (string)null);
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.BattleLogSegment", b =>
+                {
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.ChatConversation", b =>
+                {
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("PeerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.ChatMessage", b =>
+                {
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("Receiver")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("Sender")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.ChatMute", b =>
+                {
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.Role", b =>
                 {
                     b.HasOne("Lunaria.Game.Player.Persistence.Entities.Account", "Account")
@@ -451,6 +649,21 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.SocialRelation", b =>
+                {
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("PeerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lunaria.Game.Player.Persistence.Entities.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Lunaria.Game.Player.Persistence.Entities.Account", b =>

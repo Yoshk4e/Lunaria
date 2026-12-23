@@ -8,6 +8,42 @@ namespace Lunaria.Game.Player.Persistence.Saves;
 /// <summary>Saved timestamps use Unix seconds except achievement finish times, which use milliseconds. GameTimeMinutes uses minutes.</summary>
 public sealed record RoleSaveDocument
 {
+    public ProfileState? Profile { get; init; }
+    public SettingState? Settings { get; init; }
+    public CharacterGuideBookState? CharacterGuideBook { get; init; }
+    public VehicleState? Vehicles { get; init; }
+    public IReadOnlyList<ButlerSkillState> ButlerSkills { get; init; } = [];
+    public ButlerProductionState ButlerProduction { get; init; } = new();
+    public AffinitySave Affinity { get; init; } = new();
+    public MemorySave Memories { get; init; } = new();
+    public ExposeSave Expose { get; init; } = new();
+    public CraftingSave Crafting { get; init; } = new();
+    public WindRoadSave WindRoads { get; init; } = new();
+    public InteractionSave Interactions { get; init; } = new();
+    public WorldSkillSave WorldSkills { get; init; } = new();
+    public LockPickingSave LockPicking { get; init; } = new();
+    public IReadOnlyList<uint> FavoriteGameplayIds { get; init; } = [];
+    public IReadOnlyList<uint> RevealedTextMaskIds { get; init; } = [];
+    public FollowRewardSave FollowRewards { get; init; } = new();
+    public NewspaperSave Newspapers { get; init; } = new();
+    public FurnitureSave Furniture { get; init; } = new();
+    public BlindBoxSave BlindBoxes { get; init; } = new();
+    public CoffeeSave Coffee { get; init; } = new();
+    public BalatroSave Balatro { get; init; } = new();
+    public AbyssSave Abyss { get; init; } = new();
+    public BattleDataSave BattleData { get; init; } = new();
+    public BlackboardSave Blackboards { get; init; } = new();
+    public FriendDiscoverySave FriendDiscovery { get; init; } = new();
+    public ChallengeStageSave ChallengeStages { get; init; } = new();
+    public MultiRewardSave MultiRewards { get; init; } = new();
+    public BigMonthCardSave BigMonthCards { get; init; } = new();
+    public HuntSave Hunts { get; init; } = new();
+    public PlayerLevelRewardSave PlayerLevelRewards { get; init; } = new();
+    public InteriorTaskSave InteriorTasks { get; init; } = new();
+    public NewbieSave Newbies { get; init; } = new();
+    public TaskActivitySave TaskActivities { get; init; } = new();
+    public IntelRiskState IntelRisk { get; init; } = new();
+    public IReadOnlyList<HorseTrackState> HorseRacing { get; init; } = [];
     // Missing in pre-versioned saves. Only capture/migration sets the current version.
     [JsonPropertyName("schema_version")]
     public int SchemaVersion { get; init; }
@@ -76,7 +112,7 @@ public sealed record RoleSaveDocument
     public IReadOnlyList<ShopSave> Shop { get; init; } = [];
 
     [JsonPropertyName("gacha")]
-    public IReadOnlyList<GachaSave> Gacha { get; init; } = [];
+    public Lunaria.Game.Gacha.GachaSave? Gacha { get; init; }
 
     [JsonPropertyName("collections")]
     public IReadOnlyList<CollectionSave> Collections { get; init; } = [];
@@ -130,6 +166,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("charge_purchases")]
     public IReadOnlyList<uint> ChargePurchases { get; init; } = [];
 
+    [JsonPropertyName("charge_receipts")]
+    public IReadOnlyList<Player.ChargeReceipt> ChargeReceipts { get; init; } = [];
+
     [JsonPropertyName("dungeons")]
     public DungeonSave? Dungeons { get; init; }
 
@@ -138,6 +177,12 @@ public sealed record RoleSaveDocument
 
     [JsonPropertyName("wanted_run")]
     public WantedRunSave? WantedRun { get; init; }
+
+    [JsonPropertyName("wanted_progress")]
+    public Lunaria.Game.Wanted.WantedProgressState WantedProgress { get; init; } = new();
+
+    [JsonPropertyName("wanted_obtained_gems")]
+    public IReadOnlyList<uint> WantedObtainedGems { get; init; } = [];
 
     [JsonPropertyName("patrol_cooldowns")]
     public IReadOnlyList<PatrolCooldownSave> PatrolCooldowns { get; init; } = [];
@@ -335,36 +380,6 @@ public sealed record RoleSaveDocument
         public long Anchor { get; init; }
     }
 
-    public sealed record GachaSave
-    {
-        [JsonPropertyName("banner")]
-        public uint Banner { get; init; }
-
-        [JsonPropertyName("total")]
-        public uint Total { get; init; }
-
-        [JsonPropertyName("since_five")]
-        public uint SinceFive { get; init; }
-
-        [JsonPropertyName("since_four")]
-        public uint SinceFour { get; init; }
-
-        [JsonPropertyName("featured_since")]
-        public uint FeaturedSince { get; init; }
-
-        [JsonPropertyName("guaranteed")]
-        public bool Guaranteed { get; init; }
-
-        [JsonPropertyName("claimed_mask")]
-        public uint ClaimedMask { get; init; }
-
-        [JsonPropertyName("daily_count")]
-        public uint DailyCount { get; init; }
-
-        [JsonPropertyName("anchor")]
-        public long Anchor { get; init; }
-    }
-
     public sealed record CollectionSave
     {
         [JsonPropertyName("uniq")]
@@ -394,6 +409,11 @@ public sealed record RoleSaveDocument
 
     public sealed record QuestsSave
     {
+        [JsonPropertyName("acceptance")]
+        public IReadOnlyList<Lunaria.Game.Tasks.PendingTaskAcceptance> Acceptance { get; init; } = [];
+        [JsonPropertyName("tracked")]
+        public IReadOnlyList<Lunaria.Game.Tasks.TrackedTaskSelection> Tracked { get; init; } = [];
+
         [JsonPropertyName("applied_effects")]
         public IReadOnlyList<TaskTargetRefSave> AppliedEffects { get; init; } = [];
 
@@ -461,25 +481,8 @@ public sealed record RoleSaveDocument
     public sealed record HouseSave
     {
         [JsonPropertyName("houses")]
-        public IReadOnlyList<HouseEntrySave> Houses { get; init; } = [];
-    }
-
-    public sealed record HouseEntrySave
-    {
-        [JsonPropertyName("house_id")]
-        public uint HouseId { get; init; }
-
-        /// <summary>ENM_HOUSE_STATE_PURCHASED (1) or ENM_HOUSE_STATE_OPEN (2).</summary>
-        [JsonPropertyName("state")]
-        public int State { get; init; }
-
-        [JsonPropertyName("level")]
-        public uint Level { get; init; }
-
-        [JsonPropertyName("income_anchor")]
-        public long IncomeAnchor { get; init; }
-
-        public uint BankedIncome { get; init; }
+        public IReadOnlyList<Managers.HouseState> Houses { get; init; } = [];
+        public Managers.HouseSystemState? System { get; init; }
     }
 
     public sealed record DailyMissionSave
@@ -606,8 +609,8 @@ public sealed record RoleSaveDocument
 
     public sealed record RedPointSave
     {
-        [JsonPropertyName("exchange_activity_read")]
-        public bool ExchangeActivityRead { get; init; }
+        public IReadOnlyList<uint> Static { get; init; } = [];
+        public IReadOnlyList<DynamicRedPointState> Dynamic { get; init; } = [];
     }
 
     public sealed record MonthCardSave
@@ -624,6 +627,13 @@ public sealed record RoleSaveDocument
 
     public sealed record DungeonSave
     {
+        [JsonPropertyName("pending_rewards")]
+        public IReadOnlyList<Lunaria.Game.Dungeons.DungeonPendingReward> PendingRewards { get; init; } = [];
+        [JsonPropertyName("selections")]
+        public IReadOnlyList<Lunaria.Game.Dungeons.DungeonRewardSelection> Selections { get; init; } = [];
+
+        [JsonPropertyName("unlocked_groups")]
+        public IReadOnlyList<uint> UnlockedGroups { get; init; } = [];
         [JsonPropertyName("finishes")]
         public IReadOnlyList<DungeonFinishSave> Finishes { get; init; } = [];
 
@@ -639,6 +649,16 @@ public sealed record RoleSaveDocument
 
     public sealed record DungeonCurrentSave
     {
+        [JsonPropertyName("play_id")]
+        public ulong PlayId { get; init; }
+        [JsonPropertyName("select_drop_id")]
+        public uint SelectDropId { get; init; }
+        [JsonPropertyName("continuous_times")]
+        public uint ContinuousTimes { get; init; }
+        [JsonPropertyName("stamina_paid")]
+        public uint StaminaPaid { get; init; }
+        [JsonPropertyName("last_completed_battle")]
+        public uint LastCompletedBattle { get; init; }
         [JsonPropertyName("dungeon_id")]
         public ulong DungeonId { get; init; }
 
@@ -702,11 +722,23 @@ public sealed record RoleSaveDocument
 
     public sealed record WantedRunSave
     {
+        [JsonPropertyName("rewards")]
+        public Lunaria.Game.Wanted.WantedRunRewards Rewards { get; init; } = new();
+        [JsonPropertyName("effects")]
+        public Lunaria.Game.Wanted.WantedEffectRun Effects { get; init; } = new();
+        [JsonPropertyName("gems")]
+        public Lunaria.Game.Wanted.WantedGemRun Gems { get; init; } = new();
+
+        [JsonPropertyName("unlimited_num")]
+        public uint UnlimitedNum { get; init; }
         [JsonPropertyName("suspended")]
         public bool Suspended { get; init; }
 
-        [JsonPropertyName("last_bionics_id")]
-        public uint LastBionicsId { get; init; }
+        [JsonPropertyName("uid")]
+        public ulong Uid { get; init; }
+
+        [JsonPropertyName("next_events")]
+        public IReadOnlyList<uint> NextEvents { get; init; } = [];
 
         [JsonPropertyName("redeemed_steps")]
         public IReadOnlyList<uint> RedeemedSteps { get; init; } = [];
@@ -727,7 +759,7 @@ public sealed record RoleSaveDocument
         public WantedStepSave? Current { get; init; }
 
         [JsonPropertyName("history")]
-        public IReadOnlyList<WantedEventPairSave> History { get; init; } = [];
+        public IReadOnlyList<uint> History { get; init; } = [];
 
         [JsonPropertyName("blesses")]
         public IReadOnlyList<uint> Blesses { get; init; } = [];
@@ -741,6 +773,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("coins_total")]
         public uint CoinsTotal { get; init; }
 
+        [JsonPropertyName("coins_current")]
+        public uint CoinsCurrent { get; init; }
+
         [JsonPropertyName("revive_count")]
         public uint ReviveCount { get; init; }
 
@@ -750,8 +785,8 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("adventures")]
         public IReadOnlyList<WantedAdventureSave> Adventures { get; init; } = [];
 
-        [JsonPropertyName("shop_buys")]
-        public IReadOnlyList<WantedShopBuySave> ShopBuys { get; init; } = [];
+        [JsonPropertyName("shops")]
+        public IReadOnlyList<Lunaria.Game.Wanted.WantedShopState> Shops { get; init; } = [];
     }
 
     public sealed record WantedStepSave
@@ -774,6 +809,12 @@ public sealed record RoleSaveDocument
 
     public sealed record WantedStepAwardSave
     {
+        [JsonPropertyName("refresh_num")]
+        public uint RefreshNum { get; init; }
+        [JsonPropertyName("gems")]
+        public IReadOnlyList<Lunaria.Game.Wanted.WantedGemOffer> Gems { get; init; } = [];
+        [JsonPropertyName("uid")]
+        public ulong Uid { get; init; }
         [JsonPropertyName("award_id")]
         public uint AwardId { get; init; }
 
@@ -787,22 +828,13 @@ public sealed record RoleSaveDocument
         public bool Chosen { get; init; }
     }
 
-    public sealed record WantedEventPairSave
-    {
-        [JsonPropertyName("process_id")]
-        public uint ProcessId { get; init; }
-
-        [JsonPropertyName("event_id")]
-        public uint EventId { get; init; }
-    }
-
     public sealed record WantedBionicsSave
     {
         [JsonPropertyName("entry_id")]
         public uint EntryId { get; init; }
 
         [JsonPropertyName("uniq_id")]
-        public uint UniqId { get; init; }
+        public ulong UniqId { get; init; }
     }
 
     public sealed record WantedResetPointSave
@@ -835,12 +867,4 @@ public sealed record RoleSaveDocument
         public int OptionResult { get; init; }
     }
 
-    public sealed record WantedShopBuySave
-    {
-        [JsonPropertyName("goods_id")]
-        public uint GoodsId { get; init; }
-
-        [JsonPropertyName("count")]
-        public uint Count { get; init; }
-    }
 }
