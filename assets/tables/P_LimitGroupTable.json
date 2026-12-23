@@ -53,6 +53,31 @@
       "id": 201,
       "rewardLimit": 4,
       "rewardLimitRefreshConfigId": 4001
+    },
+    "501": {
+      "id": 501,
+      "rewardLimit": 10,
+      "rewardLimitRefreshConfigId": 5001
+    },
+    "502": {
+      "id": 502,
+      "rewardLimit": 5,
+      "rewardLimitRefreshConfigId": 5002
+    },
+    "601": {
+      "id": 601,
+      "rewardLimit": 10,
+      "rewardLimitRefreshConfigId": 6001
+    },
+    "701": {
+      "id": 701,
+      "rewardLimit": 6,
+      "rewardLimitRefreshConfigId": 7001
+    },
+    "155": {
+      "id": 155,
+      "rewardLimit": 25,
+      "rewardLimitRefreshConfigId": 2001
     }
   }
 }

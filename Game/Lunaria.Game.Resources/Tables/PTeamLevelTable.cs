@@ -6,4 +6,5 @@ public record PTeamLevelTable : TableRow
     public uint Id { get; init; }
     public uint RequireTeamExp { get; init; }
     public uint MaximumExp { get; init; }
+    public uint LevelRewardDrop { get; init; }
 }

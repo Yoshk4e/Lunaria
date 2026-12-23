@@ -4,39 +4,98 @@
       "id": 1,
       "requireTeamLevel": 0,
       "maxTeamLevel": 20,
-      "maxGemCost": 3
+      "maxCharacterLevel": 30,
+      "maxStaminaCost": 240,
+      "maxGemCost": 1
     },
     "2": {
       "id": 2,
       "requireTeamLevel": 20,
-      "requestTaskId": 31039,
+      "requestTaskId": 31100,
       "maxTeamLevel": 30,
-      "maxGemCost": 7
+      "maxCharacterLevel": 40,
+      "maxStaminaCost": 240,
+      "maxGemCost": 3,
+      "levelRewardDesc": [
+        1012300019,
+        1012300014,
+        1012300025
+      ],
+      "levelRewardSwitcherIndex": 0
     },
     "3": {
       "id": 3,
       "requireTeamLevel": 30,
-      "requestTaskId": 31040,
+      "requestTaskId": 31101,
       "maxTeamLevel": 40,
-      "maxGemCost": 14
+      "maxCharacterLevel": 50,
+      "maxStaminaCost": 240,
+      "maxGemCost": 7,
+      "levelRewardDesc": [
+        1012300020,
+        1012300015,
+        1012300025
+      ],
+      "levelRewardSwitcherIndex": 1
     },
     "4": {
       "id": 4,
-      "requireTeamLevel": 45,
-      "maxTeamLevel": 40,
-      "maxGemCost": 14
+      "requireTeamLevel": 40,
+      "requestTaskId": 31102,
+      "maxTeamLevel": 50,
+      "maxCharacterLevel": 60,
+      "maxStaminaCost": 240,
+      "maxGemCost": 14,
+      "levelRewardDesc": [
+        1012300021,
+        1012300016,
+        1012300025
+      ],
+      "levelRewardSwitcherIndex": 2
     },
     "5": {
       "id": 5,
       "requireTeamLevel": 50,
-      "maxTeamLevel": 40,
-      "maxGemCost": 14
+      "requestTaskId": 31103,
+      "maxTeamLevel": 60,
+      "maxCharacterLevel": 70,
+      "maxStaminaCost": 240,
+      "maxGemCost": 14,
+      "levelRewardDesc": [
+        1012300022,
+        1012300017,
+        1012300025
+      ],
+      "levelRewardSwitcherIndex": 3
     },
     "6": {
       "id": 6,
       "requireTeamLevel": 60,
-      "maxTeamLevel": 40,
-      "maxGemCost": 14
+      "requestTaskId": 31104,
+      "maxTeamLevel": 70,
+      "maxCharacterLevel": 80,
+      "maxStaminaCost": 240,
+      "maxGemCost": 14,
+      "levelRewardDesc": [
+        1012300023,
+        1012300018,
+        1012300025
+      ],
+      "levelRewardSwitcherIndex": 4
+    },
+    "7": {
+      "id": 7,
+      "requireTeamLevel": 70,
+      "requestTaskId": 31137,
+      "maxTeamLevel": 80,
+      "maxCharacterLevel": 80,
+      "maxStaminaCost": 240,
+      "maxGemCost": 14,
+      "levelRewardDesc": [
+        1012300024,
+        1012300025
+      ],
+      "levelRewardSwitcherIndex": 5
     }
   }
 }

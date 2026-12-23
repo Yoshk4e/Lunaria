@@ -4,8 +4,7 @@ namespace Lunaria.Game.Resources;
 
 /// <summary>
 /// Type 2 uses Param01 for interval seconds and Param02 for the offset. Limit-group data does not confirm this.
-/// Types 1, 3 and 4 follow the table's own usage: every chest sits on 1001 (type 1, opened once), the collection
-/// reward caps 10101-10103 on 2001 (type 3, daily) and 10104 on 2002 (type 4, weekly).
+/// Types 1, 3 and 4 mean no refresh, daily and weekly. Collection quotas use 2001 and 2002 for daily and weekly resets.
 /// </summary>
 public sealed record RefreshPeriod(uint Id, int Kind, uint Param01, uint Param02)
 {
@@ -19,7 +18,7 @@ public sealed record RefreshPeriod(uint Id, int Kind, uint Param01, uint Param02
     public bool ResetsEver => Kind != Never;
 
     public bool HasReset(DateTimeOffset anchor, DateTimeOffset now) => Kind switch {
-        Daily => now.UtcDateTime.Date > anchor.UtcDateTime.Date,
+        Daily => GameDay.Start(now) > GameDay.Start(anchor),
         Weekly => WeekOf(now) > WeekOf(anchor),
         Window => WindowOf(now) > WindowOf(anchor),
         _ => false
@@ -27,7 +26,7 @@ public sealed record RefreshPeriod(uint Id, int Kind, uint Param01, uint Param02
 
     private static int WeekOf(DateTimeOffset moment)
     {
-        var date = moment.UtcDateTime;
+        var date = GameDay.Start(moment).UtcDateTime;
 
         return ISOWeek.GetYear(date) * 100
                + ISOWeek.GetWeekOfYear(date);

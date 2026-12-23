@@ -9,7 +9,8 @@ public sealed class LimitAssets
 
     public LimitAssets(
         IReadOnlyDictionary<string, PLimitGroupTable> groups,
-        IReadOnlyDictionary<string, PRefreshConfigTable> refreshes
+        IReadOnlyDictionary<string, PRefreshConfigTable> refreshes,
+        IReadOnlyDictionary<string, PCollectionRewardLimitTable> collections
     )
     {
         foreach (var row in refreshes.Values)
@@ -24,6 +25,11 @@ public sealed class LimitAssets
             if (row.RewardLimitRefreshConfigId != 0 && !_periods.ContainsKey(row.RewardLimitRefreshConfigId))
                 DanglingRefreshConfigs++;
         }
+
+        foreach (var row in collections.Values)
+            _groups[row.Id] = new PLimitGroupTable {
+                Id = row.Id, RewardLimit = row.RewardLimit, RewardLimitRefreshConfigId = row.RewardLimitRefreshConfigId
+            };
 
         if (_groups.Count == 0)
             throw new ResourceException("P_LimitGroupTable.json", "p_limitgrouptable has no rows");
