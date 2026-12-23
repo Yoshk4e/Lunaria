@@ -1,259 +1,386 @@
 {
   "P_WantedPosterRelicTable": {
-    "10001": {
-      "id": 10001,
+    "1001": {
+      "id": 1001,
       "quality": 1,
       "relicEffect": [
-        101
+        201001
       ]
     },
-    "10002": {
-      "id": 10002,
+    "1002": {
+      "id": 1002,
       "quality": 2,
       "relicEffect": [
-        102
+        201002
       ]
     },
-    "10003": {
-      "id": 10003,
+    "1003": {
+      "id": 1003,
       "quality": 2,
       "relicEffect": [
-        103
+        201003
       ]
     },
-    "10004": {
-      "id": 10004,
+    "1004": {
+      "id": 1004,
       "quality": 1,
       "relicEffect": [
-        104
+        201004
       ]
     },
-    "10005": {
-      "id": 10005,
+    "1005": {
+      "id": 1005,
       "quality": 1,
       "relicEffect": [
-        105
+        201005
       ]
     },
-    "10006": {
-      "id": 10006,
+    "1006": {
+      "id": 1006,
       "quality": 3,
       "relicEffect": [
-        106
+        201006
       ]
     },
-    "10007": {
-      "id": 10007,
+    "1007": {
+      "id": 1007,
       "quality": 2,
       "relicEffect": [
-        107
+        201007,
+        211007,
+        221007
       ]
     },
-    "10008": {
-      "id": 10008,
-      "quality": 2,
-      "relicEffect": [
-        108
-      ]
-    },
-    "10009": {
-      "id": 10009,
-      "quality": 2,
-      "relicEffect": [
-        109
-      ]
-    },
-    "10010": {
-      "id": 10010,
+    "1008": {
+      "id": 1008,
       "quality": 3,
       "relicEffect": [
-        110
+        201008
       ]
     },
-    "10011": {
-      "id": 10011,
+    "1009": {
+      "id": 1009,
+      "quality": 2,
+      "relicEffect": [
+        201009
+      ]
+    },
+    "1010": {
+      "id": 1010,
+      "quality": 3,
+      "relicEffect": [
+        201010
+      ]
+    },
+    "1011": {
+      "id": 1011,
+      "quality": 2,
+      "relicEffect": [
+        201011
+      ]
+    },
+    "1012": {
+      "id": 1012,
+      "quality": 3,
+      "relicEffect": [
+        201012
+      ]
+    },
+    "1013": {
+      "id": 1013,
+      "quality": 2,
+      "relicEffect": [
+        201013
+      ]
+    },
+    "1014": {
+      "id": 1014,
+      "quality": 3,
+      "relicEffect": [
+        201014
+      ]
+    },
+    "1015": {
+      "id": 1015,
+      "quality": 2,
+      "relicEffect": [
+        201015
+      ]
+    },
+    "1016": {
+      "id": 1016,
+      "quality": 2,
+      "relicEffect": [
+        201016
+      ]
+    },
+    "1017": {
+      "id": 1017,
+      "quality": 3,
+      "relicEffect": [
+        201017
+      ]
+    },
+    "1018": {
+      "id": 1018,
+      "quality": 3,
+      "relicEffect": [
+        201018
+      ]
+    },
+    "1019": {
+      "id": 1019,
       "quality": 4,
       "relicEffect": [
-        111
+        201019
       ]
     },
-    "10012": {
-      "id": 10012,
-      "quality": 2,
-      "relicEffect": [
-        112
-      ]
-    },
-    "10013": {
-      "id": 10013,
-      "quality": 2,
-      "relicEffect": [
-        113
-      ]
-    },
-    "10014": {
-      "id": 10014,
-      "quality": 2,
-      "relicEffect": [
-        114
-      ]
-    },
-    "10015": {
-      "id": 10015,
-      "quality": 2,
-      "relicEffect": [
-        115
-      ]
-    },
-    "10016": {
-      "id": 10016,
-      "quality": 2,
-      "relicEffect": [
-        116
-      ]
-    },
-    "10017": {
-      "id": 10017,
-      "quality": 2,
-      "relicEffect": [
-        117
-      ]
-    },
-    "10018": {
-      "id": 10018,
-      "quality": 2,
-      "relicEffect": [
-        118
-      ]
-    },
-    "10019": {
-      "id": 10019,
-      "quality": 2,
-      "relicEffect": [
-        119
-      ]
-    },
-    "10020": {
-      "id": 10020,
+    "1020": {
+      "id": 1020,
       "quality": 3,
       "relicEffect": [
-        120
+        201020
       ]
     },
-    "10021": {
-      "id": 10021,
-      "quality": 4,
+    "1021": {
+      "id": 1021,
+      "quality": 2,
       "relicEffect": [
-        121
+        201021
       ]
     },
-    "10022": {
-      "id": 10022,
-      "quality": 1,
-      "relicEffect": [
-        122
-      ]
-    },
-    "10023": {
-      "id": 10023,
-      "quality": 4,
-      "relicEffect": [
-        123
-      ]
-    },
-    "10024": {
-      "id": 10024,
-      "quality": 1,
-      "relicEffect": [
-        124
-      ]
-    },
-    "10025": {
-      "id": 10025,
+    "1022": {
+      "id": 1022,
       "quality": 3,
       "relicEffect": [
-        125
+        201022
+      ]
+    },
+    "1023": {
+      "id": 1023,
+      "quality": 4,
+      "relicEffect": [
+        201023
+      ]
+    },
+    "1024": {
+      "id": 1024,
+      "quality": 4,
+      "relicEffect": [
+        201024
+      ]
+    },
+    "1025": {
+      "id": 1025,
+      "quality": 3,
+      "relicEffect": [
+        201025
+      ]
+    },
+    "1026": {
+      "id": 1026,
+      "quality": 4,
+      "relicEffect": [
+        201026
+      ]
+    },
+    "2001": {
+      "id": 2001,
+      "quality": 3,
+      "relicEffect": [
+        12001
+      ]
+    },
+    "2002": {
+      "id": 2002,
+      "quality": 3,
+      "relicEffect": [
+        12002
+      ]
+    },
+    "2003": {
+      "id": 2003,
+      "quality": 3,
+      "relicEffect": [
+        12003
+      ]
+    },
+    "2004": {
+      "id": 2004,
+      "quality": 2,
+      "relicEffect": [
+        12004
+      ]
+    },
+    "2005": {
+      "id": 2005,
+      "quality": 4,
+      "relicEffect": [
+        12005
+      ]
+    },
+    "2006": {
+      "id": 2006,
+      "quality": 1,
+      "relicEffect": [
+        12006
+      ]
+    },
+    "2007": {
+      "id": 2007,
+      "quality": 2,
+      "relicEffect": [
+        12007
+      ]
+    },
+    "2008": {
+      "id": 2008,
+      "quality": 2,
+      "relicEffect": [
+        12008
+      ]
+    },
+    "2009": {
+      "id": 2009,
+      "quality": 1,
+      "relicEffect": [
+        12009
+      ]
+    },
+    "2010": {
+      "id": 2010,
+      "quality": 1,
+      "relicEffect": [
+        12010
+      ]
+    },
+    "2011": {
+      "id": 2011,
+      "quality": 2,
+      "relicEffect": [
+        12011
+      ]
+    },
+    "2013": {
+      "id": 2013,
+      "quality": 3,
+      "relicEffect": [
+        12013
+      ]
+    },
+    "2014": {
+      "id": 2014,
+      "quality": 4,
+      "relicEffect": [
+        12014
+      ]
+    },
+    "2015": {
+      "id": 2015,
+      "quality": 2,
+      "relicEffect": [
+        12015
+      ]
+    },
+    "2016": {
+      "id": 2016,
+      "quality": 4,
+      "relicEffect": [
+        12016
+      ]
+    },
+    "2017": {
+      "id": 2017,
+      "quality": 4,
+      "relicEffect": [
+        12017
+      ]
+    },
+    "2018": {
+      "id": 2018,
+      "quality": 4,
+      "relicEffect": [
+        12018
+      ]
+    },
+    "2019": {
+      "id": 2019,
+      "quality": 4,
+      "relicEffect": [
+        12019
+      ]
+    },
+    "2020": {
+      "id": 2020,
+      "quality": 4,
+      "relicEffect": [
+        12020
+      ]
+    },
+    "2021": {
+      "id": 2021,
+      "quality": 4,
+      "relicEffect": [
+        12021
+      ]
+    },
+    "2022": {
+      "id": 2022,
+      "quality": 4,
+      "relicEffect": [
+        12022
+      ]
+    },
+    "2023": {
+      "id": 2023,
+      "quality": 4,
+      "relicEffect": [
+        12023
+      ]
+    },
+    "2024": {
+      "id": 2024,
+      "quality": 4,
+      "relicEffect": [
+        12024
+      ]
+    },
+    "2025": {
+      "id": 2025,
+      "quality": 4,
+      "relicEffect": [
+        12025
+      ]
+    },
+    "2026": {
+      "id": 2026,
+      "quality": 4,
+      "relicEffect": [
+        12026
+      ]
+    },
+    "2027": {
+      "id": 2027,
+      "quality": 4,
+      "relicEffect": [
+        12027
+      ]
+    },
+    "2028": {
+      "id": 2028,
+      "quality": 4,
+      "relicEffect": [
+        12028
+      ]
+    },
+    "2029": {
+      "id": 2029,
+      "quality": 4,
+      "relicEffect": [
+        12029
       ],
-      "unlockContion": 402029101
-    },
-    "10026": {
-      "id": 10026,
-      "quality": 3,
-      "relicEffect": [
-        126
-      ],
-      "unlockContion": 402029101
-    },
-    "10027": {
-      "id": 10027,
-      "quality": 4,
-      "relicEffect": [
-        127
-      ],
-      "unlockContion": 402029101
-    },
-    "10028": {
-      "id": 10028,
-      "quality": 2,
-      "relicEffect": [
-        128
-      ]
-    },
-    "10029": {
-      "id": 10029,
-      "quality": 2,
-      "relicEffect": [
-        129
-      ]
-    },
-    "10030": {
-      "id": 10030,
-      "quality": 2,
-      "relicEffect": [
-        130
-      ]
-    },
-    "10031": {
-      "id": 10031,
-      "quality": 2,
-      "relicEffect": [
-        131
-      ]
-    },
-    "10032": {
-      "id": 10032,
-      "quality": 2,
-      "relicEffect": [
-        132
-      ]
-    },
-    "10033": {
-      "id": 10033,
-      "quality": 2,
-      "relicEffect": [
-        133
-      ]
-    },
-    "10034": {
-      "id": 10034,
-      "quality": 2,
-      "relicEffect": [
-        134
-      ]
-    },
-    "10035": {
-      "id": 10035,
-      "quality": 1,
-      "relicEffect": [
-        135
-      ]
-    },
-    "10036": {
-      "id": 10036,
-      "quality": 1,
-      "relicEffect": [
-        136
-      ]
+      "lockType": 2,
+      "lockParam": 1118
     }
   }
 }

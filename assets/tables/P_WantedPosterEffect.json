@@ -1,214 +1,1631 @@
 {
   "P_WantedPosterEffect": {
-    "101": {
-      "id": 101,
+    "10011": {
+      "id": 10011,
+      "effectType": 11,
+      "effectParam": "901"
+    },
+    "10021": {
+      "id": 10021,
+      "effectType": 13,
+      "effectParam": "3001"
+    },
+    "10031": {
+      "id": 10031,
+      "effectType": 13,
+      "effectParam": "3002"
+    },
+    "10041": {
+      "id": 10041,
+      "effectType": 1,
+      "effectParam": "2=1000"
+    },
+    "10051": {
+      "id": 10051,
+      "effectType": 13,
+      "effectParam": "3003"
+    },
+    "10061": {
+      "id": 10061,
+      "effectType": 13,
+      "effectParam": "3004"
+    },
+    "10071": {
+      "id": 10071,
+      "effectType": 13,
+      "effectParam": "3005"
+    },
+    "10081": {
+      "id": 10081,
+      "effectType": 11,
+      "effectParam": "903"
+    },
+    "10091": {
+      "id": 10091,
+      "effectType": 11,
+      "effectParam": "902"
+    },
+    "10101": {
+      "id": 10101,
+      "effectType": 13,
+      "effectParam": "3006"
+    },
+    "10111": {
+      "id": 10111,
+      "effectType": 13,
+      "effectParam": "3007"
+    },
+    "10121": {
+      "id": 10121,
+      "excuteCount": 1,
+      "trigger": 2,
+      "effectType": 11,
+      "effectParam": "904"
+    },
+    "10131": {
+      "id": 10131,
+      "effectType": 1,
+      "effectParam": "7=2"
+    },
+    "10141": {
+      "id": 10141,
+      "effectType": 1,
+      "effectParam": "7=1"
+    },
+    "10151": {
+      "id": 10151,
+      "effectType": 13,
+      "effectParam": "3008"
+    },
+    "10161": {
+      "id": 10161,
+      "effectType": 1,
+      "effectParam": "9=1"
+    },
+    "10171": {
+      "id": 10171,
+      "effectType": 1,
+      "effectParam": "9=2"
+    },
+    "10181": {
+      "id": 10181,
+      "effectType": 1,
+      "effectParam": "4=2000"
+    },
+    "101001": {
+      "id": 101001,
+      "effectType": 13,
+      "effectParam": "2001"
+    },
+    "101002": {
+      "id": 101002,
+      "effectType": 13,
+      "effectParam": "2002"
+    },
+    "101003": {
+      "id": 101003,
+      "effectType": 13,
+      "effectParam": "2003"
+    },
+    "101004": {
+      "id": 101004,
+      "effectType": 13,
+      "effectParam": "2004"
+    },
+    "101005": {
+      "id": 101005,
+      "effectType": 13,
+      "effectParam": "2005"
+    },
+    "101006": {
+      "id": 101006,
+      "effectType": 13,
+      "effectParam": "2006"
+    },
+    "101007": {
+      "id": 101007,
+      "effectType": 13,
+      "effectParam": "2007"
+    },
+    "101008": {
+      "id": 101008,
+      "effectType": 13,
+      "effectParam": "2008"
+    },
+    "101009": {
+      "id": 101009,
+      "effectType": 13,
+      "effectParam": "2009"
+    },
+    "101010": {
+      "id": 101010,
+      "effectType": 13,
+      "effectParam": "2010"
+    },
+    "101011": {
+      "id": 101011,
+      "effectType": 13,
+      "effectParam": "2011"
+    },
+    "101012": {
+      "id": 101012,
+      "effectType": 13,
+      "effectParam": "2012"
+    },
+    "101013": {
+      "id": 101013,
+      "effectType": 13,
+      "effectParam": "2013"
+    },
+    "101014": {
+      "id": 101014,
+      "effectType": 13,
+      "effectParam": "2014"
+    },
+    "101015": {
+      "id": 101015,
+      "effectType": 13,
+      "effectParam": "2015"
+    },
+    "101016": {
+      "id": 101016,
+      "effectType": 13,
+      "effectParam": "2016"
+    },
+    "101017": {
+      "id": 101017,
+      "effectType": 13,
+      "effectParam": "2017"
+    },
+    "101018": {
+      "id": 101018,
+      "effectType": 13,
+      "effectParam": "2018"
+    },
+    "101019": {
+      "id": 101019,
+      "effectType": 13,
+      "effectParam": "2019"
+    },
+    "101020": {
+      "id": 101020,
+      "effectType": 13,
+      "effectParam": "2020"
+    },
+    "101021": {
+      "id": 101021,
+      "effectType": 13,
+      "effectParam": "2021"
+    },
+    "101022": {
+      "id": 101022,
+      "effectType": 13,
+      "effectParam": "2022"
+    },
+    "101023": {
+      "id": 101023,
+      "effectType": 13,
+      "effectParam": "2023"
+    },
+    "101024": {
+      "id": 101024,
+      "effectType": 13,
+      "effectParam": "2024"
+    },
+    "101025": {
+      "id": 101025,
+      "effectType": 13,
+      "effectParam": "2025"
+    },
+    "101026": {
+      "id": 101026,
+      "effectType": 13,
+      "effectParam": "2026"
+    },
+    "101027": {
+      "id": 101027,
+      "effectType": 13,
+      "effectParam": "2027"
+    },
+    "101028": {
+      "id": 101028,
+      "effectType": 13,
+      "effectParam": "2028"
+    },
+    "101029": {
+      "id": 101029,
+      "effectType": 13,
+      "effectParam": "2029"
+    },
+    "101030": {
+      "id": 101030,
+      "effectType": 13,
+      "effectParam": "2030"
+    },
+    "101031": {
+      "id": 101031,
+      "effectType": 13,
+      "effectParam": "2031"
+    },
+    "101032": {
+      "id": 101032,
+      "effectType": 13,
+      "effectParam": "2032"
+    },
+    "101033": {
+      "id": 101033,
+      "effectType": 13,
+      "effectParam": "2033"
+    },
+    "101034": {
+      "id": 101034,
+      "effectType": 13,
+      "effectParam": "2034#2035#2036"
+    },
+    "101035": {
+      "id": 101035,
+      "effectType": 13,
+      "effectParam": "2037#2038#2039"
+    },
+    "101036": {
+      "id": 101036,
+      "effectType": 13,
+      "effectParam": "2040#2041#2042"
+    },
+    "101037": {
+      "id": 101037,
+      "effectType": 13,
+      "effectParam": "2043"
+    },
+    "101038": {
+      "id": 101038,
+      "effectType": 13,
+      "effectParam": "2044"
+    },
+    "101039": {
+      "id": 101039,
+      "effectType": 13,
+      "effectParam": "2045"
+    },
+    "201001": {
+      "id": 201001,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 1,
       "effectParam": "2=-2500"
     },
-    "102": {
-      "id": 102,
+    "201002": {
+      "id": 201002,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 1,
       "effectParam": "2=5000"
     },
-    "103": {
-      "id": 103,
+    "201003": {
+      "id": 201003,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 1,
       "effectParam": "1=-3000"
     },
-    "104": {
-      "id": 104,
+    "201004": {
+      "id": 201004,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 1,
       "effectParam": "1=3000"
     },
-    "105": {
-      "id": 105,
+    "201005": {
+      "id": 201005,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 1,
       "effectParam": "3=-500"
     },
-    "106": {
-      "id": 106,
+    "201006": {
+      "id": 201006,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 1,
       "effectParam": "3=1000"
     },
-    "107": {
-      "id": 107,
-      "trigger": 0,
-      "effectType": 1,
-      "effectParam": "4=50#5=75#6=100"
+    "201007": {
+      "id": 201007,
+      "trigger": 3,
+      "conditionType": 1,
+      "conditionParam": "2",
+      "effectType": 14,
+      "effectParam": "50"
     },
-    "108": {
-      "id": 108,
+    "211007": {
+      "id": 211007,
+      "trigger": 3,
+      "conditionType": 1,
+      "conditionParam": "3",
+      "effectType": 14,
+      "effectParam": "75"
+    },
+    "221007": {
+      "id": 221007,
+      "trigger": 3,
+      "conditionType": 1,
+      "conditionParam": "4",
+      "effectType": 14,
+      "effectParam": "100"
+    },
+    "201008": {
+      "id": 201008,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 4,
-      "effectParam": "5000.0"
+      "effectParam": "5000"
     },
-    "109": {
-      "id": 109,
+    "201009": {
+      "id": 201009,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 5,
       "effectParam": "100#100"
     },
-    "110": {
-      "id": 110,
+    "201010": {
+      "id": 201010,
+      "excuteCount": 1,
       "trigger": 0,
       "effectType": 11,
-      "effectParam": "701.0"
+      "effectParam": "701"
     },
-    "111": {
-      "id": 111,
+    "201011": {
+      "id": 201011,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 11,
-      "effectParam": "702.0"
+      "effectType": 3,
+      "effectParam": "1001"
     },
-    "112": {
-      "id": 112,
+    "201012": {
+      "id": 201012,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "1=10000"
+      "effectType": 3,
+      "effectParam": "1002"
     },
-    "113": {
-      "id": 113,
+    "201013": {
+      "id": 201013,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "2=10000"
+      "effectType": 3,
+      "effectParam": "1003"
     },
-    "114": {
-      "id": 114,
+    "201014": {
+      "id": 201014,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "3=10000"
+      "effectType": 3,
+      "effectParam": "1004"
     },
-    "115": {
-      "id": 115,
+    "201015": {
+      "id": 201015,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "4=10000"
+      "effectType": 3,
+      "effectParam": "1005"
     },
-    "116": {
-      "id": 116,
+    "201016": {
+      "id": 201016,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "5=10000"
+      "effectType": 3,
+      "effectParam": "1006"
     },
-    "117": {
-      "id": 117,
+    "201017": {
+      "id": 201017,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "6=10000"
+      "effectType": 3,
+      "effectParam": "1007"
     },
-    "118": {
-      "id": 118,
+    "201018": {
+      "id": 201018,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "7=10000"
+      "effectType": 3,
+      "effectParam": "1008"
     },
-    "119": {
-      "id": 119,
+    "201019": {
+      "id": 201019,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 12,
-      "effectParam": "8=10000"
+      "effectType": 3,
+      "effectParam": "1009"
     },
-    "120": {
-      "id": 120,
+    "201020": {
+      "id": 201020,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 6,
-      "effectParam": "1#2"
+      "effectType": 3,
+      "effectParam": "1010"
     },
-    "121": {
-      "id": 121,
+    "201021": {
+      "id": 201021,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 8,
-      "effectParam": "1.0"
+      "effectType": 3,
+      "effectParam": "1011"
     },
-    "122": {
-      "id": 122,
+    "201022": {
+      "id": 201022,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 7,
-      "effectParam": "1#-2"
+      "effectType": 3,
+      "effectParam": "1012"
     },
-    "123": {
-      "id": 123,
+    "201023": {
+      "id": 201023,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 10,
-      "effectParam": "1.0"
+      "effectType": 3,
+      "effectParam": "1013"
     },
-    "124": {
-      "id": 124,
+    "201024": {
+      "id": 201024,
+      "excuteCount": 1,
       "trigger": 0,
-      "effectType": 9,
-      "effectParam": "-1.0"
+      "effectType": 15,
+      "effectParam": "2=2500"
     },
-    "125": {
-      "id": 125,
-      "trigger": 0
-    },
-    "126": {
-      "id": 126,
-      "trigger": 0
-    },
-    "127": {
-      "id": 127,
-      "trigger": 0
-    },
-    "128": {
-      "id": 128,
+    "201025": {
+      "id": 201025,
+      "excuteCount": 1,
       "trigger": 0,
+      "effectType": 3,
+      "effectParam": "1015"
+    },
+    "201026": {
+      "id": 201026,
+      "excuteCount": 1,
+      "trigger": 0,
+      "effectType": 3,
+      "effectParam": "1016"
+    },
+    "11001": {
+      "id": 11001,
       "effectType": 13,
-      "effectParam": "703.0"
+      "effectParam": "3101"
     },
-    "129": {
-      "id": 129,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1001.0"
+    "11002": {
+      "id": 11002,
+      "effectType": 11,
+      "effectParam": "901"
     },
-    "130": {
-      "id": 130,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1002.0"
+    "11003": {
+      "id": 11003,
+      "effectType": 13,
+      "effectParam": "3103"
     },
-    "131": {
-      "id": 131,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1003.0"
+    "11004": {
+      "id": 11004,
+      "effectType": 13,
+      "effectParam": "3104"
     },
-    "132": {
-      "id": 132,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1004.0"
+    "11005": {
+      "id": 11005,
+      "effectType": 1,
+      "effectParam": "9=2"
     },
-    "133": {
-      "id": 133,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1005.0"
+    "11006": {
+      "id": 11006,
+      "effectType": 13,
+      "effectParam": "3106"
     },
-    "134": {
-      "id": 134,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1006#1009"
+    "11007": {
+      "id": 11007,
+      "effectType": 1,
+      "effectParam": "9=1"
     },
-    "135": {
-      "id": 135,
-      "trigger": 0,
-      "effectType": 3,
-      "effectParam": "1007.0"
+    "11008": {
+      "id": 11008,
+      "effectType": 13,
+      "effectParam": "3108"
     },
-    "136": {
-      "id": 136,
-      "trigger": 0,
+    "11009": {
+      "id": 11009,
+      "effectType": 11,
+      "effectParam": "903"
+    },
+    "11010": {
+      "id": 11010,
+      "effectType": 13,
+      "effectParam": "3110"
+    },
+    "11011": {
+      "id": 11011,
+      "effectType": 1,
+      "effectParam": "2=1000"
+    },
+    "11012": {
+      "id": 11012,
+      "effectType": 1,
+      "effectParam": "7=1"
+    },
+    "11013": {
+      "id": 11013,
+      "effectType": 11,
+      "effectParam": "902"
+    },
+    "11014": {
+      "id": 11014,
+      "effectType": 13,
+      "effectParam": "3114"
+    },
+    "11015": {
+      "id": 11015,
+      "effectType": 13,
+      "effectParam": "3115"
+    },
+    "11016": {
+      "id": 11016,
+      "effectType": 1,
+      "effectParam": "7=2"
+    },
+    "11017": {
+      "id": 11017,
+      "effectType": 13,
+      "effectParam": "3117"
+    },
+    "11019": {
+      "id": 11019,
+      "effectType": 13,
+      "effectParam": "3119"
+    },
+    "11020": {
+      "id": 11020,
+      "effectType": 13,
+      "effectParam": "3120"
+    },
+    "11021": {
+      "id": 11021,
+      "effectType": 13,
+      "effectParam": "3121"
+    },
+    "11023": {
+      "id": 11023,
+      "effectType": 13,
+      "effectParam": "3123"
+    },
+    "11024": {
+      "id": 11024,
+      "excuteCount": 1,
+      "trigger": 2,
+      "effectType": 11,
+      "effectParam": "904"
+    },
+    "11025": {
+      "id": 11025,
+      "effectType": 13,
+      "effectParam": "3125"
+    },
+    "11027": {
+      "id": 11027,
+      "effectType": 13,
+      "effectParam": "3127"
+    },
+    "11028": {
+      "id": 11028,
+      "effectType": 13,
+      "effectParam": "3128"
+    },
+    "11029": {
+      "id": 11029,
+      "effectType": 13,
+      "effectParam": "3129"
+    },
+    "11031": {
+      "id": 11031,
+      "effectType": 13,
+      "effectParam": "3131"
+    },
+    "11033": {
+      "id": 11033,
+      "effectType": 13,
+      "effectParam": "3133"
+    },
+    "11034": {
+      "id": 11034,
+      "effectType": 13,
+      "effectParam": "3134"
+    },
+    "11035": {
+      "id": 11035,
+      "effectType": 1,
+      "effectParam": "4=2000"
+    },
+    "11037": {
+      "id": 11037,
+      "effectType": 13,
+      "effectParam": "3137"
+    },
+    "11039": {
+      "id": 11039,
+      "effectType": 13,
+      "effectParam": "3139"
+    },
+    "11040": {
+      "id": 11040,
+      "effectType": 13,
+      "effectParam": "3140"
+    },
+    "11041": {
+      "id": 11041,
+      "effectType": 13,
+      "effectParam": "3141"
+    },
+    "11042": {
+      "id": 11042,
+      "effectType": 13,
+      "effectParam": "3142"
+    },
+    "11043": {
+      "id": 11043,
+      "effectType": 13,
+      "effectParam": "3143"
+    },
+    "11044": {
+      "id": 11044,
+      "effectType": 13,
+      "effectParam": "3144"
+    },
+    "11045": {
+      "id": 11045,
+      "effectType": 13,
+      "effectParam": "3145"
+    },
+    "11046": {
+      "id": 11046,
+      "effectType": 13,
+      "effectParam": "3146"
+    },
+    "11047": {
+      "id": 11047,
+      "effectType": 13,
+      "effectParam": "3147"
+    },
+    "11048": {
+      "id": 11048,
+      "effectType": 13,
+      "effectParam": "3148"
+    },
+    "11049": {
+      "id": 11049,
+      "effectType": 13,
+      "effectParam": "3149"
+    },
+    "11050": {
+      "id": 11050,
+      "effectType": 13,
+      "effectParam": "3150"
+    },
+    "11051": {
+      "id": 11051,
+      "effectType": 13,
+      "effectParam": "3151"
+    },
+    "11052": {
+      "id": 11052,
+      "effectType": 13,
+      "effectParam": "3152"
+    },
+    "11053": {
+      "id": 11053,
+      "effectType": 13,
+      "effectParam": "3153"
+    },
+    "11054": {
+      "id": 11054,
+      "effectType": 13,
+      "effectParam": "3154"
+    },
+    "110101": {
+      "id": 110101,
       "effectType": 3,
-      "effectParam": "1008.0"
+      "effectParam": "110101"
+    },
+    "110102": {
+      "id": 110102,
+      "effectType": 3,
+      "effectParam": "110102"
+    },
+    "110103": {
+      "id": 110103,
+      "effectType": 3,
+      "effectParam": "110103"
+    },
+    "110104": {
+      "id": 110104,
+      "effectType": 3,
+      "effectParam": "110104"
+    },
+    "110105": {
+      "id": 110105,
+      "effectType": 3,
+      "effectParam": "110105"
+    },
+    "110106": {
+      "id": 110106,
+      "effectType": 3,
+      "effectParam": "110106"
+    },
+    "110107": {
+      "id": 110107,
+      "effectType": 3,
+      "effectParam": "110107"
+    },
+    "110108": {
+      "id": 110108,
+      "effectType": 3,
+      "effectParam": "110108"
+    },
+    "110201": {
+      "id": 110201,
+      "effectType": 3,
+      "effectParam": "110201"
+    },
+    "110202": {
+      "id": 110202,
+      "effectType": 3,
+      "effectParam": "110202"
+    },
+    "110203": {
+      "id": 110203,
+      "effectType": 3,
+      "effectParam": "110203"
+    },
+    "110204": {
+      "id": 110204,
+      "effectType": 3,
+      "effectParam": "110204"
+    },
+    "110205": {
+      "id": 110205,
+      "effectType": 3,
+      "effectParam": "110205"
+    },
+    "110206": {
+      "id": 110206,
+      "effectType": 3,
+      "effectParam": "110206"
+    },
+    "110207": {
+      "id": 110207,
+      "effectType": 3,
+      "effectParam": "110207"
+    },
+    "110208": {
+      "id": 110208,
+      "effectType": 3,
+      "effectParam": "110208"
+    },
+    "110301": {
+      "id": 110301,
+      "effectType": 3,
+      "effectParam": "110301"
+    },
+    "110302": {
+      "id": 110302,
+      "effectType": 3,
+      "effectParam": "110302"
+    },
+    "110303": {
+      "id": 110303,
+      "effectType": 3,
+      "effectParam": "110303"
+    },
+    "110304": {
+      "id": 110304,
+      "effectType": 3,
+      "effectParam": "110304"
+    },
+    "110305": {
+      "id": 110305,
+      "effectType": 3,
+      "effectParam": "110305"
+    },
+    "110306": {
+      "id": 110306,
+      "effectType": 3,
+      "effectParam": "110306"
+    },
+    "110307": {
+      "id": 110307,
+      "effectType": 3,
+      "effectParam": "110307"
+    },
+    "110308": {
+      "id": 110308,
+      "effectType": 3,
+      "effectParam": "110308"
+    },
+    "110309": {
+      "id": 110309,
+      "effectType": 3,
+      "effectParam": "110309"
+    },
+    "110401": {
+      "id": 110401,
+      "effectType": 3,
+      "effectParam": "110401"
+    },
+    "110402": {
+      "id": 110402,
+      "effectType": 3,
+      "effectParam": "110402"
+    },
+    "110403": {
+      "id": 110403,
+      "effectType": 3,
+      "effectParam": "110403"
+    },
+    "110404": {
+      "id": 110404,
+      "effectType": 3,
+      "effectParam": "110404"
+    },
+    "110405": {
+      "id": 110405,
+      "effectType": 3,
+      "effectParam": "110405"
+    },
+    "110406": {
+      "id": 110406,
+      "effectType": 3,
+      "effectParam": "110406"
+    },
+    "110407": {
+      "id": 110407,
+      "effectType": 3,
+      "effectParam": "110407"
+    },
+    "110408": {
+      "id": 110408,
+      "effectType": 3,
+      "effectParam": "110408"
+    },
+    "110409": {
+      "id": 110409,
+      "effectType": 3,
+      "effectParam": "110409"
+    },
+    "110410": {
+      "id": 110410,
+      "effectType": 3,
+      "effectParam": "110410"
+    },
+    "110411": {
+      "id": 110411,
+      "effectType": 3,
+      "effectParam": "110411"
+    },
+    "111101": {
+      "id": 111101,
+      "effectType": 3,
+      "effectParam": "111101"
+    },
+    "111102": {
+      "id": 111102,
+      "effectType": 3,
+      "effectParam": "111102"
+    },
+    "111103": {
+      "id": 111103,
+      "effectType": 3,
+      "effectParam": "111103"
+    },
+    "111104": {
+      "id": 111104,
+      "effectType": 3,
+      "effectParam": "111104"
+    },
+    "111105": {
+      "id": 111105,
+      "effectType": 3,
+      "effectParam": "111105"
+    },
+    "111106": {
+      "id": 111106,
+      "effectType": 3,
+      "effectParam": "111106"
+    },
+    "111107": {
+      "id": 111107,
+      "effectType": 3,
+      "effectParam": "111107"
+    },
+    "111108": {
+      "id": 111108,
+      "effectType": 3,
+      "effectParam": "111108"
+    },
+    "111109": {
+      "id": 111109,
+      "effectType": 3,
+      "effectParam": "111109"
+    },
+    "111201": {
+      "id": 111201,
+      "effectType": 3,
+      "effectParam": "111201"
+    },
+    "111202": {
+      "id": 111202,
+      "effectType": 3,
+      "effectParam": "111202"
+    },
+    "111203": {
+      "id": 111203,
+      "effectType": 3,
+      "effectParam": "111203"
+    },
+    "111204": {
+      "id": 111204,
+      "effectType": 3,
+      "effectParam": "111204"
+    },
+    "111205": {
+      "id": 111205,
+      "effectType": 3,
+      "effectParam": "111205"
+    },
+    "111206": {
+      "id": 111206,
+      "effectType": 3,
+      "effectParam": "111206"
+    },
+    "111207": {
+      "id": 111207,
+      "effectType": 3,
+      "effectParam": "111207"
+    },
+    "111208": {
+      "id": 111208,
+      "effectType": 3,
+      "effectParam": "111208"
+    },
+    "111209": {
+      "id": 111209,
+      "effectType": 3,
+      "effectParam": "111209"
+    },
+    "111210": {
+      "id": 111210,
+      "effectType": 3,
+      "effectParam": "111210"
+    },
+    "112101": {
+      "id": 112101,
+      "effectType": 3,
+      "effectParam": "112101"
+    },
+    "112102": {
+      "id": 112102,
+      "effectType": 3,
+      "effectParam": "112102"
+    },
+    "112103": {
+      "id": 112103,
+      "effectType": 3,
+      "effectParam": "112103"
+    },
+    "112104": {
+      "id": 112104,
+      "effectType": 3,
+      "effectParam": "112104"
+    },
+    "112105": {
+      "id": 112105,
+      "effectType": 3,
+      "effectParam": "112105"
+    },
+    "112106": {
+      "id": 112106,
+      "effectType": 3,
+      "effectParam": "112106"
+    },
+    "112107": {
+      "id": 112107,
+      "effectType": 3,
+      "effectParam": "112107"
+    },
+    "112108": {
+      "id": 112108,
+      "effectType": 3,
+      "effectParam": "112108"
+    },
+    "112201": {
+      "id": 112201,
+      "effectType": 3,
+      "effectParam": "112201"
+    },
+    "112202": {
+      "id": 112202,
+      "effectType": 3,
+      "effectParam": "112202"
+    },
+    "112203": {
+      "id": 112203,
+      "effectType": 3,
+      "effectParam": "112203"
+    },
+    "112204": {
+      "id": 112204,
+      "effectType": 3,
+      "effectParam": "112204"
+    },
+    "112205": {
+      "id": 112205,
+      "effectType": 3,
+      "effectParam": "112205"
+    },
+    "112206": {
+      "id": 112206,
+      "effectType": 3,
+      "effectParam": "112206"
+    },
+    "112207": {
+      "id": 112207,
+      "effectType": 3,
+      "effectParam": "112207"
+    },
+    "112208": {
+      "id": 112208,
+      "effectType": 3,
+      "effectParam": "112208"
+    },
+    "112209": {
+      "id": 112209,
+      "effectType": 3,
+      "effectParam": "112209"
+    },
+    "112301": {
+      "id": 112301,
+      "effectType": 3,
+      "effectParam": "112301"
+    },
+    "112302": {
+      "id": 112302,
+      "effectType": 3,
+      "effectParam": "112302"
+    },
+    "112303": {
+      "id": 112303,
+      "effectType": 3,
+      "effectParam": "112303"
+    },
+    "112304": {
+      "id": 112304,
+      "effectType": 3,
+      "effectParam": "112304"
+    },
+    "112305": {
+      "id": 112305,
+      "effectType": 3,
+      "effectParam": "112305"
+    },
+    "112306": {
+      "id": 112306,
+      "effectType": 3,
+      "effectParam": "112306"
+    },
+    "112307": {
+      "id": 112307,
+      "effectType": 3,
+      "effectParam": "112307"
+    },
+    "112308": {
+      "id": 112308,
+      "effectType": 3,
+      "effectParam": "112308"
+    },
+    "112309": {
+      "id": 112309,
+      "effectType": 3,
+      "effectParam": "112309"
+    },
+    "114101": {
+      "id": 114101,
+      "effectType": 3,
+      "effectParam": "114101"
+    },
+    "114102": {
+      "id": 114102,
+      "effectType": 3,
+      "effectParam": "114102"
+    },
+    "114103": {
+      "id": 114103,
+      "effectType": 3,
+      "effectParam": "114103"
+    },
+    "114201": {
+      "id": 114201,
+      "effectType": 3,
+      "effectParam": "114201"
+    },
+    "114202": {
+      "id": 114202,
+      "effectType": 3,
+      "effectParam": "114202"
+    },
+    "114203": {
+      "id": 114203,
+      "effectType": 3,
+      "effectParam": "114203"
+    },
+    "114204": {
+      "id": 114204,
+      "effectType": 3,
+      "effectParam": "114204"
+    },
+    "114301": {
+      "id": 114301,
+      "effectType": 3,
+      "effectParam": "114301"
+    },
+    "114302": {
+      "id": 114302,
+      "effectType": 3,
+      "effectParam": "114302"
+    },
+    "114303": {
+      "id": 114303,
+      "effectType": 3,
+      "effectParam": "114303"
+    },
+    "114304": {
+      "id": 114304,
+      "effectType": 3,
+      "effectParam": "114304"
+    },
+    "114401": {
+      "id": 114401,
+      "effectType": 3,
+      "effectParam": "114401"
+    },
+    "114601": {
+      "id": 114601,
+      "effectType": 3,
+      "effectParam": "114601"
+    },
+    "113101": {
+      "id": 113101,
+      "effectType": 3,
+      "effectParam": "113101"
+    },
+    "113102": {
+      "id": 113102,
+      "effectType": 3,
+      "effectParam": "113102"
+    },
+    "113103": {
+      "id": 113103,
+      "effectType": 3,
+      "effectParam": "113103"
+    },
+    "113104": {
+      "id": 113104,
+      "effectType": 3,
+      "effectParam": "113104"
+    },
+    "113105": {
+      "id": 113105,
+      "effectType": 3,
+      "effectParam": "113105"
+    },
+    "113106": {
+      "id": 113106,
+      "effectType": 3,
+      "effectParam": "113106"
+    },
+    "113107": {
+      "id": 113107,
+      "effectType": 3,
+      "effectParam": "113107"
+    },
+    "113108": {
+      "id": 113108,
+      "effectType": 3,
+      "effectParam": "113108"
+    },
+    "113109": {
+      "id": 113109,
+      "effectType": 3,
+      "effectParam": "113109"
+    },
+    "113110": {
+      "id": 113110,
+      "effectType": 3,
+      "effectParam": "113110"
+    },
+    "113111": {
+      "id": 113111,
+      "effectType": 3,
+      "effectParam": "113111"
+    },
+    "113112": {
+      "id": 113112,
+      "effectType": 3,
+      "effectParam": "113112"
+    },
+    "113113": {
+      "id": 113113,
+      "effectType": 3,
+      "effectParam": "113113"
+    },
+    "113114": {
+      "id": 113114,
+      "effectType": 3,
+      "effectParam": "113114"
+    },
+    "113115": {
+      "id": 113115,
+      "effectType": 3,
+      "effectParam": "113115"
+    },
+    "113116": {
+      "id": 113116,
+      "effectType": 3,
+      "effectParam": "113116"
+    },
+    "113117": {
+      "id": 113117,
+      "trigger": 2,
+      "effectType": 16,
+      "effectParam": "10"
+    },
+    "113118": {
+      "id": 113118,
+      "effectType": 3,
+      "effectParam": "113118"
+    },
+    "12001": {
+      "id": 12001,
+      "effectType": 1,
+      "effectParam": "8=1"
+    },
+    "12002": {
+      "id": 12002,
+      "effectType": 1,
+      "effectParam": "9=1"
+    },
+    "12003": {
+      "id": 12003,
+      "effectType": 1,
+      "effectParam": "7=1"
+    },
+    "12004": {
+      "id": 12004,
+      "effectType": 11,
+      "effectParam": "704"
+    },
+    "12005": {
+      "id": 12005,
+      "trigger": 4,
+      "conditionType": 2,
+      "conditionParam": "400",
+      "effectType": 11,
+      "effectParam": "705"
+    },
+    "12006": {
+      "id": 12006,
+      "effectType": 1,
+      "effectParam": "2=-2500"
+    },
+    "12007": {
+      "id": 12007,
+      "effectType": 1,
+      "effectParam": "2=5000"
+    },
+    "12008": {
+      "id": 12008,
+      "effectType": 1,
+      "effectParam": "1=-3000"
+    },
+    "12009": {
+      "id": 12009,
+      "effectType": 1,
+      "effectParam": "1=3000"
+    },
+    "12010": {
+      "id": 12010,
+      "effectType": 1,
+      "effectParam": "3=-500"
+    },
+    "12011": {
+      "id": 12011,
+      "effectType": 1,
+      "effectParam": "3=1000"
+    },
+    "12013": {
+      "id": 12013,
+      "effectType": 4,
+      "effectParam": "5000"
+    },
+    "12014": {
+      "id": 12014,
+      "effectType": 5,
+      "effectParam": "100#100"
+    },
+    "12015": {
+      "id": 12015,
+      "effectType": 11,
+      "effectParam": "701"
+    },
+    "12016": {
+      "id": 12016,
+      "effectType": 3,
+      "effectParam": "12016"
+    },
+    "12017": {
+      "id": 12017,
+      "effectType": 3,
+      "effectParam": "12017"
+    },
+    "12018": {
+      "id": 12018,
+      "effectType": 3,
+      "effectParam": "12018"
+    },
+    "12019": {
+      "id": 12019,
+      "effectType": 3,
+      "effectParam": "12019"
+    },
+    "12020": {
+      "id": 12020,
+      "effectType": 3,
+      "effectParam": "12020"
+    },
+    "12021": {
+      "id": 12021,
+      "effectType": 3,
+      "effectParam": "12021"
+    },
+    "12022": {
+      "id": 12022,
+      "effectType": 3,
+      "effectParam": "12022"
+    },
+    "12023": {
+      "id": 12023,
+      "effectType": 3,
+      "effectParam": "12023"
+    },
+    "12024": {
+      "id": 12024,
+      "effectType": 3,
+      "effectParam": "12024"
+    },
+    "12025": {
+      "id": 12025,
+      "effectType": 3,
+      "effectParam": "12025"
+    },
+    "12026": {
+      "id": 12026,
+      "effectType": 3,
+      "effectParam": "12026"
+    },
+    "12027": {
+      "id": 12027,
+      "effectType": 3,
+      "effectParam": "12027"
+    },
+    "12028": {
+      "id": 12028,
+      "effectType": 3,
+      "effectParam": "12028"
+    },
+    "12029": {
+      "id": 12029,
+      "effectType": 3,
+      "effectParam": "12029"
+    },
+    "1100101": {
+      "id": 1100101,
+      "effectType": 3,
+      "effectParam": "1100101"
+    },
+    "1100201": {
+      "id": 1100201,
+      "effectType": 3,
+      "effectParam": "1100201"
+    },
+    "1100301": {
+      "id": 1100301,
+      "effectType": 3,
+      "effectParam": "1100301"
+    },
+    "1100401": {
+      "id": 1100401,
+      "effectType": 3,
+      "effectParam": "1100401"
+    },
+    "1100601": {
+      "id": 1100601,
+      "effectType": 3,
+      "effectParam": "1100601"
+    },
+    "1100701": {
+      "id": 1100701,
+      "effectType": 3,
+      "effectParam": "1100701"
+    },
+    "1150101": {
+      "id": 1150101,
+      "effectType": 3,
+      "effectParam": "1150101"
+    },
+    "1150201": {
+      "id": 1150201,
+      "effectType": 3,
+      "effectParam": "1150201"
+    },
+    "1150501": {
+      "id": 1150501,
+      "effectType": 3,
+      "effectParam": "1150501"
+    },
+    "1101601": {
+      "id": 1101601,
+      "effectType": 3,
+      "effectParam": "1101601"
+    },
+    "1100501": {
+      "id": 1100501,
+      "effectType": 3,
+      "effectParam": "1100501"
+    },
+    "1150401": {
+      "id": 1150401,
+      "effectType": 3,
+      "effectParam": "1150401"
+    },
+    "1150301": {
+      "id": 1150301,
+      "effectType": 3,
+      "effectParam": "1150301"
+    },
+    "1100801": {
+      "id": 1100801,
+      "effectType": 3,
+      "effectParam": "1100801"
+    },
+    "1100901": {
+      "id": 1100901,
+      "effectType": 3,
+      "effectParam": "1100901"
+    },
+    "1101101": {
+      "id": 1101101,
+      "effectType": 3,
+      "effectParam": "1101101"
+    },
+    "1101301": {
+      "id": 1101301,
+      "effectType": 3,
+      "effectParam": "1101301"
+    },
+    "1101401": {
+      "id": 1101401,
+      "effectType": 3,
+      "effectParam": "1101401"
+    },
+    "1150701": {
+      "id": 1150701,
+      "effectType": 3,
+      "effectParam": "1150701"
+    },
+    "1150801": {
+      "id": 1150801,
+      "effectType": 3,
+      "effectParam": "1150801"
+    },
+    "1100102": {
+      "id": 1100102,
+      "effectType": 3,
+      "effectParam": "1100102"
+    },
+    "1100202": {
+      "id": 1100202,
+      "effectType": 3,
+      "effectParam": "1100202"
+    },
+    "1100302": {
+      "id": 1100302,
+      "effectType": 3,
+      "effectParam": "1100302"
+    },
+    "1100402": {
+      "id": 1100402,
+      "effectType": 3,
+      "effectParam": "1100402"
+    },
+    "1100602": {
+      "id": 1100602,
+      "effectType": 3,
+      "effectParam": "1100602"
+    },
+    "1100702": {
+      "id": 1100702,
+      "effectType": 3,
+      "effectParam": "1100702"
+    },
+    "1150102": {
+      "id": 1150102,
+      "effectType": 3,
+      "effectParam": "1150102"
+    },
+    "1150202": {
+      "id": 1150202,
+      "effectType": 3,
+      "effectParam": "1150202"
+    },
+    "1150502": {
+      "id": 1150502,
+      "effectType": 3,
+      "effectParam": "1150502"
+    },
+    "1101602": {
+      "id": 1101602,
+      "effectType": 3,
+      "effectParam": "1101602"
+    },
+    "1100502": {
+      "id": 1100502,
+      "effectType": 3,
+      "effectParam": "1100502"
+    },
+    "1150402": {
+      "id": 1150402,
+      "effectType": 3,
+      "effectParam": "1150402"
+    },
+    "1150302": {
+      "id": 1150302,
+      "effectType": 3,
+      "effectParam": "1150302"
+    },
+    "1100802": {
+      "id": 1100802,
+      "effectType": 3,
+      "effectParam": "1100802"
+    },
+    "1100902": {
+      "id": 1100902,
+      "effectType": 3,
+      "effectParam": "1100902"
+    },
+    "1101102": {
+      "id": 1101102,
+      "effectType": 3,
+      "effectParam": "1101102"
+    },
+    "1101302": {
+      "id": 1101302,
+      "effectType": 3,
+      "effectParam": "1101302"
+    },
+    "1101402": {
+      "id": 1101402,
+      "effectType": 3,
+      "effectParam": "1101402"
+    },
+    "1150702": {
+      "id": 1150702,
+      "effectType": 3,
+      "effectParam": "1150702"
+    },
+    "1150802": {
+      "id": 1150802,
+      "effectType": 3,
+      "effectParam": "1150802"
     }
   }
 }

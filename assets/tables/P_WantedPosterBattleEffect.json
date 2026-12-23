@@ -38,10 +38,8 @@
     },
     "106": {
       "id": 106,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
-        11027,
-        11028,
         11029
       ]
     },
@@ -434,21 +432,21 @@
     },
     "1000101": {
       "id": 1000101,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
         10028
       ]
     },
     "1000102": {
       "id": 1000102,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10029
       ]
     },
     "1000103": {
       "id": 1000103,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10030
       ]
@@ -461,7 +459,7 @@
     },
     "1000105": {
       "id": 1000105,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10038
       ]
@@ -475,7 +473,7 @@
     },
     "1000107": {
       "id": 1000107,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
         10040
       ]
@@ -500,21 +498,21 @@
     },
     "1000111": {
       "id": 1000111,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10034
       ]
     },
     "1000112": {
       "id": 1000112,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10035
       ]
     },
     "1000113": {
       "id": 1000113,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10036
       ]
@@ -527,15 +525,7 @@
     },
     "1000115": {
       "id": 1000115,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        81001,
-        81002,
-        81003,
-        83001,
-        83002,
-        83003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10042
       ]
@@ -549,7 +539,7 @@
     },
     "1000117": {
       "id": 1000117,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
         10044
       ]
@@ -568,14 +558,14 @@
     },
     "1000120": {
       "id": 1000120,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10047
       ]
     },
     "1000121": {
       "id": 1000121,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10048
       ]
@@ -620,10 +610,7 @@
     },
     "1000128": {
       "id": 1000128,
-      "affixTargetType": 8,
-      "affixTargetParam": [
-        1
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10055
       ]
@@ -642,31 +629,28 @@
     },
     "1000131": {
       "id": 1000131,
-      "affixTargetType": 7,
-      "affixTargetParam": [
-        3
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10058
       ]
     },
     "1000132": {
       "id": 1000132,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
         10059
       ]
     },
     "1000133": {
       "id": 1000133,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
         10060
       ]
     },
     "1000134": {
       "id": 1000134,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
         10061
       ]
@@ -685,24 +669,14 @@
     },
     "1000137": {
       "id": 1000137,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        81001,
-        81002,
-        81003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10064
       ]
     },
     "1000138": {
       "id": 1000138,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        81001,
-        81002,
-        81003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10065
       ]
@@ -757,30 +731,21 @@
     },
     "1000147": {
       "id": 1000147,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        81001
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11063
       ]
     },
     "1000148": {
       "id": 1000148,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        81002
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11063
       ]
     },
     "1000149": {
       "id": 1000149,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        81003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11063
       ]
@@ -799,22 +764,14 @@
     },
     "1000152": {
       "id": 1000152,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        82002,
-        82003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10079
       ]
     },
     "1000153": {
       "id": 1000153,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        82002,
-        82003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10080
       ]
@@ -869,31 +826,21 @@
     },
     "1000162": {
       "id": 1000162,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        82002,
-        82003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10089
       ]
     },
     "1000163": {
       "id": 1000163,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        82002
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11058
       ]
     },
     "1000164": {
       "id": 1000164,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        82003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11058
       ]
@@ -912,24 +859,14 @@
     },
     "1000167": {
       "id": 1000167,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        83001,
-        83002,
-        83003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10094
       ]
     },
     "1000168": {
       "id": 1000168,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        83001,
-        83002,
-        83003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         10095
       ]
@@ -984,30 +921,21 @@
     },
     "1000177": {
       "id": 1000177,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        83001
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11067
       ]
     },
     "1000178": {
       "id": 1000178,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        83002
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11068
       ]
     },
     "1000179": {
       "id": 1000179,
-      "affixTargetType": 5,
-      "affixTargetParam": [
-        83003
-      ],
+      "affixTargetType": 1,
       "affixList": [
         11069
       ]
@@ -1028,65 +956,1659 @@
     },
     "1001": {
       "id": 1001,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
-        12001
+        19001
       ]
     },
     "1002": {
       "id": 1002,
-      "affixTargetType": 0,
+      "affixTargetType": 1,
       "affixList": [
-        12002
+        19002
       ]
     },
     "1003": {
       "id": 1003,
       "affixTargetType": 1,
       "affixList": [
-        12003
+        19003
       ]
     },
     "1004": {
       "id": 1004,
       "affixTargetType": 1,
       "affixList": [
-        12004
+        19004
       ]
     },
     "1005": {
       "id": 1005,
       "affixTargetType": 1,
       "affixList": [
-        12005
+        19005
       ]
     },
     "1006": {
       "id": 1006,
       "affixTargetType": 1,
       "affixList": [
-        12006
+        19006
       ]
     },
     "1007": {
       "id": 1007,
       "affixTargetType": 1,
       "affixList": [
-        12007
+        19007
       ]
     },
     "1008": {
       "id": 1008,
       "affixTargetType": 1,
       "affixList": [
-        12008
+        19008
       ]
     },
     "1009": {
       "id": 1009,
-      "affixTargetType": 2,
+      "affixTargetType": 1,
       "affixList": [
-        12009
+        19009
+      ]
+    },
+    "1010": {
+      "id": 1010,
+      "affixTargetType": 1,
+      "affixList": [
+        19010
+      ]
+    },
+    "1011": {
+      "id": 1011,
+      "affixTargetType": 1,
+      "affixList": [
+        19011
+      ]
+    },
+    "1012": {
+      "id": 1012,
+      "affixTargetType": 1,
+      "affixList": [
+        19012
+      ]
+    },
+    "1013": {
+      "id": 1013,
+      "affixTargetType": 1,
+      "affixList": [
+        19013
+      ]
+    },
+    "1014": {
+      "id": 1014,
+      "affixTargetType": 1,
+      "affixList": [
+        19014
+      ]
+    },
+    "1015": {
+      "id": 1015,
+      "affixTargetType": 1,
+      "affixList": [
+        19015
+      ]
+    },
+    "1016": {
+      "id": 1016,
+      "affixTargetType": 1,
+      "affixList": [
+        19016
+      ]
+    },
+    "110101": {
+      "id": 110101,
+      "affixTargetType": 1,
+      "affixList": [
+        18136,
+        18248
+      ]
+    },
+    "110102": {
+      "id": 110102,
+      "affixTargetType": 1,
+      "affixList": [
+        18137,
+        18248
+      ]
+    },
+    "110103": {
+      "id": 110103,
+      "affixTargetType": 1,
+      "affixList": [
+        18138,
+        18248
+      ]
+    },
+    "110104": {
+      "id": 110104,
+      "affixTargetType": 1,
+      "affixList": [
+        18139,
+        18249
+      ]
+    },
+    "110105": {
+      "id": 110105,
+      "affixTargetType": 1,
+      "affixList": [
+        18140,
+        18249
+      ]
+    },
+    "110106": {
+      "id": 110106,
+      "affixTargetType": 1,
+      "affixList": [
+        18141,
+        18249
+      ]
+    },
+    "110107": {
+      "id": 110107,
+      "affixTargetType": 1,
+      "affixList": [
+        18142,
+        18250
+      ]
+    },
+    "110108": {
+      "id": 110108,
+      "affixTargetType": 1,
+      "affixList": [
+        18143,
+        18251
+      ]
+    },
+    "110201": {
+      "id": 110201,
+      "affixTargetType": 1,
+      "affixList": [
+        18144,
+        18248
+      ]
+    },
+    "110202": {
+      "id": 110202,
+      "affixTargetType": 1,
+      "affixList": [
+        18145,
+        18248
+      ]
+    },
+    "110203": {
+      "id": 110203,
+      "affixTargetType": 1,
+      "affixList": [
+        18146,
+        18248
+      ]
+    },
+    "110204": {
+      "id": 110204,
+      "affixTargetType": 1,
+      "affixList": [
+        18147,
+        18249
+      ]
+    },
+    "110205": {
+      "id": 110205,
+      "affixTargetType": 1,
+      "affixList": [
+        18148,
+        18249
+      ]
+    },
+    "110206": {
+      "id": 110206,
+      "affixTargetType": 1,
+      "affixList": [
+        18149,
+        18249
+      ]
+    },
+    "110207": {
+      "id": 110207,
+      "affixTargetType": 1,
+      "affixList": [
+        18150,
+        18250
+      ]
+    },
+    "110208": {
+      "id": 110208,
+      "affixTargetType": 1,
+      "affixList": [
+        18151,
+        18251
+      ]
+    },
+    "110301": {
+      "id": 110301,
+      "affixTargetType": 1,
+      "affixList": [
+        18152,
+        18248
+      ]
+    },
+    "110302": {
+      "id": 110302,
+      "affixTargetType": 1,
+      "affixList": [
+        18153,
+        18248
+      ]
+    },
+    "110303": {
+      "id": 110303,
+      "affixTargetType": 1,
+      "affixList": [
+        18154,
+        18248
+      ]
+    },
+    "110304": {
+      "id": 110304,
+      "affixTargetType": 1,
+      "affixList": [
+        18155,
+        18249
+      ]
+    },
+    "110305": {
+      "id": 110305,
+      "affixTargetType": 1,
+      "affixList": [
+        18156,
+        18249
+      ]
+    },
+    "110306": {
+      "id": 110306,
+      "affixTargetType": 1,
+      "affixList": [
+        18157,
+        18249
+      ]
+    },
+    "110307": {
+      "id": 110307,
+      "affixTargetType": 1,
+      "affixList": [
+        18158,
+        18250
+      ]
+    },
+    "110308": {
+      "id": 110308,
+      "affixTargetType": 1,
+      "affixList": [
+        18159,
+        18250
+      ]
+    },
+    "110309": {
+      "id": 110309,
+      "affixTargetType": 1,
+      "affixList": [
+        18160,
+        18251
+      ]
+    },
+    "110401": {
+      "id": 110401,
+      "affixTargetType": 1,
+      "affixList": [
+        18161,
+        18248
+      ]
+    },
+    "110402": {
+      "id": 110402,
+      "affixTargetType": 1,
+      "affixList": [
+        18162,
+        18248
+      ]
+    },
+    "110403": {
+      "id": 110403,
+      "affixTargetType": 1,
+      "affixList": [
+        18163,
+        18248
+      ]
+    },
+    "110404": {
+      "id": 110404,
+      "affixTargetType": 1,
+      "affixList": [
+        18164,
+        18249
+      ]
+    },
+    "110405": {
+      "id": 110405,
+      "affixTargetType": 1,
+      "affixList": [
+        18165,
+        18249
+      ]
+    },
+    "110406": {
+      "id": 110406,
+      "affixTargetType": 1,
+      "affixList": [
+        18166,
+        18249
+      ]
+    },
+    "110407": {
+      "id": 110407,
+      "affixTargetType": 1,
+      "affixList": [
+        18167,
+        18249
+      ]
+    },
+    "110408": {
+      "id": 110408,
+      "affixTargetType": 1,
+      "affixList": [
+        18168,
+        18249
+      ]
+    },
+    "110409": {
+      "id": 110409,
+      "affixTargetType": 1,
+      "affixList": [
+        18169,
+        18250
+      ]
+    },
+    "110410": {
+      "id": 110410,
+      "affixTargetType": 1,
+      "affixList": [
+        18170,
+        18250
+      ]
+    },
+    "110411": {
+      "id": 110411,
+      "affixTargetType": 1,
+      "affixList": [
+        18171,
+        18251
+      ]
+    },
+    "111101": {
+      "id": 111101,
+      "affixTargetType": 1,
+      "affixList": [
+        18172,
+        18248
+      ]
+    },
+    "111102": {
+      "id": 111102,
+      "affixTargetType": 1,
+      "affixList": [
+        18173,
+        18248
+      ]
+    },
+    "111103": {
+      "id": 111103,
+      "affixTargetType": 1,
+      "affixList": [
+        18174,
+        18248
+      ]
+    },
+    "111104": {
+      "id": 111104,
+      "affixTargetType": 1,
+      "affixList": [
+        18175,
+        18249
+      ]
+    },
+    "111105": {
+      "id": 111105,
+      "affixTargetType": 1,
+      "affixList": [
+        18176,
+        18249
+      ]
+    },
+    "111106": {
+      "id": 111106,
+      "affixTargetType": 1,
+      "affixList": [
+        18177,
+        18249
+      ]
+    },
+    "111107": {
+      "id": 111107,
+      "affixTargetType": 1,
+      "affixList": [
+        18178,
+        18250
+      ]
+    },
+    "111108": {
+      "id": 111108,
+      "affixTargetType": 1,
+      "affixList": [
+        18179,
+        18250
+      ]
+    },
+    "111109": {
+      "id": 111109,
+      "affixTargetType": 1,
+      "affixList": [
+        18180,
+        18251
+      ]
+    },
+    "111201": {
+      "id": 111201,
+      "affixTargetType": 1,
+      "affixList": [
+        18181,
+        18248
+      ]
+    },
+    "111202": {
+      "id": 111202,
+      "affixTargetType": 1,
+      "affixList": [
+        18182,
+        18248
+      ]
+    },
+    "111203": {
+      "id": 111203,
+      "affixTargetType": 1,
+      "affixList": [
+        18183,
+        18249
+      ]
+    },
+    "111204": {
+      "id": 111204,
+      "affixTargetType": 1,
+      "affixList": [
+        18184,
+        18249
+      ]
+    },
+    "111205": {
+      "id": 111205,
+      "affixTargetType": 1,
+      "affixList": [
+        18185,
+        18250
+      ]
+    },
+    "111206": {
+      "id": 111206,
+      "affixTargetType": 1,
+      "affixList": [
+        18186,
+        18250
+      ]
+    },
+    "111207": {
+      "id": 111207,
+      "affixTargetType": 1,
+      "affixList": [
+        18187,
+        18251
+      ]
+    },
+    "111208": {
+      "id": 111208,
+      "affixTargetType": 1,
+      "affixList": [
+        18188,
+        18250
+      ]
+    },
+    "111209": {
+      "id": 111209,
+      "affixTargetType": 1,
+      "affixList": [
+        18189,
+        18250
+      ]
+    },
+    "111210": {
+      "id": 111210,
+      "affixTargetType": 1,
+      "affixList": [
+        18190,
+        18251
+      ]
+    },
+    "112101": {
+      "id": 112101,
+      "affixTargetType": 1,
+      "affixList": [
+        18191,
+        18248
+      ]
+    },
+    "112102": {
+      "id": 112102,
+      "affixTargetType": 1,
+      "affixList": [
+        18192,
+        18248
+      ]
+    },
+    "112103": {
+      "id": 112103,
+      "affixTargetType": 1,
+      "affixList": [
+        18193,
+        18249
+      ]
+    },
+    "112104": {
+      "id": 112104,
+      "affixTargetType": 1,
+      "affixList": [
+        18194,
+        18249
+      ]
+    },
+    "112105": {
+      "id": 112105,
+      "affixTargetType": 1,
+      "affixList": [
+        18195,
+        18249
+      ]
+    },
+    "112106": {
+      "id": 112106,
+      "affixTargetType": 1,
+      "affixList": [
+        18196,
+        18250
+      ]
+    },
+    "112107": {
+      "id": 112107,
+      "affixTargetType": 1,
+      "affixList": [
+        18197,
+        18250
+      ]
+    },
+    "112108": {
+      "id": 112108,
+      "affixTargetType": 1,
+      "affixList": [
+        18198,
+        18251
+      ]
+    },
+    "112201": {
+      "id": 112201,
+      "affixTargetType": 1,
+      "affixList": [
+        18199,
+        18248
+      ]
+    },
+    "112202": {
+      "id": 112202,
+      "affixTargetType": 1,
+      "affixList": [
+        18200,
+        18248
+      ]
+    },
+    "112203": {
+      "id": 112203,
+      "affixTargetType": 1,
+      "affixList": [
+        18201,
+        18248
+      ]
+    },
+    "112204": {
+      "id": 112204,
+      "affixTargetType": 1,
+      "affixList": [
+        18202,
+        18249
+      ]
+    },
+    "112205": {
+      "id": 112205,
+      "affixTargetType": 1,
+      "affixList": [
+        18203,
+        18249
+      ]
+    },
+    "112206": {
+      "id": 112206,
+      "affixTargetType": 1,
+      "affixList": [
+        18204,
+        18249
+      ]
+    },
+    "112207": {
+      "id": 112207,
+      "affixTargetType": 1,
+      "affixList": [
+        18205,
+        18250
+      ]
+    },
+    "112208": {
+      "id": 112208,
+      "affixTargetType": 1,
+      "affixList": [
+        18206,
+        18250
+      ]
+    },
+    "112209": {
+      "id": 112209,
+      "affixTargetType": 1,
+      "affixList": [
+        18207,
+        18251
+      ]
+    },
+    "112301": {
+      "id": 112301,
+      "affixTargetType": 1,
+      "affixList": [
+        18208,
+        18248
+      ]
+    },
+    "112302": {
+      "id": 112302,
+      "affixTargetType": 1,
+      "affixList": [
+        18209,
+        18248
+      ]
+    },
+    "112303": {
+      "id": 112303,
+      "affixTargetType": 1,
+      "affixList": [
+        18210,
+        18248
+      ]
+    },
+    "112304": {
+      "id": 112304,
+      "affixTargetType": 1,
+      "affixList": [
+        18211,
+        18249
+      ]
+    },
+    "112305": {
+      "id": 112305,
+      "affixTargetType": 1,
+      "affixList": [
+        18212,
+        18249
+      ]
+    },
+    "112306": {
+      "id": 112306,
+      "affixTargetType": 1,
+      "affixList": [
+        18213,
+        18249
+      ]
+    },
+    "112307": {
+      "id": 112307,
+      "affixTargetType": 1,
+      "affixList": [
+        18214,
+        18249
+      ]
+    },
+    "112308": {
+      "id": 112308,
+      "affixTargetType": 1,
+      "affixList": [
+        18215,
+        18250
+      ]
+    },
+    "112309": {
+      "id": 112309,
+      "affixTargetType": 1,
+      "affixList": [
+        18216,
+        18251
+      ]
+    },
+    "114101": {
+      "id": 114101,
+      "affixTargetType": 1,
+      "affixList": [
+        18217,
+        18248
+      ]
+    },
+    "114102": {
+      "id": 114102,
+      "affixTargetType": 1,
+      "affixList": [
+        18218,
+        18249
+      ]
+    },
+    "114103": {
+      "id": 114103,
+      "affixTargetType": 1,
+      "affixList": [
+        18219,
+        18250
+      ]
+    },
+    "114201": {
+      "id": 114201,
+      "affixTargetType": 1,
+      "affixList": [
+        18220,
+        18248
+      ]
+    },
+    "114202": {
+      "id": 114202,
+      "affixTargetType": 1,
+      "affixList": [
+        18221,
+        18249
+      ]
+    },
+    "114203": {
+      "id": 114203,
+      "affixTargetType": 1,
+      "affixList": [
+        18222,
+        18249
+      ]
+    },
+    "114204": {
+      "id": 114204,
+      "affixTargetType": 1,
+      "affixList": [
+        18223,
+        18250
+      ]
+    },
+    "114301": {
+      "id": 114301,
+      "affixTargetType": 1,
+      "affixList": [
+        18224,
+        18248
+      ]
+    },
+    "114302": {
+      "id": 114302,
+      "affixTargetType": 1,
+      "affixList": [
+        18225,
+        18249
+      ]
+    },
+    "114303": {
+      "id": 114303,
+      "affixTargetType": 1,
+      "affixList": [
+        18226,
+        18249
+      ]
+    },
+    "114304": {
+      "id": 114304,
+      "affixTargetType": 1,
+      "affixList": [
+        18227,
+        18249
+      ]
+    },
+    "114401": {
+      "id": 114401,
+      "affixTargetType": 1,
+      "affixList": [
+        18228,
+        18250
+      ]
+    },
+    "114601": {
+      "id": 114601,
+      "affixTargetType": 1,
+      "affixList": [
+        18229,
+        18251
+      ]
+    },
+    "113101": {
+      "id": 113101,
+      "affixTargetType": 1,
+      "affixList": [
+        18230,
+        18248
+      ]
+    },
+    "113102": {
+      "id": 113102,
+      "affixTargetType": 1,
+      "affixList": [
+        18231,
+        18248
+      ]
+    },
+    "113103": {
+      "id": 113103,
+      "affixTargetType": 1,
+      "affixList": [
+        18232,
+        18248
+      ]
+    },
+    "113104": {
+      "id": 113104,
+      "affixTargetType": 1,
+      "affixList": [
+        18233,
+        18248
+      ]
+    },
+    "113105": {
+      "id": 113105,
+      "affixTargetType": 1,
+      "affixList": [
+        18234,
+        18248
+      ]
+    },
+    "113106": {
+      "id": 113106,
+      "affixTargetType": 1,
+      "affixList": [
+        18235,
+        18249
+      ]
+    },
+    "113107": {
+      "id": 113107,
+      "affixTargetType": 1,
+      "affixList": [
+        18236,
+        18249
+      ]
+    },
+    "113108": {
+      "id": 113108,
+      "affixTargetType": 1,
+      "affixList": [
+        18237,
+        18249
+      ]
+    },
+    "113109": {
+      "id": 113109,
+      "affixTargetType": 1,
+      "affixList": [
+        18238,
+        18249
+      ]
+    },
+    "113110": {
+      "id": 113110,
+      "affixTargetType": 1,
+      "affixList": [
+        18239,
+        18249
+      ]
+    },
+    "113111": {
+      "id": 113111,
+      "affixTargetType": 1,
+      "affixList": [
+        18240,
+        18250
+      ]
+    },
+    "113112": {
+      "id": 113112,
+      "affixTargetType": 1,
+      "affixList": [
+        18241,
+        18250
+      ]
+    },
+    "113113": {
+      "id": 113113,
+      "affixTargetType": 1,
+      "affixList": [
+        18242,
+        18250
+      ]
+    },
+    "113114": {
+      "id": 113114,
+      "affixTargetType": 1,
+      "affixList": [
+        18243,
+        18250
+      ]
+    },
+    "113115": {
+      "id": 113115,
+      "affixTargetType": 1,
+      "affixList": [
+        18244,
+        18250
+      ]
+    },
+    "113116": {
+      "id": 113116,
+      "affixTargetType": 1,
+      "affixList": [
+        18245,
+        18251
+      ]
+    },
+    "113117": {
+      "id": 113117,
+      "affixTargetType": 1,
+      "affixList": [
+        18246,
+        18251
+      ]
+    },
+    "113118": {
+      "id": 113118,
+      "affixTargetType": 1,
+      "affixList": [
+        18247,
+        18251
+      ]
+    },
+    "114219": {
+      "id": 114219,
+      "affixTargetType": 1,
+      "affixList": [
+        18256,
+        18248
+      ]
+    },
+    "110420": {
+      "id": 110420,
+      "affixTargetType": 1,
+      "affixList": [
+        18257,
+        18248
+      ]
+    },
+    "110321": {
+      "id": 110321,
+      "affixTargetType": 1,
+      "affixList": [
+        18258,
+        18248
+      ]
+    },
+    "110122": {
+      "id": 110122,
+      "affixTargetType": 1,
+      "affixList": [
+        18259,
+        18248
+      ]
+    },
+    "12001": {
+      "id": 12001,
+      "affixTargetType": 1,
+      "affixList": [
+        18254
+      ]
+    },
+    "12002": {
+      "id": 12002,
+      "affixTargetType": 1,
+      "affixList": [
+        18254
+      ]
+    },
+    "12003": {
+      "id": 12003,
+      "affixTargetType": 1,
+      "affixList": [
+        18254
+      ]
+    },
+    "12004": {
+      "id": 12004,
+      "affixTargetType": 1,
+      "affixList": [
+        18253
+      ]
+    },
+    "12005": {
+      "id": 12005,
+      "affixTargetType": 1,
+      "affixList": [
+        18255
+      ]
+    },
+    "12006": {
+      "id": 12006,
+      "affixTargetType": 1,
+      "affixList": [
+        18252
+      ]
+    },
+    "12007": {
+      "id": 12007,
+      "affixTargetType": 1,
+      "affixList": [
+        18253
+      ]
+    },
+    "12008": {
+      "id": 12008,
+      "affixTargetType": 1,
+      "affixList": [
+        18252
+      ]
+    },
+    "12009": {
+      "id": 12009,
+      "affixTargetType": 1,
+      "affixList": [
+        18253
+      ]
+    },
+    "12010": {
+      "id": 12010,
+      "affixTargetType": 1,
+      "affixList": [
+        18252
+      ]
+    },
+    "12011": {
+      "id": 12011,
+      "affixTargetType": 1,
+      "affixList": [
+        18253
+      ]
+    },
+    "12012": {
+      "id": 12012,
+      "affixTargetType": 1,
+      "affixList": [
+        18253
+      ]
+    },
+    "12013": {
+      "id": 12013,
+      "affixTargetType": 1,
+      "affixList": [
+        18254
+      ]
+    },
+    "12014": {
+      "id": 12014,
+      "affixTargetType": 1,
+      "affixList": [
+        18255
+      ]
+    },
+    "12015": {
+      "id": 12015,
+      "affixTargetType": 1,
+      "affixList": [
+        18253
+      ]
+    },
+    "12016": {
+      "id": 12016,
+      "affixTargetType": 1,
+      "affixList": [
+        19017,
+        18255
+      ]
+    },
+    "12017": {
+      "id": 12017,
+      "affixTargetType": 1,
+      "affixList": [
+        19018,
+        18255
+      ]
+    },
+    "12018": {
+      "id": 12018,
+      "affixTargetType": 1,
+      "affixList": [
+        19019,
+        18255
+      ]
+    },
+    "12019": {
+      "id": 12019,
+      "affixTargetType": 1,
+      "affixList": [
+        19020,
+        18255
+      ]
+    },
+    "12020": {
+      "id": 12020,
+      "affixTargetType": 1,
+      "affixList": [
+        19021,
+        18255
+      ]
+    },
+    "12021": {
+      "id": 12021,
+      "affixTargetType": 1,
+      "affixList": [
+        19022,
+        18255
+      ]
+    },
+    "12022": {
+      "id": 12022,
+      "affixTargetType": 1,
+      "affixList": [
+        19023,
+        18255
+      ]
+    },
+    "12023": {
+      "id": 12023,
+      "affixTargetType": 1,
+      "affixList": [
+        19024,
+        18255
+      ]
+    },
+    "12024": {
+      "id": 12024,
+      "affixTargetType": 1,
+      "affixList": [
+        19025,
+        18255
+      ]
+    },
+    "12025": {
+      "id": 12025,
+      "affixTargetType": 1,
+      "affixList": [
+        19026,
+        18255
+      ]
+    },
+    "12026": {
+      "id": 12026,
+      "affixTargetType": 1,
+      "affixList": [
+        19027,
+        18255
+      ]
+    },
+    "12027": {
+      "id": 12027,
+      "affixTargetType": 1,
+      "affixList": [
+        19028,
+        18255
+      ]
+    },
+    "12028": {
+      "id": 12028,
+      "affixTargetType": 1,
+      "affixList": [
+        19029,
+        18255
+      ]
+    },
+    "12029": {
+      "id": 12029,
+      "affixTargetType": 1,
+      "affixList": [
+        19030,
+        18255
+      ]
+    },
+    "1100101": {
+      "id": 1100101,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1001
+      ],
+      "affixList": [
+        16126
+      ]
+    },
+    "1100201": {
+      "id": 1100201,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1002
+      ],
+      "affixList": [
+        16126
+      ]
+    },
+    "1100301": {
+      "id": 1100301,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1003
+      ],
+      "affixList": [
+        16138
+      ]
+    },
+    "1100401": {
+      "id": 1100401,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1004
+      ],
+      "affixList": [
+        16130
+      ]
+    },
+    "1100601": {
+      "id": 1100601,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1006
+      ],
+      "affixList": [
+        16142
+      ]
+    },
+    "1100701": {
+      "id": 1100701,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1007
+      ],
+      "affixList": [
+        16124
+      ]
+    },
+    "1150101": {
+      "id": 1150101,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1501
+      ],
+      "affixList": [
+        18528
+      ]
+    },
+    "1150201": {
+      "id": 1150201,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1502
+      ],
+      "affixList": [
+        16170
+      ]
+    },
+    "1150501": {
+      "id": 1150501,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1505
+      ],
+      "affixList": [
+        16160
+      ]
+    },
+    "1101601": {
+      "id": 1101601,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1016
+      ],
+      "affixList": [
+        18534
+      ]
+    },
+    "1100501": {
+      "id": 1100501,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1005
+      ],
+      "affixList": [
+        18536
+      ]
+    },
+    "1150401": {
+      "id": 1150401,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1504
+      ],
+      "affixList": [
+        16154
+      ]
+    },
+    "1150301": {
+      "id": 1150301,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1503
+      ],
+      "affixList": [
+        16146
+      ]
+    },
+    "1100801": {
+      "id": 1100801,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1008
+      ],
+      "affixList": [
+        16150
+      ]
+    },
+    "1100901": {
+      "id": 1100901,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1009
+      ],
+      "affixList": [
+        18504
+      ]
+    },
+    "1101101": {
+      "id": 1101101,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1011
+      ],
+      "affixList": [
+        18506
+      ]
+    },
+    "1101301": {
+      "id": 1101301,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1013
+      ],
+      "affixList": [
+        18508
+      ]
+    },
+    "1101401": {
+      "id": 1101401,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1014
+      ],
+      "affixList": [
+        18510
+      ]
+    },
+    "1150701": {
+      "id": 1150701,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1507
+      ],
+      "affixList": [
+        18512
+      ]
+    },
+    "1150801": {
+      "id": 1150801,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1508
+      ],
+      "affixList": [
+        18514
+      ]
+    },
+    "1100102": {
+      "id": 1100102,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1001
+      ],
+      "affixList": [
+        16128
+      ]
+    },
+    "1100202": {
+      "id": 1100202,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1002
+      ],
+      "affixList": [
+        16128
+      ]
+    },
+    "1100302": {
+      "id": 1100302,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1003
+      ],
+      "affixList": [
+        16140
+      ]
+    },
+    "1100402": {
+      "id": 1100402,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1004
+      ],
+      "affixList": [
+        16132
+      ]
+    },
+    "1100602": {
+      "id": 1100602,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1006
+      ],
+      "affixList": [
+        16144
+      ]
+    },
+    "1100702": {
+      "id": 1100702,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1007
+      ],
+      "affixList": [
+        16164
+      ]
+    },
+    "1150102": {
+      "id": 1150102,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1501
+      ],
+      "affixList": [
+        18529
+      ]
+    },
+    "1150202": {
+      "id": 1150202,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1502
+      ],
+      "affixList": [
+        16166
+      ]
+    },
+    "1150502": {
+      "id": 1150502,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1505
+      ],
+      "affixList": [
+        16162
+      ]
+    },
+    "1101602": {
+      "id": 1101602,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1016
+      ],
+      "affixList": [
+        18535
+      ]
+    },
+    "1100502": {
+      "id": 1100502,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1005
+      ],
+      "affixList": [
+        18537
+      ]
+    },
+    "1150402": {
+      "id": 1150402,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1504
+      ],
+      "affixList": [
+        16156
+      ]
+    },
+    "1150302": {
+      "id": 1150302,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1503
+      ],
+      "affixList": [
+        16148
+      ]
+    },
+    "1100802": {
+      "id": 1100802,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1008
+      ],
+      "affixList": [
+        16152
+      ]
+    },
+    "1100902": {
+      "id": 1100902,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1009
+      ],
+      "affixList": [
+        18505
+      ]
+    },
+    "1101102": {
+      "id": 1101102,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1011
+      ],
+      "affixList": [
+        18507
+      ]
+    },
+    "1101302": {
+      "id": 1101302,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1013
+      ],
+      "affixList": [
+        18509
+      ]
+    },
+    "1101402": {
+      "id": 1101402,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1014
+      ],
+      "affixList": [
+        18511
+      ]
+    },
+    "1150702": {
+      "id": 1150702,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1507
+      ],
+      "affixList": [
+        18513
+      ]
+    },
+    "1150802": {
+      "id": 1150802,
+      "affixTargetType": 4,
+      "affixTargetParam": [
+        1508
+      ],
+      "affixList": [
+        18515
       ]
     }
   }

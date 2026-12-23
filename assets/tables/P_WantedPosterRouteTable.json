@@ -1,29 +1,74 @@
 {
   "P_WantedPosterRouteTable": {
-    "1011": {
-      "id": 1011,
-      "birthPos": "129340,35975,32105",
-      "birthRotation": "0,110,0"
+    "1001": {
+      "id": 1001,
+      "birthPos": "-150,19810,2",
+      "birthRotation": "0,0,0"
     },
-    "1012": {
-      "id": 1012,
-      "birthPos": "129340,35975,32105",
-      "birthRotation": "0,110,0"
+    "1002": {
+      "id": 1002,
+      "birthPos": "-150,19810,2",
+      "birthRotation": "0,0,0"
     },
-    "1013": {
-      "id": 1013,
-      "birthPos": "129901,36715,32109",
-      "birthRotation": "0,145,0"
+    "1003": {
+      "id": 1003,
+      "birthPos": "-20350,0,0",
+      "birthRotation": "0,0,0"
     },
-    "1014": {
-      "id": 1014,
-      "birthPos": "129901,36715,32109",
-      "birthRotation": "0,145,0"
+    "101": {
+      "id": 101,
+      "birthPos": "-150,19810,2",
+      "birthRotation": "0,0,0"
     },
-    "1015": {
-      "id": 1015,
-      "birthPos": "129901,36715,32109",
-      "birthRotation": "0,145,0"
+    "102": {
+      "id": 102,
+      "birthPos": "-150,19810,2",
+      "birthRotation": "0,0,0"
+    },
+    "103": {
+      "id": 103,
+      "birthPos": "-150,19810,2",
+      "birthRotation": "0,0,0"
+    },
+    "104": {
+      "id": 104,
+      "birthPos": "-150,19810,2",
+      "birthRotation": "0,0,0"
+    },
+    "201": {
+      "id": 201,
+      "birthPos": "-150,229810,2",
+      "birthRotation": "0,0,0"
+    },
+    "202": {
+      "id": 202,
+      "birthPos": "-150,229810,2",
+      "birthRotation": "0,0,0"
+    },
+    "203": {
+      "id": 203,
+      "birthPos": "-150,229810,2",
+      "birthRotation": "0,0,0"
+    },
+    "301": {
+      "id": 301,
+      "birthPos": "-150,450000,56",
+      "birthRotation": "0,0,0"
+    },
+    "302": {
+      "id": 302,
+      "birthPos": "-150,450000,56",
+      "birthRotation": "0,0,0"
+    },
+    "303": {
+      "id": 303,
+      "birthPos": "-150,450000,56",
+      "birthRotation": "0,0,0"
+    },
+    "304": {
+      "id": 304,
+      "birthPos": "-150,450000,56",
+      "birthRotation": "0,0,0"
     }
   }
 }

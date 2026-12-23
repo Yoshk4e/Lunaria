@@ -2,83 +2,249 @@
   "P_WPAdventureTable": {
     "100": {
       "id": 100,
-      "name": 1911100100,
-      "contentHeadId": 10001
+      "name": 1911110002,
+      "contentHeadId": 10001,
+      "compendiumType": 8
     },
     "101": {
       "id": 101,
-      "name": 1911100100,
-      "contentHeadId": 10101
+      "name": 1911110001,
+      "contentHeadId": 10101,
+      "compendiumType": 8
     },
     "102": {
       "id": 102,
-      "name": 1911100200,
-      "contentHeadId": 10201
+      "name": 1911110002,
+      "contentHeadId": 10201,
+      "compendiumType": 8
     },
     "103": {
       "id": 103,
-      "name": 1911100300,
-      "contentHeadId": 10301
+      "name": 1911110003,
+      "contentHeadId": 10301,
+      "compendiumType": 8
     },
     "104": {
       "id": 104,
-      "name": 1911100400,
-      "contentHeadId": 10401
+      "name": 1911110004,
+      "contentHeadId": 10401,
+      "compendiumType": 8
     },
     "105": {
       "id": 105,
-      "name": 1911100500,
-      "contentHeadId": 10501
+      "name": 1911110005,
+      "contentHeadId": 10501,
+      "compendiumType": 8
     },
     "106": {
       "id": 106,
-      "name": 1911100600,
-      "contentHeadId": 10601
+      "name": 1911110006,
+      "contentHeadId": 10601,
+      "compendiumType": 8
     },
     "107": {
       "id": 107,
-      "name": 1911100700,
-      "contentHeadId": 10701
+      "name": 1911110007,
+      "contentHeadId": 10701,
+      "compendiumType": 8
     },
     "108": {
       "id": 108,
-      "name": 1911100800,
-      "contentHeadId": 10801
+      "name": 1911110008,
+      "contentHeadId": 10801,
+      "compendiumType": 8
     },
     "109": {
       "id": 109,
-      "name": 1911100900,
-      "contentHeadId": 10901
+      "name": 1911110009,
+      "contentHeadId": 10901,
+      "compendiumType": 8
     },
     "110": {
       "id": 110,
-      "name": 1911101000,
-      "contentHeadId": 11001
+      "name": 1911110010,
+      "contentHeadId": 11001,
+      "compendiumType": 8
     },
     "111": {
       "id": 111,
-      "name": 1911101100,
-      "contentHeadId": 11101
+      "name": 1911110011,
+      "contentHeadId": 11101,
+      "compendiumType": 8
     },
     "112": {
       "id": 112,
-      "name": 1911101200,
-      "contentHeadId": 11201
+      "name": 1911110012,
+      "contentHeadId": 11201,
+      "compendiumType": 8
     },
     "113": {
       "id": 113,
-      "name": 1911101300,
-      "contentHeadId": 11301
+      "name": 1911110013,
+      "contentHeadId": 11301,
+      "compendiumType": 8
     },
     "114": {
       "id": 114,
-      "name": 1911101400,
-      "contentHeadId": 11401
+      "name": 1911110014,
+      "contentHeadId": 11401,
+      "compendiumType": 8
     },
     "115": {
       "id": 115,
-      "name": 1911101500,
-      "contentHeadId": 11501
+      "name": 1911110015,
+      "contentHeadId": 11501,
+      "compendiumType": 8
+    },
+    "116": {
+      "id": 116,
+      "name": 1911110016,
+      "contentHeadId": 11601,
+      "compendiumType": 8
+    },
+    "117": {
+      "id": 117,
+      "name": 1911110017,
+      "contentHeadId": 11701,
+      "compendiumType": 8
+    },
+    "118": {
+      "id": 118,
+      "name": 1911110018,
+      "contentHeadId": 11801,
+      "compendiumType": 8
+    },
+    "119": {
+      "id": 119,
+      "name": 1911110019,
+      "contentHeadId": 11901,
+      "compendiumType": 8
+    },
+    "120": {
+      "id": 120,
+      "name": 1911110020,
+      "contentHeadId": 12001,
+      "compendiumType": 8
+    },
+    "121": {
+      "id": 121,
+      "name": 1911110021,
+      "contentHeadId": 12101,
+      "compendiumType": 8
+    },
+    "122": {
+      "id": 122,
+      "name": 1911110022,
+      "contentHeadId": 12201,
+      "compendiumType": 8
+    },
+    "123": {
+      "id": 123,
+      "name": 1911110023,
+      "contentHeadId": 12301,
+      "compendiumType": 8
+    },
+    "124": {
+      "id": 124,
+      "name": 1911110024,
+      "contentHeadId": 12401,
+      "compendiumType": 8
+    },
+    "125": {
+      "id": 125,
+      "name": 1911110025,
+      "contentHeadId": 12501,
+      "compendiumType": 8
+    },
+    "201": {
+      "id": 201,
+      "name": 1911120001,
+      "contentHeadId": 20101,
+      "compendiumType": 8
+    },
+    "202": {
+      "id": 202,
+      "name": 1911120002,
+      "contentHeadId": 20201,
+      "compendiumType": 8
+    },
+    "203": {
+      "id": 203,
+      "name": 1911120003,
+      "contentHeadId": 20301,
+      "compendiumType": 8
+    },
+    "204": {
+      "id": 204,
+      "name": 1911120004,
+      "contentHeadId": 20401,
+      "compendiumType": 8
+    },
+    "205": {
+      "id": 205,
+      "name": 1911120005,
+      "contentHeadId": 20501,
+      "compendiumType": 8
+    },
+    "206": {
+      "id": 206,
+      "name": 1911120006,
+      "contentHeadId": 20601,
+      "compendiumType": 8
+    },
+    "207": {
+      "id": 207,
+      "name": 1911120007,
+      "contentHeadId": 20701,
+      "compendiumType": 8
+    },
+    "208": {
+      "id": 208,
+      "name": 1911120008,
+      "contentHeadId": 20801,
+      "compendiumType": 8
+    },
+    "209": {
+      "id": 209,
+      "name": 1911120009,
+      "contentHeadId": 20901,
+      "compendiumType": 8
+    },
+    "210": {
+      "id": 210,
+      "name": 1911120010,
+      "contentHeadId": 21001,
+      "compendiumType": 8
+    },
+    "211": {
+      "id": 211,
+      "name": 1911120011,
+      "contentHeadId": 21101,
+      "compendiumType": 8
+    },
+    "212": {
+      "id": 212,
+      "name": 1911120012,
+      "contentHeadId": 21201,
+      "compendiumType": 8
+    },
+    "213": {
+      "id": 213,
+      "name": 1911120013,
+      "contentHeadId": 21301,
+      "compendiumType": 8
+    },
+    "214": {
+      "id": 214,
+      "name": 1911120014,
+      "contentHeadId": 21401,
+      "compendiumType": 8
+    },
+    "215": {
+      "id": 215,
+      "name": 1911120015,
+      "contentHeadId": 21501,
+      "compendiumType": 8
     }
   }
 }

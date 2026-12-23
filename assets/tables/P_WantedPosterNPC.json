@@ -1,342 +1,1909 @@
 {
   "P_WantedPosterNPC": {
-    "11": {
-      "id": 11,
-      "npcType": 4,
-      "params": 10000
-    },
-    "12": {
-      "id": 12,
-      "npcType": 5
-    },
-    "13": {
-      "id": 13,
-      "npcType": 2,
-      "params": 1006
-    },
-    "14": {
-      "id": 14,
-      "npcType": 2,
-      "params": 1007
-    },
-    "3": {
-      "id": 3,
-      "npcType": 3,
-      "params": 100
-    },
     "101": {
       "id": 101,
+      "appearance": 101,
       "npcType": 3,
-      "params": 101
+      "params": 201
     },
     "102": {
       "id": 102,
+      "appearance": 102,
       "npcType": 3,
-      "params": 102
+      "params": 202
     },
     "103": {
       "id": 103,
+      "appearance": 103,
       "npcType": 3,
-      "params": 103
+      "params": 203
     },
     "104": {
       "id": 104,
+      "appearance": 104,
       "npcType": 3,
-      "params": 104
+      "params": 204
     },
     "105": {
       "id": 105,
+      "appearance": 105,
       "npcType": 3,
-      "params": 105
+      "params": 205
     },
     "106": {
       "id": 106,
+      "appearance": 106,
       "npcType": 3,
-      "params": 106
+      "params": 100
     },
     "107": {
       "id": 107,
+      "appearance": 107,
       "npcType": 3,
-      "params": 107
+      "params": 101
     },
-    "108": {
-      "id": 108,
+    "201": {
+      "id": 201,
+      "appearance": 201,
       "npcType": 3,
-      "params": 108
-    },
-    "109": {
-      "id": 109,
-      "npcType": 3,
-      "params": 109
-    },
-    "110": {
-      "id": 110,
-      "npcType": 3,
-      "params": 110
-    },
-    "111": {
-      "id": 111,
-      "npcType": 3,
-      "params": 111
-    },
-    "112": {
-      "id": 112,
-      "npcType": 3,
-      "params": 112
-    },
-    "113": {
-      "id": 113,
-      "npcType": 3,
-      "params": 113
-    },
-    "114": {
-      "id": 114,
-      "npcType": 3,
-      "params": 114
-    },
-    "115": {
-      "id": 115,
-      "npcType": 3,
-      "params": 115
+      "params": 206
     },
     "202": {
       "id": 202,
-      "npcType": 1
+      "appearance": 202,
+      "npcType": 3,
+      "params": 207
     },
     "203": {
       "id": 203,
-      "npcType": 1
+      "appearance": 203,
+      "npcType": 3,
+      "params": 208
     },
     "204": {
       "id": 204,
-      "npcType": 4,
-      "params": 10000
+      "appearance": 204,
+      "npcType": 3,
+      "params": 209
     },
     "205": {
       "id": 205,
-      "npcType": 5
+      "appearance": 205,
+      "npcType": 3,
+      "params": 210
     },
     "206": {
       "id": 206,
-      "npcType": 4,
-      "params": 10000
+      "appearance": 206,
+      "npcType": 3,
+      "params": 100
+    },
+    "207": {
+      "id": 207,
+      "appearance": 207,
+      "npcType": 3,
+      "params": 101
+    },
+    "208": {
+      "id": 208,
+      "appearance": 208,
+      "npcType": 3,
+      "params": 102
     },
     "301": {
       "id": 301,
-      "npcType": 2,
-      "params": 1001
+      "appearance": 301,
+      "npcType": 3,
+      "params": 211
     },
     "302": {
       "id": 302,
-      "npcType": 2,
-      "params": 1002
+      "appearance": 302,
+      "npcType": 3,
+      "params": 212
     },
     "303": {
       "id": 303,
-      "npcType": 2,
-      "params": 1003
+      "appearance": 303,
+      "npcType": 3,
+      "params": 213
     },
     "304": {
       "id": 304,
-      "npcType": 2,
-      "params": 1004
+      "appearance": 304,
+      "npcType": 3,
+      "params": 214
     },
     "305": {
       "id": 305,
-      "npcType": 2,
-      "params": 1005
+      "appearance": 305,
+      "npcType": 3,
+      "params": 215
     },
-    "306": {
-      "id": 306,
-      "npcType": 2,
-      "params": 1002
+    "1001": {
+      "id": 1001,
+      "appearance": 1101,
+      "npcType": 7,
+      "params": 2060101001,
+      "extraParam1": 300
     },
-    "307": {
-      "id": 307,
-      "npcType": 2,
-      "params": 1002
+    "1002": {
+      "id": 1002,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 2060103001,
+      "extraParam1": 300
     },
-    "99": {
-      "id": 99,
+    "1003": {
+      "id": 1003,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 2060101002,
+      "extraParam1": 300
+    },
+    "1004": {
+      "id": 1004,
+      "appearance": 1106,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008040,
+      "extraParam1": 300
+    },
+    "1005": {
+      "id": 1005,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 100
+    },
+    "1006": {
+      "id": 1006,
+      "appearance": 1108,
+      "npcType": 7,
+      "params": 232008001,
+      "extraParam1": 300
+    },
+    "1007": {
+      "id": 1007,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 101
+    },
+    "1008": {
+      "id": 1008,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008045,
+      "extraParam1": 300
+    },
+    "1009": {
+      "id": 1009,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008034,
+      "extraParam1": 300
+    },
+    "901": {
+      "id": 901,
+      "npcType": 7,
+      "params": 232008157,
+      "extraParam1": 300
+    },
+    "902": {
+      "id": 902,
+      "npcType": 7,
+      "params": 232008158,
+      "extraParam1": 300
+    },
+    "903": {
+      "id": 903,
+      "npcType": 7,
+      "params": 232008020,
+      "extraParam1": 300
+    },
+    "904": {
+      "id": 904,
+      "npcType": 7,
+      "params": 232008040,
+      "extraParam1": 300
+    },
+    "1011": {
+      "id": 1011,
+      "appearance": 1001,
+      "npcType": 9
+    },
+    "1012": {
+      "id": 1012,
+      "appearance": 1002,
+      "npcType": 9
+    },
+    "1013": {
+      "id": 1013,
+      "appearance": 1003,
+      "npcType": 9
+    },
+    "1014": {
+      "id": 1014,
+      "appearance": 1004,
+      "npcType": 9
+    },
+    "1015": {
+      "id": 1015,
+      "appearance": 1005,
+      "npcType": 9
+    },
+    "1016": {
+      "id": 1016,
+      "appearance": 1006,
+      "npcType": 9
+    },
+    "1017": {
+      "id": 1017,
+      "appearance": 1007,
+      "npcType": 9
+    },
+    "1018": {
+      "id": 1018,
+      "appearance": 1008,
+      "npcType": 9
+    },
+    "1019": {
+      "id": 1019,
+      "appearance": 1009,
+      "npcType": 9
+    },
+    "1020": {
+      "id": 1020,
+      "appearance": 1010,
+      "npcType": 9
+    },
+    "1021": {
+      "id": 1021,
+      "appearance": 1011,
+      "npcType": 9
+    },
+    "1022": {
+      "id": 1022,
+      "appearance": 1012,
+      "npcType": 9
+    },
+    "1101": {
+      "id": 1101,
+      "appearance": 1101,
+      "npcType": 7,
+      "params": 232008010,
+      "extraParam1": 300
+    },
+    "1102": {
+      "id": 1102,
+      "appearance": 1101,
+      "npcType": 7,
+      "params": 232008021,
+      "extraParam1": 300
+    },
+    "1103": {
+      "id": 1103,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008012,
+      "extraParam1": 300
+    },
+    "1104": {
+      "id": 1104,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008013,
+      "extraParam1": 300
+    },
+    "1105": {
+      "id": 1105,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008026,
+      "extraParam1": 300
+    },
+    "1106": {
+      "id": 1106,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008027,
+      "extraParam1": 300
+    },
+    "1107": {
+      "id": 1107,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008030,
+      "extraParam1": 300
+    },
+    "1108": {
+      "id": 1108,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008028,
+      "extraParam1": 300
+    },
+    "1109": {
+      "id": 1109,
+      "appearance": 1105,
+      "npcType": 10,
+      "params": 232008106,
+      "extraParam1": 60,
+      "extraParam2": 101
+    },
+    "1110": {
+      "id": 1110,
+      "appearance": 1105,
+      "npcType": 10,
+      "params": 232008107,
+      "extraParam1": 60,
+      "extraParam2": 101
+    },
+    "1111": {
+      "id": 1111,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008034,
+      "extraParam1": 300
+    },
+    "1112": {
+      "id": 1112,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008035,
+      "extraParam1": 300
+    },
+    "1113": {
+      "id": 1113,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008154,
+      "extraParam1": 300
+    },
+    "1114": {
+      "id": 1114,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008040,
+      "extraParam1": 300
+    },
+    "1115": {
+      "id": 1115,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008041,
+      "extraParam1": 300
+    },
+    "1116": {
+      "id": 1116,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008042,
+      "extraParam1": 300
+    },
+    "1117": {
+      "id": 1117,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008043,
+      "extraParam1": 300
+    },
+    "1118": {
+      "id": 1118,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008044,
+      "extraParam1": 300
+    },
+    "1119": {
+      "id": 1119,
+      "appearance": 1102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008045,
+      "extraParam1": 300
+    },
+    "1120": {
+      "id": 1120,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008058,
+      "extraParam1": 300
+    },
+    "1121": {
+      "id": 1121,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008061,
+      "extraParam1": 300
+    },
+    "1122": {
+      "id": 1122,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008064,
+      "extraParam1": 300
+    },
+    "1123": {
+      "id": 1123,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008067,
+      "extraParam1": 300
+    },
+    "1124": {
+      "id": 1124,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008070,
+      "extraParam1": 300
+    },
+    "1125": {
+      "id": 1125,
+      "appearance": 1123,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008073,
+      "extraParam1": 300
+    },
+    "1126": {
+      "id": 1126,
+      "appearance": 1104,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008076,
+      "extraParam1": 300
+    },
+    "1127": {
+      "id": 1127,
+      "appearance": 1104,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008079,
+      "extraParam1": 300
+    },
+    "1128": {
+      "id": 1128,
+      "appearance": 1104,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008082,
+      "extraParam1": 300
+    },
+    "1129": {
+      "id": 1129,
+      "appearance": 1103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008093,
+      "extraParam1": 300
+    },
+    "1130": {
+      "id": 1130,
+      "appearance": 1103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008088,
+      "extraParam1": 300
+    },
+    "1131": {
+      "id": 1131,
+      "appearance": 1103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008087,
+      "extraParam1": 300
+    },
+    "1132": {
+      "id": 1132,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008112,
+      "extraParam1": 300
+    },
+    "1133": {
+      "id": 1133,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008132,
+      "extraParam1": 300
+    },
+    "1134": {
+      "id": 1134,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008118,
+      "extraParam1": 300
+    },
+    "1135": {
+      "id": 1135,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008138,
+      "extraParam1": 300
+    },
+    "1136": {
+      "id": 1136,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008124,
+      "extraParam1": 300
+    },
+    "1137": {
+      "id": 1137,
+      "appearance": 1101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008144,
+      "extraParam1": 300
+    },
+    "1138": {
+      "id": 1138,
+      "appearance": 1107,
+      "npcType": 7,
+      "params": 232008094,
+      "extraParam1": 300
+    },
+    "1139": {
+      "id": 1139,
+      "appearance": 1107,
+      "npcType": 7,
+      "params": 232008095,
+      "extraParam1": 300
+    },
+    "1140": {
+      "id": 1140,
+      "appearance": 1108,
+      "npcType": 7,
+      "params": 232008100,
+      "extraParam1": 300
+    },
+    "1141": {
+      "id": 1141,
+      "appearance": 1116,
+      "npcType": 7,
+      "params": 232008103,
+      "extraParam1": 300
+    },
+    "1143": {
+      "id": 1143,
+      "appearance": 1122,
+      "npcType": 13,
+      "params": 232008034,
+      "extraParam1": 300,
+      "extraParam2": 102
+    },
+    "1144": {
+      "id": 1144,
+      "appearance": 1122,
+      "npcType": 13,
+      "params": 232008035,
+      "extraParam1": 300,
+      "extraParam2": 102
+    },
+    "1201": {
+      "id": 1201,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 101
+    },
+    "1202": {
+      "id": 1202,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 102
+    },
+    "1203": {
+      "id": 1203,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 103
+    },
+    "1204": {
+      "id": 1204,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 104
+    },
+    "1205": {
+      "id": 1205,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 105
+    },
+    "1206": {
+      "id": 1206,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 106
+    },
+    "1207": {
+      "id": 1207,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 107
+    },
+    "1208": {
+      "id": 1208,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 108
+    },
+    "1209": {
+      "id": 1209,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 109
+    },
+    "1210": {
+      "id": 1210,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 110
+    },
+    "1211": {
+      "id": 1211,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 111
+    },
+    "1212": {
+      "id": 1212,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 112
+    },
+    "1213": {
+      "id": 1213,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 113
+    },
+    "1214": {
+      "id": 1214,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 114
+    },
+    "1215": {
+      "id": 1215,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 115
+    },
+    "1216": {
+      "id": 1216,
+      "appearance": 1117,
+      "npcType": 3,
+      "params": 116
+    },
+    "1217": {
+      "id": 1217,
+      "appearance": 1118,
+      "npcType": 3,
+      "params": 117
+    },
+    "1218": {
+      "id": 1218,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 118
+    },
+    "1219": {
+      "id": 1219,
+      "appearance": 1119,
+      "npcType": 3,
+      "params": 119
+    },
+    "1220": {
+      "id": 1220,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 120
+    },
+    "1221": {
+      "id": 1221,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 121
+    },
+    "1222": {
+      "id": 1222,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 122
+    },
+    "1223": {
+      "id": 1223,
+      "appearance": 1120,
+      "npcType": 3,
+      "params": 123
+    },
+    "1224": {
+      "id": 1224,
+      "appearance": 1121,
+      "npcType": 3,
+      "params": 124
+    },
+    "1225": {
+      "id": 1225,
+      "appearance": 1109,
+      "npcType": 3,
+      "params": 125
+    },
+    "1301": {
+      "id": 1301,
+      "appearance": 1114,
       "npcType": 6
     },
-    "1": {
-      "id": 1,
+    "1302": {
+      "id": 1302,
+      "appearance": 1115,
+      "npcType": 1,
+      "params": 2,
+      "extraParam1": 1910000259
+    },
+    "1303": {
+      "id": 1303,
+      "appearance": 1115,
+      "npcType": 1,
+      "params": 2,
+      "extraParam1": 1910000259
+    },
+    "1304": {
+      "id": 1304,
+      "appearance": 1110,
+      "npcType": 4,
+      "params": 10000
+    },
+    "1305": {
+      "id": 1305,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 111
+    },
+    "1306": {
+      "id": 1306,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 112
+    },
+    "1307": {
+      "id": 1307,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 141
+    },
+    "1308": {
+      "id": 1308,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 142
+    },
+    "1309": {
+      "id": 1309,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 151
+    },
+    "1310": {
+      "id": 1310,
+      "appearance": 1111,
+      "npcType": 2,
+      "params": 152
+    },
+    "2101": {
+      "id": 2101,
+      "appearance": 2101,
       "npcType": 7,
-      "params": 2060000001
+      "params": 232008014,
+      "extraParam1": 300
     },
-    "2": {
-      "id": 2,
+    "2102": {
+      "id": 2102,
+      "appearance": 2101,
       "npcType": 7,
-      "params": 2060000002
+      "params": 232008020,
+      "extraParam1": 300
     },
-    "4": {
-      "id": 4,
+    "2103": {
+      "id": 2103,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060000003
+      "params": 232008019,
+      "extraParam1": 300
     },
-    "5": {
-      "id": 5,
+    "2104": {
+      "id": 2104,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060000004
+      "params": 232008017,
+      "extraParam1": 300
     },
-    "6": {
-      "id": 6,
+    "2105": {
+      "id": 2105,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060000005
+      "params": 232008031,
+      "extraParam1": 300
     },
-    "7": {
-      "id": 7,
+    "2106": {
+      "id": 2106,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060000007
+      "params": 232008032,
+      "extraParam1": 300
     },
-    "9": {
-      "id": 9,
+    "2107": {
+      "id": 2107,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060000006
+      "params": 232008033,
+      "extraParam1": 300
     },
-    "30": {
-      "id": 30,
+    "2108": {
+      "id": 2108,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101001
+      "params": 232008029,
+      "extraParam1": 300
     },
-    "31": {
-      "id": 31,
+    "2109": {
+      "id": 2109,
+      "appearance": 2105,
+      "npcType": 10,
+      "params": 232008108,
+      "extraParam1": 60,
+      "extraParam2": 101
+    },
+    "2110": {
+      "id": 2110,
+      "appearance": 2105,
+      "npcType": 10,
+      "params": 232008109,
+      "extraParam1": 60,
+      "extraParam2": 101
+    },
+    "2111": {
+      "id": 2111,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101003
+      "params": 232008036,
+      "extraParam1": 300
     },
-    "32": {
-      "id": 32,
+    "2112": {
+      "id": 2112,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102001
+      "params": 232008037,
+      "extraParam1": 300
     },
-    "33": {
-      "id": 33,
+    "2113": {
+      "id": 2113,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102003
+      "params": 232008155,
+      "extraParam1": 300
     },
-    "34": {
-      "id": 34,
+    "2114": {
+      "id": 2114,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101002
+      "params": 232008046,
+      "extraParam1": 300
     },
-    "35": {
-      "id": 35,
+    "2115": {
+      "id": 2115,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101004
+      "params": 232008047,
+      "extraParam1": 300
     },
-    "36": {
-      "id": 36,
+    "2116": {
+      "id": 2116,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103001
+      "params": 232008048,
+      "extraParam1": 300
     },
-    "37": {
-      "id": 37,
+    "2117": {
+      "id": 2117,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103002
+      "params": 232008049,
+      "extraParam1": 300
     },
-    "38": {
-      "id": 38,
+    "2118": {
+      "id": 2118,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060201001
+      "params": 232008050,
+      "extraParam1": 300
     },
-    "39": {
-      "id": 39,
+    "2119": {
+      "id": 2119,
+      "appearance": 2102,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101002
+      "params": 232008051,
+      "extraParam1": 300
     },
-    "40": {
-      "id": 40,
+    "2120": {
+      "id": 2120,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101004
+      "params": 232008059,
+      "extraParam1": 300
     },
-    "41": {
-      "id": 41,
+    "2121": {
+      "id": 2121,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102002
+      "params": 232008062,
+      "extraParam1": 300
     },
-    "42": {
-      "id": 42,
+    "2122": {
+      "id": 2122,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102004
+      "params": 232008065,
+      "extraParam1": 300
     },
-    "43": {
-      "id": 43,
+    "2123": {
+      "id": 2123,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103001
+      "params": 232008068,
+      "extraParam1": 300
     },
-    "44": {
-      "id": 44,
+    "2124": {
+      "id": 2124,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103002
+      "params": 232008071,
+      "extraParam1": 300
     },
-    "45": {
-      "id": 45,
+    "2125": {
+      "id": 2125,
+      "appearance": 2123,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102001
+      "params": 232008074,
+      "extraParam1": 300
     },
-    "46": {
-      "id": 46,
+    "2126": {
+      "id": 2126,
+      "appearance": 2104,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102003
+      "params": 232008077,
+      "extraParam1": 300
     },
-    "47": {
-      "id": 47,
+    "2127": {
+      "id": 2127,
+      "appearance": 2104,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101001
+      "params": 232008080,
+      "extraParam1": 300
     },
-    "48": {
-      "id": 48,
+    "2128": {
+      "id": 2128,
+      "appearance": 2104,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060101003
+      "params": 232008083,
+      "extraParam1": 300
     },
-    "49": {
-      "id": 49,
+    "2129": {
+      "id": 2129,
+      "appearance": 2103,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102001
+      "params": 232008092,
+      "extraParam1": 300
     },
-    "50": {
-      "id": 50,
+    "2130": {
+      "id": 2130,
+      "appearance": 2103,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060102003
+      "params": 232008089,
+      "extraParam1": 300
     },
-    "51": {
-      "id": 51,
+    "2131": {
+      "id": 2131,
+      "appearance": 2103,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103001
+      "params": 232008086,
+      "extraParam1": 300
     },
-    "52": {
-      "id": 52,
+    "2132": {
+      "id": 2132,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103002
+      "params": 232008113,
+      "extraParam1": 300
     },
-    "55": {
-      "id": 55,
+    "2133": {
+      "id": 2133,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060401003,
-      "extraParam1": 75001
+      "params": 232008131,
+      "extraParam1": 300
     },
-    "56": {
-      "id": 56,
+    "2134": {
+      "id": 2134,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103001
+      "params": 232008119,
+      "extraParam1": 300
     },
-    "57": {
-      "id": 57,
+    "2135": {
+      "id": 2135,
+      "appearance": 2101,
+      "hideState": 1,
       "npcType": 7,
-      "params": 2060103002
+      "params": 232008137,
+      "extraParam1": 300
     },
-    "58": {
-      "id": 58,
-      "npcType": 8,
-      "params": 2060401001,
-      "extraParam1": 45
+    "2136": {
+      "id": 2136,
+      "appearance": 2101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008125,
+      "extraParam1": 300
     },
-    "59": {
-      "id": 59,
-      "npcType": 8,
-      "params": 2060401002,
-      "extraParam1": 45
+    "2137": {
+      "id": 2137,
+      "appearance": 2101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008143,
+      "extraParam1": 300
+    },
+    "2138": {
+      "id": 2138,
+      "appearance": 2107,
+      "npcType": 7,
+      "params": 232008096,
+      "extraParam1": 300
+    },
+    "2139": {
+      "id": 2139,
+      "appearance": 2107,
+      "npcType": 7,
+      "params": 232008097,
+      "extraParam1": 300
+    },
+    "2140": {
+      "id": 2140,
+      "appearance": 2108,
+      "npcType": 7,
+      "params": 232008101,
+      "extraParam1": 300
+    },
+    "2141": {
+      "id": 2141,
+      "appearance": 2116,
+      "npcType": 7,
+      "params": 232008104,
+      "extraParam1": 300
+    },
+    "2143": {
+      "id": 2143,
+      "appearance": 2122,
+      "npcType": 13,
+      "params": 232008036,
+      "extraParam1": 300,
+      "extraParam2": 102
+    },
+    "2144": {
+      "id": 2144,
+      "appearance": 2122,
+      "npcType": 13,
+      "params": 232008037,
+      "extraParam1": 300,
+      "extraParam2": 102
+    },
+    "2201": {
+      "id": 2201,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 101
+    },
+    "2202": {
+      "id": 2202,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 102
+    },
+    "2203": {
+      "id": 2203,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 103
+    },
+    "2204": {
+      "id": 2204,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 104
+    },
+    "2205": {
+      "id": 2205,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 105
+    },
+    "2206": {
+      "id": 2206,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 106
+    },
+    "2207": {
+      "id": 2207,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 107
+    },
+    "2208": {
+      "id": 2208,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 108
+    },
+    "2209": {
+      "id": 2209,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 109
+    },
+    "2210": {
+      "id": 2210,
+      "appearance": 2124,
+      "npcType": 3,
+      "params": 110
+    },
+    "2211": {
+      "id": 2211,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 111
+    },
+    "2212": {
+      "id": 2212,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 112
+    },
+    "2213": {
+      "id": 2213,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 113
+    },
+    "2214": {
+      "id": 2214,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 114
+    },
+    "2215": {
+      "id": 2215,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 115
+    },
+    "2216": {
+      "id": 2216,
+      "appearance": 2117,
+      "npcType": 3,
+      "params": 116
+    },
+    "2217": {
+      "id": 2217,
+      "appearance": 2118,
+      "npcType": 3,
+      "params": 117
+    },
+    "2218": {
+      "id": 2218,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 118
+    },
+    "2219": {
+      "id": 2219,
+      "appearance": 2119,
+      "npcType": 3,
+      "params": 119
+    },
+    "2220": {
+      "id": 2220,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 120
+    },
+    "2221": {
+      "id": 2221,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 121
+    },
+    "2222": {
+      "id": 2222,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 122
+    },
+    "2223": {
+      "id": 2223,
+      "appearance": 2120,
+      "npcType": 3,
+      "params": 123
+    },
+    "2224": {
+      "id": 2224,
+      "appearance": 2121,
+      "npcType": 3,
+      "params": 124
+    },
+    "2225": {
+      "id": 2225,
+      "appearance": 2109,
+      "npcType": 3,
+      "params": 125
+    },
+    "2301": {
+      "id": 2301,
+      "appearance": 2114,
+      "npcType": 6
+    },
+    "2302": {
+      "id": 2302,
+      "appearance": 2115,
+      "npcType": 1,
+      "params": 2,
+      "extraParam1": 1910000259
+    },
+    "2303": {
+      "id": 2303,
+      "appearance": 2115,
+      "npcType": 1,
+      "params": 2,
+      "extraParam1": 1910000259
+    },
+    "2304": {
+      "id": 2304,
+      "appearance": 2110,
+      "npcType": 4,
+      "params": 10000
+    },
+    "2305": {
+      "id": 2305,
+      "appearance": 2111,
+      "npcType": 2,
+      "params": 121
+    },
+    "2306": {
+      "id": 2306,
+      "appearance": 2111,
+      "npcType": 2,
+      "params": 122
+    },
+    "2307": {
+      "id": 2307,
+      "appearance": 2111,
+      "npcType": 2,
+      "params": 161
+    },
+    "2308": {
+      "id": 2308,
+      "appearance": 2111,
+      "npcType": 2,
+      "params": 162
+    },
+    "3101": {
+      "id": 3101,
+      "appearance": 3101,
+      "npcType": 7,
+      "params": 232008018,
+      "extraParam1": 300
+    },
+    "3102": {
+      "id": 3102,
+      "appearance": 3101,
+      "npcType": 7,
+      "params": 232008016,
+      "extraParam1": 300
+    },
+    "3103": {
+      "id": 3103,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008015,
+      "extraParam1": 300
+    },
+    "3104": {
+      "id": 3104,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008011,
+      "extraParam1": 300
+    },
+    "3105": {
+      "id": 3105,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008022,
+      "extraParam1": 300
+    },
+    "3106": {
+      "id": 3106,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008023,
+      "extraParam1": 300
+    },
+    "3107": {
+      "id": 3107,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008024,
+      "extraParam1": 300
+    },
+    "3108": {
+      "id": 3108,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008025,
+      "extraParam1": 300
+    },
+    "3109": {
+      "id": 3109,
+      "appearance": 3105,
+      "npcType": 10,
+      "params": 232008110,
+      "extraParam1": 60,
+      "extraParam2": 101
+    },
+    "3110": {
+      "id": 3110,
+      "appearance": 3105,
+      "npcType": 10,
+      "params": 232008111,
+      "extraParam1": 60,
+      "extraParam2": 101
+    },
+    "3111": {
+      "id": 3111,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008038,
+      "extraParam1": 300
+    },
+    "3112": {
+      "id": 3112,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008039,
+      "extraParam1": 300
+    },
+    "3113": {
+      "id": 3113,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008156,
+      "extraParam1": 300
+    },
+    "3114": {
+      "id": 3114,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008052,
+      "extraParam1": 300
+    },
+    "3115": {
+      "id": 3115,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008053,
+      "extraParam1": 300
+    },
+    "3116": {
+      "id": 3116,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008054,
+      "extraParam1": 300
+    },
+    "3117": {
+      "id": 3117,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008055,
+      "extraParam1": 300
+    },
+    "3118": {
+      "id": 3118,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008056,
+      "extraParam1": 300
+    },
+    "3119": {
+      "id": 3119,
+      "appearance": 3102,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008057,
+      "extraParam1": 300
+    },
+    "3120": {
+      "id": 3120,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008060,
+      "extraParam1": 300
+    },
+    "3121": {
+      "id": 3121,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008063,
+      "extraParam1": 300
+    },
+    "3122": {
+      "id": 3122,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008066,
+      "extraParam1": 300
+    },
+    "3123": {
+      "id": 3123,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008069,
+      "extraParam1": 300
+    },
+    "3124": {
+      "id": 3124,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008072,
+      "extraParam1": 300
+    },
+    "3125": {
+      "id": 3125,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008075,
+      "extraParam1": 300
+    },
+    "3126": {
+      "id": 3126,
+      "appearance": 3104,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008078,
+      "extraParam1": 300
+    },
+    "3127": {
+      "id": 3127,
+      "appearance": 3104,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008081,
+      "extraParam1": 300
+    },
+    "3128": {
+      "id": 3128,
+      "appearance": 3104,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008084,
+      "extraParam1": 300
+    },
+    "3129": {
+      "id": 3129,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008091,
+      "extraParam1": 300
+    },
+    "3130": {
+      "id": 3130,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008090,
+      "extraParam1": 300
+    },
+    "3131": {
+      "id": 3131,
+      "appearance": 3103,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008085,
+      "extraParam1": 300
+    },
+    "3132": {
+      "id": 3132,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008114,
+      "extraParam1": 300
+    },
+    "3133": {
+      "id": 3133,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008130,
+      "extraParam1": 300
+    },
+    "3134": {
+      "id": 3134,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008120,
+      "extraParam1": 300
+    },
+    "3135": {
+      "id": 3135,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008136,
+      "extraParam1": 300
+    },
+    "3136": {
+      "id": 3136,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008126,
+      "extraParam1": 300
+    },
+    "3137": {
+      "id": 3137,
+      "appearance": 3101,
+      "hideState": 1,
+      "npcType": 7,
+      "params": 232008142,
+      "extraParam1": 300
+    },
+    "3138": {
+      "id": 3138,
+      "appearance": 3107,
+      "npcType": 7,
+      "params": 232008098,
+      "extraParam1": 300
+    },
+    "3139": {
+      "id": 3139,
+      "appearance": 3107,
+      "npcType": 7,
+      "params": 232008099,
+      "extraParam1": 300
+    },
+    "3140": {
+      "id": 3140,
+      "appearance": 3108,
+      "npcType": 7,
+      "params": 232008102,
+      "extraParam1": 300
+    },
+    "3141": {
+      "id": 3141,
+      "appearance": 3116,
+      "npcType": 7,
+      "params": 232008105,
+      "extraParam1": 300
+    },
+    "3143": {
+      "id": 3143,
+      "appearance": 3122,
+      "npcType": 13,
+      "params": 232008038,
+      "extraParam1": 300,
+      "extraParam2": 102
+    },
+    "3144": {
+      "id": 3144,
+      "appearance": 3122,
+      "npcType": 13,
+      "params": 232008039,
+      "extraParam1": 300,
+      "extraParam2": 102
+    },
+    "3201": {
+      "id": 3201,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 101
+    },
+    "3202": {
+      "id": 3202,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 102
+    },
+    "3203": {
+      "id": 3203,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 103
+    },
+    "3204": {
+      "id": 3204,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 104
+    },
+    "3205": {
+      "id": 3205,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 105
+    },
+    "3206": {
+      "id": 3206,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 106
+    },
+    "3207": {
+      "id": 3207,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 107
+    },
+    "3208": {
+      "id": 3208,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 108
+    },
+    "3209": {
+      "id": 3209,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 109
+    },
+    "3210": {
+      "id": 3210,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 110
+    },
+    "3211": {
+      "id": 3211,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 111
+    },
+    "3212": {
+      "id": 3212,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 112
+    },
+    "3213": {
+      "id": 3213,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 113
+    },
+    "3214": {
+      "id": 3214,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 114
+    },
+    "3215": {
+      "id": 3215,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 115
+    },
+    "3216": {
+      "id": 3216,
+      "appearance": 3117,
+      "npcType": 3,
+      "params": 116
+    },
+    "3217": {
+      "id": 3217,
+      "appearance": 3118,
+      "npcType": 3,
+      "params": 117
+    },
+    "3218": {
+      "id": 3218,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 118
+    },
+    "3219": {
+      "id": 3219,
+      "appearance": 3119,
+      "npcType": 3,
+      "params": 119
+    },
+    "3220": {
+      "id": 3220,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 120
+    },
+    "3221": {
+      "id": 3221,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 121
+    },
+    "3222": {
+      "id": 3222,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 122
+    },
+    "3223": {
+      "id": 3223,
+      "appearance": 3120,
+      "npcType": 3,
+      "params": 123
+    },
+    "3224": {
+      "id": 3224,
+      "appearance": 3121,
+      "npcType": 3,
+      "params": 124
+    },
+    "3225": {
+      "id": 3225,
+      "appearance": 3109,
+      "npcType": 3,
+      "params": 125
+    },
+    "3301": {
+      "id": 3301,
+      "appearance": 3114,
+      "npcType": 6
+    },
+    "3302": {
+      "id": 3302,
+      "appearance": 3115,
+      "npcType": 1,
+      "params": 2,
+      "extraParam1": 1910000259
+    },
+    "3303": {
+      "id": 3303,
+      "appearance": 3115,
+      "npcType": 1,
+      "params": 2,
+      "extraParam1": 1910000259
+    },
+    "3304": {
+      "id": 3304,
+      "appearance": 3110,
+      "npcType": 4,
+      "params": 10000
+    },
+    "3305": {
+      "id": 3305,
+      "appearance": 3111,
+      "npcType": 2,
+      "params": 131
+    },
+    "3306": {
+      "id": 3306,
+      "appearance": 3111,
+      "npcType": 2,
+      "params": 132
+    },
+    "3307": {
+      "id": 3307,
+      "appearance": 3111,
+      "npcType": 2,
+      "params": 171
+    },
+    "3308": {
+      "id": 3308,
+      "appearance": 3111,
+      "npcType": 2,
+      "params": 172
+    },
+    "3309": {
+      "id": 3309,
+      "appearance": 3111,
+      "npcType": 2,
+      "params": 181
+    },
+    "3310": {
+      "id": 3310,
+      "appearance": 3111,
+      "npcType": 2,
+      "params": 182
     }
   }
 }

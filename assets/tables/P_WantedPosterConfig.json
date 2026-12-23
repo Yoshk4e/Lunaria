@@ -3,17 +3,52 @@
     "1": {
       "id": 1,
       "key": "RuleID",
-      "value": "100010.0"
+      "value": "100010"
     },
     "2": {
       "id": 2,
       "key": "CreatureMaxCount",
-      "value": "4.0"
+      "value": "4"
     },
     "3": {
       "id": 3,
       "key": "ReviveMaxHp",
-      "value": "8000.0"
+      "value": "8000"
+    },
+    "4": {
+      "id": 4,
+      "key": "GemEvolutionListLength",
+      "value": "3"
+    },
+    "5": {
+      "id": 5,
+      "key": "GemMergeListLength",
+      "value": "3"
+    },
+    "6": {
+      "id": 6,
+      "key": "ShopEventWaitTime",
+      "value": "2"
+    },
+    "7": {
+      "id": 7,
+      "key": "CreditItemId",
+      "value": "31000004"
+    },
+    "8": {
+      "id": 8,
+      "key": "WantedStaminaWeekFreeCnt",
+      "value": "0"
+    },
+    "9": {
+      "id": 9,
+      "key": "DefaultCostAbnElem",
+      "value": "66.5"
+    },
+    "10": {
+      "id": 10,
+      "key": "StoreJump",
+      "value": "12104"
     }
   }
 }

@@ -4,787 +4,2437 @@
       "id": 1,
       "entryId": 10101,
       "stepCount": 1,
-      "award": 310001,
-      "awardDisplay": [
-        "31000001=10"
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=20"
       ],
-      "monsterLevel": 1,
-      "attributeRatioId": 1001
+      "monsterLevel": 20,
+      "attributeRatioId": 10001
     },
     "2": {
       "id": 2,
       "entryId": 10101,
       "stepCount": 2,
-      "award": 310002,
-      "awardDisplay": [
-        "31000001=20"
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=20"
       ],
-      "monsterLevel": 1
+      "monsterLevel": 20,
+      "attributeRatioId": 10002
     },
     "3": {
       "id": 3,
       "entryId": 10101,
       "stepCount": 3,
-      "award": 310003,
-      "awardDisplay": [
-        "31000001=30"
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=50"
       ],
-      "monsterLevel": 1
+      "monsterLevel": 20,
+      "attributeRatioId": 10003
     },
     "4": {
       "id": 4,
       "entryId": 10101,
       "stepCount": 4,
-      "award": 310004,
-      "awardDisplay": [
-        "31000001=40"
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=50"
       ],
-      "monsterLevel": 1
+      "monsterLevel": 20,
+      "attributeRatioId": 10004
     },
     "5": {
       "id": 5,
       "entryId": 10101,
       "stepCount": 5,
-      "award": 310005,
-      "awardDisplay": [
-        "31000001=50"
+      "award": [
+        "31000001=20",
+        "31000003=10",
+        "31000004=100"
       ],
-      "monsterLevel": 1
+      "monsterLevel": 20,
+      "attributeRatioId": 10005
     },
     "6": {
       "id": 6,
       "entryId": 10101,
       "stepCount": 6,
-      "award": 310006,
-      "awardDisplay": [
-        "31000001=60"
+      "award": [
+        "31000001=20",
+        "31000003=10",
+        "31000004=100"
       ],
-      "monsterLevel": 1
+      "monsterLevel": 20,
+      "attributeRatioId": 10006
     },
     "7": {
       "id": 7,
       "entryId": 10101,
       "stepCount": 7,
-      "award": 310007,
-      "awardDisplay": [
-        "31000001=100"
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=150"
       ],
-      "monsterLevel": 5
+      "monsterLevel": 20,
+      "attributeRatioId": 10007
     },
     "8": {
       "id": 8,
-      "entryId": 10102,
-      "stepCount": 1,
-      "award": 310008,
-      "awardDisplay": [
-        "31000001=10"
+      "entryId": 10101,
+      "stepCount": 8,
+      "award": [
+        "31000001=30",
+        "31000003=20",
+        "31000004=200"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1001
+      "monsterLevel": 20,
+      "attributeRatioId": 10008
     },
     "9": {
       "id": 9,
       "entryId": 10102,
-      "stepCount": 2,
-      "award": 310009,
-      "awardDisplay": [
-        "31000001=20"
+      "stepCount": 1,
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=40"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1002
+      "monsterLevel": 30,
+      "attributeRatioId": 10001
     },
     "10": {
       "id": 10,
       "entryId": 10102,
-      "stepCount": 3,
-      "award": 310010,
-      "awardDisplay": [
-        "31000001=30"
+      "stepCount": 2,
+      "award": [
+        "31000001=20",
+        "31000003=5",
+        "31000004=50"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1003
+      "monsterLevel": 30,
+      "attributeRatioId": 10002
     },
     "11": {
       "id": 11,
       "entryId": 10102,
-      "stepCount": 4,
-      "award": 310011,
-      "awardDisplay": [
-        "31000001=40"
+      "stepCount": 3,
+      "award": [
+        "31000001=30",
+        "31000003=10",
+        "31000004=80"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1004
+      "monsterLevel": 30,
+      "attributeRatioId": 10003
     },
     "12": {
       "id": 12,
       "entryId": 10102,
-      "stepCount": 5,
-      "award": 310012,
-      "awardDisplay": [
-        "31000001=60"
+      "stepCount": 4,
+      "award": [
+        "31000001=40",
+        "31000003=10",
+        "31000004=100"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1008
+      "monsterLevel": 30,
+      "attributeRatioId": 10004
     },
     "13": {
       "id": 13,
       "entryId": 10102,
-      "stepCount": 6,
-      "award": 310013,
-      "awardDisplay": [
-        "31000001=70"
+      "stepCount": 5,
+      "award": [
+        "31000001=40",
+        "31000003=15",
+        "31000004=150"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1015
+      "monsterLevel": 30,
+      "attributeRatioId": 10005
     },
     "14": {
       "id": 14,
       "entryId": 10102,
-      "stepCount": 7,
-      "award": 310014,
-      "awardDisplay": [
-        "31000001=80"
+      "stepCount": 6,
+      "award": [
+        "31000001=60",
+        "31000003=15",
+        "31000004=200"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1018
+      "monsterLevel": 30,
+      "attributeRatioId": 10006
     },
     "15": {
       "id": 15,
       "entryId": 10102,
-      "stepCount": 8,
-      "award": 310015,
-      "awardDisplay": [
-        "31000001=90"
+      "stepCount": 7,
+      "award": [
+        "31000001=70",
+        "31000003=20",
+        "31000004=250"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1021
+      "monsterLevel": 30,
+      "attributeRatioId": 10007
     },
     "16": {
       "id": 16,
       "entryId": 10102,
-      "stepCount": 9,
-      "award": 310016,
-      "awardDisplay": [
-        "31000001=100"
+      "stepCount": 8,
+      "award": [
+        "31000001=80",
+        "31000003=25",
+        "31000004=300"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1025
+      "monsterLevel": 30,
+      "attributeRatioId": 10008
     },
     "17": {
       "id": 17,
       "entryId": 10102,
-      "stepCount": 10,
-      "award": 310017,
-      "awardDisplay": [
-        "31000001=120"
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=30",
+        "31000004=350"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1029
+      "monsterLevel": 30,
+      "attributeRatioId": 10009
     },
     "18": {
       "id": 18,
       "entryId": 10102,
-      "stepCount": 11,
-      "award": 310018,
-      "awardDisplay": [
-        "31000001=140"
+      "stepCount": 10,
+      "award": [
+        "31000001=120",
+        "31000003=35",
+        "31000004=400"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1033
+      "monsterLevel": 30,
+      "attributeRatioId": 10010
     },
     "19": {
       "id": 19,
       "entryId": 10102,
-      "stepCount": 12,
-      "award": 310019,
-      "awardDisplay": [
-        "31000001=160"
+      "stepCount": 11,
+      "award": [
+        "31000001=140",
+        "31000003=40",
+        "31000004=450"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1037
+      "monsterLevel": 30,
+      "attributeRatioId": 10011
     },
     "20": {
       "id": 20,
       "entryId": 10102,
-      "stepCount": 13,
-      "award": 310020,
-      "awardDisplay": [
-        "31000001=200"
+      "stepCount": 12,
+      "award": [
+        "31000001=100",
+        "31000003=50",
+        "31000004=500"
       ],
-      "monsterLevel": 15,
-      "attributeRatioId": 1040
+      "monsterLevel": 30,
+      "attributeRatioId": 10012
     },
     "21": {
       "id": 21,
-      "entryId": 10103,
-      "stepCount": 1,
-      "award": 310021,
-      "awardDisplay": [
-        "31000001=20"
+      "entryId": 10102,
+      "stepCount": 13,
+      "award": [
+        "31000001=100",
+        "31000003=50",
+        "31000004=500"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1001
+      "monsterLevel": 30,
+      "attributeRatioId": 10013
     },
     "22": {
       "id": 22,
       "entryId": 10103,
-      "stepCount": 2,
-      "award": 310022,
-      "awardDisplay": [
-        "31000001=30"
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=50"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1002
+      "monsterLevel": 40,
+      "attributeRatioId": 10001
     },
     "23": {
       "id": 23,
       "entryId": 10103,
-      "stepCount": 3,
-      "award": 310023,
-      "awardDisplay": [
-        "31000001=40"
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=15",
+        "31000004=100"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1003
+      "monsterLevel": 40,
+      "attributeRatioId": 10002
     },
     "24": {
       "id": 24,
       "entryId": 10103,
-      "stepCount": 4,
-      "award": 310024,
-      "awardDisplay": [
-        "31000001=50"
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=20",
+        "31000004=150"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1004
+      "monsterLevel": 40,
+      "attributeRatioId": 10003
     },
     "25": {
       "id": 25,
       "entryId": 10103,
-      "stepCount": 5,
-      "award": 310025,
-      "awardDisplay": [
-        "31000001=70"
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=20",
+        "31000004=200"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1008
+      "monsterLevel": 40,
+      "attributeRatioId": 10004
     },
     "26": {
       "id": 26,
       "entryId": 10103,
-      "stepCount": 6,
-      "award": 310026,
-      "awardDisplay": [
-        "31000001=80"
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=25",
+        "31000004=300"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1015
+      "monsterLevel": 40,
+      "attributeRatioId": 10005
     },
     "27": {
       "id": 27,
       "entryId": 10103,
-      "stepCount": 7,
-      "award": 310027,
-      "awardDisplay": [
-        "31000001=90"
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=50",
+        "31000004=400"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1018
+      "monsterLevel": 40,
+      "attributeRatioId": 10006
     },
     "28": {
       "id": 28,
       "entryId": 10103,
-      "stepCount": 8,
-      "award": 310028,
-      "awardDisplay": [
-        "31000001=100"
+      "stepCount": 7,
+      "award": [
+        "31000001=80",
+        "31000003=55",
+        "31000004=500"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1021
+      "monsterLevel": 40,
+      "attributeRatioId": 10007
     },
     "29": {
       "id": 29,
       "entryId": 10103,
-      "stepCount": 9,
-      "award": 310029,
-      "awardDisplay": [
-        "31000001=120"
+      "stepCount": 8,
+      "award": [
+        "31000001=90",
+        "31000003=60",
+        "31000004=600"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1025
+      "monsterLevel": 40,
+      "attributeRatioId": 10008
     },
     "30": {
       "id": 30,
       "entryId": 10103,
-      "stepCount": 10,
-      "award": 310030,
-      "awardDisplay": [
-        "31000001=140"
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=65",
+        "31000004=700"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1029
+      "monsterLevel": 40,
+      "attributeRatioId": 10009
     },
     "31": {
       "id": 31,
       "entryId": 10103,
-      "stepCount": 11,
-      "award": 310031,
-      "awardDisplay": [
-        "31000001=160"
+      "stepCount": 10,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=800"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1033
+      "monsterLevel": 40,
+      "attributeRatioId": 10010
     },
     "32": {
       "id": 32,
       "entryId": 10103,
-      "stepCount": 12,
-      "award": 310032,
-      "awardDisplay": [
-        "31000001=180"
+      "stepCount": 11,
+      "award": [
+        "31000001=120",
+        "31000003=75",
+        "31000004=900"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1037
+      "monsterLevel": 40,
+      "attributeRatioId": 10011
     },
     "33": {
       "id": 33,
       "entryId": 10103,
-      "stepCount": 13,
-      "award": 310033,
-      "awardDisplay": [
-        "31000001=220"
+      "stepCount": 12,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
       ],
-      "monsterLevel": 25,
-      "attributeRatioId": 1040
+      "monsterLevel": 40,
+      "attributeRatioId": 10012
     },
     "34": {
       "id": 34,
-      "entryId": 10104,
-      "stepCount": 1,
-      "award": 310034,
-      "awardDisplay": [
-        "31000001=30"
+      "entryId": 10103,
+      "stepCount": 13,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1001
+      "monsterLevel": 40,
+      "attributeRatioId": 10013
     },
     "35": {
       "id": 35,
       "entryId": 10104,
-      "stepCount": 2,
-      "award": 310035,
-      "awardDisplay": [
-        "31000001=40"
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=50"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1002
+      "monsterLevel": 50,
+      "attributeRatioId": 10001
     },
     "36": {
       "id": 36,
       "entryId": 10104,
-      "stepCount": 3,
-      "award": 310036,
-      "awardDisplay": [
-        "31000001=50"
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=15",
+        "31000004=100"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1003
+      "monsterLevel": 50,
+      "attributeRatioId": 10002
     },
     "37": {
       "id": 37,
       "entryId": 10104,
-      "stepCount": 4,
-      "award": 310037,
-      "awardDisplay": [
-        "31000001=60"
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=20",
+        "31000004=150"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1004
+      "monsterLevel": 50,
+      "attributeRatioId": 10003
     },
     "38": {
       "id": 38,
       "entryId": 10104,
-      "stepCount": 5,
-      "award": 310038,
-      "awardDisplay": [
-        "31000001=80"
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=20",
+        "31000004=200"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1008
+      "monsterLevel": 50,
+      "attributeRatioId": 10004
     },
     "39": {
       "id": 39,
       "entryId": 10104,
-      "stepCount": 6,
-      "award": 310039,
-      "awardDisplay": [
-        "31000001=90"
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=25",
+        "31000004=300"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1015
+      "monsterLevel": 50,
+      "attributeRatioId": 10005
     },
     "40": {
       "id": 40,
       "entryId": 10104,
-      "stepCount": 7,
-      "award": 310040,
-      "awardDisplay": [
-        "31000001=100"
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=50",
+        "31000004=400"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1018
+      "monsterLevel": 50,
+      "attributeRatioId": 10006
     },
     "41": {
       "id": 41,
       "entryId": 10104,
-      "stepCount": 8,
-      "award": 310041,
-      "awardDisplay": [
-        "31000001=120"
+      "stepCount": 7,
+      "award": [
+        "31000001=80",
+        "31000003=55",
+        "31000004=500"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1021
+      "monsterLevel": 50,
+      "attributeRatioId": 10007
     },
     "42": {
       "id": 42,
       "entryId": 10104,
-      "stepCount": 9,
-      "award": 310042,
-      "awardDisplay": [
-        "31000001=140"
+      "stepCount": 8,
+      "award": [
+        "31000001=90",
+        "31000003=60",
+        "31000004=600"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1025
+      "monsterLevel": 50,
+      "attributeRatioId": 10008
     },
     "43": {
       "id": 43,
       "entryId": 10104,
-      "stepCount": 10,
-      "award": 310043,
-      "awardDisplay": [
-        "31000001=160"
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=65",
+        "31000004=700"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1029
+      "monsterLevel": 50,
+      "attributeRatioId": 10009
     },
     "44": {
       "id": 44,
       "entryId": 10104,
-      "stepCount": 11,
-      "award": 310044,
-      "awardDisplay": [
-        "31000001=180"
+      "stepCount": 10,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=800"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1033
+      "monsterLevel": 50,
+      "attributeRatioId": 10010
     },
     "45": {
       "id": 45,
       "entryId": 10104,
-      "stepCount": 12,
-      "award": 310045,
-      "awardDisplay": [
-        "31000001=200"
+      "stepCount": 11,
+      "award": [
+        "31000001=120",
+        "31000003=75",
+        "31000004=900"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1037
+      "monsterLevel": 50,
+      "attributeRatioId": 10011
     },
     "46": {
       "id": 46,
       "entryId": 10104,
-      "stepCount": 13,
-      "award": 310046,
-      "awardDisplay": [
-        "31000001=240"
+      "stepCount": 12,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
       ],
-      "monsterLevel": 35,
-      "attributeRatioId": 1040
+      "monsterLevel": 50,
+      "attributeRatioId": 10012
     },
     "47": {
       "id": 47,
-      "entryId": 10105,
-      "stepCount": 1,
-      "award": 310047,
-      "awardDisplay": [
-        "31000001=30"
+      "entryId": 10104,
+      "stepCount": 13,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10001
+      "monsterLevel": 50,
+      "attributeRatioId": 10013
     },
     "48": {
       "id": 48,
       "entryId": 10105,
-      "stepCount": 2,
-      "award": 310048,
-      "awardDisplay": [
-        "31000001=40"
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=25",
+        "31000004=50"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10002
+      "monsterLevel": 60,
+      "attributeRatioId": 10001
     },
     "49": {
       "id": 49,
       "entryId": 10105,
-      "stepCount": 3,
-      "award": 310049,
-      "awardDisplay": [
-        "31000001=50"
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=25",
+        "31000004=100"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10003
+      "monsterLevel": 60,
+      "attributeRatioId": 10002
     },
     "50": {
       "id": 50,
       "entryId": 10105,
-      "stepCount": 4,
-      "award": 310050,
-      "awardDisplay": [
-        "31000001=60"
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=30",
+        "31000004=150"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10004
+      "monsterLevel": 60,
+      "attributeRatioId": 10003
     },
     "51": {
       "id": 51,
       "entryId": 10105,
-      "stepCount": 5,
-      "award": 310051,
-      "awardDisplay": [
-        "31000001=90"
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=30",
+        "31000004=200"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10006
+      "monsterLevel": 60,
+      "attributeRatioId": 10004
     },
     "52": {
       "id": 52,
       "entryId": 10105,
-      "stepCount": 6,
-      "award": 310052,
-      "awardDisplay": [
-        "31000001=110"
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=35",
+        "31000004=300"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10007
+      "monsterLevel": 60,
+      "attributeRatioId": 10005
     },
     "53": {
       "id": 53,
       "entryId": 10105,
-      "stepCount": 7,
-      "award": 310053,
-      "awardDisplay": [
-        "31000001=130"
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=60",
+        "31000004=400"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10008
+      "monsterLevel": 60,
+      "attributeRatioId": 10006
     },
     "54": {
       "id": 54,
       "entryId": 10105,
-      "stepCount": 8,
-      "award": 310054,
-      "awardDisplay": [
-        "31000001=150"
+      "stepCount": 7,
+      "award": [
+        "31000001=90",
+        "31000003=65",
+        "31000004=500"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10009
+      "monsterLevel": 60,
+      "attributeRatioId": 10007
     },
     "55": {
       "id": 55,
       "entryId": 10105,
-      "stepCount": 9,
-      "award": 310055,
-      "awardDisplay": [
-        "31000001=170"
+      "stepCount": 8,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=600"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10010
+      "monsterLevel": 60,
+      "attributeRatioId": 10008
     },
     "56": {
       "id": 56,
       "entryId": 10105,
-      "stepCount": 10,
-      "award": 310056,
-      "awardDisplay": [
-        "31000001=190"
+      "stepCount": 9,
+      "award": [
+        "31000001=130",
+        "31000003=75",
+        "31000004=800"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10011
+      "monsterLevel": 60,
+      "attributeRatioId": 10009
     },
     "57": {
       "id": 57,
       "entryId": 10105,
-      "stepCount": 11,
-      "award": 310057,
-      "awardDisplay": [
-        "31000001=210"
+      "stepCount": 10,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10012
+      "monsterLevel": 60,
+      "attributeRatioId": 10010
     },
     "58": {
       "id": 58,
       "entryId": 10105,
-      "stepCount": 12,
-      "award": 310058,
-      "awardDisplay": [
-        "31000001=240"
+      "stepCount": 11,
+      "award": [
+        "31000001=170",
+        "31000003=90",
+        "31000004=1200"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10013
+      "monsterLevel": 60,
+      "attributeRatioId": 10011
     },
     "59": {
       "id": 59,
       "entryId": 10105,
-      "stepCount": 13,
-      "award": 310059,
-      "awardDisplay": [
-        "31000001=300"
+      "stepCount": 12,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
       ],
-      "monsterLevel": 45,
-      "attributeRatioId": 10014
+      "monsterLevel": 60,
+      "attributeRatioId": 10012
     },
     "60": {
       "id": 60,
-      "entryId": 10106,
-      "stepCount": 1,
-      "award": 310060,
-      "awardDisplay": [
-        "31000001=40"
+      "entryId": 10105,
+      "stepCount": 13,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10001
+      "monsterLevel": 60,
+      "attributeRatioId": 10013
     },
     "61": {
       "id": 61,
       "entryId": 10106,
-      "stepCount": 2,
-      "award": 310061,
-      "awardDisplay": [
-        "31000001=50"
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=25",
+        "31000004=50"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10002
+      "monsterLevel": 75,
+      "attributeRatioId": 10001
     },
     "62": {
       "id": 62,
       "entryId": 10106,
-      "stepCount": 3,
-      "award": 310062,
-      "awardDisplay": [
-        "31000001=60"
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=25",
+        "31000004=100"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10003
+      "monsterLevel": 75,
+      "attributeRatioId": 10002
     },
     "63": {
       "id": 63,
       "entryId": 10106,
-      "stepCount": 4,
-      "award": 310063,
-      "awardDisplay": [
-        "31000001=70"
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=30",
+        "31000004=150"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10004
+      "monsterLevel": 75,
+      "attributeRatioId": 10003
     },
     "64": {
       "id": 64,
       "entryId": 10106,
-      "stepCount": 5,
-      "award": 310064,
-      "awardDisplay": [
-        "31000001=100"
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=30",
+        "31000004=200"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10006
+      "monsterLevel": 75,
+      "attributeRatioId": 10004
     },
     "65": {
       "id": 65,
       "entryId": 10106,
-      "stepCount": 6,
-      "award": 310065,
-      "awardDisplay": [
-        "31000001=120"
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=35",
+        "31000004=300"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10007
+      "monsterLevel": 75,
+      "attributeRatioId": 10005
     },
     "66": {
       "id": 66,
       "entryId": 10106,
-      "stepCount": 7,
-      "award": 310066,
-      "awardDisplay": [
-        "31000001=150"
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=60",
+        "31000004=400"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10008
+      "monsterLevel": 75,
+      "attributeRatioId": 10006
     },
     "67": {
       "id": 67,
       "entryId": 10106,
-      "stepCount": 8,
-      "award": 310067,
-      "awardDisplay": [
-        "31000001=180"
+      "stepCount": 7,
+      "award": [
+        "31000001=90",
+        "31000003=65",
+        "31000004=500"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10009
+      "monsterLevel": 75,
+      "attributeRatioId": 10007
     },
     "68": {
       "id": 68,
       "entryId": 10106,
-      "stepCount": 9,
-      "award": 310068,
-      "awardDisplay": [
-        "31000001=210"
+      "stepCount": 8,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=600"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10010
+      "monsterLevel": 75,
+      "attributeRatioId": 10008
     },
     "69": {
       "id": 69,
       "entryId": 10106,
-      "stepCount": 10,
-      "award": 310069,
-      "awardDisplay": [
-        "31000001=240"
+      "stepCount": 9,
+      "award": [
+        "31000001=130",
+        "31000003=75",
+        "31000004=800"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10011
+      "monsterLevel": 75,
+      "attributeRatioId": 10009
     },
     "70": {
       "id": 70,
       "entryId": 10106,
-      "stepCount": 11,
-      "award": 310070,
-      "awardDisplay": [
-        "31000001=270"
+      "stepCount": 10,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10012
+      "monsterLevel": 75,
+      "attributeRatioId": 10010
     },
     "71": {
       "id": 71,
       "entryId": 10106,
-      "stepCount": 12,
-      "award": 310071,
-      "awardDisplay": [
-        "31000001=300"
+      "stepCount": 11,
+      "award": [
+        "31000001=170",
+        "31000003=90",
+        "31000004=1200"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10013
+      "monsterLevel": 75,
+      "attributeRatioId": 10011
     },
     "72": {
       "id": 72,
       "entryId": 10106,
-      "stepCount": 13,
-      "award": 310072,
-      "awardDisplay": [
-        "31000001=360"
+      "stepCount": 12,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
       ],
-      "monsterLevel": 55,
-      "attributeRatioId": 10014
+      "monsterLevel": 75,
+      "attributeRatioId": 10012
+    },
+    "73": {
+      "id": 73,
+      "entryId": 10106,
+      "stepCount": 13,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10013
+    },
+    "74": {
+      "id": 74,
+      "entryId": 10201,
+      "stepCount": 1,
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=40"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10001
+    },
+    "75": {
+      "id": 75,
+      "entryId": 10201,
+      "stepCount": 2,
+      "award": [
+        "31000001=20",
+        "31000003=5",
+        "31000004=50"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10002
+    },
+    "76": {
+      "id": 76,
+      "entryId": 10201,
+      "stepCount": 3,
+      "award": [
+        "31000001=30",
+        "31000003=10",
+        "31000004=80"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10003
+    },
+    "77": {
+      "id": 77,
+      "entryId": 10201,
+      "stepCount": 4,
+      "award": [
+        "31000001=40",
+        "31000003=10",
+        "31000004=100"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10004
+    },
+    "78": {
+      "id": 78,
+      "entryId": 10201,
+      "stepCount": 5,
+      "award": [
+        "31000001=40",
+        "31000003=15",
+        "31000004=150"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10005
+    },
+    "79": {
+      "id": 79,
+      "entryId": 10201,
+      "stepCount": 6,
+      "award": [
+        "31000001=60",
+        "31000003=15",
+        "31000004=200"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10006
+    },
+    "80": {
+      "id": 80,
+      "entryId": 10201,
+      "stepCount": 7,
+      "award": [
+        "31000001=70",
+        "31000003=20",
+        "31000004=250"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10007
+    },
+    "81": {
+      "id": 81,
+      "entryId": 10201,
+      "stepCount": 8,
+      "award": [
+        "31000001=80",
+        "31000003=25",
+        "31000004=300"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10008
+    },
+    "82": {
+      "id": 82,
+      "entryId": 10201,
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=30",
+        "31000004=350"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10009
+    },
+    "83": {
+      "id": 83,
+      "entryId": 10201,
+      "stepCount": 10,
+      "award": [
+        "31000001=120",
+        "31000003=35",
+        "31000004=400"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10010
+    },
+    "84": {
+      "id": 84,
+      "entryId": 10201,
+      "stepCount": 11,
+      "award": [
+        "31000001=140",
+        "31000003=40",
+        "31000004=450"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10011
+    },
+    "85": {
+      "id": 85,
+      "entryId": 10201,
+      "stepCount": 12,
+      "award": [
+        "31000001=100",
+        "31000003=50",
+        "31000004=500"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10012
+    },
+    "86": {
+      "id": 86,
+      "entryId": 10201,
+      "stepCount": 13,
+      "award": [
+        "31000001=100",
+        "31000003=50",
+        "31000004=500"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10013
+    },
+    "87": {
+      "id": 87,
+      "entryId": 10202,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=50"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10001
+    },
+    "88": {
+      "id": 88,
+      "entryId": 10202,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=15",
+        "31000004=100"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10002
+    },
+    "89": {
+      "id": 89,
+      "entryId": 10202,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=20",
+        "31000004=150"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10003
+    },
+    "90": {
+      "id": 90,
+      "entryId": 10202,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=20",
+        "31000004=200"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10004
+    },
+    "91": {
+      "id": 91,
+      "entryId": 10202,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=25",
+        "31000004=300"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10005
+    },
+    "92": {
+      "id": 92,
+      "entryId": 10202,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=50",
+        "31000004=400"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10006
+    },
+    "93": {
+      "id": 93,
+      "entryId": 10202,
+      "stepCount": 7,
+      "award": [
+        "31000001=80",
+        "31000003=55",
+        "31000004=500"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10007
+    },
+    "94": {
+      "id": 94,
+      "entryId": 10202,
+      "stepCount": 8,
+      "award": [
+        "31000001=90",
+        "31000003=60",
+        "31000004=600"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10008
+    },
+    "95": {
+      "id": 95,
+      "entryId": 10202,
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=65",
+        "31000004=700"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10009
+    },
+    "96": {
+      "id": 96,
+      "entryId": 10202,
+      "stepCount": 10,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=800"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10010
+    },
+    "97": {
+      "id": 97,
+      "entryId": 10202,
+      "stepCount": 11,
+      "award": [
+        "31000001=120",
+        "31000003=75",
+        "31000004=900"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10011
+    },
+    "98": {
+      "id": 98,
+      "entryId": 10202,
+      "stepCount": 12,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10012
+    },
+    "99": {
+      "id": 99,
+      "entryId": 10202,
+      "stepCount": 13,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10013
+    },
+    "100": {
+      "id": 100,
+      "entryId": 10203,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=50"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10001
+    },
+    "101": {
+      "id": 101,
+      "entryId": 10203,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=15",
+        "31000004=100"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10002
+    },
+    "102": {
+      "id": 102,
+      "entryId": 10203,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=20",
+        "31000004=150"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10003
+    },
+    "103": {
+      "id": 103,
+      "entryId": 10203,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=20",
+        "31000004=200"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10004
+    },
+    "104": {
+      "id": 104,
+      "entryId": 10203,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=25",
+        "31000004=300"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10005
+    },
+    "105": {
+      "id": 105,
+      "entryId": 10203,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=50",
+        "31000004=400"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10006
+    },
+    "106": {
+      "id": 106,
+      "entryId": 10203,
+      "stepCount": 7,
+      "award": [
+        "31000001=80",
+        "31000003=55",
+        "31000004=500"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10007
+    },
+    "107": {
+      "id": 107,
+      "entryId": 10203,
+      "stepCount": 8,
+      "award": [
+        "31000001=90",
+        "31000003=60",
+        "31000004=600"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10008
+    },
+    "108": {
+      "id": 108,
+      "entryId": 10203,
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=65",
+        "31000004=700"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10009
+    },
+    "109": {
+      "id": 109,
+      "entryId": 10203,
+      "stepCount": 10,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=800"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10010
+    },
+    "110": {
+      "id": 110,
+      "entryId": 10203,
+      "stepCount": 11,
+      "award": [
+        "31000001=120",
+        "31000003=75",
+        "31000004=900"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10011
+    },
+    "111": {
+      "id": 111,
+      "entryId": 10203,
+      "stepCount": 12,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10012
+    },
+    "112": {
+      "id": 112,
+      "entryId": 10203,
+      "stepCount": 13,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10013
+    },
+    "113": {
+      "id": 113,
+      "entryId": 10204,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=25",
+        "31000004=50"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10001
+    },
+    "114": {
+      "id": 114,
+      "entryId": 10204,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=25",
+        "31000004=100"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10002
+    },
+    "115": {
+      "id": 115,
+      "entryId": 10204,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=30",
+        "31000004=150"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10003
+    },
+    "116": {
+      "id": 116,
+      "entryId": 10204,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=30",
+        "31000004=200"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10004
+    },
+    "117": {
+      "id": 117,
+      "entryId": 10204,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=35",
+        "31000004=300"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10005
+    },
+    "118": {
+      "id": 118,
+      "entryId": 10204,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=60",
+        "31000004=400"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10006
+    },
+    "119": {
+      "id": 119,
+      "entryId": 10204,
+      "stepCount": 7,
+      "award": [
+        "31000001=90",
+        "31000003=65",
+        "31000004=500"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10007
+    },
+    "120": {
+      "id": 120,
+      "entryId": 10204,
+      "stepCount": 8,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=600"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10008
+    },
+    "121": {
+      "id": 121,
+      "entryId": 10204,
+      "stepCount": 9,
+      "award": [
+        "31000001=130",
+        "31000003=75",
+        "31000004=800"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10009
+    },
+    "122": {
+      "id": 122,
+      "entryId": 10204,
+      "stepCount": 10,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10010
+    },
+    "123": {
+      "id": 123,
+      "entryId": 10204,
+      "stepCount": 11,
+      "award": [
+        "31000001=170",
+        "31000003=90",
+        "31000004=1200"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10011
+    },
+    "124": {
+      "id": 124,
+      "entryId": 10204,
+      "stepCount": 12,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10012
+    },
+    "125": {
+      "id": 125,
+      "entryId": 10204,
+      "stepCount": 13,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10013
+    },
+    "126": {
+      "id": 126,
+      "entryId": 10205,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=25",
+        "31000004=50"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10001
+    },
+    "127": {
+      "id": 127,
+      "entryId": 10205,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=25",
+        "31000004=100"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10002
+    },
+    "128": {
+      "id": 128,
+      "entryId": 10205,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=30",
+        "31000004=150"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10003
+    },
+    "129": {
+      "id": 129,
+      "entryId": 10205,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=30",
+        "31000004=200"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10004
+    },
+    "130": {
+      "id": 130,
+      "entryId": 10205,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=35",
+        "31000004=300"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10005
+    },
+    "131": {
+      "id": 131,
+      "entryId": 10205,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=60",
+        "31000004=400"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10006
+    },
+    "132": {
+      "id": 132,
+      "entryId": 10205,
+      "stepCount": 7,
+      "award": [
+        "31000001=90",
+        "31000003=65",
+        "31000004=500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10007
+    },
+    "133": {
+      "id": 133,
+      "entryId": 10205,
+      "stepCount": 8,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=600"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10008
+    },
+    "134": {
+      "id": 134,
+      "entryId": 10205,
+      "stepCount": 9,
+      "award": [
+        "31000001=130",
+        "31000003=75",
+        "31000004=800"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10009
+    },
+    "135": {
+      "id": 135,
+      "entryId": 10205,
+      "stepCount": 10,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10010
+    },
+    "136": {
+      "id": 136,
+      "entryId": 10205,
+      "stepCount": 11,
+      "award": [
+        "31000001=170",
+        "31000003=90",
+        "31000004=1200"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10011
+    },
+    "137": {
+      "id": 137,
+      "entryId": 10205,
+      "stepCount": 12,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10012
+    },
+    "138": {
+      "id": 138,
+      "entryId": 10205,
+      "stepCount": 13,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10013
+    },
+    "139": {
+      "id": 139,
+      "entryId": 10301,
+      "stepCount": 1,
+      "award": [
+        "31000001=10",
+        "31000003=5",
+        "31000004=40"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10001
+    },
+    "140": {
+      "id": 140,
+      "entryId": 10301,
+      "stepCount": 2,
+      "award": [
+        "31000001=20",
+        "31000003=5",
+        "31000004=50"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10002
+    },
+    "141": {
+      "id": 141,
+      "entryId": 10301,
+      "stepCount": 3,
+      "award": [
+        "31000001=30",
+        "31000003=10",
+        "31000004=80"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10003
+    },
+    "142": {
+      "id": 142,
+      "entryId": 10301,
+      "stepCount": 4,
+      "award": [
+        "31000001=40",
+        "31000003=10",
+        "31000004=100"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10004
+    },
+    "143": {
+      "id": 143,
+      "entryId": 10301,
+      "stepCount": 5,
+      "award": [
+        "31000001=40",
+        "31000003=15",
+        "31000004=150"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10005
+    },
+    "144": {
+      "id": 144,
+      "entryId": 10301,
+      "stepCount": 6,
+      "award": [
+        "31000001=60",
+        "31000003=15",
+        "31000004=200"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10006
+    },
+    "145": {
+      "id": 145,
+      "entryId": 10301,
+      "stepCount": 7,
+      "award": [
+        "31000001=70",
+        "31000003=20",
+        "31000004=250"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10007
+    },
+    "146": {
+      "id": 146,
+      "entryId": 10301,
+      "stepCount": 8,
+      "award": [
+        "31000001=80",
+        "31000003=25",
+        "31000004=300"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10008
+    },
+    "147": {
+      "id": 147,
+      "entryId": 10301,
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=30",
+        "31000004=350"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10009
+    },
+    "148": {
+      "id": 148,
+      "entryId": 10301,
+      "stepCount": 10,
+      "award": [
+        "31000001=120",
+        "31000003=35",
+        "31000004=400"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10010
+    },
+    "149": {
+      "id": 149,
+      "entryId": 10301,
+      "stepCount": 11,
+      "award": [
+        "31000001=140",
+        "31000003=40",
+        "31000004=450"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10011
+    },
+    "150": {
+      "id": 150,
+      "entryId": 10301,
+      "stepCount": 12,
+      "award": [
+        "31000001=100",
+        "31000003=50",
+        "31000004=500"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10012
+    },
+    "151": {
+      "id": 151,
+      "entryId": 10301,
+      "stepCount": 13,
+      "award": [
+        "31000001=100",
+        "31000003=50",
+        "31000004=500"
+      ],
+      "monsterLevel": 30,
+      "attributeRatioId": 10013
+    },
+    "152": {
+      "id": 152,
+      "entryId": 10302,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=50"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10001
+    },
+    "153": {
+      "id": 153,
+      "entryId": 10302,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=15",
+        "31000004=100"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10002
+    },
+    "154": {
+      "id": 154,
+      "entryId": 10302,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=20",
+        "31000004=150"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10003
+    },
+    "155": {
+      "id": 155,
+      "entryId": 10302,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=20",
+        "31000004=200"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10004
+    },
+    "156": {
+      "id": 156,
+      "entryId": 10302,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=25",
+        "31000004=300"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10005
+    },
+    "157": {
+      "id": 157,
+      "entryId": 10302,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=50",
+        "31000004=400"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10006
+    },
+    "158": {
+      "id": 158,
+      "entryId": 10302,
+      "stepCount": 7,
+      "award": [
+        "31000001=80",
+        "31000003=55",
+        "31000004=500"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10007
+    },
+    "159": {
+      "id": 159,
+      "entryId": 10302,
+      "stepCount": 8,
+      "award": [
+        "31000001=90",
+        "31000003=60",
+        "31000004=600"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10008
+    },
+    "160": {
+      "id": 160,
+      "entryId": 10302,
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=65",
+        "31000004=700"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10009
+    },
+    "161": {
+      "id": 161,
+      "entryId": 10302,
+      "stepCount": 10,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=800"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10010
+    },
+    "162": {
+      "id": 162,
+      "entryId": 10302,
+      "stepCount": 11,
+      "award": [
+        "31000001=120",
+        "31000003=75",
+        "31000004=900"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10011
+    },
+    "163": {
+      "id": 163,
+      "entryId": 10302,
+      "stepCount": 12,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10012
+    },
+    "164": {
+      "id": 164,
+      "entryId": 10302,
+      "stepCount": 13,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 40,
+      "attributeRatioId": 10013
+    },
+    "165": {
+      "id": 165,
+      "entryId": 10303,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=15",
+        "31000004=50"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10001
+    },
+    "166": {
+      "id": 166,
+      "entryId": 10303,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=15",
+        "31000004=100"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10002
+    },
+    "167": {
+      "id": 167,
+      "entryId": 10303,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=20",
+        "31000004=150"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10003
+    },
+    "168": {
+      "id": 168,
+      "entryId": 10303,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=20",
+        "31000004=200"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10004
+    },
+    "169": {
+      "id": 169,
+      "entryId": 10303,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=25",
+        "31000004=300"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10005
+    },
+    "170": {
+      "id": 170,
+      "entryId": 10303,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=50",
+        "31000004=400"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10006
+    },
+    "171": {
+      "id": 171,
+      "entryId": 10303,
+      "stepCount": 7,
+      "award": [
+        "31000001=80",
+        "31000003=55",
+        "31000004=500"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10007
+    },
+    "172": {
+      "id": 172,
+      "entryId": 10303,
+      "stepCount": 8,
+      "award": [
+        "31000001=90",
+        "31000003=60",
+        "31000004=600"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10008
+    },
+    "173": {
+      "id": 173,
+      "entryId": 10303,
+      "stepCount": 9,
+      "award": [
+        "31000001=100",
+        "31000003=65",
+        "31000004=700"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10009
+    },
+    "174": {
+      "id": 174,
+      "entryId": 10303,
+      "stepCount": 10,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=800"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10010
+    },
+    "175": {
+      "id": 175,
+      "entryId": 10303,
+      "stepCount": 11,
+      "award": [
+        "31000001=120",
+        "31000003=75",
+        "31000004=900"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10011
+    },
+    "176": {
+      "id": 176,
+      "entryId": 10303,
+      "stepCount": 12,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10012
+    },
+    "177": {
+      "id": 177,
+      "entryId": 10303,
+      "stepCount": 13,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 50,
+      "attributeRatioId": 10013
+    },
+    "178": {
+      "id": 178,
+      "entryId": 10304,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=25",
+        "31000004=50"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10001
+    },
+    "179": {
+      "id": 179,
+      "entryId": 10304,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=25",
+        "31000004=100"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10002
+    },
+    "180": {
+      "id": 180,
+      "entryId": 10304,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=30",
+        "31000004=150"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10003
+    },
+    "181": {
+      "id": 181,
+      "entryId": 10304,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=30",
+        "31000004=200"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10004
+    },
+    "182": {
+      "id": 182,
+      "entryId": 10304,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=35",
+        "31000004=300"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10005
+    },
+    "183": {
+      "id": 183,
+      "entryId": 10304,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=60",
+        "31000004=400"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10006
+    },
+    "184": {
+      "id": 184,
+      "entryId": 10304,
+      "stepCount": 7,
+      "award": [
+        "31000001=90",
+        "31000003=65",
+        "31000004=500"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10007
+    },
+    "185": {
+      "id": 185,
+      "entryId": 10304,
+      "stepCount": 8,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=600"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10008
+    },
+    "186": {
+      "id": 186,
+      "entryId": 10304,
+      "stepCount": 9,
+      "award": [
+        "31000001=130",
+        "31000003=75",
+        "31000004=800"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10009
+    },
+    "187": {
+      "id": 187,
+      "entryId": 10304,
+      "stepCount": 10,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10010
+    },
+    "188": {
+      "id": 188,
+      "entryId": 10304,
+      "stepCount": 11,
+      "award": [
+        "31000001=170",
+        "31000003=90",
+        "31000004=1200"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10011
+    },
+    "189": {
+      "id": 189,
+      "entryId": 10304,
+      "stepCount": 12,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10012
+    },
+    "190": {
+      "id": 190,
+      "entryId": 10304,
+      "stepCount": 13,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 60,
+      "attributeRatioId": 10013
+    },
+    "191": {
+      "id": 191,
+      "entryId": 10305,
+      "stepCount": 1,
+      "award": [
+        "31000001=20",
+        "31000003=25",
+        "31000004=50"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10001
+    },
+    "192": {
+      "id": 192,
+      "entryId": 10305,
+      "stepCount": 2,
+      "award": [
+        "31000001=30",
+        "31000003=25",
+        "31000004=100"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10002
+    },
+    "193": {
+      "id": 193,
+      "entryId": 10305,
+      "stepCount": 3,
+      "award": [
+        "31000001=40",
+        "31000003=30",
+        "31000004=150"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10003
+    },
+    "194": {
+      "id": 194,
+      "entryId": 10305,
+      "stepCount": 4,
+      "award": [
+        "31000001=50",
+        "31000003=30",
+        "31000004=200"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10004
+    },
+    "195": {
+      "id": 195,
+      "entryId": 10305,
+      "stepCount": 5,
+      "award": [
+        "31000001=60",
+        "31000003=35",
+        "31000004=300"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10005
+    },
+    "196": {
+      "id": 196,
+      "entryId": 10305,
+      "stepCount": 6,
+      "award": [
+        "31000001=70",
+        "31000003=60",
+        "31000004=400"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10006
+    },
+    "197": {
+      "id": 197,
+      "entryId": 10305,
+      "stepCount": 7,
+      "award": [
+        "31000001=90",
+        "31000003=65",
+        "31000004=500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10007
+    },
+    "198": {
+      "id": 198,
+      "entryId": 10305,
+      "stepCount": 8,
+      "award": [
+        "31000001=110",
+        "31000003=70",
+        "31000004=600"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10008
+    },
+    "199": {
+      "id": 199,
+      "entryId": 10305,
+      "stepCount": 9,
+      "award": [
+        "31000001=130",
+        "31000003=75",
+        "31000004=800"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10009
+    },
+    "200": {
+      "id": 200,
+      "entryId": 10305,
+      "stepCount": 10,
+      "award": [
+        "31000001=150",
+        "31000003=80",
+        "31000004=1000"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10010
+    },
+    "201": {
+      "id": 201,
+      "entryId": 10305,
+      "stepCount": 11,
+      "award": [
+        "31000001=170",
+        "31000003=90",
+        "31000004=1200"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10011
+    },
+    "202": {
+      "id": 202,
+      "entryId": 10305,
+      "stepCount": 12,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10012
+    },
+    "203": {
+      "id": 203,
+      "entryId": 10305,
+      "stepCount": 13,
+      "award": [
+        "31000001=200",
+        "31000003=100",
+        "31000004=1500"
+      ],
+      "monsterLevel": 75,
+      "attributeRatioId": 10013
     }
   }
 }

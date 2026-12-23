@@ -1,826 +1,1729 @@
 {
   "P_WantedPosterBlessTable": {
-    "1000101": {
-      "id": 1000101,
+    "1001": {
+      "id": 1001,
       "blessType": 2,
-      "bond": [
-        "1=1"
+      "effect": [
+        101001
       ],
-      "battleEffect": [
-        1000101
-      ]
+      "blessMode": 1
     },
-    "1000102": {
-      "id": 1000102,
+    "1002": {
+      "id": 1002,
       "blessType": 3,
-      "bond": [
-        "1=1"
+      "effect": [
+        101002
       ],
-      "battleEffect": [
-        1000102
-      ]
+      "blessMode": 1
     },
-    "1000103": {
-      "id": 1000103,
+    "1003": {
+      "id": 1003,
       "blessType": 4,
-      "bond": [
-        "1=1"
+      "effect": [
+        101003
       ],
-      "battleEffect": [
-        1000103
-      ]
+      "blessMode": 1
     },
-    "1000104": {
-      "id": 1000104,
+    "1004": {
+      "id": 1004,
       "blessType": 2,
-      "bond": [
-        "4=1"
+      "effect": [
+        101004
       ],
-      "battleEffect": [
-        1000104
-      ]
+      "blessMode": 1
     },
-    "1000105": {
-      "id": 1000105,
+    "1005": {
+      "id": 1005,
       "blessType": 3,
-      "bond": [
-        "4=1"
+      "effect": [
+        101005
       ],
-      "battleEffect": [
-        1000105
-      ]
+      "blessMode": 1
     },
-    "1000106": {
-      "id": 1000106,
+    "1006": {
+      "id": 1006,
       "blessType": 4,
-      "bond": [
-        "4=1"
+      "effect": [
+        101006
       ],
-      "battleEffect": [
-        1000106
-      ]
+      "blessMode": 1
     },
-    "1000107": {
-      "id": 1000107,
+    "1007": {
+      "id": 1007,
+      "blessType": 2,
+      "effect": [
+        101007
+      ],
+      "blessMode": 1
+    },
+    "1008": {
+      "id": 1008,
+      "blessType": 3,
+      "effect": [
+        101008
+      ],
+      "blessMode": 1
+    },
+    "1009": {
+      "id": 1009,
       "blessType": 4,
-      "bond": [
-        "4=1"
+      "effect": [
+        101009
       ],
-      "battleEffect": [
-        1000107
-      ]
+      "blessMode": 1
     },
-    "1000108": {
-      "id": 1000108,
+    "1010": {
+      "id": 1010,
       "blessType": 2,
-      "bond": [
-        "2=1"
+      "effect": [
+        101010
       ],
-      "battleEffect": [
-        1000108
-      ]
+      "blessMode": 1
     },
-    "1000109": {
-      "id": 1000109,
+    "1011": {
+      "id": 1011,
       "blessType": 3,
-      "bond": [
-        "2=1"
+      "effect": [
+        101011
       ],
-      "battleEffect": [
-        1000109
-      ]
+      "blessMode": 1
     },
-    "1000110": {
-      "id": 1000110,
-      "blessType": 3,
-      "bond": [
-        "2=1"
-      ],
-      "battleEffect": [
-        1000110
-      ]
-    },
-    "1000111": {
-      "id": 1000111,
+    "1012": {
+      "id": 1012,
       "blessType": 4,
-      "bond": [
-        "2=1"
+      "effect": [
+        101012
       ],
-      "battleEffect": [
-        1000111
-      ]
+      "blessMode": 1
     },
-    "1000112": {
-      "id": 1000112,
+    "1013": {
+      "id": 1013,
+      "blessType": 2,
+      "effect": [
+        101013
+      ],
+      "blessMode": 1
+    },
+    "1014": {
+      "id": 1014,
+      "blessType": 3,
+      "effect": [
+        101014
+      ],
+      "blessMode": 1
+    },
+    "1015": {
+      "id": 1015,
       "blessType": 4,
-      "bond": [
-        "2=1"
+      "effect": [
+        101015
       ],
-      "battleEffect": [
-        1000112
-      ]
+      "blessMode": 1
     },
-    "1000113": {
-      "id": 1000113,
+    "1016": {
+      "id": 1016,
+      "blessType": 2,
+      "effect": [
+        101016
+      ],
+      "blessMode": 1
+    },
+    "1017": {
+      "id": 1017,
+      "blessType": 3,
+      "effect": [
+        101017
+      ],
+      "blessMode": 1
+    },
+    "1018": {
+      "id": 1018,
       "blessType": 4,
-      "bond": [
-        "2=1"
+      "effect": [
+        101018
       ],
-      "battleEffect": [
-        1000113
-      ]
+      "blessMode": 1
     },
-    "1000114": {
-      "id": 1000114,
+    "1019": {
+      "id": 1019,
       "blessType": 2,
-      "bond": [
-        "3=1"
+      "effect": [
+        101019
       ],
-      "battleEffect": [
-        1000114
-      ]
+      "blessMode": 1
     },
-    "1000115": {
-      "id": 1000115,
+    "1020": {
+      "id": 1020,
       "blessType": 3,
-      "bond": [
-        "3=1"
+      "effect": [
+        101020
       ],
-      "battleEffect": [
-        1000115
-      ]
+      "blessMode": 1
     },
-    "1000116": {
-      "id": 1000116,
+    "1021": {
+      "id": 1021,
       "blessType": 4,
-      "bond": [
-        "3=1"
+      "effect": [
+        101021
       ],
-      "battleEffect": [
-        1000116
-      ]
+      "blessMode": 1
     },
-    "1000117": {
-      "id": 1000117,
+    "1022": {
+      "id": 1022,
+      "blessType": 2,
+      "effect": [
+        101022
+      ],
+      "blessMode": 1
+    },
+    "1023": {
+      "id": 1023,
+      "blessType": 3,
+      "effect": [
+        101023
+      ],
+      "blessMode": 1
+    },
+    "1024": {
+      "id": 1024,
       "blessType": 4,
-      "bond": [
-        "3=1"
+      "effect": [
+        101024
       ],
-      "battleEffect": [
-        1000117
-      ]
+      "blessMode": 1
     },
-    "1000118": {
-      "id": 1000118,
+    "1025": {
+      "id": 1025,
       "blessType": 2,
-      "bond": [
-        "5=1"
+      "effect": [
+        101025
       ],
-      "battleEffect": [
-        1000118
-      ]
+      "blessMode": 1
     },
-    "1000119": {
-      "id": 1000119,
-      "blessType": 2,
-      "bond": [
-        "5=1"
-      ],
-      "battleEffect": [
-        1000119
-      ]
-    },
-    "1000120": {
-      "id": 1000120,
+    "1026": {
+      "id": 1026,
       "blessType": 3,
-      "bond": [
-        "5=1"
+      "effect": [
+        101026
       ],
-      "battleEffect": [
-        1000120
-      ]
+      "blessMode": 1
     },
-    "1000121": {
-      "id": 1000121,
+    "1027": {
+      "id": 1027,
       "blessType": 4,
-      "bond": [
-        "5=1"
+      "effect": [
+        101027
       ],
-      "battleEffect": [
-        1000121
-      ]
+      "blessMode": 1
     },
-    "1000122": {
-      "id": 1000122,
+    "1028": {
+      "id": 1028,
       "blessType": 2,
-      "bond": [
-        "1=1"
+      "effect": [
+        101028
       ],
-      "battleEffect": [
-        1000122
-      ]
+      "blessMode": 1
     },
-    "1000123": {
-      "id": 1000123,
-      "blessType": 2,
-      "bond": [
-        "1=1"
-      ],
-      "battleEffect": [
-        1000123
-      ]
-    },
-    "1000124": {
-      "id": 1000124,
+    "1029": {
+      "id": 1029,
       "blessType": 3,
-      "bond": [
-        "1=1"
+      "effect": [
+        101029
       ],
-      "battleEffect": [
-        1000124
-      ]
+      "blessMode": 1
     },
-    "1000125": {
-      "id": 1000125,
+    "1030": {
+      "id": 1030,
       "blessType": 4,
-      "bond": [
-        "1=1"
+      "effect": [
+        101030
       ],
-      "battleEffect": [
-        1000125
-      ]
+      "blessMode": 1
     },
-    "1000126": {
-      "id": 1000126,
+    "1031": {
+      "id": 1031,
       "blessType": 2,
-      "bond": [
-        "4=1"
+      "effect": [
+        101031
       ],
-      "battleEffect": [
-        1000126
-      ]
+      "blessMode": 1
     },
-    "1000127": {
-      "id": 1000127,
-      "blessType": 2,
-      "bond": [
-        "4=1"
-      ],
-      "battleEffect": [
-        1000127
-      ]
-    },
-    "1000128": {
-      "id": 1000128,
+    "1032": {
+      "id": 1032,
       "blessType": 3,
-      "bond": [
-        "4=1"
+      "effect": [
+        101032
       ],
-      "battleEffect": [
-        1000128
-      ]
+      "blessMode": 1
     },
-    "1000129": {
-      "id": 1000129,
-      "blessType": 2,
-      "bond": [
-        "3=1"
-      ],
-      "battleEffect": [
-        1000129
-      ]
-    },
-    "1000130": {
-      "id": 1000130,
-      "blessType": 2,
-      "bond": [
-        "3=1"
-      ],
-      "battleEffect": [
-        1000130
-      ]
-    },
-    "1000131": {
-      "id": 1000131,
-      "blessType": 3,
-      "bond": [
-        "3=1"
-      ],
-      "battleEffect": [
-        1000131
-      ]
-    },
-    "1000132": {
-      "id": 1000132,
-      "blessType": 3,
-      "bond": [
-        "5=1"
-      ],
-      "battleEffect": [
-        1000132
-      ]
-    },
-    "1000133": {
-      "id": 1000133,
-      "blessType": 3,
-      "bond": [
-        "5=1"
-      ],
-      "battleEffect": [
-        1000133
-      ]
-    },
-    "1000134": {
-      "id": 1000134,
+    "1033": {
+      "id": 1033,
       "blessType": 4,
-      "bond": [
-        "5=1"
+      "effect": [
+        101033
       ],
-      "battleEffect": [
-        1000134
-      ]
+      "blessMode": 1
     },
-    "1000135": {
-      "id": 1000135,
+    "1034": {
+      "id": 1034,
       "blessType": 2,
-      "bond": [
-        "6=1"
+      "effect": [
+        101034
       ],
-      "battleEffect": [
-        1000135
-      ]
+      "blessMode": 1
     },
-    "1000136": {
-      "id": 1000136,
+    "1035": {
+      "id": 1035,
       "blessType": 3,
-      "bond": [
-        "6=1"
+      "effect": [
+        101035
       ],
-      "battleEffect": [
-        1000136
-      ]
+      "blessMode": 1
     },
-    "1000137": {
-      "id": 1000137,
-      "blessType": 3,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000137
-      ]
-    },
-    "1000138": {
-      "id": 1000138,
+    "1036": {
+      "id": 1036,
       "blessType": 4,
-      "bond": [
-        "6=1"
+      "effect": [
+        101036
       ],
-      "battleEffect": [
-        1000138
-      ]
+      "blessMode": 1
     },
-    "1000139": {
-      "id": 1000139,
+    "1037": {
+      "id": 1037,
       "blessType": 2,
-      "bond": [
-        "6=1"
+      "effect": [
+        101037
       ],
-      "battleEffect": [
-        1000139
-      ]
+      "blessMode": 1
     },
-    "1000140": {
-      "id": 1000140,
+    "1038": {
+      "id": 1038,
       "blessType": 3,
-      "bond": [
-        "6=1"
+      "effect": [
+        101038
       ],
-      "battleEffect": [
-        1000140
-      ]
+      "blessMode": 1
     },
-    "1000141": {
-      "id": 1000141,
-      "blessType": 2,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000141
-      ]
-    },
-    "1000142": {
-      "id": 1000142,
-      "blessType": 3,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000142
-      ]
-    },
-    "1000143": {
-      "id": 1000143,
-      "blessType": 2,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000143
-      ]
-    },
-    "1000144": {
-      "id": 1000144,
-      "blessType": 2,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000144
-      ]
-    },
-    "1000145": {
-      "id": 1000145,
-      "blessType": 2,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000145
-      ]
-    },
-    "1000146": {
-      "id": 1000146,
-      "blessType": 3,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000146
-      ]
-    },
-    "1000147": {
-      "id": 1000147,
+    "1039": {
+      "id": 1039,
       "blessType": 4,
-      "bond": [
-        "6=1"
+      "effect": [
+        101039
       ],
-      "battleEffect": [
-        1000147
-      ]
+      "blessMode": 1
     },
-    "1000148": {
-      "id": 1000148,
-      "blessType": 4,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000148
-      ]
-    },
-    "1000149": {
-      "id": 1000149,
-      "blessType": 4,
-      "bond": [
-        "6=1"
-      ],
-      "battleEffect": [
-        1000149
-      ]
-    },
-    "1000150": {
-      "id": 1000150,
+    "10101": {
+      "id": 10101,
       "blessType": 2,
-      "bond": [
-        "7=1"
+      "effect": [
+        110101
       ],
-      "battleEffect": [
-        1000150
-      ]
+      "blessMode": 1
     },
-    "1000151": {
-      "id": 1000151,
+    "10102": {
+      "id": 10102,
+      "blessType": 2,
+      "effect": [
+        110102
+      ],
+      "blessMode": 1
+    },
+    "10103": {
+      "id": 10103,
+      "blessType": 2,
+      "effect": [
+        110103
+      ],
+      "blessMode": 1
+    },
+    "10104": {
+      "id": 10104,
       "blessType": 3,
-      "bond": [
-        "7=1"
+      "effect": [
+        110104
       ],
-      "battleEffect": [
-        1000151
-      ]
+      "blessMode": 1
     },
-    "1000152": {
-      "id": 1000152,
+    "10105": {
+      "id": 10105,
       "blessType": 3,
-      "bond": [
-        "7=1"
+      "effect": [
+        110105
       ],
-      "battleEffect": [
-        1000152
-      ]
+      "blessMode": 1
     },
-    "1000153": {
-      "id": 1000153,
+    "10106": {
+      "id": 10106,
+      "blessType": 3,
+      "effect": [
+        110106
+      ],
+      "blessMode": 1
+    },
+    "10107": {
+      "id": 10107,
       "blessType": 4,
-      "bond": [
-        "7=1"
+      "effect": [
+        110107
       ],
-      "battleEffect": [
-        1000153
-      ]
+      "blessMode": 1
     },
-    "1000154": {
-      "id": 1000154,
-      "blessType": 2,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000154
-      ]
-    },
-    "1000155": {
-      "id": 1000155,
-      "blessType": 3,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000155
-      ]
-    },
-    "1000156": {
-      "id": 1000156,
-      "blessType": 2,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000156
-      ]
-    },
-    "1000157": {
-      "id": 1000157,
-      "blessType": 3,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000157
-      ]
-    },
-    "1000158": {
-      "id": 1000158,
-      "blessType": 2,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000158
-      ]
-    },
-    "1000159": {
-      "id": 1000159,
-      "blessType": 2,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000159
-      ]
-    },
-    "1000160": {
-      "id": 1000160,
-      "blessType": 2,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000160
-      ]
-    },
-    "1000161": {
-      "id": 1000161,
-      "blessType": 3,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000161
-      ]
-    },
-    "1000162": {
-      "id": 1000162,
+    "10108": {
+      "id": 10108,
       "blessType": 4,
-      "bond": [
-        "7=1"
+      "effect": [
+        110108
       ],
-      "battleEffect": [
-        1000162
-      ]
+      "blessMode": 1
     },
-    "1000163": {
-      "id": 1000163,
-      "blessType": 4,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000163
-      ]
-    },
-    "1000164": {
-      "id": 1000164,
-      "blessType": 4,
-      "bond": [
-        "7=1"
-      ],
-      "battleEffect": [
-        1000164
-      ]
-    },
-    "1000165": {
-      "id": 1000165,
+    "10201": {
+      "id": 10201,
       "blessType": 2,
-      "bond": [
-        "8=1"
+      "effect": [
+        110201
       ],
-      "battleEffect": [
-        1000165
-      ]
+      "blessMode": 1
     },
-    "1000166": {
-      "id": 1000166,
+    "10202": {
+      "id": 10202,
+      "blessType": 2,
+      "effect": [
+        110202
+      ],
+      "blessMode": 1
+    },
+    "10203": {
+      "id": 10203,
+      "blessType": 2,
+      "effect": [
+        110203
+      ],
+      "blessMode": 1
+    },
+    "10204": {
+      "id": 10204,
       "blessType": 3,
-      "bond": [
-        "8=1"
+      "effect": [
+        110204
       ],
-      "battleEffect": [
-        1000166
-      ]
+      "blessMode": 1
     },
-    "1000167": {
-      "id": 1000167,
+    "10205": {
+      "id": 10205,
       "blessType": 3,
-      "bond": [
-        "8=1"
+      "effect": [
+        110205
       ],
-      "battleEffect": [
-        1000167
-      ]
+      "blessMode": 1
     },
-    "1000168": {
-      "id": 1000168,
-      "blessType": 4,
-      "bond": [
-        "8=1"
-      ],
-      "battleEffect": [
-        1000168
-      ]
-    },
-    "1000169": {
-      "id": 1000169,
-      "blessType": 2,
-      "bond": [
-        "8=1"
-      ],
-      "battleEffect": [
-        1000169
-      ]
-    },
-    "1000170": {
-      "id": 1000170,
+    "10206": {
+      "id": 10206,
       "blessType": 3,
-      "bond": [
-        "8=1"
+      "effect": [
+        110206
       ],
-      "battleEffect": [
-        1000170
-      ]
+      "blessMode": 1
     },
-    "1000171": {
-      "id": 1000171,
+    "10207": {
+      "id": 10207,
+      "blessType": 4,
+      "effect": [
+        110207
+      ],
+      "blessMode": 1
+    },
+    "10208": {
+      "id": 10208,
+      "blessType": 4,
+      "effect": [
+        110208
+      ],
+      "blessMode": 1
+    },
+    "10301": {
+      "id": 10301,
       "blessType": 2,
-      "bond": [
-        "8=1"
+      "effect": [
+        110301
       ],
-      "battleEffect": [
-        1000171
-      ]
+      "blessMode": 1
     },
-    "1000172": {
-      "id": 1000172,
+    "10302": {
+      "id": 10302,
+      "blessType": 2,
+      "effect": [
+        110302
+      ],
+      "blessMode": 1
+    },
+    "10303": {
+      "id": 10303,
+      "blessType": 2,
+      "effect": [
+        110303
+      ],
+      "blessMode": 1
+    },
+    "10304": {
+      "id": 10304,
       "blessType": 3,
-      "bond": [
-        "8=1"
+      "effect": [
+        110304
       ],
-      "battleEffect": [
-        1000172
-      ]
+      "blessMode": 1
     },
-    "1000173": {
-      "id": 1000173,
-      "blessType": 2,
-      "bond": [
-        "8=1"
-      ],
-      "battleEffect": [
-        1000173
-      ]
-    },
-    "1000174": {
-      "id": 1000174,
-      "blessType": 2,
-      "bond": [
-        "8=1"
-      ],
-      "battleEffect": [
-        1000174
-      ]
-    },
-    "1000175": {
-      "id": 1000175,
-      "blessType": 2,
-      "bond": [
-        "8=1"
-      ],
-      "battleEffect": [
-        1000175
-      ]
-    },
-    "1000176": {
-      "id": 1000176,
+    "10305": {
+      "id": 10305,
       "blessType": 3,
-      "bond": [
-        "8=1"
+      "effect": [
+        110305
       ],
-      "battleEffect": [
-        1000176
-      ]
+      "blessMode": 1
     },
-    "1000177": {
-      "id": 1000177,
+    "10306": {
+      "id": 10306,
+      "blessType": 3,
+      "effect": [
+        110306
+      ],
+      "blessMode": 1
+    },
+    "10307": {
+      "id": 10307,
       "blessType": 4,
-      "bond": [
-        "8=1"
+      "effect": [
+        110307
       ],
-      "battleEffect": [
-        1000177
-      ]
+      "blessMode": 1
     },
-    "1000178": {
-      "id": 1000178,
+    "10308": {
+      "id": 10308,
       "blessType": 4,
-      "bond": [
-        "8=1"
+      "effect": [
+        110308
       ],
-      "battleEffect": [
-        1000178
-      ]
+      "blessMode": 1
     },
-    "1000179": {
-      "id": 1000179,
+    "10309": {
+      "id": 10309,
       "blessType": 4,
-      "bond": [
-        "8=1"
+      "effect": [
+        110309
       ],
-      "battleEffect": [
-        1000179
+      "blessMode": 1
+    },
+    "10401": {
+      "id": 10401,
+      "blessType": 2,
+      "effect": [
+        110401
+      ],
+      "blessMode": 1
+    },
+    "10402": {
+      "id": 10402,
+      "blessType": 2,
+      "effect": [
+        110402
+      ],
+      "blessMode": 1
+    },
+    "10403": {
+      "id": 10403,
+      "blessType": 2,
+      "effect": [
+        110403
+      ],
+      "blessMode": 1
+    },
+    "10404": {
+      "id": 10404,
+      "blessType": 3,
+      "effect": [
+        110404
+      ],
+      "blessMode": 1
+    },
+    "10405": {
+      "id": 10405,
+      "blessType": 3,
+      "effect": [
+        110405
+      ],
+      "blessMode": 1
+    },
+    "10406": {
+      "id": 10406,
+      "blessType": 3,
+      "effect": [
+        110406
+      ],
+      "blessMode": 1
+    },
+    "10407": {
+      "id": 10407,
+      "blessType": 3,
+      "effect": [
+        110407
+      ],
+      "blessMode": 1
+    },
+    "10408": {
+      "id": 10408,
+      "blessType": 3,
+      "effect": [
+        110408
+      ],
+      "blessMode": 1
+    },
+    "10409": {
+      "id": 10409,
+      "blessType": 4,
+      "effect": [
+        110409
+      ],
+      "blessMode": 1
+    },
+    "10410": {
+      "id": 10410,
+      "blessType": 4,
+      "effect": [
+        110410
+      ],
+      "blessMode": 1
+    },
+    "10411": {
+      "id": 10411,
+      "blessType": 4,
+      "effect": [
+        110411
+      ],
+      "blessMode": 1
+    },
+    "11101": {
+      "id": 11101,
+      "blessType": 2,
+      "effect": [
+        111101
+      ],
+      "blessMode": 1
+    },
+    "11102": {
+      "id": 11102,
+      "blessType": 2,
+      "effect": [
+        111102
+      ],
+      "blessMode": 1
+    },
+    "11103": {
+      "id": 11103,
+      "blessType": 2,
+      "effect": [
+        111103
+      ],
+      "blessMode": 1
+    },
+    "11104": {
+      "id": 11104,
+      "blessType": 3,
+      "effect": [
+        111104
+      ],
+      "blessMode": 1
+    },
+    "11105": {
+      "id": 11105,
+      "blessType": 3,
+      "effect": [
+        111105
+      ],
+      "blessMode": 1
+    },
+    "11106": {
+      "id": 11106,
+      "blessType": 3,
+      "effect": [
+        111106
+      ],
+      "blessMode": 1
+    },
+    "11107": {
+      "id": 11107,
+      "blessType": 4,
+      "effect": [
+        111107
+      ],
+      "blessMode": 1
+    },
+    "11108": {
+      "id": 11108,
+      "blessType": 4,
+      "effect": [
+        111108
+      ],
+      "blessMode": 1
+    },
+    "11109": {
+      "id": 11109,
+      "blessType": 4,
+      "effect": [
+        111109
+      ],
+      "blessMode": 1
+    },
+    "11201": {
+      "id": 11201,
+      "blessType": 2,
+      "effect": [
+        111201
+      ],
+      "blessMode": 1
+    },
+    "11202": {
+      "id": 11202,
+      "blessType": 2,
+      "effect": [
+        111202
+      ],
+      "blessMode": 1
+    },
+    "11203": {
+      "id": 11203,
+      "blessType": 3,
+      "effect": [
+        111203
+      ],
+      "blessMode": 1
+    },
+    "11204": {
+      "id": 11204,
+      "blessType": 3,
+      "effect": [
+        111204
+      ],
+      "blessMode": 1
+    },
+    "11205": {
+      "id": 11205,
+      "blessType": 4,
+      "effect": [
+        111205
+      ],
+      "blessMode": 1
+    },
+    "11206": {
+      "id": 11206,
+      "blessType": 4,
+      "effect": [
+        111206
+      ],
+      "blessMode": 1
+    },
+    "11207": {
+      "id": 11207,
+      "blessType": 4,
+      "effect": [
+        111207
+      ],
+      "blessMode": 1
+    },
+    "11208": {
+      "id": 11208,
+      "blessType": 4,
+      "effect": [
+        111208
+      ],
+      "blessMode": 1,
+      "lockType": 2,
+      "lockParam": 1126
+    },
+    "11209": {
+      "id": 11209,
+      "blessType": 4,
+      "effect": [
+        111209
+      ],
+      "blessMode": 1,
+      "lockType": 2,
+      "lockParam": 1136
+    },
+    "11210": {
+      "id": 11210,
+      "blessType": 4,
+      "effect": [
+        111210
+      ],
+      "blessMode": 1,
+      "lockType": 2,
+      "lockParam": 1138
+    },
+    "12101": {
+      "id": 12101,
+      "blessType": 2,
+      "effect": [
+        112101
+      ],
+      "blessMode": 1
+    },
+    "12102": {
+      "id": 12102,
+      "blessType": 2,
+      "effect": [
+        112102
+      ],
+      "blessMode": 1
+    },
+    "12103": {
+      "id": 12103,
+      "blessType": 3,
+      "effect": [
+        112103
+      ],
+      "blessMode": 1
+    },
+    "12104": {
+      "id": 12104,
+      "blessType": 3,
+      "effect": [
+        112104
+      ],
+      "blessMode": 1
+    },
+    "12105": {
+      "id": 12105,
+      "blessType": 3,
+      "effect": [
+        112105
+      ],
+      "blessMode": 1
+    },
+    "12106": {
+      "id": 12106,
+      "blessType": 4,
+      "effect": [
+        112106
+      ],
+      "blessMode": 1
+    },
+    "12107": {
+      "id": 12107,
+      "blessType": 4,
+      "effect": [
+        112107
+      ],
+      "blessMode": 1
+    },
+    "12108": {
+      "id": 12108,
+      "blessType": 4,
+      "effect": [
+        112108
+      ],
+      "blessMode": 1
+    },
+    "12201": {
+      "id": 12201,
+      "blessType": 2,
+      "effect": [
+        112201
+      ],
+      "blessMode": 1
+    },
+    "12202": {
+      "id": 12202,
+      "blessType": 2,
+      "effect": [
+        112202
+      ],
+      "blessMode": 1
+    },
+    "12203": {
+      "id": 12203,
+      "blessType": 2,
+      "effect": [
+        112203
+      ],
+      "blessMode": 1
+    },
+    "12204": {
+      "id": 12204,
+      "blessType": 3,
+      "effect": [
+        112204
+      ],
+      "blessMode": 1
+    },
+    "12205": {
+      "id": 12205,
+      "blessType": 3,
+      "effect": [
+        112205
+      ],
+      "blessMode": 1
+    },
+    "12206": {
+      "id": 12206,
+      "blessType": 3,
+      "effect": [
+        112206
+      ],
+      "blessMode": 1
+    },
+    "12207": {
+      "id": 12207,
+      "blessType": 4,
+      "effect": [
+        112207
+      ],
+      "blessMode": 1
+    },
+    "12208": {
+      "id": 12208,
+      "blessType": 4,
+      "effect": [
+        112208
+      ],
+      "blessMode": 1
+    },
+    "12209": {
+      "id": 12209,
+      "blessType": 4,
+      "effect": [
+        112209
+      ],
+      "blessMode": 1
+    },
+    "12301": {
+      "id": 12301,
+      "blessType": 2,
+      "effect": [
+        112301
+      ],
+      "blessMode": 1
+    },
+    "12302": {
+      "id": 12302,
+      "blessType": 2,
+      "effect": [
+        112302
+      ],
+      "blessMode": 1
+    },
+    "12303": {
+      "id": 12303,
+      "blessType": 2,
+      "effect": [
+        112303
+      ],
+      "blessMode": 1
+    },
+    "12304": {
+      "id": 12304,
+      "blessType": 3,
+      "effect": [
+        112304
+      ],
+      "blessMode": 1
+    },
+    "12305": {
+      "id": 12305,
+      "blessType": 3,
+      "effect": [
+        112305
+      ],
+      "blessMode": 1
+    },
+    "12306": {
+      "id": 12306,
+      "blessType": 3,
+      "effect": [
+        112306
+      ],
+      "blessMode": 1
+    },
+    "12307": {
+      "id": 12307,
+      "blessType": 3,
+      "effect": [
+        112307
+      ],
+      "blessMode": 1
+    },
+    "12308": {
+      "id": 12308,
+      "blessType": 4,
+      "effect": [
+        112308
+      ],
+      "blessMode": 1
+    },
+    "12309": {
+      "id": 12309,
+      "blessType": 4,
+      "effect": [
+        112309
+      ],
+      "blessMode": 1
+    },
+    "14101": {
+      "id": 14101,
+      "blessType": 2,
+      "effect": [
+        114101
+      ],
+      "blessMode": 1
+    },
+    "14102": {
+      "id": 14102,
+      "blessType": 3,
+      "effect": [
+        114102
+      ],
+      "blessMode": 1
+    },
+    "14103": {
+      "id": 14103,
+      "blessType": 4,
+      "effect": [
+        114103
+      ],
+      "blessMode": 1
+    },
+    "14201": {
+      "id": 14201,
+      "blessType": 2,
+      "effect": [
+        114201
+      ],
+      "blessMode": 1
+    },
+    "14202": {
+      "id": 14202,
+      "blessType": 3,
+      "effect": [
+        114202
+      ],
+      "blessMode": 1
+    },
+    "14203": {
+      "id": 14203,
+      "blessType": 3,
+      "effect": [
+        114203
+      ],
+      "blessMode": 1
+    },
+    "14204": {
+      "id": 14204,
+      "blessType": 4,
+      "effect": [
+        114204
+      ],
+      "blessMode": 1
+    },
+    "14301": {
+      "id": 14301,
+      "blessType": 2,
+      "effect": [
+        114301
+      ],
+      "blessMode": 1
+    },
+    "14302": {
+      "id": 14302,
+      "blessType": 3,
+      "effect": [
+        114302
+      ],
+      "blessMode": 1
+    },
+    "14303": {
+      "id": 14303,
+      "blessType": 3,
+      "effect": [
+        114303
+      ],
+      "blessMode": 1
+    },
+    "14304": {
+      "id": 14304,
+      "blessType": 3,
+      "effect": [
+        114304
+      ],
+      "blessMode": 1
+    },
+    "14401": {
+      "id": 14401,
+      "blessType": 4,
+      "effect": [
+        114401
+      ],
+      "blessMode": 1
+    },
+    "14601": {
+      "id": 14601,
+      "blessType": 4,
+      "effect": [
+        114601
+      ],
+      "blessMode": 1
+    },
+    "13101": {
+      "id": 13101,
+      "blessType": 2,
+      "effect": [
+        113101
+      ],
+      "blessMode": 1
+    },
+    "13102": {
+      "id": 13102,
+      "blessType": 2,
+      "effect": [
+        113102
+      ],
+      "blessMode": 1
+    },
+    "13103": {
+      "id": 13103,
+      "blessType": 2,
+      "effect": [
+        113103
+      ],
+      "blessMode": 1
+    },
+    "13104": {
+      "id": 13104,
+      "blessType": 2,
+      "effect": [
+        113104
+      ],
+      "blessMode": 1
+    },
+    "13105": {
+      "id": 13105,
+      "blessType": 2,
+      "effect": [
+        113105
+      ],
+      "blessMode": 1
+    },
+    "13106": {
+      "id": 13106,
+      "blessType": 3,
+      "effect": [
+        113106
+      ],
+      "blessMode": 1
+    },
+    "13107": {
+      "id": 13107,
+      "blessType": 3,
+      "effect": [
+        113107
+      ],
+      "blessMode": 1
+    },
+    "13108": {
+      "id": 13108,
+      "blessType": 3,
+      "effect": [
+        113108
+      ],
+      "blessMode": 1
+    },
+    "13109": {
+      "id": 13109,
+      "blessType": 3,
+      "effect": [
+        113109
+      ],
+      "blessMode": 1
+    },
+    "13110": {
+      "id": 13110,
+      "blessType": 3,
+      "effect": [
+        113110
+      ],
+      "blessMode": 1
+    },
+    "13111": {
+      "id": 13111,
+      "blessType": 4,
+      "effect": [
+        113111
+      ],
+      "blessMode": 1
+    },
+    "13112": {
+      "id": 13112,
+      "blessType": 4,
+      "effect": [
+        113112
+      ],
+      "blessMode": 1
+    },
+    "13113": {
+      "id": 13113,
+      "blessType": 4,
+      "effect": [
+        113113
+      ],
+      "blessMode": 1
+    },
+    "13114": {
+      "id": 13114,
+      "blessType": 4,
+      "effect": [
+        113114
+      ],
+      "blessMode": 1
+    },
+    "13115": {
+      "id": 13115,
+      "blessType": 4,
+      "effect": [
+        113115
+      ],
+      "blessMode": 1
+    },
+    "13116": {
+      "id": 13116,
+      "blessType": 4,
+      "effect": [
+        113116
+      ],
+      "blessMode": 1
+    },
+    "13117": {
+      "id": 13117,
+      "blessType": 4,
+      "effect": [
+        113117
+      ],
+      "blessMode": 1
+    },
+    "13118": {
+      "id": 13118,
+      "blessType": 4,
+      "effect": [
+        113118
+      ],
+      "blessMode": 1
+    },
+    "14219": {
+      "id": 14219,
+      "blessType": 2,
+      "effect": [
+        114219
+      ],
+      "blessMode": 1
+    },
+    "10420": {
+      "id": 10420,
+      "blessType": 2,
+      "effect": [
+        110420
+      ],
+      "blessMode": 1
+    },
+    "10321": {
+      "id": 10321,
+      "blessType": 2,
+      "effect": [
+        110321
+      ],
+      "blessMode": 1
+    },
+    "10122": {
+      "id": 10122,
+      "blessType": 2,
+      "effect": [
+        110122
+      ],
+      "blessMode": 1
+    },
+    "100101": {
+      "id": 100101,
+      "blessType": 4,
+      "effect": [
+        1100101
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001
       ]
     },
-    "101": {
-      "id": 101,
-      "blessType": 2,
-      "bond": [
-        "6=1"
+    "100201": {
+      "id": 100201,
+      "blessType": 4,
+      "effect": [
+        1100201
       ],
-      "battleEffect": [
-        1000135,
-        1000181
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1002
       ]
     },
-    "102": {
-      "id": 102,
-      "blessType": 2,
-      "bond": [
-        "6=1"
+    "100301": {
+      "id": 100301,
+      "blessType": 4,
+      "effect": [
+        1100301
       ],
-      "battleEffect": [
-        1000139,
-        1000181
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
       ]
     },
-    "103": {
-      "id": 103,
-      "blessType": 2,
-      "bond": [
-        "6=1"
+    "100401": {
+      "id": 100401,
+      "blessType": 4,
+      "effect": [
+        1100401
       ],
-      "battleEffect": [
-        1000141,
-        1000181
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "100601": {
+      "id": 100601,
+      "blessType": 4,
+      "effect": [
+        1100601
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "100701": {
+      "id": 100701,
+      "blessType": 4,
+      "effect": [
+        1100701
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "150101": {
+      "id": 150101,
+      "blessType": 4,
+      "effect": [
+        1150101
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "150201": {
+      "id": 150201,
+      "blessType": 4,
+      "effect": [
+        1150201
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "150501": {
+      "id": 150501,
+      "blessType": 4,
+      "effect": [
+        1150501
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "101601": {
+      "id": 101601,
+      "blessType": 4,
+      "effect": [
+        1101601
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1016
+      ]
+    },
+    "100501": {
+      "id": 100501,
+      "blessType": 4,
+      "effect": [
+        1100501
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1005
+      ]
+    },
+    "150401": {
+      "id": 150401,
+      "blessType": 4,
+      "effect": [
+        1150401
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "150301": {
+      "id": 150301,
+      "blessType": 4,
+      "effect": [
+        1150301
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "100801": {
+      "id": 100801,
+      "blessType": 4,
+      "effect": [
+        1100801
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "100901": {
+      "id": 100901,
+      "blessType": 4,
+      "effect": [
+        1100901
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1009
+      ]
+    },
+    "101101": {
+      "id": 101101,
+      "blessType": 4,
+      "effect": [
+        1101101
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1011
+      ]
+    },
+    "101301": {
+      "id": 101301,
+      "blessType": 4,
+      "effect": [
+        1101301
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1013
+      ]
+    },
+    "101401": {
+      "id": 101401,
+      "blessType": 4,
+      "effect": [
+        1101401
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1014
+      ]
+    },
+    "150701": {
+      "id": 150701,
+      "blessType": 4,
+      "effect": [
+        1150701
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1507
+      ]
+    },
+    "150801": {
+      "id": 150801,
+      "blessType": 4,
+      "effect": [
+        1150801
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1508
+      ]
+    },
+    "100102": {
+      "id": 100102,
+      "blessType": 4,
+      "effect": [
+        1100102
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1001
+      ]
+    },
+    "100202": {
+      "id": 100202,
+      "blessType": 4,
+      "effect": [
+        1100202
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1002
+      ]
+    },
+    "100302": {
+      "id": 100302,
+      "blessType": 4,
+      "effect": [
+        1100302
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1003
+      ]
+    },
+    "100402": {
+      "id": 100402,
+      "blessType": 4,
+      "effect": [
+        1100402
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1004
+      ]
+    },
+    "100602": {
+      "id": 100602,
+      "blessType": 4,
+      "effect": [
+        1100602
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1006
+      ]
+    },
+    "100702": {
+      "id": 100702,
+      "blessType": 4,
+      "effect": [
+        1100702
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1007
+      ]
+    },
+    "150102": {
+      "id": 150102,
+      "blessType": 4,
+      "effect": [
+        1150102
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1501
+      ]
+    },
+    "150202": {
+      "id": 150202,
+      "blessType": 4,
+      "effect": [
+        1150202
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1502
+      ]
+    },
+    "150502": {
+      "id": 150502,
+      "blessType": 4,
+      "effect": [
+        1150502
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1505
+      ]
+    },
+    "101602": {
+      "id": 101602,
+      "blessType": 4,
+      "effect": [
+        1101602
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1016
+      ]
+    },
+    "100502": {
+      "id": 100502,
+      "blessType": 4,
+      "effect": [
+        1100502
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1005
+      ]
+    },
+    "150402": {
+      "id": 150402,
+      "blessType": 4,
+      "effect": [
+        1150402
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1504
+      ]
+    },
+    "150302": {
+      "id": 150302,
+      "blessType": 4,
+      "effect": [
+        1150302
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1503
+      ]
+    },
+    "100802": {
+      "id": 100802,
+      "blessType": 4,
+      "effect": [
+        1100802
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1008
+      ]
+    },
+    "100902": {
+      "id": 100902,
+      "blessType": 4,
+      "effect": [
+        1100902
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1009
+      ]
+    },
+    "101102": {
+      "id": 101102,
+      "blessType": 4,
+      "effect": [
+        1101102
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1011
+      ]
+    },
+    "101302": {
+      "id": 101302,
+      "blessType": 4,
+      "effect": [
+        1101302
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1013
+      ]
+    },
+    "101402": {
+      "id": 101402,
+      "blessType": 4,
+      "effect": [
+        1101402
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1014
+      ]
+    },
+    "150702": {
+      "id": 150702,
+      "blessType": 4,
+      "effect": [
+        1150702
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1507
+      ]
+    },
+    "150802": {
+      "id": 150802,
+      "blessType": 4,
+      "effect": [
+        1150802
+      ],
+      "blessMode": 1,
+      "teamLimitType": 2,
+      "teamLimitParam": [
+        1508
       ]
     }
   }

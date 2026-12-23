@@ -2,9 +2,66 @@
   "P_WantedPosterTable": {
     "101": {
       "id": 101,
+      "group": 1,
       "name": 1910000051,
-      "mapId": 206001001001,
-      "optionalAwardCost": 60
+      "unlockCondition": 407001000,
+      "mapId": 232001001001,
+      "teleportId": 10021,
+      "optionalAwardCost": 60,
+      "wantedMode": 2,
+      "currencyId": 31000002,
+      "mainControlOrNot": true,
+      "gemLimit": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "assistCount": 1,
+      "treeId": 1,
+      "blackboardGroupId": 101
+    },
+    "102": {
+      "id": 102,
+      "group": 1,
+      "name": 1910000305,
+      "unlockCondition": 407001010,
+      "mapId": 232001001001,
+      "teleportId": 10021,
+      "optionalAwardCost": 60,
+      "wantedMode": 2,
+      "currencyId": 31000007,
+      "mainControlOrNot": true,
+      "gemLimit": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "assistCount": 1,
+      "treeId": 1,
+      "blackboardGroupId": 102
+    },
+    "103": {
+      "id": 103,
+      "group": 1,
+      "name": 1910000335,
+      "unlockCondition": 407001010,
+      "mapId": 232001001001,
+      "teleportId": 10021,
+      "optionalAwardCost": 60,
+      "wantedMode": 2,
+      "currencyId": 31000008,
+      "mainControlOrNot": true,
+      "gemLimit": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "assistCount": 1,
+      "treeId": 1,
+      "blackboardGroupId": 103
     }
   }
 }
