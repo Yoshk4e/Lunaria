@@ -1,0 +1,274 @@
+{
+  "P_AffinityEvent": {
+    "1": {
+      "id": 1,
+      "event": 1,
+      "target": 2,
+      "affinityValue": 0,
+      "limitType": 2,
+      "limitValue": 3,
+      "isRecord": 0
+    },
+    "2": {
+      "id": 2,
+      "event": 2,
+      "target": 2,
+      "affinityValue": 2,
+      "limitType": 2,
+      "limitValue": 3,
+      "isRecord": 0
+    },
+    "3": {
+      "id": 3,
+      "event": 3,
+      "target": 2,
+      "affinityValue": 0,
+      "limitType": 2,
+      "limitValue": 3,
+      "isRecord": 0
+    },
+    "4": {
+      "id": 4,
+      "event": 4,
+      "target": 2,
+      "affinityValue": 0,
+      "limitType": 2,
+      "limitValue": 3,
+      "isRecord": 0
+    },
+    "5": {
+      "id": 5,
+      "event": 5,
+      "target": 1,
+      "affinityValue": 20,
+      "limitType": 2,
+      "limitValue": 1,
+      "isRecord": 0
+    },
+    "6": {
+      "id": 6,
+      "event": 6,
+      "target": 2,
+      "affinityValue": 0,
+      "limitType": 2,
+      "limitValue": 1,
+      "isRecord": 0
+    },
+    "7": {
+      "id": 7,
+      "event": 7,
+      "target": 2,
+      "affinityValue": 5,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 0
+    },
+    "8": {
+      "id": 8,
+      "event": 8,
+      "target": 1,
+      "affinityValue": 20,
+      "limitType": 2,
+      "limitValue": 2,
+      "isRecord": 0
+    },
+    "9": {
+      "id": 9,
+      "event": 9,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 0
+    },
+    "10": {
+      "id": 10,
+      "event": 10,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 0
+    },
+    "11": {
+      "id": 11,
+      "event": 11,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 3,
+      "limitValue": 1,
+      "isRecord": 0
+    },
+    "12": {
+      "id": 12,
+      "event": 12,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 0
+    },
+    "13": {
+      "id": 13,
+      "event": 13,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 3,
+      "limitValue": 1,
+      "isRecord": 0
+    },
+    "14": {
+      "id": 14,
+      "event": 14,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 0
+    },
+    "15": {
+      "id": 15,
+      "event": 15,
+      "target": 1,
+      "affinityValue": 50,
+      "limitType": 2,
+      "limitValue": 5,
+      "isRecord": 1
+    },
+    "16": {
+      "id": 16,
+      "event": 16,
+      "target": 1,
+      "affinityValue": 5,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 0
+    },
+    "17": {
+      "id": 17,
+      "event": 17,
+      "target": 1,
+      "affinityValue": 10,
+      "limitType": 2,
+      "limitValue": 1,
+      "isRecord": 1
+    },
+    "18": {
+      "id": 18,
+      "event": 18,
+      "target": 2,
+      "affinityValue": 5,
+      "limitType": 2,
+      "limitValue": 3,
+      "isRecord": 0,
+      "intArgs": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "19": {
+      "id": 19,
+      "event": 19,
+      "target": 2,
+      "affinityValue": 5,
+      "limitType": 2,
+      "limitValue": 1,
+      "isRecord": 1,
+      "intArgs": [
+        202015,
+        202025
+      ]
+    },
+    "20": {
+      "id": 20,
+      "event": 20,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1
+    },
+    "21": {
+      "id": 21,
+      "event": 21,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1
+    },
+    "22": {
+      "id": 22,
+      "event": 22,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1
+    },
+    "23": {
+      "id": 23,
+      "event": 23,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1,
+      "recordArgs": [
+        100,
+        300,
+        500
+      ]
+    },
+    "24": {
+      "id": 24,
+      "event": 24,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1
+    },
+    "25": {
+      "id": 25,
+      "event": 25,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1,
+      "recordArgs": [
+        100403
+      ]
+    },
+    "26": {
+      "id": 26,
+      "event": 26,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1,
+      "intArgs": [
+        70108,
+        21137,
+        31011,
+        21001,
+        21125,
+        21122,
+        11031
+      ]
+    },
+    "27": {
+      "id": 27,
+      "event": 27,
+      "target": 1,
+      "affinityValue": 0,
+      "limitType": 1,
+      "limitValue": 0,
+      "isRecord": 1
+    }
+  }
+}

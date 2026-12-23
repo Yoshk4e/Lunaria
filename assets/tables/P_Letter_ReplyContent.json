@@ -1,0 +1,436 @@
+{
+  "P_Letter_ReplyContent": {
+    "31160001": {
+      "id": 31160001,
+      "tempId": 1,
+      "optionId": 1001,
+      "optionType": 1
+    },
+    "31160002": {
+      "id": 31160002,
+      "tempId": 1,
+      "optionId": 1002,
+      "optionType": 1
+    },
+    "31160003": {
+      "id": 31160003,
+      "tempId": 2,
+      "optionId": 2001,
+      "optionType": 1
+    },
+    "31160004": {
+      "id": 31160004,
+      "tempId": 2,
+      "optionId": 2002,
+      "optionType": 1
+    },
+    "31160005": {
+      "id": 31160005,
+      "tempId": 2,
+      "optionId": 2003,
+      "optionType": 1,
+      "event": 2,
+      "triggerIntArgs": [
+        1,
+        111001
+      ]
+    },
+    "31160006": {
+      "id": 31160006,
+      "tempId": 3,
+      "optionId": 3001,
+      "optionType": 2,
+      "commitItem": [
+        "21206002=5"
+      ]
+    },
+    "31160007": {
+      "id": 31160007,
+      "tempId": 4,
+      "optionId": 4001,
+      "optionType": 3,
+      "event": 1,
+      "triggerIntArgs": [
+        1004
+      ]
+    },
+    "31160008": {
+      "id": 31160008,
+      "tempId": 5,
+      "optionId": 5001,
+      "optionType": 1
+    },
+    "31160009": {
+      "id": 31160009,
+      "tempId": 6,
+      "optionId": 6001,
+      "optionType": 1
+    },
+    "31160010": {
+      "id": 31160010,
+      "tempId": 7,
+      "optionId": 7001,
+      "optionType": 1
+    },
+    "31160011": {
+      "id": 31160011,
+      "tempId": 7,
+      "optionId": 7002,
+      "optionType": 1
+    },
+    "31160012": {
+      "id": 31160012,
+      "tempId": 8,
+      "optionId": 8001,
+      "optionType": 1
+    },
+    "31160013": {
+      "id": 31160013,
+      "tempId": 8,
+      "optionId": 8002,
+      "optionType": 1
+    },
+    "31160014": {
+      "id": 31160014,
+      "tempId": 9,
+      "optionId": 9001,
+      "optionType": 1
+    },
+    "31160015": {
+      "id": 31160015,
+      "tempId": 9,
+      "optionId": 9002,
+      "optionType": 1
+    },
+    "31160016": {
+      "id": 31160016,
+      "tempId": 10,
+      "optionId": 10001,
+      "optionType": 1
+    },
+    "31160017": {
+      "id": 31160017,
+      "tempId": 10,
+      "optionId": 10002,
+      "optionType": 1
+    },
+    "31160018": {
+      "id": 31160018,
+      "tempId": 11,
+      "optionId": 11001,
+      "optionType": 1
+    },
+    "31160019": {
+      "id": 31160019,
+      "tempId": 11,
+      "optionId": 11002,
+      "optionType": 1
+    },
+    "31160020": {
+      "id": 31160020,
+      "tempId": 12,
+      "optionId": 12001,
+      "optionType": 1
+    },
+    "31160021": {
+      "id": 31160021,
+      "tempId": 12,
+      "optionId": 12002,
+      "optionType": 1
+    },
+    "31160022": {
+      "id": 31160022,
+      "tempId": 13,
+      "optionId": 13001,
+      "optionType": 1
+    },
+    "31160023": {
+      "id": 31160023,
+      "tempId": 13,
+      "optionId": 13002,
+      "optionType": 1
+    },
+    "31160024": {
+      "id": 31160024,
+      "tempId": 14,
+      "optionId": 14001,
+      "optionType": 1
+    },
+    "31160025": {
+      "id": 31160025,
+      "tempId": 14,
+      "optionId": 14002,
+      "optionType": 1
+    },
+    "31160026": {
+      "id": 31160026,
+      "tempId": 15,
+      "optionId": 15001,
+      "optionType": 1
+    },
+    "31160027": {
+      "id": 31160027,
+      "tempId": 15,
+      "optionId": 15002,
+      "optionType": 1
+    },
+    "31160028": {
+      "id": 31160028,
+      "tempId": 16,
+      "optionId": 16001,
+      "optionType": 1
+    },
+    "31160029": {
+      "id": 31160029,
+      "tempId": 16,
+      "optionId": 16002,
+      "optionType": 1
+    },
+    "31160030": {
+      "id": 31160030,
+      "tempId": 17,
+      "optionId": 17001,
+      "optionType": 1
+    },
+    "31160031": {
+      "id": 31160031,
+      "tempId": 17,
+      "optionId": 17002,
+      "optionType": 1
+    },
+    "31160032": {
+      "id": 31160032,
+      "tempId": 18,
+      "optionId": 18001,
+      "optionType": 1
+    },
+    "31160033": {
+      "id": 31160033,
+      "tempId": 18,
+      "optionId": 18002,
+      "optionType": 1
+    },
+    "31160034": {
+      "id": 31160034,
+      "tempId": 19,
+      "optionId": 19001,
+      "optionType": 1
+    },
+    "31160035": {
+      "id": 31160035,
+      "tempId": 19,
+      "optionId": 19002,
+      "optionType": 1
+    },
+    "31160036": {
+      "id": 31160036,
+      "tempId": 20,
+      "optionId": 20001,
+      "optionType": 1
+    },
+    "31160037": {
+      "id": 31160037,
+      "tempId": 21,
+      "optionId": 21001,
+      "optionType": 1
+    },
+    "31160038": {
+      "id": 31160038,
+      "tempId": 22,
+      "optionId": 22001,
+      "optionType": 1
+    },
+    "31160039": {
+      "id": 31160039,
+      "tempId": 23,
+      "optionId": 23001,
+      "optionType": 1
+    },
+    "31160040": {
+      "id": 31160040,
+      "tempId": 24,
+      "optionId": 24001,
+      "optionType": 1
+    },
+    "31160041": {
+      "id": 31160041,
+      "tempId": 25,
+      "optionId": 25001,
+      "optionType": 1
+    },
+    "31160042": {
+      "id": 31160042,
+      "tempId": 26,
+      "optionId": 26001,
+      "optionType": 1
+    },
+    "31160043": {
+      "id": 31160043,
+      "tempId": 27,
+      "optionId": 27001,
+      "optionType": 1
+    },
+    "31160044": {
+      "id": 31160044,
+      "tempId": 28,
+      "optionId": 28001,
+      "optionType": 1
+    },
+    "31160045": {
+      "id": 31160045,
+      "tempId": 29,
+      "optionId": 29001,
+      "optionType": 1
+    },
+    "31160046": {
+      "id": 31160046,
+      "tempId": 30,
+      "optionId": 30001,
+      "optionType": 1
+    },
+    "31160047": {
+      "id": 31160047,
+      "tempId": 31,
+      "optionId": 31001,
+      "optionType": 1
+    },
+    "31160048": {
+      "id": 31160048,
+      "tempId": 32,
+      "optionId": 32001,
+      "optionType": 1
+    },
+    "31160049": {
+      "id": 31160049,
+      "tempId": 33,
+      "optionId": 33001,
+      "optionType": 1
+    },
+    "31160050": {
+      "id": 31160050,
+      "tempId": 34,
+      "optionId": 34001,
+      "optionType": 1
+    },
+    "31160051": {
+      "id": 31160051,
+      "tempId": 35,
+      "optionId": 35001,
+      "optionType": 1
+    },
+    "31160052": {
+      "id": 31160052,
+      "tempId": 36,
+      "optionId": 36001,
+      "optionType": 1
+    },
+    "31160053": {
+      "id": 31160053,
+      "tempId": 37,
+      "optionId": 37001,
+      "optionType": 1
+    },
+    "31160054": {
+      "id": 31160054,
+      "tempId": 38,
+      "optionId": 38001,
+      "optionType": 1
+    },
+    "31160055": {
+      "id": 31160055,
+      "tempId": 39,
+      "optionId": 39001,
+      "optionType": 1
+    },
+    "31160056": {
+      "id": 31160056,
+      "tempId": 39,
+      "optionId": 39002,
+      "optionType": 1
+    },
+    "31160057": {
+      "id": 31160057,
+      "tempId": 39,
+      "optionId": 39003,
+      "optionType": 1
+    },
+    "31160058": {
+      "id": 31160058,
+      "tempId": 40,
+      "optionId": 40001,
+      "optionType": 1
+    },
+    "31160059": {
+      "id": 31160059,
+      "tempId": 40,
+      "optionId": 40002,
+      "optionType": 1
+    },
+    "31160060": {
+      "id": 31160060,
+      "tempId": 41,
+      "optionId": 41001,
+      "optionType": 1
+    },
+    "31160061": {
+      "id": 31160061,
+      "tempId": 41,
+      "optionId": 41002,
+      "optionType": 1
+    },
+    "31160062": {
+      "id": 31160062,
+      "tempId": 42,
+      "optionId": 42001,
+      "optionType": 1
+    },
+    "31160063": {
+      "id": 31160063,
+      "tempId": 42,
+      "optionId": 42002,
+      "optionType": 1
+    },
+    "31160064": {
+      "id": 31160064,
+      "tempId": 42,
+      "optionId": 42003,
+      "optionType": 1
+    },
+    "31160065": {
+      "id": 31160065,
+      "tempId": 43,
+      "optionId": 43001,
+      "optionType": 1
+    },
+    "31160066": {
+      "id": 31160066,
+      "tempId": 43,
+      "optionId": 43002,
+      "optionType": 1
+    },
+    "31160067": {
+      "id": 31160067,
+      "tempId": 44,
+      "optionId": 44001,
+      "optionType": 1
+    },
+    "31160068": {
+      "id": 31160068,
+      "tempId": 44,
+      "optionId": 44002,
+      "optionType": 1
+    },
+    "31160069": {
+      "id": 31160069,
+      "tempId": 45,
+      "optionId": 45001,
+      "optionType": 1
+    },
+    "31160070": {
+      "id": 31160070,
+      "tempId": 46,
+      "optionId": 46001,
+      "optionType": 1
+    }
+  }
+}

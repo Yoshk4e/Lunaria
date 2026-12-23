@@ -1,0 +1,223 @@
+{
+  "P_AffinityInteractionReward": {
+    "100401": {
+      "id": 100401,
+      "characterId": 1004,
+      "dateTaskId": [
+        111003
+      ],
+      "subDateTaskId": [
+        "111020=111021=111022"
+      ],
+      "unlockTaskId": [
+        91003
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000"
+      ],
+      "taskMemoirPhotoId": 100402
+    },
+    "100402": {
+      "id": 100402,
+      "characterId": 1004,
+      "dateTaskId": [
+        111001
+      ],
+      "unlockTaskId": [
+        91003
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000"
+      ],
+      "taskMemoirPhotoId": 100403
+    },
+    "100403": {
+      "id": 100403,
+      "characterId": 1004,
+      "dateTaskId": [
+        111004
+      ],
+      "unlockTaskId": [
+        91003
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000",
+        "21800007=1"
+      ],
+      "taskMemoirPhotoId": 100404
+    },
+    "100404": {
+      "id": 100404,
+      "characterId": 1004,
+      "coupleActionId": 100401,
+      "memoirPhotoId": 100401
+    },
+    "100301": {
+      "id": 100301,
+      "characterId": 1003,
+      "coupleActionId": 100301,
+      "memoirPhotoId": 100301
+    },
+    "100801": {
+      "id": 100801,
+      "characterId": 1008,
+      "coupleActionId": 100801,
+      "memoirPhotoId": 100801
+    },
+    "150501": {
+      "id": 150501,
+      "characterId": 1505,
+      "dateTaskId": [
+        111017
+      ],
+      "unlockTaskId": [
+        21001
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000"
+      ],
+      "taskMemoirPhotoId": 150502
+    },
+    "150502": {
+      "id": 150502,
+      "characterId": 1505,
+      "coupleActionId": 150501,
+      "memoirPhotoId": 150501
+    },
+    "150401": {
+      "id": 150401,
+      "characterId": 1504,
+      "dateTaskId": [
+        111008
+      ],
+      "unlockTaskId": [
+        21137
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000"
+      ],
+      "taskMemoirPhotoId": 150402
+    },
+    "150402": {
+      "id": 150402,
+      "characterId": 1504,
+      "coupleActionId": 150401,
+      "memoirPhotoId": 150401
+    },
+    "150301": {
+      "id": 150301,
+      "characterId": 1503,
+      "coupleActionId": 150301,
+      "memoirPhotoId": 150301
+    },
+    "150101": {
+      "id": 150101,
+      "characterId": 1501,
+      "dateTaskId": [
+        111005
+      ],
+      "unlockTaskId": [
+        91003
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000"
+      ],
+      "taskMemoirPhotoId": 150101
+    },
+    "150701": {
+      "id": 150701,
+      "characterId": 1507,
+      "dateTaskId": [
+        111014,
+        111019
+      ],
+      "unlockTaskId": [
+        11036
+      ],
+      "dateReward": [
+        "11201002=3",
+        "12230001=3",
+        "1=10000"
+      ],
+      "taskMemoirPhotoId": 150702
+    },
+    "150702": {
+      "id": 150702,
+      "characterId": 1507,
+      "coupleActionId": 150701,
+      "memoirPhotoId": 150701
+    },
+    "150201": {
+      "id": 150201,
+      "characterId": 1502,
+      "coupleActionId": 150201,
+      "memoirPhotoId": 150201
+    },
+    "101301": {
+      "id": 101301,
+      "characterId": 1013,
+      "coupleActionId": 101301,
+      "memoirPhotoId": 101301
+    },
+    "101601": {
+      "id": 101601,
+      "characterId": 1016,
+      "coupleActionId": 101601,
+      "memoirPhotoId": 101601
+    },
+    "101401": {
+      "id": 101401,
+      "characterId": 1014,
+      "coupleActionId": 101401,
+      "memoirPhotoId": 101401
+    },
+    "101101": {
+      "id": 101101,
+      "characterId": 1011,
+      "coupleActionId": 101101,
+      "memoirPhotoId": 101101
+    },
+    "100701": {
+      "id": 100701,
+      "characterId": 1007,
+      "coupleActionId": 100701,
+      "memoirPhotoId": 100701
+    },
+    "100601": {
+      "id": 100601,
+      "characterId": 1006,
+      "coupleActionId": 100601,
+      "memoirPhotoId": 100601
+    },
+    "100501": {
+      "id": 100501,
+      "characterId": 1005,
+      "coupleActionId": 100501,
+      "memoirPhotoId": 100501
+    },
+    "101001": {
+      "id": 101001,
+      "characterId": 1010,
+      "coupleActionId": 101001,
+      "memoirPhotoId": 101001
+    },
+    "150901": {
+      "id": 150901,
+      "characterId": 1509,
+      "coupleActionId": 150901,
+      "memoirPhotoId": 150901
+    }
+  }
+}

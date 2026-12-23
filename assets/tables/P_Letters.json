@@ -1,0 +1,1108 @@
+{
+  "P_Letters": {
+    "31150001": {
+      "id": 31150001,
+      "event": 6,
+      "triggerIntArgs": [
+        1
+      ],
+      "delay": 0
+    },
+    "31150002": {
+      "id": 31150002,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0,
+      "reward": [
+        "770002=300"
+      ]
+    },
+    "31150003": {
+      "id": 31150003,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0,
+      "replyTemp": 1
+    },
+    "31150004": {
+      "id": 31150004,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0,
+      "replyTemp": 4
+    },
+    "31150005": {
+      "id": 31150005,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0,
+      "replyTemp": 3
+    },
+    "31150006": {
+      "id": 31150006,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0,
+      "replyTemp": 2
+    },
+    "31150007": {
+      "id": 31150007,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        41005
+      ],
+      "delay": 0,
+      "replyTemp": 5
+    },
+    "31150008": {
+      "id": 31150008,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        41002
+      ],
+      "delay": 0,
+      "replyTemp": 6
+    },
+    "31150009": {
+      "id": 31150009,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111001
+      ],
+      "delay": 0,
+      "replyTemp": 46
+    },
+    "31150010": {
+      "id": 31150010,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150011": {
+      "id": 31150011,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150012": {
+      "id": 31150012,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150013": {
+      "id": 31150013,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150014": {
+      "id": 31150014,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        41004
+      ],
+      "delay": 0,
+      "replyTemp": 34
+    },
+    "31150015": {
+      "id": 31150015,
+      "event": 4,
+      "triggerIntArgs": [
+        60001
+      ],
+      "delay": 0
+    },
+    "31150016": {
+      "id": 31150016,
+      "event": 4,
+      "triggerIntArgs": [
+        60002
+      ],
+      "delay": 0
+    },
+    "31150017": {
+      "id": 31150017,
+      "event": 5,
+      "triggerIntArgs": [
+        1004,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 7
+    },
+    "31150018": {
+      "id": 31150018,
+      "event": 5,
+      "triggerIntArgs": [
+        1505,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 8
+    },
+    "31150019": {
+      "id": 31150019,
+      "event": 5,
+      "triggerIntArgs": [
+        1003,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 9
+    },
+    "31150020": {
+      "id": 31150020,
+      "event": 5,
+      "triggerIntArgs": [
+        1006,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 10
+    },
+    "31150021": {
+      "id": 31150021,
+      "event": 5,
+      "triggerIntArgs": [
+        1501,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 11
+    },
+    "31150022": {
+      "id": 31150022,
+      "event": 5,
+      "triggerIntArgs": [
+        1007,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 12
+    },
+    "31150023": {
+      "id": 31150023,
+      "event": 5,
+      "triggerIntArgs": [
+        1504,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 13
+    },
+    "31150024": {
+      "id": 31150024,
+      "event": 5,
+      "triggerIntArgs": [
+        1008,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 45
+    },
+    "31150025": {
+      "id": 31150025,
+      "event": 5,
+      "triggerIntArgs": [
+        1009,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 15
+    },
+    "31150026": {
+      "id": 31150026,
+      "event": 5,
+      "triggerIntArgs": [
+        1016,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 16
+    },
+    "31150027": {
+      "id": 31150027,
+      "event": 5,
+      "triggerIntArgs": [
+        1503,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 17
+    },
+    "31150028": {
+      "id": 31150028,
+      "event": 5,
+      "triggerIntArgs": [
+        1005,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 18
+    },
+    "31150029": {
+      "id": 31150029,
+      "event": 5,
+      "triggerIntArgs": [
+        1502,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 19
+    },
+    "31150030": {
+      "id": 31150030,
+      "event": 8,
+      "triggerIntArgs": [
+        31150017,
+        7001
+      ],
+      "delay": 0
+    },
+    "31150031": {
+      "id": 31150031,
+      "event": 8,
+      "triggerIntArgs": [
+        31150017,
+        7002
+      ],
+      "delay": 0
+    },
+    "31150032": {
+      "id": 31150032,
+      "event": 8,
+      "triggerIntArgs": [
+        31150018,
+        8001
+      ],
+      "delay": 0
+    },
+    "31150033": {
+      "id": 31150033,
+      "event": 8,
+      "triggerIntArgs": [
+        31150018,
+        8002
+      ],
+      "delay": 0
+    },
+    "31150034": {
+      "id": 31150034,
+      "event": 8,
+      "triggerIntArgs": [
+        31150019,
+        9001
+      ],
+      "delay": 0
+    },
+    "31150035": {
+      "id": 31150035,
+      "event": 8,
+      "triggerIntArgs": [
+        31150019,
+        9002
+      ],
+      "delay": 0
+    },
+    "31150036": {
+      "id": 31150036,
+      "event": 8,
+      "triggerIntArgs": [
+        31150020,
+        10001
+      ],
+      "delay": 0
+    },
+    "31150037": {
+      "id": 31150037,
+      "event": 8,
+      "triggerIntArgs": [
+        31150020,
+        10002
+      ],
+      "delay": 0
+    },
+    "31150038": {
+      "id": 31150038,
+      "event": 8,
+      "triggerIntArgs": [
+        31150021,
+        11001
+      ],
+      "delay": 0
+    },
+    "31150039": {
+      "id": 31150039,
+      "event": 8,
+      "triggerIntArgs": [
+        31150021,
+        11002
+      ],
+      "delay": 0
+    },
+    "31150040": {
+      "id": 31150040,
+      "event": 8,
+      "triggerIntArgs": [
+        31150022,
+        12001
+      ],
+      "delay": 0
+    },
+    "31150041": {
+      "id": 31150041,
+      "event": 8,
+      "triggerIntArgs": [
+        31150022,
+        12002
+      ],
+      "delay": 0
+    },
+    "31150042": {
+      "id": 31150042,
+      "event": 8,
+      "triggerIntArgs": [
+        31150023,
+        13001
+      ],
+      "delay": 0
+    },
+    "31150043": {
+      "id": 31150043,
+      "event": 8,
+      "triggerIntArgs": [
+        31150023,
+        13002
+      ],
+      "delay": 0
+    },
+    "31150044": {
+      "id": 31150044,
+      "event": 8,
+      "triggerIntArgs": [
+        31150024,
+        14001
+      ],
+      "delay": 0
+    },
+    "31150045": {
+      "id": 31150045,
+      "event": 8,
+      "triggerIntArgs": [
+        31150024,
+        14002
+      ],
+      "delay": 0
+    },
+    "31150046": {
+      "id": 31150046,
+      "event": 8,
+      "triggerIntArgs": [
+        31150025,
+        15001
+      ],
+      "delay": 0
+    },
+    "31150047": {
+      "id": 31150047,
+      "event": 8,
+      "triggerIntArgs": [
+        31150025,
+        15002
+      ],
+      "delay": 0
+    },
+    "31150048": {
+      "id": 31150048,
+      "event": 8,
+      "triggerIntArgs": [
+        31150026,
+        16001
+      ],
+      "delay": 0
+    },
+    "31150049": {
+      "id": 31150049,
+      "event": 8,
+      "triggerIntArgs": [
+        31150026,
+        16002
+      ],
+      "delay": 0
+    },
+    "31150050": {
+      "id": 31150050,
+      "event": 8,
+      "triggerIntArgs": [
+        31150027,
+        17001
+      ],
+      "delay": 0
+    },
+    "31150051": {
+      "id": 31150051,
+      "event": 8,
+      "triggerIntArgs": [
+        31150027,
+        17002
+      ],
+      "delay": 0
+    },
+    "31150052": {
+      "id": 31150052,
+      "event": 8,
+      "triggerIntArgs": [
+        31150028,
+        18001
+      ],
+      "delay": 0
+    },
+    "31150053": {
+      "id": 31150053,
+      "event": 8,
+      "triggerIntArgs": [
+        31150028,
+        18002
+      ],
+      "delay": 0
+    },
+    "31150054": {
+      "id": 31150054,
+      "event": 8,
+      "triggerIntArgs": [
+        31150029,
+        19001
+      ],
+      "delay": 0
+    },
+    "31150055": {
+      "id": 31150055,
+      "event": 8,
+      "triggerIntArgs": [
+        31150029,
+        19002
+      ],
+      "delay": 0
+    },
+    "31150056": {
+      "id": 31150056,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111004
+      ],
+      "delay": 0
+    },
+    "31150057": {
+      "id": 31150057,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        121001
+      ],
+      "delay": 0
+    },
+    "31150058": {
+      "id": 31150058,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111005
+      ],
+      "delay": 0,
+      "replyTemp": 20
+    },
+    "31150059": {
+      "id": 31150059,
+      "event": 8,
+      "triggerIntArgs": [
+        31150058,
+        20001
+      ],
+      "delay": 0
+    },
+    "31150060": {
+      "id": 31150060,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111006
+      ],
+      "delay": 0,
+      "replyTemp": 21
+    },
+    "31150061": {
+      "id": 31150061,
+      "event": 8,
+      "triggerIntArgs": [
+        31150058,
+        21001
+      ],
+      "delay": 0
+    },
+    "31150062": {
+      "id": 31150062,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111007
+      ],
+      "delay": 0,
+      "replyTemp": 22
+    },
+    "31150063": {
+      "id": 31150063,
+      "event": 8,
+      "triggerIntArgs": [
+        31150058,
+        22001
+      ],
+      "delay": 0
+    },
+    "31150064": {
+      "id": 31150064,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111011
+      ],
+      "delay": 0,
+      "replyTemp": 23
+    },
+    "31150065": {
+      "id": 31150065,
+      "event": 8,
+      "triggerIntArgs": [
+        31150064,
+        23001
+      ],
+      "delay": 0
+    },
+    "31150066": {
+      "id": 31150066,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111008
+      ],
+      "delay": 0,
+      "replyTemp": 24
+    },
+    "31150067": {
+      "id": 31150067,
+      "event": 8,
+      "triggerIntArgs": [
+        31150066,
+        24001
+      ],
+      "delay": 0
+    },
+    "31150068": {
+      "id": 31150068,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111009
+      ],
+      "delay": 0,
+      "replyTemp": 25
+    },
+    "31150069": {
+      "id": 31150069,
+      "event": 8,
+      "triggerIntArgs": [
+        31150068,
+        25001
+      ],
+      "delay": 0
+    },
+    "31150070": {
+      "id": 31150070,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111010
+      ],
+      "delay": 0,
+      "replyTemp": 26
+    },
+    "31150071": {
+      "id": 31150071,
+      "event": 8,
+      "triggerIntArgs": [
+        31150070,
+        26001
+      ],
+      "delay": 0
+    },
+    "31150072": {
+      "id": 31150072,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111015
+      ],
+      "delay": 0,
+      "replyTemp": 27
+    },
+    "31150073": {
+      "id": 31150073,
+      "event": 8,
+      "triggerIntArgs": [
+        31150072,
+        27001
+      ],
+      "delay": 0
+    },
+    "31150074": {
+      "id": 31150074,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111014
+      ],
+      "delay": 0,
+      "replyTemp": 28
+    },
+    "31150075": {
+      "id": 31150075,
+      "event": 8,
+      "triggerIntArgs": [
+        31150074,
+        28001
+      ],
+      "delay": 0
+    },
+    "31150076": {
+      "id": 31150076,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111013
+      ],
+      "delay": 0,
+      "replyTemp": 29
+    },
+    "31150077": {
+      "id": 31150077,
+      "event": 8,
+      "triggerIntArgs": [
+        31150076,
+        29001
+      ],
+      "delay": 0
+    },
+    "31150078": {
+      "id": 31150078,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111017
+      ],
+      "delay": 0
+    },
+    "31150079": {
+      "id": 31150079,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111016
+      ],
+      "delay": 0,
+      "replyTemp": 30
+    },
+    "31150080": {
+      "id": 31150080,
+      "event": 8,
+      "triggerIntArgs": [
+        31150079,
+        30001
+      ],
+      "delay": 0
+    },
+    "31150081": {
+      "id": 31150081,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        121001
+      ],
+      "delay": 0
+    },
+    "31150082": {
+      "id": 31150082,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111012
+      ],
+      "delay": 0
+    },
+    "31150083": {
+      "id": 31150083,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        11028
+      ],
+      "delay": 0
+    },
+    "31150084": {
+      "id": 31150084,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        11031
+      ],
+      "delay": 0
+    },
+    "31150085": {
+      "id": 31150085,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        11031
+      ],
+      "delay": 0
+    },
+    "31150086": {
+      "id": 31150086,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        88888
+      ],
+      "delay": 0
+    },
+    "31150087": {
+      "id": 31150087,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        88888
+      ],
+      "delay": 0,
+      "replyTemp": 14
+    },
+    "31150088": {
+      "id": 31150088,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        21006
+      ],
+      "delay": 0,
+      "replyTemp": 31
+    },
+    "31150089": {
+      "id": 31150089,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        21301
+      ],
+      "delay": 0,
+      "replyTemp": 32
+    },
+    "31150090": {
+      "id": 31150090,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0,
+      "replyTemp": 33
+    },
+    "31150091": {
+      "id": 31150091,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        80801
+      ],
+      "delay": 0
+    },
+    "31150092": {
+      "id": 31150092,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        11010
+      ],
+      "delay": 0
+    },
+    "31150093": {
+      "id": 31150093,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150094": {
+      "id": 31150094,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150095": {
+      "id": 31150095,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111024
+      ],
+      "delay": 0,
+      "replyTemp": 35
+    },
+    "31150096": {
+      "id": 31150096,
+      "event": 6,
+      "triggerIntArgs": [
+        90
+      ],
+      "delay": 0
+    },
+    "31150097": {
+      "id": 31150097,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111028
+      ],
+      "delay": 0,
+      "replyTemp": 36
+    },
+    "31150098": {
+      "id": 31150098,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111029
+      ],
+      "delay": 0,
+      "replyTemp": 37
+    },
+    "31150099": {
+      "id": 31150099,
+      "event": 3,
+      "triggerIntArgs": [
+        1,
+        111030
+      ],
+      "delay": 0,
+      "replyTemp": 38
+    },
+    "31150100": {
+      "id": 31150100,
+      "event": 5,
+      "triggerIntArgs": [
+        1507,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 39
+    },
+    "31150101": {
+      "id": 31150101,
+      "event": 8,
+      "triggerIntArgs": [
+        31150100,
+        39001
+      ],
+      "delay": 0
+    },
+    "31150102": {
+      "id": 31150102,
+      "event": 8,
+      "triggerIntArgs": [
+        31150100,
+        39002
+      ],
+      "delay": 0
+    },
+    "31150103": {
+      "id": 31150103,
+      "event": 8,
+      "triggerIntArgs": [
+        31150100,
+        39003
+      ],
+      "delay": 0
+    },
+    "31150104": {
+      "id": 31150104,
+      "event": 5,
+      "triggerIntArgs": [
+        1013,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 40
+    },
+    "31150105": {
+      "id": 31150105,
+      "event": 8,
+      "triggerIntArgs": [
+        31150104,
+        40001
+      ],
+      "delay": 0
+    },
+    "31150106": {
+      "id": 31150106,
+      "event": 8,
+      "triggerIntArgs": [
+        31150104,
+        40002
+      ],
+      "delay": 0
+    },
+    "31150107": {
+      "id": 31150107,
+      "event": 5,
+      "triggerIntArgs": [
+        1011,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 41
+    },
+    "31150108": {
+      "id": 31150108,
+      "event": 8,
+      "triggerIntArgs": [
+        31150107,
+        41001
+      ],
+      "delay": 0
+    },
+    "31150109": {
+      "id": 31150109,
+      "event": 8,
+      "triggerIntArgs": [
+        31150107,
+        41002
+      ],
+      "delay": 0
+    },
+    "31150110": {
+      "id": 31150110,
+      "event": 5,
+      "triggerIntArgs": [
+        1014,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 42
+    },
+    "31150111": {
+      "id": 31150111,
+      "event": 8,
+      "triggerIntArgs": [
+        31150110,
+        42001
+      ],
+      "delay": 0
+    },
+    "31150112": {
+      "id": 31150112,
+      "event": 8,
+      "triggerIntArgs": [
+        31150110,
+        42002
+      ],
+      "delay": 0
+    },
+    "31150113": {
+      "id": 31150113,
+      "event": 8,
+      "triggerIntArgs": [
+        31150110,
+        42003
+      ],
+      "delay": 0
+    },
+    "31150114": {
+      "id": 31150114,
+      "event": 5,
+      "triggerIntArgs": [
+        1509,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 43
+    },
+    "31150115": {
+      "id": 31150115,
+      "event": 8,
+      "triggerIntArgs": [
+        31150114,
+        43001
+      ],
+      "delay": 0
+    },
+    "31150116": {
+      "id": 31150116,
+      "event": 8,
+      "triggerIntArgs": [
+        31150114,
+        43002
+      ],
+      "delay": 0
+    },
+    "31150117": {
+      "id": 31150117,
+      "event": 5,
+      "triggerIntArgs": [
+        1010,
+        3
+      ],
+      "delay": 0,
+      "replyTemp": 44
+    },
+    "31150118": {
+      "id": 31150118,
+      "event": 8,
+      "triggerIntArgs": [
+        31150117,
+        44001
+      ],
+      "delay": 0
+    },
+    "31150119": {
+      "id": 31150119,
+      "event": 8,
+      "triggerIntArgs": [
+        31150117,
+        44002
+      ],
+      "delay": 0
+    }
+  }
+}

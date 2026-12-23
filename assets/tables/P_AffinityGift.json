@@ -1,0 +1,246 @@
+{
+  "P_AffinityGift": {
+    "21900001": {
+      "id": 21900001,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1501,
+        1507
+      ]
+    },
+    "21900002": {
+      "id": 21900002,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1006,
+        1007,
+        1504
+      ]
+    },
+    "21900003": {
+      "id": 21900003,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1004,
+        1505,
+        1009,
+        1509
+      ]
+    },
+    "21900004": {
+      "id": 21900004,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1502,
+        1503,
+        1013
+      ]
+    },
+    "21900005": {
+      "id": 21900005,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1016,
+        1009,
+        1509
+      ]
+    },
+    "21900006": {
+      "id": 21900006,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1004,
+        1003,
+        1016
+      ]
+    },
+    "21900007": {
+      "id": 21900007,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1007,
+        1005,
+        1502,
+        1014
+      ]
+    },
+    "21900008": {
+      "id": 21900008,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1006,
+        1008,
+        1010
+      ]
+    },
+    "21900009": {
+      "id": 21900009,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1003,
+        1501,
+        1509
+      ]
+    },
+    "21900010": {
+      "id": 21900010,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1504,
+        1507,
+        1014,
+        1011
+      ]
+    },
+    "21900011": {
+      "id": 21900011,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1501,
+        1005,
+        1011
+      ]
+    },
+    "21900012": {
+      "id": 21900012,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1504,
+        1016,
+        1011
+      ]
+    },
+    "21900013": {
+      "id": 21900013,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1004,
+        1505,
+        1006,
+        1013
+      ]
+    },
+    "21900014": {
+      "id": 21900014,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1007,
+        1008,
+        1507,
+        1010
+      ]
+    },
+    "21900015": {
+      "id": 21900015,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1003,
+        1503,
+        1008
+      ]
+    },
+    "21900016": {
+      "id": 21900016,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1502
+      ]
+    },
+    "21900017": {
+      "id": 21900017,
+      "basicValue": 200,
+      "extraValue": 200,
+      "preferCharacters": [
+        1505,
+        1014,
+        1013
+      ]
+    },
+    "21900018": {
+      "id": 21900018,
+      "basicValue": 100,
+      "extraValue": 100,
+      "preferCharacters": [
+        1005,
+        1009,
+        1010
+      ]
+    },
+    "21900065": {
+      "id": 21900065,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1003
+      ]
+    },
+    "21900066": {
+      "id": 21900066,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1006
+      ]
+    },
+    "21900067": {
+      "id": 21900067,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1505
+      ]
+    },
+    "21900068": {
+      "id": 21900068,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1502
+      ]
+    },
+    "21900069": {
+      "id": 21900069,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1009
+      ]
+    },
+    "21900070": {
+      "id": 21900070,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1008
+      ]
+    },
+    "21900072": {
+      "id": 21900072,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1504
+      ]
+    },
+    "21900073": {
+      "id": 21900073,
+      "basicValue": 1000,
+      "limitCharacters": [
+        1016
+      ]
+    },
+    "21900074": {
+      "id": 21900074,
+      "basicValue": 400
+    }
+  }
+}

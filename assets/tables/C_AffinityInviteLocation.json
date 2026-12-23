@@ -1,0 +1,94 @@
+{
+  "C_AffinityInviteLocation": {
+    "12100001": {
+      "id": 12100001,
+      "name": 1951000213,
+      "disctrict": 1951000221,
+      "firstTimeScenarioIds": "1503=883014#1502=883018#1501=883046#1010=883052#1008=883060#1013=883072",
+      "scenarioIds": "1503=883015#1502=883019#1501=883047#1010=883053#1008=883061#1013=883073",
+      "position": "88510,14420,35060",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_100001001003.T_AffinityUI_OutDoor_Area_100001001003",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_100001001003.T_AffinityUI_OutDoor_CG_100001001003"
+    },
+    "12100002": {
+      "id": 12100002,
+      "name": 1951000214,
+      "disctrict": 1951000222,
+      "firstTimeScenarioIds": "1004=883000#1016=883026#1505=883066#1013=883074#1007=883084#1509=883104",
+      "scenarioIds": "1004=883001#1016=883027#1505=883067#1013=883075#1007=883085#1509=883105",
+      "position": "55683,71250,33913",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_100001002004.T_AffinityUI_OutDoor_Area_100001002004",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_100001002004.T_AffinityUI_OutDoor_CG_100001002004"
+    },
+    "12100003": {
+      "id": 12100003,
+      "name": 1951000215,
+      "disctrict": 1951000223,
+      "firstTimeScenarioIds": "1004=883002#1502=883022#1011=883034#1006=883040#1014=883080#1007=883086#1009=883098",
+      "scenarioIds": "1004=883003#1502=883023#1011=883035#1006=883041#1014=883081#1007=883087#1009=883099",
+      "position": "132187.737952,41439.456541,32203",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_100001001002.T_AffinityUI_OutDoor_Area_100001001002",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_100001001002.T_AffinityUI_OutDoor_CG_100001001002"
+    },
+    "12100004": {
+      "id": 12100004,
+      "name": 1951000216,
+      "disctrict": 1951000224,
+      "firstTimeScenarioIds": "1504=883108#1016=883028#1011=883030#1501=883044#1008=883064#1505=883070#1013=883076",
+      "scenarioIds": "1504=883109#1016=883029#1011=883031#1501=883045#1008=883065#1505=883071#1013=883077",
+      "position": "172365.561787,39379.105110,32152.300096",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_001.T_AffinityUI_OutDoor_Area_001",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_001.T_AffinityUI_OutDoor_CG_001"
+    },
+    "12100005": {
+      "id": 12100005,
+      "name": 1951000217,
+      "disctrict": 1951000225,
+      "firstTimeScenarioIds": "1502=883020#1010=883050#1003=883058#1505=883068#1014=883082#1007=883088#1005=883090#1009=883096",
+      "scenarioIds": "1502=883021#1010=883051#1003=883059#1505=883069#1014=883083#1007=883089#1005=883091#1009=883097",
+      "position": "150661.809187,84002.012819,32164.071224",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_002.T_AffinityUI_OutDoor_Area_002",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_002.T_AffinityUI_OutDoor_CG_002"
+    },
+    "12100006": {
+      "id": 12100006,
+      "name": 1951000218,
+      "disctrict": 1951000223,
+      "firstTimeScenarioIds": "1504=883006#1011=883032#1501=883042#1003=883056#1005=883092",
+      "scenarioIds": "1504=883007#1011=883033#1501=883043#1003=883057#1005=883093",
+      "position": "121485,61740,32535",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_003.T_AffinityUI_OutDoor_Area_003",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_003.T_AffinityUI_OutDoor_CG_003"
+    },
+    "12100007": {
+      "id": 12100007,
+      "name": 1951000219,
+      "disctrict": 1951000226,
+      "firstTimeScenarioIds": "1004=883004#1504=883008#1503=883012#1006=883036#1005=883094#1009=883100#1509=883106",
+      "scenarioIds": "1004=883005#1504=883009#1503=883013#1006=883037#1005=883095#1009=883101#1509=883107",
+      "position": "78344,92188,32213",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_100001002006.T_AffinityUI_OutDoor_Area_100001002006",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_100001002006.T_AffinityUI_OutDoor_CG_100001002006"
+    },
+    "12100008": {
+      "id": 12100008,
+      "name": 1951000220,
+      "disctrict": 1951000227,
+      "firstTimeScenarioIds": "1503=883010#1016=883024#1006=883038#1010=883048#1003=883054#1008=883062#1014=883078#1509=883102",
+      "scenarioIds": "1503=883011#1016=883025#1006=883039#1010=883049#1003=883055#1008=883063#1014=883079#1509=883103",
+      "position": "139805,33521,32240",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_801001001001.T_AffinityUI_OutDoor_Area_801001001001",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_801001001001.T_AffinityUI_OutDoor_CG_801001001001"
+    },
+    "12100009": {
+      "id": 12100009,
+      "name": 1951000170,
+      "disctrict": 1951000170,
+      "firstTimeScenarioIds": "1507=883016",
+      "scenarioIds": "1507=883017",
+      "position": "196551,33265,32198",
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_Area_004.T_AffinityUI_OutDoor_Area_004",
+      "bgPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/OutDoor/T_AffinityUI_OutDoor_CG_004.T_AffinityUI_OutDoor_CG_004"
+    }
+  }
+}

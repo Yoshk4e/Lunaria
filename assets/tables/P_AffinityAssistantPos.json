@@ -1,0 +1,57 @@
+{
+  "P_AffinityAssistantPos": {
+    "1": {
+      "id": 1,
+      "temporary": false,
+      "name": 1951000047,
+      "floor": 1,
+      "icon": "AffinityUI_Img_Map_1",
+      "position": "133875.782563,32697.858065,32281.403154",
+      "rotation": "0,80,0"
+    },
+    "2": {
+      "id": 2,
+      "temporary": false,
+      "name": 1951000048,
+      "floor": 1,
+      "icon": "AffinityUI_Img_Map_3",
+      "position": "132438.0,30372.1,32331.1",
+      "rotation": "0,-59,0"
+    },
+    "3": {
+      "id": 3,
+      "temporary": false,
+      "name": 1951000049,
+      "floor": 1,
+      "icon": "Mask_group-2",
+      "position": "132288.0,33172.1,32381.6",
+      "rotation": "0,-99,0"
+    },
+    "4": {
+      "id": 4,
+      "temporary": false,
+      "name": 1951000050,
+      "floor": 2,
+      "icon": "AffinityUI_Img_Map_4",
+      "position": "134084.490174,31770.620458,32933.4",
+      "rotation": "0,-170,0"
+    },
+    "5": {
+      "id": 5,
+      "temporary": false,
+      "name": 1951000051,
+      "floor": 3,
+      "icon": "AffinityUI_Img_Map_5",
+      "position": "132849.8,32171.5,33532.5",
+      "rotation": "0,-69,0"
+    },
+    "999": {
+      "id": 999,
+      "temporary": true,
+      "name": 1951000051,
+      "floor": 1,
+      "position": "134304.490174,33270.620458,32280.9",
+      "rotation": "0,-300,0"
+    }
+  }
+}

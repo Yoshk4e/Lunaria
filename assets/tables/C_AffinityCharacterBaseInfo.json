@@ -1,0 +1,929 @@
+{
+  "C_AffinityCharacterBaseInfo": {
+    "1004": {
+      "id": 1004,
+      "identity": 1952100405,
+      "birthday": 1952100404,
+      "bloodType": 1952100406,
+      "interests": 1952100408,
+      "preference": 1952100407,
+      "hate": 1952100408,
+      "interactId": 311704001,
+      "followAssistantId": 311709001,
+      "interactScenarioId": "52005=652006=652007#652008#652009",
+      "normalGiftScenarioId": 52001,
+      "preferGiftScenarioId": 52000,
+      "returnGiftScenarioId": "52002#652003#652004",
+      "inviteNormalGiftScenarioId": 52001,
+      "invitePreferGiftScenarioId": 52000,
+      "inviteReturnGiftScenarioId": "52002#652003#652004",
+      "normalCamPos": "90,0,120",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "100,0,120",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952100401,
+        1952100402,
+        1952100403
+      ],
+      "enterSequenceId": 21100402,
+      "enterVoiceId": 14439,
+      "returnGiftAnimTime": 10.0,
+      "appreciateAnimTime": 10.0,
+      "giftItemAppearTime": 2.1500000953674316,
+      "giftItemDisapperTime": 5.03000020980835,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "-1.276,4.704,-0.887",
+      "giftItemRotation": "-10.034,-14.999,-58.001",
+      "dialogueContent1Id": [
+        1954100401
+      ],
+      "dialogueContent2Id": [
+        1954100402
+      ],
+      "dialoguePlayTime": [
+        5.0
+      ],
+      "dialogueShowZOffset": 150.0
+    },
+    "1003": {
+      "id": 1003,
+      "identity": 1952100305,
+      "birthday": 1952100304,
+      "bloodType": 1952100306,
+      "interests": 1952100308,
+      "preference": 1952100307,
+      "hate": 1952100308,
+      "interactId": 311704004,
+      "followAssistantId": 311709006,
+      "interactScenarioId": "52025=652026=652027#652028#652029",
+      "normalGiftScenarioId": 52021,
+      "preferGiftScenarioId": 52020,
+      "returnGiftScenarioId": "52022#652023#652024",
+      "inviteNormalGiftScenarioId": 52021,
+      "invitePreferGiftScenarioId": 52020,
+      "inviteReturnGiftScenarioId": "52022#652023#652024",
+      "normalCamPos": "90,0,150",
+      "normalCamRot": "-5,-170,0",
+      "performCamPos": "115,0,150",
+      "performCamRot": "-5,-170,0",
+      "impressions": [
+        1952100301,
+        1952100302,
+        1952100303
+      ],
+      "enterSequenceId": 21100302,
+      "enterVoiceId": 14238,
+      "returnGiftAnimTime": 7.0,
+      "appreciateAnimTime": 8.0,
+      "giftItemAppearTime": 0.14000000059604645,
+      "giftItemDisapperTime": 5.0,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "5.665,1.245,0.182",
+      "giftItemRotation": "-48.273,-89.688,-90.185",
+      "dialogueContent1Id": [
+        1954100301
+      ],
+      "dialogueContent2Id": [
+        1954100302
+      ],
+      "dialoguePlayTime": [
+        5.0
+      ],
+      "dialogueShowZOffset": 175.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1501": {
+      "id": 1501,
+      "identity": 1952150105,
+      "birthday": 1952150104,
+      "bloodType": 1952150106,
+      "interests": 1952150108,
+      "preference": 1952150107,
+      "hate": 1952150108,
+      "interactId": 311704002,
+      "followAssistantId": 311709003,
+      "interactScenarioId": "52035=652036=652037#652038#652039",
+      "normalGiftScenarioId": 52031,
+      "preferGiftScenarioId": 52030,
+      "returnGiftScenarioId": "52032#652033#652034",
+      "inviteNormalGiftScenarioId": 52031,
+      "invitePreferGiftScenarioId": 52030,
+      "inviteReturnGiftScenarioId": "52032#652033#652034",
+      "normalCamPos": "90,-5,153",
+      "normalCamRot": "-5,-175,0",
+      "performCamPos": "120,-5,153",
+      "performCamRot": "-5,-175,0",
+      "impressions": [
+        1952150101,
+        1952150102,
+        1952150103
+      ],
+      "enterSequenceId": 21150102,
+      "enterVoiceId": 14390,
+      "returnGiftAnimTime": 13.0,
+      "appreciateAnimTime": 12.0,
+      "giftItemAppearTime": 0.5,
+      "giftItemDisapperTime": 3.9200000762939453,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "3.874,-2.785,-0.127",
+      "giftItemRotation": "-35.756,-89.981,-112.539",
+      "dialogueContent1Id": [
+        1954150101
+      ],
+      "dialogueContent2Id": [
+        1954150102,
+        1954150103
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 180.0,
+      "revealId": 3.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1505": {
+      "id": 1505,
+      "identity": 1952150505,
+      "birthday": 1952150504,
+      "bloodType": 1952150506,
+      "interests": 1952150508,
+      "preference": 1952150507,
+      "hate": 1952150508,
+      "interactId": 311704003,
+      "followAssistantId": 311709005,
+      "interactScenarioId": "52045=652046=652047#652048#652049",
+      "normalGiftScenarioId": 52041,
+      "preferGiftScenarioId": 52040,
+      "returnGiftScenarioId": "882000#882001#882002",
+      "inviteNormalGiftScenarioId": 52041,
+      "invitePreferGiftScenarioId": 52040,
+      "inviteReturnGiftScenarioId": "52042#652043#652044",
+      "normalCamPos": "90,0,95",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "120,0,85",
+      "performCamRot": "0,-175,0",
+      "impressions": [
+        1952150501,
+        1952150502,
+        1952150503
+      ],
+      "enterSequenceId": 21150502,
+      "enterVoiceId": 14414,
+      "returnGiftAnimTime": 4.0,
+      "appreciateAnimTime": 6.0,
+      "giftItemAppearTime": 0.5,
+      "giftItemDisapperTime": 2.049999952316284,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "3.398,1.565,-0.666",
+      "giftItemRotation": "0,-110,-90",
+      "dialogueContent1Id": [
+        1954150501
+      ],
+      "dialogueContent2Id": [
+        1954150502,
+        1954150503
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 130.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1008": {
+      "id": 1008,
+      "identity": 1952100805,
+      "birthday": 1952100804,
+      "bloodType": 1952100806,
+      "interests": 1952100808,
+      "preference": 1952100807,
+      "hate": 1952100808,
+      "interactId": 311704007,
+      "followAssistantId": 311709004,
+      "interactScenarioId": "52115=652116=652117#652118#652119",
+      "normalGiftScenarioId": 52111,
+      "preferGiftScenarioId": 52110,
+      "returnGiftScenarioId": "52112#652113#652114",
+      "inviteNormalGiftScenarioId": 52111,
+      "invitePreferGiftScenarioId": 52110,
+      "inviteReturnGiftScenarioId": "52112#652113#652114",
+      "normalCamPos": "90,-5,147",
+      "normalCamRot": "-5,-170,0",
+      "performCamPos": "110,-5,143",
+      "performCamRot": "-5,-170,0",
+      "impressions": [
+        1952100801,
+        1952100802,
+        1952100803
+      ],
+      "enterSequenceId": 21100803,
+      "enterVoiceId": 14636,
+      "returnGiftAnimTime": 11.0,
+      "appreciateAnimTime": 10.0,
+      "giftItemAppearTime": 0.75,
+      "giftItemDisapperTime": 4.300000190734863,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "3.187,-1.659,-0.262",
+      "giftItemRotation": "-28.981,-76.748,-108.155",
+      "dialogueContent1Id": [
+        1954100801
+      ],
+      "dialogueContent2Id": [
+        1954100802,
+        1954100803
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 180.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1503": {
+      "id": 1503,
+      "identity": 1952150305,
+      "birthday": 1952150304,
+      "bloodType": 1952150306,
+      "interests": 1952150308,
+      "preference": 1952150307,
+      "hate": 1952150308,
+      "interactId": 311704008,
+      "followAssistantId": 311709012,
+      "interactScenarioId": "52105=652106=652107#652108#652109",
+      "normalGiftScenarioId": 52101,
+      "preferGiftScenarioId": 52100,
+      "returnGiftScenarioId": "882003#882004#882005",
+      "inviteNormalGiftScenarioId": 52101,
+      "invitePreferGiftScenarioId": 52100,
+      "inviteReturnGiftScenarioId": "52102#652103#652104",
+      "normalCamPos": "90,5,150",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "130,5,130",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952150301,
+        1952150302,
+        1952150303
+      ],
+      "enterSequenceId": 21150302,
+      "enterVoiceId": 14742,
+      "returnGiftAnimTime": 5.0,
+      "appreciateAnimTime": 10.0,
+      "giftItemAppearTime": 0.9200000166893005,
+      "giftItemDisapperTime": 3.5,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "4.416,-1.811,0.37",
+      "giftItemRotation": "-80,-20.001,180",
+      "dialogueContent1Id": [
+        1954150301,
+        1954150302
+      ],
+      "dialogueContent2Id": [
+        1954150303
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 190.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1504": {
+      "id": 1504,
+      "identity": 1952150405,
+      "birthday": 1952150404,
+      "bloodType": 1952150406,
+      "interests": 1952150408,
+      "preference": 1952150407,
+      "hate": 1952150408,
+      "interactId": 311704011,
+      "followAssistantId": 311709013,
+      "interactScenarioId": "52095=652096=652097#652098#652099",
+      "normalGiftScenarioId": 52091,
+      "preferGiftScenarioId": 52090,
+      "returnGiftScenarioId": "52092#652093#652094",
+      "inviteNormalGiftScenarioId": 52091,
+      "invitePreferGiftScenarioId": 52090,
+      "inviteReturnGiftScenarioId": "52092#652093#652094",
+      "normalCamPos": "90,5,145",
+      "normalCamRot": "0,-175,0",
+      "performCamPos": "120,5,145",
+      "performCamRot": "0,-175,0",
+      "impressions": [
+        1952150401,
+        1952150402,
+        1952150403
+      ],
+      "enterSequenceId": 21150402,
+      "enterVoiceId": 14622,
+      "returnGiftAnimTime": 8.0,
+      "appreciateAnimTime": 8.0,
+      "giftItemAppearTime": 0.4000000059604645,
+      "giftItemDisapperTime": 2.2699999809265137,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "3.709806,0.860693,0.240965",
+      "giftItemRotation": "-84.646350,-52.445911,-120",
+      "dialogueContent1Id": [
+        1954150401
+      ],
+      "dialogueContent2Id": [
+        1954150402,
+        1954150403
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 180.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1016": {
+      "id": 1016,
+      "identity": 1952101605,
+      "birthday": 1952101604,
+      "bloodType": 1952101606,
+      "interests": 1952101608,
+      "preference": 1952101607,
+      "hate": 1952101608,
+      "interactId": 311704010,
+      "followAssistantId": 311709009,
+      "interactScenarioId": "52065=652066=652067#652068#652069",
+      "normalGiftScenarioId": 52061,
+      "preferGiftScenarioId": 52060,
+      "returnGiftScenarioId": "52062#652063#652064",
+      "inviteNormalGiftScenarioId": 52061,
+      "invitePreferGiftScenarioId": 52060,
+      "inviteReturnGiftScenarioId": "52062#652063#652064",
+      "normalCamPos": "90,0,120",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "100,0,120",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952101601,
+        1952101602,
+        1952101603
+      ],
+      "enterSequenceId": 21101602,
+      "enterVoiceId": 14664,
+      "returnGiftAnimTime": 6.0,
+      "appreciateAnimTime": 5.0,
+      "giftItemAppearTime": 1.4800000190734863,
+      "giftItemDisapperTime": 4.769999980926514,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "1.153,-2.492,-0.619",
+      "giftItemRotation": "-8.955,-72.000,-95.099",
+      "dialogueContent1Id": [
+        1954101601,
+        1954101602
+      ],
+      "dialogueContent2Id": [
+        1954101603,
+        1954101604
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 150.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1006": {
+      "id": 1006,
+      "identity": 1952100605,
+      "birthday": 1952100604,
+      "bloodType": 1952100606,
+      "interests": 1952100608,
+      "preference": 1952100607,
+      "hate": 1952100608,
+      "interactId": 311704005,
+      "followAssistantId": 311709011,
+      "interactScenarioId": "52055=652056=652057#652058#652059",
+      "normalGiftScenarioId": 52051,
+      "preferGiftScenarioId": 52050,
+      "returnGiftScenarioId": "52052#652053#652054",
+      "inviteNormalGiftScenarioId": 52051,
+      "invitePreferGiftScenarioId": 52050,
+      "inviteReturnGiftScenarioId": "52052#652053#652054",
+      "normalCamPos": "90,-5,167",
+      "normalCamRot": "-5,-175,0",
+      "performCamPos": "110,-5,155",
+      "performCamRot": "-5,-175,0",
+      "impressions": [
+        1952100601,
+        1952100602,
+        1952100603
+      ],
+      "enterSequenceId": 21100602,
+      "enterVoiceId": 14224,
+      "returnGiftAnimTime": 13.0,
+      "appreciateAnimTime": 5.0,
+      "giftItemAppearTime": 0.5,
+      "giftItemDisapperTime": 11.0,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "-0.670,0.459,-0.937",
+      "giftItemRotation": "76.108,-57.184,-44.582",
+      "dialogueContent1Id": [
+        1954100601
+      ],
+      "dialogueContent2Id": [
+        1954100602,
+        1954100603
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 190.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1007": {
+      "id": 1007,
+      "identity": 1952100705,
+      "birthday": 1952100704,
+      "bloodType": 1952100706,
+      "interests": 1952100708,
+      "preference": 1952100707,
+      "hate": 1952100708,
+      "interactId": 311704006,
+      "followAssistantId": 311709002,
+      "interactScenarioId": "52015=652016=652017#652018#652019",
+      "normalGiftScenarioId": 52011,
+      "preferGiftScenarioId": 52010,
+      "returnGiftScenarioId": "52012#652013#652014",
+      "inviteNormalGiftScenarioId": 52011,
+      "invitePreferGiftScenarioId": 52010,
+      "inviteReturnGiftScenarioId": "52012#652013#652014",
+      "normalCamPos": "90,3,165",
+      "normalCamRot": "-6,-170,0",
+      "performCamPos": "130,3,160",
+      "performCamRot": "-6,-170,0",
+      "impressions": [
+        1952100701,
+        1952100702,
+        1952100703
+      ],
+      "enterSequenceId": 21100702,
+      "enterVoiceId": 14210,
+      "returnGiftAnimTime": 10.0,
+      "appreciateAnimTime": 9.0,
+      "giftItemAppearTime": 0.36000001430511475,
+      "giftItemDisapperTime": 5.119999885559082,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "6.416,-1.004,1.390",
+      "giftItemRotation": "-86.046,74.826,97.608",
+      "dialogueContent1Id": [
+        1954100701,
+        1954100702
+      ],
+      "dialogueContent2Id": [
+        1954100703,
+        1954100704
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 190.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1009": {
+      "id": 1009,
+      "identity": 1952100905,
+      "birthday": 1952100904,
+      "bloodType": 1952100906,
+      "interests": 1952100908,
+      "preference": 1952100907,
+      "hate": 1952100908,
+      "interactId": 311704009,
+      "followAssistantId": 311709010,
+      "interactScenarioId": "52125=652126=652127#652128#652129",
+      "normalGiftScenarioId": 52121,
+      "preferGiftScenarioId": 52120,
+      "returnGiftScenarioId": "52122#652123#652124",
+      "inviteNormalGiftScenarioId": 52121,
+      "invitePreferGiftScenarioId": 52120,
+      "inviteReturnGiftScenarioId": "52122#652123#652124",
+      "normalCamPos": "90,0,95",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "100,0,95",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952100901,
+        1952100902,
+        1952100903
+      ],
+      "enterSequenceId": 21100902,
+      "enterVoiceId": 250237,
+      "returnGiftAnimTime": 10.0,
+      "appreciateAnimTime": 7.0,
+      "giftItemAppearTime": 1.6299999952316284,
+      "giftItemDisapperTime": 8.109999656677246,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "5.033,-1.700,-0.414",
+      "giftItemRotation": "-19.738,-81.393,-102.306",
+      "dialogueContent1Id": [
+        1954100901,
+        1954100902
+      ],
+      "dialogueContent2Id": [
+        1954100903,
+        1954100904
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 130.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1502": {
+      "id": 1502,
+      "identity": 1952150205,
+      "birthday": 1952150204,
+      "bloodType": 1952150206,
+      "interests": 1952150208,
+      "preference": 1952150207,
+      "hate": 1952150208,
+      "interactId": 311704012,
+      "followAssistantId": 311709007,
+      "interactScenarioId": "52085=652086=652087#652088#652089",
+      "normalGiftScenarioId": 52081,
+      "preferGiftScenarioId": 52080,
+      "returnGiftScenarioId": "52082#652083#652084",
+      "inviteNormalGiftScenarioId": 52081,
+      "invitePreferGiftScenarioId": 52080,
+      "inviteReturnGiftScenarioId": "52082#652083#652084",
+      "normalCamPos": "90,0,150",
+      "normalCamRot": "3,-175,0",
+      "performCamPos": "117,0,150",
+      "performCamRot": "3,-175,0",
+      "impressions": [
+        1952150201,
+        1952150202,
+        1952150203
+      ],
+      "enterSequenceId": 21150202,
+      "enterVoiceId": 250179,
+      "returnGiftAnimTime": 8.0,
+      "appreciateAnimTime": 5.0,
+      "giftItemAppearTime": 5.5,
+      "giftItemDisapperTime": 5.900000095367432,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "19.045,7.789,-0.075",
+      "giftItemRotation": "12.196,-80.107,-57.809",
+      "dialogueContent1Id": [
+        1954150201
+      ],
+      "dialogueContent2Id": [
+        1954150202,
+        1954150203
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 210.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1005": {
+      "id": 1005,
+      "identity": 1952100505,
+      "birthday": 1952100504,
+      "bloodType": 1952100506,
+      "interests": 1952100508,
+      "preference": 1952100507,
+      "hate": 1952100508,
+      "interactId": 311704013,
+      "followAssistantId": 311709008,
+      "interactScenarioId": "52075=652076=652077#652078#652079",
+      "normalGiftScenarioId": 52071,
+      "preferGiftScenarioId": 52070,
+      "returnGiftScenarioId": "52072#652073#652074",
+      "inviteNormalGiftScenarioId": 52071,
+      "invitePreferGiftScenarioId": 52070,
+      "inviteReturnGiftScenarioId": "52072#652073#652074",
+      "normalCamPos": "90,0,135",
+      "normalCamRot": "0,-175,0",
+      "performCamPos": "120,0,130",
+      "performCamRot": "0,-175,0",
+      "impressions": [
+        1952100501,
+        1952100502,
+        1952100503
+      ],
+      "enterSequenceId": 21100502,
+      "enterVoiceId": 14556,
+      "returnGiftAnimTime": 8.0,
+      "appreciateAnimTime": 10.0,
+      "giftItemAppearTime": 0.5,
+      "giftItemDisapperTime": 6.0,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "1.866,-0.199,-1.571",
+      "giftItemRotation": "90,-124.116,-124.116",
+      "dialogueContent1Id": [
+        1954100501
+      ],
+      "dialogueContent2Id": [
+        1954100502
+      ],
+      "dialoguePlayTime": [
+        5.0
+      ],
+      "dialogueShowZOffset": 160.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1010": {
+      "id": 1010,
+      "identity": 1952101005,
+      "birthday": 1952101004,
+      "bloodType": 1952101006,
+      "interests": 1952101008,
+      "preference": 1952101007,
+      "hate": 1952101008,
+      "interactId": 311704014,
+      "followAssistantId": 311709014,
+      "interactScenarioId": "651897=651898=651899#651900#651901",
+      "normalGiftScenarioId": 651893,
+      "preferGiftScenarioId": 651892,
+      "returnGiftScenarioId": "651894#651895#651896",
+      "inviteNormalGiftScenarioId": 651893,
+      "invitePreferGiftScenarioId": 651892,
+      "inviteReturnGiftScenarioId": "651894#651895#651896",
+      "normalCamPos": "90,5,160",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "120,5,155",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952101001,
+        1952101002,
+        1952101003
+      ],
+      "enterSequenceId": 26150302,
+      "enterVoiceId": 14742,
+      "returnGiftAnimTime": 9.0,
+      "appreciateAnimTime": 10.0,
+      "giftItemAppearTime": 4.590000152587891,
+      "giftItemDisapperTime": 6.650000095367432,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "-0.205031,0.936271,0.051650",
+      "giftItemRotation": "0,0,9.999821",
+      "dialogueContent1Id": [
+        1954101001,
+        1954101002
+      ],
+      "dialogueContent2Id": [
+        1954101003
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 200.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1013": {
+      "id": 1013,
+      "identity": 1952101305,
+      "birthday": 1952101304,
+      "bloodType": 1952101306,
+      "interests": 1952101308,
+      "preference": 1952101307,
+      "hate": 1952101308,
+      "interactId": 311704015,
+      "followAssistantId": 311709015,
+      "interactScenarioId": "651907=651908=651909#651910#651911",
+      "normalGiftScenarioId": 882007,
+      "preferGiftScenarioId": 882006,
+      "returnGiftScenarioId": "882008#882009#882010",
+      "inviteNormalGiftScenarioId": 651903,
+      "invitePreferGiftScenarioId": 651902,
+      "inviteReturnGiftScenarioId": "651904#651905#651906",
+      "normalCamPos": "90,0,145",
+      "normalCamRot": "0,-170,0",
+      "performCamPos": "100,0,145",
+      "performCamRot": "0,-170,0",
+      "impressions": [
+        1952101301,
+        1952101302,
+        1952101303
+      ],
+      "enterSequenceId": 21101302,
+      "enterVoiceId": 14439,
+      "returnGiftAnimTime": 9.0,
+      "appreciateAnimTime": 8.0,
+      "giftItemAppearTime": 3.9700000286102295,
+      "giftItemDisapperTime": 6.980000019073486,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "0,0,0",
+      "giftItemRotation": "0,0,0",
+      "dialogueContent1Id": [
+        1954101301
+      ],
+      "dialogueContent2Id": [
+        1954101302,
+        1954101303
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 175.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1011": {
+      "id": 1011,
+      "identity": 1952101105,
+      "birthday": 1952101104,
+      "bloodType": 1952101106,
+      "interests": 1952101108,
+      "preference": 1952101107,
+      "hate": 1952101108,
+      "interactId": 311704016,
+      "followAssistantId": 311709016,
+      "interactScenarioId": "651927=651928=651929#651930#651931",
+      "normalGiftScenarioId": 651923,
+      "preferGiftScenarioId": 651922,
+      "returnGiftScenarioId": "651924#651925#651926",
+      "inviteNormalGiftScenarioId": 651923,
+      "invitePreferGiftScenarioId": 651922,
+      "inviteReturnGiftScenarioId": "651924#651925#651926",
+      "normalCamPos": "90,0,120",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "100,0,120",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952101101,
+        1952101102,
+        1952101103
+      ],
+      "enterSequenceId": 21101102,
+      "enterVoiceId": 14439,
+      "returnGiftAnimTime": 11.0,
+      "appreciateAnimTime": 12.0,
+      "giftItemAppearTime": 0.6399999856948853,
+      "giftItemDisapperTime": 8.0600004196167,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "0.213539,3.759954,0.084868",
+      "giftItemRotation": "0.000166,0.000579,-89.999047",
+      "dialogueContent1Id": [
+        1954101101
+      ],
+      "dialogueContent2Id": [
+        1954101102
+      ],
+      "dialoguePlayTime": [
+        5.0
+      ],
+      "dialogueShowZOffset": 150.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1507": {
+      "id": 1507,
+      "identity": 1952150705,
+      "birthday": 1952150704,
+      "bloodType": 1952150706,
+      "interests": 1952150708,
+      "preference": 1952150707,
+      "hate": 1952150708,
+      "interactId": 311704017,
+      "followAssistantId": 311709017,
+      "interactScenarioId": "651937=651938=651939#651940#651941",
+      "normalGiftScenarioId": 651933,
+      "preferGiftScenarioId": 651932,
+      "returnGiftScenarioId": "651934#651935#651936",
+      "inviteNormalGiftScenarioId": 651933,
+      "invitePreferGiftScenarioId": 651932,
+      "inviteReturnGiftScenarioId": "651934#651935#651936",
+      "normalCamPos": "90,0,110",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "100,0,110",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952150701,
+        1952150702,
+        1952150703
+      ],
+      "enterSequenceId": 21150702,
+      "enterVoiceId": 14439,
+      "returnGiftAnimTime": 12.0,
+      "appreciateAnimTime": 7.0,
+      "giftItemAppearTime": 0.0,
+      "giftItemDisapperTime": 8.899999618530273,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "0,0,0",
+      "giftItemRotation": "0,0,0",
+      "dialogueContent1Id": [
+        1954150701
+      ],
+      "dialogueContent2Id": [
+        1954150702
+      ],
+      "dialoguePlayTime": [
+        5.0
+      ],
+      "dialogueShowZOffset": 150.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1509": {
+      "id": 1509,
+      "identity": 1952150905,
+      "birthday": 1952150904,
+      "bloodType": 1952150906,
+      "interests": 1952150908,
+      "preference": 1952150907,
+      "hate": 1952150908,
+      "interactId": 311704018,
+      "followAssistantId": 311709018,
+      "interactScenarioId": "655212=655213=655214#655215#655216",
+      "normalGiftScenarioId": 655208,
+      "preferGiftScenarioId": 655207,
+      "returnGiftScenarioId": "655209#655210#655211",
+      "inviteNormalGiftScenarioId": 655208,
+      "invitePreferGiftScenarioId": 655207,
+      "inviteReturnGiftScenarioId": "655209#655210#655211",
+      "normalCamPos": "90,0,120",
+      "normalCamRot": "0,-165,0",
+      "performCamPos": "100,0,120",
+      "performCamRot": "0,-165,0",
+      "impressions": [
+        1952150901,
+        1952150902,
+        1952150903
+      ],
+      "enterSequenceId": 21150902,
+      "enterVoiceId": 14439,
+      "returnGiftAnimTime": 16.0,
+      "appreciateAnimTime": 14.0,
+      "giftItemAppearTime": 1.3799999952316284,
+      "giftItemDisapperTime": 14.550000190734863,
+      "giftItemAttachSocket": "Wp_Hand_L",
+      "giftItemPosition": "-0.245267,2.084752,0.707156",
+      "giftItemRotation": "0,-0.000086,-105.999043",
+      "dialogueContent1Id": [
+        1954150901
+      ],
+      "dialogueContent2Id": [
+        1954150902,
+        1954150903
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 150.0,
+      "displayOnlyAppointment": 100000
+    },
+    "1014": {
+      "id": 1014,
+      "identity": 1952101405,
+      "birthday": 1952101404,
+      "bloodType": 1952101406,
+      "interests": 1952101408,
+      "preference": 1952101407,
+      "hate": 1952101408,
+      "interactId": 311704019,
+      "followAssistantId": 311709019,
+      "interactScenarioId": "651947=651948=651949#651950#651951",
+      "normalGiftScenarioId": 651943,
+      "preferGiftScenarioId": 651942,
+      "returnGiftScenarioId": "651944#651945#651946",
+      "inviteNormalGiftScenarioId": 651943,
+      "invitePreferGiftScenarioId": 651942,
+      "inviteReturnGiftScenarioId": "651944#651945#651946",
+      "normalCamPos": "90,0,150",
+      "normalCamRot": "-5,-170,0",
+      "performCamPos": "115,0,150",
+      "performCamRot": "-5,-170,0",
+      "impressions": [
+        1952101401,
+        1952101402,
+        1952101403
+      ],
+      "enterSequenceId": 21101402,
+      "enterVoiceId": 14439,
+      "returnGiftAnimTime": 12.0,
+      "appreciateAnimTime": 10.0,
+      "giftItemAppearTime": 0.0,
+      "giftItemDisapperTime": 1.899999976158142,
+      "giftItemAttachSocket": "Wp_Hand_R",
+      "giftItemPosition": "4.210991,-4.181252,0.000012",
+      "giftItemRotation": "-0.000097,75,-89.999316",
+      "dialogueContent1Id": [
+        1954101401,
+        1954101402
+      ],
+      "dialogueContent2Id": [
+        1954101403,
+        1954101404
+      ],
+      "dialoguePlayTime": [
+        5.0,
+        5.0
+      ],
+      "dialogueShowZOffset": 175.0,
+      "displayOnlyAppointment": 100000
+    }
+  }
+}
