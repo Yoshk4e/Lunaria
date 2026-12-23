@@ -1,0 +1,1354 @@
+{
+  "P_ObserveCollectionTable": {
+    "1001004": {
+      "id": 1001004,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1001005": {
+      "id": 1001005,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1001006": {
+      "id": 1001006,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1001007": {
+      "id": 1001007,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1001009": {
+      "id": 1001009,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002005
+    },
+    "1001012": {
+      "id": 1001012,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001013": {
+      "id": 1001013,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001014": {
+      "id": 1001014,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001015": {
+      "id": 1001015,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001016": {
+      "id": 1001016,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001017": {
+      "id": 1001017,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001018": {
+      "id": 1001018,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001019": {
+      "id": 1001019,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001020": {
+      "id": 1001020,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001021": {
+      "id": 1001021,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001022": {
+      "id": 1001022,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001023": {
+      "id": 1001023,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002004
+    },
+    "1001030": {
+      "id": 1001030,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001031": {
+      "id": 1001031,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001032": {
+      "id": 1001032,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001033": {
+      "id": 1001033,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001034": {
+      "id": 1001034,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001035": {
+      "id": 1001035,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001036": {
+      "id": 1001036,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001037": {
+      "id": 1001037,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1001038": {
+      "id": 1001038,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1001039": {
+      "id": 1001039,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1001040": {
+      "id": 1001040,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1001041": {
+      "id": 1001041,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1001042": {
+      "id": 1001042,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1001043": {
+      "id": 1001043,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010004": {
+      "id": 1010004,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010005": {
+      "id": 1010005,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010006": {
+      "id": 1010006,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010007": {
+      "id": 1010007,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010009": {
+      "id": 1010009,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010010": {
+      "id": 1010010,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010011": {
+      "id": 1010011,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010015": {
+      "id": 1010015,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010016": {
+      "id": 1010016,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010017": {
+      "id": 1010017,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010019": {
+      "id": 1010019,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010020": {
+      "id": 1010020,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010021": {
+      "id": 1010021,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010022": {
+      "id": 1010022,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010023": {
+      "id": 1010023,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010025": {
+      "id": 1010025,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010026": {
+      "id": 1010026,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010027": {
+      "id": 1010027,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010028": {
+      "id": 1010028,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010029": {
+      "id": 1010029,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010030": {
+      "id": 1010030,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010031": {
+      "id": 1010031,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001001
+    },
+    "1010036": {
+      "id": 1010036,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010037": {
+      "id": 1010037,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010039": {
+      "id": 1010039,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010040": {
+      "id": 1010040,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010041": {
+      "id": 1010041,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010042": {
+      "id": 1010042,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010043": {
+      "id": 1010043,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010044": {
+      "id": 1010044,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010045": {
+      "id": 1010045,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010046": {
+      "id": 1010046,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010047": {
+      "id": 1010047,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010048": {
+      "id": 1010048,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010049": {
+      "id": 1010049,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010051": {
+      "id": 1010051,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010052": {
+      "id": 1010052,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010053": {
+      "id": 1010053,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010054": {
+      "id": 1010054,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010055": {
+      "id": 1010055,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010056": {
+      "id": 1010056,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010059": {
+      "id": 1010059,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010064": {
+      "id": 1010064,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010065": {
+      "id": 1010065,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010068": {
+      "id": 1010068,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010069": {
+      "id": 1010069,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010070": {
+      "id": 1010070,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010071": {
+      "id": 1010071,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010074": {
+      "id": 1010074,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010075": {
+      "id": 1010075,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010237": {
+      "id": 1010237,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010076": {
+      "id": 1010076,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010238": {
+      "id": 1010238,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010077": {
+      "id": 1010077,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010239": {
+      "id": 1010239,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010078": {
+      "id": 1010078,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010240": {
+      "id": 1010240,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010079": {
+      "id": 1010079,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010241": {
+      "id": 1010241,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010080": {
+      "id": 1010080,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010082": {
+      "id": 1010082,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010083": {
+      "id": 1010083,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010084": {
+      "id": 1010084,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010085": {
+      "id": 1010085,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010086": {
+      "id": 1010086,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010087": {
+      "id": 1010087,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010088": {
+      "id": 1010088,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010089": {
+      "id": 1010089,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010090": {
+      "id": 1010090,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010093": {
+      "id": 1010093,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010242": {
+      "id": 1010242,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010243": {
+      "id": 1010243,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010244": {
+      "id": 1010244,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010245": {
+      "id": 1010245,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010246": {
+      "id": 1010246,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010247": {
+      "id": 1010247,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010248": {
+      "id": 1010248,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010249": {
+      "id": 1010249,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010250": {
+      "id": 1010250,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010251": {
+      "id": 1010251,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004002
+    },
+    "1010252": {
+      "id": 1010252,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010253": {
+      "id": 1010253,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1010254": {
+      "id": 1010254,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1010255": {
+      "id": 1010255,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010256": {
+      "id": 1010256,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010257": {
+      "id": 1010257,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004001
+    },
+    "1010258": {
+      "id": 1010258,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002005
+    },
+    "1010259": {
+      "id": 1010259,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000&41031005=1"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002005
+    },
+    "1010260": {
+      "id": 1010260,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002005
+    },
+    "1010261": {
+      "id": 1010261,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002002
+    },
+    "1010262": {
+      "id": 1010262,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004001
+    },
+    "1010263": {
+      "id": 1010263,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001004,
+      "subregionId": 100001004001
+    },
+    "1010264": {
+      "id": 1010264,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010265": {
+      "id": 1010265,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010268": {
+      "id": 1010268,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010269": {
+      "id": 1010269,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1010271": {
+      "id": 1010271,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010272": {
+      "id": 1010272,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010273": {
+      "id": 1010273,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010274": {
+      "id": 1010274,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001002
+    },
+    "1010285": {
+      "id": 1010285,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010286": {
+      "id": 1010286,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010287": {
+      "id": 1010287,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010288": {
+      "id": 1010288,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010289": {
+      "id": 1010289,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010290": {
+      "id": 1010290,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010291": {
+      "id": 1010291,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010292": {
+      "id": 1010292,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010293": {
+      "id": 1010293,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001004
+    },
+    "1010294": {
+      "id": 1010294,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001001,
+      "subregionId": 100001001003
+    },
+    "1010295": {
+      "id": 1010295,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002003
+    },
+    "1010296": {
+      "id": 1010296,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002003
+    },
+    "1010297": {
+      "id": 1010297,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002003
+    },
+    "1010298": {
+      "id": 1010298,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002003
+    },
+    "1010299": {
+      "id": 1010299,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002003
+    },
+    "1010300": {
+      "id": 1010300,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002006
+    },
+    "1001028": {
+      "id": 1001028,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1001029": {
+      "id": 1001029,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    },
+    "1010081": {
+      "id": 1010081,
+      "observeCollectionType": 1,
+      "rewardItem": [
+        "21100008=1000"
+      ],
+      "regionId": 100001002,
+      "subregionId": 100001002001
+    }
+  }
+}

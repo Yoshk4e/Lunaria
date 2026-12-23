@@ -1,0 +1,124 @@
+{
+  "P_UrbanMemoryLevelGroupTable": {
+    "1001001": {
+      "id": 1001001,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 1,
+      "levelExp": 1,
+      "levelRewardItem": [
+        "770002=50",
+        "11201002=3",
+        "1=7500"
+      ],
+      "newInfoBreak": false
+    },
+    "1001002": {
+      "id": 1001002,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 2,
+      "levelExp": 5,
+      "levelRewardItem": [
+        "770002=50",
+        "12230001=3",
+        "1=7500"
+      ],
+      "newInfoBreak": false
+    },
+    "1001003": {
+      "id": 1001003,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 3,
+      "levelExp": 7,
+      "levelRewardItem": [
+        "770002=50",
+        "14300002=6",
+        "1=7500"
+      ],
+      "newInfoBreak": false
+    },
+    "1001004": {
+      "id": 1001004,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 4,
+      "levelExp": 9,
+      "levelRewardItem": [
+        "770002=50",
+        "14120015=1",
+        "1=10000"
+      ],
+      "newInfoBreak": false
+    },
+    "1001005": {
+      "id": 1001005,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 5,
+      "levelExp": 12,
+      "levelRewardItem": [
+        "770002=50",
+        "11201003=2",
+        "1=10000"
+      ],
+      "newInfoBreak": false
+    },
+    "1001006": {
+      "id": 1001006,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 6,
+      "levelExp": 16,
+      "levelRewardItem": [
+        "770002=50",
+        "12240001=2",
+        "1=10000"
+      ],
+      "newInfoBreak": false
+    },
+    "1001007": {
+      "id": 1001007,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 7,
+      "levelExp": 19,
+      "levelRewardItem": [
+        "770002=50",
+        "14300002=8",
+        "1=10000"
+      ],
+      "newInfoBreak": false
+    },
+    "1001008": {
+      "id": 1001008,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 8,
+      "levelExp": 23,
+      "levelRewardItem": [
+        "770002=50",
+        "11201003=3",
+        "1=15000"
+      ],
+      "newInfoBreak": false
+    },
+    "1001009": {
+      "id": 1001009,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 9,
+      "levelExp": 26,
+      "levelRewardItem": [
+        "770002=50",
+        "12240001=3",
+        "1=15000"
+      ],
+      "newInfoBreak": false
+    },
+    "1001010": {
+      "id": 1001010,
+      "urbanMemoryId": 1001,
+      "urbanMemoryLevel": 10,
+      "levelExp": 29,
+      "levelRewardItem": [
+        "770002=50",
+        "14300002=12",
+        "1=15000"
+      ],
+      "newInfoBreak": false
+    }
+  }
+}

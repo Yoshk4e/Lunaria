@@ -1,0 +1,12 @@
+{
+  "P_UrbanMemoryTable": {
+    "1001": {
+      "id": 1001,
+      "itemExp": 1,
+      "billboardId": 1,
+      "submitItemGroup": [
+        21800001
+      ]
+    }
+  }
+}

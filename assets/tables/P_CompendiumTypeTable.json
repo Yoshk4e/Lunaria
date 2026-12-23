@@ -1,0 +1,25 @@
+{
+  "P_CompendiumTypeTable": {
+    "101": {
+      "id": 101,
+      "compendiumType": 1,
+      "name": 1012000001,
+      "icon": "/Game/UI/Common/Atlas/Icon/CompendiumUI/T_CompendiumUI_Equipment.T_CompendiumUI_Equipment",
+      "order": 1
+    },
+    "102": {
+      "id": 102,
+      "compendiumType": 2,
+      "name": 1012000002,
+      "icon": "/Game/UI/Common/Atlas/Icon/CompendiumUI/T_CompendiumUI_Book.T_CompendiumUI_Book",
+      "order": 2
+    },
+    "103": {
+      "id": 103,
+      "compendiumType": 9,
+      "name": 1012000003,
+      "icon": "/Game/UI/Common/Atlas/Icon/CompendiumUI/T_CompendiumUI_Information.T_CompendiumUI_Information",
+      "order": 3
+    }
+  }
+}
