@@ -1,0 +1,19 @@
+{
+  "attributeGrowthId": 101,
+  "maxHp": 2000,
+  "attack": 60,
+  "defense": 50,
+  "tenacity": 100,
+  "maxStun": 100,
+  "staggerMax": 100,
+  "staggerRecoveryDelay": 2000,
+  "staggerRecoveryRate": 100,
+  "staggerProtectionTime": 1000,
+  "staggerTriggerCount": 1,
+  "counterattackMax": 100,
+  "counterattackRecoveryDelay": 2000,
+  "counterattackRecoveryRate": 100,
+  "counterattackProtectionTime": 1000,
+  "counterattackMultiplier": 1,
+  "abnormalElementThreshold": 100
+}

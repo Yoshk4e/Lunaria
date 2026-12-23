@@ -1,0 +1,3107 @@
+{
+  "version": "1.0.1.0",
+  "profiles": {
+    "1": {
+      "name": "Werewolf_Claw",
+      "tier": "Elite",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        1,
+        31001,
+        76001
+      ]
+    },
+    "2": {
+      "name": "Missing template 3200102",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        3200102
+      ]
+    },
+    "4": {
+      "name": "Werewolf_Claw",
+      "tier": "Elite",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36004
+      ]
+    },
+    "5": {
+      "name": "RexBoss_Stick",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        71001
+      ]
+    },
+    "6": {
+      "name": "HoodieMan_Pipe",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        32001,
+        32002
+      ]
+    },
+    "7": {
+      "name": "Thug_Machete",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        30001,
+        3000101
+      ]
+    },
+    "10": {
+      "name": "RabiesWoman_Tail",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36007,
+        36008
+      ]
+    },
+    "15": {
+      "name": "MementoMori_BattleEmptyHand",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        70101
+      ]
+    },
+    "16": {
+      "name": "Candleman_Claw",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        42001,
+        42011
+      ]
+    },
+    "17": {
+      "name": "WaxMaskMale_HandKnife",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        42011
+      ]
+    },
+    "101": {
+      "name": "MedalKnight_Lance",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        33004,
+        35002,
+        77001
+      ]
+    },
+    "102": {
+      "name": "DebtCollector_Hand",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        30010,
+        31006,
+        31010,
+        32004,
+        34001,
+        35003,
+        35004,
+        36001,
+        37001
+      ]
+    },
+    "103": {
+      "name": "EnforcerCaptain_ElectricHammer",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        31005
+      ]
+    },
+    "104": {
+      "name": "Butler_Rapier",
+      "tier": "Captain",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        35001
+      ]
+    },
+    "1101": {
+      "name": "Enforcer-ElectricBaton",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        31001
+      ]
+    },
+    "1102": {
+      "name": "Butler_Rapier",
+      "tier": "Captain",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        35001
+      ]
+    },
+    "1103": {
+      "name": "ChavChubby_Hand",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        32004,
+        34001,
+        36001
+      ]
+    },
+    "1105": {
+      "name": "ChavChubby_Hand",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        30001,
+        31001,
+        32004,
+        34003
+      ]
+    },
+    "1106": {
+      "name": "GuardKnightMan_Twinblade",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        30001,
+        34004,
+        42001
+      ]
+    },
+    "9001": {
+      "name": "AshleyCarriage",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        9001
+      ]
+    },
+    "9002": {
+      "name": "AshleyPumpkin",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        9002
+      ]
+    },
+    "9003": {
+      "name": "AshleyOn",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        9003
+      ]
+    },
+    "9004": {
+      "name": "AshleyOff",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        9004
+      ]
+    },
+    "9005": {
+      "name": "AshleyBoss",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        9005
+      ]
+    },
+    "30001": {
+      "name": "Thug_Machete",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        4,
+        101,
+        30001,
+        3000101,
+        3000999
+      ]
+    },
+    "30002": {
+      "name": "Thug_Weapon2",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        30002
+      ]
+    },
+    "30003": {
+      "name": "Ork_Pistol",
+      "tier": "Captain",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        30003
+      ]
+    },
+    "30004": {
+      "name": "DogA_Body",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        30004
+      ]
+    },
+    "30005": {
+      "name": "Template 30005",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        30005
+      ]
+    },
+    "30006": {
+      "name": "Template 30006",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        30006
+      ]
+    },
+    "30010": {
+      "name": "DebtCollector_Hand",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        30010
+      ]
+    },
+    "30020": {
+      "name": "TheftAuto_Moto",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        30020
+      ]
+    },
+    "30101": {
+      "name": "Template 30101",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        30101
+      ]
+    },
+    "31001": {
+      "name": "Enforcer-ElectricBaton",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        31001
+      ]
+    },
+    "31002": {
+      "name": "Enforcer-SMG",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        31002,
+        31007
+      ]
+    },
+    "31003": {
+      "name": "Enforcer_Rifle",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        31003,
+        31009
+      ]
+    },
+    "31004": {
+      "name": "EnforcerFemale_Revolver",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        31004
+      ]
+    },
+    "31005": {
+      "name": "EnforcerCaptain_ElectricHammer",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        31005,
+        31008
+      ]
+    },
+    "31006": {
+      "name": "ScorpionTail_Sword",
+      "tier": "Elite",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        31006
+      ]
+    },
+    "31010": {
+      "name": "Chastener_Cannon",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        31010
+      ]
+    },
+    "32001": {
+      "name": "HoodieMan_Pipe",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        32001,
+        32002
+      ]
+    },
+    "32002": {
+      "name": "HoodieWoman_Slingshot",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        32002
+      ]
+    },
+    "32003": {
+      "name": "HoodieLeader_SBP",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        32003,
+        3200301
+      ]
+    },
+    "32004": {
+      "name": "ChavChubby_Hand",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        32004,
+        32004999
+      ]
+    },
+    "32005": {
+      "name": "RogueMember_MagicWand",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        32005
+      ]
+    },
+    "32006": {
+      "name": "Template 32006",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        32006
+      ]
+    },
+    "33001": {
+      "name": "Template 33001",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        33001
+      ]
+    },
+    "33002": {
+      "name": "Drone_Gun",
+      "tier": "Normal",
+      "role": "construct",
+      "identityKnown": true,
+      "templateIds": [
+        33002
+      ]
+    },
+    "33003": {
+      "name": "ManholeCover_GunBarrel",
+      "tier": "Normal",
+      "role": "construct",
+      "identityKnown": true,
+      "templateIds": [
+        33003
+      ]
+    },
+    "33004": {
+      "name": "CargoProtector_Saw",
+      "tier": "Elite",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        33004,
+        41010,
+        76003
+      ]
+    },
+    "33005": {
+      "name": "Template 33005",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        33005
+      ]
+    },
+    "34001": {
+      "name": "GuardKnight_Sword",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        34001
+      ]
+    },
+    "34002": {
+      "name": "TraineeKnight_Sword",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        34002
+      ]
+    },
+    "34003": {
+      "name": "TraineeKnight_HalBerd_HalBerd",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        34003
+      ]
+    },
+    "34004": {
+      "name": "GuardKnightMan_Twinblade",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        34004
+      ]
+    },
+    "34010": {
+      "name": "Template 34010",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        34010
+      ]
+    },
+    "34011": {
+      "name": "Template 34011",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        34011
+      ]
+    },
+    "35001": {
+      "name": "Butler_Rapier",
+      "tier": "Captain",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        35001
+      ]
+    },
+    "35002": {
+      "name": "MaidShield_Shield",
+      "tier": "Elite",
+      "role": "shield",
+      "identityKnown": true,
+      "templateIds": [
+        35002,
+        35005,
+        35006
+      ]
+    },
+    "35003": {
+      "name": "MaidBayonet_Rifle",
+      "tier": "Elite",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        35003
+      ]
+    },
+    "35004": {
+      "name": "MaidBayonet_Rocket",
+      "tier": "Elite",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        35004,
+        35004015
+      ]
+    },
+    "35007": {
+      "name": "MaidChamber_Rifle",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        35007
+      ]
+    },
+    "36001": {
+      "name": "Werewolf_Claw",
+      "tier": "Elite",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36001
+      ]
+    },
+    "36002": {
+      "name": "Werewolf_Claw",
+      "tier": "Elite",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36002
+      ]
+    },
+    "36003": {
+      "name": "Werewolf_Claw",
+      "tier": "Elite",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36003
+      ]
+    },
+    "36004": {
+      "name": "Werewolf_Claw",
+      "tier": "Elite",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36004
+      ]
+    },
+    "36005": {
+      "name": "RabiesWoman_Tail",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36005
+      ]
+    },
+    "36006": {
+      "name": "RabiesMan_Claw",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36006
+      ]
+    },
+    "36007": {
+      "name": "RabiesWoman_Tail",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36007
+      ]
+    },
+    "36008": {
+      "name": "RabiesMan_Claw",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36008
+      ]
+    },
+    "37001": {
+      "name": "Harpy_Wings",
+      "tier": "Elite",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        37001,
+        37002,
+        37003
+      ]
+    },
+    "38001": {
+      "name": "MilitaryPolice_StickShield_StickShield",
+      "tier": "Elite",
+      "role": "shield",
+      "identityKnown": true,
+      "templateIds": [
+        38001
+      ]
+    },
+    "38002": {
+      "name": "MilitaryPolice_Shotgun_Shotgun",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        38002
+      ]
+    },
+    "39001": {
+      "name": "PickPocket_Keris_Keris",
+      "tier": "Normal",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        39001,
+        45001
+      ]
+    },
+    "39002": {
+      "name": "Template 39002",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        39002,
+        44001
+      ]
+    },
+    "39010": {
+      "name": "Template 39010",
+      "tier": "Elite",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        39010
+      ]
+    },
+    "42001": {
+      "name": "Candleman_Claw",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        37004,
+        42001
+      ]
+    },
+    "42002": {
+      "name": "Candleman_Fullform_Claw",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        42002
+      ]
+    },
+    "42010": {
+      "name": "CandleStub_EmptyHand",
+      "tier": "Normal",
+      "role": "summon",
+      "identityKnown": true,
+      "templateIds": [
+        42010
+      ]
+    },
+    "42011": {
+      "name": "WaxMaskMale_HandKnife",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        42011
+      ]
+    },
+    "42012": {
+      "name": "WaxMaskFemale_HandGun",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        42012
+      ]
+    },
+    "43001": {
+      "name": "SilverFish_Electrical",
+      "tier": "Normal",
+      "role": "summon",
+      "identityKnown": true,
+      "templateIds": [
+        43001,
+        43002,
+        43003,
+        43004,
+        43005,
+        43006,
+        43007
+      ]
+    },
+    "70101": {
+      "name": "MementoMori_BattleEmptyHand",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        70101
+      ]
+    },
+    "71001": {
+      "name": "RexBoss_Stick",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        71001
+      ]
+    },
+    "72001": {
+      "name": "RedBack_Zweihander",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        72001
+      ]
+    },
+    "72002": {
+      "name": "Manager_Umbrella",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        72002
+      ]
+    },
+    "72003": {
+      "name": "Supervisor01_Suitcase",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        72003
+      ]
+    },
+    "72004": {
+      "name": "Manager_Umbrella",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        72004
+      ]
+    },
+    "72005": {
+      "name": "Supervisor02_Whip_Whip",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        72005
+      ]
+    },
+    "73001": {
+      "name": "Bobo_Compass",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        73001
+      ]
+    },
+    "73002": {
+      "name": "Caesar_Book",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        73002
+      ]
+    },
+    "73003": {
+      "name": "Alex_Billboard",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        73003
+      ]
+    },
+    "74001": {
+      "name": "ClamTreasury_Hand",
+      "tier": "Boss",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        74001
+      ]
+    },
+    "75001": {
+      "name": "Predator_Claw",
+      "tier": "Boss",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        75001
+      ]
+    },
+    "76001": {
+      "name": "LordSoulless_Axe",
+      "tier": "Boss",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        76001,
+        77003,
+        81101
+      ]
+    },
+    "76002": {
+      "name": "LordSoullessState2_Axe",
+      "tier": "Boss",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        76002
+      ]
+    },
+    "77001": {
+      "name": "MedalKnight_Lance",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        77001,
+        77002
+      ]
+    },
+    "78001": {
+      "name": "Quarterback_Hand",
+      "tier": "Boss",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        78001
+      ]
+    },
+    "78002": {
+      "name": "MaidTachi_Blade",
+      "tier": "Boss",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        78002
+      ]
+    },
+    "79001": {
+      "name": "BleedingVulture_Greatsword",
+      "tier": "Boss",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        79001
+      ]
+    },
+    "80101": {
+      "name": "Autotomy_Blade",
+      "tier": "Boss",
+      "role": "agile",
+      "identityKnown": true,
+      "templateIds": [
+        80101
+      ]
+    },
+    "80201": {
+      "name": "BrassKnuckles_Brass",
+      "tier": "Boss",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        80201
+      ]
+    },
+    "81001": {
+      "name": "Template 81001",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        81001
+      ]
+    },
+    "81002": {
+      "name": "BishopStatue2_Stage2",
+      "tier": "Boss",
+      "role": "heavy",
+      "identityKnown": true,
+      "templateIds": [
+        81002
+      ]
+    },
+    "83001": {
+      "name": "Template 83001",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        83001
+      ]
+    },
+    "83002": {
+      "name": "Template 83002",
+      "tier": "Normal",
+      "role": "melee",
+      "identityKnown": false,
+      "templateIds": [
+        83002
+      ]
+    },
+    "83003": {
+      "name": "Paraffin_WaxBlade",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        83003
+      ]
+    },
+    "100011": {
+      "name": "Candleman_Claw",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        42001
+      ]
+    },
+    "360070": {
+      "name": "RabiesWoman_Tail",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36007
+      ]
+    },
+    "360080": {
+      "name": "RabiesMan_Claw",
+      "tier": "Normal",
+      "role": "beast",
+      "identityKnown": true,
+      "templateIds": [
+        36008
+      ]
+    },
+    "900101": {
+      "name": "AshleyCarriage",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        900101
+      ]
+    },
+    "900201": {
+      "name": "AshleyPumpkin",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        900201
+      ]
+    },
+    "900301": {
+      "name": "AshleyOn",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        900301
+      ]
+    },
+    "900401": {
+      "name": "AshleyOffWeekly",
+      "tier": "Boss",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        900401
+      ]
+    },
+    "3100201": {
+      "name": "Enforcer-SMG_1",
+      "tier": "Normal",
+      "role": "ranged",
+      "identityKnown": true,
+      "templateIds": [
+        31007,
+        31009
+      ]
+    },
+    "9999004": {
+      "name": "Candleman_Claw",
+      "tier": "Captain",
+      "role": "melee",
+      "identityKnown": true,
+      "templateIds": [
+        42999
+      ]
+    }
+  },
+  "templates": {
+    "1": {
+      "attributeId": 1,
+      "name": "Werewolf_Claw"
+    },
+    "4": {
+      "attributeId": 30001,
+      "name": "Thug_Machete_1"
+    },
+    "101": {
+      "attributeId": 30001,
+      "name": "测试素体-男青年"
+    },
+    "9001": {
+      "attributeId": 9001,
+      "name": "AshleyCarriage"
+    },
+    "9002": {
+      "attributeId": 9002,
+      "name": "AshleyPumpkin"
+    },
+    "9003": {
+      "attributeId": 9003,
+      "name": "AshleyOn"
+    },
+    "9004": {
+      "attributeId": 9004,
+      "name": "AshleyOff"
+    },
+    "9005": {
+      "attributeId": 9005,
+      "name": "AshleyBoss"
+    },
+    "30001": {
+      "attributeId": 30001,
+      "name": "Thug_Machete"
+    },
+    "30002": {
+      "attributeId": 30002,
+      "name": "Thug_Weapon2"
+    },
+    "30003": {
+      "attributeId": 30003,
+      "name": "Ork_Pistol"
+    },
+    "30004": {
+      "attributeId": 30004,
+      "name": "DogA_Body"
+    },
+    "30005": {
+      "attributeId": 30005,
+      "name": "Template 30005"
+    },
+    "30006": {
+      "attributeId": 30006,
+      "name": "Template 30006"
+    },
+    "30010": {
+      "attributeId": 30010,
+      "name": "DebtCollector_Hand"
+    },
+    "30020": {
+      "attributeId": 30020,
+      "name": "TheftAuto_Moto"
+    },
+    "30101": {
+      "attributeId": 30101,
+      "name": "Template 30101"
+    },
+    "31001": {
+      "attributeId": 31001,
+      "name": "Enforcer-ElectricBaton"
+    },
+    "31002": {
+      "attributeId": 31002,
+      "name": "Enforcer-SMG"
+    },
+    "31003": {
+      "attributeId": 31003,
+      "name": "Enforcer_Rifle"
+    },
+    "31004": {
+      "attributeId": 31004,
+      "name": "EnforcerFemale_Revolver"
+    },
+    "31005": {
+      "attributeId": 31005,
+      "name": "EnforcerCaptain_ElectricHammer"
+    },
+    "31006": {
+      "attributeId": 31006,
+      "name": "ScorpionTail_Sword"
+    },
+    "31007": {
+      "attributeId": 31002,
+      "name": "Enforcer-SMG_1"
+    },
+    "31008": {
+      "attributeId": 31005,
+      "name": "EnforcerCaptain_ElectricHammer_1"
+    },
+    "31009": {
+      "attributeId": 31003,
+      "name": "Enforcer_Rifle_1"
+    },
+    "31010": {
+      "attributeId": 31010,
+      "name": "Chastener_Cannon"
+    },
+    "32001": {
+      "attributeId": 32001,
+      "name": "HoodieMan_Pipe"
+    },
+    "32002": {
+      "attributeId": 32002,
+      "name": "HoodieWoman_Slingshot"
+    },
+    "32003": {
+      "attributeId": 32003,
+      "name": "HoodieLeader_SBP"
+    },
+    "32004": {
+      "attributeId": 32004,
+      "name": "ChavChubby_Hand"
+    },
+    "32005": {
+      "attributeId": 32005,
+      "name": "RogueMember_MagicWand"
+    },
+    "32006": {
+      "attributeId": 32006,
+      "name": "Template 32006"
+    },
+    "33001": {
+      "attributeId": 33001,
+      "name": "Template 33001"
+    },
+    "33002": {
+      "attributeId": 33002,
+      "name": "Drone_Gun"
+    },
+    "33003": {
+      "attributeId": 33003,
+      "name": "ManholeCover_GunBarrel"
+    },
+    "33004": {
+      "attributeId": 33004,
+      "name": "CargoProtector_Saw"
+    },
+    "33005": {
+      "attributeId": 33005,
+      "name": "Template 33005"
+    },
+    "34001": {
+      "attributeId": 34001,
+      "name": "GuardKnight_Sword"
+    },
+    "34002": {
+      "attributeId": 34002,
+      "name": "TraineeKnight_Sword"
+    },
+    "34003": {
+      "attributeId": 34003,
+      "name": "TraineeKnight_HalBerd_HalBerd"
+    },
+    "34004": {
+      "attributeId": 34004,
+      "name": "GuardKnightMan_Twinblade"
+    },
+    "34010": {
+      "attributeId": 34010,
+      "name": "Template 34010"
+    },
+    "34011": {
+      "attributeId": 34011,
+      "name": "Template 34011"
+    },
+    "35001": {
+      "attributeId": 35001,
+      "name": "Butler_Rapier"
+    },
+    "35002": {
+      "attributeId": 35002,
+      "name": "MaidShield_Shield"
+    },
+    "35003": {
+      "attributeId": 35003,
+      "name": "MaidBayonet_Rifle"
+    },
+    "35004": {
+      "attributeId": 35004,
+      "name": "MaidBayonet_Rocket"
+    },
+    "35005": {
+      "attributeId": 35002,
+      "name": "MaidShield_Shield_1"
+    },
+    "35006": {
+      "attributeId": 35002,
+      "name": "MaidShield_Shield_2"
+    },
+    "35007": {
+      "attributeId": 35007,
+      "name": "MaidChamber_Rifle"
+    },
+    "36001": {
+      "attributeId": 36001,
+      "name": "Werewolf_Claw"
+    },
+    "36002": {
+      "attributeId": 36002,
+      "name": "Werewolf_Claw"
+    },
+    "36003": {
+      "attributeId": 36003,
+      "name": "Werewolf_Claw"
+    },
+    "36004": {
+      "attributeId": 36004,
+      "name": "Werewolf_Claw"
+    },
+    "36005": {
+      "attributeId": 36005,
+      "name": "RabiesWoman_Tail"
+    },
+    "36006": {
+      "attributeId": 36006,
+      "name": "RabiesMan_Claw"
+    },
+    "36007": {
+      "attributeId": 36007,
+      "name": "RabiesWoman_Tail"
+    },
+    "36008": {
+      "attributeId": 36008,
+      "name": "RabiesMan_Claw"
+    },
+    "37001": {
+      "attributeId": 37001,
+      "name": "Harpy_Wings"
+    },
+    "37002": {
+      "attributeId": 37001,
+      "name": "Template 37002"
+    },
+    "37003": {
+      "attributeId": 37001,
+      "name": "Template 37003"
+    },
+    "37004": {
+      "attributeId": 42001,
+      "name": "Template 37004"
+    },
+    "38001": {
+      "attributeId": 38001,
+      "name": "MilitaryPolice_StickShield_StickShield"
+    },
+    "38002": {
+      "attributeId": 38002,
+      "name": "MilitaryPolice_Shotgun_Shotgun"
+    },
+    "39001": {
+      "attributeId": 39001,
+      "name": "PickPocket_Keris_Keris"
+    },
+    "39002": {
+      "attributeId": 39002,
+      "name": "Template 39002"
+    },
+    "39010": {
+      "attributeId": 39010,
+      "name": "Template 39010"
+    },
+    "41010": {
+      "attributeId": 33004,
+      "name": "Underground_Sexton"
+    },
+    "42001": {
+      "attributeId": 42001,
+      "name": "Candleman_Claw"
+    },
+    "42002": {
+      "attributeId": 42002,
+      "name": "Candleman_Fullform_Claw"
+    },
+    "42010": {
+      "attributeId": 42010,
+      "name": "CandleStub_EmptyHand"
+    },
+    "42011": {
+      "attributeId": 42011,
+      "name": "WaxMaskMale_HandKnife"
+    },
+    "42012": {
+      "attributeId": 42012,
+      "name": "WaxMaskFemale_HandGun"
+    },
+    "42999": {
+      "attributeId": 9999004,
+      "name": "Candleman_Claw"
+    },
+    "43001": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical"
+    },
+    "43002": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical_1"
+    },
+    "43003": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical_2"
+    },
+    "43004": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical_3"
+    },
+    "43005": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical_4"
+    },
+    "43006": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical_5"
+    },
+    "43007": {
+      "attributeId": 43001,
+      "name": "SilverFish_Electrical_6"
+    },
+    "44001": {
+      "attributeId": 39002,
+      "name": "Template 44001"
+    },
+    "45001": {
+      "attributeId": 39001,
+      "name": "Template 45001"
+    },
+    "70101": {
+      "attributeId": 70101,
+      "name": "MementoMori_BattleEmptyHand"
+    },
+    "71001": {
+      "attributeId": 71001,
+      "name": "RexBoss_Stick"
+    },
+    "72001": {
+      "attributeId": 72001,
+      "name": "RedBack_Zweihander"
+    },
+    "72002": {
+      "attributeId": 72002,
+      "name": "Manager_Umbrella"
+    },
+    "72003": {
+      "attributeId": 72003,
+      "name": "Supervisor01_Suitcase"
+    },
+    "72004": {
+      "attributeId": 72004,
+      "name": "Manager_Umbrella"
+    },
+    "72005": {
+      "attributeId": 72005,
+      "name": "Supervisor02_Whip_Whip"
+    },
+    "73001": {
+      "attributeId": 73001,
+      "name": "Bobo_Compass"
+    },
+    "73002": {
+      "attributeId": 73002,
+      "name": "Caesar_Book"
+    },
+    "73003": {
+      "attributeId": 73003,
+      "name": "Alex_Billboard"
+    },
+    "74001": {
+      "attributeId": 74001,
+      "name": "ClamTreasury_Hand"
+    },
+    "75001": {
+      "attributeId": 75001,
+      "name": "Predator_Claw"
+    },
+    "76001": {
+      "attributeId": 76001,
+      "name": "LordSoulless_Axe"
+    },
+    "76002": {
+      "attributeId": 76002,
+      "name": "LordSoullessState2_Axe"
+    },
+    "76003": {
+      "attributeId": 33004,
+      "name": "Template 76003"
+    },
+    "77001": {
+      "attributeId": 77001,
+      "name": "MedalKnight_Lance"
+    },
+    "77002": {
+      "attributeId": 77001,
+      "name": "Template 77002"
+    },
+    "77003": {
+      "attributeId": 76001,
+      "name": "Template 77003"
+    },
+    "78001": {
+      "attributeId": 78001,
+      "name": "Quarterback_Hand"
+    },
+    "78002": {
+      "attributeId": 78002,
+      "name": "MaidTachi_Blade"
+    },
+    "79001": {
+      "attributeId": 79001,
+      "name": "BleedingVulture_Greatsword"
+    },
+    "80101": {
+      "attributeId": 80101,
+      "name": "Autotomy_Blade"
+    },
+    "80201": {
+      "attributeId": 80201,
+      "name": "BrassKnuckles_Brass"
+    },
+    "81001": {
+      "attributeId": 81001,
+      "name": "Template 81001"
+    },
+    "81002": {
+      "attributeId": 81002,
+      "name": "BishopStatue2_Stage2"
+    },
+    "81101": {
+      "attributeId": 76001,
+      "name": "Template 81101"
+    },
+    "83001": {
+      "attributeId": 83001,
+      "name": "Template 83001"
+    },
+    "83002": {
+      "attributeId": 83002,
+      "name": "Template 83002"
+    },
+    "83003": {
+      "attributeId": 83003,
+      "name": "Paraffin_WaxBlade"
+    },
+    "900101": {
+      "attributeId": 900101,
+      "name": "AshleyCarriage"
+    },
+    "900201": {
+      "attributeId": 900201,
+      "name": "AshleyPumpkin"
+    },
+    "900301": {
+      "attributeId": 900301,
+      "name": "AshleyOn"
+    },
+    "900401": {
+      "attributeId": 900401,
+      "name": "AshleyOffWeekly"
+    },
+    "3000101": {
+      "attributeId": 30001,
+      "name": "Thug_Machete"
+    },
+    "3000999": {
+      "attributeId": 30001,
+      "name": "Thug_Machete"
+    },
+    "3200301": {
+      "attributeId": 32003,
+      "name": "HoodieLeader_SBP"
+    },
+    "32004999": {
+      "attributeId": 32004,
+      "name": "ChavChubby_Hand"
+    },
+    "35004015": {
+      "attributeId": 35004,
+      "name": "MaidBayonet_Rocket_1"
+    }
+  },
+  "instances": {
+    "1": {
+      "templateId": 31001,
+      "attributeId": 1
+    },
+    "4": {
+      "templateId": 4,
+      "attributeId": 30001
+    },
+    "9001": {
+      "templateId": 9001,
+      "attributeId": 9001
+    },
+    "9002": {
+      "templateId": 9002,
+      "attributeId": 9002
+    },
+    "9003": {
+      "templateId": 9003,
+      "attributeId": 9003
+    },
+    "9004": {
+      "templateId": 9004,
+      "attributeId": 9004
+    },
+    "9005": {
+      "templateId": 9005,
+      "attributeId": 9005
+    },
+    "30001": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "30002": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "30003": {
+      "templateId": 30003,
+      "attributeId": 30003
+    },
+    "30004": {
+      "templateId": 30004,
+      "attributeId": 30004
+    },
+    "30005": {
+      "templateId": 30005,
+      "attributeId": 30005
+    },
+    "30006": {
+      "templateId": 30006,
+      "attributeId": 30006
+    },
+    "30007": {
+      "templateId": 30007,
+      "attributeId": null
+    },
+    "30010": {
+      "templateId": 30010,
+      "attributeId": 30010
+    },
+    "30020": {
+      "templateId": 30020,
+      "attributeId": 30020
+    },
+    "30101": {
+      "templateId": 30101,
+      "attributeId": 30101
+    },
+    "31001": {
+      "templateId": 31001,
+      "attributeId": 31001
+    },
+    "31002": {
+      "templateId": 31002,
+      "attributeId": 31002
+    },
+    "31003": {
+      "templateId": 31003,
+      "attributeId": 31003
+    },
+    "31004": {
+      "templateId": 31004,
+      "attributeId": 31004
+    },
+    "31005": {
+      "templateId": 31005,
+      "attributeId": 31005
+    },
+    "31006": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "31007": {
+      "templateId": 31007,
+      "attributeId": 31002
+    },
+    "31008": {
+      "templateId": 31008,
+      "attributeId": 31005
+    },
+    "31009": {
+      "templateId": 31009,
+      "attributeId": 31003
+    },
+    "31010": {
+      "templateId": 31010,
+      "attributeId": 31010
+    },
+    "32001": {
+      "templateId": 32001,
+      "attributeId": 32001
+    },
+    "32002": {
+      "templateId": 32002,
+      "attributeId": 32001
+    },
+    "32003": {
+      "templateId": 32003,
+      "attributeId": 32003
+    },
+    "32004": {
+      "templateId": 32004,
+      "attributeId": 32004
+    },
+    "32005": {
+      "templateId": 32005,
+      "attributeId": 32005
+    },
+    "32006": {
+      "templateId": 32006,
+      "attributeId": 32006
+    },
+    "33001": {
+      "templateId": 33001,
+      "attributeId": 33001
+    },
+    "33002": {
+      "templateId": 33002,
+      "attributeId": 33002
+    },
+    "33003": {
+      "templateId": 33003,
+      "attributeId": 33003
+    },
+    "33004": {
+      "templateId": 33004,
+      "attributeId": 33004
+    },
+    "33005": {
+      "templateId": 33005,
+      "attributeId": 33005
+    },
+    "34001": {
+      "templateId": 34001,
+      "attributeId": 34001
+    },
+    "34002": {
+      "templateId": 34002,
+      "attributeId": 34002
+    },
+    "34003": {
+      "templateId": 34003,
+      "attributeId": 34003
+    },
+    "34004": {
+      "templateId": 34004,
+      "attributeId": 34004
+    },
+    "34010": {
+      "templateId": 34010,
+      "attributeId": 34010
+    },
+    "34011": {
+      "templateId": 34011,
+      "attributeId": 34011
+    },
+    "35001": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "35002": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "35003": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "35004": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "35005": {
+      "templateId": 35005,
+      "attributeId": 35002
+    },
+    "35006": {
+      "templateId": 35006,
+      "attributeId": 35002
+    },
+    "35007": {
+      "templateId": 35007,
+      "attributeId": 35007
+    },
+    "36001": {
+      "templateId": 36001,
+      "attributeId": 36001
+    },
+    "36002": {
+      "templateId": 36002,
+      "attributeId": 36002
+    },
+    "36003": {
+      "templateId": 36003,
+      "attributeId": 36003
+    },
+    "36004": {
+      "templateId": 36004,
+      "attributeId": 36004
+    },
+    "36005": {
+      "templateId": 36005,
+      "attributeId": 36005
+    },
+    "36006": {
+      "templateId": 36006,
+      "attributeId": 36006
+    },
+    "36007": {
+      "templateId": 36007,
+      "attributeId": 36007
+    },
+    "36008": {
+      "templateId": 36008,
+      "attributeId": 36008
+    },
+    "37001": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "37002": {
+      "templateId": 37002,
+      "attributeId": 37001
+    },
+    "37003": {
+      "templateId": 37003,
+      "attributeId": 37001
+    },
+    "37004": {
+      "templateId": 37004,
+      "attributeId": 42001
+    },
+    "38001": {
+      "templateId": 38001,
+      "attributeId": 38001
+    },
+    "38002": {
+      "templateId": 38002,
+      "attributeId": 38002
+    },
+    "39001": {
+      "templateId": 39001,
+      "attributeId": 39001
+    },
+    "39002": {
+      "templateId": 39002,
+      "attributeId": 39002
+    },
+    "39010": {
+      "templateId": 39010,
+      "attributeId": 39010
+    },
+    "41010": {
+      "templateId": 41010,
+      "attributeId": 33004
+    },
+    "42001": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "42002": {
+      "templateId": 42002,
+      "attributeId": 42002
+    },
+    "42010": {
+      "templateId": 42010,
+      "attributeId": 42010
+    },
+    "42011": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "42012": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "42999": {
+      "templateId": 42999,
+      "attributeId": 9999004
+    },
+    "43001": {
+      "templateId": 43001,
+      "attributeId": 43001
+    },
+    "43002": {
+      "templateId": 43002,
+      "attributeId": 43001
+    },
+    "43003": {
+      "templateId": 43003,
+      "attributeId": 43001
+    },
+    "43004": {
+      "templateId": 43004,
+      "attributeId": 43001
+    },
+    "43005": {
+      "templateId": 43005,
+      "attributeId": 43001
+    },
+    "43006": {
+      "templateId": 43006,
+      "attributeId": 43001
+    },
+    "43007": {
+      "templateId": 43007,
+      "attributeId": 43001
+    },
+    "44001": {
+      "templateId": 44001,
+      "attributeId": 39002
+    },
+    "45001": {
+      "templateId": 45001,
+      "attributeId": 39001
+    },
+    "45002": {
+      "templateId": 45002,
+      "attributeId": null
+    },
+    "46001": {
+      "templateId": 46001,
+      "attributeId": null
+    },
+    "47001": {
+      "templateId": 47001,
+      "attributeId": null
+    },
+    "70001": {
+      "templateId": 900101,
+      "attributeId": 900101
+    },
+    "70002": {
+      "templateId": 900201,
+      "attributeId": 900201
+    },
+    "70003": {
+      "templateId": 900301,
+      "attributeId": 900301
+    },
+    "70004": {
+      "templateId": 900401,
+      "attributeId": 900401
+    },
+    "70101": {
+      "templateId": 70101,
+      "attributeId": 70101
+    },
+    "71001": {
+      "templateId": 71001,
+      "attributeId": 71001
+    },
+    "72001": {
+      "templateId": 72001,
+      "attributeId": 72001
+    },
+    "72002": {
+      "templateId": 72002,
+      "attributeId": 72002
+    },
+    "72003": {
+      "templateId": 72003,
+      "attributeId": 72003
+    },
+    "72004": {
+      "templateId": 72004,
+      "attributeId": 72004
+    },
+    "72005": {
+      "templateId": 72005,
+      "attributeId": 72005
+    },
+    "73001": {
+      "templateId": 73001,
+      "attributeId": 73001
+    },
+    "73002": {
+      "templateId": 73002,
+      "attributeId": 73002
+    },
+    "73003": {
+      "templateId": 73003,
+      "attributeId": 73003
+    },
+    "74001": {
+      "templateId": 74001,
+      "attributeId": 74001
+    },
+    "75001": {
+      "templateId": 75001,
+      "attributeId": 75001
+    },
+    "76001": {
+      "templateId": 76001,
+      "attributeId": 76001
+    },
+    "76002": {
+      "templateId": 76002,
+      "attributeId": 76002
+    },
+    "76003": {
+      "templateId": 76003,
+      "attributeId": 33004
+    },
+    "77001": {
+      "templateId": 77001,
+      "attributeId": 77001
+    },
+    "77002": {
+      "templateId": 77002,
+      "attributeId": 77001
+    },
+    "77003": {
+      "templateId": 77003,
+      "attributeId": 76001
+    },
+    "78001": {
+      "templateId": 78001,
+      "attributeId": 78001
+    },
+    "78002": {
+      "templateId": 78002,
+      "attributeId": 78002
+    },
+    "79001": {
+      "templateId": 79001,
+      "attributeId": 79001
+    },
+    "79002": {
+      "templateId": 79002,
+      "attributeId": null
+    },
+    "80101": {
+      "templateId": 80101,
+      "attributeId": 80101
+    },
+    "80201": {
+      "templateId": 80201,
+      "attributeId": 80201
+    },
+    "81001": {
+      "templateId": 81001,
+      "attributeId": 81001
+    },
+    "81002": {
+      "templateId": 81002,
+      "attributeId": 81002
+    },
+    "81101": {
+      "templateId": 81101,
+      "attributeId": 76001
+    },
+    "83001": {
+      "templateId": 83001,
+      "attributeId": 83001
+    },
+    "83002": {
+      "templateId": 83002,
+      "attributeId": 83002
+    },
+    "83003": {
+      "templateId": 83003,
+      "attributeId": 83003
+    },
+    "84001": {
+      "templateId": 84001,
+      "attributeId": null
+    },
+    "3000101": {
+      "templateId": 3000101,
+      "attributeId": 7
+    },
+    "3000102": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "3000103": {
+      "templateId": 30001,
+      "attributeId": 7
+    },
+    "3000104": {
+      "templateId": 30001,
+      "attributeId": 1106
+    },
+    "3000105": {
+      "templateId": 30001,
+      "attributeId": 1105
+    },
+    "3000106": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "3000201": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "3000202": {
+      "templateId": 30001,
+      "attributeId": 7
+    },
+    "3000203": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "3000204": {
+      "templateId": 30001,
+      "attributeId": 30001
+    },
+    "3000301": {
+      "templateId": 30003,
+      "attributeId": 30003
+    },
+    "3000302": {
+      "templateId": 30003,
+      "attributeId": 30003
+    },
+    "3000303": {
+      "templateId": 30003,
+      "attributeId": 30003
+    },
+    "3000304": {
+      "templateId": 30003,
+      "attributeId": 30003
+    },
+    "3001001": {
+      "templateId": 30010,
+      "attributeId": 30010
+    },
+    "3001002": {
+      "templateId": 30010,
+      "attributeId": 30010
+    },
+    "3002001": {
+      "templateId": 30020,
+      "attributeId": 30020
+    },
+    "3100101": {
+      "templateId": 31001,
+      "attributeId": 1101
+    },
+    "3100102": {
+      "templateId": 31001,
+      "attributeId": 1105
+    },
+    "3100103": {
+      "templateId": 31001,
+      "attributeId": 31001
+    },
+    "3100104": {
+      "templateId": 31001,
+      "attributeId": 31001
+    },
+    "3100105": {
+      "templateId": 31001,
+      "attributeId": 31001
+    },
+    "3100106": {
+      "templateId": 31001,
+      "attributeId": 31001
+    },
+    "3100201": {
+      "templateId": 31002,
+      "attributeId": 31002
+    },
+    "3100203": {
+      "templateId": 31007,
+      "attributeId": 3100201
+    },
+    "3100204": {
+      "templateId": 31007,
+      "attributeId": 3100201
+    },
+    "3100205": {
+      "templateId": 31007,
+      "attributeId": 3100201
+    },
+    "3100206": {
+      "templateId": 31007,
+      "attributeId": 3100201
+    },
+    "3100303": {
+      "templateId": 31009,
+      "attributeId": 3100201
+    },
+    "3100304": {
+      "templateId": 31009,
+      "attributeId": 3100201
+    },
+    "3100305": {
+      "templateId": 31009,
+      "attributeId": 3100201
+    },
+    "3100401": {
+      "templateId": 31004,
+      "attributeId": 31004
+    },
+    "3100402": {
+      "templateId": 31004,
+      "attributeId": 31004
+    },
+    "3100403": {
+      "templateId": 31004,
+      "attributeId": 31004
+    },
+    "3100404": {
+      "templateId": 31004,
+      "attributeId": 31004
+    },
+    "3100501": {
+      "templateId": 31005,
+      "attributeId": 31005
+    },
+    "3100601": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "3100602": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "3100603": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "3100604": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "3100621": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "3100631": {
+      "templateId": 31006,
+      "attributeId": 31006
+    },
+    "3100701": {
+      "templateId": 31007,
+      "attributeId": 31002
+    },
+    "3100702": {
+      "templateId": 31007,
+      "attributeId": 31002
+    },
+    "3100801": {
+      "templateId": 31008,
+      "attributeId": 31005
+    },
+    "3100802": {
+      "templateId": 31008,
+      "attributeId": 31005
+    },
+    "3100803": {
+      "templateId": 31008,
+      "attributeId": 31005
+    },
+    "3101001": {
+      "templateId": 31010,
+      "attributeId": 31010
+    },
+    "3101002": {
+      "templateId": 31010,
+      "attributeId": 31010
+    },
+    "3200101": {
+      "templateId": 32001,
+      "attributeId": 6
+    },
+    "3200102": {
+      "templateId": 3200102,
+      "attributeId": 2
+    },
+    "3200103": {
+      "templateId": 32001,
+      "attributeId": 32001
+    },
+    "3200104": {
+      "templateId": 32001,
+      "attributeId": 32001
+    },
+    "3200105": {
+      "templateId": 32001,
+      "attributeId": 32001
+    },
+    "3200106": {
+      "templateId": 32001,
+      "attributeId": 32001
+    },
+    "3200201": {
+      "templateId": 32002,
+      "attributeId": 6
+    },
+    "3200202": {
+      "templateId": 32002,
+      "attributeId": 32001
+    },
+    "3200203": {
+      "templateId": 32002,
+      "attributeId": 32001
+    },
+    "3200204": {
+      "templateId": 32002,
+      "attributeId": 32002
+    },
+    "3200206": {
+      "templateId": 32002,
+      "attributeId": 32001
+    },
+    "3200301": {
+      "templateId": 3200301,
+      "attributeId": 32003
+    },
+    "3200302": {
+      "templateId": 32003,
+      "attributeId": 32003
+    },
+    "3200303": {
+      "templateId": 32003,
+      "attributeId": 32003
+    },
+    "3200305": {
+      "templateId": 32003,
+      "attributeId": 32003
+    },
+    "3200401": {
+      "templateId": 32004,
+      "attributeId": 1103
+    },
+    "3200402": {
+      "templateId": 32004,
+      "attributeId": 32004
+    },
+    "3200403": {
+      "templateId": 32004,
+      "attributeId": 32004
+    },
+    "3200404": {
+      "templateId": 32004,
+      "attributeId": 32004
+    },
+    "3200405": {
+      "templateId": 32004,
+      "attributeId": 1105
+    },
+    "3300201": {
+      "templateId": 33002,
+      "attributeId": 33002
+    },
+    "3300202": {
+      "templateId": 33002,
+      "attributeId": 33002
+    },
+    "3300301": {
+      "templateId": 33003,
+      "attributeId": 33003
+    },
+    "3300302": {
+      "templateId": 33003,
+      "attributeId": 33003
+    },
+    "3300401": {
+      "templateId": 33004,
+      "attributeId": 33004
+    },
+    "3300402": {
+      "templateId": 33004,
+      "attributeId": 33004
+    },
+    "3400101": {
+      "templateId": 34001,
+      "attributeId": 1103
+    },
+    "3400102": {
+      "templateId": 34001,
+      "attributeId": 34001
+    },
+    "3400103": {
+      "templateId": 34001,
+      "attributeId": 34001
+    },
+    "3400201": {
+      "templateId": 34002,
+      "attributeId": 34002
+    },
+    "3400301": {
+      "templateId": 34003,
+      "attributeId": 1105
+    },
+    "3400302": {
+      "templateId": 34003,
+      "attributeId": 34003
+    },
+    "3400401": {
+      "templateId": 34004,
+      "attributeId": 1106
+    },
+    "3500101": {
+      "templateId": 35001,
+      "attributeId": 104
+    },
+    "3500102": {
+      "templateId": 35001,
+      "attributeId": 1102
+    },
+    "3500103": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "3500104": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "3500105": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "3500106": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "3500107": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "3500108": {
+      "templateId": 35001,
+      "attributeId": 35001
+    },
+    "3500201": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "3500202": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "3500203": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "3500204": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "3500205": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "3500301": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "3500302": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "3500303": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "3500401": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "3500402": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "3500403": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "3600102": {
+      "templateId": 36001,
+      "attributeId": 1103
+    },
+    "3600103": {
+      "templateId": 36001,
+      "attributeId": 36001
+    },
+    "3600104": {
+      "templateId": 36001,
+      "attributeId": 36001
+    },
+    "3600105": {
+      "templateId": 36001,
+      "attributeId": 36001
+    },
+    "3600106": {
+      "templateId": 36001,
+      "attributeId": 36001
+    },
+    "3600401": {
+      "templateId": 36004,
+      "attributeId": 4
+    },
+    "3600501": {
+      "templateId": 36005,
+      "attributeId": 36005
+    },
+    "3600601": {
+      "templateId": 36006,
+      "attributeId": 36006
+    },
+    "3600701": {
+      "templateId": 36007,
+      "attributeId": 36007
+    },
+    "3600702": {
+      "templateId": 36007,
+      "attributeId": 10
+    },
+    "3600703": {
+      "templateId": 36007,
+      "attributeId": 360070
+    },
+    "3600801": {
+      "templateId": 36008,
+      "attributeId": 36008
+    },
+    "3600802": {
+      "templateId": 36008,
+      "attributeId": 10
+    },
+    "3600803": {
+      "templateId": 36008,
+      "attributeId": 360080
+    },
+    "3600804": {
+      "templateId": 36008,
+      "attributeId": 36008
+    },
+    "3700101": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700102": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700103": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700104": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700105": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700106": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700107": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700108": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700109": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3700110": {
+      "templateId": 37001,
+      "attributeId": 37001
+    },
+    "3800101": {
+      "templateId": 38001,
+      "attributeId": 38001
+    },
+    "3800102": {
+      "templateId": 38001,
+      "attributeId": 38001
+    },
+    "3800201": {
+      "templateId": 38002,
+      "attributeId": 38002
+    },
+    "3800202": {
+      "templateId": 38002,
+      "attributeId": 38002
+    },
+    "3800203": {
+      "templateId": 38002,
+      "attributeId": 38002
+    },
+    "4101001": {
+      "templateId": 41010,
+      "attributeId": 33004
+    },
+    "4101002": {
+      "templateId": 41010,
+      "attributeId": 33004
+    },
+    "4101003": {
+      "templateId": 41010,
+      "attributeId": 33004
+    },
+    "4101004": {
+      "templateId": 41010,
+      "attributeId": 33004
+    },
+    "4200101": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200102": {
+      "templateId": 42001,
+      "attributeId": 16
+    },
+    "4200103": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200104": {
+      "templateId": 42001,
+      "attributeId": 100011
+    },
+    "4200105": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200106": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200107": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200108": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200109": {
+      "templateId": 42001,
+      "attributeId": 1106
+    },
+    "4200110": {
+      "templateId": 42001,
+      "attributeId": 42001
+    },
+    "4200201": {
+      "templateId": 42002,
+      "attributeId": 42002
+    },
+    "4200202": {
+      "templateId": 42002,
+      "attributeId": 42002
+    },
+    "4201101": {
+      "templateId": 42011,
+      "attributeId": 17
+    },
+    "4201102": {
+      "templateId": 42011,
+      "attributeId": 16
+    },
+    "4201103": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201104": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201106": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201107": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201108": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201109": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201110": {
+      "templateId": 42011,
+      "attributeId": 42011
+    },
+    "4201201": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "4201202": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "4201203": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "4201204": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "4201205": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "4201206": {
+      "templateId": 42012,
+      "attributeId": 42012
+    },
+    "4300101": {
+      "templateId": 43001,
+      "attributeId": 43001
+    },
+    "4300201": {
+      "templateId": 43002,
+      "attributeId": 43001
+    },
+    "4300301": {
+      "templateId": 43003,
+      "attributeId": 43001
+    },
+    "4300401": {
+      "templateId": 43004,
+      "attributeId": 43001
+    },
+    "4300501": {
+      "templateId": 43005,
+      "attributeId": 43001
+    },
+    "4300601": {
+      "templateId": 43006,
+      "attributeId": 43001
+    },
+    "4300701": {
+      "templateId": 43007,
+      "attributeId": 43001
+    },
+    "7010101": {
+      "templateId": 70101,
+      "attributeId": 15
+    },
+    "7010102": {
+      "templateId": 70101,
+      "attributeId": 70101
+    },
+    "7100101": {
+      "templateId": 71001,
+      "attributeId": 5
+    },
+    "7100102": {
+      "templateId": 71001,
+      "attributeId": 71001
+    },
+    "7200101": {
+      "templateId": 72001,
+      "attributeId": 72001
+    },
+    "7200102": {
+      "templateId": 72001,
+      "attributeId": 72001
+    },
+    "7200103": {
+      "templateId": 72001,
+      "attributeId": 72001
+    },
+    "7200104": {
+      "templateId": 72001,
+      "attributeId": 72001
+    },
+    "7200201": {
+      "templateId": 72002,
+      "attributeId": 72002
+    },
+    "7200301": {
+      "templateId": 72003,
+      "attributeId": 72003
+    },
+    "7200302": {
+      "templateId": 72003,
+      "attributeId": 72003
+    },
+    "7200402": {
+      "templateId": 72004,
+      "attributeId": 72004
+    },
+    "7200403": {
+      "templateId": 72004,
+      "attributeId": 72004
+    },
+    "7200502": {
+      "templateId": 72005,
+      "attributeId": 72005
+    },
+    "7200503": {
+      "templateId": 72005,
+      "attributeId": 72005
+    },
+    "7300101": {
+      "templateId": 73001,
+      "attributeId": 73001
+    },
+    "7300103": {
+      "templateId": 73001,
+      "attributeId": 73001
+    },
+    "7300201": {
+      "templateId": 73002,
+      "attributeId": 73002
+    },
+    "7300203": {
+      "templateId": 73002,
+      "attributeId": 73002
+    },
+    "7300301": {
+      "templateId": 73003,
+      "attributeId": 73003
+    },
+    "7300302": {
+      "templateId": 73003,
+      "attributeId": 73003
+    },
+    "7300303": {
+      "templateId": 73003,
+      "attributeId": 73003
+    },
+    "7400101": {
+      "templateId": 74001,
+      "attributeId": 74001
+    },
+    "7500101": {
+      "templateId": 75001,
+      "attributeId": 75001
+    },
+    "7500102": {
+      "templateId": 75001,
+      "attributeId": 75001
+    },
+    "7500103": {
+      "templateId": 75001,
+      "attributeId": 75001
+    },
+    "7500104": {
+      "templateId": 75001,
+      "attributeId": 75001
+    },
+    "7600101": {
+      "templateId": 76001,
+      "attributeId": 76001
+    },
+    "7600102": {
+      "templateId": 76001,
+      "attributeId": 76001
+    },
+    "7600103": {
+      "templateId": 76001,
+      "attributeId": 76001
+    },
+    "7600104": {
+      "templateId": 76001,
+      "attributeId": 76001
+    },
+    "7600105": {
+      "templateId": 76001,
+      "attributeId": 76001
+    },
+    "7600106": {
+      "templateId": 76001,
+      "attributeId": 1
+    },
+    "7600201": {
+      "templateId": 76002,
+      "attributeId": 76002
+    },
+    "7600202": {
+      "templateId": 76002,
+      "attributeId": 76002
+    },
+    "7600203": {
+      "templateId": 76002,
+      "attributeId": 76002
+    },
+    "7700102": {
+      "templateId": 77001,
+      "attributeId": 77001
+    },
+    "7700103": {
+      "templateId": 77001,
+      "attributeId": 77001
+    },
+    "7700201": {
+      "templateId": 77002,
+      "attributeId": 77001
+    },
+    "7700301": {
+      "templateId": 77003,
+      "attributeId": 76001
+    },
+    "7800101": {
+      "templateId": 78001,
+      "attributeId": 78001
+    },
+    "7800102": {
+      "templateId": 78001,
+      "attributeId": 78001
+    },
+    "7800201": {
+      "templateId": 78002,
+      "attributeId": 78002
+    },
+    "7800202": {
+      "templateId": 78002,
+      "attributeId": 78002
+    },
+    "7800203": {
+      "templateId": 78002,
+      "attributeId": 78002
+    },
+    "7900101": {
+      "templateId": 79001,
+      "attributeId": 79001
+    },
+    "7900102": {
+      "templateId": 79001,
+      "attributeId": 79001
+    },
+    "7900103": {
+      "templateId": 79001,
+      "attributeId": 79001
+    },
+    "8010101": {
+      "templateId": 80101,
+      "attributeId": 80101
+    },
+    "8010102": {
+      "templateId": 80101,
+      "attributeId": 80101
+    },
+    "8020101": {
+      "templateId": 80201,
+      "attributeId": 80201
+    },
+    "30010011": {
+      "templateId": 30010,
+      "attributeId": 102
+    },
+    "30010012": {
+      "templateId": 30010,
+      "attributeId": 102
+    },
+    "31005011": {
+      "templateId": 31005,
+      "attributeId": 103
+    },
+    "31006011": {
+      "templateId": 31006,
+      "attributeId": 102
+    },
+    "31010011": {
+      "templateId": 31010,
+      "attributeId": 102
+    },
+    "32004011": {
+      "templateId": 32004,
+      "attributeId": 102
+    },
+    "33004011": {
+      "templateId": 33004,
+      "attributeId": 101
+    },
+    "34001011": {
+      "templateId": 34001,
+      "attributeId": 102
+    },
+    "35002011": {
+      "templateId": 35002,
+      "attributeId": 101
+    },
+    "35002012": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "35002013": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "35002014": {
+      "templateId": 35002,
+      "attributeId": 35002
+    },
+    "35003011": {
+      "templateId": 35003,
+      "attributeId": 102
+    },
+    "35003012": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "35003013": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "35003014": {
+      "templateId": 35003,
+      "attributeId": 35003
+    },
+    "35004011": {
+      "templateId": 35004,
+      "attributeId": 102
+    },
+    "35004012": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "35004013": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "35004014": {
+      "templateId": 35004,
+      "attributeId": 35004
+    },
+    "35004015": {
+      "templateId": 35004015,
+      "attributeId": 35004
+    },
+    "35005011": {
+      "templateId": 35005,
+      "attributeId": 35002
+    },
+    "35006011": {
+      "templateId": 35006,
+      "attributeId": 35002
+    },
+    "36001001": {
+      "templateId": 36001,
+      "attributeId": 36001
+    },
+    "36001011": {
+      "templateId": 36001,
+      "attributeId": 102
+    },
+    "37001011": {
+      "templateId": 37001,
+      "attributeId": 102
+    },
+    "77001011": {
+      "templateId": 77001,
+      "attributeId": 101
+    }
+  },
+  "missingTemplates": [
+    {
+      "instanceId": 3200102,
+      "templateId": 3200102,
+      "attributeId": 2
+    },
+    {
+      "instanceId": 47001,
+      "templateId": 47001,
+      "attributeId": null
+    },
+    {
+      "instanceId": 46001,
+      "templateId": 46001,
+      "attributeId": null
+    },
+    {
+      "instanceId": 30007,
+      "templateId": 30007,
+      "attributeId": null
+    },
+    {
+      "instanceId": 79002,
+      "templateId": 79002,
+      "attributeId": null
+    },
+    {
+      "instanceId": 45002,
+      "templateId": 45002,
+      "attributeId": null
+    },
+    {
+      "instanceId": 84001,
+      "templateId": 84001,
+      "attributeId": null
+    }
+  ]
+}

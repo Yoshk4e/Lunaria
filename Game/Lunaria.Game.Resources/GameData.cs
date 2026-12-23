@@ -519,8 +519,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         BattleData = new BattleDataAssets(Path.Combine(assetsDir, "battle-data"));
         Blackboards = new BlackboardAssets(this);
 
-        if (BattleData.Count == 0)
-            logger?.LogWarning("No encoded P_SyncBattleDataSystem rows are installed; battle-data queries will report missing AttributeIDs");
+        if (BattleData.Count == 0 && !BattleData.HasDefaultProfile)
+            logger?.LogWarning("No serialized P_SyncBattleDataSystem rows are installed; battle-data queries will report missing AttributeIDs");
+        if (BattleData.HasDefaultProfile)
+            logger?.LogInformation("Server-authored battle attribute profile enabled for rows without an installed payload");
         Friends = new FriendAssets(this);
         MultiRewards = new MultiRewardAssets(this);
         BigMonthCards = new BigMonthCardAssets(this);

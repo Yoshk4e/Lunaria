@@ -83,7 +83,9 @@ public sealed partial class Player : TrackedObject
         Coffee = new(assets.Coffee);
         Balatro = new(assets.Balatro, id => assets.Balatro.JokerUnlocked(id, item => Bag.CountOf(item) > 0));
         Abyss = new(assets.Abyss);
-        BattleData = new(assets.BattleData);
+        BattleData = new(assets.BattleData,
+            () => checked((ulong)(Roles.Active() ?? throw new InvalidOperationException("Battle data requires an active role.")).Id),
+            WorldId);
         Blackboards = new(assets.Blackboards);
         FriendDiscovery = new(assets.Friends, TimeSpan.FromMilliseconds(assets.Policy.FriendDiscovery.SearchCooldownMilliseconds));
         ChallengeStages = new(assets.ChallengeStages);
@@ -140,6 +142,7 @@ public sealed partial class Player : TrackedObject
 
     /// <summary>Session ID used by SCAccountLogin.connect_identify_id and SCSchemaInfoSync.login_id.</summary>
     public ulong SessionId { get; }
+    public uint WorldId => 1;
 
     [Untracked]
     public LoadingState LoadingState { get; set; } = LoadingState.Pending;

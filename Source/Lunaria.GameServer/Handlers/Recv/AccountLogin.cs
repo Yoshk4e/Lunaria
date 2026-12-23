@@ -81,7 +81,7 @@ public sealed class HandleAccountLogin(
         return new SCAccountLogin {
             Result = 0,
             ConnectIdentifyId = ctx.Player.SessionId,
-            WorldId = 1,
+            WorldId = ctx.Player.WorldId,
             Timestamp = ctx.Player.UtcNow.ToUnixTimeSeconds(),
             BriefRole = ctx.Player.Roles.Newest() is {} newest ? new RoleListBriefInfo { RoleId = (ulong)newest.Id } : null,
             Userid = ByteString.CopyFromUtf8(ctx.Player.Account.Userid)

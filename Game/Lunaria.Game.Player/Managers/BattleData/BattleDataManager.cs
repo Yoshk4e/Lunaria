@@ -1,4 +1,5 @@
 using Google.Protobuf;
+using Lunaria.Game.Battle;
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Resources;
 using Msg;
@@ -12,7 +13,7 @@ public sealed record BattleDataSave
     public IReadOnlyList<BattleIssued> Issued { get; init; } = [];
 }
 
-public sealed partial class BattleDataManager(BattleDataAssets assets) : TrackedObject
+public sealed partial class BattleDataManager(BattleDataAssets assets, Func<ulong> roleId, uint worldId) : TrackedObject
 {
     // Native Lua batches requests in groups of 20. The key cap is a server resource limit.
     private const int MaxQueryAttributes = 20;
@@ -49,7 +50,7 @@ public sealed partial class BattleDataManager(BattleDataAssets assets) : Tracked
 
         foreach (var id in play.AttrIds.Distinct())
             response.Data.Add(assets.Get(id) is {} data ?
-                new PBBattleData { AttrId = id, Data = data } :
+                new PBBattleData { AttrId = id, Data = Encode(id, data) } :
                 new PBBattleData { AttrId = id, Result = (int)EnmTextCode.EnmTextBattleDataNotExist });
 
         if (response.CalculateSize() > BattleDataAssets.MaxResponseBytes)
@@ -86,8 +87,12 @@ public sealed partial class BattleDataManager(BattleDataAssets assets) : Tracked
 
         return issued is not null && rows.Length == issued.Attributes.Count && rows.Select(row => row.Id).Distinct().Count() == rows.Length
                && rows.All(row =>
-                   row.Id > 0 && issued.Attributes.Contains((uint)row.Id) && assets.Get((uint)row.Id)?.Equals(row.Hash) == true);
+                   row.Id > 0 && issued.Attributes.Contains((uint)row.Id)
+                   && assets.Get((uint)row.Id) is {} payload && Encode((uint)row.Id, payload).Equals(row.Hash));
     }
+
+    private ByteString Encode(uint id, ByteString payload) =>
+        ByteString.CopyFrom(BattleDataEncoder.Encode(payload.Span, roleId(), worldId, id));
 
     public SCAllBattleDataRsp All() => All(_state);
 
