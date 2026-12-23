@@ -1,0 +1,24 @@
+{
+  "P_Newspaper_Const": {
+    "1": {
+      "id": 1,
+      "key": "RefreshDuration",
+      "value": "1"
+    },
+    "2": {
+      "id": 2,
+      "key": "StartDate",
+      "value": "2026-10-15 05:00:00"
+    },
+    "3": {
+      "id": 3,
+      "key": "SlotCount",
+      "value": "4"
+    },
+    "4": {
+      "id": 4,
+      "key": "RewardId",
+      "value": "6000003"
+    }
+  }
+}

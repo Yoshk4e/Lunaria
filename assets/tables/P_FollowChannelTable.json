@@ -1,0 +1,380 @@
+{
+  "P_FollowChannelTable": {
+    "101": {
+      "id": 101,
+      "languageArea": 1,
+      "name": 1012310011,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Weibo.T_SocialMedia_Icon_Weibo",
+      "url": "https://weibo.com/7990892429",
+      "bEnable": true
+    },
+    "102": {
+      "id": 102,
+      "languageArea": 1,
+      "name": 1012310012,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_BiliBili.T_SocialMedia_Icon_BiliBili",
+      "url": "https://space.bilibili.com/3546879304403742",
+      "bEnable": true
+    },
+    "103": {
+      "id": 103,
+      "languageArea": 1,
+      "name": 1012310013,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.douyin.com/user/MS4wLjABAAAA5EX2NVNOi6X1ZlN8WtwP98sf6X6ZV8lvQLW3BqPjG2f3lQAizR25akUs4ppscJuK",
+      "bEnable": true
+    },
+    "104": {
+      "id": 104,
+      "languageArea": 1,
+      "name": 1012310014,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_WeChat.T_SocialMedia_Icon_WeChat",
+      "qrCodePicture": "/Game/UI/Common/Atlas/Icon/SocialMedia/QRCode/T_SocialMedia_QR_WeChatOfficialAccount.T_SocialMedia_QR_WeChatOfficialAccount",
+      "bEnable": true
+    },
+    "105": {
+      "id": 105,
+      "languageArea": 1,
+      "name": 1012310015,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_WeCom.T_SocialMedia_Icon_WeCom",
+      "url": "http://weixin.qq.com/r/mp/jhFEXJfEJspZrdM-90Sc",
+      "bEnable": false
+    },
+    "106": {
+      "id": 106,
+      "languageArea": 1,
+      "name": 1012310016,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TapTap.T_SocialMedia_Icon_TapTap",
+      "url": "https://www.taptap.cn/app/754910?os=pc",
+      "bEnable": true
+    },
+    "201": {
+      "id": 201,
+      "languageArea": 2,
+      "name": 1012310017,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_X.T_SocialMedia_Icon_X",
+      "url": "https://x.com/SilverPalace_EN",
+      "bEnable": true
+    },
+    "202": {
+      "id": 202,
+      "languageArea": 2,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@SilverPalace-Official",
+      "bEnable": true
+    },
+    "203": {
+      "id": 203,
+      "languageArea": 2,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "204": {
+      "id": 204,
+      "languageArea": 2,
+      "name": 1012310020,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Facebook.T_SocialMedia_Icon_Facebook",
+      "url": "https://www.facebook.com/SilverPalaceOfficial",
+      "bEnable": true
+    },
+    "205": {
+      "id": 205,
+      "languageArea": 2,
+      "name": 1012310021,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Reddit.T_SocialMedia_Icon_Reddit",
+      "url": "https://www.reddit.com/r/SilverPalaceOfficial/",
+      "bEnable": true
+    },
+    "206": {
+      "id": 206,
+      "languageArea": 2,
+      "name": 1012310022,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Instagram.T_SocialMedia_Icon_Instagram",
+      "url": "https://www.instagram.com/silverpalace_official/",
+      "bEnable": true
+    },
+    "207": {
+      "id": 207,
+      "languageArea": 2,
+      "name": 1012310023,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.tiktok.com/@silverpalaceofficial",
+      "bEnable": true
+    },
+    "301": {
+      "id": 301,
+      "languageArea": 3,
+      "name": 1012310017,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_X.T_SocialMedia_Icon_X",
+      "url": "https://x.com/SilverPalace_JA",
+      "bEnable": true
+    },
+    "302": {
+      "id": 302,
+      "languageArea": 3,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@SilverPalace_JA",
+      "bEnable": true
+    },
+    "303": {
+      "id": 303,
+      "languageArea": 3,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "304": {
+      "id": 304,
+      "languageArea": 3,
+      "name": 1012310022,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Instagram.T_SocialMedia_Icon_Instagram",
+      "url": "https://www.instagram.com/silverpalace_official_jp/",
+      "bEnable": true
+    },
+    "305": {
+      "id": 305,
+      "languageArea": 3,
+      "name": 1012310023,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.tiktok.com/@silverpalace_jp",
+      "bEnable": true
+    },
+    "401": {
+      "id": 401,
+      "languageArea": 4,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@silverpalace_cht",
+      "bEnable": true
+    },
+    "402": {
+      "id": 402,
+      "languageArea": 4,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "403": {
+      "id": 403,
+      "languageArea": 4,
+      "name": 1012310020,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Facebook.T_SocialMedia_Icon_Facebook",
+      "url": "https://www.facebook.com/SilverPalaceOfficial",
+      "bEnable": true
+    },
+    "404": {
+      "id": 404,
+      "languageArea": 4,
+      "name": 1012310022,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Instagram.T_SocialMedia_Icon_Instagram",
+      "url": "https://www.instagram.com/silverpalace_official/",
+      "bEnable": true
+    },
+    "405": {
+      "id": 405,
+      "languageArea": 4,
+      "name": 1012310023,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.tiktok.com/@silverpalace_cht",
+      "bEnable": true
+    },
+    "501": {
+      "id": 501,
+      "languageArea": 5,
+      "name": 1012310017,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_X.T_SocialMedia_Icon_X",
+      "url": "https://x.com/SilverPalace_ko",
+      "bEnable": true
+    },
+    "502": {
+      "id": 502,
+      "languageArea": 5,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@SilverPalace_KO",
+      "bEnable": true
+    },
+    "503": {
+      "id": 503,
+      "languageArea": 5,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "504": {
+      "id": 504,
+      "languageArea": 5,
+      "name": 1012310022,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Instagram.T_SocialMedia_Icon_Instagram",
+      "url": "https://www.instagram.com/silverpalace_official_ko/",
+      "bEnable": true
+    },
+    "505": {
+      "id": 505,
+      "languageArea": 5,
+      "name": 1012310024,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_NaverLounge.T_SocialMedia_Icon_NaverLounge",
+      "url": "https://game.naver.com/lounge/Silver_Palace/home",
+      "bEnable": true
+    },
+    "506": {
+      "id": 506,
+      "languageArea": 5,
+      "name": 1012310025,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Kakao.T_SocialMedia_Icon_Kakao",
+      "url": "https://pf.kakao.com/_kgFxkn",
+      "bEnable": true
+    },
+    "601": {
+      "id": 601,
+      "languageArea": 6,
+      "name": 1012310026,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Telegram.T_SocialMedia_Icon_Telegram",
+      "url": "https://t.me/silverpalace",
+      "bEnable": true
+    },
+    "602": {
+      "id": 602,
+      "languageArea": 6,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@SilverPalace-Official",
+      "bEnable": true
+    },
+    "603": {
+      "id": 603,
+      "languageArea": 6,
+      "name": 1012310027,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_VK.T_SocialMedia_Icon_VK",
+      "url": "https://vk.ru/silverpalace",
+      "bEnable": true
+    },
+    "604": {
+      "id": 604,
+      "languageArea": 6,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "605": {
+      "id": 605,
+      "languageArea": 6,
+      "name": 1012310023,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.tiktok.com/@silverpalaceofficial",
+      "bEnable": true
+    },
+    "606": {
+      "id": 606,
+      "languageArea": 6,
+      "name": 1012310028,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Twitch.T_SocialMedia_Icon_Twitch",
+      "url": "https://www.twitch.tv/silverpalaceofficial",
+      "bEnable": true
+    },
+    "701": {
+      "id": 701,
+      "languageArea": 7,
+      "name": 1012310017,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_X.T_SocialMedia_Icon_X",
+      "url": "https://x.com/SilverPalace_TH",
+      "bEnable": true
+    },
+    "702": {
+      "id": 702,
+      "languageArea": 7,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@SilverPalace-Official",
+      "bEnable": true
+    },
+    "703": {
+      "id": 703,
+      "languageArea": 7,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "704": {
+      "id": 704,
+      "languageArea": 7,
+      "name": 1012310020,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Facebook.T_SocialMedia_Icon_Facebook",
+      "url": "https://www.facebook.com/SilverPalaceTH",
+      "bEnable": true
+    },
+    "705": {
+      "id": 705,
+      "languageArea": 7,
+      "name": 1012310022,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Instagram.T_SocialMedia_Icon_Instagram",
+      "url": "https://www.instagram.com/silverpalace_official/",
+      "bEnable": true
+    },
+    "706": {
+      "id": 706,
+      "languageArea": 7,
+      "name": 1012310023,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.tiktok.com/@silverpalaceofficial",
+      "bEnable": true
+    },
+    "801": {
+      "id": 801,
+      "languageArea": 8,
+      "name": 1012310017,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_X.T_SocialMedia_Icon_X",
+      "url": "https://x.com/SilverPalaceIDN",
+      "bEnable": true
+    },
+    "802": {
+      "id": 802,
+      "languageArea": 8,
+      "name": 1012310018,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Youtube.T_SocialMedia_Icon_Youtube",
+      "url": "https://www.youtube.com/@SilverPalace-Official",
+      "bEnable": true
+    },
+    "803": {
+      "id": 803,
+      "languageArea": 8,
+      "name": 1012310019,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Discord.T_SocialMedia_Icon_Discord",
+      "url": "https://discord.gg/silverpalace",
+      "bEnable": true
+    },
+    "804": {
+      "id": 804,
+      "languageArea": 8,
+      "name": 1012310020,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Facebook.T_SocialMedia_Icon_Facebook",
+      "url": "https://www.facebook.com/SilverPalaceID",
+      "bEnable": true
+    },
+    "805": {
+      "id": 805,
+      "languageArea": 8,
+      "name": 1012310022,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_Instagram.T_SocialMedia_Icon_Instagram",
+      "url": "https://www.instagram.com/silverpalace_official/",
+      "bEnable": true
+    },
+    "806": {
+      "id": 806,
+      "languageArea": 8,
+      "name": 1012310023,
+      "icon": "/Game/UI/Common/Atlas/Icon/SocialMedia/T_SocialMedia_Icon_TikTok.T_SocialMedia_Icon_TikTok",
+      "url": "https://www.tiktok.com/@silverpalaceofficial",
+      "bEnable": true
+    }
+  }
+}
