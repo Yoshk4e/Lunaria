@@ -1,6 +1,8 @@
+using Google.Protobuf;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Player.Persistence;
 using Lunaria.Game.Player.Text;
+using Lunaria.Game.Resources;
 using Lunaria.GameServer.Net;
 using Microsoft.Extensions.Logging;
 using Msg;
@@ -19,48 +21,51 @@ public sealed class HandleInitRoleGenderAndName(
         CSInitRoleGenderAndName req
     )
     {
-        SCInitRoleGenderAndName Echo(NamingOutcome outcome)
+        var roles = ctx.Player.Roles;
+        var target = roles.NamingTarget();
+        if (target is null)
+            return Reply(req, NamingOutcome.Rejected((int)EnmTextCode.EnmTextNotAccLogin), null);
+        if (!Enum.IsDefined((RoleLanguage)req.LanguageId))
+            return Reply(req, NamingOutcome.Rejected((int)EnmTextCode.EnmTextInitNameLanguageInvalid), target);
+
+        var outcome = roles.CheckNaming(req.Gender, req.RoleName.Span, req.SecondRoleName.Span, ctx.Assets.RoleNaming);
+        if (!outcome.AllOk) return Reply(req, outcome, target);
+
+        try
         {
-            return new SCInitRoleGenderAndName {
-                Gender = req.Gender,
-                GenderResult = outcome.GenderResult,
-                RoleName = req.RoleName,
-                RoleNameResult = outcome.RoleNameResult,
-                SecondRoleName = req.SecondRoleName,
-                SecondRoleNameResult = outcome.SecondRoleNameResult
+            var named = target with {
+                Gender = (int)req.Gender,
+                Name = TextValidator.AsUtf8(req.RoleName.Span)!,
+                SecondName = TextValidator.AsUtf8(req.SecondRoleName.Span)!
             };
+            var row = await repo.InitializeNamingAsync(ctx.Player.Account.Id!.Value, named, ctx.Player.UtcNow).ConfigureAwait(false);
+            roles.Refresh(row);
+            logger.LogInformation("role {RoleId} named with discriminator {NameCode}", row.Id, row.NameCode);
+            return Reply(req, NamingOutcome.Ok, roles.Get(row.Id));
         }
-
-        if (ctx.Player.Roles.IsEmpty)
-            return Echo(NamingOutcome.Rejected((int)EnmTextCode.EnmTextNotAccLogin));
-
-        var candidates = new[] {
-            TextValidator.ValidatePlayerName(req.RoleName.Span) is null ? TextValidator.AsUtf8(req.RoleName.Span) : null,
-            TextValidator.ValidatePlayerName(req.SecondRoleName.Span) is null ? TextValidator.AsUtf8(req.SecondRoleName.Span) : null
-        };
-
-        var taken = new List<string>();
-
-        foreach (var candidate in candidates.OfType<string>())
+        catch (RoleRepositoryException ex) when (ex.Error == RoleRepositoryError.NameCodeExhausted)
         {
-            try
-            {
-                if (await repo.NameTakenAsync(candidate).ConfigureAwait(false))
-                    taken.Add(candidate);
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "name availability check failed");
-                return Echo(NamingOutcome.Rejected((int)EnmTextCode.EnmTextCreateRoleRetInitRoleDataFail));
-            }
+            return Reply(req, NamingOutcome.Rejected((int)EnmTextCode.EnmTextNameCodeExhausted), target);
         }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "role {RoleId} naming failed", target.Id);
+            return Reply(req, NamingOutcome.Rejected((int)EnmTextCode.EnmTextNameAllocBusy), target);
+        }
+    }
 
-        var outcome = ctx.Player.Roles.ApplyNaming(
-            (int)req.Gender, req.RoleName.Span, req.SecondRoleName.Span, name => taken.Contains(name));
-
-        if (outcome.AllOk)
-            logger.LogInformation("role {RoleId} named", ctx.Player.Roles.Active()?.Id);
-
-        return Echo(outcome);
+    private static SCInitRoleGenderAndName Reply(CSInitRoleGenderAndName req, NamingOutcome outcome, RoleState? role)
+    {
+        var initialized = role is { Initialized: true };
+        return new SCInitRoleGenderAndName {
+            Gender = initialized ? (EnmGender)role!.Gender : req.Gender,
+            GenderResult = outcome.GenderResult,
+            RoleName = initialized ? ByteString.CopyFromUtf8(role!.Name) : req.RoleName,
+            RoleNameResult = outcome.RoleNameResult,
+            SecondRoleName = initialized ? ByteString.CopyFromUtf8(role!.SecondName) : req.SecondRoleName,
+            SecondRoleNameResult = outcome.SecondRoleNameResult,
+            NameCode = role?.NameCode ?? 0,
+            NextRenameTime = role?.NextRenameTime ?? 0
+        };
     }
 }

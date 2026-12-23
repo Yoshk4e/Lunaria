@@ -7,5 +7,9 @@ public sealed record RoleRow(
     string Name,
     string SecondName,
     int Gender,
-    bool Initialized
+    bool Initialized,
+    int NameCode,
+    long NextRenameTime,
+    long NextSecondRenameTime,
+    DateTime? LastLoginAt
 );

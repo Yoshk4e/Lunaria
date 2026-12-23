@@ -1,0 +1,89 @@
+{
+  "P_DoubleWidthCodePointTable": {
+    "1": {
+      "id": 1,
+      "codePointBegin": 4352,
+      "codePointEnd": 4607
+    },
+    "2": {
+      "id": 2,
+      "codePointBegin": 11904,
+      "codePointEnd": 12351
+    },
+    "3": {
+      "id": 3,
+      "codePointBegin": 12353,
+      "codePointEnd": 12543
+    },
+    "4": {
+      "id": 4,
+      "codePointBegin": 12549,
+      "codePointEnd": 12591
+    },
+    "5": {
+      "id": 5,
+      "codePointBegin": 12593,
+      "codePointEnd": 12686
+    },
+    "6": {
+      "id": 6,
+      "codePointBegin": 12784,
+      "codePointEnd": 12799
+    },
+    "7": {
+      "id": 7,
+      "codePointBegin": 13312,
+      "codePointEnd": 19903
+    },
+    "8": {
+      "id": 8,
+      "codePointBegin": 19968,
+      "codePointEnd": 40959
+    },
+    "9": {
+      "id": 9,
+      "codePointBegin": 43360,
+      "codePointEnd": 43391
+    },
+    "10": {
+      "id": 10,
+      "codePointBegin": 44032,
+      "codePointEnd": 55203
+    },
+    "11": {
+      "id": 11,
+      "codePointBegin": 55216,
+      "codePointEnd": 55295
+    },
+    "12": {
+      "id": 12,
+      "codePointBegin": 63744,
+      "codePointEnd": 64255
+    },
+    "13": {
+      "id": 13,
+      "codePointBegin": 65377,
+      "codePointEnd": 65500
+    },
+    "14": {
+      "id": 14,
+      "codePointBegin": 110576,
+      "codePointEnd": 110959
+    },
+    "15": {
+      "id": 15,
+      "codePointBegin": 131072,
+      "codePointEnd": 192095
+    },
+    "16": {
+      "id": 16,
+      "codePointBegin": 194560,
+      "codePointEnd": 195103
+    },
+    "17": {
+      "id": 17,
+      "codePointBegin": 196608,
+      "codePointEnd": 205743
+    }
+  }
+}

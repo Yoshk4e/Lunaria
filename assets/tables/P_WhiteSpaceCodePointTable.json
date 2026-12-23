@@ -1,0 +1,14 @@
+{
+  "P_WhiteSpaceCodePointTable": {
+    "1": {
+      "id": 1,
+      "codePointBegin": 32,
+      "codePointEnd": 32
+    },
+    "2": {
+      "id": 2,
+      "codePointBegin": 12288,
+      "codePointEnd": 12288
+    }
+  }
+}

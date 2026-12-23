@@ -2,6 +2,6 @@ namespace Lunaria.Game.Player.Persistence;
 
 public enum RoleRepositoryError
 {
-    NameTaken,
+    NameCodeExhausted,
     CapReached
 }

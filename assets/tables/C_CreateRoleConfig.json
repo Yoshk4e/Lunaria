@@ -1,0 +1,79 @@
+{
+  "C_CreateRoleConfig": {
+    "1": {
+      "id": 1,
+      "key": "InitialPhase",
+      "value": "StartCreateRole"
+    },
+    "2": {
+      "id": 2,
+      "key": "NameLengthLimit",
+      "value": "14"
+    },
+    "3": {
+      "id": 3,
+      "key": "NameNumberLengthLimit",
+      "value": "6"
+    },
+    "4": {
+      "id": 4,
+      "key": "SensitiveWordTimeoutSeconds",
+      "value": "6"
+    },
+    "5": {
+      "id": 5,
+      "key": "PuzzleID",
+      "value": "100"
+    },
+    "6": {
+      "id": 6,
+      "key": "PreScenarioID",
+      "value": "20032"
+    },
+    "7": {
+      "id": 7,
+      "key": "PostScenarioID_Male",
+      "value": "20069"
+    },
+    "8": {
+      "id": 8,
+      "key": "PostScenarioID_Female",
+      "value": "20033"
+    },
+    "9": {
+      "id": 9,
+      "key": "NextMapID",
+      "value": "205001001001"
+    },
+    "10": {
+      "id": 10,
+      "key": "Tips_NameTooLong",
+      "value": "1011200007"
+    },
+    "11": {
+      "id": 11,
+      "key": "Tips_NameNumberTooLong",
+      "value": "1011220073"
+    },
+    "12": {
+      "id": 12,
+      "key": "Tips_InvalidWord",
+      "value": "1011200013"
+    },
+    "13": {
+      "id": 13,
+      "key": "Tips_SensitiveWord",
+      "value": "1011200008"
+    },
+    "14": {
+      "id": 14,
+      "key": "Tips_SensitiveWordTimeout",
+      "value": "1011200012"
+    },
+    "15": {
+      "id": 15,
+      "key": "Tips_DuplicatedName",
+      "value": "1011200010"
+    }
+  }
+}

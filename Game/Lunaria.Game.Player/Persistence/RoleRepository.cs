@@ -17,7 +17,8 @@ public sealed class RoleRepository(
         return await db.Roles.AsNoTracking()
             .Where(r => r.AccountId == accountId)
             .OrderBy(r => r.Id)
-            .Select(r => new RoleRow(r.Id, r.AccountId, r.Slot, r.Name, r.SecondName, r.Gender, r.Initialized))
+            .Select(r => new RoleRow(r.Id, r.AccountId, r.Slot, r.Name, r.SecondName, r.Gender, r.Initialized,
+                r.NameCode, r.NextRenameTime, r.NextSecondRenameTime, r.LastLoginAt))
             .ToListAsync(cancellationToken);
     }
 
@@ -54,7 +55,7 @@ public sealed class RoleRepository(
         }
 
         logger.LogInformation("role {RoleId} created for account {AccountId} in slot {Slot}", role.Id, accountId, slot);
-        return new RoleRow(role.Id, role.AccountId, role.Slot, role.Name, role.SecondName, role.Gender, role.Initialized);
+        return ToRow(role);
     }
 
     public async Task SaveAsync(RoleState role, CancellationToken cancellationToken = default)
@@ -74,6 +75,10 @@ public sealed class RoleRepository(
         row.SecondName = role.SecondName;
         row.Gender = role.Gender;
         row.Initialized = role.Initialized;
+        row.NameCode = role.NameCode;
+        row.NextRenameTime = role.NextRenameTime;
+        row.NextSecondRenameTime = role.NextSecondRenameTime;
+        row.LastLoginAt = role.LastLoginAt;
         row.UpdatedAt = DateTime.UtcNow;
 
         try
@@ -86,20 +91,38 @@ public sealed class RoleRepository(
         }
     }
 
-    public async Task<bool> NameTakenAsync(string name, CancellationToken cancellationToken = default)
+    public async Task<RoleRow> InitializeNamingAsync(long accountId, RoleState namedRole,
+        DateTimeOffset now, CancellationToken cancellationToken = default)
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-
-        return await db.Roles.AsNoTracking()
-            .AnyAsync(r => r.Initialized && r.Name == name, cancellationToken);
+        // SQLite serializes writers so two accounts cannot reserve the same name and code.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var row = await db.Roles.SingleAsync(r => r.Id == namedRole.Id && r.AccountId == accountId, cancellationToken);
+        if (!row.Initialized)
+        {
+            var lastCode = await db.Roles.Where(r => r.Initialized && r.Name == namedRole.Name)
+                .MaxAsync(r => (int?)r.NameCode, cancellationToken) ?? 0;
+            if (lastCode == int.MaxValue)
+                throw new RoleRepositoryException(RoleRepositoryError.NameCodeExhausted);
+            row.Name = namedRole.Name;
+            row.SecondName = namedRole.SecondName;
+            row.Gender = namedRole.Gender;
+            row.NameCode = lastCode + 1;
+            row.Initialized = true;
+            row.UpdatedAt = now.UtcDateTime;
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        await transaction.CommitAsync(cancellationToken);
+        return ToRow(row);
     }
+
+    private static RoleRow ToRow(Role role) => new(role.Id, role.AccountId, role.Slot,
+        role.Name, role.SecondName, role.Gender, role.Initialized, role.NameCode,
+        role.NextRenameTime, role.NextSecondRenameTime, role.LastLoginAt);
 
     private static RoleRepositoryException ClassifyUnique(DbUpdateException ex)
     {
         var message = ex.InnerException?.Message ?? ex.Message;
-
-        if (message.Contains("idx_roles_name") || message.Contains("roles.name"))
-            throw new RoleRepositoryException(RoleRepositoryError.NameTaken);
 
         if (message.Contains("roles.slot") || message.Contains("IX_roles_account_id_slot")
                                            || message.Contains("roles.AccountId"))

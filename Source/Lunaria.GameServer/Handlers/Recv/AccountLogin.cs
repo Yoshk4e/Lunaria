@@ -69,7 +69,9 @@ public sealed class HandleAccountLogin(
             return Failure(bound);
         }
 
-        ctx.Player.Account.SetOrigin(attempt.ChannelName, attempt.Udid);
+        ctx.Player.Account.SetOrigin(attempt.ChannelName, attempt.Udid,
+            new Lunaria.Game.Player.Managers.ProfilePlatform(Enum.IsDefined(req.PlatId) ? req.PlatId : EnmPlatID.EnmPidUnknown,
+                attempt.ChannelName, attempt.ChannelUid, req.ChannelUsername.ToStringUtf8()));
         ctx.Player.Roles.Load(rows);
 
         logger.LogInformation(
@@ -81,7 +83,7 @@ public sealed class HandleAccountLogin(
             ConnectIdentifyId = ctx.Player.SessionId,
             WorldId = 1,
             Timestamp = ctx.Player.UtcNow.ToUnixTimeSeconds(),
-            BriefRole = ctx.Player.Roles.Newest() is {} newest ? new RoleListBriefInfo { RoleId = (ulong)newest.Id } : null,
+            BriefRole = ctx.Player.Roles.Newest() is { } newest ? new RoleListBriefInfo { RoleId = (ulong)newest.Id } : null,
             Userid = ByteString.CopyFromUtf8(ctx.Player.Account.Userid)
         };
     }

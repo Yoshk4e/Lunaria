@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Lunaria.Game.Player.Text;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.Game.Player.Managers;
@@ -13,62 +14,36 @@ public sealed partial class RoleManager
         if (name is null || name.Length == 0)
             return (int)EnmTextCode.EnmTextIllegalRoleName;
 
-        if (name.Length > (int)EnmSizeLimit.MaxNameLen)
+        if (raw.Length > (int)EnmSizeLimit.MaxNameLen)
             return (int)EnmTextCode.EnmTextRoleNameTooLong;
 
         return null;
     }
 
-    /// <summary>Check every field before making changes. The client needs all three result codes.</summary>
-    public NamingOutcome ApplyNaming(
-        int gender,
+    /// <summary>The client needs separate results for gender and both names.</summary>
+    public NamingOutcome CheckNaming(
+        EnmGender gender,
         ReadOnlySpan<byte> roleName,
         ReadOnlySpan<byte> secondRoleName,
-        Func<string, bool> nameTaken
+        RoleNamingAssets rules
     )
     {
-        if (Target() is not {} target)
+        if (NamingTarget() is not {} target)
             return NamingOutcome.Rejected((int)EnmTextCode.EnmTextNotAccLogin);
 
         if (target.Initialized)
-            return NamingOutcome.Rejected((int)EnmTextCode.EnmTextRoleNameSetted);
+            return new NamingOutcome((int)EnmTextCode.EnmTextGenderSetted,
+                (int)EnmTextCode.EnmTextRoleNameSetted, (int)EnmTextCode.EnmTextRoleNameSetted);
 
-        var genderResult = gender is (int)EnmGender.Male or (int)EnmGender.Female ? 0 : (int)EnmTextCode.EnmTextGenderParamWrong;
+        var genderResult = gender is EnmGender.Male or EnmGender.Female ? 0 : (int)EnmTextCode.EnmTextGenderParamWrong;
 
-        int nameResult = 0, secondResult = 0;
-        string? name = null, second = null;
-
-        if (TextValidator.ValidatePlayerName(roleName) is {} nameCode)
-            nameResult = nameCode;
-        else
-            name = TextValidator.AsUtf8(roleName);
-
-        if (TextValidator.ValidatePlayerName(secondRoleName) is {} secondCode)
-            secondResult = secondCode;
-        else
-            second = TextValidator.AsUtf8(secondRoleName);
-
-        if (genderResult != 0 || nameResult != 0 || secondResult != 0)
-            return new NamingOutcome(genderResult, nameResult, secondResult);
-
-        var exists = (int)EnmTextCode.EnmTextCreateRoleRetNameExist;
-
-        if (nameTaken(name!))
-            return new NamingOutcome(genderResult, exists, secondResult);
-
-        if (nameTaken(second!))
-            return new NamingOutcome(genderResult, nameResult, exists);
-
-        Replace(target with {
-            Gender = gender,
-            Name = name!,
-            SecondName = second!,
-            Initialized = true
-        });
-
-        return NamingOutcome.Ok;
+        var nameResult = TextValidator.ValidatePlayerName(roleName, rules) ?? 0;
+        var secondResult = TextValidator.ValidatePlayerName(secondRoleName, rules) ?? 0;
+        if (nameResult == 0 && secondResult == 0 && roleName.SequenceEqual(secondRoleName))
+            secondResult = (int)EnmTextCode.EnmTextRoleNameSame;
+        return new NamingOutcome(genderResult, nameResult, secondResult);
     }
 
     /// <summary>Auto-creation can send naming before CS_ROLE_LOGIN. Use the newest role in that case.</summary>
-    private RoleState? Target() => Active() ?? Newest();
+    public RoleState? NamingTarget() => Active() ?? Newest();
 }

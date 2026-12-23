@@ -11,6 +11,10 @@ public sealed record RoleState
     public int Gender { get; init; }
 
     public bool Initialized { get; init; }
+    public int NameCode { get; init; }
+    public long NextRenameTime { get; init; }
+    public long NextSecondRenameTime { get; init; }
+    public DateTime? LastLoginAt { get; init; }
 
     public static RoleState FromRow(RoleRow row) => new() {
         Id = row.Id,
@@ -18,6 +22,10 @@ public sealed record RoleState
         Name = row.Name,
         SecondName = row.SecondName,
         Gender = row.Gender,
-        Initialized = row.Initialized
+        Initialized = row.Initialized,
+        NameCode = row.NameCode,
+        NextRenameTime = row.NextRenameTime,
+        NextSecondRenameTime = row.NextSecondRenameTime,
+        LastLoginAt = row.LastLoginAt
     };
 }

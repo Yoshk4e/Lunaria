@@ -1,5 +1,6 @@
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Player.Persistence;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.Game.Player.Managers;
@@ -22,12 +23,16 @@ public sealed partial class RoleManager : TrackedObject
 
     public bool HasActive => _active is not null;
 
+    [Untracked]
+    public bool TodayFirstLogin { get; private set; }
+
     public void Load(IEnumerable<RoleRow> rows)
     {
         _roles.Clear();
         _roles.AddRange(rows.Select(RoleState.FromRow).OrderBy(r => r.Id));
         AcceptLoadedState();
         _active = null;
+        TodayFirstLogin = false;
     }
 
     public RoleState Adopt(RoleRow row)
@@ -61,12 +66,25 @@ public sealed partial class RoleManager : TrackedObject
 
     public void MarkPersisted(long roleId) => _roles.Changes.AcceptKey(roleId);
 
+    public void Refresh(RoleRow row)
+    {
+        Replace(RoleState.FromRow(row));
+        MarkPersisted(row.Id);
+    }
+
+    public void RecordLogin(DateTimeOffset now)
+    {
+        var role = Active() ?? throw new InvalidOperationException("Cannot record login without an active role.");
+        TodayFirstLogin = role.LastLoginAt is not {} last || last < GameDay.Start(now).UtcDateTime;
+        Replace(role with { LastLoginAt = now.UtcDateTime });
+    }
+
     private void Replace(RoleState role)
     {
         var index = _roles.FindIndex(r => r.Id == role.Id);
 
         if (index < 0)
-            return;
+            throw new InvalidOperationException($"Unknown role {role.Id}.");
 
         _roles[index] = role;
     }

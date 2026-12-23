@@ -9,6 +9,7 @@ public sealed class AccountManager
     public string Userid { get; private set; } = "";
     public string ChannelName { get; private set; } = "";
     public string Udid { get; private set; } = "";
+    public ProfilePlatform Origin { get; private set; } = new(EnmPlatID.EnmPidUnknown, "", "", "");
 
     public DateTimeOffset BoundAt { get; private set; }
 
@@ -28,9 +29,10 @@ public sealed class AccountManager
         return 0;
     }
 
-    public void SetOrigin(string channelName, string udid)
+    public void SetOrigin(string channelName, string udid, ProfilePlatform? platform = null)
     {
         ChannelName = channelName;
         Udid = udid;
+        Origin = platform ?? new(EnmPlatID.EnmPidUnknown, channelName, "", "");
     }
 }

@@ -11,7 +11,7 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
     {
         if (!ctx.Player.IsLoggedIn) return new SCCharacterListRsp { Result = (int)EnmTextCode.EnmTextNotAccLogin };
         if (ctx.Player.HasActiveRole) return new SCCharacterListRsp { Result = 0, List = { ctx.Player.Characters.ListData() } };
-        if (ctx.Player.Roles.Newest() is not {} newest) return new SCCharacterListRsp { Result = 0 };
+        if (ctx.Player.Roles.Newest() is not { } newest) return new SCCharacterListRsp { Result = 0 };
         try
         {
             return new SCCharacterListRsp { Result = 0, List = { await store.PreviewCharactersAsync(ctx.Player, newest.Id).ConfigureAwait(false) } };
@@ -32,6 +32,7 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
         {
             await store.SaveAsync(ctx.Player).ConfigureAwait(false);
             var next = await store.LoadAsync(ctx.Player, (long)requestedRole, ctx.Player.UtcNow).ConfigureAwait(false);
+            await store.SaveAsync(next).ConfigureAwait(false);
             ctx.ReplacePlayer(next);
             return 0;
         }

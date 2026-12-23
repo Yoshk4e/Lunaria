@@ -1,21 +1,18 @@
 using System.Text;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.Game.Player.Text;
 
 public static class TextValidator
 {
-    /// <summary>Match the client's name length rule: ASCII counts as 1 and multibyte characters as 2.</summary>
-    public const int MaxNameWeight = 14;
-
-    public static int NameWeight(string s) =>
-        s.Sum(c => Encoding.UTF8.GetByteCount(char.ToString(c)) > 1 ? 2 : 1);
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     public static string? AsUtf8(ReadOnlySpan<byte> raw)
     {
         try
         {
-            return Encoding.UTF8.GetString(raw);
+            return StrictUtf8.GetString(raw);
         }
         catch (DecoderFallbackException)
         {
@@ -23,35 +20,50 @@ public static class TextValidator
         }
     }
 
-    public static int? ValidatePlayerName(ReadOnlySpan<byte> raw)
+    public static int? ValidatePlayerName(ReadOnlySpan<byte> raw, RoleNamingAssets rules)
     {
         var s = AsUtf8(raw);
 
         if (s is null || s.Length == 0)
             return (int)EnmTextCode.EnmTextIllegalRoleName;
 
-        if (NameWeight(s) > MaxNameWeight)
+        if (raw.Length > (int)EnmSizeLimit.MaxNameLen)
             return (int)EnmTextCode.EnmTextRoleNameTooLong;
+
+        uint weight = 0;
+        var digits = 0;
+        foreach (var rune in s.EnumerateRunes())
+        {
+            if (rules.CharacterWeight(rune.Value) is not { } length)
+                return (int)EnmTextCode.EnmTextIllegalRoleName;
+            weight += length;
+            if (rules.IsNumber(rune.Value)) digits++;
+        }
+
+        if (weight > rules.NameLengthLimit)
+            return (int)EnmTextCode.EnmTextRoleNameTooLong;
+        if (digits > rules.NameNumberLengthLimit)
+            return (int)EnmTextCode.EnmTextRoleNameTooManyDigits;
 
         return null;
     }
 
-    public static int? CheckText(int eventType, ReadOnlySpan<byte> text)
+    public static int? CheckText(int eventType, ReadOnlySpan<byte> text, RoleNamingAssets rules)
     {
         var illegal = (int)EnmTextCode.EnmTextCheckTextIllegal;
 
-        var validEvent = eventType >= (int)FenceEventType.EnmFenceEventName
-                         && eventType < (int)FenceEventType.EnmFenceEventMax;
+        var validEvent = Enum.IsDefined((FenceEventType)eventType)
+                         && eventType is > (int)FenceEventType.EnmFenceEventInvalid and < (int)FenceEventType.EnmFenceEventMax;
 
         if (!validEvent)
-            return illegal;
+            return (int)EnmTextCode.EnmTextCheckEventTypeNotExist;
 
         var s = AsUtf8(text);
 
         if (s is null || s.Length == 0 || s.Length > (int)EnmSizeLimit.MaxCheckTextLen)
             return illegal;
 
-        if (eventType == (int)FenceEventType.EnmFenceEventName && NameWeight(s) > MaxNameWeight)
+        if (eventType == (int)FenceEventType.EnmFenceEventName && ValidatePlayerName(text, rules) is not null)
             return illegal;
 
         return null;

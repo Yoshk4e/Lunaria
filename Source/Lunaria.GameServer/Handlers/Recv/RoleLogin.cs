@@ -1,5 +1,6 @@
 using Lunaria.GameServer.Net;
 using Lunaria.GameServer.Services;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.GameServer.Handlers.Recv;
@@ -15,7 +16,10 @@ public sealed class HandleRoleLogin(RoleSessionService sessions)
             Result = code,
             MapId = code == 0 ? ctx.Player.Map.SpawnMap : 0,
             CurrentSavepoint = code == 0 ? ctx.Player.Map.Savepoint : 0,
-            TodayFirstLogin = false
+            TodayFirstLogin = code == 0 && ctx.Player.Roles.TodayFirstLogin,
+            IsInitedName = code == 0 && ctx.Player.Roles.Active()!.Initialized,
+            LoginId = code == 0 ? ctx.Player.SessionId : 0,
+            TimeZoneOffsetSeconds = GameDay.TimeZoneOffsetSeconds
         };
     }
 }

@@ -9,6 +9,10 @@ public sealed class Role
     public string SecondName { get; set; } = "";
     public int Gender { get; set; }
     public bool Initialized { get; set; }
+    public int NameCode { get; set; }
+    public long NextRenameTime { get; set; }
+    public long NextSecondRenameTime { get; set; }
+    public DateTime? LastLoginAt { get; set; }
 
     /// <summary>Highest allocated character ID, or 0. Restore it at login to prevent ID reuse.</summary>
     public long LastMintedInstId { get; set; }

@@ -1,0 +1,14 @@
+{
+  "P_NumberCodePointTable": {
+    "1": {
+      "id": 1,
+      "codePointBegin": 48,
+      "codePointEnd": 57
+    },
+    "2": {
+      "id": 2,
+      "codePointBegin": 65296,
+      "codePointEnd": 65305
+    }
+  }
+}
