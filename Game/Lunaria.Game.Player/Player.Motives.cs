@@ -75,6 +75,7 @@ public sealed partial class Player
 
         Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeNormal));
         Gameplay.Publish(new VitalsChanged(touched));
+        RefreshGlobalUnlocks();
         return 0;
     }
 
@@ -173,6 +174,7 @@ public sealed partial class Player
         RetryStoredMotives(UtcNow);
         Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeMotiveLevelUp));
         RefreshMotiveHolder(motiveUniq);
+        RefreshGlobalUnlocks();
         return new MotiveLevelOutcome(Code: 0, oldLevel, granted.NewLevel, recycle) {
             Exp = Motives.Get(motiveUniq)!.Exp,
             Delivery = recycle.Count > 0 ? GrantRewards(recycle, EnmItemReason.EnmItemChangeMotiveLevelUpRecycle) : RewardDelivery.Empty

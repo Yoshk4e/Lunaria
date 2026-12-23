@@ -104,6 +104,7 @@ public sealed partial class Player
         EnmItemReason bagReason = EnmItemReason.EnmItemChangeNormal
     )
     {
+        SettleHouseProduction(UtcNow);
         if (!Bag.CanAfford(items))
         {
             Log.Event("purchase refused, the bag lacks {ItemsCount} cost lines", items.Count);

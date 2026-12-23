@@ -237,8 +237,15 @@ public sealed partial class MotiveManager : TrackedObject
             if (motive.EquipedTarget != 0)
                 return ((int)EnmTextCode.EnmTextMotiveEquiped, []);
 
-            if (assets.Motives.DecomposeRewards(motive.MotiveId) is null || assets.Motives.IsSouvenir(motive.MotiveId))
+            if (assets.Motives.IsSouvenir(motive.MotiveId))
+                return ((int)EnmTextCode.EnmTextMotiveDecomposeSouvenir, []);
+
+            if (assets.Motives.DecomposeRewards(motive.MotiveId) is null)
                 return ((int)EnmTextCode.EnmTextMotiveDecomposeSsr, []);
+
+            if (motive.Level > assets.Motives.MinLevel || motive.Exp != 0
+                || motive.BreakLevel > assets.Motives.MinBreak || motive.RefineLevel > assets.Motives.MinRefine)
+                return ((int)EnmTextCode.EnmTextMotiveDecomposeDeveloped, []);
 
             states.Add(motive);
         }
