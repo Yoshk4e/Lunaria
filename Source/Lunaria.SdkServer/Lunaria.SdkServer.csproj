@@ -11,8 +11,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="hotupdate_manifest.json" CopyToOutputDirectory="PreserveNewest"
-          Condition="Exists('hotupdate_manifest.json')" />
+    <EmbeddedResource Include="../../assets/queryversionres.json"
+                      LogicalName="Lunaria.SdkServer.queryversionres.json" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,3 @@
-using Lunaria.SdkServer.Services;
 using Lunaria.SdkServer.Wire;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -6,11 +5,7 @@ using Microsoft.Extensions.Options;
 namespace Lunaria.SdkServer.Controllers;
 
 [ApiController]
-public sealed class BootstrapController(
-    IOptions<SdkServerOptions> options,
-    HotupdateStore hotupdate,
-    ILogger<BootstrapController> logger
-) : ControllerBase
+public sealed class BootstrapController(IOptions<SdkServerOptions> options) : ControllerBase
 {
     private static readonly string[] Regions = ["CN", "NA"];
 
@@ -46,20 +41,10 @@ public sealed class BootstrapController(
             });
         }
 
-        if (hotupdate.TryReadManifest(out var scanned, out var source))
-        {
-            logger.LogDebug("serving hotupdate manifest from {Source}", source);
-            return File(scanned, "application/json");
-        }
-
-        var manifest = options.Value.HotupdateManifestPath;
-
-        foreach (var candidate in new[] { manifest, Path.Combine(AppContext.BaseDirectory, manifest) })
-            if (System.IO.File.Exists(candidate))
-                return File(System.IO.File.ReadAllBytes(candidate), "application/json");
-
-        logger.LogWarning("Hot updates are enabled but no manifest is available");
-        return StatusCode(StatusCodes.Status503ServiceUnavailable);
+        var manifest = typeof(BootstrapController).Assembly
+            .GetManifestResourceStream("Lunaria.SdkServer.queryversionres.json")
+            ?? throw new InvalidOperationException("The embedded hotupdate manifest is missing.");
+        return File(manifest, "application/json");
     }
 
     [HttpGet("/announcement")]

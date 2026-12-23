@@ -109,21 +109,5 @@ public sealed class HotupdateStore
         return File.Exists(full) ? full : null;
     }
 
-    public bool TryReadManifest(out byte[] bytes, out string source)
-    {
-        var inside = Path.Combine(Root, "hotupdate_manifest.json");
-
-        if (File.Exists(inside))
-        {
-            bytes = File.ReadAllBytes(inside);
-            source = inside;
-            return true;
-        }
-
-        bytes = [];
-        source = "";
-        return false;
-    }
-
     public sealed record HotupdateFile(string Path, long Size);
 }

@@ -10,11 +10,9 @@ public sealed class SdkServerOptions
 
     public string CryptoPrivateKeyPath { get; set; } = "sdk-keys/sdk-private.pem";
 
-    public string HotupdateManifestPath { get; set; } = "hotupdate_manifest.json";
-
     public string HotupdateDir { get; set; } = "hotupdate";
 
-    public bool SkipHotupdate { get; set; } = true;
+    public bool SkipHotupdate { get; set; }
 
     public int WorldId { get; set; } = 1;
 
