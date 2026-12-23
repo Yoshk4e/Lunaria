@@ -25,6 +25,7 @@ public sealed partial class Player
         var expiredMail = Mails.SweepExpired(now.ToUnixTimeSeconds());
         if (expiredMail.Count > 0) messages.Add(new SCMailAddDelNft { DelMailIds = { expiredMail } });
         RetryPendingRewardMail(now);
+        ReissueExpiredBigMonthCardRewards(now);
         RetryStoredCreatures();
         RetryStoredMotives(now);
         if (DailyMissions.AdvanceTime(now))
@@ -32,14 +33,23 @@ public sealed partial class Player
 
         if (RespawnedCollections(now) is { } respawned) messages.Add(respawned);
         messages.AddRange(RespawnedPatrols(now));
+        messages.AddRange(AdvanceExposeDay());
+        if (LockPicking.Settle(WorldSkills.LockPinDurability, now)) messages.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
+        SettleHouseProduction(now);
+        SettleButlers();
+        RefreshAffinityDay();
+        ReconcileAffinityDates();
+        RefreshLetters();
+        if (IntelRisk.Settle(now, Butlers.Scalar(Resources.Tables.ButlerSkillEffect.IntelStaminaLimit, Houses.IsOwned)))
+            messages.Add(IntelRiskNotification());
 
-        var houses = DueHouseIncomeAnnouncements(now);
-        if (houses.Count > 0) messages.Add(new SCHouseIncomeNtf { HouseInfoList = { houses } });
         messages.AddRange(SettleMonthCards(now));
         if (TasksBootstrapped)
             foreach (var outcome in SettleServerTargets())
                 messages.AddRange(outcome.AllNotifications);
         RefreshSignInAttendance();
+        RefreshMultiRewards();
+        BigMonthCards.Refresh(now);
         RefreshActivitySnapshot();
         RefreshGlobalUnlocks();
         return messages;

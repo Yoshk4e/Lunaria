@@ -35,6 +35,10 @@ internal static class LoginRejection
     private static IMessage? Payload(NetContext ctx, IMessage request) => request switch {
         CSAchievementQuery => new SCAchievementQuery { Data = new AchievementData() },
         CSAchievementClaimReward => new SCAchievementClaimReward(),
+        CSGetPoolInfo => new SCGetPoolInfo(),
+        CSDoGacha => new SCDoGachaResult(),
+        CSGachaRebateClaimReq => new SCGachaRebateClaimRsp(),
+        CSGachaSelfSelectClaimReq => new SCGachaSelfSelectClaimRsp(),
         CSBattlePassAward req => new SCBattlePassAward { Id = req.Id },
         CSBattlePassData req => new SCBattlePassData {
             Datas = { req.BattlePassId.Select(id => new CmdOneBattelPassData { Id = id }) }

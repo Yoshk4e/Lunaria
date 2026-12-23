@@ -58,22 +58,67 @@ public sealed partial class Player : TrackedObject
         Motives = new(assets);
         Equipment = new(assets.Equipment, RandomSources.Equipment);
         Characters.Modifiers = BonusModifiers;
-        Gacha = new(assets);
+        Gacha = new(assets.Gacha);
         Tasks = new(assets);
         Collections = new(assets);
         Cases = new(assets);
         Achievements = new(assets.Achievements);
         Houses = new(assets);
+        Profiles = new(assets.Profiles);
+        Settings = new(assets.Settings);
+        CharacterGuideBook = new(assets.Characters);
+        Vehicles = new(assets.Vehicles);
+        Butlers = new(assets.Butlers);
+        Affinities = new(assets.Affinity);
+        Memories = new(assets.Memories);
+        Crafting = new(assets.Crafting);
+        WindRoads = new(assets.WindRoads);
+        Interactions = new(assets.Interactions);
+        WorldSkills = new(assets.WorldSkills);
+        LockPicking = new(assets.LockPicking);
+        FollowRewards = new(assets.FollowRewards);
+        Newspapers = new(assets.Newspapers);
+        Furniture = new(assets.Furniture);
+        BlindBoxes = new(assets.BlindBoxes);
+        Coffee = new(assets.Coffee);
+        Balatro = new(assets.Balatro, id => assets.Balatro.JokerUnlocked(id, item => Bag.CountOf(item) > 0));
+        Abyss = new(assets.Abyss);
+        BattleData = new(assets.BattleData);
+        Blackboards = new(assets.Blackboards);
+        FriendDiscovery = new(assets.Friends, TimeSpan.FromMilliseconds(assets.Policy.FriendDiscovery.SearchCooldownMilliseconds));
+        ChallengeStages = new(assets.ChallengeStages);
+        MultiRewards = new(assets.MultiRewards);
+        BigMonthCards = new(assets.BigMonthCards);
+        Hunts = new(assets.Hunts);
+        PlayerLevelRewards = new(assets.PlayerLevelRewards);
+        InteriorTasks = new(assets.InteriorTasks);
+        Newbies = new(assets.Newbies);
+        TaskActivities = new(assets.TaskActivities);
+        Houses.InteriorResidents = house => new HouseInteriorResidentInfo {
+            HouseId = house, ResidentCharUid = { Butlers.Residents(house).Characters }, HousekeeperCharUid = Butlers.Residents(house).Housekeeper
+        };
+        IntelRisk = new(assets.HouseDispatch);
+        HorseRaces = new(assets.HorseRacing);
+        Houses.Character = id => Characters.Get(id) is { } character && assets.Characters.Get(character.CharacterId) is { } row
+            ? new HouseCharacter(character.CharacterId, character.Level, row.Identity, row.Element) : null;
         DailyMissions = new(assets.DailyMissions, _time);
         Activities = new(assets.Activities);
         SignIn = new(assets.SignIn);
-        BattlePasses = new(assets);
+        BattlePasses = new(assets, _time);
         RegionProgress = new(assets);
         SilverCreatures = new(assets);
         Buffs = new(assets);
         MonthCards = new(assets);
-        Dungeons = new(assets);
-        Wanted = new(assets, RandomSources.Wanted);
+        Dungeons = new(assets, Guid);
+        Dungeons.ExtraWeeklyAttempts = type => Butlers.Effects(Houses.IsOwned)
+            .Where(row => row.SkillEffectType == Resources.Tables.ButlerSkillEffect.WeeklyDungeon && ButlerAssets.DungeonRule(row).DungeonTypes.Contains(type))
+            .Select(row => ButlerAssets.DungeonRule(row).Count).DefaultIfEmpty().Max();
+        Butlers.WeeklySpent = (type, now) => {
+            var used = Dungeons.UsedAttempts(type, now).UsedWeek;
+            var limit = assets.Dungeons.TypeInstance(type)?.LimitParam ?? 0;
+            return used - Math.Min(used, limit);
+        };
+        Wanted = new(assets, Guid, RandomSources.Wanted);
         Cooldowns = new(_time);
         CurrentWeather = (WeatherType)assets.Starter.Weather;
         GameTimeMinutes = assets.Starter.GameTime;
@@ -98,6 +143,29 @@ public sealed partial class Player : TrackedObject
     public RoleManager Roles { get; } = new();
     public MapManager Map { get; }
     public ExposeManager Expose { get; }
+    public CraftingManager Crafting { get; }
+    public WindRoadManager WindRoads { get; }
+    public InteractionManager Interactions { get; }
+    public WorldSkillManager WorldSkills { get; }
+    public LockPickingManager LockPicking { get; }
+    public FollowRewardManager FollowRewards { get; }
+    public NewspaperManager Newspapers { get; }
+    public FurnitureManager Furniture { get; }
+    public BlindBoxManager BlindBoxes { get; }
+    public CoffeeManager Coffee { get; }
+    public BalatroManager Balatro { get; }
+    public AbyssManager Abyss { get; }
+    public BattleDataManager BattleData { get; }
+    public BlackboardManager Blackboards { get; }
+    public FriendDiscoveryManager FriendDiscovery { get; }
+    public ChallengeStageManager ChallengeStages { get; }
+    public MultiRewardManager MultiRewards { get; }
+    public BigMonthCardManager BigMonthCards { get; }
+    public HuntManager Hunts { get; }
+    public PlayerLevelRewardManager PlayerLevelRewards { get; }
+    public InteriorTaskManager InteriorTasks { get; }
+    public NewbieManager Newbies { get; }
+    public TaskActivityManager TaskActivities { get; }
     public CharacterManager Characters { get; }
     public TeamManager Teams { get; }
 
@@ -108,6 +176,10 @@ public sealed partial class Player : TrackedObject
     internal ItemCooldownManager Cooldowns { get; }
     internal WalletManager Wallet { get; }
     public ProgressManager Progress { get; }
+    public IntelRiskManager IntelRisk { get; }
+    public AffinityManager Affinities { get; }
+    public MemoryManager Memories { get; }
+    public HorseRaceManager HorseRaces { get; }
 
     public GuideManager Guides { get; }
     public GlobalEventManager GlobalEvents { get; }
@@ -135,6 +207,11 @@ public sealed partial class Player : TrackedObject
     public AchievementManager Achievements { get; }
 
     public HouseManager Houses { get; }
+    public ProfileManager Profiles { get; }
+    public SettingManager Settings { get; }
+    public CharacterGuideBookManager CharacterGuideBook { get; }
+    public VehicleManager Vehicles { get; }
+    public ButlerManager Butlers { get; }
 
     public DailyMissionManager DailyMissions { get; }
 
@@ -178,8 +255,11 @@ public sealed partial class Player : TrackedObject
         BaseInfo = new RoleBaseInfo {
             RoleId = (ulong)role.Id,
             RoleName = ByteStringUtf8(role.Name),
-            RoleLevel = (int)Progress.TeamLevel,
             Gender = (EnmGender)role.Gender,
+            RoleNameInited = role.Initialized,
+            NameCode = role.NameCode,
+            NextRenameTime = role.NextRenameTime,
+            NextSecondRenameTime = role.NextSecondRenameTime,
             PlayerAttr = { PlayerAttrs() },
             LevelData = LevelData(),
             Money = { Wallet.MoneyData() },

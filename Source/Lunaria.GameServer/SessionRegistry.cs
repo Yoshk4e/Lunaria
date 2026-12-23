@@ -9,6 +9,7 @@ public sealed class SessionRegistry
     private readonly ConcurrentDictionary<string, PlayerHandle> _sessions = [];
 
     public int Online => _sessions.Count;
+    public PlayerHandle? ForRole(long role) => _sessions.Values.FirstOrDefault(handle => handle.RoleId == role && !handle.IsClosed);
 
     public async Task RegisterAsync(string accountKey, PlayerHandle handle)
     {

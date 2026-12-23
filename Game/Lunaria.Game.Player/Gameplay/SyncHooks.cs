@@ -132,11 +132,15 @@ internal sealed class SyncHooks :
             changes.Add(ntf);
     }
 
-    public void Handle(Player p, CharacterLeveled e, PlayerChanges changes) =>
+    public void Handle(Player p, CharacterLeveled e, PlayerChanges changes)
+    {
+        p.RefreshDispatchedCharacter(e.InstanceId);
         Handle(p, new CharactersChanged([e.InstanceId]), changes);
+    }
 
     public void Handle(Player p, CharactersAcquired e, PlayerChanges changes)
     {
+        p.RefreshAffinityDay();
         foreach (var character in e.Characters)
             changes.Add(new SCCharacterNewcomerNtf { Newcomer = character });
     }
@@ -161,6 +165,8 @@ internal sealed class SyncHooks :
 
     public void Handle(Player p, WantedResourcesChanged e, PlayerChanges changes)
     {
+        p.SyncWantedCurrency(e.Before);
+        p.SyncWantedGems(e.Before, e.AwardType, changes);
         var resource = p.Wanted.ToResource();
         var blesses = Added(resource.BlessIds, e.Before.BlessIds);
         var relics = Added(resource.RelicsIds, e.Before.RelicsIds);
@@ -182,7 +188,7 @@ internal sealed class SyncHooks :
                 Type = (uint)(e.AwardType == EWantedAwardType.AddCreatureSelect ? EWantedAwardType.AddCreatureSelect : EWantedAwardType.AddOneCreature),
                 Bionics = { resource.Bionics }
             });
-            foreach (var attrib in p.Wanted.BionicsAttribData([], p.Progress.WorldLevel))
+            foreach (var attrib in p.Wanted.BionicsAttribData([]))
                 changes.Add(new SCWantedBionicsAttribNtf { Data = attrib });
         }
     }

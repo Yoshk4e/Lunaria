@@ -12,9 +12,10 @@ public sealed partial class Player
         if (Account.Id is { } accountId)
         {
             next.Account.Bind(accountId, Account.AccountKey, Account.Userid, Account.BoundAt);
-            next.Account.SetOrigin(Account.ChannelName, Account.Udid);
+            next.Account.SetOrigin(Account.ChannelName, Account.Udid, Account.Origin);
             next.Roles.Load(Roles.All.Select(role => new RoleRow(role.Id, accountId, role.Slot,
-                role.Name, role.SecondName, role.Gender, role.Initialized)));
+                role.Name, role.SecondName, role.Gender, role.Initialized, role.NameCode,
+                role.NextRenameTime, role.NextSecondRenameTime, role.LastLoginAt)));
         }
         return next;
     }
@@ -22,6 +23,11 @@ public sealed partial class Player
     public void InitializeRoleState(DateTimeOffset now, bool hasSave = false)
     {
         using var operationTime = BeginOperation(now);
+        if (Roles.Active() is { Initialized: true } role)
+        {
+            Profiles.Initialize((Msg.EnmGender)role.Gender);
+            Profiles.SetPlatform(Account.Origin);
+        }
         ClearActivitySession();
         ExpireInventory(now);
         foreach (var motive in Motives.All.ToArray())
@@ -31,11 +37,12 @@ public sealed partial class Player
             if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId)?.EquipedTarget != character.InstId)
                 Characters.ForceClearMotiveSlot(character.InstId);
 
-        Guid.Adopt(new[] { Guid.LastMinted,
+        Guid.Adopt(new[] { Guid.LastMinted, Balatro.Run?.RunUid ?? 0, Balatro.Run?.BlindUid ?? 0,
             Motives.All.Select(m => m.UniqId).DefaultIfEmpty().Max(),
             Mails.Entries.Select(m => (ulong)m.MailId).DefaultIfEmpty().Max() }.Max());
         TasksBootstrapped = false;
         Tasks.EnsureStarted();
+        Vehicles.Initialize(Guid);
         InstallQuestGates();
         // An empty saved bag or wallet may already have been spent.
         if (!hasSave) GrantStarterState();
@@ -46,9 +53,12 @@ public sealed partial class Player
             Skills.GrantStarter(Characters);
         }
         Mails.SweepExpired(now.ToUnixTimeSeconds());
+        ReissueExpiredBigMonthCardRewards(now);
+        SettleLevelMilestones();
         Progress.Regenerate(now);
         RetryStoredCreatures();
         RetryStoredMotives(now);
+        Roles.RecordLogin(now);
         CompleteRoleLogin();
     }
 }

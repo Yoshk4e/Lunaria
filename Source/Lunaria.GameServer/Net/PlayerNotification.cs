@@ -1,7 +1,9 @@
 namespace Lunaria.GameServer.Net;
 
 
-public enum PlayerNotification
+public abstract record PlayerNotification
 {
-    TakeOver
+    public static PlayerNotification TakeOver { get; } = new TakeOverRequest();
+    private sealed record TakeOverRequest : PlayerNotification;
+    public sealed record Message(long RoleId, Google.Protobuf.IMessage Body) : PlayerNotification;
 }

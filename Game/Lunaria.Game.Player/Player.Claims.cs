@@ -20,8 +20,8 @@ public sealed partial class Player
     public (int Code, uint Level, IReadOnlyList<ItemGrant> Items, RewardDelivery Delivery) ClaimBattlePassAwards(uint passId)
     {
         using var operationTime = BeginOperation();
-        if (!BattlePasses.Exists(passId))
-            return ((int)EnmTextCode.EnmTextBattlePassNotExist, 0, [], RewardDelivery.Empty);
+        var code = BattlePasses.CheckOpen(passId);
+        if (code != 0) return (code, 0, [], RewardDelivery.Empty);
         var levels = BattlePasses.ClaimableLevels(passId);
         if (levels.Count == 0)
             return ((int)EnmTextCode.EnmTextBattlePassLevelAward, 0, [], RewardDelivery.Empty);

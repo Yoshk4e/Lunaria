@@ -18,8 +18,10 @@ using Microsoft.Extensions.Options;
 
 if (args.Length > 0 && args[0] == "--validate-content")
 {
-    var warnings = ContentValidator.Validate(args.Length > 1 ? args[1] : "assets");
+    var directory = args.Length > 1 ? args[1] : "assets";
+    var warnings = ContentValidator.Validate(directory);
     foreach (var warning in warnings) Console.WriteLine($"WARNING: {warning}");
+    await new GameData(directory).StartAsync(CancellationToken.None);
     Console.WriteLine($"Content validation: {warnings.Count} warning(s). Warnings are advisory.");
     return;
 }
@@ -83,6 +85,14 @@ builder.Services.AddSingleton<GuideRepository>();
 builder.Services.AddSingleton<MailRepository>();
 builder.Services.AddSingleton<RoleSaveRepository>();
 builder.Services.AddSingleton<RoleStateStore>();
+builder.Services.AddSingleton<ProfileRepository>();
+builder.Services.AddSingleton<BattleLogRepository>();
+builder.Services.AddSingleton<ChatRepository>();
+builder.Services.AddSingleton<SocialRepository>();
+builder.Services.AddSingleton<ChatService>();
+builder.Services.AddSingleton<SocialViews>();
+builder.Services.AddSingleton<FriendDiscoveryRepository>();
+builder.Services.AddSingleton<FriendDiscoveryService>();
 builder.Services.AddSingleton<RoleSessionService>();
 
 builder.Services.AddHttpClient("gateway");

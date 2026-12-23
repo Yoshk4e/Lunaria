@@ -24,10 +24,17 @@ internal sealed class ProgressionHooks :
     IGameplayHook<BattleCompleted>,
     IGameplayHook<TaskProgressed>
 {
-    public void Handle(Player p, AttendanceChanged e, PlayerChanges changes) => ReconcileAttendance(p, changes);
+    public void Handle(Player p, AttendanceChanged e, PlayerChanges changes)
+    {
+        p.RecordBigMonthCardAttendance();
+        ReconcileAttendance(p, changes);
+    }
 
-    public void Handle(Player p, BattleCompleted e, PlayerChanges changes) =>
+    public void Handle(Player p, BattleCompleted e, PlayerChanges changes)
+    {
         p.RecordTaskEvent(ServerTarget.CompleteBattle, e.BattleId);
+        p.GrantBattleTrust(e.Type, e.Members);
+    }
 
     public void Handle(Player p, CharacterLeveled e, PlayerChanges changes) => ReconcileCharacters(p, changes);
 
@@ -39,6 +46,8 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, CollectionGathered e, PlayerChanges changes)
     {
+        if (p.Assets.Collections.Get(e.Cfg)?.CollectionDropId > 0)
+            p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.OpenTreasureBoxTotal), 1);
         if (e.CollectionType >= 0)
             p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.CollectItemType, (ulong)e.CollectionType), count: 1);
         RefreshExploration(p, changes, p.RegionProgress.RecordGather(e.Block, e.Cfg));
@@ -48,14 +57,22 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, DungeonCleared e, PlayerChanges changes)
     {
-        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, e.DungeonId), count: 1);
+        p.GrantDungeonTrust(e.DungeonId, e.Count, e.Members ?? p.CurrentTeamMembers());
+        p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, e.DungeonId), count: e.Count);
 
         if (p.Assets.Dungeons.Dungeon(e.DungeonId) is { } dungeon)
-            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonTypeCount, dungeon.DungeonType), count: 1);
+        {
+            var kind = p.Assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!.Type;
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonTypeCount, (uint)kind), count: e.Count);
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonTypeIdCount, dungeon.DungeonTypeId), count: e.Count);
+            if (e.FirstClear)
+                p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.DungeonTypeIdFirstPassCount, dungeon.DungeonTypeId), count: 1);
+        }
     }
 
     public void Handle(Player p, HousePurchased e, PlayerChanges changes)
     {
+        p.NotifyFurnitureInventory();
         p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.AddHouseAny), count: 1);
         p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddHouse, e.HouseId), count: 1);
     }
@@ -66,6 +83,11 @@ internal sealed class ProgressionHooks :
     public void Handle(Player p, ItemAcquired e, PlayerChanges changes)
     {
         if (e.Count == 0 || p.Assets.Items.Get(e.ItemId) is not { } item) return;
+        p.OnMemoryItemAcquired(e.ItemId, e.Count);
+
+        if (item.AutoUse && (ItemUseType)item.UseType == ItemUseType.AddCoin && p.Assets.Items.MoneyTypeOf(e.ItemId) is { } currency)
+            p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.CurrencyGainTotal, checked((uint)currency))
+                .Concat(p.Assets.Unlocks.CountEvents(GlobalEventSub.CurrencyGainTotal)), e.Count);
 
         if (p.Assets.Items.ItemTypeOf(e.ItemId) is { } itemType)
             p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemType, (ulong)itemType), e.Count);
@@ -74,6 +96,7 @@ internal sealed class ProgressionHooks :
         if ((ItemUseType)item.UseType == ItemUseType.AddEquipment && item.Param.Count > 0)
         {
             var tid = item.Param[0];
+            p.RecordCompendiumAcquisition([tid]);
             var type = p.Assets.Equipment.IsMain(tid) ? GlobalEventSub.GainMainEquip : GlobalEventSub.GainSubEquip;
             p.RecordProgress(p.Assets.Unlocks.ArgEvents(type, p.Assets.Equipment.Level(tid)), e.Count);
         }
@@ -87,6 +110,7 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, MotiveAcquired e, PlayerChanges changes)
     {
+        p.Profiles.RecordMotives(p.Motives.All.Select(motive => motive.ItemId));
         p.RecordProgress(p.Assets.Unlocks.MotiveTypeEvents(p.Assets.Motives.Identity(e.MotiveId)), e.Count);
         p.RecordProgress(p.Assets.Unlocks.MotiveRareEvents(p.Assets.Motives.Rarity(e.MotiveId)), e.Count);
     }
@@ -109,6 +133,9 @@ internal sealed class ProgressionHooks :
     {
         var progress = e.Progress;
         if (!progress.Recorded) return;
+        p.OnAffinityTaskProgress(progress);
+        p.RefreshHuntProgress();
+        p.SettleLevelMilestones();
 
         foreach (var step in progress.PassedSteps)
         {
@@ -185,6 +212,8 @@ internal sealed class ProgressionHooks :
         {
             if (p.RegionProgress.ToSubRegionUpdate(id) is { } update) changes.Add(update);
         }
+
+        p.RefreshWindRoads();
 
         foreach (var id in p.Assets.Unlocks.EventsOfSubType(GlobalEventSub.SubRegionProgress))
         {

@@ -25,7 +25,7 @@ public sealed partial class ClientSession
 
         var player = new Player(sessionId, assets, timeProvider);
         var codec = new SessionCodec(established);
-        var handle = new PlayerHandle(notifications);
+        var handle = new PlayerHandle(notifications, logger);
         var ctx = new NetContext(player, runtime, codec, outbound.Writer, assets, metrics);
         using var logScope = logger.BeginPlayerScope(sessionId, () => ctx.Player.Roles.Active()?.Id);
 
@@ -96,7 +96,7 @@ public sealed partial class ClientSession
                             break;
                         }
 
-                    case SessionEventKind.Notification when payload is PlayerNotification.TakeOver:
+                    case SessionEventKind.Notification when ReferenceEquals(payload, PlayerNotification.TakeOver):
                         try
                         {
                             await ctx.NotifyAsync(new SCAccountLogin { Result = RegistryKickCode })
@@ -107,6 +107,11 @@ public sealed partial class ClientSession
                             // The client has disconnected, so continue the takeover.
                         }
                         return;
+
+                    case SessionEventKind.Notification when payload is PlayerNotification.Message message:
+                        if (ctx.Player.Roles.Active()?.Id == message.RoleId)
+                            await ctx.NotifyAsync(message.Body).ConfigureAwait(false);
+                        break;
 
                     case SessionEventKind.Tick:
                         {
@@ -134,6 +139,7 @@ public sealed partial class ClientSession
                         }
                 }
 
+                handle.RoleId = ctx.Player.Roles.Active()?.Id ?? 0;
                 if (kind is SessionEventKind.Frame or SessionEventKind.Udp && !registered && ctx.Player.IsLoggedIn)
                 {
                     var key = ctx.Player.Account.AccountKey;
