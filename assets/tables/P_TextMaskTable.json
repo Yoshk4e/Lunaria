@@ -1,0 +1,50 @@
+{
+  "P_TextMaskTable": {
+    "1": {
+      "id": 1,
+      "beforeUnmaskIndex": 1000012226,
+      "afterUnmaskIndex": 1601501003,
+      "unlockConditionTableKey": [
+        30400101
+      ],
+      "maskGroupId": 1,
+      "isMustUseAfterUnmaskIndex": false
+    },
+    "2": {
+      "id": 2,
+      "beforeUnmaskIndex": 1000012226,
+      "afterUnmaskIndex": 1601501004,
+      "unlockConditionTableKey": [
+        402103101
+      ],
+      "maskGroupId": 2,
+      "isMustUseAfterUnmaskIndex": false
+    },
+    "3": {
+      "id": 3,
+      "beforeUnmaskIndex": 1000012226,
+      "afterUnmaskIndex": 1601501003,
+      "unlockConditionTableKey": [
+        30400101
+      ],
+      "maskGroupId": 1,
+      "isMustUseAfterUnmaskIndex": false
+    },
+    "4": {
+      "id": 4,
+      "beforeUnmaskIndex": 1601501001,
+      "afterUnmaskIndex": 1601501002,
+      "isMustUseAfterUnmaskIndex": true
+    },
+    "5": {
+      "id": 5,
+      "beforeUnmaskIndex": 1601501002,
+      "afterUnmaskIndex": 1601501003,
+      "unlockConditionTableKey": [
+        30400101
+      ],
+      "maskGroupId": 1,
+      "isMustUseAfterUnmaskIndex": false
+    }
+  }
+}

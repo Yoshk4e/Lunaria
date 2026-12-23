@@ -9,9 +9,6 @@ public sealed class HandleRedPointList
     [GameHandler(EClientServerCmds.CsReqRedpointList)]
     public Task<SCRedPointList> OnPacket(NetContext ctx, CSRedPointList req)
     {
-        return Task.FromResult(new SCRedPointList {
-            Result = 0,
-            RoleExchangeActivity = ctx.Player.RedPoints.ExchangeActivity
-        });
+        return Task.FromResult(ctx.Player.RedPoints.Query());
     }
 }

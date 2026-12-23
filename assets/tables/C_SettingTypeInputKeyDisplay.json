@@ -1,0 +1,92 @@
+{
+  "C_SettingTypeInputKeyDisplay": {
+    "1000": {
+      "id": 1000,
+      "keyList": [
+        "Escape",
+        "NumLock",
+        "ScrollLock",
+        "Pause",
+        "BackSpace",
+        "LeftAlt",
+        "LeftCommand",
+        "RightCommand",
+        "None",
+        "Insert",
+        "Home",
+        "PageUp",
+        "PageDown",
+        "Delete",
+        "End",
+        "Multiply",
+        "Add",
+        "Subtract",
+        "Divide",
+        "RightAlt",
+        "NumPadZero",
+        "NumPadOne",
+        "NumPadTwo",
+        "NumPadThree",
+        "NumPadFour",
+        "NumPadFive",
+        "NumPadSix",
+        "NumPadSeven",
+        "NumPadEight",
+        "NumPadNine",
+        "Decimal",
+        "Tab",
+        "LeftControl",
+        "SpaceBar",
+        "Enter"
+      ]
+    },
+    "2000": {
+      "id": 2000,
+      "keyList": [
+        "LeftMouseButton"
+      ]
+    },
+    "2001": {
+      "id": 2001,
+      "keyList": [
+        "RightMouseButton"
+      ]
+    },
+    "2002": {
+      "id": 2002,
+      "keyList": [
+        "Escape"
+      ]
+    },
+    "2003": {
+      "id": 2003,
+      "keyList": [
+        "LeftAlt"
+      ]
+    },
+    "2004": {
+      "id": 2004,
+      "keyList": [
+        "Tab"
+      ]
+    },
+    "2005": {
+      "id": 2005,
+      "keyList": [
+        "LeftControl"
+      ]
+    },
+    "2006": {
+      "id": 2006,
+      "keyList": [
+        "SpaceBar"
+      ]
+    },
+    "2007": {
+      "id": 2007,
+      "keyList": [
+        "Enter"
+      ]
+    }
+  }
+}

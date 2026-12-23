@@ -1,0 +1,2549 @@
+{
+  "C_SettingConfig": {
+    "100001": {
+      "id": 100001,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300004,
+      "default": "2",
+      "optionId": [
+        101
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100002": {
+      "id": 100002,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300010,
+      "default": "1",
+      "optionId": [
+        102
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100003": {
+      "id": 100003,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300013,
+      "default": "1",
+      "optionId": [
+        103
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100004": {
+      "id": 100004,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300032,
+      "default": "50",
+      "floatRange": [
+        1.0,
+        100.0
+      ],
+      "floatStep": "1",
+      "jump": 1,
+      "jumpParam": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "100005": {
+      "id": 100005,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300032,
+      "default": "50",
+      "floatRange": [
+        1.0,
+        100.0
+      ],
+      "floatStep": "1",
+      "jump": 1,
+      "jumpParam": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "100006": {
+      "id": 100006,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300032,
+      "default": "50",
+      "floatRange": [
+        1.0,
+        100.0
+      ],
+      "floatStep": "1",
+      "jump": 1,
+      "jumpParam": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "100007": {
+      "id": 100007,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300013,
+      "default": "2",
+      "optionId": [
+        112
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100101": {
+      "id": 100101,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300040,
+      "default": "2",
+      "optionId": [
+        104
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "100102": {
+      "id": 100102,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300040,
+      "default": "1",
+      "optionId": [
+        105
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "100103": {
+      "id": 100103,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300045,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100105": {
+      "id": 100105,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300053,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100106": {
+      "id": 100106,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300054,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100107": {
+      "id": 100107,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300055,
+      "default": "2",
+      "optionId": [
+        112
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100108": {
+      "id": 100108,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300342,
+      "default": "2",
+      "optionId": [
+        112
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100109": {
+      "id": 100109,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300057,
+      "default": "1",
+      "optionId": [
+        109
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100111": {
+      "id": 100111,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300062,
+      "default": "4",
+      "optionId": [
+        111
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100112": {
+      "id": 100112,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300063,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100114": {
+      "id": 100114,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300065,
+      "tips": 1010300312,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 1,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100115": {
+      "id": 100115,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300283,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100116": {
+      "id": 100116,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300207,
+      "default": "1",
+      "optionId": [
+        128
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100117": {
+      "id": 100117,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300208,
+      "default": "1",
+      "optionId": [
+        128
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100118": {
+      "id": 100118,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300209,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100119": {
+      "id": 100119,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300209,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100120": {
+      "id": 100120,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300206,
+      "default": "2",
+      "optionId": [
+        115
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100121": {
+      "id": 100121,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300004,
+      "default": "2",
+      "optionId": [
+        125
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100122": {
+      "id": 100122,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300062,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100123": {
+      "id": 100123,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300351,
+      "default": "2",
+      "optionId": [
+        112
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100124": {
+      "id": 100124,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300427,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100125": {
+      "id": 100125,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300428,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100126": {
+      "id": 100126,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300429,
+      "default": "2",
+      "optionId": [
+        119
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100201": {
+      "id": 100201,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300210,
+      "default": "3",
+      "optionId": [
+        116
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100202": {
+      "id": 100202,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300216,
+      "default": "1",
+      "optionId": [
+        124
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100206": {
+      "id": 100206,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300334,
+      "default": "2",
+      "optionId": [
+        127
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "100207": {
+      "id": 100207,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 1,
+      "title": 1010300216,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "110000": {
+      "id": 110000,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300084,
+      "default": "W",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110001": {
+      "id": 110001,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300085,
+      "default": "S",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110002": {
+      "id": 110002,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300086,
+      "default": "A",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110003": {
+      "id": 110003,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300087,
+      "default": "D",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110004": {
+      "id": 110004,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300088,
+      "default": "LeftControl",
+      "optionId": [
+        1000,
+        2005
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110005": {
+      "id": 110005,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300089,
+      "default": "LeftMouseButton",
+      "optionId": [
+        1000,
+        2000
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110006": {
+      "id": 110006,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1000012186,
+      "default": "RightMouseButton",
+      "optionId": [
+        1000,
+        2001
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110007": {
+      "id": 110007,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300091,
+      "default": "Q",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110008": {
+      "id": 110008,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300092,
+      "default": "LeftShift",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110009": {
+      "id": 110009,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1600003002,
+      "default": "E",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110011": {
+      "id": 110011,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300095,
+      "default": "F",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110012": {
+      "id": 110012,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300096,
+      "default": "One",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110013": {
+      "id": 110013,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300097,
+      "default": "Two",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110014": {
+      "id": 110014,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300098,
+      "default": "Three",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110015": {
+      "id": 110015,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300099,
+      "default": "Four",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110017": {
+      "id": 110017,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300101,
+      "default": "G",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110019": {
+      "id": 110019,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300103,
+      "default": "V",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110020": {
+      "id": 110020,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300104,
+      "default": "RightMouseButton",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110021": {
+      "id": 110021,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300105,
+      "default": "B",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110022": {
+      "id": 110022,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300106,
+      "default": "C",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110023": {
+      "id": 110023,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300107,
+      "default": "M",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110025": {
+      "id": 110025,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300109,
+      "default": "Escape",
+      "optionId": [
+        1000,
+        2002
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110028": {
+      "id": 110028,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300112,
+      "default": "J",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110029": {
+      "id": 110029,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300113,
+      "default": "T",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110032": {
+      "id": 110032,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010100005,
+      "default": "F2",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110034": {
+      "id": 110034,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300118,
+      "default": "LeftAlt",
+      "optionId": [
+        1000,
+        2003
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110035": {
+      "id": 110035,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300093,
+      "default": "SpaceBar",
+      "optionId": [
+        1000,
+        2006
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110036": {
+      "id": 110036,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300263,
+      "default": "H",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110037": {
+      "id": 110037,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010100004,
+      "default": "F1",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110038": {
+      "id": 110038,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1970000001,
+      "default": "F3",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110039": {
+      "id": 110039,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1000100023,
+      "default": "N",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110040": {
+      "id": 110040,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1862006147,
+      "default": "Z",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110041": {
+      "id": 110041,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1980500001,
+      "default": "I",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110042": {
+      "id": 110042,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1000012156,
+      "default": "Tab",
+      "optionId": [
+        1000,
+        2004
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110044": {
+      "id": 110044,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1862006093,
+      "default": "R",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110045": {
+      "id": 110045,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1690000166,
+      "default": "P",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110046": {
+      "id": 110046,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010700152,
+      "default": "F5",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110047": {
+      "id": 110047,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1011210008,
+      "default": "Enter",
+      "optionId": [
+        1000,
+        2007
+      ],
+      "bEnable": 0,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "110048": {
+      "id": 110048,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010700158,
+      "default": "L",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110049": {
+      "id": 110049,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1011600001,
+      "default": "K",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "110050": {
+      "id": 110050,
+      "type": 3,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1011800013,
+      "default": "F6",
+      "optionId": [
+        1000
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "111000": {
+      "id": 111000,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 2,
+      "title": 1010300120,
+      "default": "1",
+      "optionId": [
+        114
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "111001": {
+      "id": 111001,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 2,
+      "title": 1010300356,
+      "tips": 1010300362,
+      "default": "2",
+      "optionId": [
+        129
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "111003": {
+      "id": 111003,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 2,
+      "title": 1010300357,
+      "tips": 1010300363,
+      "default": "1",
+      "optionId": [
+        129
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "111004": {
+      "id": 111004,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 2,
+      "title": 1010300384,
+      "default": "1",
+      "optionId": [
+        130
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "120000": {
+      "id": 120000,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 3,
+      "title": 1010300068,
+      "default": "10",
+      "floatRange": [
+        0.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "floatButtonIcon": 1,
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "120001": {
+      "id": 120001,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 3,
+      "title": 1010300070,
+      "default": "10",
+      "floatRange": [
+        0.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "floatButtonIcon": 1,
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "120002": {
+      "id": 120002,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 3,
+      "title": 1010300071,
+      "default": "10",
+      "floatRange": [
+        0.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "floatButtonIcon": 1,
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "120003": {
+      "id": 120003,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 3,
+      "title": 1010300072,
+      "default": "10",
+      "floatRange": [
+        0.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "floatButtonIcon": 1,
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "130000": {
+      "id": 130000,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300075,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 2
+    },
+    "130001": {
+      "id": 130001,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300076,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 2
+    },
+    "130002": {
+      "id": 130002,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300077,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "130003": {
+      "id": 130003,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300078,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "130004": {
+      "id": 130004,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300183,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 2
+    },
+    "130006": {
+      "id": 130006,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300184,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 2
+    },
+    "130007": {
+      "id": 130007,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300204,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 0,
+      "bValid": 0,
+      "bRestart": 0,
+      "bReadOnly": [
+        0,
+        0
+      ]
+    },
+    "130008": {
+      "id": 130008,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300205,
+      "tips": 1010300242,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "130009": {
+      "id": 130009,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300373,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 2
+    },
+    "130010": {
+      "id": 130010,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300374,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 2
+    },
+    "130100": {
+      "id": 130100,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300437,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 1
+    },
+    "130101": {
+      "id": 130101,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300438,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 1
+    },
+    "130102": {
+      "id": 130102,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300439,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 1
+    },
+    "130103": {
+      "id": 130103,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300440,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 1
+    },
+    "130104": {
+      "id": 130104,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300441,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 1
+    },
+    "130105": {
+      "id": 130105,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300442,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 1
+    },
+    "130200": {
+      "id": 130200,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300431,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 3
+    },
+    "130201": {
+      "id": 130201,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300432,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 3
+    },
+    "130202": {
+      "id": 130202,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300433,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 3
+    },
+    "130203": {
+      "id": 130203,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300434,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 3
+    },
+    "130204": {
+      "id": 130204,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300435,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 3
+    },
+    "130205": {
+      "id": 130205,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 4,
+      "title": 1010300436,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ],
+      "visibleProfiles": 3
+    },
+    "140000": {
+      "id": 140000,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 5,
+      "title": 1010300167,
+      "default": "1",
+      "optionId": [
+        113
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "140001": {
+      "id": 140001,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 5,
+      "title": 1010300218,
+      "default": "1",
+      "optionId": [
+        117
+      ],
+      "jump": 1,
+      "jumpParam": "2",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        0
+      ]
+    },
+    "140002": {
+      "id": 140002,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 5,
+      "title": 1010300387,
+      "default": "50",
+      "floatRange": [
+        1.0,
+        100.0
+      ],
+      "floatStep": "1",
+      "jump": 1,
+      "jumpParam": "4",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "150000": {
+      "id": 150000,
+      "type": 2,
+      "saveLevel": 1,
+      "title": 1010300167,
+      "default": "5",
+      "floatRange": [
+        1.0,
+        10.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160000": {
+      "id": 160000,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 6,
+      "title": 1010300243,
+      "default": "1",
+      "optionId": [
+        118
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160001": {
+      "id": 160001,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300248,
+      "tips": 1010300261,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160002": {
+      "id": 160002,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300316,
+      "tips": 1010300317,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160003": {
+      "id": 160003,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300328,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160004": {
+      "id": 160004,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300329,
+      "default": "3",
+      "optionId": [
+        126
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160005": {
+      "id": 160005,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300333,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160006": {
+      "id": 160006,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300378,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "160007": {
+      "id": 160007,
+      "type": 1,
+      "saveLevel": 2,
+      "subType": 7,
+      "title": 1010300379,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170000": {
+      "id": 170000,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300284,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170002": {
+      "id": 170002,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300286,
+      "tips": 1010300291,
+      "default": "2",
+      "optionId": [
+        120
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170001": {
+      "id": 170001,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300294,
+      "extraInfoId": 1001,
+      "default": "1",
+      "optionId": [
+        121
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170003": {
+      "id": 170003,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300304,
+      "default": "1",
+      "optionId": [
+        122
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170004": {
+      "id": 170004,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300327,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170005": {
+      "id": 170005,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300364,
+      "tips": 1010300369,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170006": {
+      "id": 170006,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300365,
+      "tips": 1010300370,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170007": {
+      "id": 170007,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300366,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170008": {
+      "id": 170008,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300367,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170009": {
+      "id": 170009,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300368,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170010": {
+      "id": 170010,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300409,
+      "default": "1",
+      "optionId": [
+        131
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170011": {
+      "id": 170011,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300410,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170012": {
+      "id": 170012,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300411,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170013": {
+      "id": 170013,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300412,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170014": {
+      "id": 170014,
+      "type": 2,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300413,
+      "default": "100",
+      "floatRange": [
+        0.0,
+        200.0
+      ],
+      "floatStep": "1",
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "130005": {
+      "id": 130005,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300414,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170016": {
+      "id": 170016,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300415,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170017": {
+      "id": 170017,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300416,
+      "default": "1",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    },
+    "170018": {
+      "id": 170018,
+      "type": 1,
+      "saveLevel": 1,
+      "subType": 8,
+      "title": 1010300417,
+      "default": "2",
+      "optionId": [
+        106
+      ],
+      "bEnable": 1,
+      "bValid": 1,
+      "bRestart": 0,
+      "bReadOnly": [
+        1,
+        1
+      ]
+    }
+  }
+}
