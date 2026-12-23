@@ -20,6 +20,7 @@ public sealed class HandleShopGoods(ILogger<HandleShopGoods> logger)
             Result = 0, ShopId = req.ShopId,
             NextRefreshTime = ctx.Player.Shop.NextRefreshTime((uint)req.ShopId, ctx.Player.UtcNow)
         };
+
         if (ctx.Player.IsGlobalConditionMet(ctx.Assets.Shops.UnlockCondition((uint)req.ShopId)))
             res.Goods.AddRange(ctx.Player.Shop.GoodsInfo((uint)req.ShopId, ctx.Player.UtcNow, ctx.Player.Houses.System.IntelLevel));
         logger.LogDebug("shop {ShopId} goods: {Count} listed", req.ShopId, res.Goods.Count);

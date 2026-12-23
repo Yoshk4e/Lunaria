@@ -25,6 +25,7 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
     {
         var maximum = checked(assets.InitialPin.MaxDurability + bonus);
         var time = now.ToUnixTimeSeconds();
+
         if (!_state.Initialized)
         {
             _state = _state with {
@@ -37,43 +38,53 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
             return true;
         }
         var before = _state;
+
         if (maximum != _state.MaxDurability)
             _state = _state with {
                 MaxDurability = maximum,
-                Durability = _state.Pins == 0 ? 0
-                : checked((uint)Math.Clamp((long)_state.Durability + maximum - _state.MaxDurability, 1, maximum))
+                Durability = _state.Pins == 0 ?
+                    0 :
+                    checked((uint)Math.Clamp((long)_state.Durability + maximum - _state.MaxDurability, 1, maximum))
             };
         if (time <= _state.RecoverTick) return _state != before;
+
         var units = Units;
         var capacity = (ulong)maximum * assets.InitialPin.MaxCount;
+
         if (units == capacity) _state = _state with { RecoverTick = time };
         else
         {
             var ticks = (ulong)(time - _state.RecoverTick) / assets.InitialPin.RecoverInterval;
+
             if (ticks > 0)
             {
                 var total = Math.Min(capacity, units + ticks);
                 PutUnits(total);
+
                 _state = _state with {
-                    RecoverTick = total == capacity ? time
-                    : checked(_state.RecoverTick + (long)ticks * assets.InitialPin.RecoverInterval)
+                    RecoverTick = total == capacity ? time : checked(_state.RecoverTick + (long)ticks * assets.InitialPin.RecoverInterval)
                 };
             }
         }
         return _state.Pins != before.Pins || _state.Durability != before.Durability || maximum != before.MaxDurability;
     }
+
     private ulong Units => _state.Pins == 0 ? 0 : (ulong)(_state.Pins - 1) * _state.MaxDurability + _state.Durability;
+
     private void PutUnits(ulong units) => _state = _state with {
         Pins = units == 0 ? 0 : checked((uint)((units - 1) / _state.MaxDurability + 1)),
         Durability = units == 0 ? 0 : checked((uint)((units - 1) % _state.MaxDurability + 1))
     };
+
     public int Consume(uint amount)
     {
         if (_state.Pins == 0) return (int)EnmTextCode.EnmTextLockPickingNoPins;
         if (amount > _state.Durability) return (int)EnmTextCode.EnmTextLockPickingNoDurability;
+
         PutUnits(Units - amount);
         return 0;
     }
+
     public uint AddExperience(uint amount)
     {
         var before = assets.Level(_state.Experience).Id;
@@ -82,27 +93,39 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
         var after = assets.Level(experience).Id;
         return checked((uint)assets.Levels.Where(row => row.Id > before && row.Id <= after).Sum(row => (long)row.TalentPointReward));
     }
+
     public void Successful() => _state = _state with { Successes = (uint)Math.Min(uint.MaxValue, (ulong)_state.Successes + 1) };
+
     public LockPickingInfo Info()
     {
         var level = assets.Level(_state.Experience);
         var ticks = _state.Pins == 0 ? 1 : (long)_state.MaxDurability - _state.Durability + 1;
+
         return new() {
             Level = level.Id, Exp = _state.Experience - level.ExpRequired,
             PinInfo = new() {
                 Quality = (uint)assets.InitialPin.Quality, Count = _state.Pins, Durability = _state.Durability,
                 MaxCount = assets.InitialPin.MaxCount, MaxDurability = _state.MaxDurability,
-                PinRecoverTime = _state.Pins == assets.InitialPin.MaxCount ? 0 : checked(_state.RecoverTick + ticks * assets.InitialPin.RecoverInterval)
+                PinRecoverTime = _state.Pins == assets.InitialPin.MaxCount ?
+                    0 :
+                    checked(_state.RecoverTick + ticks * assets.InitialPin.RecoverInterval)
             }
         };
     }
+
     public void Load(LockPickingSave state)
     {
         if (state.Experience > assets.Levels[^1].ExpRequired || state.RecoverTick < 0
-            || state.Initialized && (state.MaxDurability < assets.InitialPin.MaxDurability || state.Pins > assets.InitialPin.MaxCount
-                || (state.Pins == 0 ? state.Durability != 0 : state.Durability == 0 || state.Durability > state.MaxDurability))
-            || !state.Initialized && (state.Pins != 0 || state.Durability != 0 || state.MaxDurability != 0 || state.RecoverTick != 0))
+                                                             || state.Initialized && (state.MaxDurability < assets.InitialPin.MaxDurability ||
+                                                                                      state.Pins > assets.InitialPin.MaxCount
+                                                                                      || (state.Pins == 0 ?
+                                                                                          state.Durability != 0 :
+                                                                                          state.Durability == 0 ||
+                                                                                          state.Durability > state.MaxDurability))
+                                                             || !state.Initialized && (state.Pins != 0 || state.Durability != 0 ||
+                                                                                       state.MaxDurability != 0 || state.RecoverTick != 0))
             throw new InvalidDataException("Invalid saved lockpicking state");
+
         _state = state;
         AcceptLoadedState();
     }

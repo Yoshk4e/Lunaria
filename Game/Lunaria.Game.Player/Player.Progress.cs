@@ -20,7 +20,9 @@ public sealed partial class Player
         RefreshSilverCreatureLevels();
         SettleLevelMilestones();
         if (before.Equals(after)) return;
+
         Gameplay.Publish(new LevelDataChanged(before, after));
+
         if (before.TeamLevel != after.TeamLevel || before.WorldLevelMax != after.WorldLevelMax)
             Gameplay.Publish(new TeamLevelChanged());
     }
@@ -60,6 +62,7 @@ public sealed partial class Player
     private void ApplyTeamExperience(ulong exp)
     {
         EnsureLevelBaseline();
+
         while (exp > 0)
         {
             var chunk = (uint)Math.Min(exp, uint.MaxValue);

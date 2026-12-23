@@ -16,5 +16,6 @@ public sealed class HandleTaskAcceptance
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsTaskAcceptReq)]
-    public Task<SCTaskAcceptRsp> Accept(NetContext ctx, CSTaskAcceptReq req) => Task.FromResult(ctx.Player.AcceptTask(req.TaskType, req.TaskId));
+    public Task<SCTaskAcceptRsp> Accept(NetContext ctx, CSTaskAcceptReq req) =>
+        Task.FromResult(ctx.Player.AcceptTask(req.TaskType, req.TaskId));
 }

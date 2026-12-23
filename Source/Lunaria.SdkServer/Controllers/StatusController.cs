@@ -15,7 +15,6 @@ public sealed class StatusController(
     ILogger<StatusController> logger
 ) : ControllerBase
 {
-
     [HttpGet("/hotupdate/{**path}")]
     public IActionResult HotupdateFile(string? path)
     {
@@ -42,7 +41,6 @@ public sealed class StatusController(
             TimeInterval = interval
         });
     }
-
 
     [HttpGet("/GetIndex")]
     [HttpGet("/{branch}/{tag}/GetIndex")]
@@ -71,7 +69,6 @@ public sealed class StatusController(
             Waitminutes = 0,
             TimeInterval = 5
         });
-
 
     [HttpGet("/collect")]
     [HttpPost("/collect")]
@@ -123,7 +120,6 @@ public sealed class StatusController(
             AuthInfo = new AuthInfo { Phone = "", Mail = lastLogin.Email }
         });
     }
-
 
     // ReSharper disable PropertyCanBeMadeGetOnly.Global
     // ReSharper disable PropertyCanBeMadeGetOnly.Local

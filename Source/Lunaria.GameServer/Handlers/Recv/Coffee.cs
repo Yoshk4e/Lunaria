@@ -11,11 +11,13 @@ public sealed class HandleCoffee
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqCoffeeGetActiveStage)]
-    public Task<SCResCoffeeGetActiveStage> Active(NetContext ctx, CSReqCoffeeGetActiveStage req) => Task.FromResult(ctx.Player.ActiveCoffeeStage());
+    public Task<SCResCoffeeGetActiveStage> Active(NetContext ctx, CSReqCoffeeGetActiveStage req) =>
+        Task.FromResult(ctx.Player.ActiveCoffeeStage());
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqCoffeeStartStage)]
-    public Task<SCResCoffeeStartStage> Start(NetContext ctx, CSReqCoffeeStartStage req) => Task.FromResult(ctx.Player.StartCoffee(req.StageId));
+    public Task<SCResCoffeeStartStage> Start(NetContext ctx, CSReqCoffeeStartStage req) =>
+        Task.FromResult(ctx.Player.StartCoffee(req.StageId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqCoffeeFinishStage)]
@@ -23,5 +25,6 @@ public sealed class HandleCoffee
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqCoffeeClaimReward)]
-    public Task<SCResCoffeeClaimReward> Claim(NetContext ctx, CSReqCoffeeClaimReward req) => Task.FromResult(ctx.Player.ClaimCoffeeReplay(req.StageId, req.ReceiveTimes));
+    public Task<SCResCoffeeClaimReward> Claim(NetContext ctx, CSReqCoffeeClaimReward req) =>
+        Task.FromResult(ctx.Player.ClaimCoffeeReplay(req.StageId, req.ReceiveTimes));
 }

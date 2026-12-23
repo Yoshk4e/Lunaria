@@ -86,6 +86,7 @@ public sealed class MapAssets
     public IEnumerable<NpcPos> NpcPositions(IEnumerable<ulong> mapIds)
     {
         var requested = mapIds.ToHashSet();
+
         return _functionalNpcs.Values.Where(npc => requested.Contains(npc.MapId))
             .OrderBy(npc => npc.Id).Select(ToNpcPosition);
     }
@@ -97,6 +98,7 @@ public sealed class MapAssets
     {
         var pos = FVectorText.Parse(npc.Position, "P_FunctionalNPCTable.json", NpcCoordinateScale);
         var rot = FVectorText.Parse(npc.Rotation, "P_FunctionalNPCTable.json", NpcCoordinateScale);
+
         return new NpcPos {
             Id = npc.Id,
             Pos = new Vector3Int { X = pos.X, Y = pos.Y, Z = pos.Z },
@@ -112,7 +114,7 @@ public sealed class MapAssets
     public bool IsPlayable(ulong mapId) => _maps.GetValueOrDefault(mapId)?.BManipulateRole != 0;
 
     /// <summary>Scripted levels skip the map handshake, so their arrival objectives rely on client reports.</summary>
-    public bool IsScriptedWorld(ulong mapId) => Map(mapId) is { } row && row.WorldType != OpenWorldType;
+    public bool IsScriptedWorld(ulong mapId) => Map(mapId) is {} row && row.WorldType != OpenWorldType;
 
     /// <summary>ModuleType 31 is GameLuaModuleType.WantedPoster in the client's DataEnumTypeConfig.</summary>
     public bool IsWantedPosterMap(ulong mapId) => Map(mapId)?.ModuleType == WantedPosterModuleType;

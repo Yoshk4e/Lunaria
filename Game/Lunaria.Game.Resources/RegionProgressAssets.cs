@@ -41,8 +41,10 @@ public sealed class RegionProgressAssets
     )
     {
         _securityLevels = securityLevels.OrderBy(row => row.SafetyVal).ToArray();
+
         if (_securityLevels.Length == 0 || _securityLevels[0].SafetyVal != 0)
             throw new ResourceException("P_RegionalSecurityLevel.json", "security levels need a zero-progress starting tier");
+
         foreach (var row in collectionBlocks.Values)
         {
             _blockSubRegions[row.Id] = row.SubRegionList;
@@ -56,10 +58,14 @@ public sealed class RegionProgressAssets
         foreach (var row in rewardData.Values)
         {
             _rewardData[row.Id] = row;
+
             if (row.RewardId.Count != row.RewardNum.Count || row.RewardId.Count == 0)
                 throw new ResourceException("P_RegionRewardDataTable.json", $"reward {row.Id} has invalid item/count columns");
+
             _payouts[row.Id] = row.RewardId.Select((id, index) => new ItemGrant(
-                items.Exists(id) ? id : items.CurrencyItemFor(checked((int)id))
+                items.Exists(id) ?
+                    id :
+                    items.CurrencyItemFor(checked((int)id))
                     ?? throw new ResourceException("P_RegionRewardDataTable.json", $"reward {row.Id} has unknown item {id}"),
                 row.RewardNum[index])).ToArray();
         }
@@ -139,7 +145,8 @@ public sealed class RegionProgressAssets
         foreach (var row in sequences.Values)
         {
             _sequenceRows.TryAdd((SubRegionOfName((uint)row.SubRegionName), row.Id),
-                new RegionSequence(row.Id, row.Type, row.ParamId.Select(id => (ulong)id).ToArray(), row.ParamNum.FirstOrDefault(), RegionCountMode.Incremental));
+                new RegionSequence(row.Id, row.Type, row.ParamId.Select(id => (ulong)id).ToArray(), row.ParamNum.FirstOrDefault(),
+                    RegionCountMode.Incremental));
         }
 
         foreach (var subRegionId in _rewards.Keys)
@@ -208,11 +215,11 @@ public sealed class RegionProgressAssets
     private ulong SubRegionOfName(uint subRegionName)
     {
         foreach (var region in _regions.Values)
-            foreach (var subRegion in region.SubRegionId)
-            {
-                if (_subRegionNames.TryGetValue(subRegion, out var name) && name == subRegionName)
-                    return subRegion;
-            }
+        foreach (var subRegion in region.SubRegionId)
+        {
+            if (_subRegionNames.TryGetValue(subRegion, out var name) && name == subRegionName)
+                return subRegion;
+        }
         return 0;
     }
 }

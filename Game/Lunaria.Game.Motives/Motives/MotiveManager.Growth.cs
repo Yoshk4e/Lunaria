@@ -7,16 +7,15 @@ namespace Lunaria.Game.Motives;
 
 public sealed partial class MotiveManager : TrackedObject
 {
-
     public uint LevelCap(ulong uniqId) =>
-        Get(uniqId) is { } motive ? assets.Motives.LevelCap(motive.MotiveId, motive.BreakLevel) : 0;
+        Get(uniqId) is {} motive ? assets.Motives.LevelCap(motive.MotiveId, motive.BreakLevel) : 0;
 
     public uint MaxLevel(ulong uniqId) =>
-        Get(uniqId) is { } motive ? assets.Motives.MaxLevel(motive.MotiveId) : 0;
+        Get(uniqId) is {} motive ? assets.Motives.MaxLevel(motive.MotiveId) : 0;
 
     public MotiveExpResult GrantExp(ulong uniqId, uint exp)
     {
-        if (Get(uniqId) is not { } motive)
+        if (Get(uniqId) is not {} motive)
             return MotiveExpResult.Rejected((int)EnmTextCode.EnmTextMotiveUidInvalid);
 
         if (exp == 0)
@@ -36,7 +35,7 @@ public sealed partial class MotiveManager : TrackedObject
         uint gained = 0;
 
         while (level < cap
-               && assets.Motives.ExpToAdvance(motive.MotiveId, level) is { } need
+               && assets.Motives.ExpToAdvance(motive.MotiveId, level) is {} need
                && need > 0
                && pool >= need)
         {
@@ -50,21 +49,23 @@ public sealed partial class MotiveManager : TrackedObject
         var dropped = capped ? (uint)pool : 0;
 
         Replace(motive with { Level = level, Exp = kept });
-        Log.Stage("motive {UniqId} experience applied, level {PreviousLevel} to {Level}, kept experience {KeptExp}, dropped experience {DroppedExp}",
+
+        Log.Stage(
+            "motive {UniqId} experience applied, level {PreviousLevel} to {Level}, kept experience {KeptExp}, dropped experience {DroppedExp}",
             uniqId, motive.Level, level, kept, dropped);
 
         return new MotiveExpResult(Code: 0, motive.Level, level, gained, dropped);
     }
 
     public BreakStep? NextBreak(ulong uniqId) =>
-        Get(uniqId) is { } motive ? assets.Motives.NextBreak(motive.MotiveId, motive.BreakLevel) : null;
+        Get(uniqId) is {} motive ? assets.Motives.NextBreak(motive.MotiveId, motive.BreakLevel) : null;
 
     public int CheckBreak(ulong uniqId, uint worldLevel)
     {
-        if (Get(uniqId) is not { } motive)
+        if (Get(uniqId) is not {} motive)
             return (int)EnmTextCode.EnmTextMotiveUidInvalid;
 
-        if (assets.Motives.NextBreak(motive.MotiveId, motive.BreakLevel) is not { } step)
+        if (assets.Motives.NextBreak(motive.MotiveId, motive.BreakLevel) is not {} step)
             return (int)EnmTextCode.EnmTextMotiveBreakReachedMax;
 
         if (motive.Level < assets.Motives.LevelCap(motive.MotiveId, motive.BreakLevel))
@@ -91,12 +92,11 @@ public sealed partial class MotiveManager : TrackedObject
     }
 
     public bool IsFullyBroken(ulong uniqId) =>
-        Get(uniqId) is { } motive && assets.Motives.IsFullyBroken(motive.MotiveId, motive.BreakLevel);
+        Get(uniqId) is {} motive && assets.Motives.IsFullyBroken(motive.MotiveId, motive.BreakLevel);
 
     public uint ItemExpValue(uint itemId)
     {
-        return assets.Motives.ExpItemIds.Contains(itemId) && assets.Items.Get(itemId) is { Param.Count: > 0 } row
-            ? row.Param[0] : 0;
+        return assets.Motives.ExpItemIds.Contains(itemId) && assets.Items.Get(itemId) is { Param.Count: > 0 } row ? row.Param[0] : 0;
     }
 
     public uint FedValue(MotiveState motive) => assets.Motives.RecycleExp(motive.MotiveId, motive.Level);
@@ -113,8 +113,10 @@ public sealed partial class MotiveManager : TrackedObject
         foreach (var itemId in assets.Motives.ExpItemIds.OrderByDescending(ItemExpValue))
         {
             var value = ItemExpValue(itemId);
+
             if (value == 0)
                 throw new ResourceException("P_ItemTable.json", $"Motive EXP item {itemId} has no EXP value");
+
             if (rest < value)
                 continue;
 
@@ -130,8 +132,10 @@ public sealed partial class MotiveManager : TrackedObject
     {
         var (code, states) = CheckFeedsForLevel(targetUniq, feeds);
         consumed = states;
+
         if (code != 0)
             return code;
+
         foreach (var state in states)
         {
             _motives.Remove(state.UniqId);
@@ -145,19 +149,26 @@ public sealed partial class MotiveManager : TrackedObject
     {
         if (feeds.Distinct().Count() != feeds.Count)
             return ((int)EnmTextCode.EnmTextMotiveRepeat, []);
+
         var states = new List<MotiveState>();
+
         foreach (var id in feeds)
         {
             if (id == target)
                 return ((int)EnmTextCode.EnmTextMotiveLevelupUseSelf, []);
-            if (Get(id) is not { } feed)
+
+            if (Get(id) is not {} feed)
                 return ((int)EnmTextCode.EnmTextMotiveUidInvalid, []);
+
             if (assets.Motives.IsSouvenir(feed.MotiveId))
                 return ((int)EnmTextCode.EnmTextMotiveLevelupItemInvalid, []);
+
             if (feed.Locked)
                 return ((int)EnmTextCode.EnmTextMotiveLocked, []);
+
             if (feed.EquipedTarget != 0)
                 return ((int)EnmTextCode.EnmTextMotiveEquiped, []);
+
             states.Add(feed);
         }
         return (0, states);
@@ -165,7 +176,7 @@ public sealed partial class MotiveManager : TrackedObject
 
     public (int Code, uint OldRefine, uint NewRefine) RefineUp(ulong targetUniq, IReadOnlyList<ulong> feeds)
     {
-        if (Get(targetUniq) is not { } target)
+        if (Get(targetUniq) is not {} target)
             return ((int)EnmTextCode.EnmTextMotiveUidInvalid, 0, 0);
 
         if (feeds.Count == 0)
@@ -187,7 +198,7 @@ public sealed partial class MotiveManager : TrackedObject
 
         foreach (var uniq in feeds)
         {
-            if (Get(uniq) is not { } feed)
+            if (Get(uniq) is not {} feed)
                 return ((int)EnmTextCode.EnmTextMotiveUidInvalid, target.RefineLevel, target.RefineLevel);
 
             if (feed.MotiveId != target.MotiveId)
@@ -203,8 +214,10 @@ public sealed partial class MotiveManager : TrackedObject
         }
 
         var combined = target.RefineLevel + states.Sum(state => (long)state.RefineLevel);
+
         if (combined > assets.Motives.MaxRefine(target.MotiveId))
             return ((int)EnmTextCode.EnmTextMotiveRefineMax, target.RefineLevel, target.RefineLevel);
+
         foreach (var state in states)
         {
             _motives.Remove(state.UniqId);
@@ -212,7 +225,9 @@ public sealed partial class MotiveManager : TrackedObject
         }
         var next = checked((uint)combined);
         Replace(target with { RefineLevel = next });
-        Log.Stage("motive {UniqId} refined from {PreviousLevel} to {Level}, consumed {FeedCount} motives", targetUniq, target.RefineLevel, next, feeds.Count);
+
+        Log.Stage("motive {UniqId} refined from {PreviousLevel} to {Level}, consumed {FeedCount} motives", targetUniq, target.RefineLevel,
+            next, feeds.Count);
         return (0, target.RefineLevel, next);
     }
 
@@ -228,7 +243,7 @@ public sealed partial class MotiveManager : TrackedObject
 
         foreach (var uniq in uniqs)
         {
-            if (Get(uniq) is not { } motive)
+            if (Get(uniq) is not {} motive)
                 return ((int)EnmTextCode.EnmTextMotiveUidInvalid, []);
 
             if (motive.Locked)
@@ -244,7 +259,8 @@ public sealed partial class MotiveManager : TrackedObject
                 return ((int)EnmTextCode.EnmTextMotiveDecomposeSsr, []);
 
             if (motive.Level > assets.Motives.MinLevel || motive.Exp != 0
-                || motive.BreakLevel > assets.Motives.MinBreak || motive.RefineLevel > assets.Motives.MinRefine)
+                                                       || motive.BreakLevel > assets.Motives.MinBreak ||
+                                                       motive.RefineLevel > assets.Motives.MinRefine)
                 return ((int)EnmTextCode.EnmTextMotiveDecomposeDeveloped, []);
 
             states.Add(motive);

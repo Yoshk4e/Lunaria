@@ -68,11 +68,13 @@ public sealed partial class Player
 
         var rewardId = Assets.Tasks.RewardDrop(result.TaskType, result.TaskId);
         var paysCompletion = result.TaskCompleted && result.Recorded && rewardId != 0;
+
         if (paysCompletion)
         {
             // UI previews include tasks with no payout. Require a reward ID before using the preview as a fallback.
-            grants.AddRange(Assets.Drops.Exists(rewardId) ? Assets.Drops.Bundle(rewardId)
-                : Assets.Tasks.RewardItems(result.TaskType, result.TaskId));
+            grants.AddRange(Assets.Drops.Exists(rewardId) ?
+                Assets.Drops.Bundle(rewardId) :
+                Assets.Tasks.RewardItems(result.TaskType, result.TaskId));
         }
 
         var delivery = GrantRewards(grants, paysCompletion ? EnmItemReason.EnmItemChangeTask : default);

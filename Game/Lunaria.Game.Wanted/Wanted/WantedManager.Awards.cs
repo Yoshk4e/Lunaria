@@ -11,41 +11,50 @@ public sealed partial class WantedManager : TrackedObject
     {
         var currentEvent = assets.Wanted.Event(run.Current.EventId)!;
         var choices = new List<WantedStepAward>();
+
         foreach (var definitionId in definitions ?? currentEvent.EventFinishAward)
         {
             var definition = assets.Wanted.Award(definitionId)!;
             if (_random.Next(100) >= definition.Probability) continue;
+
             var rule = definition.Rule;
             var type = definition.Behavior;
+
             if (type is EWantedAwardType.AddCoinTypeA or EWantedAwardType.AddCoinTypeB)
             {
-                var currency = rule.Currency == WantedCurrencySource.Run
-                    ? assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.CurrencyId
-                    : rule.CurrencyItemId;
+                var currency = rule.Currency == WantedCurrencySource.Run ?
+                    assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.CurrencyId :
+                    rule.CurrencyItemId;
+
                 if (rule.Amount == 0 || !assets.Items.Exists(currency))
                     throw new ResourceException("S_WantedPosterAwardTable.json", $"Award {definitionId} has invalid currency parameters.");
+
                 if (currency == CurrencyId)
                 {
                     var battle = definitions is null && IsBattleType(currentEvent.WantedEventType);
                     var rate = battle ? Math.Max(0, RateScale + Modifier(WantedAttribute.CoinRate)) : RateScale;
                     CreditCoins(checked((uint)((ulong)rule.Amount * (uint)rate / RateScale)));
-                }
-                else grants.Add(new ItemGrant(currency, rule.Amount));
+                } else grants.Add(new ItemGrant(currency, rule.Amount));
                 continue;
             }
 
             var candidates = Candidates(type, rule, run);
+
             if (type is EWantedAwardType.AddGemSelect or EWantedAwardType.AddGemRandom)
                 candidates.RemoveAll(id => choices.Any(choice => choice.Gems.Any(gem => gem.Id == id)));
-            var select = type is EWantedAwardType.AddBlessSelect or EWantedAwardType.AddRelicSelect or EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddGemSelect;
+
+            var select = type is EWantedAwardType.AddBlessSelect or EWantedAwardType.AddRelicSelect or EWantedAwardType.AddCreatureSelect
+                or EWantedAwardType.AddGemSelect;
             var count = select ? assets.Policy.Wanted.SelectOptions : _random.Next(rule.MinCount, rule.MaxCount + 1);
             var drawn = Draw(candidates, count, definition, run);
             if (drawn.Count == 0) continue;
+
             if (select)
             {
                 Offer(definitionId, type, drawn);
                 continue;
             }
+
             foreach (var id in drawn)
             {
                 switch (type)
@@ -81,7 +90,10 @@ public sealed partial class WantedManager : TrackedObject
                 .Where(c => IsConditionMet(c.UnlockCondition) && Quality(c.Quality)).Select(c => c.Id),
             _ => throw new InvalidOperationException($"Unsupported Wanted award behavior {type}")
         };
-        return ids.Where(id => (rule.Candidates.Length == 0 || rule.Candidates.Contains(id)) && !rule.Excluded.Contains(id)).Distinct().ToList();
+
+        return ids.Where(id => (rule.Candidates.Length == 0 || rule.Candidates.Contains(id)) && !rule.Excluded.Contains(id)).Distinct()
+            .ToList();
+
         bool Quality(uint quality) => rule.Qualities.Length == 0 || rule.Qualities.Contains(quality);
     }
 
@@ -90,14 +102,17 @@ public sealed partial class WantedManager : TrackedObject
         var drawn = new List<uint>();
         var weights = new Dictionary<uint, long>();
         var creatures = definition.Behavior is EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddOneCreature;
+
         if (creatures)
             foreach (var owned in run.Bionics)
-                foreach (var modifier in assets.Wanted.Creature(owned.EntryId)!.CreatureWeightAmend)
-                {
-                    var parts = modifier.Split('=');
-                    if (parts.Length == 2 && uint.TryParse(parts[0], out var id) && uint.TryParse(parts[1], out var boost))
-                        weights[id] = checked(weights.GetValueOrDefault(id) + boost);
-                }
+            foreach (var modifier in assets.Wanted.Creature(owned.EntryId)!.CreatureWeightAmend)
+            {
+                var parts = modifier.Split('=');
+
+                if (parts.Length == 2 && uint.TryParse(parts[0], out var id) && uint.TryParse(parts[1], out var boost))
+                    weights[id] = checked(weights.GetValueOrDefault(id) + boost);
+            }
+
         while (pool.Count > 0 && drawn.Count < count)
         {
             var total = pool.Sum(Weight);
@@ -110,18 +125,18 @@ public sealed partial class WantedManager : TrackedObject
         return drawn;
 
         long Weight(uint id) => (long)definition.Rule.Weights.GetValueOrDefault(id, assets.Policy.Wanted.DefaultCandidateWeight)
-                               + weights.GetValueOrDefault(id);
+                                + weights.GetValueOrDefault(id);
     }
 
-    private uint RedemptionStep => _run is not { } run ? 0 : run.Current.EventDone ? run.Step : run.Step - 1;
+    private uint RedemptionStep => _run is not {} run ? 0 : run.Current.EventDone ? run.Step : run.Step - 1;
 
-    public bool CanRedeem => _run is { } run && (!assets.Policy.Wanted.RedeemOncePerCompletedStep
-        || RedemptionStep > 0 && !run.RedeemedSteps.Contains(RedemptionStep));
+    public bool CanRedeem => _run is {} run && (!assets.Policy.Wanted.RedeemOncePerCompletedStep
+                                                || RedemptionStep > 0 && !run.RedeemedSteps.Contains(RedemptionStep));
 
     public void MarkRedeemed()
     {
         if (!CanRedeem) throw new InvalidOperationException("Wanted redemption is not eligible");
-        _run!.RedeemedSteps.Add(RedemptionStep);
 
+        _run!.RedeemedSteps.Add(RedemptionStep);
     }
 }

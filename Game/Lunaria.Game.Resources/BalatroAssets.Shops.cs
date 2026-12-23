@@ -12,7 +12,10 @@ public sealed partial class BalatroAssets
     {
         _shops = data.PBalatroShopTable.Values.ToDictionary(row => row.ShopId,
             row => new[] { row.Slot1DropId, row.Slot2DropId, row.Slot3DropId, row.Slot4DropId });
-        _pools = data.PBalatroShopDropTable.Values.GroupBy(row => row.DropId).ToDictionary(group => group.Key, group => group.OrderBy(row => row.Id).ToArray());
+
+        _pools = data.PBalatroShopDropTable.Values.GroupBy(row => row.DropId)
+            .ToDictionary(group => group.Key, group => group.OrderBy(row => row.Id).ToArray());
+
         if (_shops.Values.SelectMany(slots => slots).Any(id => !_pools.ContainsKey(id))
             || _pools.Values.Any(pool => pool.All(row => row.Value == 0))
             || _pools.Values.SelectMany(rows => rows).Any(row => !HasItem(row.Type, row.SkuId)))
@@ -45,19 +48,27 @@ public sealed partial class BalatroAssets
     public IReadOnlyList<BalatroShopItem> RollShop(BalatroRunInfo run, Random random, Func<uint, bool> jokerUnlocked, bool useFirstPlayShop)
     {
         // The run points at the next blind; shops are configured on the round just won.
-        var field = Round(run.LevelId, checked(run.RoundIndex - 1)) ?? throw new ResourceException("Scarlet Gambit shop", "Unknown completed round");
+        var field = Round(run.LevelId, checked(run.RoundIndex - 1)) ??
+                    throw new ResourceException("Scarlet Gambit shop", "Unknown completed round");
         var id = useFirstPlayShop && field.FirstShopId != 0 ? field.FirstShopId : field.ShopId;
         var used = run.Inventory.Where(row => row.ItemType == (uint)BalatroItemType.Joker).Select(row => _jokers[row.ItemId].Type).ToHashSet();
         var result = new List<BalatroShopItem>();
+
         foreach (var pool in _shops[id])
         {
             var choices = _pools[pool].Where(row => row.Value > 0 && (row.Type != BalatroItemType.Joker
-                || jokerUnlocked(row.SkuId) && !used.Contains(_jokers[row.SkuId].Type))).ToArray();
+                                                                      || jokerUnlocked(row.SkuId) && !used.Contains(_jokers[row.SkuId].Type)))
+                .ToArray();
             // The Lua fallback pool is absent in this export; an exhausted fixed slot has no item.
             if (choices.Length == 0) continue;
+
             var selected = choices[WeightedIndex(choices.Select(row => row.Value).ToArray(), random)];
-            var edition = selected.Type == BalatroItemType.Joker ? (BalatroEdition)(WeightedIndex(selected.EditionValue, random) + 1) : BalatroEdition.Normal;
+
+            var edition = selected.Type == BalatroItemType.Joker ?
+                (BalatroEdition)(WeightedIndex(selected.EditionValue, random) + 1) :
+                BalatroEdition.Normal;
             var item = new BalatroShopItem { ItemType = (uint)selected.Type, ItemId = selected.SkuId };
+
             if (selected.Type == BalatroItemType.Joker)
             {
                 item.Edition = (uint)edition;
@@ -73,7 +84,9 @@ public sealed partial class BalatroAssets
     {
         var total = weights.Sum(weight => (long)weight);
         if (total == 0) return 0;
+
         var roll = random.NextInt64(total);
+
         for (var index = 0; index < weights.Count; index++)
         {
             roll -= weights[index];

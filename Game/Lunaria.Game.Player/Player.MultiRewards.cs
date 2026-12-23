@@ -16,6 +16,7 @@ public sealed partial class Player
         using var operation = BeginOperation();
         RefreshMultiRewards();
         if (assets.MultiRewards.Activity(id) is null) return new() { ActivityId = id, Result = (int)EnmTextCode.EnmTextWrongParam };
+
         var code = Activities.AccessCode(id, ActivityContext());
         return new() { ActivityId = id, Result = code, RemainCount = code == 0 ? MultiRewards.Remaining(id) : 0 };
     }
@@ -26,14 +27,19 @@ public sealed partial class Player
         var context = ActivityContext();
         var type = assets.Dungeons.Dungeon(dungeon)!.DungeonTypeId;
         var rewards = new List<ItemGrant>();
+
         foreach (var activity in assets.MultiRewards.Activities.Where(row => row.Type == MultiRewardGameplay.Dungeon
-            && (row.Param.Count == 0 || row.Param.Contains(type)) && Activities.IsOpen(row.Id, context)))
+                                                                             && (row.Param.Count == 0 || row.Param.Contains(type)) &&
+                                                                             Activities.IsOpen(row.Id, context)))
         {
             var consumed = MultiRewards.Consume(activity.Id, claims, UtcNow);
             // Factor is the activity's extra rolls; the regular claim is delivered separately.
             var rolls = (ulong)consumed * activity.Factor;
             for (ulong index = 0; index < rolls; index++) rewards.AddRange(assets.DungeonRewards.Roll(drop, RandomSources.Loot));
-            if (consumed > 0) _changes.Add(new SCMultiRewardActivityCountNtf { ActivityId = activity.Id, RemainCount = MultiRewards.Remaining(activity.Id) });
+
+            if (consumed > 0)
+                _changes.Add(new SCMultiRewardActivityCountNtf
+                    { ActivityId = activity.Id, RemainCount = MultiRewards.Remaining(activity.Id) });
         }
         return rewards;
     }

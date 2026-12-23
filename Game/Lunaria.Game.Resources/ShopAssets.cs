@@ -19,8 +19,10 @@ public sealed class ShopAssets
     {
         // Type 1 shops (cafes) list P_ShopBuffTable groups, which have no ItemNum: each purchase gives one item.
         _preconditions = preconditions.Values.ToDictionary(row => row.Id);
+
         foreach (var condition in _preconditions.Values)
             ValidateCondition(condition);
+
         var all = goods.Values.Select(ToGood).Concat(buffGoods.Values
             .Select(row => new ShopGood(row.Id, row.Group, row.ItemId, 1, row.CostId, row.CostNum, row.Priority,
                 row.LimitNum, row.LimitType, Timestamp(row.StartTime, row.StartTimeType), Timestamp(row.EndTime, row.EndTimeType))));
@@ -66,7 +68,7 @@ public sealed class ShopAssets
 
     public IReadOnlyList<ShopGood> Goods(uint shopId)
     {
-        if (_shops.GetValueOrDefault(shopId) is not { } shop)
+        if (_shops.GetValueOrDefault(shopId) is not {} shop)
             return [];
 
         return shop.GoodsGroupArray.SelectMany(group => _goodsByGroup.GetValueOrDefault(group) ?? [])
@@ -94,9 +96,11 @@ public sealed class ShopAssets
     {
         if (string.IsNullOrWhiteSpace(value))
             return 0;
+
         if (!DateTime.TryParseExact(value, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out var local) || timeZoneType > 1)
             throw new ResourceException("P_ShopGoodsTable.json", $"invalid shop time '{value}' or zone {timeZoneType}");
+
         var offset = timeZoneType == 1 ? TimeSpan.FromHours(8) : TimeSpan.Zero;
         return checked((ulong)new DateTimeOffset(local, offset).ToUnixTimeSeconds());
     }
@@ -105,7 +109,7 @@ public sealed class ShopAssets
     {
         // The recovered catalog only uses institute level. Reject new, unsupported rules instead of unlocking them.
         if (condition.PrecondType1 != ShopPreconditionType.IntelCenterLevel || condition.Params1.Count != 1
-            || condition.PrecondType2 != ShopPreconditionType.None)
+                                                                            || condition.PrecondType2 != ShopPreconditionType.None)
             throw new ResourceException("P_ShopGoodsPreconditionTable.json", $"unsupported precondition on good {condition.Id}");
     }
 }

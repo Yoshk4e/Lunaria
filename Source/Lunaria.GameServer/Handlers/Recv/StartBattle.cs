@@ -16,5 +16,4 @@ public sealed class HandleStartBattle
             BattleFieldId = req.BattleFieldId
         });
     }
-
 }

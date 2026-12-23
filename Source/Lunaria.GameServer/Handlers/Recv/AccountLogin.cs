@@ -83,7 +83,7 @@ public sealed class HandleAccountLogin(
             ConnectIdentifyId = ctx.Player.SessionId,
             WorldId = 1,
             Timestamp = ctx.Player.UtcNow.ToUnixTimeSeconds(),
-            BriefRole = ctx.Player.Roles.Newest() is { } newest ? new RoleListBriefInfo { RoleId = (ulong)newest.Id } : null,
+            BriefRole = ctx.Player.Roles.Newest() is {} newest ? new RoleListBriefInfo { RoleId = (ulong)newest.Id } : null,
             Userid = ByteString.CopyFromUtf8(ctx.Player.Account.Userid)
         };
     }

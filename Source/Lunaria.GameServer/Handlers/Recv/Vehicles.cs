@@ -11,7 +11,8 @@ public sealed class HandleVehicles
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsVehicleChangeReq)]
-    public Task<SCVehicleChangeRsp> Change(NetContext ctx, CSVehicleChangeReq req) => Task.FromResult(ctx.Player.ChangeVehicle(req.Uid, req.SkinId));
+    public Task<SCVehicleChangeRsp> Change(NetContext ctx, CSVehicleChangeReq req) =>
+        Task.FromResult(ctx.Player.ChangeVehicle(req.Uid, req.SkinId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsVehicleHorseParamReq)]

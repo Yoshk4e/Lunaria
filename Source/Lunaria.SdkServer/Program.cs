@@ -13,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args.Where(arg => arg != "--export-sd
 var identitySettings = builder.Configuration.GetSection("SdkServer").Get<SdkServerOptions>() ?? new();
 var identityPath = Path.GetFullPath(identitySettings.CryptoPrivateKeyPath, builder.Environment.ContentRootPath);
 var sdkIdentity = new SdkServerIdentity(identityPath);
+
 if (exportSdkKey)
 {
     Console.WriteLine($"SDK public key exported to {sdkIdentity.PublicKeyPath}");
@@ -55,6 +56,7 @@ builder.Services.AddDbContextFactory<SdkDbContext>((sp, dbOptions) => {
 
 builder.Services.AddSingleton(sdkIdentity);
 builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddScoped(sp => new SdkCrypto(
     SdkV3Middleware.SessionFor(sp.GetRequiredService<IHttpContextAccessor>().HttpContext!)));
 builder.Services.AddSingleton<UserRepository>();

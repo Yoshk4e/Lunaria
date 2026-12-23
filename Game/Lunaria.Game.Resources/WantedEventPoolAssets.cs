@@ -9,10 +9,11 @@ public sealed class WantedEventPoolAssets
     public WantedEventPoolAssets(IEnumerable<SWantedPosterEventPoolTable> rows)
     {
         _pools = rows.GroupBy(row => row.PoolId).ToDictionary(group => group.Key, group => group.ToArray());
+
         foreach (var (id, pool) in _pools)
         {
             if (id == 0 || pool.Any(row => row.EventId == 0 || row.Weight == 0)
-                || pool.Select(row => row.EventId).Distinct().Count() != pool.Length)
+                        || pool.Select(row => row.EventId).Distinct().Count() != pool.Length)
                 throw new ResourceException("S_WantedPosterEventPoolTable.json", $"Invalid weighted event pool {id}.");
         }
     }
@@ -25,12 +26,16 @@ public sealed class WantedEventPoolAssets
     {
         var skipped = excluded?.ToHashSet() ?? [];
         var candidates = Entries(pool).Where(row => !skipped.Contains(row.EventId)).ToArray();
+
         if (candidates.Length == 0)
             throw new ResourceException("S_WantedPosterEventPoolTable.json", $"Event pool {pool} has no eligible candidates.");
+
         var roll = random.NextInt64(candidates.Sum(row => (long)row.Weight));
+
         foreach (var row in candidates)
         {
             if (roll < row.Weight) return row.EventId;
+
             roll -= row.Weight;
         }
         throw new InvalidOperationException($"Weighted selection exhausted event pool {pool}.");

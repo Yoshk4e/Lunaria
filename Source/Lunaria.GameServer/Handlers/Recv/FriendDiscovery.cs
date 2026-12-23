@@ -12,16 +12,20 @@ public sealed class HandleFriendDiscovery(FriendDiscoveryService discovery, Soci
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsFriendSearchReq)]
     public Task<SCFriendSearchRsp> Search(NetContext ctx, CSFriendSearchReq req) => discovery.SearchAsync(ctx, req);
+
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsFriendRecommendListReq)]
     public Task<SCFriendRecommendListRsp> Recommend(NetContext ctx, CSFriendRecommendListReq req) => discovery.RecommendAsync(ctx);
+
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsFriendUpdateRemarkNameReq)]
     public async Task<SCFriendUpdateRemarkNameRsp> Remark(NetContext ctx, CSFriendUpdateRemarkNameReq req)
     {
         var role = ctx.Player.Roles.Active()!.Id;
+
         if (req.Uid is 0 or > long.MaxValue || req.Uid == (ulong)role)
             return new() { Result = (int)EnmTextCode.EnmTextFriendNotFriend, Uid = req.Uid };
+
         var input = FriendTextValidator.Remark(req.RemarkName.Span, ctx.Assets);
         var bytes = ByteString.CopyFromUtf8(input.Text);
         var code = input.Code != 0 ? input.Code : await social.SetRemarkAsync(role, (long)req.Uid, bytes.ToByteArray());

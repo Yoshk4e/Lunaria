@@ -17,8 +17,10 @@ public sealed partial class Player
             return code;
 
         var step = Characters.NextBreak(instId)!;
+
         code = Purchase(step.CostItems, step.CostCurrency, () => Characters.ApplyBreak(instId, Progress.WorldLevel),
             EnmItemReason.EnmItemChangeCharacterBreak);
+
         if (code == 0)
         {
             Log.State("character {InstId} break succeeded, cost {CostItems}", instId, step.CostItems);
@@ -50,6 +52,7 @@ public sealed partial class Player
     public CharacterLevelUpOutcome LevelUpCharacter(ulong instId, IReadOnlyList<ItemGrant> items)
     {
         using var operationTime = BeginOperation();
+
         var reject = new CharacterLevelUpOutcome(
             Code: 0, instId, [], ExpGrant.Rejected(0));
 
@@ -60,7 +63,7 @@ public sealed partial class Player
 
         foreach (var (itemId, count) in items)
         {
-            if (assets.Items.ExpOf(itemId) is not { } exp)
+            if (assets.Items.ExpOf(itemId) is not {} exp)
                 return reject with { Code = (int)EnmTextCode.EnmTextCharacterLevelUpItemInvalid };
 
             totalExp += (ulong)exp * count;
@@ -94,7 +97,12 @@ public sealed partial class Player
         return new CharacterLevelUpOutcome(Code: 0, instId, items, grant);
     }
 
-    private int Purchase(IReadOnlyList<ItemGrant> items, uint coin, Func<int> commit, EnmItemReason bagReason = EnmItemReason.EnmItemChangeNormal) =>
+    private int Purchase(
+        IReadOnlyList<ItemGrant> items,
+        uint coin,
+        Func<int> commit,
+        EnmItemReason bagReason = EnmItemReason.EnmItemChangeNormal
+    ) =>
         Purchase(items, coin == 0 ? [] : [(Wallet.CoinMoneyType, coin)], commit, bagReason);
 
     private int Purchase(
@@ -105,6 +113,7 @@ public sealed partial class Player
     )
     {
         SettleHouseProduction(UtcNow);
+
         if (!Bag.CanAfford(items))
         {
             Log.Event("purchase refused, the bag lacks {ItemsCount} cost lines", items.Count);

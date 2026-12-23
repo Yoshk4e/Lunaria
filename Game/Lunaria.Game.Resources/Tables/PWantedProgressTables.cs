@@ -8,7 +8,11 @@ public record PWPTalentTable : TableRow
     public uint ItemId { get; init; }
 }
 
-public enum WantedPrerequisite : uint { Any, All }
+public enum WantedPrerequisite : uint
+{
+    Any,
+    All
+}
 
 [GameTable("P_WPTalentNodeTable.json", Root = "P_WPTalentNodeTable")]
 public record PWPTalentNodeTable : TableRow

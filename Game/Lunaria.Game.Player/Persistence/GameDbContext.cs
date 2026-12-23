@@ -26,6 +26,7 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.HasKey(row => row.RoleId);
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
         });
+
         modelBuilder.Entity<SocialRelation>(entity => {
             entity.ToTable("social_relations");
             entity.HasKey(row => new { row.RoleId, row.PeerId, row.Kind });
@@ -33,12 +34,14 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.PeerId).OnDelete(DeleteBehavior.Cascade);
             entity.HasIndex(row => new { row.PeerId, row.Kind });
         });
+
         modelBuilder.Entity<ChatConversation>(entity => {
             entity.ToTable("chat_conversations");
             entity.HasKey(row => new { row.RoleId, row.PeerId });
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.PeerId).OnDelete(DeleteBehavior.Cascade);
         });
+
         modelBuilder.Entity<ChatMessage>(entity => {
             entity.ToTable("chat_messages");
             entity.HasKey(row => row.Id);
@@ -46,11 +49,13 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.Sender).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.Receiver).OnDelete(DeleteBehavior.Cascade);
         });
+
         modelBuilder.Entity<BattleLogSegment>(entity => {
             entity.ToTable("battle_log_segments");
             entity.HasKey(row => new { row.RoleId, row.BattleUid, row.SegmentId });
             entity.HasOne<Role>().WithMany().HasForeignKey(row => row.RoleId).OnDelete(DeleteBehavior.Cascade);
         });
+
         modelBuilder.Entity<RoleSaveSection>(entity => {
             entity.ToTable("role_save_sections");
             entity.HasKey(s => new { s.RoleId, s.Name });
@@ -60,6 +65,7 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.Property(s => s.UpdatedAt).HasColumnName("updated_at");
             entity.HasOne(s => s.Role).WithMany().HasForeignKey(s => s.RoleId).OnDelete(DeleteBehavior.Cascade);
         });
+
         modelBuilder.Entity<Account>(entity => {
             entity.ToTable("accounts");
             entity.HasKey(a => a.Id);

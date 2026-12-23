@@ -11,6 +11,7 @@ public sealed class HandleWantedGems
     {
         if (!ctx.Player.Wanted.IsRunning)
             return new SCWantedGemsRsp { Result = (int)EnmTextCode.EnmTextWantedNotInWanted };
+
         await ctx.NotifyAsync(new SCWantedGemsNtf { Gems = { ctx.Player.Wanted.Gems } }).ConfigureAwait(false);
         await ctx.NotifyAsync(new SCWantedGemEvolveNtf { EvolveList = { ctx.Player.Wanted.GemEvolutions() } }).ConfigureAwait(false);
         await ctx.NotifyAsync(new SCWantedGemMergeNtf { MergeList = { ctx.Player.Wanted.GemMerges() } }).ConfigureAwait(false);

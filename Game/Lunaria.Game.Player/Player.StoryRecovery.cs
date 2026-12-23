@@ -14,7 +14,7 @@ public sealed partial class Player
     /// </summary>
     internal void DropHordeRunOnLogin()
     {
-        if (Dungeons.Current is not { } current
+        if (Dungeons.Current is not {} current
             || Assets.Dungeons.KindOf(current.DungeonId) != DungeonKind.ZombieWave)
             return;
 
@@ -58,18 +58,19 @@ public sealed partial class Player
 
     private void ReturnToOpenWorld(string left)
     {
-        if (Map.ReturnPoint is { } origin)
+        if (Map.ReturnPoint is {} origin)
         {
             var position = origin.IsSynced ? (origin.X, origin.Y, origin.Z) : Assets.Maps.SpawnPos(origin.MapId);
-            if (position is { } resume && Map.RestoreReturnPosition(origin.MapId, resume))
+
+            if (position is {} resume && Map.RestoreReturnPosition(origin.MapId, resume))
             {
                 Log.Flag("left {Left} map at login, back to map {MapId}", left, origin.MapId);
                 return;
             }
         }
 
-        if (Assets.Maps.Savepoint(Map.Savepoint) is { } savepoint && Assets.Maps.SavepointPos(Map.Savepoint) is { } at
-            && Map.RestoreReturnPosition(savepoint.MapId, at))
+        if (Assets.Maps.Savepoint(Map.Savepoint) is {} savepoint && Assets.Maps.SavepointPos(Map.Savepoint) is {} at
+                                                                 && Map.RestoreReturnPosition(savepoint.MapId, at))
             Log.Flag("left {Left} map at login, back to savepoint {Savepoint}", left, Map.Savepoint);
     }
 
@@ -83,16 +84,18 @@ public sealed partial class Player
 
         if (!Tasks.IsFinished(type, visit)
             || Tasks.TaskDataOf(type, parent)?.CurrentStep.StepId != continuation
-            || Assets.Tasks.Action(type, 110020601) is not { } entry
+            || Assets.Tasks.Action(type, 110020601) is not {} entry
             || !TargetParameter.TryId(entry.ServerParam1, out var palaceMap)
             || Map.MapId != palaceMap
-            || Assets.Tasks.Action(type, 110021002) is not { } exit
+            || Assets.Tasks.Action(type, 110021002) is not {} exit
             || !TargetParameter.TryId(exit.ServerParam1, out var returnMap))
             return;
 
-        var position = Map.ReturnPoint is { } point && point.MapId == returnMap && point.IsSynced
-            ? (point.X, point.Y, point.Z) : Assets.Tasks.PositionAfterStep(type, continuation);
-        if (position is { } resume)
+        var position = Map.ReturnPoint is {} point && point.MapId == returnMap && point.IsSynced ?
+            (point.X, point.Y, point.Z) :
+            Assets.Tasks.PositionAfterStep(type, continuation);
+
+        if (position is {} resume)
             Map.RestoreReturnPosition(returnMap, resume);
     }
 }

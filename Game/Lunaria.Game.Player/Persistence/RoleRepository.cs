@@ -91,19 +91,26 @@ public sealed class RoleRepository(
         }
     }
 
-    public async Task<RoleRow> InitializeNamingAsync(long accountId, RoleState namedRole,
-        DateTimeOffset now, CancellationToken cancellationToken = default)
+    public async Task<RoleRow> InitializeNamingAsync(
+        long accountId,
+        RoleState namedRole,
+        DateTimeOffset now,
+        CancellationToken cancellationToken = default
+    )
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
         // SQLite serializes writers so two accounts cannot reserve the same name and code.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var row = await db.Roles.SingleAsync(r => r.Id == namedRole.Id && r.AccountId == accountId, cancellationToken);
+
         if (!row.Initialized)
         {
             var lastCode = await db.Roles.Where(r => r.Initialized && r.Name == namedRole.Name)
                 .MaxAsync(r => (int?)r.NameCode, cancellationToken) ?? 0;
+
             if (lastCode == int.MaxValue)
                 throw new RoleRepositoryException(RoleRepositoryError.NameCodeExhausted);
+
             row.Name = namedRole.Name;
             row.SecondName = namedRole.SecondName;
             row.Gender = namedRole.Gender;

@@ -43,7 +43,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
             foreach (var (sequenceId, count) in row.Sequences)
             {
                 // Older saves stored uncapped silvercraft counts.
-                if (assets.RegionProgress.SequenceRow(row.SubRegionId, sequenceId) is { } sequence)
+                if (assets.RegionProgress.SequenceRow(row.SubRegionId, sequenceId) is {} sequence)
                     sequences[sequenceId] = Math.Min(count, sequence.ParamNum);
             }
 
@@ -171,7 +171,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
 
             foreach (var sequenceId in assets.RegionProgress.Sequences(subRegionId))
             {
-                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not { } sequence
+                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not {} sequence
                     || !assets.RegionProgress.CountsGathers(sequence)
                     || !sequence.ParamId.Contains(cfg))
                     continue;
@@ -195,8 +195,8 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
         foreach (var (subRegionId, state) in _subregions.ToList())
         {
             var kept = new SortedDictionary<uint, uint>(state.Sequences
-                .Where(pair => assets.RegionProgress.SequenceRow(subRegionId, pair.Key) is not { } sequence
-                    || !assets.RegionProgress.CountsGathers(sequence))
+                .Where(pair => assets.RegionProgress.SequenceRow(subRegionId, pair.Key) is not {} sequence
+                               || !assets.RegionProgress.CountsGathers(sequence))
                 .ToDictionary(pair => pair.Key, pair => pair.Value));
 
             if (kept.Count != state.Sequences.Count)
@@ -221,12 +221,14 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
 
         foreach (var sequenceId in assets.RegionProgress.Sequences(subRegionId))
         {
-            if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not { } sequence)
+            if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not {} sequence)
                 continue;
 
             var registration = assets.RegionProgress.RegistOf(sequence.Type);
+
             if (battleOnly && registration?.IsBattleTask != 1)
                 continue;
+
             var weight = (long)(registration?.Weight ?? 1);
             needed += weight * sequence.ParamNum;
             var count = state?.Sequences.GetValueOrDefault(sequenceId) ?? 0;
@@ -242,6 +244,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
     private SubRegionProgress ToSubRegionProgress(ulong subRegionId)
     {
         var state = _subregions.GetValueOrDefault(subRegionId);
+
         var sub = new SubRegionProgress {
             SubRegionId = subRegionId,
             CurProgress = CompletionValue(subRegionId),
@@ -285,5 +288,4 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
         Log.Stage("subregion {SubRegionId} progress unlocked", subRegionId);
         return state;
     }
-
 }

@@ -3,7 +3,13 @@ namespace Lunaria.Game.Resources.Tables;
 // DataEnumTypeConfig.ETaskAcceptCondType.
 public enum TaskAcceptConditionType
 {
-    PlayerArrivePosition = 1, NpcState, PlayScenario, PlayerTeamLevel, PlayerTaskFinish, UnlockCondition, ServerTime
+    PlayerArrivePosition = 1,
+    NpcState,
+    PlayScenario,
+    PlayerTeamLevel,
+    PlayerTaskFinish,
+    UnlockCondition,
+    ServerTime
 }
 
 [GameTable("P_TaskAcceptTable.json", Root = "P_TaskAcceptTable")]

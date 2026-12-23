@@ -2,11 +2,34 @@ namespace Lunaria.Game.Resources.Tables;
 
 public enum IntelConstant
 {
-    RiskRecoverTime = 1, RiskCapacity = 2, InitialRisk = 3, RiskLimit = 4,
-    PoolCapacity = 5, AddRiskItem = 6, IncomeInterval = 7, CollectInterval = 8
+    RiskRecoverTime = 1,
+    RiskCapacity = 2,
+    InitialRisk = 3,
+    RiskLimit = 4,
+    PoolCapacity = 5,
+    AddRiskItem = 6,
+    IncomeInterval = 7,
+    CollectInterval = 8
 }
-public enum HouseEffectCondition { BuildingCategory = 1, SpecificBuilding = 2, Occupancy = 3, Passive = 4 }
-public enum HouseEffectTarget { Attribute = 1, Money = 2, IntelRate = 3, Reward = 4, TradeRate = 5, FragmentRate = 6, TimedItemOutput = 7 }
+
+public enum HouseEffectCondition
+{
+    BuildingCategory = 1,
+    SpecificBuilding = 2,
+    Occupancy = 3,
+    Passive = 4
+}
+
+public enum HouseEffectTarget
+{
+    Attribute = 1,
+    Money = 2,
+    IntelRate = 3,
+    Reward = 4,
+    TradeRate = 5,
+    FragmentRate = 6,
+    TimedItemOutput = 7
+}
 
 [GameTable("P_HouseDispatchTable.json", Root = "P_HouseDispatchTable")]
 public record PHouseDispatchTable : TableRow

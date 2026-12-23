@@ -15,5 +15,6 @@ public sealed class HandleItemEconomy
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsMiniMultiItemExchangeReq)]
-    public Task<SCMiniMultiItemExchangeRsp> ExchangeMany(NetContext ctx, CSMiniMultiItemExchangeReq req) => Task.FromResult(ctx.Player.ExchangeItems(req.Entries));
+    public Task<SCMiniMultiItemExchangeRsp> ExchangeMany(NetContext ctx, CSMiniMultiItemExchangeReq req) =>
+        Task.FromResult(ctx.Player.ExchangeItems(req.Entries));
 }

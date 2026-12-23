@@ -6,7 +6,9 @@ public sealed partial class AffinityManager
     {
         if (position != 0 && !assets.IsAssistantPosition(position))
             throw new ArgumentOutOfRangeException(nameof(position));
+
         var changed = new List<AffinityCharacterState>();
+
         if (position != 0)
         {
             foreach (var occupant in _state.Characters.Where(row => row.Uid != uid && row.AssistantPos == position))

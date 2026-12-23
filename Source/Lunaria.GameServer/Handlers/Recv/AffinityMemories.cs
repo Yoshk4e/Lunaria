@@ -7,7 +7,8 @@ public sealed class HandleAffinityMemories
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqAffinityMemoirEventList)]
-    public Task<SCResAffinityMemoirEventList> List(NetContext ctx, CSReqAffinityMemoirEventList req) => Task.FromResult(ctx.Player.AffinityMemories());
+    public Task<SCResAffinityMemoirEventList> List(NetContext ctx, CSReqAffinityMemoirEventList req) =>
+        Task.FromResult(ctx.Player.AffinityMemories());
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqAffinityReadMemoirEvent)]

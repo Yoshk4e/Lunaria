@@ -7,10 +7,11 @@ public sealed partial class BalatroManager
 {
     public int BeginBlind(ByteString snapshot, ulong uid)
     {
-        if (Run is not { } run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
+        if (Run is not {} run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
         if ((EnmBalatroRunStatus)run.RunStatus != Playing) return (int)EnmTextCode.EnmTextBalatroWrongRunStatus;
         if ((EnmBalatroBlindStatus)run.BlindStatus is not (Ready or Shopping)) return (int)EnmTextCode.EnmTextBalatroWrongBlindStatus;
         if (!ValidSnapshot(snapshot)) return (int)EnmTextCode.EnmTextInvalidArgs;
+
         run.ClientSnapshot = snapshot;
         run.BlindUid = uid;
         run.BlindStatus = (uint)BlindPlaying;
@@ -22,25 +23,33 @@ public sealed partial class BalatroManager
 
     public int FinishBlind(CSBalatroBlindEndReq request, Random random)
     {
-        if (Run is not { } run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
+        if (Run is not {} run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
+
         if ((EnmBalatroRunStatus)run.RunStatus != Playing || (EnmBalatroBlindStatus)run.BlindStatus != BlindPlaying)
             return (int)EnmTextCode.EnmTextBalatroWrongBlindStatus;
+
         var round = assets.Round(run.LevelId, run.RoundIndex)!;
+
         if (!ValidSnapshot(request.ClientSnapshot) || !ValidInventory(request.Inventory, run.LevelId)
-            || request.IsWin != (request.Score >= round.GoalPoint) || request.GoldDelta > assets.MaxGoldGain
-            || (long)run.Gold + request.GoldDelta - _state.AppliedBlindGoldDelta is < 0 or > int.MaxValue)
+                                                   || request.IsWin != (request.Score >= round.GoalPoint) ||
+                                                   request.GoldDelta > assets.MaxGoldGain
+                                                   || (long)run.Gold + request.GoldDelta - _state.AppliedBlindGoldDelta is < 0
+                                                   or > int.MaxValue)
             return (int)EnmTextCode.EnmTextInvalidArgs;
+
         run.ClientSnapshot = request.ClientSnapshot;
         run.Inventory.Clear();
         run.Inventory.Add(request.Inventory);
         var goldDelta = request.GoldDelta - _state.AppliedBlindGoldDelta;
         run.Gold = checked((int)(run.Gold + goldDelta));
+
         _state = _state with {
             LastWonRound = request.IsWin ? run.RoundIndex : _state.LastWonRound,
             AppliedBlindGoldDelta = 0,
             TotalGoldGained = checked(_state.TotalGoldGained + (ulong)Math.Max(0, goldDelta))
         };
         var level = assets.Level(run.LevelId)!;
+
         if (!request.IsWin)
         {
             run.RunStatus = (uint)(_state.NormalCleared ? Win : Lose);
@@ -50,6 +59,7 @@ public sealed partial class BalatroManager
             var completedRoundFirstPlay = run.IsFirstPlay;
             run.RoundIndex++;
             run.ShopRefreshCount = 0;
+
             if (assets.Round(run.LevelId, run.RoundIndex) is null)
             {
                 run.RunStatus = (uint)Win;
@@ -58,6 +68,7 @@ public sealed partial class BalatroManager
             {
                 VisitRound(run);
                 run.BlindStatus = (uint)Shopping;
+
                 if (run.RoundIndex == level.HellStartRoundIndex)
                 {
                     _state = _state with { NormalCleared = true, FirstPlayShopPending = completedRoundFirstPlay };
@@ -71,8 +82,9 @@ public sealed partial class BalatroManager
 
     public int ContinueHell(Random random)
     {
-        if (Run is not { } run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
+        if (Run is not {} run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
         if ((EnmBalatroRunStatus)run.RunStatus != Gateway) return (int)EnmTextCode.EnmTextBalatroWrongRunStatus;
+
         run.RunStatus = (uint)Playing;
         run.BlindStatus = (uint)Shopping;
         run.ShopItems.Clear();
@@ -84,8 +96,9 @@ public sealed partial class BalatroManager
 
     public int SyncSnapshot(ByteString snapshot)
     {
-        if (Run is not { } run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
+        if (Run is not {} run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
         if (!ValidSnapshot(snapshot)) return (int)EnmTextCode.EnmTextInvalidArgs;
+
         run.ClientSnapshot = snapshot;
         Store(run);
         return 0;

@@ -1,8 +1,24 @@
 namespace Lunaria.Game.Resources.Tables;
 
-public enum CoffeeGameMode { Normal = 1, Endless = 2 }
-public enum CoffeeStar : uint { Score = 1, Time = 2, Combo = 3 }
-public enum CoffeeStageStatus : uint { Locked, Unlocked, Cleared }
+public enum CoffeeGameMode
+{
+    Normal = 1,
+    Endless = 2
+}
+
+public enum CoffeeStar : uint
+{
+    Score = 1,
+    Time = 2,
+    Combo = 3
+}
+
+public enum CoffeeStageStatus : uint
+{
+    Locked,
+    Unlocked,
+    Cleared
+}
 
 public abstract record CoffeeUnlockRow : TableRow
 {

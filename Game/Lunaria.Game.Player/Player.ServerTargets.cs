@@ -24,7 +24,6 @@ public sealed partial class Player : TrackedObject
     public void LoadGameTime(uint minute)
     {
         GameTimeMinutes = minute % 1440;
-
     }
 
     /// <summary>Older saves used a clock of 0. Use the table's start time for those saves.</summary>
@@ -53,6 +52,7 @@ public sealed partial class Player : TrackedObject
     internal void RecordTaskEvent(ServerTarget target, ulong id, uint count = 1)
     {
         EnsureLevelBaseline();
+
         foreach (var result in Tasks.OnServerEvent(target, id, count))
         {
             _pendingTaskOutcomes.Enqueue(Settle(result));
@@ -144,15 +144,16 @@ public sealed partial class Player : TrackedObject
                 result = 1;
                 break;
             case ServerTarget.GiveClue:
-                if (!hasId || Assets.Cases.Clue(id) is not { } clue) break;
+                if (!hasId || Assets.Cases.Clue(id) is not {} clue) break;
 
                 OpenTargetCase(clue.CaseId, effects);
                 if (!Cases.GiveClue(id, UtcNow)) break;
+
                 FlushCaseChanges(effects.Notifications);
                 result = 1;
                 break;
             case ServerTarget.GiveEvidence:
-                if (!hasId || Assets.Cases.Evidence(id) is not { } evidence) break;
+                if (!hasId || Assets.Cases.Evidence(id) is not {} evidence) break;
 
                 OpenTargetCase(evidence.CaseId, effects);
                 if (!Cases.GiveEvidence(id)) break;
@@ -173,8 +174,9 @@ public sealed partial class Player : TrackedObject
                 var taskType = hasCount && count != 0 ? count : TaskAssets.QuestMain;
                 if (!Assets.Tasks.TaskExists(taskType, (uint)id)) break;
 
-                if (Tasks.StartTask(taskType, (uint)id) is { } started)
-                    effects.Notifications.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
+                if (Tasks.StartTask(taskType, (uint)id) is {} started)
+                    effects.Notifications.Add(new SCTaskProgressUpdateNtf
+                        { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
                 if (Tasks.IsProcessing(taskType, (uint)id) || Tasks.IsFinished(taskType, (uint)id)) result = 1;
                 break;
             case ServerTarget.CompleteCaseStage:
@@ -185,6 +187,7 @@ public sealed partial class Player : TrackedObject
             case ServerTarget.AdvanceCaseStage:
                 if (!hasId || id > uint.MaxValue || !hasCount || count == 0) break;
                 if (Cases.AdvanceTaskStage((uint)id, count, UtcNow) != 0) break;
+
                 FlushCaseChanges(effects.Notifications);
                 result = 1;
                 break;
@@ -204,8 +207,8 @@ public sealed partial class Player : TrackedObject
                 break;
             // Some purchase objectives name an item supplied by a collectible spawned for that step.
             case ServerTarget.BuyItem when hasId && id is > 0 and <= uint.MaxValue
-                && assets.Collections.IsTaskCollectionReward(action.TaskType,
-                    assets.Tasks.TaskOfStep(action.TaskType, action.OriginStep), action.OriginStep, (uint)id):
+                                                 && assets.Collections.IsTaskCollectionReward(action.TaskType,
+                                                     assets.Tasks.TaskOfStep(action.TaskType, action.OriginStep), action.OriginStep, (uint)id):
             case ServerTarget.OwnItem:
                 if (!hasId || id == 0 || id > uint.MaxValue || !Assets.Items.Exists((uint)id)) break;
 

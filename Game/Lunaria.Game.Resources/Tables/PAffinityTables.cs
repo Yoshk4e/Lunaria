@@ -26,9 +26,17 @@ public sealed record PAffinityLevel : TableRow
 
 public enum AffinityConstant
 {
-    MaxGiftLimitPerCharacter = 1, MaxGiftLimitAllCharacter, ReturnGiftAffinityThreshold, ReturnGiftDropId,
-    EfficiencyUpAffinityThreshold, EfficiencyExtraGiftCount, EfficiencyExtraGainRate, MaxLevelLimit,
-    DailyMaxEventAffinityValue, CommonCoupleActionId, InviteDailyCount
+    MaxGiftLimitPerCharacter = 1,
+    MaxGiftLimitAllCharacter,
+    ReturnGiftAffinityThreshold,
+    ReturnGiftDropId,
+    EfficiencyUpAffinityThreshold,
+    EfficiencyExtraGiftCount,
+    EfficiencyExtraGainRate,
+    MaxLevelLimit,
+    DailyMaxEventAffinityValue,
+    CommonCoupleActionId,
+    InviteDailyCount
 }
 
 [GameTable("P_AffinityCommon.json", Root = "P_AffinityCommon")]
@@ -66,13 +74,47 @@ public sealed record PTextMaskTable : TableRow
 
 public enum AffinityEventType
 {
-    PoiTaskFinished = 1, WorldBattle, Collect, OpenChest, Chat, DiningVenue, CaseSimulation, RealEstate,
-    CharacterUpgrade, CharacterEvolution, MotiveUsage, StudyMethods, EquipmentSet, StarActivate,
-    SetAsAssistant, ReplyLetter, CoupleAction, DungeonTypeId, DungeonId, MeetDay, AffinityStageUp,
-    FirstReturnGift, CompanionMilestone, DateTaskFinished, Souvenir, CharacterTask, LetterReceived
+    PoiTaskFinished = 1,
+    WorldBattle,
+    Collect,
+    OpenChest,
+    Chat,
+    DiningVenue,
+    CaseSimulation,
+    RealEstate,
+    CharacterUpgrade,
+    CharacterEvolution,
+    MotiveUsage,
+    StudyMethods,
+    EquipmentSet,
+    StarActivate,
+    SetAsAssistant,
+    ReplyLetter,
+    CoupleAction,
+    DungeonTypeId,
+    DungeonId,
+    MeetDay,
+    AffinityStageUp,
+    FirstReturnGift,
+    CompanionMilestone,
+    DateTaskFinished,
+    Souvenir,
+    CharacterTask,
+    LetterReceived
 }
-public enum AffinityEventLimit { NoLimit = 1, Daily, Lifetime }
-public enum AffinityEventTarget { SingleCharacter = 1, Teams }
+
+public enum AffinityEventLimit
+{
+    NoLimit = 1,
+    Daily,
+    Lifetime
+}
+
+public enum AffinityEventTarget
+{
+    SingleCharacter = 1,
+    Teams
+}
 
 [GameTable("P_AffinityEvent.json", Root = "P_AffinityEvent")]
 public sealed record PAffinityEvent : TableRow

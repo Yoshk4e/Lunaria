@@ -13,21 +13,25 @@ public sealed partial class Player
         var reply = new SCResAffinityAcceptDateTask { Id = id };
         var date = assets.Affinity.Date(id);
         var character = date is null ? null : Characters.All.FirstOrDefault(row => row.CharacterId == date.CharacterId);
+
         if (date is null || character is null) reply.Result = (int)EnmTextCode.EnmTextAffinityInvalidCharuid;
         else if (CheckAffinityCharacter(character.InstId) != 0
-            || !assets.Affinity.DateUnlocked(character.CharacterId, Affinities.Level(character.InstId), id)
-            || date.UnlockTaskId.Count > 0 && !date.UnlockTaskId.Any(AffinityTaskFinished))
+                 || !assets.Affinity.DateUnlocked(character.CharacterId, Affinities.Level(character.InstId), id)
+                 || date.UnlockTaskId.Count > 0 && !date.UnlockTaskId.Any(AffinityTaskFinished))
             reply.Result = (int)EnmTextCode.EnmTextTaskAcceptFailed;
         if (reply.Result != 0) return reply;
+
         var task = date!.DateTaskId.FirstOrDefault(value => !Tasks.IsFinished(TaskAssets.QuestMain, value));
+
         if (task == 0)
         {
             reply.Result = (int)EnmTextCode.EnmTextTaskIsFinished;
             return reply;
         }
+
         if (!Tasks.IsProcessing(TaskAssets.QuestMain, task))
         {
-            if (Tasks.StartTask(TaskAssets.QuestMain, task) is not { } started)
+            if (Tasks.StartTask(TaskAssets.QuestMain, task) is not {} started)
             {
                 reply.Result = (int)EnmTextCode.EnmTextTaskAcceptFailed;
                 return reply;
@@ -44,6 +48,7 @@ public sealed partial class Player
     private void ReconcileAffinityDates()
     {
         RefreshAffinityDay();
+
         foreach (var character in Characters.All)
         {
             foreach (var id in Affinities.Get(character.InstId).Social.AcceptedDates.ToArray())
@@ -53,18 +58,22 @@ public sealed partial class Player
                 var finished = date.DateTaskId.Where(AffinityTaskFinished).ToArray();
                 var newlyFinished = finished.Except(social.CompletedDateTasks).ToArray();
                 if (newlyFinished.Length == 0 && (finished.Length != date.DateTaskId.Count || social.RewardedDates.Contains(id))) continue;
+
                 Affinities.SetSocial(character.InstId, social with {
                     CompletedDateTasks = social.CompletedDateTasks.Concat(finished).Distinct().Order().ToArray()
                 });
                 foreach (var task in newlyFinished) RecordAffinityMemory(character.InstId, AffinityEventType.DateTaskFinished, task);
                 if (social.RewardedDates.Contains(id) || finished.Length != date.DateTaskId.Count) continue;
+
                 social = Affinities.Get(character.InstId).Social;
                 Affinities.SetSocial(character.InstId, social with { RewardedDates = social.RewardedDates.Append(id).Order().ToArray() });
                 Affinities.UnlockPhoto(character.InstId, date.TaskMemoirPhotoId);
                 RecordAffinityMemory(character.InstId, AffinityEventType.Souvenir, id);
                 var delivery = GrantRewards(assets.Affinity.DateRewards(id), EnmItemReason.EnmItemChangeAffinityDateTaskReward);
                 foreach (var notification in delivery.Presentation) _changes.Add(notification);
-                _changes.Add(new SCAffinityUpdateNtf { UpdateType = EnmAffinityUpdateType.Character, AffinityList = { ToAffinityInfo(character.InstId) } });
+
+                _changes.Add(new SCAffinityUpdateNtf
+                    { UpdateType = EnmAffinityUpdateType.Character, AffinityList = { ToAffinityInfo(character.InstId) } });
             }
         }
     }

@@ -10,6 +10,7 @@ public sealed record PAbyssTable : TableRow
     public string EndTime { get; init; } = "";
     public uint EndTimeType { get; init; }
 }
+
 [GameTable("P_AbyssLayerTable.json", Root = "P_AbyssLayerTable")]
 public sealed record PAbyssLayerTable : TableRow
 {
@@ -21,6 +22,7 @@ public sealed record PAbyssLayerTable : TableRow
     public ulong MapId { get; init; }
     public uint DungeonTime { get; init; }
 }
+
 [GameTable("P_AbyssRoomTable.json", Root = "P_AbyssRoomTable")]
 public sealed record PAbyssRoomTable : TableRow
 {
@@ -33,6 +35,7 @@ public sealed record PAbyssRoomTable : TableRow
     public uint Energy { get; init; }
     public uint SwitchSkill { get; init; }
 }
+
 [GameTable("P_AbyssRewardTable.json", Root = "P_AbyssRewardTable")]
 public sealed record PAbyssRewardTable : TableRow
 {
@@ -41,7 +44,12 @@ public sealed record PAbyssRewardTable : TableRow
     public uint Star { get; init; }
     public uint Drop { get; init; }
 }
-public enum AbyssTargetType { TimeLimit = 1 }
+
+public enum AbyssTargetType
+{
+    TimeLimit = 1
+}
+
 [GameTable("P_AbyssTargetTaskTable.json", Root = "P_AbyssTargetTaskTable")]
 public sealed record PAbyssTargetTaskTable : TableRow
 {

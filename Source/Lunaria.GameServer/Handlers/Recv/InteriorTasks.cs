@@ -7,11 +7,13 @@ public sealed class HandleInteriorTasks
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsHouseInteriorTaskInfoReq)]
-    public Task<SCHouseInteriorTaskInfoRsp> Query(NetContext ctx, CSHouseInteriorTaskInfoReq req) => Task.FromResult(ctx.Player.InteriorTaskData());
+    public Task<SCHouseInteriorTaskInfoRsp> Query(NetContext ctx, CSHouseInteriorTaskInfoReq req) =>
+        Task.FromResult(ctx.Player.InteriorTaskData());
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsHouseInteriorTaskClaimReq)]
-    public Task<SCHouseInteriorTaskClaimRsp> ClaimTasks(NetContext ctx, CSHouseInteriorTaskClaimReq req) => Task.FromResult(ctx.Player.ClaimInteriorTasks(req.TaskId));
+    public Task<SCHouseInteriorTaskClaimRsp> ClaimTasks(NetContext ctx, CSHouseInteriorTaskClaimReq req) =>
+        Task.FromResult(ctx.Player.ClaimInteriorTasks(req.TaskId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsHouseInteriorChapterClaimReq)]

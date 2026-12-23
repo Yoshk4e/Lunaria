@@ -22,10 +22,10 @@ public sealed class HandleCreateRole(RoleRepository repo, ILogger<HandleCreateRo
         if (ctx.Player.Roles.AtCap)
             return Reject((int)EnmTextCode.EnmTextCreateRoleRetInitRoleDataFail);
 
-        if (RoleManager.ValidatePlaceholder(req.RoleName.Span, out var name) is { } nameError)
+        if (RoleManager.ValidatePlaceholder(req.RoleName.Span, out var name) is {} nameError)
             return Reject(nameError);
 
-        if (RoleManager.ValidatePlaceholder(req.SecondRoleName.Span, out var second) is { } secondError)
+        if (RoleManager.ValidatePlaceholder(req.SecondRoleName.Span, out var second) is {} secondError)
             return Reject(secondError);
 
         var slot = ctx.Player.Roles.NextSlot();

@@ -24,15 +24,19 @@ public sealed partial class Player
     public void RefreshGlobalUnlocks()
     {
         if (!HasActiveRole) return;
+
         RefreshAchievements();
         RefreshWindRoads();
         RefreshNewspaperMessages();
         var current = GlobalEvents.Query(CurrentGlobalProgress);
+
         if (_lastUnlockSnapshot is null || !current.UnlockConditionList.SequenceEqual(_lastUnlockSnapshot.UnlockConditionList))
             _changes.Add(new SCUnlockConditionUpdateNtf { UnlockConditionList = { current.UnlockConditionList } });
+
         if (_lastUnlockSnapshot is null || !current.UnlockFeatureList.SequenceEqual(_lastUnlockSnapshot.UnlockFeatureList))
             _changes.Add(new SCUnlockFeatureUpdateNtf { UnlockFeatureList = { current.UnlockFeatureList } });
         _lastUnlockSnapshot = current.Clone();
+
         foreach (var group in Dungeons.GroupActivations())
             _changes.Add(new SCDungeonsGroupActivateNtf { DungeonsGroupId = group });
         RefreshButlerProgress();
@@ -55,16 +59,19 @@ public sealed partial class Player
         var type = (GlobalEventSub)eventType;
         var values = args.Select(arg => arg.ToStringUtf8()).ToArray();
         var response = new SCProgressEventTrigger { Event = eventType, Args = { args } };
+
         if (!assets.Unlocks.ClientCanReport(type) || !assets.Unlocks.HasCounter(type, values))
             response.Result = (int)EnmTextCode.EnmTextAchievementInvalidEvent;
         else
         {
             var key = UnlockAssets.Key(type, values);
+
             RecordProgress(assets.Unlocks.EventsOfSubType(type).Where(rule => UnlockAssets.Key(type, rule.Args) == key
-                || values.Length > 0 && rule.Args.Count == 0), 1);
+                                                                              || values.Length > 0 && rule.Args.Count == 0), 1);
+
             // A group-stop report also establishes that the guide started, including locally saved guides.
             if (type == GlobalEventSub.GuideGroup && values.Length == 1
-                && uint.TryParse(values[0], out var guide) && assets.RookieGuides.Exists(guide))
+                                                  && uint.TryParse(values[0], out var guide) && assets.RookieGuides.Exists(guide))
                 GlobalEvents.SetAtLeast(GlobalEventSub.RookieGuideStart, values, 1);
             RefreshGlobalUnlocks();
         }
@@ -74,7 +81,10 @@ public sealed partial class Player
     private ulong CurrentGlobalProgress(GlobalEventSub type, IReadOnlyList<string> args)
     {
         var first = args.Count > 0 && ulong.TryParse(UnlockAssets.Normalize(args[0]), NumberStyles.None,
-            CultureInfo.InvariantCulture, out var parsed) ? parsed : 0;
+            CultureInfo.InvariantCulture, out var parsed) ?
+            parsed :
+            0;
+
         return type switch {
             GlobalEventSub.PlayerLv => Progress.TeamLevel,
             GlobalEventSub.BalatroLevelPassCount => BalatroPassedProgress(args),
@@ -85,45 +95,63 @@ public sealed partial class Player
             GlobalEventSub.WorldSkillNodeLevel => first <= uint.MaxValue ? WorldSkills.Level((uint)first) : 0,
             GlobalEventSub.MotiveLvUp => checked((ulong)Motives.All.Count(row => row.Level >= first)),
             GlobalEventSub.EquipMotiveRare => checked((ulong)Motives.All.Count(row => row.EquipedTarget != 0
-                && (first == 0 || (Rarity)assets.Motives.Rarity(row.MotiveId) >= (Rarity)first))),
+                                                                                      && (first == 0 ||
+                                                                                          (Rarity)assets.Motives.Rarity(row.MotiveId) >=
+                                                                                          (Rarity)first))),
             GlobalEventSub.AccumulativedTeleportPoint => checked((ulong)Map.UnlockedTeleports.Count),
             GlobalEventSub.SubRegionProgress => first <= uint.MaxValue ? RegionProgress.SubRegionsAtPercent((uint)first) : 0,
             GlobalEventSub.Exploration => RegionProgress.CompletionPercent(first),
             GlobalEventSub.FinishTaskTagCount => checked((ulong)Tasks.Finished.Count(task =>
-                args.Count == 0 || UnlockAssets.NumericArgs(args).Any(tag => tag <= uint.MaxValue && assets.Tasks.HasTag(task.Type, task.Id, (uint)tag)))),
+                args.Count == 0 || UnlockAssets.NumericArgs(args)
+                    .Any(tag => tag <= uint.MaxValue && assets.Tasks.HasTag(task.Type, task.Id, (uint)tag)))),
             GlobalEventSub.UnlockWindRoad => WindRoads.Progress(args),
             GlobalEventSub.FirstLockPicking => LockPicking.Save.Successes > 0 ? 1u : 0u,
             GlobalEventSub.HorseRaceFinish => HorseRaces.CompletedTracks,
             GlobalEventSub.CoffeeFinishLevel => first <= uint.MaxValue ? Coffee.Completed((uint)first) : 0,
             GlobalEventSub.HuntFinish => first <= uint.MaxValue ? Hunts.Completed((uint)first) : 0,
             GlobalEventSub.CurrencyGainTotal when first == (uint)MoneyType.IntelCoin => Houses.System.IntelExperience,
-            GlobalEventSub.InteriorUnlockButlerSkill => first == 0
-                ? (ulong)assets.Butlers.Groups.Count(group => Butlers.Level(group, Houses.IsOwned) > 0)
-                : first <= uint.MaxValue && Butlers.Level((uint)first, Houses.IsOwned) > 0 ? 1u : 0u,
-            GlobalEventSub.InteriorCollectFurniture => Furniture.Inventory(Houses.IsOwned).Where(row => assets.Furniture.Matches(row.FurnitureId, args))
+            GlobalEventSub.InteriorUnlockButlerSkill => first == 0 ?
+                (ulong)assets.Butlers.Groups.Count(group => Butlers.Level(group, Houses.IsOwned) > 0) :
+                first <= uint.MaxValue && Butlers.Level((uint)first, Houses.IsOwned) > 0 ?
+                    1u :
+                    0u,
+            GlobalEventSub.InteriorCollectFurniture => Furniture.Inventory(Houses.IsOwned)
+                .Where(row => assets.Furniture.Matches(row.FurnitureId, args))
                 .Aggregate(0UL, (total, row) => total + row.Count),
             GlobalEventSub.InteriorBuyHouse => (ulong)assets.Butlers.Houses.Count(house => Houses.IsOwned(house)
-                && (args.Count == 0 || InteriorTaskAssets.MatchesComparison(args[0], (uint)assets.Butlers.Interior(house)!.SizeType))),
+                                                                                           && (args.Count == 0 ||
+                                                                                               InteriorTaskAssets.MatchesComparison(args[0],
+                                                                                                   (uint)assets.Butlers.Interior(house)!
+                                                                                                       .SizeType))),
             GlobalEventSub.InteriorInviteResident => (ulong)Butlers.Production.Residents.Sum(row => row.Characters.Count),
-            GlobalEventSub.AffinityLevelCharCount => (ulong)Characters.All.Count(character => assets.Affinity.Level(character.CharacterId, 1) is not null && Affinities.Level(character.InstId) >= first),
+            GlobalEventSub.AffinityLevelCharCount => (ulong)Characters.All.Count(character =>
+                assets.Affinity.Level(character.CharacterId, 1) is not null && Affinities.Level(character.InstId) >= first),
             GlobalEventSub.AffinityGiftCharCount => (ulong)Affinities.Save.Characters.Count(character => character.TotalGifts > 0),
             GlobalEventSub.AffinityAssistantPosCount => (ulong)Affinities.Save.VisitedAssistantPositions.Count,
             GlobalEventSub.AffinityAssistantStreakDay => Affinities.Save.BestOfficeInviteStreak,
-            GlobalEventSub.AffinityMemoirCount => first == 0
-                ? Affinities.Save.Characters.Select(row => (ulong)row.Visits.Memories.Count).DefaultIfEmpty().Max()
-                : (ulong)Characters.All.Where(row => row.CharacterId == first).Sum(row => Affinities.Get(row.InstId).Visits.Memories.Count),
-            GlobalEventSub.AffinityCoupleActionCount => first == 0
-                ? Affinities.Save.Characters.Select(row => (ulong)row.Visits.TotalCoupleActions).DefaultIfEmpty().Max()
-                : Characters.All.Where(row => row.CharacterId == first).Aggregate(0UL, (sum, row) => sum + Affinities.Get(row.InstId).Visits.TotalCoupleActions),
+            GlobalEventSub.AffinityMemoirCount => first == 0 ?
+                Affinities.Save.Characters.Select(row => (ulong)row.Visits.Memories.Count).DefaultIfEmpty().Max() :
+                (ulong)Characters.All.Where(row => row.CharacterId == first).Sum(row => Affinities.Get(row.InstId).Visits.Memories.Count),
+            GlobalEventSub.AffinityCoupleActionCount => first == 0 ?
+                Affinities.Save.Characters.Select(row => (ulong)row.Visits.TotalCoupleActions).DefaultIfEmpty().Max() :
+                Characters.All.Where(row => row.CharacterId == first)
+                    .Aggregate(0UL, (sum, row) => sum + Affinities.Get(row.InstId).Visits.TotalCoupleActions),
             GlobalEventSub.AffinityGiftCount => Affinities.Save.Characters.Aggregate(0UL, (sum, character) => sum + character.TotalGifts),
-            GlobalEventSub.AffinityGiftDailyCount => first == 0 ? Affinities.Save.Characters.Aggregate(0UL, (sum, character) => sum + character.DailyTotalGifts)
-                : (ulong)Characters.All.Where(character => character.CharacterId == first).Sum(character => (long)Affinities.Get(character.InstId).DailyTotalGifts),
-            GlobalEventSub.AffinityGiftCountToChar => (ulong)Characters.All.Where(character => character.CharacterId == first).Sum(character => (long)Affinities.Get(character.InstId).TotalGifts),
-            GlobalEventSub.VehicleSkin => first == 0 ? (ulong)Vehicles.State.Skins.Count : first <= uint.MaxValue && Vehicles.HasSkin((uint)first) ? 1u : 0u,
+            GlobalEventSub.AffinityGiftDailyCount => first == 0 ?
+                Affinities.Save.Characters.Aggregate(0UL, (sum, character) => sum + character.DailyTotalGifts) :
+                (ulong)Characters.All.Where(character => character.CharacterId == first)
+                    .Sum(character => (long)Affinities.Get(character.InstId).DailyTotalGifts),
+            GlobalEventSub.AffinityGiftCountToChar => (ulong)Characters.All.Where(character => character.CharacterId == first)
+                .Sum(character => (long)Affinities.Get(character.InstId).TotalGifts),
+            GlobalEventSub.VehicleSkin => first == 0 ? (ulong)Vehicles.State.Skins.Count :
+                first <= uint.MaxValue && Vehicles.HasSkin((uint)first) ? 1u : 0u,
             GlobalEventSub.PlayerLoginDays => SignIn.AttendanceDays,
             GlobalEventSub.WorldLv => Progress.EarnedWorldLevel,
-            GlobalEventSub.UrbanMemoryLv => first == 0 ? assets.Memories.Districts.Select(row => (ulong)Memories.District(row.Id).Level).DefaultIfEmpty().Max()
-                : first <= uint.MaxValue ? Memories.District((uint)first).Level : 0,
+            GlobalEventSub.UrbanMemoryLv => first == 0 ?
+                assets.Memories.Districts.Select(row => (ulong)Memories.District(row.Id).Level).DefaultIfEmpty().Max() :
+                first <= uint.MaxValue ?
+                    Memories.District((uint)first).Level :
+                    0,
             GlobalEventSub.RoleLvUp => (ulong)Characters.All.Count(character => character.Level >= first),
             GlobalEventSub.RookieGuideStart => first <= uint.MaxValue && Guides.Rookie((uint)first)?.HasStarted == true ? 1u : 0u,
             GlobalEventSub.RookieGuideComplete => first <= uint.MaxValue && Guides.Rookie((uint)first)?.IsComplete == true ? 1u : 0u,
@@ -132,14 +160,18 @@ public sealed partial class Player
             GlobalEventSub.TaskStep => HasReachedTaskStep(first, completed: true) ? 1u : 0u,
             GlobalEventSub.AcceptTaskStep => HasReachedTaskStep(first, completed: false) ? 1u : 0u,
             GlobalEventSub.AcceptTask => first <= uint.MaxValue && (Tasks.Finished.Any(task => task.Id == (uint)first)
-                || Tasks.Processing.Keys.Any(task => task.Id == (uint)first)) ? 1u : 0u,
+                                                                    || Tasks.Processing.Keys.Any(task => task.Id == (uint)first)) ?
+                1u :
+                0u,
             GlobalEventSub.AddHouseAny => (ulong)Houses.OwnedCount,
             GlobalEventSub.HouseTargetGroupFinish => first <= uint.MaxValue && Houses.TargetGroupComplete((uint)first) ? 1u : 0u,
             GlobalEventSub.IntelCenterLv => Houses.System.IntelLevel,
             GlobalEventSub.DailyMissionActivePoint => DailyMissions.ActivePoint,
             GlobalEventSub.CaseEnding or GlobalEventSub.CaseStageFinish or GlobalEventSub.CaseUnlockType
                 or GlobalEventSub.CaseTypeAnyEnding or GlobalEventSub.CaseTypeMultiAnyEnding => Cases.Progress(type, args),
-            GlobalEventSub.HasCharacter => first <= uint.MaxValue && Characters.All.Any(character => character.CharacterId == (uint)first) ? 1u : 0u,
+            GlobalEventSub.HasCharacter => first <= uint.MaxValue && Characters.All.Any(character => character.CharacterId == (uint)first) ?
+                1u :
+                0u,
             _ => CurrentAchievementProgress(type, args, first)
         };
     }
@@ -147,11 +179,14 @@ public sealed partial class Player
     private bool HasReachedTaskStep(ulong step, bool completed)
     {
         foreach (var task in Tasks.Finished)
-            if (assets.Tasks.Steps(task.Type, task.Id).Contains(step)) return true;
+            if (assets.Tasks.Steps(task.Type, task.Id).Contains(step))
+                return true;
+
         foreach (var pair in Tasks.Processing)
         {
             var steps = assets.Tasks.Steps(pair.Key.Type, pair.Key.Id);
             if (!steps.Contains(step)) continue;
+
             var target = assets.Tasks.StepIndex(pair.Key.Type, pair.Key.Id, step);
             var current = assets.Tasks.StepIndex(pair.Key.Type, pair.Key.Id, pair.Value.CurrentStep.StepId);
             return completed ? current > target : current >= target;

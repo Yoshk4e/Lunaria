@@ -10,15 +10,18 @@ public sealed partial class Player
 {
     [Untracked] private Dictionary<uint, ulong>? _butlerProgressSnapshot;
 
-    private ulong ButlerProgress(PHouseInteriorButlerSkillTable row) => row.SubType == 0 ? 0 :
+    private ulong ButlerProgress(PHouseInteriorButlerSkillTable row) => row.SubType == 0 ?
+        0 :
         GlobalEvents.Progress(row.SubType, row.Args, CurrentGlobalProgress);
 
     public SCHouseButlerInfoRsp ButlerInfo(uint house)
     {
         using var operationTime = BeginOperation();
         var reply = new SCHouseButlerInfoRsp { HouseId = house };
+
         reply.Result = !assets.Butlers.HasHouse(house) ? (int)EnmTextCode.EnmTextHouseNotInterior
             : !Houses.IsOwned(house) ? (int)EnmTextCode.EnmTextHouseNotBuy : 0;
+
         if (reply.Result == 0)
         {
             SettleButlers();
@@ -33,16 +36,19 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var code = Butlers.CheckUpgrade(group, Houses.IsOwned, ButlerProgress);
+
         if (code == 0)
         {
             SettleButlers();
             IntelRiskData();
             var next = assets.Butlers.Skill(group, Butlers.Level(group, Houses.IsOwned) + 1)!;
             var cost = assets.Butlers.Cost(group, next.SkillLevel);
+
             code = Purchase(next.DefaultUnlock ? [] : cost.Items, next.DefaultUnlock ? [] : cost.Money, () => {
                 Butlers.ApplyUpgrade(group, Houses.IsOwned);
                 return 0;
             }, EnmItemReason.EnmItemChangeHouseInteriorButlerSkillCost);
+
             if (code == 0)
             {
                 var progressType = next.SkillLevel == 1 ? GlobalEventSub.InteriorUnlockButlerSkill : GlobalEventSub.InteriorUpgradeButlerSkill;
@@ -57,6 +63,7 @@ public sealed partial class Player
     private void RefreshButlerProgress()
     {
         if (_butlerProgressSnapshot is null) return;
+
         foreach (var row in Butlers.SkillData(Houses.IsOwned, ButlerProgress, UtcNow))
         {
             if (_butlerProgressSnapshot.GetValueOrDefault(row.SkillGroup) != row.ConditionProgress)
@@ -93,6 +100,8 @@ public sealed partial class Player
     private SCIntelRiskValueNtf IntelRiskNotification()
     {
         var data = IntelRiskData();
-        return new SCIntelRiskValueNtf { RiskValue = data.RiskValue, RiskCapacity = data.RiskCapacity, FullRecoverTime = data.FullRecoverTime };
+
+        return new SCIntelRiskValueNtf
+            { RiskValue = data.RiskValue, RiskCapacity = data.RiskCapacity, FullRecoverTime = data.FullRecoverTime };
     }
 }

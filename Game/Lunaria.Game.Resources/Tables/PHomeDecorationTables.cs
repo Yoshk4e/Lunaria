@@ -2,14 +2,66 @@ namespace Lunaria.Game.Resources.Tables;
 
 public enum HomeDecorationMountType
 {
-    None, Wall, Floor, Ceiling, Sofa, Bed, Table, Chair, Cabinet, AIButler, Flower,
-    Vase, Planter, FloorMirror, WallMirror, Fireplace, CoffeeTable, Bench, TabletopDecor,
-    FloorDecor, RoundRug, SquareRug, FloorLamp, TableLamp, PendantLamp, WallLamp,
-    VerticalPainting, HorizontalPainting, LowCabinet, FloorShelf, WallShelf, FoldingScreen,
-    Vanity, Bathtub, CoatRack, Cooktop, Curtain, NpcInvite
+    None,
+    Wall,
+    Floor,
+    Ceiling,
+    Sofa,
+    Bed,
+    Table,
+    Chair,
+    Cabinet,
+    AIButler,
+    Flower,
+    Vase,
+    Planter,
+    FloorMirror,
+    WallMirror,
+    Fireplace,
+    CoffeeTable,
+    Bench,
+    TabletopDecor,
+    FloorDecor,
+    RoundRug,
+    SquareRug,
+    FloorLamp,
+    TableLamp,
+    PendantLamp,
+    WallLamp,
+    VerticalPainting,
+    HorizontalPainting,
+    LowCabinet,
+    FloorShelf,
+    WallShelf,
+    FoldingScreen,
+    Vanity,
+    Bathtub,
+    CoatRack,
+    Cooktop,
+    Curtain,
+    NpcInvite
 }
-public enum HomeDecorationSizeType { None, XS, S, M, L, XL, XXL, XXXL }
-public enum HomeDecorationInteractionActionType { None, Action, Scenario, ChangeItem, ButlerSkillRewardUI }
+
+public enum HomeDecorationSizeType
+{
+    None,
+    XS,
+    S,
+    M,
+    L,
+    XL,
+    XXL,
+    XXXL
+}
+
+public enum HomeDecorationInteractionActionType
+{
+    None,
+    Action,
+    Scenario,
+    ChangeItem,
+    ButlerSkillRewardUI
+}
 
 [GameTable("P_HomeDecorationMapTable.json", Root = "P_HomeDecorationMapTable")]
 public sealed record PHomeDecorationMapTable : TableRow

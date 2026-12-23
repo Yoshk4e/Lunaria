@@ -39,6 +39,7 @@ public sealed partial class RoleManager
 
         var nameResult = TextValidator.ValidatePlayerName(roleName, rules) ?? 0;
         var secondResult = TextValidator.ValidatePlayerName(secondRoleName, rules) ?? 0;
+
         if (nameResult == 0 && secondResult == 0 && roleName.SequenceEqual(secondRoleName))
             secondResult = (int)EnmTextCode.EnmTextRoleNameSame;
         return new NamingOutcome(genderResult, nameResult, secondResult);

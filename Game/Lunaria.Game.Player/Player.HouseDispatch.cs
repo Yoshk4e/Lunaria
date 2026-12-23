@@ -4,14 +4,20 @@ using Msg;
 
 namespace Lunaria.Game.Player;
 
-public sealed record HouseDispatchReward(int Code, uint HouseId, RewardDelivery Delivery,
-    IReadOnlyList<ItemGrant> Rewards, IReadOnlyList<ItemGrant> EffectRewards);
+public sealed record HouseDispatchReward(
+    int Code,
+    uint HouseId,
+    RewardDelivery Delivery,
+    IReadOnlyList<ItemGrant> Rewards,
+    IReadOnlyList<ItemGrant> EffectRewards
+);
 
 public sealed partial class Player
 {
     internal void RefreshDispatchedCharacter(ulong instanceId)
     {
         if (!Houses.Houses.Values.Any(state => state.Characters.Contains(instanceId))) return;
+
         SettleHouseProduction(UtcNow);
         _changes.Add(new SCUpdateHouseInfoNtf { HouseList = { Houses.ToHouseInfoList(UtcNow) }, HouseSysInfo = Houses.ToSystemInfo() });
     }
@@ -19,6 +25,7 @@ public sealed partial class Player
     public void SettleHouseProduction(DateTimeOffset now)
     {
         var paid = false;
+
         var changed = Houses.SettleProduction(now, Wallet.Balance, (currency, amount) => {
             var code = Wallet.Debit(currency, amount);
             paid |= code == 0 && amount > 0;
@@ -26,7 +33,9 @@ public sealed partial class Player
         });
         if (paid) Gameplay.Publish(new WalletChanged());
         if (!changed) return;
+
         var info = Houses.IntelInfo();
+
         _changes.Add(new SCIntelTimedItemOutputNtf {
             TimedItemPendingList = { info.TimedItemPendingList }, TimedOutputCharList = { info.TimedOutputCharList }
         });
@@ -39,6 +48,7 @@ public sealed partial class Player
         SettleHouseProduction(UtcNow);
         var code = Houses.CheckDispatch(house, characters);
         if (code != 0) return (code, null);
+
         var info = Houses.Dispatch(house, characters, UtcNow);
         NotifyHouseSystem();
         return (0, info);
@@ -50,6 +60,7 @@ public sealed partial class Player
         SettleHouseProduction(UtcNow);
         var info = Houses.ExitDispatch(house, UtcNow);
         if (info is null) return ((int)EnmTextCode.EnmTextHouseNoDispatchChar, null);
+
         NotifyHouseSystem();
         return (0, info);
     }
@@ -60,6 +71,7 @@ public sealed partial class Player
         SettleHouseProduction(UtcNow);
         var check = Houses.CheckDispatchReward(house, UtcNow);
         if (check != 0) return new(check, house, RewardDelivery.Empty, [], []);
+
         var rewards = Houses.DispatchRewards(house);
         var extra = Houses.DispatchExtraRewards(house);
         Houses.ExitDispatch(house, UtcNow);
@@ -82,14 +94,18 @@ public sealed partial class Player
         SettleHouseProduction(UtcNow);
         var check = Houses.CheckIntelClaim(UtcNow);
         if (check != 0) return (check, [], RewardDelivery.Empty);
+
         var details = Houses.IntelIncome();
         var item = assets.Items.CurrencyItemFor((int)MoneyType.IntelCoin)!.Value;
+
         var grants = details.SelectMany(detail => detail.TimedItems.Select(value => new ItemGrant(value.ItemId, value.Count))
             .Concat(detail.Income > 0 ? [new ItemGrant(item, detail.Income)] : [])).ToArray();
         Houses.MarkIntelClaimed(UtcNow);
         var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeHouseTimedOutputClaim);
         var info = Houses.IntelInfo();
-        _changes.Add(new SCIntelTimedItemOutputNtf { TimedItemPendingList = { info.TimedItemPendingList }, TimedOutputCharList = { info.TimedOutputCharList } });
+
+        _changes.Add(new SCIntelTimedItemOutputNtf
+            { TimedItemPendingList = { info.TimedItemPendingList }, TimedOutputCharList = { info.TimedOutputCharList } });
         _changes.Add(new SCUpdateHouseInfoNtf { HouseList = { Houses.ToHouseInfoList(UtcNow) }, HouseSysInfo = Houses.ToSystemInfo() });
         return (0, details, delivery);
     }
@@ -100,6 +116,7 @@ public sealed partial class Player
         SettleHouseProduction(UtcNow);
         var check = Houses.CheckIntelUpgrade();
         if (check != 0) return (check, RewardDelivery.Empty, []);
+
         var rewards = Houses.UpgradeIntel();
         var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeHouseTargetGroupReward);
         _changes.Add(new SCIntelCoinEarnedNtf { TotalIntelCoinEarned = Houses.System.IntelExperience });

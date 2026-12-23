@@ -10,9 +10,10 @@ public sealed class HandleWantedNpcInteract
     public async Task<SCWantedNpcInteractRsp> OnPacket(NetContext ctx, CSWantedNpcInteractReq req)
     {
         var outcome = ctx.Player.InteractWantedNpc(req.NpcId);
+
         if (outcome.Result == 0)
         {
-            if (outcome.Step is { } step) await ctx.NotifyAsync(step).ConfigureAwait(false);
+            if (outcome.Step is {} step) await ctx.NotifyAsync(step).ConfigureAwait(false);
             await ctx.NotifyAsync(outcome.Delivery.Presentation).ConfigureAwait(false);
         }
         return new SCWantedNpcInteractRsp { Result = outcome.Result, NpcId = req.NpcId };

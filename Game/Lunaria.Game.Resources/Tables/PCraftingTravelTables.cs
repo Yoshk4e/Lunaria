@@ -1,6 +1,12 @@
 namespace Lunaria.Game.Resources.Tables;
 
-public enum ItemComposeType { MaterialsFixed = 1, MaterialsSelect, Consumables, Equipment }
+public enum ItemComposeType
+{
+    MaterialsFixed = 1,
+    MaterialsSelect,
+    Consumables,
+    Equipment
+}
 
 [GameTable("P_ItemComposeRecipeTable.json", Root = "P_ItemComposeRecipeTable")]
 public sealed record PItemComposeRecipeTable : TableRow

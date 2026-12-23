@@ -21,12 +21,15 @@ public sealed class HandleHouseDispatch
     {
         if (req.DispatchList.Count > ctx.Assets.Houses.All.Count)
             return Task.FromResult(new SCBatchDispatchCharacterRsp { Result = (int)EnmTextCode.EnmTextWrongParam });
+
         var reply = new SCBatchDispatchCharacterRsp();
         var seen = new HashSet<uint>();
+
         foreach (var entry in req.DispatchList)
         {
-            var (code, info) = seen.Add(entry.HouseId) ? ctx.Player.DispatchHouse(entry.HouseId, entry.CharUid)
-                : ((int)EnmTextCode.EnmTextWrongParam, null);
+            var (code, info) = seen.Add(entry.HouseId) ?
+                ctx.Player.DispatchHouse(entry.HouseId, entry.CharUid) :
+                ((int)EnmTextCode.EnmTextWrongParam, null);
             reply.DispatchResultList.Add(new BatchDispatchResultItem { HouseId = entry.HouseId, Result = code });
             if (info is not null) reply.HouseInfoList.Add(info);
         }
@@ -39,6 +42,7 @@ public sealed class HandleHouseDispatch
     public Task<SCExitCharacterFromHouseRsp> Exit(NetContext ctx, CSExitCharacterFromHouseReq req)
     {
         var (code, info) = ctx.Player.ExitHouseDispatch(req.HouseId);
+
         return Task.FromResult(new SCExitCharacterFromHouseRsp {
             Result = code, HouseInfo = info,
             HouseSysInfo = ctx.Player.Houses.ToSystemInfo()

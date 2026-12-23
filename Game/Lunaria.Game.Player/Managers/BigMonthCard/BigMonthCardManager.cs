@@ -7,6 +7,7 @@ namespace Lunaria.Game.Player.Managers;
 
 public sealed record BigMonthCardEventState(uint Id, uint Progress, bool Claimed);
 public sealed record BigMonthCardClaim(uint Level, bool Free, bool Paid);
+
 public sealed record BigMonthCardState
 {
     public uint Period { get; init; }
@@ -20,6 +21,7 @@ public sealed record BigMonthCardState
     public IReadOnlyList<BigMonthCardEventState> Events { get; init; } = [];
     public IReadOnlyList<BigMonthCardClaim> Claims { get; init; } = [];
 }
+
 public sealed record BigMonthCardSave
 {
     public IReadOnlyList<BigMonthCardState> Periods { get; init; } = [];
@@ -32,8 +34,13 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
     [Tracked] private partial BigMonthCardSave _state { get; set; }
     public BigMonthCardSave Save => _state;
     public BigMonthCardState State(uint period) => _state.Periods.FirstOrDefault(row => row.Period == period) ?? new() { Period = period };
-    private void Store(BigMonthCardState state) => _state = _state with { Periods = _state.Periods.Where(row => row.Period != state.Period).Append(state).OrderBy(row => row.Period).ToArray() };
+
+    private void Store(BigMonthCardState state) => _state = _state with {
+        Periods = _state.Periods.Where(row => row.Period != state.Period).Append(state).OrderBy(row => row.Period).ToArray()
+    };
+
     public void ClaimMonthlyPurchaseReward() => _state = _state with { MonthlyPurchaseRewardClaimed = true };
+
     private static long Week(DateTimeOffset now)
     {
         var day = GameDay.Start(now);
@@ -42,12 +49,15 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
 
     public void Refresh(DateTimeOffset now)
     {
-        if (assets.Active(now) is not { } period) return;
+        if (assets.Active(now) is not {} period) return;
+
         var state = State(period.Row.Id);
         var day = GameDay.Start(now).ToUnixTimeSeconds();
         var week = Week(now);
         if (day <= state.Day && week <= state.Week) return;
+
         var events = assets.Events(state.Period).ToDictionary(row => row.Id);
+
         Store(state with {
             Day = Math.Max(day, state.Day),
             Week = Math.Max(week, state.Week),
@@ -64,17 +74,25 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
     public void Record(EventRequirement rule, ulong count, DateTimeOffset now, Func<uint, bool> feature)
     {
         Refresh(now);
-        if (assets.Active(now) is not { } period) return;
+        if (assets.Active(now) is not {} period) return;
+
         var state = State(period.Row.Id);
+
         var matching = assets.Events(state.Period).Where(row => row.SubType == rule.SubType
-            && UnlockAssets.Key(row.SubType, row.Args) == UnlockAssets.Key(rule.SubType, rule.Args) && feature(row.PreCondition)
-            && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)).ToArray();
+                                                                && UnlockAssets.Key(row.SubType, row.Args) ==
+                                                                UnlockAssets.Key(rule.SubType, rule.Args) && feature(row.PreCondition)
+                                                                && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)).ToArray();
         if (matching.Length == 0) return;
+
         var events = state.Events.ToDictionary(row => row.Id);
+
         foreach (var row in matching)
         {
             var previous = events.GetValueOrDefault(row.Id) ?? new(row.Id, 0, false);
-            events[row.Id] = previous with { Progress = checked(previous.Progress + (uint)Math.Min(count, row.NeedCount - previous.Progress)) };
+
+            events[row.Id] = previous with {
+                Progress = checked(previous.Progress + (uint)Math.Min(count, row.NeedCount - previous.Progress))
+            };
         }
         Store(state with { Events = events.Values.OrderBy(row => row.Id).ToArray() });
     }
@@ -84,12 +102,14 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
         var state = State(period);
         var events = state.Events.ToDictionary(row => row.Id);
         var changed = false;
+
         foreach (var row in assets.Events(period).Where(row => row.EventPeriod == BigMonthCardEventPeriod.Period && feature(row.PreCondition)
-            && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)))
+                     && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)))
         {
             var previous = events.GetValueOrDefault(row.Id) ?? new(row.Id, 0, false);
             var current = (uint)Math.Min(row.NeedCount, progress(row.SubType, row.Args));
             if (current <= previous.Progress) continue;
+
             events[row.Id] = previous with { Progress = current };
             changed = true;
         }
@@ -99,6 +119,7 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
     public BigMonthCardData Query(uint period)
     {
         var state = State(period);
+
         return new() {
             Grade = state.Grade, Level = state.Level, Exp = state.Exp, TotalDailyExp = state.DailyExp, TotalWeeklyExp = state.WeeklyExp,
             Rewards = { assets.Levels(period).Select(row => Reward(row, state)) },
@@ -110,8 +131,16 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
     {
         var claimed = state.Claims.FirstOrDefault(item => item.Level == row.Level);
         var result = new BigMonthCardReward { Level = row.Level };
-        if (row.Free.Count > 0) result.Slots.Add(new BigMonthCardRewardSlot { RewardGrade = EnmBigMonthCardGrade.None, Unlocked = state.Level >= row.Level, Claimed = claimed?.Free == true });
-        if (row.Paid.Count > 0) result.Slots.Add(new BigMonthCardRewardSlot { RewardGrade = EnmBigMonthCardGrade.Paid, Unlocked = state.Level >= row.Level && state.Grade != EnmBigMonthCardGrade.None, Claimed = claimed?.Paid == true });
+
+        if (row.Free.Count > 0)
+            result.Slots.Add(new BigMonthCardRewardSlot
+                { RewardGrade = EnmBigMonthCardGrade.None, Unlocked = state.Level >= row.Level, Claimed = claimed?.Free == true });
+
+        if (row.Paid.Count > 0)
+            result.Slots.Add(new BigMonthCardRewardSlot {
+                RewardGrade = EnmBigMonthCardGrade.Paid, Unlocked = state.Level >= row.Level && state.Grade != EnmBigMonthCardGrade.None,
+                Claimed = claimed?.Paid == true
+            });
         return result;
     }
 
@@ -120,6 +149,7 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
             Id = row.Id, EventPeriod = (uint)row.EventPeriod, SubType = (uint)row.SubType, NeedCount = row.NeedCount,
             Args = { row.Args.Select(Google.Protobuf.ByteString.CopyFromUtf8) }, AddExp = row.AddExp, IsChargeShow = row.IsChargeShow,
             PreCondition = row.PreCondition, JumpId = row.JumpId, SortWeight = row.SortWeight
-        }, Progress = state?.Progress ?? 0, Claimed = state?.Claimed == true
+        },
+        Progress = state?.Progress ?? 0, Claimed = state?.Claimed == true
     };
 }

@@ -21,7 +21,8 @@ public sealed class HandleLetters
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsLetterGetRewardReq)]
-    public Task<SCLetterGetRewardRsp> Reward(NetContext ctx, CSLetterGetRewardReq req) => Task.FromResult(ctx.Player.ClaimLetterReward(req.LetterId));
+    public Task<SCLetterGetRewardRsp> Reward(NetContext ctx, CSLetterGetRewardReq req) =>
+        Task.FromResult(ctx.Player.ClaimLetterReward(req.LetterId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsLetterMarkPageOpenedReq)]

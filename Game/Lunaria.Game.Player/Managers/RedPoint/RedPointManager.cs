@@ -32,14 +32,20 @@ public sealed partial class RedPointManager : TrackedObject
     public SCRedPointMarkRead MarkRead(CSRedPointMarkRead request)
     {
         var reply = new SCRedPointMarkRead();
+
         foreach (var id in request.MarkStaticReadList.Distinct())
-            if (_static.Remove(id)) reply.UpdatedStaticReadList.Add(id);
+            if (_static.Remove(id))
+                reply.UpdatedStaticReadList.Add(id);
+
         foreach (var entry in request.MarkDynamicReadList.GroupBy(entry => entry.RedPointId))
         {
             if (!_dynamic.TryGetValue(entry.Key, out var current)) continue;
+
             var removed = current.BusinessIds.Intersect(entry.SelectMany(value => value.BussinessIds)).ToArray();
             if (removed.Length == 0) continue;
+
             var remaining = current.BusinessIds.Except(removed).ToArray();
+
             if (remaining.Length == 0) _dynamic.Remove(entry.Key);
             else _dynamic[entry.Key] = current with { BusinessIds = remaining };
             reply.UpdatedDynamicReadList.Add(ToData(new(entry.Key, removed)));

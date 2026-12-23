@@ -59,9 +59,12 @@ public sealed partial class TaskManager : TrackedObject
     public TaskData? CancelTask(uint type, uint id)
     {
         if (!_processing.ContainsKey((type, id))) return null;
+
         var data = TaskDataOf(type, id);
         _processing.Remove((type, id));
-        foreach (var world in _trackedTasks.Values.Where(row => row.TaskType == type && row.TaskId == id).Select(row => row.WorldId).ToArray()) _trackedTasks.Remove(world);
+
+        foreach (var world in _trackedTasks.Values.Where(row => row.TaskType == type && row.TaskId == id).Select(row => row.WorldId).ToArray())
+            _trackedTasks.Remove(world);
         return data;
     }
 
@@ -69,10 +72,14 @@ public sealed partial class TaskManager : TrackedObject
     {
         bool Preserved(uint id) => preservedTasks?.Contains(id) == true;
         bool PreservedAction(ulong id) => Preserved(assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, id)));
+
         foreach (var key in _acceptance.Keys.Where(key => key.Type == type && !Preserved(key.Id)).ToArray())
             _acceptance.Remove(key);
-        foreach (var world in _trackedTasks.Values.Where(row => row.TaskType == type && !Preserved(row.TaskId)).Select(row => row.WorldId).ToArray())
+
+        foreach (var world in _trackedTasks.Values.Where(row => row.TaskType == type && !Preserved(row.TaskId)).Select(row => row.WorldId)
+                     .ToArray())
             _trackedTasks.Remove(world);
+
         foreach (var key in _processing.Keys.Where(key => key.Type == type && !Preserved(key.Id)).ToArray())
         {
             _processing.Remove(key);
@@ -80,7 +87,6 @@ public sealed partial class TaskManager : TrackedObject
         _finished.RemoveWhere(key => key.Type == type && !Preserved(key.Id));
         _appliedEffects.RemoveWhere(key => key.Type == type && !PreservedAction(key.Action));
         _reportedTargets.RemoveWhere(key => key.Type == type && !PreservedAction(key.Action));
-
     }
 
     public void ResetTask(uint type, uint id)
@@ -123,13 +129,15 @@ public sealed partial class TaskManager : TrackedObject
             {
                 // A successful exit also triggers the map failure guard. Check subquest completion first.
                 var normal = assets.Tasks.Actions(state.Type, state.CurrentStep.StepId);
+
                 foreach (var id in normal)
                 {
                     var action = assets.Tasks.Action(state.Type, id)!;
+
                     if (action.ServerTargetType != (int)ServerTarget.CompleteTask
                         || state.CurrentStep.Actions.GetValueOrDefault(id)?.IsComplete == true
                         || normal.Any(other => other != id && assets.Tasks.IsNecessary(state.Type, other)
-                            && state.CurrentStep.Actions.GetValueOrDefault(other)?.IsComplete != true))
+                                                           && state.CurrentStep.Actions.GetValueOrDefault(other)?.IsComplete != true))
                         continue;
 
                     if (evaluate(action) is > 0)
@@ -162,7 +170,7 @@ public sealed partial class TaskManager : TrackedObject
                                                               && !_reportedTargets.Contains((state.Type, id)))
                         continue;
 
-                    if (evaluate(action) is { } progress)
+                    if (evaluate(action) is {} progress)
                         changed = SettleServerAction(state.Type, state.TaskId, id, progress);
                     if (changed is not null) break;
                 }
@@ -180,13 +188,13 @@ public sealed partial class TaskManager : TrackedObject
         _processing[(state.Type, state.TaskId)] = state with { CurrentStep = FreshStep(state.Type, rollback) };
 
         foreach (var step in assets.Tasks.Steps(state.Type, state.TaskId))
-            foreach (var action in assets.Tasks.Actions(state.Type, step))
-            {
-                _reportedTargets.Remove((state.Type, action));
-            }
+        foreach (var action in assets.Tasks.Actions(state.Type, step))
+        {
+            _reportedTargets.Remove((state.Type, action));
+        }
 
         return Snapshot(new TaskProgressResult(state.Type, state.TaskId, Recorded: true, Progress: 1, MaxProgress: 1, StepAdvanced: false,
-                TaskCompleted: false, [], []) { TaskFailed = true });
+            TaskCompleted: false, [], []) { TaskFailed = true });
     }
 
     public static bool IsCommand(int type) => (ServerTarget)type is
@@ -214,18 +222,18 @@ public sealed partial class TaskManager : TrackedObject
                 {
                     // Repeating a completed marker only sends another acknowledgement.
                     // Yield only new progress so the batch can finish while other actions are pending.
-                    if (ReportAction(type, actionId, progress: 1) is (0, { Recorded: true } or { StepAdvanced: true }) and (_, { } result))
+                    if (ReportAction(type, actionId, progress: 1) is (0, { Recorded: true } or { StepAdvanced: true }) and (_, {} result))
                     {
                         results.Add(result);
                         batch.Add(result);
                     }
                 }
-            }
-            while (batch.Count > 0);
+            } while (batch.Count > 0);
         }
 
         results.AddRange(EvaluateServerTargets(action => action.ServerTargetType == ArriveMapTarget
-                                                        && MatchesArrival(action.ServerParam1, mapId) ? 1u :
+                                                         && MatchesArrival(action.ServerParam1, mapId) ?
+            1u :
             null));
         return results;
     }
@@ -283,7 +291,7 @@ public sealed partial class TaskManager : TrackedObject
             var previous = state.CurrentStep.Actions.GetValueOrDefault(candidate.Action)?.Progress ?? 0;
             var next = (uint)Math.Min((ulong)previous + count, Maximum(candidate.Type, candidate.Action));
 
-            if (SettleServerAction(candidate.Type, candidate.TaskId, candidate.Action, next) is { } result)
+            if (SettleServerAction(candidate.Type, candidate.TaskId, candidate.Action, next) is {} result)
                 results.Add(result);
         }
         return results;
@@ -304,7 +312,7 @@ public sealed partial class TaskManager : TrackedObject
 
             var distance = (minute % 1440 + 1440 - previousMinute % 1440) % 1440;
 
-            if (elapsedMinutes >= distance && SettleServerAction(type, task, action.Id, progress: 1) is { } result)
+            if (elapsedMinutes >= distance && SettleServerAction(type, task, action.Id, progress: 1) is {} result)
                 results.Add(result);
         }
         return results;

@@ -13,10 +13,12 @@ public sealed partial class WantedManager
     [Untracked]
     private readonly Queue<WantedStepAward> _awardNotifications = new();
 
-    public IReadOnlyList<uint> ActiveEffectIds => _run is not { } run ? [] : run.Effects.Nodes
-        .SelectMany(id => assets.WantedProgress.Node(id)!.NodeEffects)
-        .Concat(run.Relics.SelectMany(id => assets.Wanted.Relic(id)!.RelicEffect))
-        .Concat(run.Blesses.SelectMany(id => assets.Wanted.Bless(id)!.Effect)).Distinct().Order().ToArray();
+    public IReadOnlyList<uint> ActiveEffectIds => _run is not {} run ?
+        [] :
+        run.Effects.Nodes
+            .SelectMany(id => assets.WantedProgress.Node(id)!.NodeEffects)
+            .Concat(run.Relics.SelectMany(id => assets.Wanted.Relic(id)!.RelicEffect))
+            .Concat(run.Blesses.SelectMany(id => assets.Wanted.Bless(id)!.Effect)).Distinct().Order().ToArray();
 
     public IEnumerable<AttributeModifier> OutsideModifiers => ActiveEffectIds.Select(assets.Wanted.Effect)
         .Where(effect => effect.EffectType == WantedEffectType.AddOutsideBuff)
@@ -28,11 +30,12 @@ public sealed partial class WantedManager
         .Where(parts => parts.Length == 2 && uint.Parse(parts[0], CultureInfo.InvariantCulture) == (uint)attribute)
         .Sum(parts => int.Parse(parts[1], CultureInfo.InvariantCulture));
 
-    public bool MatchesPoster(uint id) => _run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == id;
+    public bool MatchesPoster(uint id) => _run is {} run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == id;
 
     public void OnBattleStarted()
     {
         if (_run is null) return;
+
         TriggerEffects(WantedEffectTrigger.BattleStart, ActiveEffectIds);
         FlushEffectAwards(notify: true);
     }
@@ -49,20 +52,27 @@ public sealed partial class WantedManager
 
     private void TriggerEffects(WantedEffectTrigger trigger, IEnumerable<uint> ids, uint defeatedEnemies = 0)
     {
-        if (_run is not { } run) return;
+        if (_run is not {} run) return;
+
         foreach (var id in ids.ToArray())
         {
             var effect = assets.Wanted.Effect(id);
             var timing = id == SeedVentureEffect ? WantedEffectTrigger.BattleStart : effect.Trigger;
-            if (timing != trigger || effect.EffectType is WantedEffectType.ModAttr or WantedEffectType.AddBattleEffect or WantedEffectType.AddOutsideBuff)
+
+            if (timing != trigger ||
+                effect.EffectType is WantedEffectType.ModAttr or WantedEffectType.AddBattleEffect or WantedEffectType.AddOutsideBuff)
                 continue;
+
             var count = run.Effects.Executions.GetValueOrDefault(id);
             if (effect.ExcuteCount > 0 && count >= effect.ExcuteCount) continue;
+
             var times = TriggerCount(run, effect);
+
             for (ulong index = 0; index < times && (effect.ExcuteCount == 0 || count < effect.ExcuteCount); index++)
             {
                 // Probability is absent for guaranteed native effects, including all current Mementos.
                 if (effect.Probability > 0 && _random.Next(RateScale) >= effect.Probability) continue;
+
                 ExecuteEffect(run, effect, defeatedEnemies);
                 count++;
             }
@@ -75,9 +85,11 @@ public sealed partial class WantedManager
     private static ulong TriggerCount(RunState run, PWantedPosterEffect effect)
     {
         if (effect.ConditionType == 0) return 1;
+
         if (effect.ConditionType != 2 || effect.Trigger != WantedEffectTrigger.Spend
-            || !ulong.TryParse(effect.ConditionParam, out var threshold) || threshold == 0)
+                                      || !ulong.TryParse(effect.ConditionParam, out var threshold) || threshold == 0)
             throw new ResourceException("P_WantedPosterEffect.json", $"Unsupported condition on effect {effect.Id}.");
+
         var anchor = run.Effects.SpendAnchors.GetValueOrDefault(effect.Id);
         var times = (run.Effects.Spent - anchor) / threshold;
         var anchors = run.Effects.SpendAnchors.ToDictionary();
@@ -101,7 +113,8 @@ public sealed partial class WantedManager
                 CreditCoins(checked(defeatedEnemies * uint.Parse(effect.EffectParam, CultureInfo.InvariantCulture)));
                 break;
             case WantedEffectType.AddCoinBaseCurrent:
-                CreditCoins(checked((uint)((ulong)run.CoinsCurrent * uint.Parse(effect.EffectParam, CultureInfo.InvariantCulture) / RateScale)));
+                CreditCoins(
+                    checked((uint)((ulong)run.CoinsCurrent * uint.Parse(effect.EffectParam, CultureInfo.InvariantCulture) / RateScale)));
                 break;
             case WantedEffectType.AddCoinBaseRelic:
                 var values = effect.EffectParam.Split('#').Select(uint.Parse).ToArray();
@@ -114,11 +127,15 @@ public sealed partial class WantedManager
 
     private void FlushEffectAwards(bool notify)
     {
-        if (_run is not { } run || run.Effects.PendingAwards.Count == 0) return;
+        if (_run is not {} run || run.Effects.PendingAwards.Count == 0) return;
+
         var choices = run.Effects.PendingAwards;
         run.Current = run.Current with { Awards = run.Current.Awards.Concat(choices).ToArray() };
         run.Effects = run.Effects with { PendingAwards = [] };
-        if (notify) foreach (var award in choices) _awardNotifications.Enqueue(award);
+
+        if (notify)
+            foreach (var award in choices)
+                _awardNotifications.Enqueue(award);
     }
 
     public bool DrainAwardNotification()
@@ -131,6 +148,7 @@ public sealed partial class WantedManager
     private void ApplyEventInterest(RunState run)
     {
         var rate = Modifier(WantedAttribute.CurrentCoinFinishEvent);
+
         if (rate > 0) CreditCoins(checked((uint)((long)run.CoinsCurrent * rate / RateScale)));
         else if (rate < 0) run.CoinsCurrent -= (uint)Math.Min(run.CoinsCurrent, -(long)run.CoinsCurrent * rate / RateScale);
     }

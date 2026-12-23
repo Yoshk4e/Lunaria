@@ -9,14 +9,17 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         if (Battles.Current is not null) return new() { Result = (int)EnmTextCode.EnmTextWrongParam, WantedId = wantedId };
+
         var before = Wanted.ToResource();
         var result = Wanted.RefreshAward(wantedId, awardId, uid);
         if (result == 0) Gameplay.Publish(new Gameplay.WantedResourcesChanged(before));
+
         return new() {
             Result = result, WantedId = wantedId,
             AwardList = { result == 0 ? Wanted.ToInsideData()!.StepData.AwardList : [] }
         };
     }
+
     public SCWantedTalentRsp WantedTalents()
     {
         using var operation = BeginOperation();
@@ -55,6 +58,7 @@ public sealed partial class Player
     private void NotifyWantedCredit()
     {
         var data = Wanted.CreditData();
+
         _changes.Add(new SCWantedCreditUpdateNtf {
             WeeklyCredit = data.WeeklyCredit, CreditMaxWeek = data.CreditMaxWeek,
             CreditClaimed = { data.CreditClaimed }, CreditGroupId = data.CreditGroupId
@@ -79,9 +83,10 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         RefreshWantedCredit();
-        var requested = id is { } value ? new[] { value } : Wanted.ClaimableCredit;
+        var requested = id is {} value ? new[] { value } : Wanted.ClaimableCredit;
         var (result, grants) = Wanted.ClaimCredit(requested);
         if (result != 0) return (result, [], RewardDelivery.Empty);
+
         var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeNormal);
         NotifyWantedCredit();
         return (0, requested, delivery);

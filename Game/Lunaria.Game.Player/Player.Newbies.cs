@@ -14,6 +14,7 @@ public sealed partial class Player
     private void NotifyNewbieChanges(SCNewbieGetDataResponse previous)
     {
         var current = Newbies.Query();
+
         var changed = new SCNewbieProgressUpdateNtf {
             Newbies = { current.Newbies.Where(row => !previous.Newbies.Contains(row)) },
             Stages = { current.Stages.Where(row => !previous.Stages.Contains(row)) }
@@ -34,6 +35,7 @@ public sealed partial class Player
         RefreshNewbies();
         var code = Newbies.CheckTaskClaim(id);
         if (code != 0) return new() { Result = code, NewbieId = id };
+
         var previous = Newbies.Query();
         Newbies.ClaimTask(id);
         var delivery = GrantRewards(assets.Newbies.TaskRewards(id), EnmItemReason.EnmItemChangeNewbieEventReward);
@@ -48,6 +50,7 @@ public sealed partial class Player
         RefreshNewbies();
         var code = Newbies.CheckStageClaim(id);
         if (code != 0) return new() { Result = code, StageId = id };
+
         var previous = Newbies.Query();
         Newbies.ClaimStage(id);
         var delivery = GrantRewards(assets.Newbies.StageRewards(id), EnmItemReason.EnmItemChangeNewbieStageReward);

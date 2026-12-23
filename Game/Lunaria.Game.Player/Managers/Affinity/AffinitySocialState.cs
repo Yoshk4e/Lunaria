@@ -3,6 +3,7 @@ using Lunaria.Game.Resources;
 namespace Lunaria.Game.Player.Managers;
 
 public sealed record AffinityInviteHistory(uint Location, uint Count, IReadOnlyList<uint> Scenarios);
+
 public sealed record AffinitySocialState
 {
     public uint ReadStage { get; init; }

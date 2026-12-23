@@ -18,10 +18,13 @@ public sealed class PlayerHandle
 
     public bool IsClosed => _channel.Reader.Completion.IsCompleted;
     public long RoleId { get; set; }
+
     public bool TryNotify(long role, Google.Protobuf.IMessage message)
     {
         if (_channel.Writer.TryWrite(new PlayerNotification.Message(role, message))) return true;
-        _logger.LogWarning("Cannot queue {MessageType} for role {RoleId}; client must refresh persisted social data", message.GetType().Name, role);
+
+        _logger.LogWarning("Cannot queue {MessageType} for role {RoleId}; client must refresh persisted social data", message.GetType().Name,
+            role);
         return false;
     }
 

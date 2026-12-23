@@ -17,6 +17,7 @@ public static class FriendTextValidator
     public static FriendTextResult Remark(ReadOnlySpan<byte> bytes, GameData assets)
     {
         if (bytes.Length > (int)EnmSizeLimit.MaxFriendRemarkNameLen) return new("", (int)EnmTextCode.EnmTextFriendRemarkNameTooLong);
+
         return Validate(bytes, assets.RoleNaming, new(assets.Friends.RemarkLength, true,
             EnmTextCode.EnmTextFriendRemarkNameInvalid, EnmTextCode.EnmTextFriendRemarkNameTooLong));
     }
@@ -25,12 +26,16 @@ public static class FriendTextValidator
     {
         var decoded = TextValidator.AsUtf8(bytes);
         if (decoded is null) return new("", (int)rules.Invalid);
+
         var text = string.Concat(decoded.Where(character => character is not (' ' or '\t' or '\r' or '\n' or '\v' or '\f')));
         if (text.Length == 0) return new(text, rules.AllowEmpty ? 0 : (int)EnmTextCode.EnmTextFriendSearchKeywordEmpty);
+
         var length = 0;
+
         foreach (var rune in text.EnumerateRunes())
         {
             if (Rune.IsControl(rune) || characters.CharacterWeight(rune.Value) is null) return new("", (int)rules.Invalid);
+
             length += rune.IsAscii ? 1 : NonAsciiWidth;
         }
         return new(text, length > rules.Limit ? (int)rules.TooLong : 0);

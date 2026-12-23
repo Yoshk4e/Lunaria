@@ -11,9 +11,11 @@ public sealed class HandleNewbies
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsNewbieClaimNewbieRewardRequest)]
-    public Task<SCNewbieClaimNewbieRewardResponse> ClaimTask(NetContext ctx, CSNewbieClaimNewbieRewardRequest req) => Task.FromResult(ctx.Player.ClaimNewbieTask(req.NewbieId));
+    public Task<SCNewbieClaimNewbieRewardResponse> ClaimTask(NetContext ctx, CSNewbieClaimNewbieRewardRequest req) =>
+        Task.FromResult(ctx.Player.ClaimNewbieTask(req.NewbieId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsNewbieClaimStageRewardRequest)]
-    public Task<SCNewbieClaimStageRewardResponse> ClaimStage(NetContext ctx, CSNewbieClaimStageRewardRequest req) => Task.FromResult(ctx.Player.ClaimNewbieStage(req.StageId));
+    public Task<SCNewbieClaimStageRewardResponse> ClaimStage(NetContext ctx, CSNewbieClaimStageRewardRequest req) =>
+        Task.FromResult(ctx.Player.ClaimNewbieStage(req.StageId));
 }

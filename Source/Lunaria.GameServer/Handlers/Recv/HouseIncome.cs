@@ -3,7 +3,6 @@ using Msg;
 
 namespace Lunaria.GameServer.Handlers.Recv;
 
-
 public sealed class HandleHouseIncome
 {
     [RequireLogin]

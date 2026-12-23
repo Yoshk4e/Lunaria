@@ -1,6 +1,7 @@
 namespace Lunaria.Game.Wanted;
 
 public sealed record WantedMembership(uint Id, uint Points, IReadOnlyList<uint> Nodes);
+
 public sealed record WantedProgressState
 {
     public IReadOnlyList<WantedMembership> Memberships { get; init; } = [];

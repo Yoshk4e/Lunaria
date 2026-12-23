@@ -10,6 +10,7 @@ public sealed class WorldAssets
     {
         _parents = worlds.Values.ToDictionary(row => row.Id, row => row.BelongWorldId == 0 ? row.Id : row.BelongWorldId);
         if (_parents.Count == 0) throw new ResourceException("C_WorldData.json", "no worlds");
+
         foreach (var (world, parent) in _parents)
         {
             if (!_parents.TryGetValue(parent, out var root) || root != parent)

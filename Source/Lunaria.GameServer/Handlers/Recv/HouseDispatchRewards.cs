@@ -12,6 +12,7 @@ public sealed class HandleHouseDispatchRewards
     {
         var result = ctx.Player.ClaimHouseDispatch(req.HouseId);
         await ctx.NotifyAsync(result.Delivery.Presentation).ConfigureAwait(false);
+
         return new SCClaimDispatchRewardRsp {
             Result = result.Code,
             HouseInfo = ctx.Player.Houses.ToHouseInfoList(ctx.Player.UtcNow).FirstOrDefault(house => house.HouseId == req.HouseId),
@@ -26,10 +27,12 @@ public sealed class HandleHouseDispatchRewards
     {
         var reply = new SCBatchClaimDispatchRewardRsp();
         var eligible = ctx.Player.Houses.Houses.Keys.Where(id => ctx.Player.Houses.CheckDispatchReward(id, ctx.Player.UtcNow) == 0).ToArray();
+
         foreach (var house in eligible)
         {
             var result = ctx.Player.ClaimHouseDispatch(house);
             await ctx.NotifyAsync(result.Delivery.Presentation).ConfigureAwait(false);
+
             reply.ClaimResultList.Add(new BatchClaimDispatchRewardItem {
                 HouseId = house, Result = result.Code,
                 DispatchRewards = { Items(result.Rewards) }, EffectItemRewards = { Items(result.EffectRewards) }

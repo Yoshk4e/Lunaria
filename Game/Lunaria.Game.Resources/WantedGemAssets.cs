@@ -14,6 +14,7 @@ public sealed class WantedGemAssets
         _gems = gems.ToDictionary(row => row.Id);
         _pools = pools.GroupBy(row => row.GroupId).ToDictionary(group => group.Key, group => group.ToArray());
         _recommendations = recommendations.ToDictionary(row => (row.Character, row.Type == 1));
+
         foreach (var row in _gems.Values)
         {
             if (!Enum.IsDefined(row.ModeType) || row.GemLevelDefault == 0 || row.GemLevelDefault > row.GemLevelMax
@@ -22,6 +23,7 @@ public sealed class WantedGemAssets
                 || row.ModeType == WantedGemForm.Reformed && (row.GemSource.Count != 2 || row.GemSource.Distinct().Count() != 2))
                 throw new ResourceException("P_WPGem.json", $"Invalid Catalyst {row.Id}.");
         }
+
         if (_pools.Values.SelectMany(rows => rows).Any(row => !_gems.ContainsKey(row.GemId)))
             throw new ResourceException("P_WPGemPool.json", "Unknown Catalyst in pool.");
     }
@@ -41,6 +43,7 @@ public sealed class WantedGemAssets
     public CmdWantedGemChain Chain()
     {
         var result = new CmdWantedGemChain();
+
         foreach (var row in Recipes.OrderBy(row => row.Id))
             if (row.ModeType == WantedGemForm.Reshaped)
                 result.EvolveEdges.Add(new CmdWantedGemEvolveEdge { SrcGemId = row.GemSource.Single(), TargetGemId = row.Id });

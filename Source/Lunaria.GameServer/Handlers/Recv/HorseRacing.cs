@@ -11,19 +11,23 @@ public sealed class HandleHorseRacing
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqUnlockHorseTrack)]
-    public Task<SCResUnlockHorseTrack> Unlock(NetContext ctx, CSReqUnlockHorseTrack req) => Task.FromResult(ctx.Player.UnlockHorseTrack(req.TrackId));
+    public Task<SCResUnlockHorseTrack> Unlock(NetContext ctx, CSReqUnlockHorseTrack req) =>
+        Task.FromResult(ctx.Player.UnlockHorseTrack(req.TrackId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqJoinHorseTrack)]
-    public Task<SCResJoinHorseTrack> Join(NetContext ctx, CSReqJoinHorseTrack req) => Task.FromResult(ctx.Player.JoinHorseTrack(req.TrackId, req.CharacterId));
+    public Task<SCResJoinHorseTrack> Join(NetContext ctx, CSReqJoinHorseTrack req) =>
+        Task.FromResult(ctx.Player.JoinHorseTrack(req.TrackId, req.CharacterId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqHorseTrackLoadingInfo)]
-    public Task<SCResHorseTrackLoadingInfo> Loading(NetContext ctx, CSReqHorseTrackLoadingInfo req) => Task.FromResult(ctx.Player.HorseTrackLoading());
+    public Task<SCResHorseTrackLoadingInfo> Loading(NetContext ctx, CSReqHorseTrackLoadingInfo req) =>
+        Task.FromResult(ctx.Player.HorseTrackLoading());
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqStartHorseRace)]
-    public Task<SCResStartHorseRace> Start(NetContext ctx, CSReqStartHorseRace req) => Task.FromResult(ctx.Player.StartHorseRace(req.TrackId, req.CharacterId));
+    public Task<SCResStartHorseRace> Start(NetContext ctx, CSReqStartHorseRace req) =>
+        Task.FromResult(ctx.Player.StartHorseRace(req.TrackId, req.CharacterId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqPauseHorseRace)]
@@ -42,7 +46,8 @@ public sealed class HandleHorseRacing
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqSubmitHorseRaceResult)]
-    public Task<SCResSubmitHorseRaceResult> Finish(NetContext ctx, CSReqSubmitHorseRaceResult req) => Task.FromResult(ctx.Player.SubmitHorseRace(req.TrackId, req.FinishTime));
+    public Task<SCResSubmitHorseRaceResult> Finish(NetContext ctx, CSReqSubmitHorseRaceResult req) =>
+        Task.FromResult(ctx.Player.SubmitHorseRace(req.TrackId, req.FinishTime));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsHorseRaceClaimReplayRewardReq)]

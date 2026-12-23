@@ -1,18 +1,53 @@
 namespace Lunaria.Game.Resources.Tables;
 
-public enum HouseType { Central = 1, Surround = 2, Landmark = 3, Intel = 4, Interior = 5 }
+public enum HouseType
+{
+    Central = 1,
+    Surround = 2,
+    Landmark = 3,
+    Intel = 4,
+    Interior = 5
+}
+
 public enum HouseCommType
 {
-    DiscoveryDistance = 1, MaxSystemLevel = 2, IncomeClaimCooldown = 3, IncomeLimitSeconds = 4,
-    MaxShopMemberLevel = 5, FreeShopRefreshes = 6, ShopExperienceCoefficient = 7, TradeTimeout = 8
+    DiscoveryDistance = 1,
+    MaxSystemLevel = 2,
+    IncomeClaimCooldown = 3,
+    IncomeLimitSeconds = 4,
+    MaxShopMemberLevel = 5,
+    FreeShopRefreshes = 6,
+    ShopExperienceCoefficient = 7,
+    TradeTimeout = 8
 }
+
 public enum HouseTargetType
 {
-    Fame = 1, Positive = 2, Passenger = 3, Money = 4, TotalSettle = 5, DispatchCharacter = 6,
-    Revenue = 7, RegionalPurchase = 8, TaskFinish = 9, SettleHouse = 10, TotalEnter = 11,
-    EnterCharacter = 12, DispatchHouse = 13, BuyHouse = 14, UpgradeHouse = 15
+    Fame = 1,
+    Positive = 2,
+    Passenger = 3,
+    Money = 4,
+    TotalSettle = 5,
+    DispatchCharacter = 6,
+    Revenue = 7,
+    RegionalPurchase = 8,
+    TaskFinish = 9,
+    SettleHouse = 10,
+    TotalEnter = 11,
+    EnterCharacter = 12,
+    DispatchHouse = 13,
+    BuyHouse = 14,
+    UpgradeHouse = 15
 }
-public enum HouseComparison { Equal = 1, Greater = 2, GreaterEqual = 3, Less = 4, LessEqual = 5 }
+
+public enum HouseComparison
+{
+    Equal = 1,
+    Greater = 2,
+    GreaterEqual = 3,
+    Less = 4,
+    LessEqual = 5
+}
 
 [GameTable("P_HouseTable.json", Root = "P_HouseTable")]
 public record PHouseTable : TableRow

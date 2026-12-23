@@ -38,8 +38,10 @@ internal sealed class SyncHooks :
     public void Handle(Player p, BagChanged e, PlayerChanges changes)
     {
         p.RefreshGlobalUnlocks();
+
         foreach (var notification in p.Motives.DrainChanges(e.Reason))
             changes.Add(notification);
+
         foreach (var notification in p.Equipment.DrainChanges())
             changes.Add(notification);
         var items = p.DrainInventoryChanges();
@@ -117,8 +119,9 @@ internal sealed class SyncHooks :
     {
         p.RefreshGlobalUnlocks();
         var update = new SCCharacterUpdateNtf();
+
         foreach (var id in e.InstIds.Distinct())
-            if (p.Characters.Get(id) is { } character)
+            if (p.Characters.Get(id) is {} character)
                 update.Characters.Add(p.Characters.ToCharacterData(character));
         if (update.Characters.Count > 0) changes.Add(update);
     }
@@ -128,7 +131,7 @@ internal sealed class SyncHooks :
         var progress = e.Progress;
         var tasks = progress.StartedTasks.Select(id => (progress.TaskType, id)).Append((progress.TaskType, progress.TaskId));
 
-        if (p.TaskCollectionChanges(tasks) is { } ntf)
+        if (p.TaskCollectionChanges(tasks) is {} ntf)
             changes.Add(ntf);
     }
 
@@ -141,19 +144,21 @@ internal sealed class SyncHooks :
     public void Handle(Player p, CharactersAcquired e, PlayerChanges changes)
     {
         p.RefreshAffinityDay();
+
         foreach (var character in e.Characters)
             changes.Add(new SCCharacterNewcomerNtf { Newcomer = character });
     }
 
     public void Handle(Player p, BattlePassChanged e, PlayerChanges changes)
     {
-        if (p.BattlePasses.NotificationOf(e.PassId) is { } data)
+        if (p.BattlePasses.NotificationOf(e.PassId) is {} data)
             changes.Add(new SCBattlePassNtf { Data = data });
     }
 
     public void Handle(Player p, CreatureRosterChanged e, PlayerChanges changes)
     {
         if (e.Added.Count == 0) return;
+
         changes.Add(new SCSilverCreatureAddNtf { AddList = { e.Added } });
     }
 
@@ -170,24 +175,35 @@ internal sealed class SyncHooks :
         var resource = p.Wanted.ToResource();
         var blesses = Added(resource.BlessIds, e.Before.BlessIds);
         var relics = Added(resource.RelicsIds, e.Before.RelicsIds);
+
         if (blesses.Count > 0)
             changes.Add(new SCWantedBlessNtf {
-                Type = (uint)(e.AwardType == EWantedAwardType.AddBlessSelect ? EWantedAwardType.AddBlessSelect : EWantedAwardType.AddBlessRandom),
+                Type = (uint)(e.AwardType == EWantedAwardType.AddBlessSelect ?
+                    EWantedAwardType.AddBlessSelect :
+                    EWantedAwardType.AddBlessRandom),
                 BlessIds = { blesses }
             });
+
         if (!resource.Bonds.SequenceEqual(e.Before.Bonds))
             changes.Add(new SCWantedBondNtf { Bonds = { resource.Bonds } });
+
         if (relics.Count > 0)
             changes.Add(new SCWantedRelicsNtf {
-                Type = (uint)(e.AwardType == EWantedAwardType.AddRelicSelect ? EWantedAwardType.AddRelicSelect : EWantedAwardType.AddRelicRandom),
+                Type = (uint)(e.AwardType == EWantedAwardType.AddRelicSelect ?
+                    EWantedAwardType.AddRelicSelect :
+                    EWantedAwardType.AddRelicRandom),
                 RelicsIds = { relics }
             });
+
         if (!resource.Bionics.SequenceEqual(e.Before.Bionics))
         {
             changes.Add(new SCWantedBionicsNtf {
-                Type = (uint)(e.AwardType == EWantedAwardType.AddCreatureSelect ? EWantedAwardType.AddCreatureSelect : EWantedAwardType.AddOneCreature),
+                Type = (uint)(e.AwardType == EWantedAwardType.AddCreatureSelect ?
+                    EWantedAwardType.AddCreatureSelect :
+                    EWantedAwardType.AddOneCreature),
                 Bionics = { resource.Bionics }
             });
+
             foreach (var attrib in p.Wanted.BionicsAttribData([]))
                 changes.Add(new SCWantedBionicsAttribNtf { Data = attrib });
         }
@@ -198,6 +214,7 @@ internal sealed class SyncHooks :
     {
         var counts = before.GroupBy(id => id).ToDictionary(g => g.Key, g => g.Count());
         var added = new List<uint>();
+
         foreach (var id in after)
             if (counts.GetValueOrDefault(id) > 0) counts[id]--;
             else added.Add(id);

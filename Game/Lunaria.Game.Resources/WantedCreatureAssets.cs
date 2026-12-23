@@ -5,7 +5,8 @@ namespace Lunaria.Game.Resources;
 public sealed class WantedCreatureAssets(
     IEnumerable<PWPCreatureLevelTable> levels,
     IEnumerable<PWPCreatureFightAttrTable> attributes,
-    AttributeColumns columns)
+    AttributeColumns columns
+)
 {
     private readonly Dictionary<(uint Creature, uint Entry), uint> _levels =
         levels.ToDictionary(row => (row.SilverCreatureId, row.WantedPosterEntryId), row => row.Level);
@@ -16,7 +17,9 @@ public sealed class WantedCreatureAssets(
     {
         if (!_levels.TryGetValue((creature, entry), out var level)
             || !_attributes.TryGetValue((creature, quality, level), out var row))
-            throw new ResourceException("P_WPCreatureFightAttrTable.json", $"Missing Wanted creature {creature}, quality {quality}, entry {entry}.");
+            throw new ResourceException("P_WPCreatureFightAttrTable.json",
+                $"Missing Wanted creature {creature}, quality {quality}, entry {entry}.");
+
         return columns.Of(row);
     }
 }

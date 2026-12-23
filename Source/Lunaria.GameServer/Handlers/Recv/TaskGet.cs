@@ -10,11 +10,15 @@ public sealed class HandleTaskGet
     public Task<SCTaskGetRsp> OnPacket(NetContext ctx, CSTaskGetReq req)
     {
         var reply = new SCTaskGetRsp();
+
         foreach (var task in req.Task)
         {
             var data = ctx.Player.Tasks.TaskDataOf(task.TaskType, task.TaskId);
-            var result = data is not null ? 0 : ctx.Assets.Tasks.TaskExists(task.TaskType, task.TaskId)
-                ? (int)EnmTextCode.EnmTextTaskNotActivated : (int)EnmTextCode.EnmTextTaskIdNotFound;
+
+            var result = data is not null ? 0 :
+                ctx.Assets.Tasks.TaskExists(task.TaskType, task.TaskId) ? (int)EnmTextCode.EnmTextTaskNotActivated :
+                (int)EnmTextCode.EnmTextTaskIdNotFound;
+
             reply.Tasks.Add(new TaskOneData {
                 Result = result,
                 Task = data,

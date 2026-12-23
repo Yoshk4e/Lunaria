@@ -46,7 +46,7 @@ public sealed partial class ExposeManager(ExposeAssets assets) : TrackedObject
             Subregion = subregion
         };
 
-        if (assets.ForSubregion(subregion) is not { } groups)
+        if (assets.ForSubregion(subregion) is not {} groups)
             return response;
 
         foreach (var group in groups)
@@ -70,6 +70,7 @@ public sealed partial class ExposeManager(ExposeAssets assets) : TrackedObject
 
         var counts = _state.Lines.ToDictionary(row => row.Id, row => row.Count);
         var response = new SCExposeGetLineData();
+
         foreach (var id in lineIds.Distinct())
         {
             if (counts.TryGetValue(id, out var count))
@@ -87,6 +88,7 @@ public sealed partial class ExposeManager(ExposeAssets assets) : TrackedObject
 
         var counts = _state.Regions.ToDictionary(row => row.Id, row => row.Count);
         var response = new SCExposeGetRegionCount();
+
         foreach (var id in regionIds.Distinct())
         {
             if (counts.TryGetValue(id, out var count))
@@ -101,21 +103,23 @@ public sealed partial class ExposeManager(ExposeAssets assets) : TrackedObject
         _state.Lines.FirstOrDefault(row => row.Id == lineId)?.Count ?? 0;
 
     public bool IsLineAtLimit(ulong lineId) =>
-        assets.LineLimit(lineId) is { } limit && LineCount(lineId) >= limit.LimitCount;
+        assets.LineLimit(lineId) is {} limit && LineCount(lineId) >= limit.LimitCount;
 
     public uint RegionCount(ulong regionId) =>
         _state.Regions.FirstOrDefault(row => row.Id == regionId)?.Count ?? 0;
 
     public bool IsRegionAtLimit(ulong regionId) =>
-        assets.RegionLimit(regionId) is { } limit && RegionCount(regionId) >= limit.LimitCount;
+        assets.RegionLimit(regionId) is {} limit && RegionCount(regionId) >= limit.LimitCount;
 
     public uint? RecordRegionExpose(ulong regionId)
     {
-        if (assets.RegionLimit(regionId) is not { } limit) return null;
+        if (assets.RegionLimit(regionId) is not {} limit) return null;
+
         var current = RegionCount(regionId);
         if (current >= limit.LimitCount) return null;
 
         var next = checked(current + 1);
+
         _state = _state with {
             Regions = _state.Regions.Where(row => row.Id != regionId)
                 .Append(new ExposeCountEntry(regionId, next)).OrderBy(row => row.Id).ToArray()
@@ -125,11 +129,13 @@ public sealed partial class ExposeManager(ExposeAssets assets) : TrackedObject
 
     public uint? RecordLineExpose(ulong lineId)
     {
-        if (assets.LineLimit(lineId) is not { } limit) return null;
+        if (assets.LineLimit(lineId) is not {} limit) return null;
+
         var current = LineCount(lineId);
         if (current >= limit.LimitCount) return null;
 
         var next = checked(current + 1);
+
         _state = _state with {
             Lines = _state.Lines
                 .Where(row => row.Id != lineId)
@@ -167,11 +173,13 @@ public sealed partial class ExposeManager(ExposeAssets assets) : TrackedObject
             throw new InvalidDataException($"Saved exposure {kind} count exceeds {maxEntries}");
 
         var seen = new HashSet<ulong>();
+
         foreach (var entry in entries)
         {
             if (entry.Id == 0 || entry.Count == 0 || !seen.Add(entry.Id))
                 throw new InvalidDataException($"Invalid saved exposure {kind} entry {entry.Id}");
-            if (lookup(entry.Id) is not { } limit || entry.Count > limit.LimitCount)
+
+            if (lookup(entry.Id) is not {} limit || entry.Count > limit.LimitCount)
                 throw new InvalidDataException($"Saved exposure {kind} {entry.Id} exceeds native limit");
         }
     }

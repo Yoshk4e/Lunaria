@@ -94,13 +94,18 @@ public sealed partial class Player : TrackedObject
         InteriorTasks = new(assets.InteriorTasks);
         Newbies = new(assets.Newbies);
         TaskActivities = new(assets.TaskActivities);
+
         Houses.InteriorResidents = house => new HouseInteriorResidentInfo {
-            HouseId = house, ResidentCharUid = { Butlers.Residents(house).Characters }, HousekeeperCharUid = Butlers.Residents(house).Housekeeper
+            HouseId = house, ResidentCharUid = { Butlers.Residents(house).Characters },
+            HousekeeperCharUid = Butlers.Residents(house).Housekeeper
         };
         IntelRisk = new(assets.HouseDispatch);
         HorseRaces = new(assets.HorseRacing);
-        Houses.Character = id => Characters.Get(id) is { } character && assets.Characters.Get(character.CharacterId) is { } row
-            ? new HouseCharacter(character.CharacterId, character.Level, row.Identity, row.Element) : null;
+
+        Houses.Character = id =>
+            Characters.Get(id) is {} character && assets.Characters.Get(character.CharacterId) is {} row ?
+                new HouseCharacter(character.CharacterId, character.Level, row.Identity, row.Element) :
+                null;
         DailyMissions = new(assets.DailyMissions, _time);
         Activities = new(assets.Activities);
         SignIn = new(assets.SignIn);
@@ -110,9 +115,12 @@ public sealed partial class Player : TrackedObject
         Buffs = new(assets);
         MonthCards = new(assets);
         Dungeons = new(assets, Guid);
+
         Dungeons.ExtraWeeklyAttempts = type => Butlers.Effects(Houses.IsOwned)
-            .Where(row => row.SkillEffectType == Resources.Tables.ButlerSkillEffect.WeeklyDungeon && ButlerAssets.DungeonRule(row).DungeonTypes.Contains(type))
+            .Where(row => row.SkillEffectType == Resources.Tables.ButlerSkillEffect.WeeklyDungeon &&
+                          ButlerAssets.DungeonRule(row).DungeonTypes.Contains(type))
             .Select(row => ButlerAssets.DungeonRule(row).Count).DefaultIfEmpty().Max();
+
         Butlers.WeeklySpent = (type, now) => {
             var used = Dungeons.UsedAttempts(type, now).UsedWeek;
             var limit = assets.Dungeons.TypeInstance(type)?.LimitParam ?? 0;

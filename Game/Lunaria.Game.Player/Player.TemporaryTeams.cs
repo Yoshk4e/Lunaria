@@ -9,6 +9,7 @@ public sealed record TrialVitals(ulong InstanceId, uint TemplateId, int Hp, int 
 {
     public uint CharacterId { get; init; }
 }
+
 public sealed record RunVitals(ulong InstanceId, int Hp, int Liquid);
 
 public sealed record TemporaryTeamSelection(EnmTmpTeamType Type, ulong Source, IReadOnlyList<TeamMemberState> Members)
@@ -18,8 +19,14 @@ public sealed record TemporaryTeamSelection(EnmTmpTeamType Type, ulong Source, I
     public IReadOnlyList<TrialVitals> Trials { get; init; } = [];
 }
 
-public sealed record ActiveTemporaryTeam(EnmTmpTeamType Type, ulong Source, uint Slot,
-    IReadOnlyList<TeamMemberState> Members, IReadOnlyList<TrialVitals> Trials, IReadOnlyList<RunVitals>? Runs = null)
+public sealed record ActiveTemporaryTeam(
+    EnmTmpTeamType Type,
+    ulong Source,
+    uint Slot,
+    IReadOnlyList<TeamMemberState> Members,
+    IReadOnlyList<TrialVitals> Trials,
+    IReadOnlyList<RunVitals>? Runs = null
+)
 {
     public ulong SourceExt { get; init; }
     public uint TeamId { get; init; }
@@ -40,7 +47,7 @@ public sealed partial class Player : TrackedObject
     [Tracked]
     public partial ActiveTemporaryTeam? SuspendedStoryTeam { get; private set; }
     public bool TemporaryTeamDirty => Changes.IsChanged(nameof(_temporarySelections))
-        || Changes.IsChanged(nameof(ActiveTemporaryTeam)) || Changes.IsChanged(nameof(SuspendedStoryTeam));
+                                      || Changes.IsChanged(nameof(ActiveTemporaryTeam)) || Changes.IsChanged(nameof(SuspendedStoryTeam));
 
     private bool ValidTemporarySource(EnmTmpTeamType type, ulong source, ulong extension) => type switch {
         EnmTmpTeamType.World => assets.TmpTeams.Resolve(type, source, extension) is not null,
@@ -57,10 +64,13 @@ public sealed partial class Player : TrackedObject
     public TeamData? QueryTemporaryTeam(int type, ulong source, ulong extension = 0)
     {
         var kind = (EnmTmpTeamType)type;
+
         if (!ValidTemporarySource(kind, source, extension))
             return null;
-        if (ActiveTemporaryTeam is { } active && active.Type == kind && active.Source == source && active.SourceExt == extension)
+
+        if (ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension)
             return TemporaryTeamData(active);
+
         var selection = Selection(kind, source, extension);
         return selection is null ? null : TemporaryTeamData(selection);
     }
@@ -68,10 +78,13 @@ public sealed partial class Player : TrackedObject
     private TemporaryTeamSelection? Selection(EnmTmpTeamType type, ulong source, ulong extension)
     {
         if (_temporarySelections.TryGetValue((type, source, extension), out var saved))
-            return type == EnmTmpTeamType.Wanted && !Wanted.MatchesRun((uint)source)
-                ? saved with { Members = saved.Members.Select(member => member with { Gems = [] }).ToArray() } : saved;
+            return type == EnmTmpTeamType.Wanted && !Wanted.MatchesRun((uint)source) ?
+                saved with { Members = saved.Members.Select(member => member with { Gems = [] }).ToArray() } :
+                saved;
+
         if (type is EnmTmpTeamType.World or EnmTmpTeamType.Map)
             return CreateFixedSelection(type, source, extension);
+
         var members = Teams.CurrentTeam()?.Members ?? [];
         if (type == EnmTmpTeamType.Wanted) members = members.Select(member => member with { Gems = [] }).ToArray();
         return new(type, source, members) { SourceExt = extension, TeamId = checked((uint)source) };
@@ -80,18 +93,23 @@ public sealed partial class Player : TrackedObject
     public (int Result, TeamData? Team) UpdateTemporaryTeam(int type, ulong source, TeamData? data, ulong extension = 0)
     {
         var kind = (EnmTmpTeamType)type;
+
         if (!ValidTemporarySource(kind, source, extension) || data is null || Battles.Current is not null
             || kind == EnmTmpTeamType.Abyss && Abyss.Active is not null
             || kind is EnmTmpTeamType.World or EnmTmpTeamType.Map
-            || ActiveTemporaryTeam is { } active && active.Type == kind && active.Source == source && active.SourceExt == extension
+            || ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension
             || data.TeamId != source || !ValidOwnedMembers(data.MemberData))
             return ((int)EnmTextCode.EnmTextWrongParam, null);
+
         var (code, gems) = Teams.CheckGems(data.MemberData.Select(member =>
-            (member.MemberSlotId, member.GemSlots.Select(gem => (gem.GemSlotId, gem.GemItemid)))),
+                (member.MemberSlotId, member.GemSlots.Select(gem => (gem.GemSlotId, gem.GemItemid)))),
             gem => Bag.CountOf(gem) > 0, assets.Progression.MaxGemCost(Progress.EarnedWorldLevel));
+
         if (code != 0)
             return (code, null);
+
         var previous = Selection(kind, source, extension);
+
         _temporarySelections[(kind, source, extension)] = new(kind, source,
             data.MemberData.OrderBy(member => member.MemberSlotId).Select(member => new TeamMemberState {
                 Slot = member.MemberSlotId, InstId = member.InstId, CharacterId = member.CharacterId,
@@ -104,28 +122,35 @@ public sealed partial class Player : TrackedObject
     private bool ValidOwnedMembers(IEnumerable<TeamMemberData> proposed)
     {
         var members = proposed.ToArray();
+
         return members.Length is > 0 and <= TeamManager.MaxMembers
-            && members.All(member => member.MemberSlotId is >= 1 and <= TeamManager.MaxMembers
-                && Characters.Get(member.InstId)?.CharacterId == member.CharacterId)
-            && members.Select(member => member.MemberSlotId).Distinct().Count() == members.Length
-            && members.Select(member => member.InstId).Distinct().Count() == members.Length
-            && members.Select(member => member.CharacterId).Distinct().Count() == members.Length;
+               && members.All(member => member.MemberSlotId is >= 1 and <= TeamManager.MaxMembers
+                                        && Characters.Get(member.InstId)?.CharacterId == member.CharacterId)
+               && members.Select(member => member.MemberSlotId).Distinct().Count() == members.Length
+               && members.Select(member => member.InstId).Distinct().Count() == members.Length
+               && members.Select(member => member.CharacterId).Distinct().Count() == members.Length;
     }
 
     public SCCharacterUpdateTmpTeam UpdateTemporaryTeams(int type, IEnumerable<TmpTeamData> proposed)
     {
         var reply = new SCCharacterUpdateTmpTeam { Result = 0, TeamType = type };
         var updates = proposed.ToArray();
+
         if (updates.Length > (int)EnmSizeLimit.MaxTmpTeamLen || updates.Any(update => update.TeamSrc is null)
-            || updates.Select(update => (update.TeamSrc.Src, update.TeamSrc.SrcExt)).Distinct().Count() != updates.Length)
+                                                             || updates.Select(update => (update.TeamSrc.Src, update.TeamSrc.SrcExt))
+                                                                 .Distinct().Count() != updates.Length)
             return new SCCharacterUpdateTmpTeam { Result = (int)EnmTextCode.EnmTextWrongParam, TeamType = type };
+
         var previous = _temporarySelections.ToArray();
+
         foreach (var update in updates)
         {
             var (code, team) = UpdateTemporaryTeam(type, update.TeamSrc.Src, update.TeamData, update.TeamSrc.SrcExt);
+
             if (code != 0)
             {
                 _temporarySelections.Clear();
+
                 foreach (var entry in previous)
                     _temporarySelections[entry.Key] = entry.Value;
                 reply.Result = code;

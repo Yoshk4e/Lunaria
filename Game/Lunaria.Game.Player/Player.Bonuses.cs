@@ -11,15 +11,16 @@ public sealed partial class Player
 
     private IEnumerable<SourcedAttributeModifier> SourcedBonusModifiers(ulong instId)
     {
-        if (Characters.Get(instId) is not { } character)
+        if (Characters.Get(instId) is not {} character)
             return [];
 
         var unlockedNodes = Skills.TalentsOf(instId).Nodes.Values
             .Where(node => node.Level > 0 || node.ExtraLevel > 0).Select(node => node.NodeId);
+
         var modifiers = WithSource(OutsideAttributeSource.Talent, assets.Talents.Modifiers(character.CharacterId, unlockedNodes))
             .Concat(WithSource(OutsideAttributeSource.Equipment, Equipment.Modifiers(instId)));
 
-        if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId) is { } motive)
+        if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId) is {} motive)
             modifiers = modifiers.Concat(WithSource(OutsideAttributeSource.Motive,
                 assets.Motives.Modifiers(motive.MotiveId, motive.Level, motive.BreakLevel, motive.RefineLevel)));
 
@@ -27,7 +28,9 @@ public sealed partial class Player
                 assets.Constellations.Modifiers(character.CharacterId, Skills.ConstellationLevel(instId))))
             .Concat(WithSource(OutsideAttributeSource.Buff, BuffModifiers().Concat(Butlers.Modifiers(Houses.IsOwned))
                 .Concat(ActiveTemporaryTeam is { Type: Msg.EnmTmpTeamType.Wanted } active
-                    && active.Members.Any(member => member.InstId == instId) ? Wanted.OutsideModifiers : [])));
+                        && active.Members.Any(member => member.InstId == instId) ?
+                    Wanted.OutsideModifiers :
+                    [])));
     }
 
     private static IEnumerable<SourcedAttributeModifier> WithSource(OutsideAttributeSource source, IEnumerable<AttributeModifier> modifiers) =>
@@ -55,6 +58,7 @@ public sealed partial class Player
         var characterId = Characters.Get(instanceId)!.CharacterId;
         var level = Skills.TalentsOf(instanceId).Node(nodeId).Level;
         var upgrade = assets.Talents.Upgrade(characterId, nodeId, level + 1)!;
+
         code = Purchase(upgrade.Cost.Items, upgrade.Cost.Coin,
             () => Skills.ApplyTalentLevelUp(instanceId, nodeId, Characters));
 

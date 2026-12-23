@@ -14,6 +14,7 @@ public sealed class WantedShopAssets
     {
         _goods = goods.ToDictionary(row => row.Id);
         _groups = _goods.Values.GroupBy(row => row.Group).ToDictionary(group => group.Key, group => group.OrderBy(row => row.Id).ToArray());
+
         foreach (var row in _goods.Values)
         {
             var exists = row.ShopType switch {
@@ -23,10 +24,12 @@ public sealed class WantedShopAssets
                 WantedShopResource.Gem => gems.Get(row.ResourceId) is not null,
                 _ => false
             };
+
             if (!exists || row.CostNum == 0)
                 throw new ResourceException("P_WPShop.json", $"Invalid Wanted product {row.Id}.");
         }
         _shops = wanted.AllShops.ToDictionary(shop => shop.Id, shop => shop.Param.Select(ParseGroup).ToArray());
+
         foreach (var (shop, groups) in _shops)
             if (groups.Any(group => !_groups.TryGetValue(group.Id, out var candidates) || candidates.Length < group.Count)
                 || groups.Select(group => group.Id).Distinct().Count() != groups.Length)
@@ -40,8 +43,10 @@ public sealed class WantedShopAssets
     private static WantedShopGroup ParseGroup(string value)
     {
         var parts = value.Split('=');
+
         if (parts.Length != 2 || !uint.TryParse(parts[0], out var id) || !uint.TryParse(parts[1], out var count) || count == 0)
             throw new ResourceException("P_WantedPosterShop.json", $"Invalid shop group {value}.");
+
         return new(id, count);
     }
 }

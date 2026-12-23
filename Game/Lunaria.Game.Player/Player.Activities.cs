@@ -17,6 +17,7 @@ public sealed partial class Player
 
     private ActivityContext ActivityContext() => new(Progress.TeamLevel,
         id => Tasks.IsFinished(TaskAssets.QuestMain, id), id => GlobalEvents.FeatureMet(id, CurrentGlobalProgress), UtcNow);
+
     private bool ActivityCompleted(uint id) => SignIn.IsComplete(id) || TaskActivities.IsComplete(id);
 
     private void ClearActivitySession()
@@ -40,6 +41,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var response = Activities.Unlock(id, ActivityContext());
+
         if (response.Result == 0)
         {
             RefreshSignInAttendance();
@@ -51,6 +53,7 @@ public sealed partial class Player
     private void RefreshActivitySnapshot()
     {
         if (_lastActivityList is null) return;
+
         var list = Activities.Query(ActivityContext(), ActivityCompleted);
         if (!list.Equals(_lastActivityList)) _changes.Add(new SCActivityListNtf { ActivityList = list });
         _lastActivityList = list.Clone();
@@ -59,17 +62,21 @@ public sealed partial class Player
     internal void RefreshSignInAttendance()
     {
         if (!HasActiveRole) return;
+
         var previous = SignIn.AttendanceDays;
         var context = ActivityContext();
         var changed = SignIn.Attend(id => Activities.IsOpen(id, context), UtcNow);
         if (previous != SignIn.AttendanceDays) Gameplay.Publish(new AttendanceChanged());
-        if (changed.Contains(_queriedSignInActivity) && _signInPopDays.ContainsKey(_queriedSignInActivity) && TrySignInPop(_queriedSignInActivity))
+
+        if (changed.Contains(_queriedSignInActivity) && _signInPopDays.ContainsKey(_queriedSignInActivity) &&
+            TrySignInPop(_queriedSignInActivity))
             _changes.Add(new SCSignInActivityPop { ActivityData = SignIn.Data(_queriedSignInActivity) });
     }
 
     private int SignInAccessCode(uint id)
     {
         if (!assets.SignIn.Contains(id)) return (int)EnmTextCode.EnmTextSigninActivityIdInvalid;
+
         return Activities.AccessCode(id, ActivityContext()) switch {
             (int)EnmTextCode.EnmTextActivityNotOpenTime => (int)EnmTextCode.EnmTextSigninActivityNotOpentime,
             (int)EnmTextCode.EnmTextActivityNotUnlockable => (int)EnmTextCode.EnmTextSigninActivityNotUnlocked,
@@ -82,6 +89,7 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         var code = SignInAccessCode(id);
         if (code != 0) return (code, null);
+
         RefreshSignInAttendance();
         _queriedSignInActivity = id;
         return (0, SignIn.Data(id));
@@ -91,6 +99,7 @@ public sealed partial class Player
     {
         var day = GameDay.Start(UtcNow).ToUnixTimeSeconds();
         if (!SignIn.HasClaimableDay(id) || _signInPopDays.TryGetValue(id, out var previous) && previous >= day) return false;
+
         _signInPopDays[id] = day;
         return true;
     }

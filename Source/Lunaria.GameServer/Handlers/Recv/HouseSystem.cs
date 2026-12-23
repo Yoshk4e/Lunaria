@@ -28,9 +28,11 @@ public sealed class HandleHouseSystem
         var (code, group, delivery) = ctx.Player.ClaimHouseTargetReward();
         await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
         var reply = new SCClaimHouseTargetGroupRewardRsp { Result = code, GroupId = group };
+
         if (code == 0)
         {
-            reply.Items.AddRange(ctx.Assets.Houses.Rewards(group).Select(item => new ItemIdCount { ItemId = item.ItemId, Count = item.Count }));
+            reply.Items.AddRange(ctx.Assets.Houses.Rewards(group)
+                .Select(item => new ItemIdCount { ItemId = item.ItemId, Count = item.Count }));
         }
         return reply;
     }

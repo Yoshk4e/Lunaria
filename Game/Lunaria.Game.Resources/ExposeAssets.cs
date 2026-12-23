@@ -11,7 +11,6 @@ public sealed record ExposeNpcGroupConfig(
 );
 
 public sealed record MissingExposeGroup(ulong SubregionId, ulong NpcGroupId);
-
 public readonly record struct ExposeLimitConfig(uint MapCfgId, uint LimitCount);
 
 public sealed class ExposeAssets
@@ -85,9 +84,11 @@ public sealed class ExposeAssets
         {
             if (row.Id == 0 || row.MapCfgId == 0 || row.LimitCount == 0)
                 throw new ResourceException(LineLimitFile, $"line limit row {row.Id} is unusable");
+
             if (!knownWorlds.Contains(row.MapCfgId))
                 throw new ResourceException(LineLimitFile,
                     $"line limit row {row.Id} references unknown world {row.MapCfgId}");
+
             if (!_lineLimits.TryAdd(row.Id, new ExposeLimitConfig(row.MapCfgId, row.LimitCount)))
                 throw new ResourceException(LineLimitFile, $"duplicate line limit {row.Id}");
         }
@@ -106,26 +107,34 @@ public sealed class ExposeAssets
         {
             if (row.Id == 0 || row.MapCfgId == 0 || row.LimitCount == 0)
                 throw new ResourceException(RegionLimitFile, $"region limit row {row.Id} is unusable");
+
             if (!knownWorlds.Contains(row.MapCfgId))
                 throw new ResourceException(RegionLimitFile,
                     $"region limit row {row.Id} references unknown world {row.MapCfgId}");
+
             if (!knownSubregions.Contains(row.Id))
                 throw new ResourceException(RegionLimitFile,
                     $"region limit row {row.Id} references unknown subregion {row.Id}");
+
             if (!_regionLimits.TryAdd(row.Id, new ExposeLimitConfig(row.MapCfgId, row.LimitCount)))
                 throw new ResourceException(RegionLimitFile, $"duplicate region limit {row.Id}");
         }
     }
 
-    private void AddSubregion(PSubRegionNPCGroup row, IReadOnlySet<ulong> knownNpcGroups,
-        IReadOnlyDictionary<ulong, IReadOnlyList<ExposeBattleConfig>> battlesByGroup)
+    private void AddSubregion(
+        PSubRegionNPCGroup row,
+        IReadOnlySet<ulong> knownNpcGroups,
+        IReadOnlyDictionary<ulong, IReadOnlyList<ExposeBattleConfig>> battlesByGroup
+    )
     {
         if (row.Id == 0 || row.NpcGroupIdList.Count == 0)
             throw new ResourceException(SubregionFile, $"subregion row {row.Id} is unusable");
+
         if (row.NpcGroupIdList.Distinct().Count() != row.NpcGroupIdList.Count)
             throw new ResourceException(SubregionFile, $"subregion {row.Id} repeats an NPC group");
 
         var groups = new List<ExposeNpcGroupConfig>();
+
         foreach (var groupId in row.NpcGroupIdList)
         {
             // Native region data includes an ID absent from both the NPC catalog and its encounter table.
@@ -134,11 +143,14 @@ public sealed class ExposeAssets
                 _missingGroups.Add(new MissingExposeGroup(row.Id, groupId));
                 continue;
             }
+
             if (!battlesByGroup.TryGetValue(groupId, out var groupBattles))
                 throw new ResourceException(SubregionFile,
                     $"subregion {row.Id} references NPC group {groupId} with no battle row");
+
             groups.Add(new ExposeNpcGroupConfig(groupId, groupBattles));
         }
+
         if (!_subregions.TryAdd(row.Id, groups))
             throw new ResourceException(SubregionFile, $"duplicate subregion {row.Id}");
     }

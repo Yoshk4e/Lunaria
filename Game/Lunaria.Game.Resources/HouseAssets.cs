@@ -23,33 +23,41 @@ public sealed class HouseAssets
         _targets = data.PHouseTargetTable.Values.GroupBy(row => row.GroupId).ToDictionary(group => group.Key, group => group.ToArray());
         _constants = data.PHouseCommTable.Values.ToDictionary(row => row.Key, row => row.Value);
         var zones = data.CHouseZone.Values.ToDictionary(row => row.Id);
+
         // The client only visits blocks reached through an exported zone.
         _regionalHouses = data.CHouseBlock.Values.Where(block => zones.ContainsKey(block.ZoneId))
             .GroupBy(block => zones[block.ZoneId].MapId)
             .ToDictionary(group => group.Key, group => group.SelectMany(block => block.HouseGroup)
                 .Where(id => _houses[id].HouseType != HouseType.Interior).Distinct().ToArray());
+
         foreach (var constant in Enum.GetValues<HouseCommType>())
             if (!_constants.ContainsKey(constant) || _constants[constant] == 0)
                 throw new ResourceException("P_HouseCommTable.json", $"missing or zero constant {constant}");
+
         foreach (var house in _houses.Values.Where(house => house.LevelGroup != 0))
         {
             if (MaxLevel(house.LevelGroup) == 0)
                 throw new ResourceException("P_HouseLevelTable.json", $"missing group {house.LevelGroup}");
+
             for (uint level = 1; level <= MaxLevel(house.LevelGroup); level++)
                 if (Level(house.LevelGroup, level) is null)
                     throw new ResourceException("P_HouseLevelTable.json", $"missing group {house.LevelGroup} level {level}");
         }
+
         foreach (var group in _groups.Values)
         {
             if (Targets(group.Id).Count == 0)
                 throw new ResourceException("P_HouseTargetTable.json", $"group {group.Id} has no targets");
+
             // These columns are empty in the recovered 1.0 export.
             if (group.FindHouse != 0 || group.TaskId != 0 || group.AttributeReward.Count != 0)
                 throw new ResourceException("P_HouseGroupTable.json", $"group {group.Id} requires unsupported side effects");
+
             foreach (var reward in Rewards(group.Id))
                 if (data.Items.Get(reward.ItemId) is null)
                     throw new ResourceException("P_HouseGroupTable.json", $"group {group.Id} rewards missing item {reward.ItemId}");
         }
+
         for (uint grade = 1; grade <= MaxSystemLevel; grade++)
             if (!_grades.ContainsKey(grade))
                 throw new ResourceException("P_HouseGradeTable.json", $"missing system level {grade}");
@@ -72,8 +80,10 @@ public sealed class HouseAssets
 
     public IReadOnlyList<ItemGrant> Rewards(uint group) => _groups[group].ItemReward.Select(value => {
         var parts = value.Split('=');
+
         if (parts.Length != 2 || !uint.TryParse(parts[0], out var item) || !uint.TryParse(parts[1], out var count) || count == 0)
             throw new ResourceException("P_HouseGroupTable.json", $"invalid reward {value}");
+
         return new ItemGrant(item, count);
     }).ToArray();
 

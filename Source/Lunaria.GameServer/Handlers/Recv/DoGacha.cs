@@ -24,7 +24,6 @@ public sealed class HandleDoGacha(ILogger<HandleDoGacha> logger)
         await ctx.NotifyAsync(delivery.Rewards.Presentation)
             .ConfigureAwait(false);
 
-
         logger.LogDebug(
             "gacha pool {PoolId} {Count}x: {Newcomers} newcomers, {Motives} motives",
             req.PoolId, req.IsMult ? 10 : 1, delivery.Rewards.Newcomers.Count, delivery.Rewards.NewMotives.Count);

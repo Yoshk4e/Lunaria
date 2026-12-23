@@ -10,6 +10,7 @@ public sealed record PHuntTable : TableRow
     public uint Difficulty { get; init; }
     public uint DropId { get; init; }
 }
+
 [GameTable("P_HuntStageTable.json", Root = "P_HuntStageTable")]
 public sealed record PHuntStageTable : TableRow
 {
@@ -20,6 +21,7 @@ public sealed record PHuntStageTable : TableRow
     public uint GiveUpNodeTask { get; init; }
     public uint AutoUnlock { get; init; }
 }
+
 [GameTable("P_HuntNodeTable.json", Root = "P_HuntNodeTable")]
 public sealed record PHuntNodeTable : TableRow
 {
@@ -29,6 +31,7 @@ public sealed record PHuntNodeTable : TableRow
     public uint TaskType { get; init; }
     public uint TaskId { get; init; }
 }
+
 [GameTable("P_HuntRefreshBoardTable.json", Root = "P_HuntRefreshBoardTable")]
 public sealed record PHuntRefreshBoardTable : TableRow
 {
@@ -38,6 +41,7 @@ public sealed record PHuntRefreshBoardTable : TableRow
     public List<uint> FirstRefreshHuntId { get; init; } = [];
     public List<uint> HuntIds { get; init; } = [];
 }
+
 [GameTable("P_HuntRefreshCostConfigTable.json", Root = "P_HuntRefreshCostConfigTable")]
 public sealed record PHuntRefreshCostConfigTable : TableRow
 {
@@ -45,14 +49,21 @@ public sealed record PHuntRefreshCostConfigTable : TableRow
     public uint ReduceTime { get; init; }
     public List<uint> RefreshCostMoney { get; init; } = [];
 }
+
 [GameTable("P_HuntRefreshWeightConfigTable.json", Root = "P_HuntRefreshWeightConfigTable")]
 public sealed record PHuntRefreshWeightConfigTable : TableRow
 {
     public uint Id { get; init; }
     public uint Weight { get; init; }
 }
+
 [JsonConverter(typeof(JsonStringEnumConverter<HuntConstant>))]
-public enum HuntConstant { MaxHuntEntryCount, NextRefreshHuntId }
+public enum HuntConstant
+{
+    MaxHuntEntryCount,
+    NextRefreshHuntId
+}
+
 [GameTable("P_HuntConstConfigTable.json", Root = "P_HuntConstConfigTable")]
 public sealed record PHuntConstConfigTable : TableRow
 {

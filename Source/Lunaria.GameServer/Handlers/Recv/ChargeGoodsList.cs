@@ -15,6 +15,7 @@ public sealed class HandleChargeGoodsList
         foreach (var good in ctx.Assets.Charge.Offered)
         {
             var offer = ctx.Assets.Charge.Offer(good.Id, ctx.Player.IsFirstChargeOf(good.Id), ctx.Assets.Policy.MonthCardBindDiamondPrice)!;
+
             reply.GoodsList.Add(new ChargeGoodsCfg {
                 GoodsId = good.Id,
                 ChargeType = (uint)good.ChargeType,

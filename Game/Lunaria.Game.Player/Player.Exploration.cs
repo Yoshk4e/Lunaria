@@ -17,7 +17,7 @@ public sealed partial class Player
             foreach (var sequenceId in assets.RegionProgress.Sequences(subRegionId))
             {
                 // Gather counts only grow from CollectionGathered and cannot be recounted from the save.
-                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not { } sequence
+                if (assets.RegionProgress.SequenceRow(subRegionId, sequenceId) is not {} sequence
                     || assets.RegionProgress.CountsGathers(sequence))
                     continue;
 
@@ -48,7 +48,7 @@ public sealed partial class Player
         foreach (var node in Collections.Entries.Values.OrderBy(node => node.Uniq))
         {
             var gathered = node.Status is EnmCollectionStatus.EcsCollected or EnmCollectionStatus.EcsDestroyed
-                || (node.Status == EnmCollectionStatus.EcsCanCollect && assets.Collections.Respawn(node.Cfg).ResetsEver);
+                           || (node.Status == EnmCollectionStatus.EcsCanCollect && assets.Collections.Respawn(node.Cfg).ResetsEver);
 
             if (gathered)
                 RegionProgress.RecordGather(node.Block, node.Cfg);
@@ -69,8 +69,9 @@ public sealed partial class Player
         // ParamId holds the teleport template (P_TeleportPointTemplate). The unlocked points are P_FunctionalNPCTable
         // instances of that template, each placed on one sub-region.
         if (regist.RegistType == 3)
-            return (uint)Map.UnlockedTeleports.Count(id => assets.Maps.Teleport(id) is { } point
-                && point.MapId == subRegionId && sequence.ParamId.Any(template => template == point.TemplateId));
+            return (uint)Map.UnlockedTeleports.Count(id => assets.Maps.Teleport(id) is {} point
+                                                           && point.MapId == subRegionId &&
+                                                           sequence.ParamId.Any(template => template == point.TemplateId));
 
         if (regist.RegistType == 6)
             return (uint)sequence.ParamId.Where(id => id <= uint.MaxValue).Distinct().Sum(id => SilverCreatures.CountOfGrowth((uint)id));

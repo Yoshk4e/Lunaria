@@ -21,6 +21,7 @@ public sealed class AttributeColumns
         // Some enum names differ only by an underscore (AggressiveRadius_Player); attribute tables never use them.
         _flat = inside.Names.GroupBy(pair => Normalize(pair.Name))
             .ToDictionary(group => group.Key, group => group.First().Id);
+
         _increase = outside.Values.Where(row => !string.IsNullOrEmpty(row.AttrIncreaseEnum))
             .GroupBy(row => Normalize(row.AttrIncreaseEnum))
             .ToDictionary(group => group.Key, group => group.First().AttrEnum);
@@ -35,6 +36,7 @@ public sealed class AttributeColumns
         if (_increase.TryGetValue(key, out var increase)) return new(increase, 0, 0, value);
         if (_additive.TryGetValue(key, out var additive)) return new(additive, 0, value, 0);
         if (_multipliers.TryGetValue(key, out var multiplier)) return new(multiplier, 0, 0, value);
+
         throw new ResourceException("Attribute columns", $"Unknown attribute {name}.");
     }
 

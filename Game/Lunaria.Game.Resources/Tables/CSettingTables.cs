@@ -1,9 +1,30 @@
 namespace Lunaria.Game.Resources.Tables;
 
 // DataEnumTypeConfig.lua: ESettingType, ESettingSaveLevel and ESubSystemType.
-public enum SettingValueType { Discrete = 1, Float = 2, InputKey = 3 }
-public enum SettingSaveLevel { Local = 1, Server = 2 }
-public enum SettingModule : uint { Graphics = 1, Input, Audio, Camera, MultiLanguage, Minimap, Explore, Battle }
+public enum SettingValueType
+{
+    Discrete = 1,
+    Float = 2,
+    InputKey = 3
+}
+
+public enum SettingSaveLevel
+{
+    Local = 1,
+    Server = 2
+}
+
+public enum SettingModule : uint
+{
+    Graphics = 1,
+    Input,
+    Audio,
+    Camera,
+    MultiLanguage,
+    Minimap,
+    Explore,
+    Battle
+}
 
 public enum CustomSettingId : uint
 {

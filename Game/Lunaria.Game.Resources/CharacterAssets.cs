@@ -42,6 +42,7 @@ public sealed class CharacterAssets
 
         _levels = levelUps.Values.ToDictionary(row => (row.Level, row.BreakLevel));
         LoadBreakGrowth();
+
         _levelCaps = levelUps.Values.GroupBy(row => row.BreakLevel)
             .ToDictionary(group => group.Key, group => group.Max(row => row.Level));
         _breakLimits = breakLimits.Values.ToDictionary(row => row.BreakLevel);
@@ -68,7 +69,7 @@ public sealed class CharacterAssets
             !_skillGroups.TryGetValue(characterId, out var groups))
             return null;
 
-        if (groups.SkillGroup is not [{ } a, { } b, { } c, { } d, { } e])
+        if (groups.SkillGroup is not [{} a, {} b, {} c, {} d, {} e])
             return null;
 
         return new CharacterRow(
@@ -108,9 +109,12 @@ public sealed class CharacterAssets
     {
         if (!_characters.TryGetValue(characterId, out var character))
             throw new ResourceException("P_CharacterTable.json", $"unknown character {characterId}");
+
         var stage = breakLevel ?? _levelCaps.Where(pair => level <= pair.Value).Min(pair => pair.Key);
+
         if (!_levels.TryGetValue((level, stage), out var scale))
             throw new ResourceException("P_LevelUpTemplateTable.json", $"missing level {level}, break {stage}");
+
         return new(characterId, character.DevelopAttributeId, character.FixedAttributeId, scale);
     }
 
@@ -119,6 +123,7 @@ public sealed class CharacterAssets
     public CharacterAttributeProfile WithoutBreakGrowth(CharacterAttributeProfile profile)
     {
         var growth = _breakGrowth[profile.Level.BreakLevel];
+
         return profile with {
             Level = profile.Level with {
                 ScaleMaxhp = checked(profile.Level.ScaleMaxhp - growth.MaxHp),
@@ -131,12 +136,15 @@ public sealed class CharacterAssets
     private void LoadBreakGrowth()
     {
         _breakGrowth[0] = new(0, 0, 0);
+
         foreach (var stage in _levels.Values.Where(row => row.BreakLevel != 0).GroupBy(row => row.BreakLevel).OrderBy(group => group.Key))
         {
             var next = stage.MinBy(row => row.Level)!;
+
             if (!_levels.TryGetValue((next.Level, next.BreakLevel - 1), out var previous)
                 || !_breakGrowth.TryGetValue(next.BreakLevel - 1, out var growth))
                 throw new ResourceException("P_LevelUpTemplateTable", $"Missing breakthrough boundary at stage {next.BreakLevel}");
+
             _breakGrowth[next.BreakLevel] = new(checked(growth.MaxHp + next.ScaleMaxhp - previous.ScaleMaxhp),
                 checked(growth.Attack + next.ScaleAtk - previous.ScaleAtk), checked(growth.Defence + next.ScaleDef - previous.ScaleDef));
         }
@@ -145,13 +153,14 @@ public sealed class CharacterAssets
     private readonly record struct CharacterGrowthScale(uint MaxHp, uint Attack, uint Defence);
 
     private PCharacterTable Character(uint id) => _characters.GetValueOrDefault(id)
-        ?? throw new ResourceException("P_CharacterTable.json", $"unknown character {id}");
+                                                  ?? throw new ResourceException("P_CharacterTable.json", $"unknown character {id}");
 
     private BreakStep[] Ladder(uint characterId)
     {
         var template = Character(characterId).BreakUpTemplateId;
+
         return _breaks.GetValueOrDefault(template)
-            ?? throw new ResourceException("P_BreakTemplateTable.json", $"missing break template {template}");
+               ?? throw new ResourceException("P_BreakTemplateTable.json", $"missing break template {template}");
     }
 
     private BreakStep ToBreakStep(PBreakTemplateTable row) => new(

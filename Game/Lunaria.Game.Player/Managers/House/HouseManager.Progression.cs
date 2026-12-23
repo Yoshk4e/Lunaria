@@ -11,8 +11,10 @@ public sealed partial class HouseManager
     public int UpgradeSystem()
     {
         if (_system.Level >= assets.Houses.MaxSystemLevel) return (int)EnmTextCode.EnmTextHouseLevelMax;
+
         var required = assets.Houses.Grade(_system.Level)!.HouseExp;
         if (_system.Experience < required) return (int)EnmTextCode.EnmTextItemNotEnough;
+
         _system = _system with { Level = _system.Level + 1, Experience = _system.Experience - required };
         return 0;
     }
@@ -21,6 +23,7 @@ public sealed partial class HouseManager
     {
         RefreshTargets();
         var attributes = Attributes();
+
         return new HouseSysInfo {
             Level = _system.Level, Exp = _system.Experience, CurTargetGroup = _system.TargetGroup,
             AttrFame = attributes.Fame, AttrPositive = attributes.Positive, AttrPassenger = attributes.Passenger,
@@ -32,15 +35,20 @@ public sealed partial class HouseManager
     private void RefreshTargets()
     {
         var completed = _system.CompletedTargets.ToHashSet();
+
         foreach (var target in assets.Houses.Targets(_system.TargetGroup))
         {
             if (TargetComplete(target)) completed.Add(target.Id);
         }
+
         if (completed.Count != _system.CompletedTargets.Count)
             _system = _system with { CompletedTargets = completed.Order().ToArray() };
         var groups = _system.CompletedGroups.ToHashSet();
+
         foreach (var group in assets.Houses.IndependentTargetGroups.Append(_system.TargetGroup).Where(group => group != 0))
-            if (assets.Houses.Targets(group).All(TargetComplete)) groups.Add(group);
+            if (assets.Houses.Targets(group).All(TargetComplete))
+                groups.Add(group);
+
         if (groups.Count != _system.CompletedGroups.Count)
             _system = _system with { CompletedGroups = groups.Order().ToArray() };
     }
@@ -48,7 +56,7 @@ public sealed partial class HouseManager
     private bool TargetComplete(PHouseTargetTable target)
     {
         var aim = target.TargetType is HouseTargetType.BuyHouse or HouseTargetType.DispatchHouse ? 1u : target.TargetParam;
-        return TargetValue(target) is { } value && Compare(value, aim, target.CompareType);
+        return TargetValue(target) is {} value && Compare(value, aim, target.CompareType);
     }
 
     public bool TargetGroupComplete(uint group)
@@ -61,8 +69,7 @@ public sealed partial class HouseManager
         HouseTargetType.Fame => Attributes().Fame,
         HouseTargetType.Revenue => _system.AccumulatedIncome,
         HouseTargetType.BuyHouse => IsOwned(target.TargetParam) ? 1ul : 0ul,
-        HouseTargetType.UpgradeHouse => target.CondParam <= uint.MaxValue
-            ? _houses.GetValueOrDefault((uint)target.CondParam)?.Level ?? 0 : 0,
+        HouseTargetType.UpgradeHouse => target.CondParam <= uint.MaxValue ? _houses.GetValueOrDefault((uint)target.CondParam)?.Level ?? 0 : 0,
         HouseTargetType.RegionalPurchase => RegionalPurchase(target.CondParam),
         HouseTargetType.DispatchHouse => _houses.GetValueOrDefault(target.TargetParam)?.Characters.Count > 0 ? 1ul : 0ul,
         _ => throw new InvalidOperationException($"Unsupported house target {target.Id}: {target.TargetType}")
@@ -87,8 +94,10 @@ public sealed partial class HouseManager
     {
         RefreshTargets();
         if (_system.TargetGroup == 0) return (int)EnmTextCode.EnmTextHouseTargetGroupAlreadyClaimed;
-        return assets.Houses.Targets(_system.TargetGroup).All(target => _system.CompletedTargets.Contains(target.Id))
-            ? 0 : (int)EnmTextCode.EnmTextHouseTargetGroupNotFinished;
+
+        return assets.Houses.Targets(_system.TargetGroup).All(target => _system.CompletedTargets.Contains(target.Id)) ?
+            0 :
+            (int)EnmTextCode.EnmTextHouseTargetGroupNotFinished;
     }
 
     public IReadOnlyList<ItemGrant> TargetRewards() => assets.Houses.Rewards(_system.TargetGroup);

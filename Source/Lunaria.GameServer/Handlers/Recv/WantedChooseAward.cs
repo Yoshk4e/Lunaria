@@ -20,7 +20,6 @@ public sealed class HandleWantedChooseAward
                 Award = req.Award
             };
 
-
         if (step is not null)
             await ctx.NotifyAsync(step).ConfigureAwait(false);
 

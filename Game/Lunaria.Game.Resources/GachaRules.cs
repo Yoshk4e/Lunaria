@@ -32,7 +32,8 @@ public sealed record GachaRules
     public uint FiveStarRateAt(uint progress)
     {
         var draw = progress + 1UL;
-        if (SoftPity is not { } curve || draw < curve.StartDraw) return FiveStarRate;
+        if (SoftPity is not {} curve || draw < curve.StartDraw) return FiveStarRate;
+
         var rate = FiveStarRate + (draw - curve.StartDraw + 1) * curve.FiveStarRateIncrease;
         var capped = Math.Min(GachaAssets.RateScale - FourStarRate, rate);
         return checked((uint)decimal.Round(capped, 0, MidpointRounding.AwayFromZero));
@@ -41,8 +42,16 @@ public sealed record GachaRules
 
 public sealed record GachaSoftPity(uint StartDraw, decimal FiveStarRateIncrease);
 
-public sealed record GachaBonuses(uint MindShardItem, uint MindGrainItem, uint FiveStar, uint FourStar,
-    uint ThreeStar, uint DuplicateTraitLimit, uint ExcessFiveStar, uint ExcessFourStar)
+public sealed record GachaBonuses(
+    uint MindShardItem,
+    uint MindGrainItem,
+    uint FiveStar,
+    uint FourStar,
+    uint ThreeStar,
+    uint DuplicateTraitLimit,
+    uint ExcessFiveStar,
+    uint ExcessFourStar
+)
 {
     public ItemGrant MotiveBonus(Rarity rarity) => rarity switch {
         Rarity.ThreeStar => new(MindGrainItem, ThreeStar),
@@ -55,6 +64,7 @@ public sealed record GachaBonuses(uint MindShardItem, uint MindGrainItem, uint F
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(copyNumber, 1u);
         var excess = copyNumber > DuplicateTraitLimit + 1;
+
         var shards = rarity switch {
             Rarity.FiveStar => excess ? ExcessFiveStar : FiveStar,
             Rarity.FourStar => excess ? ExcessFourStar : FourStar,
@@ -64,16 +74,20 @@ public sealed record GachaBonuses(uint MindShardItem, uint MindGrainItem, uint F
         return copyNumber > 1 && !excess ? [bonus, new ItemGrant(traitItem, 1)] : [bonus];
     }
 }
+
 public sealed record GachaTutorial(uint PoolId, ulong StepId, uint ItemId, uint Level);
 public sealed record GachaAvailability(uint PoolId, DateTimeOffset? Start = null, DateTimeOffset? End = null);
 public sealed record GachaRebate(uint DrawCount, IReadOnlyList<ItemGrant> Items);
+
 public sealed record GachaBanner(Tables.CGachaTable Row, GachaRules Rules, GachaAvailability Availability)
 {
     public uint Id => Row.Id;
     public GachaFamily Family => Row.GachaTypeShare;
     public bool Limited => Family is GachaFamily.LimitedCharacter or GachaFamily.LimitedMotive;
+
     public bool Open(DateTimeOffset now) => (Availability.Start is null || now >= Availability.Start)
-        && (Availability.End is null || now < Availability.End);
+                                            && (Availability.End is null || now < Availability.End);
+
     public IReadOnlyList<uint> FiveStarItems => Row.DetailSsrItems;
     public IReadOnlyList<uint> FourStarItems => Row.DetailSrItems;
     public IReadOnlyList<uint> ThreeStarItems => Row.DetailRItems;
@@ -82,10 +96,12 @@ public sealed record GachaBanner(Tables.CGachaTable Row, GachaRules Rules, Gacha
     {
         var remaining = multi ? Rules.MultiCost : Rules.SingleCost;
         var costs = new List<ItemGrant>();
+
         foreach (var id in Rules.CurrencyIds)
         {
             var amount = (uint)Math.Min(remaining, balance(id));
             if (amount == 0) continue;
+
             costs.Add(new ItemGrant(id, amount));
             remaining -= amount;
             if (remaining == 0) return costs;

@@ -15,7 +15,9 @@ public sealed class HandleCollectionGetList(ILogger<HandleCollectionGetList> log
 
         var res = new SCCollectionGetList { Result = 0 };
         res.ItemList.AddRange(items);
-        logger.LogDebug("collection list: blocks {Blocks}, static only {StaticOnly}, {Count} nodes", req.BlockList, req.SkipDynamic, items.Count);
+
+        logger.LogDebug("collection list: blocks {Blocks}, static only {StaticOnly}, {Count} nodes", req.BlockList, req.SkipDynamic,
+            items.Count);
         return Task.FromResult(res);
     }
 }

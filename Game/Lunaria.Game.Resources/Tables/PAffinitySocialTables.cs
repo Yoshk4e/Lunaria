@@ -15,9 +15,31 @@ public sealed record PAffinityCharacterTask : TableRow
     public uint TaskId { get; init; }
 }
 
-public enum LetterTrigger { Task = 1, TaskStep, TaskReceived, Achievement, Affinity, WorldLevel, PreviousLetter, ReplyOption }
-public enum LetterOptionType { Text = 1, Item, AffinityItem }
-public enum LetterReplyEffect { None, Affinity, Task }
+public enum LetterTrigger
+{
+    Task = 1,
+    TaskStep,
+    TaskReceived,
+    Achievement,
+    Affinity,
+    WorldLevel,
+    PreviousLetter,
+    ReplyOption
+}
+
+public enum LetterOptionType
+{
+    Text = 1,
+    Item,
+    AffinityItem
+}
+
+public enum LetterReplyEffect
+{
+    None,
+    Affinity,
+    Task
+}
 
 [GameTable("P_Letters.json", Root = "P_Letters")]
 public sealed record PLetters : TableRow

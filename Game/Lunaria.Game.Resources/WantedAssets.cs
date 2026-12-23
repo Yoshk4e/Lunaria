@@ -32,7 +32,11 @@ public enum WantedEventType
     EndlessBattle = 8
 }
 
-public enum WantedStepType : uint { Common = 1, Bonus = 2 }
+public enum WantedStepType : uint
+{
+    Common = 1,
+    Bonus = 2
+}
 
 public sealed class WantedAssets
 {
@@ -91,30 +95,40 @@ public sealed class WantedAssets
                 || row.Rule.Weights.Values.Any(weight => weight == 0)
                 || !Enum.IsDefined(row.Rule.Currency))
                 throw new ResourceException("S_WantedPosterAwardTable.json", $"invalid award {row.Id}");
+
             _awards.Add(row.Id, row);
         }
+
         foreach (var row in posters.Values)
         {
             _posters[row.Id] = row;
+
             if (row.CurrencyId == 0 || !items.Exists(row.CurrencyId))
                 throw new ResourceException("P_WantedPosterTable.json", $"Unknown currency for Wanted poster {row.Id}.");
+
             _runCurrencies.Add(row.CurrencyId);
         }
 
         foreach (var row in entries.Values)
         {
             _entries[row.Id] = row;
+
             if (row.FirstAward == 0)
             {
                 _firstClearRewards[row.Id] = [];
                 continue;
             }
+
             if (!systemDrops.TryGetValue(row.FirstAward.ToString(), out var drop)
                 || drop.SubDrops.Count != 0 || drop.DropGroupId.Count != 0 || drop.ShowType != 1)
-                throw new ResourceException("P_DropTable_System.json", $"Wanted entry {row.Id} needs a supported fixed first-clear drop {row.FirstAward}.");
+                throw new ResourceException("P_DropTable_System.json",
+                    $"Wanted entry {row.Id} needs a supported fixed first-clear drop {row.FirstAward}.");
+
             var grants = RewardStrings.Parse(drop.Id, drop.FixedDrop);
+
             if (grants.Any(grant => !items.Exists(grant.ItemId)))
                 throw new ResourceException("P_DropTable_System.json", $"Wanted first-clear drop {drop.Id} references an unknown item.");
+
             _firstClearRewards[row.Id] = grants;
         }
 
@@ -244,27 +258,36 @@ public sealed class WantedAssets
     public string? MissingRunData(uint entryId, WantedEventPoolAssets eventPools)
     {
         var entry = Entry(entryId) ?? throw new ArgumentOutOfRangeException(nameof(entryId));
+
         foreach (var route in new[] { entry.FristRouteId, entry.NormalRouteId }.Distinct())
-            foreach (var process in _steps.Where(pair => pair.Key.Route == route).SelectMany(pair => pair.Value))
+        foreach (var process in _steps.Where(pair => pair.Key.Route == route).SelectMany(pair => pair.Value))
+        {
+            if (process.StepType == (uint)WantedStepType.Bonus && entry.EndlessMax != 1)
+                return $"route {route} requires unsupported repeat-wave progression (cap {entry.EndlessMax})";
+
+            foreach (var poolId in process.Pool)
             {
-                if (process.StepType == (uint)WantedStepType.Bonus && entry.EndlessMax != 1)
-                    return $"route {route} requires unsupported repeat-wave progression (cap {entry.EndlessMax})";
-                foreach (var poolId in process.Pool)
+                var pool = eventPools.Entries(poolId);
+
+                if (pool.Count == 0)
+                    return $"missing event pool {poolId} for route {route}";
+
+                foreach (var candidate in pool)
                 {
-                    var pool = eventPools.Entries(poolId);
-                    if (pool.Count == 0)
-                        return $"missing event pool {poolId} for route {route}";
-                    foreach (var candidate in pool)
-                    {
-                        var eventId = candidate.EventId;
-                        if (Event(eventId) is not { } row) return $"event pool {poolId} references missing event {eventId}";
-                        foreach (var awardId in row.EventFinishAward)
-                            if (MissingAward(awardId) is { } error) return error;
-                    }
+                    var eventId = candidate.EventId;
+                    if (Event(eventId) is not {} row) return $"event pool {poolId} references missing event {eventId}";
+
+                    foreach (var awardId in row.EventFinishAward)
+                        if (MissingAward(awardId) is {} error)
+                            return error;
                 }
             }
+        }
+
         foreach (var awardId in entry.InitialAward)
-            if (MissingAward(awardId) is { } error) return error;
+            if (MissingAward(awardId) is {} error)
+                return error;
+
         return null;
     }
 
@@ -272,8 +295,10 @@ public sealed class WantedAssets
     {
         if (!_awards.TryGetValue(id, out var award))
             return $"missing server award definition {id}";
+
         if (award.Behavior is EWantedAwardType.ChangeHP)
             return $"award {id} requires an unmigrated reward behavior {award.Behavior}";
+
         return null;
     }
 
@@ -289,12 +314,16 @@ public sealed class WantedAssets
     /// <summary>Whether a NormalBattle or EndlessBattle wanted NPC starts this battlefield (P_WantedPosterNPC.Params).</summary>
     public bool IsNpcBattlefield(uint battlefieldId) => _npcs.Values.Any(npc =>
         npc.NpcType is (uint)WantedNpcType.NormalBattle or (uint)WantedNpcType.EndlessBattle && npc.Params == battlefieldId);
+
     public PWantedPosterBlessTable? Bless(uint id) => _blesses.GetValueOrDefault(id);
     public PWantedPosterRelicTable? Relic(uint id) => _relics.GetValueOrDefault(id);
     public PWantedPosterCreatureTable? Creature(uint id) => _creatures.GetValueOrDefault(id);
     public PWantedPosterShop? Shop(uint id) => _shops.GetValueOrDefault(id);
-    public PWantedPosterEffect Effect(uint id) => _effects.TryGetValue(id, out var effect) ? effect
-        : throw new ResourceException("P_WantedPosterEffect.json", $"Missing Wanted effect {id}.");
+
+    public PWantedPosterEffect Effect(uint id) => _effects.TryGetValue(id, out var effect) ?
+        effect :
+        throw new ResourceException("P_WantedPosterEffect.json", $"Missing Wanted effect {id}.");
+
     public IReadOnlyCollection<PWantedPosterShop> AllShops => _shops.Values;
     public IReadOnlySet<uint> RunCurrencies => _runCurrencies;
     public PWPAdventureTable? Adventure(uint id) => _adventures.GetValueOrDefault(id);
@@ -304,11 +333,11 @@ public sealed class WantedAssets
     public bool TryAdvanceAdventure(uint adventureId, uint contentId, uint dialogId, out uint next)
     {
         next = 0;
-        if (AdventureContent(contentId) is not { } content || content.AdventureId != adventureId) return false;
+        if (AdventureContent(contentId) is not {} content || content.AdventureId != adventureId) return false;
 
         if (content.Type == 2)
         {
-            if (!content.DialogId.Contains(dialogId) || AdventureOption(dialogId) is not { } option) return false;
+            if (!content.DialogId.Contains(dialogId) || AdventureOption(dialogId) is not {} option) return false;
 
             next = option.SuccessNextContentId;
             return true;
@@ -318,7 +347,7 @@ public sealed class WantedAssets
         var current = content.DialogId.FirstOrDefault();
         var visited = new HashSet<uint>();
 
-        while (current != 0 && visited.Add(current) && AdventureDialog(current) is { } dialog)
+        while (current != 0 && visited.Add(current) && AdventureDialog(current) is {} dialog)
         {
             if (current == dialogId && dialog.NextId == 0)
             {
@@ -351,13 +380,15 @@ public sealed class WantedAssets
     public uint? ReviveCost(uint alreadyRevived, uint characterCount)
     {
         if (characterCount == 0 || (ulong)alreadyRevived + characterCount > (ulong)_reviveCosts.Count) return null;
+
         ulong cost = 0;
+
         for (uint index = 1; index <= characterCount; index++)
         {
-            if (_reviveCosts.FirstOrDefault(row => row.Id == alreadyRevived + index) is not { } price) return null;
+            if (_reviveCosts.FirstOrDefault(row => row.Id == alreadyRevived + index) is not {} price) return null;
+
             cost += price.Type;
         }
         return cost <= uint.MaxValue ? (uint)cost : null;
     }
-
 }

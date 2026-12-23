@@ -11,5 +11,6 @@ public sealed class HandleWindRoads
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqUnlockWindRoadByCost)]
-    public Task<SCResUnlockWindRoadByCost> Unlock(NetContext ctx, CSReqUnlockWindRoadByCost req) => Task.FromResult(ctx.Player.UnlockWindRoadByCost(req.WindRoadId));
+    public Task<SCResUnlockWindRoadByCost> Unlock(NetContext ctx, CSReqUnlockWindRoadByCost req) =>
+        Task.FromResult(ctx.Player.UnlockWindRoadByCost(req.WindRoadId));
 }

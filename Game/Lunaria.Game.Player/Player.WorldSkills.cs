@@ -9,6 +9,7 @@ public sealed partial class Player
     {
         LockPicking.Settle(WorldSkills.LockPinDurability, UtcNow);
         var points = LockPicking.AddExperience(amount);
+
         if (points > 0)
         {
             WorldSkills.AddPoints(WorldSkillTreeKind.LockPicking, points);
@@ -22,9 +23,11 @@ public sealed partial class Player
         using var operation = BeginOperation();
         var kind = (WorldSkillTreeKind)tree;
         var code = WorldSkills.CheckUpgrade(node, kind, IsGlobalConditionMet);
+
         if (code == 0)
         {
             var level = assets.WorldSkills.Level(node, WorldSkills.Level(node) + 1)!;
+
             code = Purchase(assets.WorldSkills.Items(level), assets.WorldSkills.Coins(level), () => {
                 WorldSkills.Upgrade(node);
                 return 0;
@@ -57,6 +60,7 @@ public sealed partial class Player
         var code = difficulty is null ? (int)EnmTextCode.EnmTextLockPickingInvalidDiff : 0;
         var consumes = definition?.IsConsumeLockPin == true && difficulty != LockDifficulty.Free;
         if (code == 0 && consumes) code = LockPicking.Consume(request.DurabilityConsume);
+
         if (code == 0 && request.IsSuccess && definition is not null)
         {
             LockPicking.Successful();

@@ -6,6 +6,7 @@ using Msg;
 namespace Lunaria.Game.Player.Managers;
 
 public sealed record CoffeeProgress(uint StageId, uint BestScore, bool Cleared, IReadOnlyList<CoffeeStar> Stars);
+
 public sealed record CoffeeSave
 {
     public uint ActiveStage { get; init; }
@@ -25,12 +26,15 @@ public sealed partial class CoffeeManager(CoffeeAssets assets) : TrackedObject
 
     public int CheckFinish(uint stage, uint score, IReadOnlyList<uint> stars)
     {
-        if (assets.Stage(stage) is not { } row || _state.ActiveStage != stage) return (int)EnmTextCode.EnmTextParamNotValid;
+        if (assets.Stage(stage) is not {} row || _state.ActiveStage != stage) return (int)EnmTextCode.EnmTextParamNotValid;
+
         // The finish packet reports a score and star indices, with no elapsed time or combo data.
-        if (stars.Count > Enum.GetValues<CoffeeStar>().Length || stars.Distinct().Count() != stars.Count || stars.Any(star => !Enum.IsDefined((CoffeeStar)star))
+        if (stars.Count > Enum.GetValues<CoffeeStar>().Length || stars.Distinct().Count() != stars.Count ||
+            stars.Any(star => !Enum.IsDefined((CoffeeStar)star))
             || row.CoffeeGameMode == CoffeeGameMode.Endless && stars.Count != 0
             || stars.Contains((uint)CoffeeStar.Score) && score < row.Condition1Value)
             return (int)EnmTextCode.EnmTextParamNotValid;
+
         return 0;
     }
 
@@ -40,11 +44,13 @@ public sealed partial class CoffeeManager(CoffeeAssets assets) : TrackedObject
         var reported = stars.Select(star => (CoffeeStar)star).ToArray();
         var added = reported.Except(previous.Stars).ToArray();
         var count = assets.ReplayCount(stage, score, stars.Count);
+
         var progress = previous with {
             BestScore = Math.Max(score, previous.BestScore),
             Cleared = previous.Cleared || count > 0,
             Stars = previous.Stars.Union(reported).Order().ToArray()
         };
+
         _state = _state with {
             ActiveStage = 0,
             ReplayStage = count > 0 ? stage : 0,
@@ -57,6 +63,7 @@ public sealed partial class CoffeeManager(CoffeeAssets assets) : TrackedObject
     public int CheckReplay(uint stage, uint times)
     {
         if (assets.Stage(stage) is null || !Progress(stage).Cleared) return (int)EnmTextCode.EnmTextCoffeeStageNotCleared;
+
         return times == 0 || _state.ReplayStage != stage || times > _state.ReplayCount ? (int)EnmTextCode.EnmTextCoffeeReplayNoPending : 0;
     }
 
@@ -66,12 +73,16 @@ public sealed partial class CoffeeManager(CoffeeAssets assets) : TrackedObject
     public void Load(CoffeeSave state)
     {
         if (state.Stages.Select(row => row.StageId).Distinct().Count() != state.Stages.Count
-            || state.Stages.Any(row => assets.Stage(row.StageId) is null || row.Stars.Any(star => !Enum.IsDefined(star)) || row.Stars.Distinct().Count() != row.Stars.Count)
+            || state.Stages.Any(row =>
+                assets.Stage(row.StageId) is null || row.Stars.Any(star => !Enum.IsDefined(star)) ||
+                row.Stars.Distinct().Count() != row.Stars.Count)
             || state.ActiveStage != 0 && assets.Stage(state.ActiveStage) is null
             || (state.ReplayStage == 0) != (state.ReplayCount == 0)
             || state.ReplayStage != 0 && (!state.Stages.Any(row => row.StageId == state.ReplayStage && row.Cleared)
-                || state.ReplayCount > assets.ReplayCount(state.ReplayStage, uint.MaxValue, Enum.GetValues<CoffeeStar>().Length)))
+                                          || state.ReplayCount > assets.ReplayCount(state.ReplayStage, uint.MaxValue,
+                                              Enum.GetValues<CoffeeStar>().Length)))
             throw new InvalidDataException("Invalid saved coffee progress");
+
         _state = state;
         AcceptLoadedState();
     }

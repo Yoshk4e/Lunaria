@@ -13,8 +13,12 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         if (!IsSystemUnlocked((uint)SystemFunction.Balatro)) return new() { Result = (int)EnmTextCode.EnmTextNotUnlock };
+
         var code = Balatro.CheckStart(level, Houses.System.IntelLevel);
-        return code != 0 ? new() { Result = code } : new() { RunInfo = Balatro.Start(level, Guid.Next(), checked((uint)RandomSources.Loot.Next(1, int.MaxValue))) };
+
+        return code != 0 ?
+            new() { Result = code } :
+            new() { RunInfo = Balatro.Start(level, Guid.Next(), checked((uint)RandomSources.Loot.Next(1, int.MaxValue))) };
     }
 
     public SCBalatroBlindStartRsp StartBalatroBlind(ByteString snapshot)

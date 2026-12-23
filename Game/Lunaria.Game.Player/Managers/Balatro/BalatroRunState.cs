@@ -9,6 +9,7 @@ public sealed record BalatroInventoryState(BalatroItemType Type, uint Id, uint C
     public BalatroInventoryItem ToProto() => new() {
         ItemType = (uint)Type, ItemId = Id, Count = Count, Edition = (uint)Edition, IsEternal = Eternal
     };
+
     public static BalatroInventoryState FromProto(BalatroInventoryItem item) =>
         new((BalatroItemType)item.ItemType, item.ItemId, item.Count, (BalatroEdition)item.Edition, item.IsEternal);
 }
@@ -18,6 +19,7 @@ public sealed record BalatroShopState(BalatroItemType Type, uint Id, bool Sold, 
     public BalatroShopItem ToProto() => new() {
         ItemType = (uint)Type, ItemId = Id, IsSold = Sold, Edition = (uint)Edition, IsEternal = Eternal
     };
+
     public static BalatroShopState FromProto(BalatroShopItem item) =>
         new((BalatroItemType)item.ItemType, item.ItemId, item.IsSold, (BalatroEdition)item.Edition, item.IsEternal);
 }
@@ -48,7 +50,8 @@ public sealed record BalatroRunState
     public static BalatroRunState FromProto(BalatroRunInfo run) => new() {
         RunUid = run.RunUid, Status = (EnmBalatroRunStatus)run.RunStatus, Seed = run.Seed, LevelId = run.LevelId,
         RoundIndex = run.RoundIndex, BlindUid = run.BlindUid, BlindStatus = (EnmBalatroBlindStatus)run.BlindStatus,
-        Gold = run.Gold, Inventory = run.Inventory.Select(BalatroInventoryState.FromProto).ToArray(), ClientSnapshot = run.ClientSnapshot.ToByteArray(),
+        Gold = run.Gold, Inventory = run.Inventory.Select(BalatroInventoryState.FromProto).ToArray(),
+        ClientSnapshot = run.ClientSnapshot.ToByteArray(),
         Shop = run.ShopItems.Select(BalatroShopState.FromProto).ToArray(), RefreshCount = run.ShopRefreshCount, FirstPlay = run.IsFirstPlay
     };
 }

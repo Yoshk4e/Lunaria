@@ -17,9 +17,11 @@ public sealed partial class Player
         using var operationTime = BeginOperation(now);
         var blocks = blockIds.ToHashSet();
         var nodes = blocks.SelectMany(block => Collections.ListBlock(block, now));
+
         if (!skipDynamic)
             nodes = nodes.Concat(ActiveTaskCollections().Where(task => blocks.Contains(task.MapId))
                 .Select(task => Collections.Get(task.Id)!));
+
         return nodes.DistinctBy(node => node.Uniq)
             .Select(Collections.ToOneCollectionData)
             .ToList();
@@ -72,11 +74,12 @@ public sealed partial class Player
 
     /// <summary>Latest state of an object, sent with refusals so the client does not stay in the opening state.</summary>
     public OneCollectionData? CollectionData(ulong uniq) =>
-        Collections.Get(uniq) is { } node ? Collections.ToOneCollectionData(node) : null;
+        Collections.Get(uniq) is {} node ? Collections.ToOneCollectionData(node) : null;
 
     public (int Code, CollectionOutcome? Outcome) Collect(ulong uniq, ENU_COLLECTION_OP op, DateTimeOffset now)
     {
         using var operationTime = BeginOperation(now);
+
         if (op is not (ENU_COLLECTION_OP.EnCollectionOpCollect or ENU_COLLECTION_OP.EnCollectionOpDestroy))
             return ((int)EnmTextCode.EnmTextCollectionOpIlegal, null);
 
@@ -113,6 +116,7 @@ public sealed partial class Player
 
         var template = assets.Collections.Get(node.Cfg)!;
         var staminaCode = CheckCollectionStamina(template, now);
+
         if (staminaCode != 0)
             return (staminaCode, null);
 
@@ -124,8 +128,10 @@ public sealed partial class Player
         if (template.StaminaCost > 0)
         {
             var spent = Progress.SpendStamina(checked((int)template.StaminaCost), now);
+
             if (spent != 0)
                 throw new InvalidOperationException("Collection stamina changed after validation.");
+
             Gameplay.Publish(new StaminaSpent(template.StaminaCost));
         }
 
@@ -135,6 +141,7 @@ public sealed partial class Player
 
         if (collectCode != 0 || collected is null)
             return (collectCode, null);
+
         if (Memories.Save.TrackedCore == uniq) Memories.SetTrack(0);
 
         Gameplay.Publish(new CollectionGathered(assets.Collections.Get(collected.Cfg)?.CollectionType ?? 0, collected.Cfg, collected.Block));
@@ -147,7 +154,7 @@ public sealed partial class Player
 
     private bool CanReachCollection(CollectionState node)
     {
-        if (assets.Collections.TaskCollection(node.Uniq) is { } task)
+        if (assets.Collections.TaskCollection(node.Uniq) is {} task)
         {
             if (!IsTaskCollectionActive(task))
             {
@@ -158,9 +165,11 @@ public sealed partial class Player
         } else
         {
             var level = assets.Maps.Map(node.Block)?.LevelPath;
+
             if (node.Block != Map.MapId && (string.IsNullOrEmpty(level) || level != assets.Maps.Map(Map.MapId)?.LevelPath))
             {
-                Log.Flag("collection {Uniq} refused: block {Block} is not on map {Map} ({Phase})", node.Uniq, node.Block, Map.MapId, Map.Phase);
+                Log.Flag("collection {Uniq} refused: block {Block} is not on map {Map} ({Phase})", node.Uniq, node.Block, Map.MapId,
+                    Map.Phase);
                 return false;
             }
         }
@@ -172,8 +181,10 @@ public sealed partial class Player
         var dx = (double)at.X - node.X;
         var dy = (double)at.Y - node.Y;
         var dz = (double)at.Z - node.Z;
+
         if (dx * dx + dy * dy + dz * dz <= (double)range * range)
             return true;
+
         Log.Flag("collection {Uniq} refused: distance {Distance:F0} exceeds range {Range}",
             node.Uniq, Math.Sqrt(dx * dx + dy * dy + dz * dz), range);
         return false;
@@ -183,11 +194,13 @@ public sealed partial class Player
     {
         if (template.StaminaCost == 0)
             return 0;
+
         if (template.StaminaType != CollectionStaminaType.Common)
         {
             Log.Flag("collection template {Template} uses unavailable stamina type {StaminaType}", template.Id, template.StaminaType);
             return (int)EnmTextCode.EnmTextCmdForbiddenByServer;
         }
+
         if (Progress.Regenerate(now) > 0)
             Gameplay.Publish(new StaminaChanged(Progress.Stamina));
         return template.StaminaCost <= Progress.Stamina ? 0 : (int)EnmTextCode.EnmTextStaminaNotEnough;

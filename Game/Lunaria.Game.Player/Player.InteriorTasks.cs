@@ -23,12 +23,15 @@ public sealed partial class Player
         using var operation = BeginOperation();
         RefreshInteriorTasks();
         if (!IsSystemUnlocked((uint)SystemFunction.HomesteadHandbookUI)) return new() { Result = (int)EnmTextCode.EnmTextNotUnlock };
+
         var code = InteriorTasks.CheckTaskClaim(task);
         if (code != 0) return new() { Result = code };
+
         var ids = InteriorTasks.ClaimTasks();
         var delivery = GrantRewards(ids.SelectMany(assets.InteriorTasks.TaskRewards), EnmItemReason.EnmItemChangeHouseInteriorTaskReward);
         foreach (var message in delivery.Presentation) _changes.Add(message);
         var tasks = ids.Select(InteriorTasks.TaskData).ToArray();
+
         _changes.Add(new SCHouseInteriorTaskUpdateNtf {
             ChangedTaskList = { tasks },
             ChangedChapterList = { ids.Select(id => assets.InteriorTasks.Task(id)!.ChapterId).Distinct().Select(InteriorTasks.ChapterData) }
@@ -40,8 +43,10 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         if (!IsSystemUnlocked((uint)SystemFunction.HomesteadHandbookUI)) return new() { Result = (int)EnmTextCode.EnmTextNotUnlock };
+
         var code = InteriorTasks.CheckChapterClaim(chapter, threshold);
         if (code != 0) return new() { Result = code };
+
         InteriorTasks.ClaimChapter(chapter);
         var delivery = GrantRewards(assets.InteriorTasks.ChapterRewards(chapter), EnmItemReason.EnmItemChangeHouseInteriorChapterReward);
         foreach (var message in delivery.Presentation) _changes.Add(message);

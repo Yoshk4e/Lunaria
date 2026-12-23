@@ -18,9 +18,7 @@ public sealed record BootstrapResponse<T>
 }
 
 public sealed record ClientUrlData(bool Audit, string Area, IReadOnlyDictionary<string, ClientRegionUrls> Urls);
-
 public sealed record ClientRegionUrls(ClientServiceUrls Urls, IReadOnlyList<ClientWorld> Worlds);
-
 public sealed record ClientWorld(int World, string Name);
 
 public sealed record ClientServiceUrls

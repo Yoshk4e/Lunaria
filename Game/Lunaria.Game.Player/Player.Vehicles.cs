@@ -20,7 +20,8 @@ public sealed partial class Player
     public SCVehicleHorseParamRsp VehicleHorseParams() => new() {
         Result = 0,
         // Lua consumes this native skill parameter as HMS_GroundStaminaSprintCost_Level, not a percentage.
-        Butler = new ButlerHorseParam { RidingCostReduceRatio = Butlers.Scalar(Resources.Tables.ButlerSkillEffect.HorseRidingCostReduce, Houses.IsOwned) }
+        Butler = new ButlerHorseParam
+            { RidingCostReduceRatio = Butlers.Scalar(Resources.Tables.ButlerSkillEffect.HorseRidingCostReduce, Houses.IsOwned) }
     };
 
     private int CheckVehicleSkinItem(uint item)

@@ -11,8 +11,10 @@ public sealed class HandleDungeonsReward
     {
         if (req.Id is null || req.Id.BusinessType != (int)EnmRewardBusinessType.EnmRewardBusinessDungeons)
             return new() { Result = (int)EnmTextCode.EnmTextWrongParam, Method = req.Method, Id = req.Id };
+
         var outcome = ctx.Player.ClaimDungeonReward(req.Id.BusinessParam, (EnmRewardGetMethod)req.Method);
         if (outcome.Result == 0) await ctx.NotifyAsync(outcome.Delivery.Presentation).ConfigureAwait(false);
+
         return new() {
             Result = outcome.Result, Method = req.Method, Id = req.Id,
             Items = { ctx.Player.RewardItems(outcome.Items) }, ExtraItems = { ctx.Player.RewardItems(outcome.ExtraItems) },

@@ -17,9 +17,10 @@ public sealed class HandleProfileSettings
     public Task<SCFriendSettingGetRsp> Get(NetContext ctx, CSFriendSettingGetReq req)
     {
         var type = (EnmFriendSettingType)req.SettingType;
-        return Task.FromResult(ProfileManager.ValidSetting(type, 0)
-            ? new SCFriendSettingGetRsp { SettingData = ctx.Player.Profiles.SettingData(type) }
-            : new SCFriendSettingGetRsp { Result = (int)EnmTextCode.EnmTextFriendSettingTypeInvalid });
+
+        return Task.FromResult(ProfileManager.ValidSetting(type, 0) ?
+            new SCFriendSettingGetRsp { SettingData = ctx.Player.Profiles.SettingData(type) } :
+            new SCFriendSettingGetRsp { Result = (int)EnmTextCode.EnmTextFriendSettingTypeInvalid });
     }
 
     [RequireLogin]
@@ -28,6 +29,7 @@ public sealed class HandleProfileSettings
     {
         var type = (EnmFriendSettingType)req.SettingType;
         var code = ctx.Player.Profiles.SetSetting(type, req.Value);
+
         return Task.FromResult(new SCFriendUpdateSettingRsp {
             Result = code,
             SettingData = ProfileManager.ValidSetting(type, 0) ? ctx.Player.Profiles.SettingData(type) : null
@@ -43,15 +45,19 @@ public sealed class HandleProfileSettings
         var sdk = EnmFriendSettingType.FriendSettingSdkSocialRestricted;
         var oldPs = profiles.Setting(ps);
         var oldSdk = profiles.Setting(sdk);
+
         var valid = Enum.IsDefined((EnmSocialRestrictReport)req.PsCommunicationRestricted)
-            && Enum.IsDefined((EnmSocialRestrictReport)req.SdkSocialRestricted);
+                    && Enum.IsDefined((EnmSocialRestrictReport)req.SdkSocialRestricted);
+
         if (valid)
         {
             ApplyReport(profiles, ps, (EnmSocialRestrictReport)req.PsCommunicationRestricted);
             ApplyReport(profiles, sdk, (EnmSocialRestrictReport)req.SdkSocialRestricted);
+
             if (oldPs != profiles.Setting(ps) || oldSdk != profiles.Setting(sdk))
                 await ctx.NotifyAsync(new SCFriendSettingChangedNtf { SettingList = { profiles.Settings() } }).ConfigureAwait(false);
         }
+
         return new SCFriendReportSocialRestrictRsp {
             Result = valid ? 0 : (int)EnmTextCode.EnmTextFriendSettingTypeInvalid,
             PsCommunicationRestricted = profiles.Setting(ps), SdkSocialRestricted = profiles.Setting(sdk)

@@ -459,8 +459,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         var columns = new AttributeColumns(Inside, POutsideAttributeTable);
         WantedCreatures = new WantedCreatureAssets(PWPCreatureLevelTable.Values, PWPCreatureFightAttrTable.Values, columns);
         Attribs = new AttribAssets(PDevelopAttributeTable, CFixedAttributeTable, POutsideAttributeTable, Inside, columns);
+
         if (!COutsideAttributeSourceTable.Values.Select(row => row.Id).Order().SequenceEqual(Enum.GetValues<OutsideAttributeSource>()))
             throw new ResourceException("C_OutsideAttributeSourceTable", "Attribute source IDs differ from the native source enum");
+
         GlobalConfig = new GlobalConfigAssets(SServerGlobalConfig);
         RoleNaming = new RoleNamingAssets(CCreateRoleConfig.Values, PValidCodePointTable.Values, PNumberCodePointTable.Values);
         Progression = new ProgressionAssets(PLevelUpExpTable, PTeamLevelTable, PWorldLevelTable);
@@ -471,18 +473,22 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Vehicles = new VehicleAssets(this);
         Butlers = new ButlerAssets(this, columns, Path.Combine(assetsDir, "butler-rewards.json"));
         ItemEffects = new ItemEffectAssets(PItemTable, PItemEffectTable, PItemEffectTypeTable, POutsideBuffTable, columns);
+
         if (logger is not null)
             foreach (var missing in ItemEffects.MissingEffects)
                 logger.LogWarning("Item {ItemId} is unavailable: native item effect {EffectId} is missing", missing.ItemId, missing.EffectId);
         Maps = new MapAssets(PMapDataTable, PFunctionalNPCTable, PSavePointTemplateTable, PTeleportPointTemplateTable);
+
         Expose = new ExposeAssets(
             PSubRegionNPCGroup, PNPCGroupEnterBattle, CNPCGroupTable,
             PLineMonsterLimitData, PRegionMonsterLimitData, CWorldData, PSubRegionTable);
+
         if (logger is not null)
             foreach (var missing in Expose.MissingGroups)
                 logger.LogWarning("Ignoring exposure entry in subregion {SubregionId}: NPC group {NpcGroupId} has no native definition",
                     missing.SubregionId, missing.NpcGroupId);
         Skills = new SkillAssets(PSkillGrowthTable, PSkillGrowthCostTable, Items, Policy.SkillCostItemOverrides);
+
         Talents = new TalentAssets(PTalentTemplateTable, PTalentNodeTable,
             PTalentSkillContentTable, PTalentAttributeContentTable, Inside);
         Guides = new GuideAssets(PGraphicGuideTable);
@@ -508,6 +514,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Chat = new ChatAssets(this);
         BattleData = new BattleDataAssets(Path.Combine(assetsDir, "battle-data"));
         Blackboards = new BlackboardAssets(this);
+
         if (BattleData.Count == 0)
             logger?.LogWarning("No encoded P_SyncBattleDataSystem rows are installed; battle-data queries will report missing AttributeIDs");
         Friends = new FriendAssets(this);
@@ -525,11 +532,14 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             CGachaTable, CGachaRebateTable, Items,
             Path.Combine(assetsDir, "banners.json"));
         Notices = new NoticeAssets(Path.Combine(assetsDir, "notices.json"));
+
         Collections = new CollectionAssets(PCollectionTable, PCollectionDropTable, PWorldCollectObjTable,
-            PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values), PDropTableSystem.Values, Items, Limits);
+            PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values), PDropTableSystem.Values,
+            Items, Limits);
         Gems = new GemAssets(PGemTable, PGemGlobalConfig);
 
         GameTime = new GameTimeAssets(PGameTimeTable);
+
         Tasks = new TaskAssets(
             PTasksListQuestMain, PTaskStepsQuestMain, PTaskActionsQuestMain, CTaskTaskUITable,
             PTasksListPOIQuest, PTaskStepsPOIQuest, PTaskActionsPOIQuest, CTaskTaskUITablePOI,
@@ -546,9 +556,12 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         ChallengeStages = new ChallengeStageAssets(this);
         DailyMissions = new DailyMissionAssets(PDailyMissionTable, PDailyMissionRewardTable, Items);
         Cases = new CaseAssets(this);
+
         if (Cases.UnsupportedAdvanceStages.Count > 0)
-            logger?.LogWarning("Case stages use advancement types absent from the client enum: {StageIds}", string.Join(", ", Cases.UnsupportedAdvanceStages));
+            logger?.LogWarning("Case stages use advancement types absent from the client enum: {StageIds}",
+                string.Join(", ", Cases.UnsupportedAdvanceStages));
         Achievements = new AchievementAssets(PAchievementTable, PAchievementGroupTable, PAchievementCategoryTable, Items);
+
         Unlocks = new UnlockAssets(PUnlockConditionTable, PUnlockFeatureTable, CSystemIDTable,
             PGlobalEventFinishUnlock.Values.Cast<GlobalEventFinishRow>()
                 .Concat(PGlobalEventFinishNewbie.Values).Concat(PGlobalEventFinishDailyMisson.Values)
@@ -573,8 +586,11 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PRegionSequenceTableMorgue, PRegionSequenceTableFour, PRegionSequenceTableDayfair,
             PCollectionSubRegionMapping, Items, PRegionalSecurityLevel.Values);
         SilverCreatures = new SilverCreatureAssets(this, columns);
+
         if (SilverCreatures.MissingGrowthItems.Count > 0)
-            logger?.LogWarning("Silver creature items reference missing growth rows: {ItemIds}", string.Join(", ", SilverCreatures.MissingGrowthItems));
+            logger?.LogWarning("Silver creature items reference missing growth rows: {ItemIds}",
+                string.Join(", ", SilverCreatures.MissingGrowthItems));
+
         TmpTeams = new TmpTeamAssets(PTmpTeamTable, PTmpCharacterTable, PTmpTrainingGroupTable,
             PMapTeamTable, Maps, PCharacterConstConfig);
         Constellations = new ConstellationAssets(PConstellationTable, PCharacterTable, Inside);
@@ -582,6 +598,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         TrialLoadouts = new TrialLoadoutAssets(this);
         Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices);
         DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
+
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,
             CRepeatableDungeonsBattleTable, PRepeatableDungeonsGroupTable, DungeonRewards);
         HorseRacing = new HorseRaceAssets(this);
@@ -594,6 +611,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PWPAdventureTable, PWPAdvContentTable, PWPAdvDialogTable, PWPAdvOptionTable,
             PWantedPosterConfig, PWantedPosterEffect, SWantedPosterAwardTable, PDropTableSystem, Items);
         WantedShops = new WantedShopAssets(PWPShop.Values, Wanted, WantedGems);
+
         WantedProgress = new WantedProgressAssets(PWPTalentTable.Values, PWPTalentNodeTable.Values,
             PWPCreditTable.Values, PWPCreditAwardTable.Values, Items);
         WantedModifiers = new WantedModifierAssets(POutsideBuffTable.Values, columns);
@@ -606,15 +624,20 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal IReadOnlyList<ItemGrant> FixedSystemRewards(uint id)
     {
         var row = PDropTableSystem.Values.SingleOrDefault(row => row.Id == id);
+
         if (row is null || row.SubDrops.Count != 0 || row.DropGroupId.Count != 0)
             throw new ResourceException("P_DropTable_System.json", $"Drop {id} is missing or requires unresolved random groups");
-        var rewards = RewardStrings.Parse(id, row.FixedDrop).Select(item => Items.Exists(item.ItemId) ? item
-            : item with {
+
+        var rewards = RewardStrings.Parse(id, row.FixedDrop).Select(item => Items.Exists(item.ItemId) ?
+            item :
+            item with {
                 ItemId = Items.CurrencyItemFor(checked((int)item.ItemId))
-                ?? throw new ResourceException("P_DropTable_System.json", $"Unknown item or currency alias {item.ItemId}")
+                         ?? throw new ResourceException("P_DropTable_System.json", $"Unknown item or currency alias {item.ItemId}")
             }).ToArray();
+
         if (rewards.Length == 0)
             throw new ResourceException("P_DropTable_System.json", $"Drop {id} has no usable fixed rewards");
+
         return rewards;
     }
 

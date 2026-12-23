@@ -10,16 +10,21 @@ public sealed partial class Player
     private void RetryStoredMotives(DateTimeOffset now)
     {
         if (Motives.Count >= Motives.Capacity) return;
-        var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is { AutoUse: true, UseType: (int)ItemUseType.AddMotive, Param.Count: > 0 })
+
+        var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is
+                { AutoUse: true, UseType: (int)ItemUseType.AddMotive, Param.Count: > 0 })
             .Select(stack => new ItemGrant(stack.ItemId, stack.Count)).ToArray();
         var changed = false;
+
         foreach (var grant in stored)
         {
             uint added = 0;
             var motiveId = assets.Items.Get(grant.ItemId)!.Param[0];
+
             while (added < grant.Count && Motives.Add(Guid, motiveId, checked((ulong)now.ToUnixTimeMilliseconds())).Ok)
                 added++;
             if (added == 0) continue;
+
             Bag.Remove(grant.ItemId, added);
             changed = true;
             // The item was counted when stored. Count equipment acquisition now.
@@ -31,6 +36,7 @@ public sealed partial class Player
     public int EquipMotive(ulong motiveUniq, ulong charInstId)
     {
         using var operationTime = BeginOperation();
+
         if (Motives.Get(motiveUniq) is null)
             return (int)EnmTextCode.EnmTextMotiveUidInvalid;
 
@@ -82,6 +88,7 @@ public sealed partial class Player
     public int UnequipMotive(ulong motiveUniq, ulong charInstId)
     {
         using var operationTime = BeginOperation();
+
         if (Motives.Get(motiveUniq) is null)
             return (int)EnmTextCode.EnmTextMotiveUidInvalid;
 
@@ -126,6 +133,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var code = Motives.ChangeSkin(id, skin);
+
         if (code == 0)
             Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeNormal));
         return new SCMotiveChangeSkinRsp { Result = code, MotiveUniqId = id, SkinId = Motives.SkinOf(id) };
@@ -138,7 +146,8 @@ public sealed partial class Player
     )
     {
         using var operationTime = BeginOperation();
-        if (Motives.Get(motiveUniq) is not { } target)
+
+        if (Motives.Get(motiveUniq) is not {} target)
             return MotiveLevelOutcome.Rejected((int)EnmTextCode.EnmTextMotiveUidInvalid);
 
         MotiveLevelOutcome Reject(int code) => new(code, target.Level, target.Level, []) { Exp = target.Exp };
@@ -153,20 +162,26 @@ public sealed partial class Player
         }
 
         var input = MotiveLevelInput(target, items, feedUniqs);
+
         if (input.Result != 0)
             return Reject(input.Result);
+
         var total = input.Exp;
 
         var oldLevel = target.Level;
         var money = assets.Motives.LevelUpMoney(target.MotiveId, target.Level, target.Exp, (uint)total, cap);
         var granted = MotiveExpResult.Rejected((int)EnmTextCode.EnmTextWrongParam);
+
         var paid = Purchase(items, [(assets.Motives.LevelCurrency, money)], () => {
             var consumed = Motives.ConsumeFeedsForLevel(motiveUniq, feedUniqs, out _);
+
             if (consumed != 0)
                 return consumed;
+
             granted = Motives.GrantExp(motiveUniq, (uint)total);
             return granted.Code;
         }, EnmItemReason.EnmItemChangeMotiveLevelUp);
+
         if (paid != 0)
             return Reject(paid);
 
@@ -175,6 +190,7 @@ public sealed partial class Player
         Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeMotiveLevelUp));
         RefreshMotiveHolder(motiveUniq);
         RefreshGlobalUnlocks();
+
         return new MotiveLevelOutcome(Code: 0, oldLevel, granted.NewLevel, recycle) {
             Exp = Motives.Get(motiveUniq)!.Exp,
             Delivery = recycle.Count > 0 ? GrantRewards(recycle, EnmItemReason.EnmItemChangeMotiveLevelUpRecycle) : RewardDelivery.Empty
@@ -184,21 +200,27 @@ public sealed partial class Player
     private (int Result, uint Exp) MotiveLevelInput(MotiveState target, IReadOnlyList<ItemGrant> items, IReadOnlyList<ulong> feeds)
     {
         var count = items.Sum(item => (long)item.Count) + feeds.Count;
+
         if (count == 0 || count > assets.Motives.MaxCostCount || assets.Motives.IsSouvenir(target.MotiveId))
             return ((int)EnmTextCode.EnmTextMotiveLevelupItemInvalid, 0);
+
         var (code, states) = Motives.CheckFeedsForLevel(target.UniqId, feeds);
+
         if (code != 0)
             return (code, 0);
+
         ulong exp = (ulong)states.Sum(state => (long)Motives.FedValue(state));
+
         foreach (var item in items)
         {
             var value = Motives.ItemExpValue(item.ItemId);
+
             if (item.Count == 0 || value == 0)
                 return ((int)EnmTextCode.EnmTextMotiveLevelupItemInvalid, 0);
+
             exp += (ulong)item.Count * value;
         }
-        return exp == 0 || exp > uint.MaxValue - target.Exp
-            ? ((int)EnmTextCode.EnmTextMotiveLevelupItemInvalid, 0) : (0, (uint)exp);
+        return exp == 0 || exp > uint.MaxValue - target.Exp ? ((int)EnmTextCode.EnmTextMotiveLevelupItemInvalid, 0) : (0, (uint)exp);
     }
 
     public MotiveBreakOutcome BreakMotive(ulong motiveUniq)
@@ -214,6 +236,7 @@ public sealed partial class Player
 
         var step = Motives.NextBreak(motiveUniq)!;
         var oldBreak = Motives.Get(motiveUniq)!.BreakLevel;
+
         var purchase = Purchase(step.CostItems, [(assets.Motives.BreakCurrency, (long)step.CostCurrency)],
             () => Motives.ApplyBreak(motiveUniq, Progress.WorldLevel),
             EnmItemReason.EnmItemChangeMotiveBreak);
@@ -250,6 +273,7 @@ public sealed partial class Player
             .Select(group => new ItemGrant(group.Key, checked((uint)group.Sum(grant => (long)grant.Count)))).ToArray();
         RetryStoredMotives(UtcNow);
         if (recycle.Count == 0) Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeDecomposeMotives));
+
         return new MotiveDecomposeOutcome(Code: 0, recycle) {
             Delivery = recycle.Count > 0 ? GrantRewards(recycle, EnmItemReason.EnmItemChangeDecomposeMotives) : RewardDelivery.Empty
         };

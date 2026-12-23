@@ -11,6 +11,7 @@ public sealed class HandleEnterBattle
     {
         var code = ctx.Player.EnterBattle(req);
         var blackboard = code == 0 && req.BlackboardGroup != 0 ? ctx.Player.QueryBlackboards(req.BlackboardGroup) : null;
+
         return Task.FromResult(new SCEnterBattle {
             Ret = code,
             BattleUid = code == 0 ? ctx.Player.CurrentBattle!.Uid : 0,

@@ -1,6 +1,5 @@
 namespace Lunaria.GameServer.Net;
 
-
 public abstract record PlayerNotification
 {
     public static PlayerNotification TakeOver { get; } = new TakeOverRequest();

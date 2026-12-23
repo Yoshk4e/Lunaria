@@ -5,11 +5,25 @@ namespace Lunaria.Game.Resources.Tables;
 [JsonConverter(typeof(JsonStringEnumConverter<FriendConstant>))]
 public enum FriendConstant
 {
-    MaxFriendCount, MaxFriendApplyCount, FriendApplyExpireDuration, MaxBlacklistCount, RecommendFriendCount,
-    RecommendRefreshCD, RecommendRepeatCD, RemarkNameLength, FilterFriendKeywordLength, SearchFriendKeywordLength,
-    PSMaxFriendCount, PSMaxBlacklistCount, PSFriendRequestPageSize, PSFriendDisplayPageSize,
-    PSBlacklistRequestPageSize, PSBlacklistDisplayPageSize, PSListSyncOnBlacklistChanged
+    MaxFriendCount,
+    MaxFriendApplyCount,
+    FriendApplyExpireDuration,
+    MaxBlacklistCount,
+    RecommendFriendCount,
+    RecommendRefreshCD,
+    RecommendRepeatCD,
+    RemarkNameLength,
+    FilterFriendKeywordLength,
+    SearchFriendKeywordLength,
+    PSMaxFriendCount,
+    PSMaxBlacklistCount,
+    PSFriendRequestPageSize,
+    PSFriendDisplayPageSize,
+    PSBlacklistRequestPageSize,
+    PSBlacklistDisplayPageSize,
+    PSListSyncOnBlacklistChanged
 }
+
 [GameTable("P_FriendConstConfig.json", Root = "P_FriendConstConfig")]
 public sealed record PFriendConstConfig : TableRow
 {

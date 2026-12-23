@@ -14,7 +14,9 @@ public sealed class HandleDungeonsEnter
         if (outcome.Code != 0)
             return Task.FromResult(new SCDungeonsEnter { Result = outcome.Code, DungeonsId = req.DungeonsId });
 
-        return Task.FromResult(new SCDungeonsEnter { Result = 0, DungeonsId = req.DungeonsId,
-            ContinuousTimes = ctx.Player.Dungeons.Current!.ContinuousTimes });
+        return Task.FromResult(new SCDungeonsEnter {
+            Result = 0, DungeonsId = req.DungeonsId,
+            ContinuousTimes = ctx.Player.Dungeons.Current!.ContinuousTimes
+        });
     }
 }

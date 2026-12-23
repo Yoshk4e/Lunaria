@@ -7,12 +7,15 @@ namespace Lunaria.Game.Player;
 public sealed partial class Player
 {
     public (SCAchievementClaimReward Response, RewardDelivery Delivery) ClaimAchievementRewards(
-        IReadOnlyList<uint> ids, IReadOnlyList<uint> groups)
+        IReadOnlyList<uint> ids,
+        IReadOnlyList<uint> groups
+    )
     {
         using var operationTime = BeginOperation();
         RefreshAchievements();
         var claim = Achievements.PrepareClaim(ids, groups);
         if (claim.Response.Result != 0) return (claim.Response, RewardDelivery.Empty);
+
         Achievements.MarkClaimed(claim.Response);
         return (claim.Response, GrantRewards(claim.Rewards, EnmItemReason.EnmItemChangeAchievement));
     }
@@ -22,7 +25,9 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         var code = BattlePasses.CheckOpen(passId);
         if (code != 0) return (code, 0, [], RewardDelivery.Empty);
+
         var levels = BattlePasses.ClaimableLevels(passId);
+
         if (levels.Count == 0)
             return ((int)EnmTextCode.EnmTextBattlePassLevelAward, 0, [], RewardDelivery.Empty);
 
@@ -40,6 +45,7 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         ResetDailyMissionsIfDue();
         var deliveries = new List<RewardDelivery>();
+
         foreach (var reward in DailyMissions.ClaimRewards())
         {
             // Keep the team XP from each newly claimed reward.
@@ -53,8 +59,10 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var eligible = RegionProgress.EligibleRewards(subRegionId);
+
         if (eligible.Count == 0)
             return ((int)EnmTextCode.EnmTextSubRegionNoAvailableRewards, [], RewardDelivery.Empty);
+
         var values = eligible.Select(reward => reward.PrograssValue).ToArray();
         var grants = eligible.SelectMany(RegionProgress.RewardOf).ToArray();
         RegionProgress.MarkClaimed(subRegionId, values);
@@ -66,9 +74,13 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         var code = SignInAccessCode(activityId);
         if (code != 0) return (Managers.SignInManager.Response(code, activityId, 0, []).Response, RewardDelivery.Empty);
+
         RefreshSignInAttendance();
         var claim = SignIn.Claim(activityId);
-        var delivery = claim.Response.Result == 0 ? GrantRewards(claim.Items, EnmItemReason.EnmItemChangeSigninActivity) : RewardDelivery.Empty;
+
+        var delivery = claim.Response.Result == 0 ?
+            GrantRewards(claim.Items, EnmItemReason.EnmItemChangeSigninActivity) :
+            RewardDelivery.Empty;
         RefreshActivitySnapshot();
         return (claim.Response, delivery);
     }
@@ -78,6 +90,7 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         var code = Guides.CheckRead(ids, IsGlobalConditionMet);
         if (code != 0) return (code, [], RewardDelivery.Empty);
+
         var changed = Guides.MarkRead(ids);
 
         if (changed.Count == 0)
@@ -91,8 +104,10 @@ public sealed partial class Player
     {
         var dropId = Assets.Guides.BrowseRewardOf(guideId);
         if (dropId == 0) return [];
+
         if (!Assets.DropTable.Exists(dropId))
             throw new ResourceException("S_DropTable.json", $"guide {guideId} references missing reward {dropId}");
+
         return Assets.DropTable.Roll(dropId, RandomSources.Loot);
     }
 }

@@ -152,7 +152,6 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("buffs")]
     public IReadOnlyList<BuffSave> Buffs { get; init; } = [];
 
-
     public IReadOnlyList<TemporaryTeamSelection> TemporarySelections { get; init; } = [];
     public ActiveTemporaryTeam? ActiveTemporaryTeam { get; init; }
     public ActiveTemporaryTeam? SuspendedStoryTeam { get; init; }
@@ -274,7 +273,6 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("members")]
         public IReadOnlyList<TeamMemberSave> Members { get; init; } = [];
-
     }
 
     public sealed record TeamMemberSave
@@ -866,5 +864,4 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("option_result")]
         public int OptionResult { get; init; }
     }
-
 }

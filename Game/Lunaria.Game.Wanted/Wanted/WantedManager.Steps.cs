@@ -41,6 +41,7 @@ public sealed partial class WantedManager
         Log.Event("wanted event {EventId} completed at step {Step} of {MaxStep}", run.Current.EventId, run.Step, run.MaxStep);
         var drop = StepDrop(run).ToList();
         ApplyEventInterest(run);
+
         if (IsBattleType(assets.Wanted.Event(run.Current.EventId)!.WantedEventType))
             TriggerEffects(WantedEffectTrigger.BattleWin, ActiveEffectIds, defeatedEnemies);
         var awards = BuildAwards(run, drop);
@@ -54,15 +55,19 @@ public sealed partial class WantedManager
             Awards = awards
         };
         FlushEffectAwards(notify: false);
+
         if (run.Step < run.MaxStep)
         {
             var process = assets.Wanted.StepsOf(run.RouteId, run.Step + 1).Single();
+
             foreach (var poolId in process.Pool)
             {
                 var doors = run.NextEvents.Select(id => assets.Wanted.Event(id)!.DoorNpcId).ToHashSet();
+
                 var excluded = assets.WantedEventPools.Entries(poolId)
                     .Where(candidate => doors.Contains(assets.Wanted.Event(candidate.EventId)!.DoorNpcId))
                     .Select(candidate => candidate.EventId).ToArray();
+
                 if (excluded.Length == assets.WantedEventPools.Entries(poolId).Count)
                 {
                     Log.Stage("wanted pool {PoolId} shares doors already offered at step {Step}", poolId, run.Step + 1);
@@ -143,8 +148,7 @@ public sealed partial class WantedManager
         if (assets.Wanted.Npc(run.Current.EventId) is { NpcType: (uint)WantedNpcType.Adventure } npc)
             run.Adventures.RemoveAll(a => a.AdventureId == npc.Params);
         run.Step = next;
-        return assets.Wanted.Event(eventId)!.WantedEventType == (uint)WantedEventType.Shop
-            ? CompleteEvent(run).Item3 : [];
+        return assets.Wanted.Event(eventId)!.WantedEventType == (uint)WantedEventType.Shop ? CompleteEvent(run).Item3 : [];
     }
 
     private PWantedPosterEntryTable? PreviousDifficultyEntry(PWantedPosterEntryTable entry) =>
@@ -157,5 +161,4 @@ public sealed partial class WantedManager
             or (uint)WantedEventType.Boss
             or (uint)WantedEventType.Battle2
             or (uint)WantedEventType.EndlessBattle;
-
 }

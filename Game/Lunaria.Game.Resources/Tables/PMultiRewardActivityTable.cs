@@ -1,7 +1,17 @@
 namespace Lunaria.Game.Resources.Tables;
 
-public enum MultiRewardGameplay { Dungeon = 1, Wanted = 2 }
-public enum MultiRewardReset { Daily = 1, Weekly = 2, Activity = 3 }
+public enum MultiRewardGameplay
+{
+    Dungeon = 1,
+    Wanted = 2
+}
+
+public enum MultiRewardReset
+{
+    Daily = 1,
+    Weekly = 2,
+    Activity = 3
+}
 
 [GameTable("P_MultiRewardActivityTable.json", Root = "P_MultiRewardActivityTable")]
 public sealed record PMultiRewardActivityTable : TableRow

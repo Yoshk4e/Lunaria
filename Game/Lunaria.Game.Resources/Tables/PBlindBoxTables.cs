@@ -23,7 +23,10 @@ public sealed record PBlindBoxDropTable : TableRow
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<BlindBoxConstant>))]
-public enum BlindBoxConstant { BlindBoxMoneyId }
+public enum BlindBoxConstant
+{
+    BlindBoxMoneyId
+}
 
 [GameTable("P_BlindBoxConstTable.json", Root = "P_BlindBoxConstTable")]
 public sealed record PBlindBoxConstTable : TableRow

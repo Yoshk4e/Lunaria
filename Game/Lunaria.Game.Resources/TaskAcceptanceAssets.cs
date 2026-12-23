@@ -16,13 +16,18 @@ public sealed class TaskAcceptanceAssets
         _conditions = data.PTaskAcceptCond.Values.ToDictionary(row => row.Id);
         _types = data.PTaskAcceptCondType.Values.ToDictionary(row => row.ConditionType);
         if (_tasks.Count == 0 || _types.Count == 0) throw new ResourceException("P_TaskAcceptTable.json", "empty acceptance catalog");
+
         foreach (var row in _conditions.Values) ValidateCondition(row, data);
+
         foreach (var row in _tasks.Values)
         {
             if (!data.Tasks.TaskExists(row.TaskType, row.TaskId) || data.Tasks.FirstStep(row.TaskType, row.TaskId) == 0
-                || row.UnlockConditionId != 0 && (!_conditions.ContainsKey(row.UnlockConditionId) || ClientReport(row.UnlockConditionId))
-                || row.AcceptConditionIdList.Distinct().Count() != row.AcceptConditionIdList.Count
-                || row.AcceptConditionIdList.Any(id => !_conditions.ContainsKey(id)))
+                                                                 || row.UnlockConditionId != 0 &&
+                                                                 (!_conditions.ContainsKey(row.UnlockConditionId) ||
+                                                                  ClientReport(row.UnlockConditionId))
+                                                                 || row.AcceptConditionIdList.Distinct().Count() !=
+                                                                 row.AcceptConditionIdList.Count
+                                                                 || row.AcceptConditionIdList.Any(id => !_conditions.ContainsKey(id)))
                 throw new ResourceException("P_TaskAcceptTable.json", $"invalid acceptance rule {row.Id}");
         }
     }
@@ -38,14 +43,18 @@ public sealed class TaskAcceptanceAssets
     {
         var args = row.ConditionParams;
         var valid = Enum.IsDefined(row.ConditionType) && _types.ContainsKey(row.ConditionType);
+
         valid &= row.ConditionType switch {
             TaskAcceptConditionType.PlayerArrivePosition => args.Count == 4 && args.All(Numeric),
             TaskAcceptConditionType.NpcState => args.Count > 0,
             TaskAcceptConditionType.PlayScenario or TaskAcceptConditionType.PlayerTeamLevel => args.Count == 1 && Unsigned(args[0]),
             TaskAcceptConditionType.PlayerTaskFinish => args.Count == 2 && args.All(Unsigned)
-                && data.Tasks.TaskExists(uint.Parse(args[0], CultureInfo.InvariantCulture), uint.Parse(args[1], CultureInfo.InvariantCulture)),
+                                                                        && data.Tasks.TaskExists(
+                                                                            uint.Parse(args[0], CultureInfo.InvariantCulture),
+                                                                            uint.Parse(args[1], CultureInfo.InvariantCulture)),
             TaskAcceptConditionType.UnlockCondition => args.Count == 1 && Unsigned(args[0])
-                && data.Unlocks.HasCondition(uint.Parse(args[0], CultureInfo.InvariantCulture)),
+                                                                       && data.Unlocks.HasCondition(uint.Parse(args[0],
+                                                                           CultureInfo.InvariantCulture)),
             TaskAcceptConditionType.ServerTime => ReadTime(row),
             _ => false
         };
@@ -56,15 +65,21 @@ public sealed class TaskAcceptanceAssets
     {
         if (row.ConditionParams.Count != 1 || !double.TryParse(row.ConditionParams[0], NumberStyles.Float,
                 CultureInfo.InvariantCulture, out var serial) || !double.IsFinite(serial)) return false;
+
         try
         {
             // Native numeric dates are Excel serials; evaluate the wall-clock date in the advertised server zone.
             _times[row.Id] = new DateTimeOffset(DateTime.FromOADate(serial), TimeSpan.FromSeconds(GameDay.TimeZoneOffsetSeconds));
             return true;
         }
-        catch (ArgumentException) { return false; }
+        catch (ArgumentException)
+        {
+            return false;
+        }
     }
 
-    private static bool Numeric(string value) => double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number);
+    private static bool Numeric(string value) => double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) &&
+                                                 double.IsFinite(number);
+
     private static bool Unsigned(string value) => uint.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out _);
 }

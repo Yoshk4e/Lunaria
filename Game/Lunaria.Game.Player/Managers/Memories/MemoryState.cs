@@ -6,8 +6,10 @@ public sealed record DistrictMemory(uint Id, uint Level = 0, uint Experience = 0
 {
     public IReadOnlyList<uint> ClaimedLevels { get; init; } = [];
 }
+
 public sealed record ObservationMemory(uint Id, EnmObserveCollectibleState State);
 public sealed record NpcInteractionMemory(ulong Id, EnmNpcInteractRecordState State);
+
 public sealed record MemorySave
 {
     public IReadOnlyList<DistrictMemory> Districts { get; init; } = [];

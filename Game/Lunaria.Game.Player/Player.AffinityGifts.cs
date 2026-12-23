@@ -15,7 +15,9 @@ public sealed partial class Player
         var code = CheckAffinityCharacter(uid);
         var reply = new SCResAffinityGift { Result = code, TotalRemainingDayGiftCnt = Affinities.RemainingGifts };
         if (code != 0) return reply;
-        if (items.Count == 0 || items.Count > assets.Affinity.GiftTypeCount || items.Select(item => item.ItemId).Distinct().Count() != items.Count)
+
+        if (items.Count == 0 || items.Count > assets.Affinity.GiftTypeCount ||
+            items.Select(item => item.ItemId).Distinct().Count() != items.Count)
         {
             reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
             return reply;
@@ -25,24 +27,29 @@ public sealed partial class Player
         var plan = Affinities.PlanGift(new(uid, character.CharacterId, items, isInvite), AffinityTaskFinished);
         reply.Result = plan.Result;
         if (plan.Result != 0) return reply;
+
         reply.Result = Purchase(items, [], () => {
             Affinities.Apply(plan);
             return 0;
         }, EnmItemReason.EnmItemChangeAffinityGift);
         if (reply.Result != 0) return reply;
+
         var gifts = new List<ItemGrant>();
         RecordAffinityStages(uid, before);
         if (plan.ReturnRolls > 0) RecordAffinityMemory(uid, AffinityEventType.FirstReturnGift);
+
         for (ulong roll = 0; roll < plan.ReturnRolls; roll++)
             gifts.AddRange(assets.DropTable.Roll(assets.Affinity.Setting(AffinityConstant.ReturnGiftDropId), RandomSources.Loot));
         var delivery = GrantRewards(gifts, EnmItemReason.EnmItemChangeAffinityGift);
         foreach (var notification in delivery.Presentation) _changes.Add(notification);
         var count = items.Aggregate(0UL, (sum, item) => checked(sum + item.Count));
         RecordTaskEvent(ServerTarget.AffinityGift, character.CharacterId, checked((uint)count));
+
         RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.AffinityGiftCount)
             .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.AffinityGiftCountToChar, character.CharacterId))
             .Concat(assets.Unlocks.CountEvents(GlobalEventSub.AffinityGiftDailyCount))
             .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.AffinityGiftDailyCount, character.CharacterId)), count);
+
         if (Affinities.Level(uid) > before)
             RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.AffinityLevelUp), Affinities.Level(uid) - before);
         reply.AffinityInfo = ToAffinityInfo(uid);
@@ -59,7 +66,9 @@ public sealed partial class Player
         using var operation = BeginOperation();
         var reply = new SCResAffinityReward { Result = CheckAffinityCharacter(uid) };
         if (reply.Result != 0) return reply;
+
         var state = Affinities.Get(uid);
+
         if (state.ClaimedLevel >= state.Level)
         {
             reply.Result = (int)EnmTextCode.EnmTextAffinityAlreadyClaimed;

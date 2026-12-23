@@ -23,8 +23,10 @@ public sealed class HandleInitRoleGenderAndName(
     {
         var roles = ctx.Player.Roles;
         var target = roles.NamingTarget();
+
         if (target is null)
             return Reply(req, NamingOutcome.Rejected((int)EnmTextCode.EnmTextNotAccLogin), null);
+
         if (!Enum.IsDefined((RoleLanguage)req.LanguageId))
             return Reply(req, NamingOutcome.Rejected((int)EnmTextCode.EnmTextInitNameLanguageInvalid), target);
 
@@ -57,6 +59,7 @@ public sealed class HandleInitRoleGenderAndName(
     private static SCInitRoleGenderAndName Reply(CSInitRoleGenderAndName req, NamingOutcome outcome, RoleState? role)
     {
         var initialized = role is { Initialized: true };
+
         return new SCInitRoleGenderAndName {
             Gender = initialized ? (EnmGender)role!.Gender : req.Gender,
             GenderResult = outcome.GenderResult,

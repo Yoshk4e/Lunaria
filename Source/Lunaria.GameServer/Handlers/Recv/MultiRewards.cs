@@ -7,5 +7,6 @@ public sealed class HandleMultiRewards
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsMultiRewardActivityDataReq)]
-    public Task<SCMultiRewardActivityDataRsp> Query(NetContext ctx, CSMultiRewardActivityDataReq req) => Task.FromResult(ctx.Player.MultiRewardData(req.ActivityId));
+    public Task<SCMultiRewardActivityDataRsp> Query(NetContext ctx, CSMultiRewardActivityDataReq req) =>
+        Task.FromResult(ctx.Player.MultiRewardData(req.ActivityId));
 }

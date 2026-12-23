@@ -11,18 +11,22 @@ internal static class LoginRejection
     public static Func<NetContext, object, ValueTask> Compile(Type? replyType)
     {
         if (replyType is null) return (_, _) => ValueTask.CompletedTask;
+
         if (!typeof(IMessage).IsAssignableFrom(replyType) || replyType.GetConstructor(Type.EmptyTypes) is null)
             throw new InvalidOperationException($"Login rejection type {replyType.Name} must be a protobuf message");
 
         var descriptor = ((IMessage)Activator.CreateInstance(replyType)!).Descriptor;
         var result = descriptor.FindFieldByName("result") ?? descriptor.FindFieldByName("ret");
+
         if (result is not null && (result.IsRepeated || result.FieldType is not (FieldType.Int32 or FieldType.UInt32)))
             throw new InvalidOperationException($"Login rejection status on {replyType.Name} must be int32 or uint32");
 
         return (ctx, request) => {
             var reply = Payload(ctx, (IMessage)request) ?? descriptor.Parser.ParseFrom(ByteString.Empty);
+
             if (reply.Descriptor != descriptor)
                 throw new InvalidOperationException($"Login rejection for {request.GetType().Name} has the wrong response type");
+
             if (result is not null)
                 result.Accessor.SetValue(reply, result.FieldType == FieldType.UInt32 ? (object)(uint)Code : Code);
             return ctx.SendRejectionAsync(reply);
@@ -52,10 +56,10 @@ internal static class LoginRejection
         CSCaseMarkVideoPlayedReq req => new SCCaseMarkVideoPlayedRsp { CaseId = req.CaseId, VideoPlayid = req.VideoPlayid },
         CSCaseClaimRewardReq req => new SCCaseClaimRewardRsp { CaseId = req.CaseId },
         CSCharacterLevelBreak req => new SCCharacterLevelBreak {
-            CurrentData = ctx.Player.Characters.Get(req.InstId) is { } before ? ctx.Player.Characters.ToCharacterData(before) : null
+            CurrentData = ctx.Player.Characters.Get(req.InstId) is {} before ? ctx.Player.Characters.ToCharacterData(before) : null
         },
         CSCharacterLevelUp req => new SCCharacterLevelUp {
-            CurrentData = ctx.Player.Characters.Get(req.InstId) is { } before ? ctx.Player.Characters.ToCharacterData(before) : null
+            CurrentData = ctx.Player.Characters.Get(req.InstId) is {} before ? ctx.Player.Characters.ToCharacterData(before) : null
         },
         CSCharacterTmpTeamQuery req => new SCCharacterTmpTeamQuery { TeamType = req.TeamType },
         CSCharacterUpdateTmpTeam req => new SCCharacterUpdateTmpTeam { TeamType = req.TeamType },
@@ -97,7 +101,8 @@ internal static class LoginRejection
         CSEnterBattle req => new SCEnterBattle { BattleType = req.BattleType, BattleFieldId = req.BattleFieldId },
         CSStartBattle req => new SCStartBattle { BattleType = req.BattleType, BattleFieldId = req.BattleFieldId },
         CSPauseBattle req => new SCPauseBattle { BattleType = req.BattleType, BattleFieldId = req.BattleFieldId, Pause = req.Pause },
-        CSLeaveBattle req => new SCLeaveBattle { BattleType = req.BattleType, BattleFieldId = req.BattleFieldId, BattleResult = req.BattleResult },
+        CSLeaveBattle req => new SCLeaveBattle
+            { BattleType = req.BattleType, BattleFieldId = req.BattleFieldId, BattleResult = req.BattleResult },
         CSFinEnterMap req => new SCFinEnterMap { RoleId = req.RoleId },
         CSInitRoleGenderAndName req => new SCInitRoleGenderAndName {
             Gender = req.Gender, GenderResult = Code,

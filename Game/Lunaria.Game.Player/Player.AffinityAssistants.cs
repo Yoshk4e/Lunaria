@@ -11,12 +11,14 @@ public sealed partial class Player
         RefreshAffinityDay();
         var reply = new SCResAffinityAssistant { Result = CheckAffinityCharacter(uid) };
         if (reply.Result != 0) return reply;
+
         if (position != 0 && !assets.Affinity.IsAssistantPosition(position))
         {
             reply.Result = (int)EnmTextCode.EnmTextAffinityInvalidAssistantPos;
             return reply;
         }
         var changed = Affinities.AssignAssistant(uid, position);
+
         if (position != 0)
         {
             Affinities.RecordOfficeInvite(position, UtcNow);

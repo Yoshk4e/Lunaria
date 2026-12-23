@@ -14,7 +14,11 @@ public sealed record PNewbieStageTable : TableRow
     public List<string> Reward { get; init; } = [];
 }
 
-public enum ActivityTaskRewardMode { Grant, DisplayOnly }
+public enum ActivityTaskRewardMode
+{
+    Grant,
+    DisplayOnly
+}
 
 [GameTable("P_ActivityTaskTable.json", Root = "P_ActivityTaskTable")]
 public sealed record PActivityTaskTable : GlobalEventFinishRow

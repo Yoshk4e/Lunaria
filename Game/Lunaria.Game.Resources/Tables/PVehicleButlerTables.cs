@@ -18,8 +18,16 @@ public sealed record PVehicleSkinTable : TableRow
 
 public enum ButlerSkillEffect
 {
-    GainItem = 1, WeeklyDungeon, TeleportToHouse, DungeonSweep, AddAttribute,
-    IntelStaminaLimit, HorseRidingCostReduce, OverflowStaminaSave, ButlerAffinity, ButlerExp
+    GainItem = 1,
+    WeeklyDungeon,
+    TeleportToHouse,
+    DungeonSweep,
+    AddAttribute,
+    IntelStaminaLimit,
+    HorseRidingCostReduce,
+    OverflowStaminaSave,
+    ButlerAffinity,
+    ButlerExp
 }
 
 [GameTable("P_HouseInteriorButlerTable.json", Root = "P_HouseInteriorButlerTable")]
@@ -47,7 +55,12 @@ public sealed record PHouseInteriorButlerSkillTable : TableRow
     public List<string> SkillEffectParam { get; init; } = [];
 }
 
-public enum HouseInteriorSizeType { Small = 1, Medium, Large }
+public enum HouseInteriorSizeType
+{
+    Small = 1,
+    Medium,
+    Large
+}
 
 [GameTable("P_HouseInteriorTable.json", Root = "P_HouseInteriorTable")]
 public sealed record PHouseInteriorTable : TableRow

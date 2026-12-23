@@ -2,8 +2,13 @@ using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
-public sealed record ChargeGood(PChargeTable Row, string Currency, uint Price,
-    IReadOnlyList<ItemGrant> Delivery, MonthCardDelivery? MonthCard);
+public sealed record ChargeGood(
+    PChargeTable Row,
+    string Currency,
+    uint Price,
+    IReadOnlyList<ItemGrant> Delivery,
+    MonthCardDelivery? MonthCard
+);
 
 public sealed record MonthCardDelivery(PMonthCardTable Card, IReadOnlyList<ItemGrant> Immediate, IReadOnlyList<ItemGrant> Daily);
 
@@ -17,21 +22,30 @@ public sealed class ChargeAssets
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _daily;
     private readonly IReadOnlyDictionary<uint, uint> _bigMonthPrices;
 
-    public ChargeAssets(IReadOnlyDictionary<string, PChargeTable> goods,
+    public ChargeAssets(
+        IReadOnlyDictionary<string, PChargeTable> goods,
         IReadOnlyDictionary<string, PNewChargeMoneyTable> moneyPacks,
-        IReadOnlyDictionary<string, PMonthCardTable> cards, ItemAssets items, IReadOnlyDictionary<uint, uint> bigMonthPrices)
+        IReadOnlyDictionary<string, PMonthCardTable> cards,
+        ItemAssets items,
+        IReadOnlyDictionary<uint, uint> bigMonthPrices
+    )
     {
         _cards = cards.Values.ToDictionary(row => row.Id);
         _goods = goods.Values.ToDictionary(row => row.Id);
         _moneyPacks = moneyPacks.Values.ToDictionary(row => row.Id);
         _bigMonthPrices = bigMonthPrices;
-        if (_bigMonthPrices.Any(pair => pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good) || good.ChargeType != ChargeType.BigMonthCard))
+
+        if (_bigMonthPrices.Any(pair =>
+                pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good) || good.ChargeType != ChargeType.BigMonthCard))
             throw new ResourceException("Gameplay policy", "Invalid prepaid battle-pass offer");
+
         _immediate = _cards.Values.ToDictionary(row => row.Id, row => RewardStrings.Parse(row.Id, row.OnceRewards));
         _daily = _cards.Values.ToDictionary(row => row.Id, row => RewardStrings.Parse(row.Id, row.DailyRewards));
+
         foreach (var grant in _immediate.Values.Concat(_daily.Values).SelectMany(grants => grants))
             if (!items.Exists(grant.ItemId))
                 throw new ResourceException("P_MonthCardTable.json", $"unknown reward item {grant.ItemId}");
+
         foreach (var pack in _moneyPacks.Values)
             if (!items.Exists(pack.ItemId) || pack.BaseNum == 0)
                 throw new ResourceException("P_NewChargeMoneyTable.json", $"invalid money pack {pack.Id}");
@@ -43,16 +57,21 @@ public sealed class ChargeAssets
     {
         if (!_goods.TryGetValue(goodsId, out var row) || !Fulfillable(row))
             return null;
+
         if (row.ChargeType == ChargeType.ChargeMoney)
         {
             var pack = _moneyPacks[row.SubId];
             var bonus = firstPurchase ? pack.DoubleBonusNum : pack.BonusNum;
+
             return new ChargeGood(row, "GEM", pack.BaseNum,
                 [new ItemGrant(pack.ItemId, checked(pack.BaseNum + bonus))], null);
         }
+
         if (row.ChargeType == ChargeType.BigMonthCard)
             return new ChargeGood(row, "GEM", _bigMonthPrices[row.Id], [], null);
+
         var card = _cards[row.SubId];
+
         return new ChargeGood(row, "GEM", monthCardPrice, ImmediateRewards(card.Id),
             new MonthCardDelivery(card, ImmediateRewards(card.Id), DailyRewards(card.Id)));
     }

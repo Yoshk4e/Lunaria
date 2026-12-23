@@ -11,14 +11,19 @@ public sealed class BattleLogRepository(IDbContextFactory<GameDbContext> factory
     {
         await using var db = await factory.CreateDbContextAsync();
         await using var transaction = await db.Database.BeginTransactionAsync();
+
         var previous = await db.BattleLogSegments.Where(row => row.RoleId == role && row.BattleUid == report.BattleUid)
             .OrderByDescending(row => row.SegmentId).FirstOrDefaultAsync();
+
         if (previous is not null && report.SegmentId <= previous.SegmentId)
             return (int)EnmTextCode.EnmTextBattleVerifySegmentDuplicate;
+
         if (report.SegmentId != (previous?.SegmentId ?? 0) + 1 || previous?.Final == true)
             return (int)EnmTextCode.EnmTextBattleVerifySegmentOutOfOrder;
+
         if (previous is not null && report.StartFrame < previous.EndFrame)
             return (int)EnmTextCode.EnmTextBattleVerifyFrameRangeInvalid;
+
         db.BattleLogSegments.Add(new BattleLogSegment {
             RoleId = role, BattleUid = report.BattleUid, SegmentId = report.SegmentId,
             EndFrame = report.EndFrame, Final = report.Events.Any(value => value.BattleEnd is not null),

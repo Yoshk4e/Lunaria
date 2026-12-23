@@ -11,10 +11,12 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
     {
         if (!ctx.Player.IsLoggedIn) return new SCCharacterListRsp { Result = (int)EnmTextCode.EnmTextNotAccLogin };
         if (ctx.Player.HasActiveRole) return new SCCharacterListRsp { Result = 0, List = { ctx.Player.Characters.ListData() } };
-        if (ctx.Player.Roles.Newest() is not { } newest) return new SCCharacterListRsp { Result = 0 };
+        if (ctx.Player.Roles.Newest() is not {} newest) return new SCCharacterListRsp { Result = 0 };
+
         try
         {
-            return new SCCharacterListRsp { Result = 0, List = { await store.PreviewCharactersAsync(ctx.Player, newest.Id).ConfigureAwait(false) } };
+            return new SCCharacterListRsp
+                { Result = 0, List = { await store.PreviewCharactersAsync(ctx.Player, newest.Id).ConfigureAwait(false) } };
         }
         catch (Exception ex)
         {
@@ -26,8 +28,10 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
     public async Task<int> ActivateAsync(NetContext ctx, ulong requestedRole)
     {
         if (!ctx.Player.IsLoggedIn) return (int)EnmTextCode.EnmTextNotAccLogin;
+
         if (requestedRole > long.MaxValue || ctx.Player.Roles.Get((long)requestedRole) is null)
             return (int)EnmTextCode.EnmTextAccLoginAccountDataFail;
+
         try
         {
             await store.SaveAsync(ctx.Player).ConfigureAwait(false);
@@ -47,6 +51,7 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
     {
         if (!ctx.Player.HasActiveRole) return (int)EnmTextCode.EnmTextNotAccLogin;
         if ((ulong)ctx.Player.Roles.Active()!.Id != requestedRole) return (int)EnmTextCode.EnmTextWrongParam;
+
         try
         {
             await store.SaveAsync(ctx.Player).ConfigureAwait(false);

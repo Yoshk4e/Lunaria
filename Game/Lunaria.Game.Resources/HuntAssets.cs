@@ -28,15 +28,22 @@ public sealed class HuntAssets
         _weights = data.PHuntRefreshWeightConfigTable.Values.ToDictionary(row => row.Id, row => row.Weight);
         _rewards = _hunts.Values.ToDictionary(row => row.Id, row => data.FixedSystemRewards(row.DropId));
         QuestIds = _nodes.Values.Where(row => row.TaskType == TaskAssets.Wanted).Select(row => row.TaskId).ToHashSet();
-        EntryCapacity = Math.Min((uint)EnmSizeLimit.MaxHuntEntryLen, data.PHuntConstConfigTable.Values.Single(row => row.Key == HuntConstant.MaxHuntEntryCount).Value);
+
+        EntryCapacity = Math.Min((uint)EnmSizeLimit.MaxHuntEntryLen,
+            data.PHuntConstConfigTable.Values.Single(row => row.Key == HuntConstant.MaxHuntEntryCount).Value);
         FirstReplacement = data.PHuntConstConfigTable.Values.Single(row => row.Key == HuntConstant.NextRefreshHuntId).Value;
+
         if (_hunts.Values.Any(row => row.StageIdList.Count == 0 || !_weights.ContainsKey(row.Difficulty)
-                || row.StageIdList.Any(id => !_stages.TryGetValue(id, out var stage) || stage.HuntId != row.Id))
-            || _stages.Values.Any(row => row.NodeIdList.Count == 0 || row.Percent == 0 || row.NodeIdList.Any(id => !_nodes.TryGetValue(id, out var node) || node.HuntId != row.HuntId)
-                || row.NodeIdList.Sum(id => _nodes[id].Percent) < row.Percent)
+                                                                || row.StageIdList.Any(id =>
+                                                                    !_stages.TryGetValue(id, out var stage) || stage.HuntId != row.Id))
+            || _stages.Values.Any(row => row.NodeIdList.Count == 0 || row.Percent == 0 ||
+                                         row.NodeIdList.Any(id => !_nodes.TryGetValue(id, out var node) || node.HuntId != row.HuntId)
+                                         || row.NodeIdList.Sum(id => _nodes[id].Percent) < row.Percent)
             || _nodes.Values.Any(row => !data.Tasks.TaskExists(row.TaskType, row.TaskId))
             || _boards.Values.Any(row => row.Count > (uint)EnmSizeLimit.MaxHuntBoardColumnLen || row.Count != row.FirstRefreshHuntId.Count
-                || row.Count != row.AcceptRefreshTime.Count || row.HuntIds.Concat(row.FirstRefreshHuntId).Any(id => !_hunts.ContainsKey(id)))
+                                                                                              || row.Count != row.AcceptRefreshTime.Count ||
+                                                                                              row.HuntIds.Concat(row.FirstRefreshHuntId)
+                                                                                                  .Any(id => !_hunts.ContainsKey(id)))
             || _speedCosts.Values.Any(row => row.RefreshCostMoney.Count != 2 || row.ReduceTime == 0))
             throw new ResourceException("Hunts", "Invalid native stages, tasks, board columns or refresh costs");
     }
@@ -47,14 +54,23 @@ public sealed class HuntAssets
     public PHuntRefreshBoardTable? Board(uint id) => _boards.GetValueOrDefault(id);
     public PHuntRefreshCostConfigTable? SpeedCost(uint count) => _speedCosts.GetValueOrDefault(count);
     public IReadOnlyList<ItemGrant> Rewards(uint id) => _rewards[id];
-    public IReadOnlyList<PHuntNodeTable> Nodes(uint hunt) => _hunts[hunt].StageIdList.SelectMany(id => _stages[id].NodeIdList).Select(id => _nodes[id]).ToArray();
+
+    public IReadOnlyList<PHuntNodeTable> Nodes(uint hunt) =>
+        _hunts[hunt].StageIdList.SelectMany(id => _stages[id].NodeIdList).Select(id => _nodes[id]).ToArray();
+
     public uint Select(PHuntRefreshBoardTable board, IReadOnlySet<uint> excluded, Random random)
     {
         var candidates = board.HuntIds.Where(id => !excluded.Contains(id)).ToArray();
         var total = candidates.Sum(id => (long)_weights[_hunts[id].Difficulty]);
         if (total == 0) return 0;
+
         var value = random.NextInt64(total);
-        foreach (var id in candidates) { value -= _weights[_hunts[id].Difficulty]; if (value < 0) return id; }
+
+        foreach (var id in candidates)
+        {
+            value -= _weights[_hunts[id].Difficulty];
+            if (value < 0) return id;
+        }
         throw new InvalidOperationException("Hunt board weight selection failed");
     }
 }

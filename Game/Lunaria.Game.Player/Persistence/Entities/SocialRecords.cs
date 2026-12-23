@@ -1,6 +1,11 @@
 namespace Lunaria.Game.Player.Persistence.Entities;
 
-public enum SocialRelationKind { Friend, Application, Block }
+public enum SocialRelationKind
+{
+    Friend,
+    Application,
+    Block
+}
 
 public sealed class SocialRelation
 {

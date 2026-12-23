@@ -4,11 +4,13 @@ namespace Lunaria.Game.Player.Managers;
 
 public sealed record AffinityEventUsage(AffinityEventType Event, uint Count);
 public sealed record AffinityEventRequest(ulong Uid, uint CharacterId, AffinityEventType Type, uint Parameter, DateTimeOffset Now);
+
 public sealed record AffinityMemory(uint Id, AffinityEventType Event, uint Parameter, long CreatedAt, uint CompanionDays)
 {
     public bool IsRead { get; init; }
     public bool IsFavorite { get; init; }
 }
+
 public sealed record AffinityVisitState
 {
     public long MeetTimestamp { get; init; }

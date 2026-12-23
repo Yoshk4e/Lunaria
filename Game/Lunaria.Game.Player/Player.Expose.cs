@@ -32,8 +32,10 @@ public sealed partial class Player
         if (!reset.Any) return [];
 
         var messages = new List<IMessage>(2);
+
         if (reset.LinesCleared)
             messages.Add(new SCExposeLineResetNtf());
+
         if (reset.RegionsCleared)
             messages.Add(new SCExposeRegionCountReset());
         return messages;
@@ -45,14 +47,16 @@ public sealed partial class Player
         var regionId = report.BattleEndInfo?.BlockId ?? 0;
         var region = assets.Maps.Map(regionId);
         var world = assets.Maps.Map(Map.MapId)?.WorldId;
+
         if (region is null || world is null || region.WorldId != world)
         {
             Log.Flag("exposure battle leave reported invalid subregion {RegionId} on map {MapId}", regionId, Map.MapId);
             return (int)EnmTextCode.EnmTextBattleStateNotMatch;
         }
+
         if (report.ExposeLineId != 0)
         {
-            if (assets.Expose.LineLimit(report.ExposeLineId) is not { } line || line.MapCfgId != world)
+            if (assets.Expose.LineLimit(report.ExposeLineId) is not {} line || line.MapCfgId != world)
             {
                 Log.Flag("exposure battle leave reported invalid line {LineId} in world {WorldId}", report.ExposeLineId, world);
                 return (int)EnmTextCode.EnmTextInvalidArgs;
@@ -65,13 +69,15 @@ public sealed partial class Player
     private IReadOnlyList<IMessage> SettleExposeBattle(CSLeaveBattle report)
     {
         var messages = new List<IMessage>();
-        if (report.ExposeLineId != 0 && Expose.RecordLineExpose(report.ExposeLineId) is { } lineCount)
+
+        if (report.ExposeLineId != 0 && Expose.RecordLineExpose(report.ExposeLineId) is {} lineCount)
             messages.Add(new SCExposeLineUpdateNtf {
                 Lines = { new ExposeLineData { LineId = report.ExposeLineId, ExposeCount = lineCount } }
             });
         // WorldRegion.GetCurrentMapID supplies the logical subregion, not GetCurrentWorldID.
         var regionId = report.BattleEndInfo!.BlockId;
-        if (Expose.RecordRegionExpose(regionId) is { } regionCount)
+
+        if (Expose.RecordRegionExpose(regionId) is {} regionCount)
             messages.Add(new SCExposeRegionCountChange {
                 Regions = { new ExposeRegionData { RegionId = regionId, ExposeCount = regionCount } }
             });

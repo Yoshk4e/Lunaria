@@ -22,6 +22,7 @@ internal static class FVectorText
                 && double.IsFinite(d))
             {
                 var rounded = Math.Round(d * scale, MidpointRounding.AwayFromZero);
+
                 if (rounded >= int.MinValue && rounded <= int.MaxValue)
                 {
                     nums[i] = (int)rounded;

@@ -21,6 +21,7 @@ public sealed partial class CharacterGuideBookManager(CharacterAssets assets) : 
     public SCChangeGuidingCharacterRsp Select(int characterId)
     {
         var result = 0;
+
         if (characterId < 0) result = (int)EnmTextCode.EnmTextWrongParam;
         else if (characterId != 0 && !assets.Exists((uint)characterId)) result = (int)EnmTextCode.EnmTextCharacterNotExist;
         // Zero clears the target. Unowned native characters can be selected for material planning.
@@ -37,8 +38,10 @@ public sealed partial class CharacterGuideBookManager(CharacterAssets assets) : 
     public void Load(CharacterGuideBookState? saved)
     {
         var state = saved ?? new();
+
         if (state.CharacterId < 0 || state.CharacterId != 0 && !assets.Exists((uint)state.CharacterId))
             throw new InvalidDataException("Invalid saved guidebook character");
+
         _state = state;
         AcceptLoadedState();
     }

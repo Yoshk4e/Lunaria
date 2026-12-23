@@ -10,6 +10,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation(now);
         var notifications = new List<IMessage>();
+
         foreach (var (cardId, grant) in MonthCards.DueDailyGrants(now))
             notifications.AddRange(DeliverMonthCardReward(cardId, grant));
         return notifications;
@@ -18,10 +19,13 @@ public sealed partial class Player
     private IReadOnlyList<IMessage> DeliverMonthCardReward(uint cardId, IReadOnlyList<ItemGrant> grants)
     {
         var notifications = new List<IMessage>();
+
         if (grants.Count == 0)
             return notifications;
+
         var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeMonthcardDeliver);
         notifications.AddRange(delivery.Presentation);
+
         notifications.Add(new SCMonthCardDailyRewardNtf {
             CardId = cardId,
             Rewards = { grants.Select(grant => new ItemIdCount { ItemId = grant.ItemId, Count = grant.Count }) }

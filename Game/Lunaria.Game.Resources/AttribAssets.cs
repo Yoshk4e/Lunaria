@@ -62,7 +62,7 @@ public sealed partial class AttribAssets
 
     public int PermanentLiquidMax(uint characterId) =>
         (int)(_fixed.GetValueOrDefault(characterId)?.PermanentLiquidMax
-            ?? throw new ResourceException("C_FixedAttributeTable.json", $"missing fixed attribute group {characterId}"));
+              ?? throw new ResourceException("C_FixedAttributeTable.json", $"missing fixed attribute group {characterId}"));
 
     /// <summary>
     /// Base attributes use the character's attribute group and the level/break multipliers.
@@ -83,6 +83,7 @@ public sealed partial class AttribAssets
         output[attr.Hp] = AttributeTotals.FromBase(Scale(attr.Hp, hp));
         output[attr.PermanentLiquid] = AttributeTotals.FromBase(Scale(attr.PermanentLiquid, permanentLiquid));
         output[attr.PermanentLiquidMax] = AttributeTotals.FromBase(Scale(attr.PermanentLiquidMax, permanentLiquidMax));
+
         foreach (var (id, value) in _outsideDefaults)
             output.TryAdd(id, AttributeTotals.FromBase(Scale(id, value)));
         return output;
@@ -97,6 +98,7 @@ public sealed partial class AttribAssets
                 : group.Key == _inside.Attr.Atk ? level.ScaleAtk
                 : group.Key == _inside.Attr.Def ? level.ScaleDef : AttributeScale;
             var totals = AttributeTotals.Sum(group, Scale(group.Key, 1));
+
             return new AttributeTotals(totals.Base * multiplier / AttributeScale,
                 totals.Add * multiplier / AttributeScale, totals.Multi * multiplier / AttributeScale);
         });

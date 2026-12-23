@@ -56,7 +56,6 @@ public sealed partial class Player
     {
         _pendingRewardMail.Clear();
         _pendingRewardMail.AddRange(pending.Select(batch => (IReadOnlyList<ItemGrant>)batch.ToArray()));
-
     }
 
     public (int Code, RewardDelivery? Delivery) ClaimMailAttachments(uint mailId)
@@ -79,8 +78,10 @@ public sealed partial class Player
         ExpireMailBeforeClaim();
         Mails.MarkAllRead();
         var claimable = Mails.Claimable();
+
         if (claimable.Count == 0)
             return ((int)EnmTextCode.EnmTextMailAttachmentEmpty, [], RewardDelivery.Empty);
+
         var claimed = new List<uint>();
         var deliveries = new List<RewardDelivery>();
 
@@ -126,7 +127,8 @@ public sealed partial class Player
     /// </summary>
     private void UseAutoBuffItems(IEnumerable<ItemGrant> stored)
     {
-        foreach (var grant in stored.Where(grant => assets.Items.Get(grant.ItemId) is { AutoUse: true, UseType: (int)ItemUseType.AddBuffEffect }).ToList())
+        foreach (var grant in stored.Where(grant => assets.Items.Get(grant.ItemId) is
+                     { AutoUse: true, UseType: (int)ItemUseType.AddBuffEffect }).ToList())
         {
             for (ulong used = 0; used < grant.Count; used++)
             {
@@ -146,7 +148,6 @@ public sealed partial class Player
         while (_pendingRewardMail.Count > 0 && TrySendOverflowMail(_pendingRewardMail[0], now))
         {
             _pendingRewardMail.RemoveAt(0);
-
         }
     }
 
@@ -154,12 +155,14 @@ public sealed partial class Player
     {
         var batches = grants.Chunk((int)EnmSizeLimit.MaxMailAttachmentsLen).ToArray();
         if (!Mails.CanSend(batches.Length) || !assets.Mail.Exists(assets.GlobalConfig.BagFullMailId)) return false;
+
         foreach (var batch in batches)
         {
             var (added, evicted) = Mails.SendFromTemplate(Guid, assets.GlobalConfig.BagFullMailId, batch, now.ToUnixTimeSeconds());
             if (added is null) throw new InvalidOperationException("Reserved overflow mail could not be delivered");
+
             var update = new SCMailAddDelNft { AddMails = { Mails.ToMailData(added) } };
-            if (evicted is { } id) update.DelMailIds.Add(id);
+            if (evicted is {} id) update.DelMailIds.Add(id);
             _changes.Add(update);
         }
         return true;

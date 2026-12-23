@@ -9,6 +9,7 @@ public sealed partial class Player
     internal void OnMemoryItemAcquired(uint item, uint count)
     {
         RecordCompendiumAcquisition([item]);
+
         if (assets.Memories.Districts.Any(row => row.SubmitItemGroup.Contains(item)))
             _changes.Add(new SCUrbanMemoryObtainItemNtf { ItemId = item, Count = count });
     }
@@ -24,15 +25,18 @@ public sealed partial class Player
     internal void RecordCompendiumAcquisition(IEnumerable<uint> ids)
     {
         var changed = Memories.RecordAcquired(ids);
+
         if (changed.Count > 0)
             _changes.Add(new SCCompendiumDataUpdateNotify { CompendiumList = { changed.Select(ToCompendiumInfo) } });
     }
+
     private CompendiumInfo ToCompendiumInfo(uint id) => new() { CompendiumId = id, UnlockState = Memories.EntryState(id) };
 
     public SCCompendiumGetData CompendiumData()
     {
         using var operation = BeginOperation();
         ReconcileCompendium();
+
         return new() {
             CompendiumList = { assets.Memories.Entries.OrderBy(row => row.Id).Select(row => ToCompendiumInfo(row.Id)) },
             AwardClaimed = { Memories.Save.ClaimedAwards }
@@ -45,10 +49,16 @@ public sealed partial class Player
         ReconcileCompendium();
         var reply = new SCCompendiumAwardClaim { AwardId = id };
         var award = assets.Memories.Award(id);
-        reply.Result = award is null ? (int)EnmTextCode.EnmTextInvalidArgs
-            : Memories.Save.ClaimedAwards.Contains(id) ? (int)EnmTextCode.EnmTextCompendiumAwardAlreadyClaimed
-            : Memories.Collected(award.CompendiumId) < award.Target ? (int)EnmTextCode.EnmTextCompendiumAwardNotReach
-            : Memories.Save.ClaimedAwards.Count >= (int)EnmSizeLimit.MaxCompendiumAwardClaimedLen ? (int)EnmTextCode.EnmTextCompendiumAwardClaimedFull : 0;
+
+        reply.Result = award is null ?
+            (int)EnmTextCode.EnmTextInvalidArgs :
+            Memories.Save.ClaimedAwards.Contains(id) ?
+                (int)EnmTextCode.EnmTextCompendiumAwardAlreadyClaimed :
+                Memories.Collected(award.CompendiumId) < award.Target ?
+                    (int)EnmTextCode.EnmTextCompendiumAwardNotReach :
+                    Memories.Save.ClaimedAwards.Count >= (int)EnmSizeLimit.MaxCompendiumAwardClaimedLen ?
+                        (int)EnmTextCode.EnmTextCompendiumAwardClaimedFull :
+                        0;
         if (reply.Result == 0) DeliverCompendiumAwards([id]);
         return reply;
     }
@@ -59,11 +69,13 @@ public sealed partial class Player
         ReconcileCompendium();
         var kind = (CompendiumKind)type;
         var reply = new SCCompendiumAwardClaimAll();
+
         if (!assets.Memories.HasType(kind)) reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
         else
         {
             var ids = assets.Memories.Awards(kind).Where(row => !Memories.Save.ClaimedAwards.Contains(row.Id)
-                && Memories.Collected(kind) >= row.Target).Select(row => row.Id).ToArray();
+                                                                && Memories.Collected(kind) >= row.Target).Select(row => row.Id).ToArray();
+
             if (ids.Length == 0) reply.Result = (int)EnmTextCode.EnmTextCompendiumAwardNotReach;
             else if (Memories.Save.ClaimedAwards.Count + ids.Length > (int)EnmSizeLimit.MaxCompendiumAwardClaimedLen)
                 reply.Result = (int)EnmTextCode.EnmTextCompendiumAwardClaimedFull;

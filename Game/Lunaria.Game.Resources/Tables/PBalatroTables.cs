@@ -2,25 +2,99 @@ using System.Text.Json.Serialization;
 
 namespace Lunaria.Game.Resources.Tables;
 
-public enum BalatroItemType : uint { Joker = 1, Planet, Tarot, Package, Poker, Spectral }
-public enum BalatroEdition : uint { Normal = 1, Foil, Holographic, Polychrome, Negative }
+public enum BalatroItemType : uint
+{
+    Joker = 1,
+    Planet,
+    Tarot,
+    Package,
+    Poker,
+    Spectral
+}
+
+public enum BalatroEdition : uint
+{
+    Normal = 1,
+    Foil,
+    Holographic,
+    Polychrome,
+    Negative
+}
+
 public enum BalatroHand : uint
 {
-    FlushFive = 1, FlushHouse, FiveOfAKind, StraightFlush, FourOfAKind, FullHouse, Flush,
-    Straight, ThreeOfAKind, TwoPair, Pair, HighCard, RoyalFlush
+    FlushFive = 1,
+    FlushHouse,
+    FiveOfAKind,
+    StraightFlush,
+    FourOfAKind,
+    FullHouse,
+    Flush,
+    Straight,
+    ThreeOfAKind,
+    TwoPair,
+    Pair,
+    HighCard,
+    RoyalFlush
 }
-public enum BalatroTarot : uint { TheHermit = 4 }
-public enum BalatroSpectral : uint { Familiar = 1, Grim, Incantation, Immolate, Wraith, BlackHole }
-public enum BalatroPlayerEffect { Rosy = 1, Alf, Lorin, Bentham, Argos, Gratia }
-public enum BalatroJokerQuality { Common = 1, Uncommon, Rare, Legendary }
+
+public enum BalatroTarot : uint
+{
+    TheHermit = 4
+}
+
+public enum BalatroSpectral : uint
+{
+    Familiar = 1,
+    Grim,
+    Incantation,
+    Immolate,
+    Wraith,
+    BlackHole
+}
+
+public enum BalatroPlayerEffect
+{
+    Rosy = 1,
+    Alf,
+    Lorin,
+    Bentham,
+    Argos,
+    Gratia
+}
+
+public enum BalatroJokerQuality
+{
+    Common = 1,
+    Uncommon,
+    Rare,
+    Legendary
+}
 
 [JsonConverter(typeof(JsonStringEnumConverter<BalatroConstant>))]
 public enum BalatroConstant
 {
-    ShopRefreshCost, ShopRefreshCostAdd, InitialMoney, MoneyProfit, LeftHandsReward, InitialHands,
-    InitialDiscards, HandLimit, MaxJokerSlots, MaxConsumableSlots, RepeatedDropID, RepeatedStaminaCost,
-    GlassCardBreakChance, FoilChips, HolographicMult, PolychromeMult, NegativeSlot, BattlePassId,
-    AddGoldMax, MoneyPointMax, MaxNegative
+    ShopRefreshCost,
+    ShopRefreshCostAdd,
+    InitialMoney,
+    MoneyProfit,
+    LeftHandsReward,
+    InitialHands,
+    InitialDiscards,
+    HandLimit,
+    MaxJokerSlots,
+    MaxConsumableSlots,
+    RepeatedDropID,
+    RepeatedStaminaCost,
+    GlassCardBreakChance,
+    FoilChips,
+    HolographicMult,
+    PolychromeMult,
+    NegativeSlot,
+    BattlePassId,
+    AddGoldMax,
+    MoneyPointMax,
+    MaxNegative
 }
 
 [GameTable("P_BalatroConst.json", Root = "P_BalatroConst")]
@@ -106,7 +180,9 @@ public abstract record BalatroConsumableRow : TableRow
     public uint BuyPrice { get; init; }
     public uint SellPrice { get; init; }
 }
+
 [GameTable("P_BalatroPlanetsTable.json", Root = "P_BalatroPlanetsTable")]
 public sealed record PBalatroPlanetsTable : BalatroConsumableRow;
+
 [GameTable("P_BalatroTarotsTable.json", Root = "P_BalatroTarotsTable")]
 public sealed record PBalatroTarotsTable : BalatroConsumableRow;

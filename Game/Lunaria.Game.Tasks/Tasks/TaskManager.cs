@@ -118,26 +118,30 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         var started = new List<(uint Type, uint Id)>();
         // StartTask destinations must wait for that command, even when no nextTasks link points to them.
         var scriptStarted = new HashSet<(uint Type, uint Id)>();
+
         foreach (var action in assets.Tasks.ServerTargetActions((int)ServerTarget.StartTask))
         {
             if (!TargetParameter.TryId(action.ServerParam1, out var id) || id is 0 or > uint.MaxValue) continue;
-            var type = TargetParameter.TryCount(action.ServerParam2, out var configured) && configured != 0
-                ? configured : TaskAssets.QuestMain;
+
+            var type = TargetParameter.TryCount(action.ServerParam2, out var configured) && configured != 0 ?
+                configured :
+                TaskAssets.QuestMain;
             scriptStarted.Add((type, (uint)id));
         }
 
         foreach (var type in SeededNamespaces)
-            foreach (var task in assets.Tasks.StartingTasksOf(type))
-            {
-                if (scriptStarted.Contains((type, task))) continue;
-                if (type == TaskAssets.QuestMain && assets.Affinity.IsDateTask(task)) continue;
-                if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
-                if (_processing.Count >= MaxProcessing)
-                    return started;
+        foreach (var task in assets.Tasks.StartingTasksOf(type))
+        {
+            if (scriptStarted.Contains((type, task))) continue;
+            if (type == TaskAssets.QuestMain && assets.Affinity.IsDateTask(task)) continue;
+            if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
 
-                if (TryStart(type, task))
-                    started.Add((type, task));
-            }
+            if (_processing.Count >= MaxProcessing)
+                return started;
+
+            if (TryStart(type, task))
+                started.Add((type, task));
+        }
 
         return started;
     }
@@ -183,6 +187,7 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
     {
         if (!bypassAcceptance && assets.TaskAcceptance.Get(type, taskId) is not null)
             return false;
+
         if (!assets.Tasks.TaskExists(type, taskId))
             return false;
 
@@ -223,7 +228,7 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
 
         foreach (var action in assets.Tasks.ServerActions(type, stepId))
         {
-            actions[action] = previous.Actions.GetValueOrDefault(action) is { } carried ?
+            actions[action] = previous.Actions.GetValueOrDefault(action) is {} carried ?
                 carried :
                 new TaskActionState(Progress: 0, Maximum(type, action));
         }
@@ -271,5 +276,4 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         data.CurrentStep = step;
         return data;
     }
-
 }

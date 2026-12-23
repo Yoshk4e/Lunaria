@@ -97,21 +97,27 @@ public sealed partial class BattleManager : TrackedObject
 
         if (!Enum.IsDefined(monsterFrom))
         {
-            Log.Flag("battle entry refused for type {BattleType} field {BattleFieldId}, unknown monster source {MonsterFrom}", type, battleFieldId, monsterFrom);
+            Log.Flag("battle entry refused for type {BattleType} field {BattleFieldId}, unknown monster source {MonsterFrom}", type,
+                battleFieldId, monsterFrom);
             return (int)EnmTextCode.EnmTextBattleStateNotMatch;
         }
 
-        if (Current is { } running)
+        if (Current is {} running)
         {
             var same = running.Type == type && running.BattleFieldId == battleFieldId
-                && running.BattleInstId == battleInstId && running.MonsterFrom == monsterFrom && running.PlayId == session.PlayId;
+                                            && running.BattleInstId == battleInstId && running.MonsterFrom == monsterFrom &&
+                                            running.PlayId == session.PlayId;
+
             if (!same)
-                Log.Flag("battle entry refused for type {BattleType} field {BattleFieldId} instance {BattleInstId} source {MonsterFrom}, active type {ActiveType} field {ActiveFieldId} instance {ActiveInstId} source {ActiveMonsterFrom}",
-                    type, battleFieldId, battleInstId, monsterFrom, running.Type, running.BattleFieldId, running.BattleInstId, running.MonsterFrom);
+                Log.Flag(
+                    "battle entry refused for type {BattleType} field {BattleFieldId} instance {BattleInstId} source {MonsterFrom}, active type {ActiveType} field {ActiveFieldId} instance {ActiveInstId} source {ActiveMonsterFrom}",
+                    type, battleFieldId, battleInstId, monsterFrom, running.Type, running.BattleFieldId, running.BattleInstId,
+                    running.MonsterFrom);
             return same ? 0 : (int)EnmTextCode.EnmTextBattleAleardyExist;
         }
 
         Current = session;
+
         Log.State("battle entered with type {BattleType} field {BattleFieldId} instance {BattleInstId} source {MonsterFrom}",
             type, battleFieldId, battleInstId, monsterFrom);
         return 0;
@@ -124,7 +130,7 @@ public sealed partial class BattleManager : TrackedObject
         if (code != 0)
             return code;
 
-        if (Current is not { } running
+        if (Current is not {} running
             || running.Type != type
             || running.BattleFieldId != battleFieldId)
         {
@@ -137,7 +143,9 @@ public sealed partial class BattleManager : TrackedObject
             return running.DataKey == dataKey ? 0 : (int)EnmTextCode.EnmTextBattleStateNotMatch;
 
         Current = running with { Started = true, DataKey = dataKey };
-        Log.Stage("battle started with type {BattleType} field {BattleFieldId} instance {BattleInstId}", type, battleFieldId, running.BattleInstId);
+
+        Log.Stage("battle started with type {BattleType} field {BattleFieldId} instance {BattleInstId}", type, battleFieldId,
+            running.BattleInstId);
         return 0;
     }
 
@@ -148,7 +156,7 @@ public sealed partial class BattleManager : TrackedObject
         if (code != 0)
             return code;
 
-        if (Current is not { } running
+        if (Current is not {} running
             || running.Type != type
             || running.BattleFieldId != battleFieldId)
         {
@@ -161,13 +169,15 @@ public sealed partial class BattleManager : TrackedObject
             return 0;
 
         Current = running with { Paused = pause };
-        Log.Stage("battle pause changed to {Paused} for type {BattleType} field {BattleFieldId} instance {BattleInstId}", pause, type, battleFieldId, running.BattleInstId);
+
+        Log.Stage("battle pause changed to {Paused} for type {BattleType} field {BattleFieldId} instance {BattleInstId}", pause, type,
+            battleFieldId, running.BattleInstId);
         return 0;
     }
 
     public BattleSettlement Leave(EBattleType type, uint battleFieldId, bool victory)
     {
-        if (Current is not { } running)
+        if (Current is not {} running)
             return new BattleSettlement(0, false, false, false);
 
         if (running.Type != type || running.BattleFieldId != battleFieldId)
@@ -179,7 +189,9 @@ public sealed partial class BattleManager : TrackedObject
 
         var begun = running.Started;
         Current = null;
-        Log.State("battle settled with type {BattleType} field {BattleFieldId} instance {BattleInstId}, started {Started}, requested victory {RequestedVictory}, accepted victory {Victory}",
+
+        Log.State(
+            "battle settled with type {BattleType} field {BattleFieldId} instance {BattleInstId}, started {Started}, requested victory {RequestedVictory}, accepted victory {Victory}",
             type, battleFieldId, running.BattleInstId, begun, victory, begun && victory);
         return new BattleSettlement(0, true, begun, begun && victory);
     }
@@ -190,6 +202,7 @@ public sealed partial class BattleManager : TrackedObject
             return 0;
 
         var value = (int)type;
+
         if (value is < MinType or > MaxType)
             Log.Flag("battle request refused for unsupported type {BattleType}", value);
         return value is < MinType or > MaxType ? (int)EnmTextCode.EnmTextBattleTypeInvalid : 0;

@@ -7,7 +7,11 @@ namespace Lunaria.Game.Player.Managers;
 public sealed record MonthCardState(uint CardId, DateTimeOffset OverdueAt, DateTimeOffset RewardAt);
 
 public sealed record MonthCardPurchase(
-    int Result, MonthCardState? State, IReadOnlyList<ItemGrant> Immediate, IReadOnlyList<ItemGrant> Daily);
+    int Result,
+    MonthCardState? State,
+    IReadOnlyList<ItemGrant> Immediate,
+    IReadOnlyList<ItemGrant> Daily
+);
 
 public sealed partial class MonthCardManager(GameData assets) : TrackedObject
 {
@@ -20,10 +24,12 @@ public sealed partial class MonthCardManager(GameData assets) : TrackedObject
     public void Load(IEnumerable<(uint CardId, long OverdueUnix, long RewardUnix)> persisted)
     {
         _cards.Clear();
+
         foreach (var row in persisted)
         {
             if (assets.Charge.MonthCardOf(row.CardId) is null)
                 continue;
+
             _cards[row.CardId] = new MonthCardState(row.CardId,
                 DateTimeOffset.FromUnixTimeSeconds(row.OverdueUnix),
                 DateTimeOffset.FromUnixTimeSeconds(row.RewardUnix));
@@ -43,6 +49,7 @@ public sealed partial class MonthCardManager(GameData assets) : TrackedObject
     public MonthCardPurchase Buy(uint cardId, DateTimeOffset now)
     {
         var code = CanBuy(cardId, now);
+
         if (code != 0)
             return new(code, null, [], []);
 
@@ -59,23 +66,28 @@ public sealed partial class MonthCardManager(GameData assets) : TrackedObject
     public int CanBuy(uint cardId, DateTimeOffset now)
     {
         var card = assets.Charge.MonthCardOf(cardId);
+
         if (card is null)
             return (int)EnmTextCode.EnmTextMonthCardIdInvalid;
+
         if (assets.Policy.DisabledMonthCards.Contains(cardId))
             return (int)EnmTextCode.EnmTextSystemDisabledByAdmin;
+
         // The client counts remaining days after the next daily reset.
-        var remaining = _cards.TryGetValue(cardId, out var state) && state.OverdueAt > now
-            ? Math.Max(0, Math.Ceiling((state.OverdueAt - GameDay.Start(now).AddDays(1)).TotalDays)) : 0;
-        return remaining + card.ChargeDays > card.DaysUplimit
-            ? (int)EnmTextCode.EnmTextMonthCardDayUplimit : 0;
+        var remaining = _cards.TryGetValue(cardId, out var state) && state.OverdueAt > now ?
+            Math.Max(0, Math.Ceiling((state.OverdueAt - GameDay.Start(now).AddDays(1)).TotalDays)) :
+            0;
+        return remaining + card.ChargeDays > card.DaysUplimit ? (int)EnmTextCode.EnmTextMonthCardDayUplimit : 0;
     }
 
     public IReadOnlyList<(uint CardId, IReadOnlyList<ItemGrant> Grant)> DueDailyGrants(DateTimeOffset now)
     {
         var due = new List<(uint, IReadOnlyList<ItemGrant>)>();
+
         foreach (var state in _cards.Values.ToList())
         {
             var grant = CollectDailyGrant(state, now);
+
             if (grant.Count > 0)
                 due.Add((state.CardId, grant));
         }
@@ -87,6 +99,7 @@ public sealed partial class MonthCardManager(GameData assets) : TrackedObject
         // The native table specifies a daily login reward. Missed days do not accumulate.
         if (now >= state.OverdueAt || GameDay.Start(now) <= GameDay.Start(state.RewardAt))
             return [];
+
         _cards[state.CardId] = state with { RewardAt = now };
         return assets.Charge.DailyRewards(state.CardId);
     }

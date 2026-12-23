@@ -2,12 +2,24 @@ using System.Text.Json.Serialization;
 
 namespace Lunaria.Game.Resources.Tables;
 
-public enum BigMonthCardEventPeriod { Daily = 1, Weekly = 2, Period = 3 }
+public enum BigMonthCardEventPeriod
+{
+    Daily = 1,
+    Weekly = 2,
+    Period = 3
+}
+
 [JsonConverter(typeof(JsonStringEnumConverter<BigMonthCardConstant>))]
 public enum BigMonthCardConstant
 {
-    BuyLevelItemID, BuyLevelItemCount, HighValueItemShowList, WeeklyEventExpLimit,
-    BugHighGradeLevelAdd, CirclePeriod, RecommendBuyLevel, ResendRewardEmail
+    BuyLevelItemID,
+    BuyLevelItemCount,
+    HighValueItemShowList,
+    WeeklyEventExpLimit,
+    BugHighGradeLevelAdd,
+    CirclePeriod,
+    RecommendBuyLevel,
+    ResendRewardEmail
 }
 
 [GameTable("P_BigMonthCardPeriodTable.json", Root = "P_BigMonthCardPeriodTable")]
@@ -37,8 +49,10 @@ public abstract record BigMonthCardLevelRow : TableRow
 
 [GameTable("P_BigMonthCardLevelTable_1.json", Root = "P_BigMonthCardLevelTable_1")]
 public sealed record PBigMonthCardLevelTable1 : BigMonthCardLevelRow;
+
 [GameTable("P_BigMonthCardLevelTable_2.json", Root = "P_BigMonthCardLevelTable_2")]
 public sealed record PBigMonthCardLevelTable2 : BigMonthCardLevelRow;
+
 [GameTable("P_BigMonthCardLevelTable_3.json", Root = "P_BigMonthCardLevelTable_3")]
 public sealed record PBigMonthCardLevelTable3 : BigMonthCardLevelRow;
 
@@ -58,8 +72,10 @@ public abstract record BigMonthCardEventRow : TableRow
 
 [GameTable("P_BigMonthCardEventTable_1.json", Root = "P_BigMonthCardEventTable_1")]
 public sealed record PBigMonthCardEventTable1 : BigMonthCardEventRow;
+
 [GameTable("P_BigMonthCardEventTable_2.json", Root = "P_BigMonthCardEventTable_2")]
 public sealed record PBigMonthCardEventTable2 : BigMonthCardEventRow;
+
 [GameTable("P_BigMonthCardEventTable_3.json", Root = "P_BigMonthCardEventTable_3")]
 public sealed record PBigMonthCardEventTable3 : BigMonthCardEventRow;
 
@@ -71,7 +87,13 @@ public sealed record PBigMonthCardConstConfig : TableRow
     public string Value { get; init; } = "";
 }
 
-public enum PurchaseRewardKey { StartTime = 1, EndTime = 2, Items = 3 }
+public enum PurchaseRewardKey
+{
+    StartTime = 1,
+    EndTime = 2,
+    Items = 3
+}
+
 [GameTable("P_PurchaseRewardConfig.json", Root = "P_PurchaseRewardConfig")]
 public sealed record PPurchaseRewardConfig : TableRow
 {

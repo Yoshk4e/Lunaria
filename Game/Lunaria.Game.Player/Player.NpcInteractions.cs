@@ -12,6 +12,7 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         var reply = new SCNpcInteractRecordTrigger();
+
         if (record is null)
         {
             reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
@@ -19,6 +20,7 @@ public sealed partial class Player
         }
         var current = Memories.InteractionState(record.NpcId);
         reply.Record = new() { NpcId = record.NpcId, InteractState = current };
+
         if (assets.Memories.Interaction(record.NpcId) is null)
             reply.Result = (int)EnmTextCode.EnmTextNpcInteractNpcNotConfigured;
         else if (record.InteractState is not (EnmNpcInteractRecordState.Started or EnmNpcInteractRecordState.Finished))
@@ -33,11 +35,13 @@ public sealed partial class Player
 
         var changed = Memories.RecordInteraction(record.NpcId, record.InteractState);
         reply.Record.InteractState = record.InteractState;
+
         if (record.InteractState == EnmNpcInteractRecordState.Finished)
         {
             var delivery = GrantRewards(assets.Memories.InteractionRewards(record.NpcId)!, EnmItemReason.EnmItemChangeNpcInteract);
             foreach (var message in delivery.Presentation) _changes.Add(message);
         }
+
         if (changed.Count > 0)
             _changes.Add(new SCCompendiumDataUpdateNotify { CompendiumList = { changed.Select(ToCompendiumInfo) } });
         return reply;

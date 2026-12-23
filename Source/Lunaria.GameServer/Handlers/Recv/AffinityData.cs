@@ -32,5 +32,6 @@ public sealed class HandleAffinityData
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqAffinityReward)]
-    public Task<SCResAffinityReward> Reward(NetContext ctx, CSReqAffinityReward req) => Task.FromResult(ctx.Player.ClaimAffinityRewards(req.CharUid));
+    public Task<SCResAffinityReward> Reward(NetContext ctx, CSReqAffinityReward req) =>
+        Task.FromResult(ctx.Player.ClaimAffinityRewards(req.CharUid));
 }

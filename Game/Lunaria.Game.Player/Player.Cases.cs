@@ -12,9 +12,11 @@ public sealed partial class Player
         foreach (var notification in Cases.DrainNotifications())
             if (notifications is null) _changes.Add(notification);
             else notifications.Add(notification);
+
         foreach (var task in Cases.DrainTasks())
-            if (Tasks.StartTask(TaskAssets.QuestMain, task) is { } started)
-                _changes.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
+            if (Tasks.StartTask(TaskAssets.QuestMain, task) is {} started)
+                _changes.Add(new SCTaskProgressUpdateNtf
+                    { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
         RefreshGlobalUnlocks();
     }
 
@@ -38,6 +40,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var response = Cases.Publish(id, UtcNow);
+
         if (response.Result == 0 && !response.AlreadyPublished)
             GrantActivityTrust(Resources.Tables.AffinityEventType.CaseSimulation, CurrentTeamMembers());
         FlushCaseChanges();
@@ -48,6 +51,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         var response = Cases.Back(id, type);
+
         if (response.Result == 0)
             foreach (var rule in assets.Unlocks.ArgEvents(GlobalEventSub.CaseBack, (ulong)type))
                 GlobalEvents.Record(rule.SubType, rule.Args, 1);
@@ -85,6 +89,7 @@ public sealed partial class Player
         var code = Cases.CheckReward(id);
         var response = new SCCaseClaimRewardRsp { Result = code, CaseId = id };
         if (code != 0) return (response, RewardDelivery.Empty);
+
         var rewards = assets.Cases.Rewards((uint)id);
         Cases.MarkRewardClaimed((uint)id);
         response.RewardItems.AddRange(rewards.Select(reward => new ItemIdCount { ItemId = reward.ItemId, Count = reward.Count }));

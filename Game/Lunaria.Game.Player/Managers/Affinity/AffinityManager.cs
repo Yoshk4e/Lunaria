@@ -17,7 +17,9 @@ public sealed record AffinityCharacterState(ulong Uid, uint Level = 1, uint Exp 
     public ulong ReturnMilestones { get; init; }
     public ulong EfficiencyMilestones { get; init; }
 }
+
 public sealed record AffinityTaskQuota(uint CharacterId, uint Count);
+
 public sealed record AffinitySave
 {
     public long Day { get; init; }
@@ -49,6 +51,7 @@ public sealed partial class AffinityManager(AffinityAssets assets) : TrackedObje
     {
         var day = GameDay.Start(now).ToUnixTimeSeconds();
         if (day <= _state.Day) return false;
+
         _state = _state with {
             Day = day,
             DailyGifts = 0,
@@ -72,8 +75,10 @@ public sealed partial class AffinityManager(AffinityAssets assets) : TrackedObje
     {
         var exp = checked(state.Exp + amount);
         var level = state.Level;
+
         while (assets.Level(character, level) is { Exp: > 0 } current && exp >= current.Exp
-            && assets.Level(character, level + 1) is { } next && (next.BreakTaskId == 0 || taskFinished(next.BreakTaskId)))
+                                                                      && assets.Level(character, level + 1) is {} next &&
+                                                                      (next.BreakTaskId == 0 || taskFinished(next.BreakTaskId)))
         {
             exp -= current.Exp;
             level++;
@@ -92,10 +97,12 @@ public sealed partial class AffinityManager(AffinityAssets assets) : TrackedObje
     public void GrantTaskQuota(uint character, uint count)
     {
         if (assets.Level(character, 1) is null || count == 0) throw new ArgumentException("Invalid affinity task quota");
+
         var quota = checked(TaskQuota(character) + count);
+
         _state = _state with {
             TaskQuotas = _state.TaskQuotas.Where(row => row.CharacterId != character)
-            .Append(new(character, quota)).OrderBy(row => row.CharacterId).ToArray()
+                .Append(new(character, quota)).OrderBy(row => row.CharacterId).ToArray()
         };
     }
 
@@ -104,20 +111,36 @@ public sealed partial class AffinityManager(AffinityAssets assets) : TrackedObje
     public void Load(AffinitySave state, Func<ulong, uint?> character)
     {
         if (state.Day < 0 || state.DailyGifts > assets.Setting(AffinityConstant.MaxGiftLimitAllCharacter)
-            || state.Characters.Select(row => row.Uid).Distinct().Count() != state.Characters.Count
-            || state.Characters.Any(row => character(row.Uid) is not { } id || assets.Level(id, row.Level) is not { } level
-                || row.Exp > level.Exp || row.ClaimedLevel > row.Level || row.DailyGifts > assets.Setting(AffinityConstant.MaxGiftLimitPerCharacter)
-                || row.DailyTotalGifts > row.TotalGifts || row.DailyGifts > row.DailyTotalGifts
-                || row.ReturnMilestones > assets.TotalExp(id, row.Level, row.Exp) / assets.Setting(AffinityConstant.ReturnGiftAffinityThreshold)
-                || row.EfficiencyMilestones > assets.TotalExp(id, row.Level, row.Exp) / assets.Setting(AffinityConstant.EfficiencyUpAffinityThreshold)
-                || row.ExtraGifts > row.EfficiencyMilestones * assets.Setting(AffinityConstant.EfficiencyExtraGiftCount))
-            || state.TaskQuotas.Select(row => row.CharacterId).Distinct().Count() != state.TaskQuotas.Count
-            || state.TaskQuotas.Any(row => assets.Level(row.CharacterId, 1) is null || row.Count == 0))
+                          || state.Characters.Select(row => row.Uid).Distinct().Count() != state.Characters.Count
+                          || state.Characters.Any(row => character(row.Uid) is not {} id || assets.Level(id, row.Level) is not {} level
+                                                                                         || row.Exp > level.Exp ||
+                                                                                         row.ClaimedLevel > row.Level ||
+                                                                                         row.DailyGifts >
+                                                                                         assets.Setting(AffinityConstant
+                                                                                             .MaxGiftLimitPerCharacter)
+                                                                                         || row.DailyTotalGifts > row.TotalGifts ||
+                                                                                         row.DailyGifts > row.DailyTotalGifts
+                                                                                         || row.ReturnMilestones >
+                                                                                         assets.TotalExp(id, row.Level, row.Exp) /
+                                                                                         assets.Setting(AffinityConstant
+                                                                                             .ReturnGiftAffinityThreshold)
+                                                                                         || row.EfficiencyMilestones >
+                                                                                         assets.TotalExp(id, row.Level, row.Exp) /
+                                                                                         assets.Setting(AffinityConstant
+                                                                                             .EfficiencyUpAffinityThreshold)
+                                                                                         || row.ExtraGifts > row.EfficiencyMilestones *
+                                                                                         assets.Setting(AffinityConstant
+                                                                                             .EfficiencyExtraGiftCount))
+                          || state.TaskQuotas.Select(row => row.CharacterId).Distinct().Count() != state.TaskQuotas.Count
+                          || state.TaskQuotas.Any(row => assets.Level(row.CharacterId, 1) is null || row.Count == 0))
             throw new InvalidDataException("Invalid saved affinity progression");
+
         var assistants = state.Characters.Where(row => row.AssistantPos != 0).ToArray();
+
         if (assistants.Any(row => !assets.IsAssistantPosition(row.AssistantPos))
             || assistants.Select(row => row.AssistantPos).Distinct().Count() != assistants.Length)
             throw new InvalidDataException("Invalid saved affinity assistant positions");
+
         ValidateVisits(state, character);
         ValidateSocial(state, character);
         _state = state;

@@ -52,10 +52,11 @@ public sealed class CollectionAssets
         foreach (var row in taskObjects.Where(r => r.SystemType == TaskCollectionSystemType && r.Id != 0))
         {
             if (!_collections.ContainsKey(row.TemplateId) || _worldObjects.ContainsKey(row.Id)
-                || Triple(row.Position) is not { } at)
+                                                          || Triple(row.Position) is not {} at)
                 continue;
 
             var turn = Triple(row.Rotation) ?? (0, 0, 0);
+
             _taskCollections[row.Id] = new TaskCollection(row.Id, row.TaskType, row.TaskId, row.StepIdStart,
                 Math.Max(row.StepIdEnd, row.StepIdStart), row.MapId, row.TemplateId, at.A, at.B, at.C,
                 turn.A, turn.B, turn.C);
@@ -82,13 +83,17 @@ public sealed class CollectionAssets
         {
             var rewards = RewardStrings.Parse(drop.Id, drop.FixedDrop);
             var normalized = new List<ItemGrant>();
+
             foreach (var grant in rewards)
             {
                 var itemId = items.Exists(grant.ItemId) ? grant.ItemId : items.CurrencyItemFor(checked((int)grant.ItemId));
+
                 if (itemId is null)
                     break;
+
                 normalized.Add(grant with { ItemId = itemId.Value });
             }
+
             if (normalized.Count == rewards.Count)
                 _drops[drop.Id] = normalized;
         }
@@ -100,19 +105,21 @@ public sealed class CollectionAssets
 
     public bool CanResolveRewards(uint collectionId)
     {
-        if (_collections.GetValueOrDefault(collectionId) is not { } row || !row.DropId.All(_drops.ContainsKey))
+        if (_collections.GetValueOrDefault(collectionId) is not {} row || !row.DropId.All(_drops.ContainsKey))
             return false;
         if (row.CollectionDropId == 0) return true;
 
         var groups = _spawnGroups.Where(g => g.Key.DropId == row.CollectionDropId).Select(g => g.Value).ToArray();
+
         return groups.Length > 0 && groups.All(group => group.Length > 0 && group.All(entry =>
-            _collections.GetValueOrDefault(entry.CollectionId) is { } candidate && candidate.DropId.All(_drops.ContainsKey)));
+            _collections.GetValueOrDefault(entry.CollectionId) is {} candidate && candidate.DropId.All(_drops.ContainsKey)));
     }
 
     /// <summary>Rewards of one opening: the collection's own Drop_ID, then one weighted draw per chest group.</summary>
     public IReadOnlyList<ItemGrant> Rewards(uint collectionId, Random rng)
     {
         if (!CanResolveRewards(collectionId)) return [];
+
         var row = _collections[collectionId];
         var grants = row.DropId.SelectMany(id => _drops[id]).ToList();
 
@@ -121,7 +128,7 @@ public sealed class CollectionAssets
 
         foreach (var group in _spawnGroups.Where(g => g.Key.DropId == row.CollectionDropId).OrderBy(g => g.Key.GroupId))
         {
-            if (Draw(group.Value, rng) is { } drawn && drawn != collectionId)
+            if (Draw(group.Value, rng) is {} drawn && drawn != collectionId)
                 grants.AddRange(_collections[drawn].DropId.SelectMany(id => _drops[id]));
         }
 
@@ -162,7 +169,7 @@ public sealed class CollectionAssets
     public bool IsTaskCollectionReward(uint type, uint task, ulong step, uint item) => _taskCollections.Values.Any(collection =>
         collection.TaskType == type && collection.TaskId == task && collection.CoversStep(step)
         && _collections[collection.TemplateId].DropId.Any(drop => _drops.TryGetValue(drop, out var grants)
-            && grants.Any(grant => grant.ItemId == item && grant.Count > 0)));
+                                                                  && grants.Any(grant => grant.ItemId == item && grant.Count > 0)));
 
     /// <summary>"a,b,c" as rounded integers, or null when the text does not hold three numbers.</summary>
     private static (int A, int B, int C)? Triple(string text)
@@ -189,7 +196,7 @@ public sealed class CollectionAssets
         _collections.GetValueOrDefault(collectionId)?.RewardLimitId ?? 0;
 
     public RefreshPeriod Respawn(uint collectionId) =>
-        _collections.GetValueOrDefault(collectionId) is { } row ? _limits.PeriodById(row.RefreshConfigId) : RefreshPeriod.None;
+        _collections.GetValueOrDefault(collectionId) is {} row ? _limits.PeriodById(row.RefreshConfigId) : RefreshPeriod.None;
 
     public bool AutoDestroys(uint collectionId) =>
         _collections.GetValueOrDefault(collectionId)?.AutoDestroy ?? false;

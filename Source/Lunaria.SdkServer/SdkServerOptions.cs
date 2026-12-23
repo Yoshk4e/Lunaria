@@ -33,7 +33,6 @@ public sealed class SdkServerOptions
 
     public sealed class DatabaseOptions
     {
-
         public string PostgresUrl { get; set; } = "postgres://lunaria:1337@localhost:5432/lunaria";
 
         public int MaxConnections { get; set; } = 20;

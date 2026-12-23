@@ -8,10 +8,13 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         RefreshAffinityDay();
+
         return new SCResAffinityMemoirEventList {
             Result = 0,
-            MemoirEvents = { Affinities.Save.Characters.SelectMany(actor => actor.Visits.Memories.Select(row => ToAffinityMemory(actor.Uid, row)))
-                .OrderByDescending(row => row.CreateTs).ThenBy(row => row.EventType).ThenBy(row => row.Id).ThenBy(row => row.CharUid) }
+            MemoirEvents = {
+                Affinities.Save.Characters.SelectMany(actor => actor.Visits.Memories.Select(row => ToAffinityMemory(actor.Uid, row)))
+                    .OrderByDescending(row => row.CreateTs).ThenBy(row => row.EventType).ThenBy(row => row.Id).ThenBy(row => row.CharUid)
+            }
         };
     }
 
@@ -20,6 +23,7 @@ public sealed partial class Player
         using var operation = BeginOperation();
         var reply = new SCResAffinityReadMemoirEvent { Result = CheckAffinityCharacter(uid), CharUid = uid };
         if (reply.Result != 0) return reply;
+
         if (!Affinities.ReadMemories(uid, ids)) reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
         reply.ReadIds.AddRange(Affinities.Get(uid).Visits.Memories.Where(row => row.IsRead).Select(row => row.Id));
         return reply;

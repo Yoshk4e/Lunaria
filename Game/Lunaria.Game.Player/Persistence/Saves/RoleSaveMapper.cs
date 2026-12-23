@@ -267,7 +267,8 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("Wanted")),
         new("wanted_progress", player => System.Text.Json.JsonSerializer.Serialize(player.Wanted.Progress, SaveJson.Options),
             player => player.Changes.IsChanged("Wanted")),
-        new("wanted_obtained_gems", player => System.Text.Json.JsonSerializer.Serialize(player.Wanted.ObtainedGems.Order().ToArray(), SaveJson.Options),
+        new("wanted_obtained_gems",
+            player => System.Text.Json.JsonSerializer.Serialize(player.Wanted.ObtainedGems.Order().ToArray(), SaveJson.Options),
             player => player.Changes.IsChanged("Wanted")),
         new("patrol_cooldowns", player => System.Text.Json.JsonSerializer.Serialize(CapturePatrolCooldowns(player), SaveJson.Options),
             player => player.Changes.IsChanged("Battles"))
@@ -424,8 +425,10 @@ internal static class RoleSaveMapper
         new RoleSaveDocument.QuestsSave {
             Acceptance = player.Tasks.PendingAcceptance,
             Tracked = player.Tasks.TrackedTasks,
-            AppliedEffects = player.Tasks.AppliedEffects.Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
-            ReportedTargets = player.Tasks.ReportedTargets.Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
+            AppliedEffects = player.Tasks.AppliedEffects
+                .Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
+            ReportedTargets = player.Tasks.ReportedTargets
+                .Select(e => new RoleSaveDocument.TaskTargetRefSave { TaskType = e.Type, Action = e.Action }).ToArray(),
             Processing = player.Tasks.Processing.Values
                 .OrderBy(state => state.Type).ThenBy(state => state.TaskId)
                 .Select(state => new RoleSaveDocument.QuestSave {
@@ -581,7 +584,7 @@ internal static class RoleSaveMapper
                     StarAward = horde.StarAward
                 })
                 .ToList(),
-            Current = player.Dungeons.Current is { } current ?
+            Current = player.Dungeons.Current is {} current ?
                 new RoleSaveDocument.DungeonCurrentSave {
                     DungeonId = current.DungeonId,
                     BattleId = current.BattleId, PlayId = current.PlayId, SelectDropId = current.SelectDropId,
@@ -619,7 +622,8 @@ internal static class RoleSaveMapper
         player.Mails.LoadCompletedSurveys(document.CompletedSurveys);
         player.Equipment.Load(document.Equipment, uid => player.Characters.Get(uid)?.Level, player.Guid);
         player.Skills.LoadConstellations(document.Constellations, player.Characters);
-        if (document.Progress is { } progress)
+
+        if (document.Progress is {} progress)
         {
             player.Progress.Load(
                 progress.TeamLevel,
@@ -630,7 +634,7 @@ internal static class RoleSaveMapper
                 progress.WorldLevelSelection);
         }
 
-        if (document.Map is { } map)
+        if (document.Map is {} map)
         {
             player.Map.Load(
                 map.MapId,
@@ -764,9 +768,11 @@ internal static class RoleSaveMapper
             document.SilverCreatures?.Creatures.Select(row =>
                 new Managers.SilverCreatureState(row.UniqId, row.GrowthId, row.ItemId, row.Level)) ?? [],
             document.SilverCreatures?.InBattleUniqId ?? 0,
-            document.SilverCreatures is { } creatures ? new SliverCreatureInstituteInfo {
-                Level = creatures.InstituteLevel, Exp = creatures.InstituteExp, ClaimedLevel = creatures.ClaimedLevel
-            } : null, player.Guid);
+            document.SilverCreatures is {} creatures ?
+                new SliverCreatureInstituteInfo {
+                    Level = creatures.InstituteLevel, Exp = creatures.InstituteExp, ClaimedLevel = creatures.ClaimedLevel
+                } :
+                null, player.Guid);
 
         player.Buffs.Load(
             document.Buffs.Select(row => (row.BuffId, row.AttachUnix, row.LeftBattle)),
@@ -783,8 +789,10 @@ internal static class RoleSaveMapper
             document.Dungeons?.Finishes.Select(row => (row.DungeonId, row.Count)) ?? [],
             document.Dungeons?.Types.Select(row => (row.TypeId, row.UsedDay, row.UsedWeek, row.Anchor)) ?? [],
             document.Dungeons?.Hordes.Select(row => (row.HordeId, row.KillCount, row.StarAward)) ?? [],
-            document.Dungeons?.Current is { } current ? new DungeonRun(current.DungeonId, current.BattleId,
-                current.PlayId, current.SelectDropId, current.ContinuousTimes, current.StaminaPaid, current.LastCompletedBattle) : null,
+            document.Dungeons?.Current is {} current ?
+                new DungeonRun(current.DungeonId, current.BattleId,
+                    current.PlayId, current.SelectDropId, current.ContinuousTimes, current.StaminaPaid, current.LastCompletedBattle) :
+                null,
             document.Dungeons?.Selections ?? [], document.Dungeons?.UnlockedGroups ?? [],
             player.UtcNow);
         player.Dungeons.LoadPendingRewards(document.Dungeons?.PendingRewards ?? [], player.UtcNow);
@@ -796,6 +804,7 @@ internal static class RoleSaveMapper
             FromWantedRunSave(document.WantedRun), document.WantedObtainedGems);
         player.Wanted.LoadProgress(document.WantedProgress);
         player.LeaveWantedMapOnLogin();
+
         player.Battles.LoadPatrolCooldowns(document.PatrolCooldowns
             .Select(row => (row.ClusterId, DateTimeOffset.FromUnixTimeSeconds(row.UntilUnix))));
         player.LoadTemporaryTeams(document.TemporarySelections, document.ActiveTemporaryTeam, document.SuspendedStoryTeam);
@@ -846,7 +855,7 @@ internal static class RoleSaveMapper
                 CoinsTotal = run.CoinsTotal,
                 CoinsCurrent = run.CoinsCurrent,
                 ReviveCount = run.ReviveCount,
-                ResetPoint = run.ResetPoint is { } point ?
+                ResetPoint = run.ResetPoint is {} point ?
                     new RoleSaveDocument.WantedResetPointSave {
                         Id = point.Id,
                         X = point.X,
@@ -879,7 +888,8 @@ internal static class RoleSaveMapper
                     run.Current.EventId,
                     run.Current.EventDone,
                     run.Current.Awards
-                        .Select(award => new WantedStepAward(award.AwardId, award.Uid, award.Type, award.Options.ToList(), award.Chosen) { Gems = award.Gems, RefreshNum = award.RefreshNum })
+                        .Select(award => new WantedStepAward(award.AwardId, award.Uid, award.Type, award.Options.ToList(), award.Chosen)
+                            { Gems = award.Gems, RefreshNum = award.RefreshNum })
                         .ToList()),
                 run.History.ToList(),
                 run.Blesses.ToList(),
@@ -889,7 +899,7 @@ internal static class RoleSaveMapper
                 run.Relics.ToList(),
                 run.CoinsTotal,
                 run.ReviveCount,
-                run.ResetPoint is { } point ? (point.Id, point.X, point.Y, point.Z) : null,
+                run.ResetPoint is {} point ? (point.Id, point.X, point.Y, point.Z) : null,
                 run.Adventures
                     .Select(adventure => new WantedAdventure(
                         adventure.AdventureId, adventure.ContentId, adventure.DialogId, adventure.OptionResult))

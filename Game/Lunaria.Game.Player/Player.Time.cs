@@ -14,7 +14,8 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation(now);
         // Moving the system clock backward must not reset daily counters.
-        if (_lastTimeSettlement is { } previous && now < previous) return [];
+        if (_lastTimeSettlement is {} previous && now < previous) return [];
+
         _lastTimeSettlement = now;
         ExpireInventory(now);
         var messages = new List<IMessage>();
@@ -28,10 +29,11 @@ public sealed partial class Player
         ReissueExpiredBigMonthCardRewards(now);
         RetryStoredCreatures();
         RetryStoredMotives(now);
+
         if (DailyMissions.AdvanceTime(now))
             messages.Add(new SCDailyMissionNtf { Data = DailyMissions.ToDailyMissionData(now) });
 
-        if (RespawnedCollections(now) is { } respawned) messages.Add(respawned);
+        if (RespawnedCollections(now) is {} respawned) messages.Add(respawned);
         messages.AddRange(RespawnedPatrols(now));
         messages.AddRange(AdvanceExposeDay());
         if (LockPicking.Settle(WorldSkills.LockPinDurability, now)) messages.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
@@ -40,10 +42,12 @@ public sealed partial class Player
         RefreshAffinityDay();
         ReconcileAffinityDates();
         RefreshLetters();
+
         if (IntelRisk.Settle(now, Butlers.Scalar(Resources.Tables.ButlerSkillEffect.IntelStaminaLimit, Houses.IsOwned)))
             messages.Add(IntelRiskNotification());
 
         messages.AddRange(SettleMonthCards(now));
+
         if (TasksBootstrapped)
             foreach (var outcome in SettleServerTargets())
                 messages.AddRange(outcome.AllNotifications);

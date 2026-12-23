@@ -11,7 +11,6 @@ public sealed record WantedGemOffer(uint Id, uint Level, bool Boosted, uint Bonu
 }
 
 public sealed record WantedGemChange(WantedGemOffer Result, bool Transformation);
-
 public sealed record WantedRunRewards(uint PassId = 0, uint Experience = 0, uint TalentPoints = 0);
 
 public sealed record WantedEffectRun
@@ -49,7 +48,6 @@ public sealed record WantedStepState(
 );
 
 public sealed record WantedAdventure(uint AdventureId, uint ContentId, uint DialogId, int OptionResult);
-
 public sealed record WantedShopState(uint Id, IReadOnlyList<uint> Stock, IReadOnlyDictionary<uint, uint> Purchases);
 
 public sealed record WantedStepSnapshot(

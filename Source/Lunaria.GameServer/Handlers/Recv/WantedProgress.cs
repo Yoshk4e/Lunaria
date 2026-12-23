@@ -11,11 +11,13 @@ public sealed class HandleWantedProgress
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWantedTalentActiveReq)]
-    public Task<SCWantedTalentActiveRsp> Activate(NetContext ctx, CSWantedTalentActiveReq req) => Task.FromResult(ctx.Player.ActivateWantedTalent(req.NodeId));
+    public Task<SCWantedTalentActiveRsp> Activate(NetContext ctx, CSWantedTalentActiveReq req) =>
+        Task.FromResult(ctx.Player.ActivateWantedTalent(req.NodeId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWantedTalentResetReq)]
-    public Task<SCWantedTalentResetRsp> Reset(NetContext ctx, CSWantedTalentResetReq req) => Task.FromResult(ctx.Player.ResetWantedTalent(req.TalentId));
+    public Task<SCWantedTalentResetRsp> Reset(NetContext ctx, CSWantedTalentResetReq req) =>
+        Task.FromResult(ctx.Player.ResetWantedTalent(req.TalentId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWantedCreditData)]

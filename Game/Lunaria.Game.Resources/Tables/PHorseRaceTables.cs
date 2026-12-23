@@ -1,6 +1,10 @@
 namespace Lunaria.Game.Resources.Tables;
 
-public enum HorseTrackType { Normal = 1, Task = 2 }
+public enum HorseTrackType
+{
+    Normal = 1,
+    Task = 2
+}
 
 [GameTable("P_HorseRaceTrack.json", Root = "P_HorseRaceTrack")]
 public sealed record PHorseRaceTrack : TableRow

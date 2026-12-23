@@ -29,10 +29,12 @@ if (args.Length > 0 && args[0] == "--validate-content")
 var builder = Host.CreateApplicationBuilder(args);
 builder.Logging.ClearProviders();
 builder.Logging.AddProvider(new StylishConsoleLoggerProvider());
+
 builder.Configuration
     .SetBasePath(AppContext.BaseDirectory)
     .AddJsonFile("appsettings.json", optional: true, reloadOnChange: false)
     .AddEnvironmentVariables("LUNARIA_");
+
 builder.Services
     .AddOptions<GameServerOptions>()
     .BindConfiguration("GameServer")
@@ -45,6 +47,7 @@ builder.Services
     .Validate(o => o.AcceptLoops > 0, "AcceptLoops must be positive")
     .Validate(o => o.SessionQueueDepth > 0, "SessionQueueDepth must be positive")
     .ValidateOnStart();
+
 builder.Services.AddSingleton(sp => new GameData(
     sp.GetRequiredService<IOptions<GameServerOptions>>().Value.AssetsDir,
     sp.GetRequiredService<ILogger<GameData>>()));

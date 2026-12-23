@@ -11,6 +11,7 @@ public sealed partial class Player
     private AffinityInfo ToAffinityInfo(ulong uid)
     {
         var state = Affinities.Get(uid);
+
         return new AffinityInfo {
             CharUid = uid, Level = state.Level, Exp = state.Exp, ClaimedRewardLevel = state.ClaimedLevel,
             AssistantPos = state.AssistantPos,
@@ -18,9 +19,11 @@ public sealed partial class Player
             UnlockedMemoirPhotos = { state.Visits.Photos },
             CoverPhotoId = state.Social.CoverPhoto,
             CompletedDateTaskIds = { state.Social.CompletedDateTasks },
-            InviteLocationList = { state.Social.Invites.Select(row => new AffinityInviteLocationInfo {
-                LocationId = row.Location, InviteCnt = row.Count, ScenarioIds = { row.Scenarios }
-            }) },
+            InviteLocationList = {
+                state.Social.Invites.Select(row => new AffinityInviteLocationInfo {
+                    LocationId = row.Location, InviteCnt = row.Count, ScenarioIds = { row.Scenarios }
+                })
+            },
             RedPointInfo = new AffinityRedPointInfo {
                 CompletedCoupleActionIds = { state.Visits.CompletedActions },
                 ReadStage = state.Social.ReadStage,
@@ -29,7 +32,8 @@ public sealed partial class Player
                 ReadMemoirPhotos = { state.Social.ReadPhotos },
                 ReadMemoirEvents = { state.Visits.Memories.Where(row => row.IsRead).Select(row => row.Id) }
             },
-            TotalGiftCount = state.TotalGifts, RemainingDayGiftCnt = Affinities.RegularRemaining(uid), RemainingExtraDayGiftCnt = state.ExtraGifts
+            TotalGiftCount = state.TotalGifts, RemainingDayGiftCnt = Affinities.RegularRemaining(uid),
+            RemainingExtraDayGiftCnt = state.ExtraGifts
         };
     }
 
@@ -42,11 +46,14 @@ public sealed partial class Player
 
     private SCResAffinityInfo CreateAffinityData() => new() {
         Result = 0,
-        AffinityList = { Characters.All.Where(character => assets.Affinity.Level(character.CharacterId, 1) is not null)
-                .Select(character => ToAffinityInfo(character.InstId)) },
+        AffinityList = {
+            Characters.All.Where(character => assets.Affinity.Level(character.CharacterId, 1) is not null)
+                .Select(character => ToAffinityInfo(character.InstId))
+        },
         TotalRemainingDayGiftCnt = Affinities.RemainingGifts,
         DailyInviteRemainingCnt = Affinities.RemainingInvites,
-        TaskGiftQuotaList = { Affinities.Save.TaskQuotas.Select(quota => new TaskGiftQuotaEntry { CharId = quota.CharacterId, Cnt = quota.Count }) }
+        TaskGiftQuotaList =
+            { Affinities.Save.TaskQuotas.Select(quota => new TaskGiftQuotaEntry { CharId = quota.CharacterId, Cnt = quota.Count }) }
     };
 
     private void GainCharacterAffinity(ulong uid, ulong amount)
@@ -64,14 +71,16 @@ public sealed partial class Player
 
     private int CheckAffinityCharacter(ulong uid)
     {
-        if (Characters.Get(uid) is not { } character) return (int)EnmTextCode.EnmTextAffinityInvalidCharuid;
+        if (Characters.Get(uid) is not {} character) return (int)EnmTextCode.EnmTextAffinityInvalidCharuid;
         if (assets.Affinity.Level(character.CharacterId, 1) is null) return (int)EnmTextCode.EnmTextAffinityLeadCharuid;
+
         return assets.Affinity.Unlocked(character.CharacterId, IsGlobalConditionMet) ? 0 : (int)EnmTextCode.EnmTextInvalidArgs;
     }
 
     internal void RefreshAffinityDay()
     {
         var changed = Affinities.AdvanceDay(UtcNow);
+
         foreach (var character in Characters.All.Where(row => assets.Affinity.Level(row.CharacterId, 1) is not null))
         {
             var memories = Affinities.Get(character.InstId).Visits.Memories.Count;
@@ -79,7 +88,9 @@ public sealed partial class Player
             PublishAffinityMemories(character.InstId, memories);
         }
         if (!changed) return;
+
         var data = CreateAffinityData();
+
         _changes.Add(new SCAffinityInfoUpdateNtf {
             AffinityList = { data.AffinityList }, TotalRemainingDayGiftCnt = data.TotalRemainingDayGiftCnt,
             DailyInviteRemainingCnt = data.DailyInviteRemainingCnt, TaskGiftQuotaList = { data.TaskGiftQuotaList }

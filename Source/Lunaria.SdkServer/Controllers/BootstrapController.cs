@@ -28,6 +28,7 @@ public sealed class BootstrapController(
         };
         var world = new ClientWorld(options.Value.WorldId, options.Value.WorldName);
         var regions = Regions.ToDictionary(region => region, _ => new ClientRegionUrls(urls, [world]));
+
         return Ok(new BootstrapResponse<ClientUrlData> {
             Data = new ClientUrlData(options.Value.SkipHotupdate, "NA", regions)
         });
@@ -52,6 +53,7 @@ public sealed class BootstrapController(
         }
 
         var manifest = options.Value.HotupdateManifestPath;
+
         foreach (var candidate in new[] { manifest, Path.Combine(AppContext.BaseDirectory, manifest) })
             if (System.IO.File.Exists(candidate))
                 return File(System.IO.File.ReadAllBytes(candidate), "application/json");

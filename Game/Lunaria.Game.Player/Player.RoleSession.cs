@@ -9,10 +9,12 @@ public sealed partial class Player
     public Player CreateRoleSession()
     {
         var next = new Player(SessionId, Assets, Time, RandomSources);
-        if (Account.Id is { } accountId)
+
+        if (Account.Id is {} accountId)
         {
             next.Account.Bind(accountId, Account.AccountKey, Account.Userid, Account.BoundAt);
             next.Account.SetOrigin(Account.ChannelName, Account.Udid, Account.Origin);
+
             next.Roles.Load(Roles.All.Select(role => new RoleRow(role.Id, accountId, role.Slot,
                 role.Name, role.SecondName, role.Gender, role.Initialized, role.NameCode,
                 role.NextRenameTime, role.NextSecondRenameTime, role.LastLoginAt)));
@@ -23,6 +25,7 @@ public sealed partial class Player
     public void InitializeRoleState(DateTimeOffset now, bool hasSave = false)
     {
         using var operationTime = BeginOperation(now);
+
         if (Roles.Active() is { Initialized: true } role)
         {
             Profiles.Initialize((Msg.EnmGender)role.Gender);
@@ -30,20 +33,25 @@ public sealed partial class Player
         }
         ClearActivitySession();
         ExpireInventory(now);
+
         foreach (var motive in Motives.All.ToArray())
             if (motive.EquipedTarget != 0 && Characters.Get(motive.EquipedTarget)?.MotiveUniqId != motive.UniqId)
                 Motives.ForceClearEquip(motive.UniqId);
+
         foreach (var character in Characters.All.ToArray())
             if (character.MotiveUniqId != 0 && Motives.Get(character.MotiveUniqId)?.EquipedTarget != character.InstId)
                 Characters.ForceClearMotiveSlot(character.InstId);
 
-        Guid.Adopt(new[] { Guid.LastMinted, Balatro.Run?.RunUid ?? 0, Balatro.Run?.BlindUid ?? 0,
+        Guid.Adopt(new[] {
+            Guid.LastMinted, Balatro.Run?.RunUid ?? 0, Balatro.Run?.BlindUid ?? 0,
             Motives.All.Select(m => m.UniqId).DefaultIfEmpty().Max(),
-            Mails.Entries.Select(m => (ulong)m.MailId).DefaultIfEmpty().Max() }.Max());
+            Mails.Entries.Select(m => (ulong)m.MailId).DefaultIfEmpty().Max()
+        }.Max());
         TasksBootstrapped = false;
         Tasks.EnsureStarted();
         Vehicles.Initialize(Guid);
         InstallQuestGates();
+
         // An empty saved bag or wallet may already have been spent.
         if (!hasSave) GrantStarterState();
         else

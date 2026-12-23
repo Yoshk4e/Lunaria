@@ -10,7 +10,9 @@ public sealed class HandleLeaveBattle(Lunaria.Game.Player.Persistence.BattleLogR
     public async Task OnPacket(NetContext ctx, CSLeaveBattle req)
     {
         var refusal = ctx.Player.CurrentBattle?.Uid != req.BattleUid ? EnmTextCode.EnmTextBattleVerifyBattleUidMismatch
-            : !await reports.HasReportAsync(ctx.Player.Roles.Active()!.Id, req.BattleUid) ? EnmTextCode.EnmTextBattleVerifyLogMissing : EnmTextCode.EnmTextOk;
+            : !await reports.HasReportAsync(ctx.Player.Roles.Active()!.Id, req.BattleUid) ? EnmTextCode.EnmTextBattleVerifyLogMissing
+            : EnmTextCode.EnmTextOk;
+
         if (refusal != EnmTextCode.EnmTextOk)
         {
             await ctx.SendAsync(new SCLeaveBattle {
@@ -30,7 +32,7 @@ public sealed class HandleLeaveBattle(Lunaria.Game.Player.Persistence.BattleLogR
             BattleResult = req.BattleResult,
             // A wiped hotel (Wanted) battle is retried in place, so no respawn point is sent.
             ExtraInfo = req.BattleResult == EBattleResultType.EnmBattleResultTypeDeadFail
-                && req.BattleType is not (EBattleType.EnmBattleTypeWanted or EBattleType.EnmBattleTypeAbyss) ?
+                        && req.BattleType is not (EBattleType.EnmBattleTypeWanted or EBattleType.EnmBattleTypeAbyss) ?
                 new BattleExtraInfo {
                     RebornMapId = reborn.MapId,
                     RebornSavepoint = reborn.Savepoint
@@ -51,7 +53,7 @@ public sealed class HandleLeaveBattle(Lunaria.Game.Player.Persistence.BattleLogR
                 await ctx.NotifyAsync(outcome.WantedReward.Presentation).ConfigureAwait(false);
             }
 
-            if (ctx.Player.Wanted.ToStepNotification() is { } step)
+            if (ctx.Player.Wanted.ToStepNotification() is {} step)
                 await ctx.NotifyAsync(step).ConfigureAwait(false);
         }
     }

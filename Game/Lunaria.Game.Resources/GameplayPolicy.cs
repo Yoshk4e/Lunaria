@@ -34,23 +34,36 @@ public sealed record GameplayPolicy
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         options.Converters.Add(new JsonStringEnumConverter());
         GameplayPolicy policy;
-        try { policy = JsonSerializer.Deserialize<GameplayPolicy>(File.ReadAllText(path), options) ?? throw new JsonException("null policy"); }
+
+        try
+        {
+            policy = JsonSerializer.Deserialize<GameplayPolicy>(File.ReadAllText(path), options) ?? throw new JsonException("null policy");
+        }
         catch (Exception ex) when (ex is IOException or JsonException)
-        { throw new ResourceException(path, $"cannot load gameplay policy: {ex.Message}"); }
+        {
+            throw new ResourceException(path, $"cannot load gameplay policy: {ex.Message}");
+        }
+
         if (policy.DisabledSystems is null)
             throw new ResourceException(path, "disabledSystems must be a list");
+
         if (policy.AffinityGifts is null)
             throw new ResourceException(path, "affinityGifts must be an object");
-        if (policy.FriendDiscovery is null || policy.FriendDiscovery.SearchCooldownMilliseconds <= 0 || policy.FriendDiscovery.RecommendationCandidateLimit <= 0)
+
+        if (policy.FriendDiscovery is null || policy.FriendDiscovery.SearchCooldownMilliseconds <= 0 ||
+            policy.FriendDiscovery.RecommendationCandidateLimit <= 0)
             throw new ResourceException(path, "invalid friend discovery resource limits");
+
         if (policy.BattleReports.MaxEvents <= 0 || policy.BattleReports.MaxActors <= 0 || policy.BattleReports.MaxAttributesPerActor <= 0
             || policy.BattleReports.MaxEventBytes <= 0 || policy.BattleReports.MaxReportBytes is <= 0 or > BattleDataAssets.MaxResponseBytes)
             throw new ResourceException(path, "invalid battle-report resource limits");
+
         if (policy.Dungeons.PendingRewardLifetimeSeconds == 0
             || policy.Wanted.SelectOptions is < 1 or > 16 || policy.Wanted.DefaultCandidateWeight == 0
             || policy.Wanted.Gems.BoostChancePercent > 100 || policy.Wanted.Gems.BoostLevels < 2
             || policy.Wanted.Gems.ReshapeFromStep == 0 || policy.Wanted.Gems.TransformationsPerRoom == 0)
             throw new ResourceException(path, "invalid interval, cap or selection size");
+
         return policy;
     }
 }

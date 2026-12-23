@@ -10,6 +10,7 @@ public sealed partial class Player
     {
         ResetDailyMissionsIfDue();
         var context = ActivityContext();
+
         return new(UtcNow, id => Activities.IsOpen(id, context),
             (type, args) => GlobalEvents.Progress(type, args, CurrentGlobalProgress), DailyMissions.ActivePoint);
     }
@@ -17,19 +18,25 @@ public sealed partial class Player
     private void RefreshTaskActivities()
     {
         var resets = TaskActivities.Refresh(TaskActivityContext());
-        if (resets.Count > 0) _changes.Add(new SCTaskActivityResetNtf {
-            ActivityList = { resets.Select(id => new TaskActivityInfo { ActivityId = id, ActivityData = { TaskActivities.Query(id, UtcNow) } }) }
-        });
+
+        if (resets.Count > 0)
+            _changes.Add(new SCTaskActivityResetNtf {
+                ActivityList = {
+                    resets.Select(id => new TaskActivityInfo { ActivityId = id, ActivityData = { TaskActivities.Query(id, UtcNow) } })
+                }
+            });
     }
 
-    private int TaskActivityAccess(uint activity) => !assets.TaskActivities.HasActivity(activity)
-        ? (int)EnmTextCode.EnmTextActivityIdInvalid : Activities.AccessCode(activity, ActivityContext());
+    private int TaskActivityAccess(uint activity) => !assets.TaskActivities.HasActivity(activity) ?
+        (int)EnmTextCode.EnmTextActivityIdInvalid :
+        Activities.AccessCode(activity, ActivityContext());
 
     public SCTaskActivityDataRsp TaskActivityData(uint activity)
     {
         using var operation = BeginOperation();
         var code = TaskActivityAccess(activity);
         if (code != 0) return new() { Result = code, ActivityId = activity };
+
         RefreshTaskActivities();
         return new() { ActivityId = activity, ActivityData = { TaskActivities.Query(activity, UtcNow) } };
     }
@@ -37,17 +44,25 @@ public sealed partial class Player
     public SCTaskActivityRewardRsp ClaimActivityTask(uint task)
     {
         using var operation = BeginOperation();
-        if (assets.TaskActivities.Task(task) is not { } row) return new() { Result = (int)EnmTextCode.EnmTextTaskActivityTaskIdInvalid, ActivityTaskId = task };
+
+        if (assets.TaskActivities.Task(task) is not {} row)
+            return new() { Result = (int)EnmTextCode.EnmTextTaskActivityTaskIdInvalid, ActivityTaskId = task };
+
         var code = TaskActivityAccess(assets.TaskActivities.Group(row.GroupId)!.ActivityId);
         if (code != 0) return new() { Result = code, ActivityTaskId = task };
+
         RefreshTaskActivities();
         code = TaskActivities.CheckClaim(task, UtcNow);
         if (code != 0) return new() { Result = code, ActivityTaskId = task };
+
         TaskActivities.Claim([task]);
         var rewards = assets.TaskActivities.Rewards(task);
         DeliverActivityTaskRewards(rewards);
         RefreshActivitySnapshot();
-        return new() { ActivityTaskId = task, RewardItems = { rewards.Select(item => new ItemIdCount { ItemId = item.ItemId, Count = item.Count }) } };
+
+        return new() {
+            ActivityTaskId = task, RewardItems = { rewards.Select(item => new ItemIdCount { ItemId = item.ItemId, Count = item.Count }) }
+        };
     }
 
     public SCTaskActivityClaimAllRsp ClaimAllActivityTasks(uint activity)
@@ -55,9 +70,11 @@ public sealed partial class Player
         using var operation = BeginOperation();
         var code = TaskActivityAccess(activity);
         if (code != 0) return new() { Result = code, ActivityId = activity };
+
         RefreshTaskActivities();
         var ids = TaskActivities.Claimable(activity, UtcNow);
         if (ids.Count == 0) return new() { Result = (int)EnmTextCode.EnmTextTaskActivityNoClaimableTask, ActivityId = activity };
+
         TaskActivities.Claim(ids);
         DeliverActivityTaskRewards(ids.SelectMany(assets.TaskActivities.Rewards));
         RefreshActivitySnapshot();

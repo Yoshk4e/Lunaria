@@ -3,7 +3,6 @@ using Lunaria.GameServer.Net;
 
 namespace Lunaria.GameServer;
 
-
 public sealed class SessionRegistry
 {
     private readonly ConcurrentDictionary<string, PlayerHandle> _sessions = [];
@@ -16,7 +15,9 @@ public sealed class SessionRegistry
         while (!_sessions.TryAdd(accountKey, handle))
         {
             if (!_sessions.TryGetValue(accountKey, out var previous)) continue;
+
             if (ReferenceEquals(previous, handle)) return;
+
             await previous.RequestTakeoverAsync().ConfigureAwait(false);
             _sessions.TryRemove(new KeyValuePair<string, PlayerHandle>(accountKey, previous));
         }

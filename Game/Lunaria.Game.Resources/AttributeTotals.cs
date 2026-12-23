@@ -37,15 +37,19 @@ public readonly record struct AttributeTotals(long Base, long Add, long Multi)
         var bases = Allocate(groups.Select(group => group.Sum(row => row.Modifier.Base) * unit).ToArray());
         var additions = Allocate(groups.Select(group => group.Sum(row => row.Modifier.Add) * unit).ToArray());
         var multipliers = Allocate(groups.Select(group => group.Sum(row => row.Modifier.Multi)).ToArray());
-        return groups.Select((group, index) => new SourcedAttributeTotals(group.Key, new(bases[index], additions[index], multipliers[index]))).ToArray();
+
+        return groups.Select((group, index) => new SourcedAttributeTotals(group.Key, new(bases[index], additions[index], multipliers[index])))
+            .ToArray();
     }
 
     private static long[] Allocate(decimal[] values)
     {
         var rounded = values.Select(value => (long)decimal.Floor(value)).ToArray();
         var remainder = checked((int)((long)decimal.Floor(values.Sum()) - rounded.Sum()));
+
         // Allocate sub-unit rounding by largest remainder so sources still sum to the ordinary reply.
-        foreach (var index in Enumerable.Range(0, values.Length).OrderByDescending(index => values[index] - rounded[index]).ThenBy(index => index).Take(remainder))
+        foreach (var index in Enumerable.Range(0, values.Length).OrderByDescending(index => values[index] - rounded[index])
+                     .ThenBy(index => index).Take(remainder))
             rounded[index]++;
         return rounded;
     }

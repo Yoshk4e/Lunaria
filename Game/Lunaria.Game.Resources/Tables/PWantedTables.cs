@@ -146,7 +146,13 @@ public record PWantedPosterShop : TableRow
     public List<string> Param { get; init; } = [];
 }
 
-public enum WantedShopResource : uint { Bless = 1, Relic = 2, Creature = 3, Gem = 4 }
+public enum WantedShopResource : uint
+{
+    Bless = 1,
+    Relic = 2,
+    Creature = 3,
+    Gem = 4
+}
 
 [GameTable("P_WPShop.json", Root = "P_WPShop")]
 public record PWPShop : TableRow

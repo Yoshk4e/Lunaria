@@ -10,26 +10,35 @@ public sealed partial class BalatroManager
     private bool ValidInventory(IReadOnlyCollection<BalatroInventoryItem> inventory, uint level)
     {
         if (inventory.Count > (int)EnmSizeLimit.MaxBalatroInventoryLen || inventory.Any(row => row.Count != 1
-            || !assets.HasItem((BalatroItemType)row.ItemType, row.ItemId)
-            || row.ItemType == (uint)BalatroItemType.Joker && !Enum.IsDefined((BalatroEdition)row.Edition)
-            || row.ItemType != (uint)BalatroItemType.Joker && (row.IsEternal || row.Edition > (uint)BalatroEdition.Normal))) return false;
+                || !assets.HasItem((BalatroItemType)row.ItemType, row.ItemId)
+                || row.ItemType == (uint)BalatroItemType.Joker && !Enum.IsDefined((BalatroEdition)row.Edition)
+                || row.ItemType != (uint)BalatroItemType.Joker && (row.IsEternal || row.Edition > (uint)BalatroEdition.Normal))) return false;
+
         var negative = inventory.Count(row => row.ItemType == (uint)BalatroItemType.Joker && row.Edition == (uint)BalatroEdition.Negative);
+
         return negative <= assets.MaxNegative && (ulong)inventory.Count(row => row.ItemType == (uint)BalatroItemType.Joker)
-            <= assets.JokerSlots(level) + (ulong)negative * assets.NegativeSlots
-            && inventory.Count(row => row.ItemType is (uint)BalatroItemType.Tarot or (uint)BalatroItemType.Spectral) <= assets.MaxConsumableSlots;
+                                              <= assets.JokerSlots(level) + (ulong)negative * assets.NegativeSlots
+                                              && inventory.Count(row =>
+                                                  row.ItemType is (uint)BalatroItemType.Tarot or (uint)BalatroItemType.Spectral) <=
+                                              assets.MaxConsumableSlots;
     }
 
     public static bool ValidSnapshot(ByteString bytes)
     {
         if (bytes.Length > (int)EnmSizeLimit.MaxBalatroSnapshotLen) return false;
+
         try
         {
             var snapshot = ClientSnapshot.Parser.ParseFrom(bytes);
+
             return snapshot.PlayedHands.All(hand => Enum.IsDefined((BalatroHand)hand))
-                && snapshot.EditionCards.All(row => Enum.IsDefined((BalatroEdition)row.Edition))
-                && snapshot.HandLevels.All(row => Enum.IsDefined((BalatroHand)row.HandType));
+                   && snapshot.EditionCards.All(row => Enum.IsDefined((BalatroEdition)row.Edition))
+                   && snapshot.HandLevels.All(row => Enum.IsDefined((BalatroHand)row.HandType));
         }
-        catch (InvalidProtocolBufferException) { return false; }
+        catch (InvalidProtocolBufferException)
+        {
+            return false;
+        }
     }
 
     private static bool ValidSettlementRecords(CSBalatroEndReq request, BalatroRunInfo run) =>
@@ -43,8 +52,9 @@ public sealed partial class BalatroManager
             || (EnmBalatroRunStatus)run.RunStatus is not (Playing or Win or Lose or Gateway)
             || !Enum.IsDefined((EnmBalatroBlindStatus)run.BlindStatus) || !ValidSnapshot(run.ClientSnapshot)
             || !ValidInventory(run.Inventory, run.LevelId) || run.ShopItems.Count > (int)EnmSizeLimit.MaxBalatroShopItemLen) return false;
+
         return ((EnmBalatroRunStatus)run.RunStatus == Win || assets.Round(run.LevelId, run.RoundIndex) is not null)
-            && run.ShopItems.All(row => assets.HasItem((BalatroItemType)row.ItemType, row.ItemId)
-                && (row.ItemType != (uint)BalatroItemType.Joker || Enum.IsDefined((BalatroEdition)row.Edition)));
+               && run.ShopItems.All(row => assets.HasItem((BalatroItemType)row.ItemType, row.ItemId)
+                                           && (row.ItemType != (uint)BalatroItemType.Joker || Enum.IsDefined((BalatroEdition)row.Edition)));
     }
 }

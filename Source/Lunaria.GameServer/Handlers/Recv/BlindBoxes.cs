@@ -7,7 +7,8 @@ public sealed class HandleBlindBoxes
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsBlindboxActivityDataReq)]
-    public Task<SCBlindboxActivityDataRsp> Query(NetContext ctx, CSBlindboxActivityDataReq req) => Task.FromResult(ctx.Player.BlindBoxData(req.ActivityId));
+    public Task<SCBlindboxActivityDataRsp> Query(NetContext ctx, CSBlindboxActivityDataReq req) =>
+        Task.FromResult(ctx.Player.BlindBoxData(req.ActivityId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsBlindboxDrawReq)]

@@ -13,10 +13,13 @@ public sealed partial class FriendDiscoveryService
             AllowRecommend = ctx.Player.Profiles.Setting(EnmFriendSettingType.FriendSettingAllowRecommend) != 0
         };
         var code = AccessCode(ctx, SystemFunction.FriendRecommendSystem);
+
         if (code == 0 && ctx.Player.Profiles.Setting(EnmFriendSettingType.FriendSettingRecvSysRecommend) == 0)
             code = (int)EnmTextCode.EnmTextFriendRecvSysRecommendOff;
+
         if (code == 0 && !ctx.Player.FriendDiscovery.BeginRecommendations(ctx.Player.UtcNow))
             code = (int)EnmTextCode.EnmTextFriendReqTooFrequent;
+
         if (code != 0)
         {
             response.Result = code;
@@ -24,11 +27,14 @@ public sealed partial class FriendDiscoveryService
         }
         var role = ctx.Player.Roles.Active()!.Id;
         var relations = await social.ReadAsync(role);
+
         var excluded = relations.Select(row => row.RoleId == role ? row.PeerId : row.RoleId).Append(role)
             .Concat(ctx.Player.FriendDiscovery.RecentlyShown(ctx.Player.UtcNow).Select(id => (long)id)).ToHashSet();
+
         foreach (var candidate in await candidates.RecommendationsAsync(excluded))
         {
             if (PeerCode(ctx, candidate) != 0 || candidate.Setting(EnmFriendSettingType.FriendSettingAllowRecommend) == 0) continue;
+
             response.RecommendFriendList.Add(await ResultAsync(ctx, candidate, relations));
             if (response.RecommendFriendList.Count == ctx.Assets.Friends.RecommendationCount) break;
         }

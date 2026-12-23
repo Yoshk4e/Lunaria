@@ -1,7 +1,18 @@
 namespace Lunaria.Game.Resources.Tables;
 
-public enum WantedGemForm : uint { Base = 1, Reshaped = 2, Reformed = 3 }
-public enum WantedGemTeamLimit : uint { None, AnyMember, MainCharacter }
+public enum WantedGemForm : uint
+{
+    Base = 1,
+    Reshaped = 2,
+    Reformed = 3
+}
+
+public enum WantedGemTeamLimit : uint
+{
+    None,
+    AnyMember,
+    MainCharacter
+}
 
 [GameTable("P_WPGem.json", Root = "P_WPGem")]
 public record PWPGem : TableRow

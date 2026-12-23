@@ -8,14 +8,18 @@ public sealed class RoleNamingAssets
     private readonly PValidCodePointTable[] _characters;
     private readonly PNumberCodePointTable[] _numbers;
 
-    public RoleNamingAssets(IEnumerable<CCreateRoleConfig> config,
-        IEnumerable<PValidCodePointTable> characters, IEnumerable<PNumberCodePointTable> numbers)
+    public RoleNamingAssets(
+        IEnumerable<CCreateRoleConfig> config,
+        IEnumerable<PValidCodePointTable> characters,
+        IEnumerable<PNumberCodePointTable> numbers
+    )
     {
         var values = config.ToDictionary(row => row.Key, row => row.Value);
         NameLengthLimit = int.Parse(values[CreateRoleConstant.NameLengthLimit], CultureInfo.InvariantCulture);
         NameNumberLengthLimit = int.Parse(values[CreateRoleConstant.NameNumberLengthLimit], CultureInfo.InvariantCulture);
         _characters = characters.OrderBy(row => row.CodePointBegin).ToArray();
         _numbers = numbers.OrderBy(row => row.CodePointBegin).ToArray();
+
         if (NameLengthLimit <= 0 || NameNumberLengthLimit < 0 || _characters.Length == 0 || _numbers.Length == 0)
             throw new ResourceException("C_CreateRoleConfig.json", "Invalid role naming limits or missing character ranges.");
     }
@@ -27,10 +31,12 @@ public sealed class RoleNamingAssets
     {
         var left = 0;
         var right = _characters.Length - 1;
+
         while (left <= right)
         {
             var middle = left + (right - left) / 2;
             var range = _characters[middle];
+
             if (codePoint < range.CodePointBegin) right = middle - 1;
             else if (codePoint > range.CodePointEnd) left = middle + 1;
             else return range.CharLength;

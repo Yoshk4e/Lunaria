@@ -2,15 +2,32 @@ using System.Text.Json.Serialization;
 
 namespace Lunaria.Game.Resources.Tables;
 
-public enum ProfileCosmetic { HeadIcon, HeadFrame, Title, Decoration }
+public enum ProfileCosmetic
+{
+    HeadIcon,
+    HeadFrame,
+    Title,
+    Decoration
+}
 
 [JsonConverter(typeof(JsonStringEnumConverter<ProfileConstant>))]
 public enum ProfileConstant
 {
-    NameLengthLimit, NameByteLengthLimit, IntroductionLengthLimit, IntroductionByteLengthLimit,
-    DisplayCharacterCountLimit, ChangeNameIntervalSeconds, ProfileCacheSeconds, PSIntroductionLengthLimit,
-    PSIntroductionByteLengthLimit, PSIntroductionNumberLengthLimit, DefaultHeadIconMale,
-    DefaultHeadIconFemale, DefaultHeadFrame, DefaultTitle, DefaultProfileDecoration
+    NameLengthLimit,
+    NameByteLengthLimit,
+    IntroductionLengthLimit,
+    IntroductionByteLengthLimit,
+    DisplayCharacterCountLimit,
+    ChangeNameIntervalSeconds,
+    ProfileCacheSeconds,
+    PSIntroductionLengthLimit,
+    PSIntroductionByteLengthLimit,
+    PSIntroductionNumberLengthLimit,
+    DefaultHeadIconMale,
+    DefaultHeadIconFemale,
+    DefaultHeadFrame,
+    DefaultTitle,
+    DefaultProfileDecoration
 }
 
 [GameTable("P_HeadIconTable.json", Root = "P_HeadIconTable")]

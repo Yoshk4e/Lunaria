@@ -13,6 +13,7 @@ public sealed partial class Player
         RefreshAffinityDay();
         var reply = new SCResAffinityEvent { Result = CheckAffinityCharacter(uid) };
         if (reply.Result != 0) return reply;
+
         // Lua reports chat here. Other activity rewards must come from accepted server gameplay.
         if (type != (uint)AffinityEventType.Chat || count != 1 || parameter != 0)
         {
@@ -31,13 +32,16 @@ public sealed partial class Player
         RefreshAffinityDay();
         var reply = new SCResAffinityCoupleAction { Result = CheckAffinityCharacter(uid), CharUid = uid, CoupleActionId = action };
         if (reply.Result != 0) return reply;
+
         var character = Characters.Get(uid)!;
+
         if (!assets.Affinity.AnimationUnlocked(character.CharacterId, Affinities.Level(uid), action))
         {
             reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
             return reply;
         }
         reply.MemoirPhotoId = Affinities.CompleteCoupleAction(uid, character.CharacterId, action);
+
         if (!ApplyAffinityVisitorEvent(uid, AffinityEventType.CoupleAction))
             _changes.Add(new SCAffinityUpdateNtf { UpdateType = EnmAffinityUpdateType.Character, AffinityList = { ToAffinityInfo(uid) } });
         RefreshGlobalUnlocks();
@@ -48,10 +52,14 @@ public sealed partial class Player
     private bool ApplyAffinityVisitorEvent(ulong uid, AffinityEventType type, uint parameter = 0, uint count = 1)
     {
         var before = Affinities.Get(uid);
-        if (!Affinities.ApplyEvent(new(uid, Characters.Get(uid)!.CharacterId, type, parameter, UtcNow), AffinityTaskFinished, count)) return false;
+
+        if (!Affinities.ApplyEvent(new(uid, Characters.Get(uid)!.CharacterId, type, parameter, UtcNow), AffinityTaskFinished, count))
+            return false;
+
         PublishAffinityMemories(uid, before.Visits.Memories.Count);
         RecordAffinityStages(uid, before.Level);
         _changes.Add(new SCAffinityUpdateNtf { UpdateType = EnmAffinityUpdateType.Character, AffinityList = { ToAffinityInfo(uid) } });
+
         if (Affinities.Level(uid) > before.Level)
             RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.AffinityLevelUp), Affinities.Level(uid) - before.Level);
         return true;

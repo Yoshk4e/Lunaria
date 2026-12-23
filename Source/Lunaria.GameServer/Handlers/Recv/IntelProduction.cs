@@ -17,10 +17,12 @@ public sealed class HandleIntelProduction
         var (code, details, delivery) = ctx.Player.ClaimIntelIncome();
         await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
         var coinItem = ctx.Assets.Items.CurrencyItemFor((int)MoneyType.IntelCoin);
+
         return new SCClaimIntelIncomeRsp {
             Result = code, Details = { details },
             TotalIncome = checked((uint)details.Sum(detail => (long)detail.Income
-                + detail.TimedItems.Where(item => item.ItemId == coinItem).Sum(item => (long)item.Count)))
+                                                              + detail.TimedItems.Where(item => item.ItemId == coinItem)
+                                                                  .Sum(item => (long)item.Count)))
         };
     }
 
@@ -30,6 +32,7 @@ public sealed class HandleIntelProduction
     {
         var (code, delivery, rewards) = ctx.Player.UpgradeIntelCenter();
         await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
+
         return new SCIntelUpgradeRsp {
             Result = code, NewLevel = ctx.Player.Houses.System.IntelLevel,
             TotalIntelCoinEarned = ctx.Player.Houses.System.IntelExperience,

@@ -32,16 +32,19 @@ public static class TextValidator
 
         uint weight = 0;
         var digits = 0;
+
         foreach (var rune in s.EnumerateRunes())
         {
-            if (rules.CharacterWeight(rune.Value) is not { } length)
+            if (rules.CharacterWeight(rune.Value) is not {} length)
                 return (int)EnmTextCode.EnmTextIllegalRoleName;
+
             weight += length;
             if (rules.IsNumber(rune.Value)) digits++;
         }
 
         if (weight > rules.NameLengthLimit)
             return (int)EnmTextCode.EnmTextRoleNameTooLong;
+
         if (digits > rules.NameNumberLengthLimit)
             return (int)EnmTextCode.EnmTextRoleNameTooManyDigits;
 

@@ -35,12 +35,14 @@ public sealed partial class Player
         return new SCTaskAcceptRsp { Result = code, TaskType = type, TaskId = id };
     }
 
-    private void RefreshTaskAcceptance(bool autoAccept = true) => QueueAcceptanceChanges(Tasks.RefreshAcceptance(AcceptanceConditionMet, autoAccept));
+    private void RefreshTaskAcceptance(bool autoAccept = true) =>
+        QueueAcceptanceChanges(Tasks.RefreshAcceptance(AcceptanceConditionMet, autoAccept));
 
     private void RefreshTaskAcceptance(List<TaskActionOutcome> outcomes)
     {
         var notifications = Tasks.RefreshAcceptance(AcceptanceConditionMet)
             .Where(notification => TasksBootstrapped || notification is not SCTaskProgressUpdateNtf).ToArray();
+
         if (outcomes.Count == 0)
             QueueAcceptanceChanges(notifications);
         else if (notifications.Length > 0)
@@ -55,15 +57,18 @@ public sealed partial class Player
     {
         // Before task bootstrap the task lists carry new tasks; acceptance updates still reach their own module.
         foreach (var notification in notifications)
-            if (TasksBootstrapped || notification is not SCTaskProgressUpdateNtf) _changes.Add(notification);
+            if (TasksBootstrapped || notification is not SCTaskProgressUpdateNtf)
+                _changes.Add(notification);
     }
 
     private bool AcceptanceConditionMet(PTaskAcceptCond condition)
     {
         var args = condition.ConditionParams;
+
         return condition.ConditionType switch {
             TaskAcceptConditionType.PlayerTeamLevel => Progress.TeamLevel >= uint.Parse(args[0], CultureInfo.InvariantCulture),
-            TaskAcceptConditionType.PlayerTaskFinish => Tasks.IsFinished(uint.Parse(args[0], CultureInfo.InvariantCulture), uint.Parse(args[1], CultureInfo.InvariantCulture)),
+            TaskAcceptConditionType.PlayerTaskFinish => Tasks.IsFinished(uint.Parse(args[0], CultureInfo.InvariantCulture),
+                uint.Parse(args[1], CultureInfo.InvariantCulture)),
             TaskAcceptConditionType.UnlockCondition => IsGlobalConditionMet(uint.Parse(args[0], CultureInfo.InvariantCulture)),
             TaskAcceptConditionType.ServerTime => UtcNow >= assets.TaskAcceptance.Time(condition.Id),
             _ => false

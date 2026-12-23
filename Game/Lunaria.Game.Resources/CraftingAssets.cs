@@ -13,14 +13,23 @@ public sealed class CraftingAssets
     {
         _recipes = data.PItemComposeRecipeTable.Values.ToDictionary(row => row.Id);
         _costs = data.PItemComposeCostTable.Values.ToDictionary(row => row.Id);
+
         _tokens = data.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.UnlockComposeRecipe)
-            .ToDictionary(row => row.Id, row => row.Param is [var target] ? target
-                : throw new ResourceException("P_ItemTable.json", $"Recipe token {row.Id} requires one target"));
+            .ToDictionary(row => row.Id,
+                row => row.Param is [var target] ?
+                    target :
+                    throw new ResourceException("P_ItemTable.json", $"Recipe token {row.Id} requires one target"));
+
         if (_recipes.Count > (int)EnmSizeLimit.MaxRecipeLen || _recipes.Values.Any(row => !Enum.IsDefined(row.ItemComposeType)
-                || !data.Items.Exists(row.ResultItemId) || row.ComposeCostId.Count == 0
-                || row.ComposeCostId.Distinct().Count() != row.ComposeCostId.Count || row.ComposeCostId.Any(id => !_costs.ContainsKey(id)))
-            || _costs.Values.Any(row => row.CostItemCount == 0 || row.CostItemId.Count == 0 || row.CostItemId.Any(id => !data.Items.Exists(id)))
-            || _tokens.Values.Any(id => !_recipes.ContainsKey(id)))
+                                                                                          || !data.Items.Exists(row.ResultItemId) ||
+                                                                                          row.ComposeCostId.Count == 0
+                                                                                          || row.ComposeCostId.Distinct().Count() !=
+                                                                                          row.ComposeCostId.Count ||
+                                                                                          row.ComposeCostId.Any(id => !_costs.ContainsKey(id)))
+                                                            || _costs.Values.Any(row =>
+                                                                row.CostItemCount == 0 || row.CostItemId.Count == 0 ||
+                                                                row.CostItemId.Any(id => !data.Items.Exists(id)))
+                                                            || _tokens.Values.Any(id => !_recipes.ContainsKey(id)))
             throw new ResourceException("Crafting catalogs", "Invalid recipes, costs or unlock tokens");
     }
 
