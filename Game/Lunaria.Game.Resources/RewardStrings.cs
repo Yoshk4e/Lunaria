@@ -2,6 +2,12 @@ namespace Lunaria.Game.Resources;
 
 internal static class RewardStrings
 {
+    public static IReadOnlyList<ItemGrant> ParseItems(uint sourceId, IEnumerable<string> values, ItemAssets items) => Parse(sourceId, values)
+        .Select(item => item with {
+            ItemId = items.Exists(item.ItemId) ? item.ItemId : items.CurrencyItemFor(checked((int)item.ItemId))
+            ?? throw new ResourceException("Reward strings", $"Unknown reward item {item.ItemId} in row {sourceId}")
+        }).ToArray();
+
     public static IReadOnlyList<ItemGrant> Parse(uint sourceId, IEnumerable<string> values)
     {
         var result = new List<ItemGrant>();

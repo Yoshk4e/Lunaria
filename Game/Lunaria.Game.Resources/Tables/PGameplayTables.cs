@@ -74,6 +74,10 @@ public record PBattlePass : TableRow
 {
     public uint Id { get; init; }
     public uint BpExpItem { get; init; }
+    public string StartTime { get; init; } = "";
+    public uint StartTimeType { get; init; }
+    public string EndTime { get; init; } = "";
+    public uint EndTimeType { get; init; }
 }
 
 [GameTable("P_BattlePassLevel.json", Root = "P_BattlePassLevel")]
@@ -85,40 +89,6 @@ public record PBattlePassLevel : TableRow
     public uint ExpNeed { get; init; }
     public List<string> Award { get; init; } = [];
     public bool LandmarkOrNot { get; init; }
-}
-
-[GameTable("P_HouseV2Table.json", Root = "P_HouseV2Table")]
-public record PHouseV2Table : TableRow
-{
-    public uint Id { get; init; }
-    public uint HouseType { get; init; }
-    public uint LevelGroup { get; init; }
-    public uint BaseIncome { get; init; }
-    public uint Price { get; init; }
-    public uint UnlockTaskId { get; init; }
-}
-
-[GameTable("P_HouseLevelTable.json", Root = "P_HouseLevelTable")]
-public record PHouseLevelTable : TableRow
-{
-    public uint Id { get; init; }
-    public uint GroupId { get; init; }
-    public uint Level { get; init; }
-    public uint UpgradeCost { get; init; }
-    public uint BaseIncome { get; init; }
-    public List<uint> PropertyList { get; init; } = [];
-    public List<uint> PropertyIncomeCoef { get; init; } = [];
-}
-
-[GameTable("P_HouseIndustryTable.json", Root = "P_HouseIndustryTable")]
-public record PHouseIndustryTable : TableRow
-{
-    public uint Id { get; init; }
-    public uint DropId { get; init; }
-    public uint DropInterval { get; init; }
-    public uint OnlineDropNum { get; init; }
-    public uint OfflineDropNum { get; init; }
-    public uint MaxDropNum { get; init; }
 }
 
 [GameTable("P_DailyMissionTable.json", Root = "P_DailyMissionTable")]
@@ -174,6 +144,9 @@ public record PRegionRewardDataTable : TableRow
     public uint PrograssValue { get; init; }
     public uint PrograssName { get; init; }
     public uint DropId { get; init; }
+    [System.Text.Json.Serialization.JsonPropertyName("rewardlD")]
+    public List<uint> RewardId { get; init; } = [];
+    public List<uint> RewardNum { get; init; } = [];
 }
 
 [GameTable("P_RegionSequenceTable.json", Root = "P_RegionSequenceTable")]

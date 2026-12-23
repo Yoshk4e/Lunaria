@@ -9,6 +9,124 @@ namespace Lunaria.Game.Resources;
 /// </summary>
 public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null) : IHostedService
 {
+    internal readonly Dictionary<string, CSettingConfig> CSettingConfig = [];
+    internal readonly Dictionary<string, CWorldData> CWorldData = [];
+    internal readonly Dictionary<string, PVehicleTable> PVehicleTable = [];
+    internal readonly Dictionary<string, PHorseRaceTrack> PHorseRaceTrack = [];
+    internal readonly Dictionary<string, PHorseRaceConstConfig> PHorseRaceConstConfig = [];
+    internal readonly Dictionary<string, CHorseRacingTable> CHorseRacingTable = [];
+    internal readonly Dictionary<string, CHorseRaceTrack> CHorseRaceTrack = [];
+    internal readonly Dictionary<string, PVehicleSkinTable> PVehicleSkinTable = [];
+    internal readonly Dictionary<string, PHouseInteriorButlerTable> PHouseInteriorButlerTable = [];
+    internal readonly Dictionary<string, PHouseInteriorTable> PHouseInteriorTable = [];
+    internal readonly Dictionary<string, PHouseInteriorTaskTable> PHouseInteriorTaskTable = [];
+    internal readonly Dictionary<string, PNewbieTable> PNewbieTable = [];
+    internal readonly Dictionary<string, PBalatroConst> PBalatroConst = [];
+    internal readonly Dictionary<string, PAbyssTable> PAbyssTable = [];
+    internal readonly Dictionary<string, PAffixBlackboard> PAffixBlackboard = [];
+    internal readonly Dictionary<string, COutsideAttributeSourceTable> COutsideAttributeSourceTable = [];
+    internal readonly Dictionary<string, PChatConstConfig> PChatConstConfig = [];
+    internal readonly Dictionary<string, PFriendConstConfig> PFriendConstConfig = [];
+    internal readonly Dictionary<string, CChatEmojiTable> CChatEmojiTable = [];
+    internal readonly Dictionary<string, PAbyssLayerTable> PAbyssLayerTable = [];
+    internal readonly Dictionary<string, PAbyssRoomTable> PAbyssRoomTable = [];
+    internal readonly Dictionary<string, PAbyssRewardTable> PAbyssRewardTable = [];
+    internal readonly Dictionary<string, PAbyssTargetTaskTable> PAbyssTargetTaskTable = [];
+    internal readonly Dictionary<string, PChallengeStageActivityConfig> PChallengeStageActivityConfig = [];
+    internal readonly Dictionary<string, PChallengeStageActivityLevel> PChallengeStageActivityLevel = [];
+    internal readonly Dictionary<string, PChallengeStageActivityReward> PChallengeStageActivityReward = [];
+    internal readonly Dictionary<string, PBalatroPVELevelTable> PBalatroPVELevelTable = [];
+    internal readonly Dictionary<string, PBalatroPVEFieldTable> PBalatroPVEFieldTable = [];
+    internal readonly Dictionary<string, PBalatroPlayerTable> PBalatroPlayerTable = [];
+    internal readonly Dictionary<string, PBalatroShopTable> PBalatroShopTable = [];
+    internal readonly Dictionary<string, PBalatroShopDropTable> PBalatroShopDropTable = [];
+    internal readonly Dictionary<string, PBalatroJokersTable> PBalatroJokersTable = [];
+    internal readonly Dictionary<string, PBalatroPlanetsTable> PBalatroPlanetsTable = [];
+    internal readonly Dictionary<string, PBalatroTarotsTable> PBalatroTarotsTable = [];
+    internal readonly Dictionary<string, PNewbieStageTable> PNewbieStageTable = [];
+    internal readonly Dictionary<string, PActivityTaskTable> PActivityTaskTable = [];
+    internal readonly Dictionary<string, PActivityTaskGroupTable> PActivityTaskGroupTable = [];
+    internal readonly Dictionary<string, PHouseInteriorChapterTable> PHouseInteriorChapterTable = [];
+    internal readonly Dictionary<string, PHomeDecorationMapTable> PHomeDecorationMapTable = [];
+    internal readonly Dictionary<string, PHomeDecorationSlotTable> PHomeDecorationSlotTable = [];
+    internal readonly Dictionary<string, PHomeDecorationItemTable> PHomeDecorationItemTable = [];
+    internal readonly Dictionary<string, CHomeDecorationSoftTable> CHomeDecorationSoftTable = [];
+    internal readonly Dictionary<string, PAffinityLevel> PAffinityLevel = [];
+    internal readonly Dictionary<string, PCompendiumTypeTable> PCompendiumTypeTable = [];
+    internal readonly Dictionary<string, PItemComposeRecipeTable> PItemComposeRecipeTable = [];
+    internal readonly Dictionary<string, PItemComposeCostTable> PItemComposeCostTable = [];
+    internal readonly Dictionary<string, PDuctInstanceObject> PDuctInstanceObject = [];
+    internal readonly Dictionary<string, PPuzzleInstanceTable> PPuzzleInstanceTable = [];
+    internal readonly Dictionary<string, PHomeDecorationContainerSlot> PHomeDecorationContainerSlot = [];
+    internal readonly Dictionary<string, CGameplayEntryTable> CGameplayEntryTable = [];
+    internal readonly Dictionary<string, PFollowChannelTable> PFollowChannelTable = [];
+    internal readonly Dictionary<string, PFollowAwardTable> PFollowAwardTable = [];
+    internal readonly Dictionary<string, PBlindBoxTable> PBlindBoxTable = [];
+    internal readonly Dictionary<string, PBlindBoxDropTable> PBlindBoxDropTable = [];
+    internal readonly Dictionary<string, PBlindBoxConstTable> PBlindBoxConstTable = [];
+    internal readonly Dictionary<string, PCoffeeStage> PCoffeeStage = [];
+    internal readonly Dictionary<string, PCoffeeIngre> PCoffeeIngre = [];
+    internal readonly Dictionary<string, PCoffeeAddIns> PCoffeeAddIns = [];
+    internal readonly Dictionary<string, PMultiRewardActivityTable> PMultiRewardActivityTable = [];
+    internal readonly Dictionary<string, PBigMonthCardPeriodTable> PBigMonthCardPeriodTable = [];
+    internal readonly Dictionary<string, PBigMonthCardLevelTable1> PBigMonthCardLevelTable1 = [];
+    internal readonly Dictionary<string, PBigMonthCardLevelTable2> PBigMonthCardLevelTable2 = [];
+    internal readonly Dictionary<string, PBigMonthCardLevelTable3> PBigMonthCardLevelTable3 = [];
+    internal readonly Dictionary<string, PBigMonthCardEventTable1> PBigMonthCardEventTable1 = [];
+    internal readonly Dictionary<string, PBigMonthCardEventTable2> PBigMonthCardEventTable2 = [];
+    internal readonly Dictionary<string, PBigMonthCardEventTable3> PBigMonthCardEventTable3 = [];
+    internal readonly Dictionary<string, PBigMonthCardConstConfig> PBigMonthCardConstConfig = [];
+    internal readonly Dictionary<string, PPurchaseRewardConfig> PPurchaseRewardConfig = [];
+    internal readonly Dictionary<string, PHuntTable> PHuntTable = [];
+    internal readonly Dictionary<string, PHuntStageTable> PHuntStageTable = [];
+    internal readonly Dictionary<string, PHuntNodeTable> PHuntNodeTable = [];
+    internal readonly Dictionary<string, PHuntRefreshBoardTable> PHuntRefreshBoardTable = [];
+    internal readonly Dictionary<string, PHuntRefreshCostConfigTable> PHuntRefreshCostConfigTable = [];
+    internal readonly Dictionary<string, PHuntRefreshWeightConfigTable> PHuntRefreshWeightConfigTable = [];
+    internal readonly Dictionary<string, PHuntConstConfigTable> PHuntConstConfigTable = [];
+    internal readonly Dictionary<string, PNewspaperMessage> PNewspaperMessage = [];
+    internal readonly Dictionary<string, PNewspaperConst> PNewspaperConst = [];
+    internal readonly Dictionary<string, CNewspaperMessage> CNewspaperMessage = [];
+    internal readonly Dictionary<string, CNewspaperPublishFeedback> CNewspaperPublishFeedback = [];
+    internal readonly Dictionary<string, PWorldSkillTreeNodeTable> PWorldSkillTreeNodeTable = [];
+    internal readonly Dictionary<string, PWorldSkillTreeNodeLevelTable> PWorldSkillTreeNodeLevelTable = [];
+    internal readonly Dictionary<string, PLockPinTable> PLockPinTable = [];
+    internal readonly Dictionary<string, PLockPickingLevelTable> PLockPickingLevelTable = [];
+    internal readonly Dictionary<string, PLockInstanceTable> PLockInstanceTable = [];
+    internal readonly Dictionary<string, PLockDifficultyTable> PLockDifficultyTable = [];
+    internal readonly Dictionary<string, PNpcInteractDispatchTable> PNpcInteractDispatchTable = [];
+    internal readonly Dictionary<string, PCompendiumContentTable> PCompendiumContentTable = [];
+    internal readonly Dictionary<string, PCompendiumAwardTable> PCompendiumAwardTable = [];
+    internal readonly Dictionary<string, PUrbanMemoryTable> PUrbanMemoryTable = [];
+    internal readonly Dictionary<string, PUrbanMemoryLevelGroupTable> PUrbanMemoryLevelGroupTable = [];
+    internal readonly Dictionary<string, PObserveCollectionTable> PObserveCollectionTable = [];
+    internal readonly Dictionary<string, PAffinityGift> PAffinityGift = [];
+    internal readonly Dictionary<string, PAffinityAssistantPos> PAffinityAssistantPos = [];
+    internal readonly Dictionary<string, CAffinityCharacterBaseInfo> CAffinityCharacterBaseInfo = [];
+    internal readonly Dictionary<string, PTextMaskTable> PTextMaskTable = [];
+    internal readonly Dictionary<string, PAffinityCommon> PAffinityCommon = [];
+    internal readonly Dictionary<string, PAffinityEvent> PAffinityEvent = [];
+    internal readonly Dictionary<string, CAffinityEvent> CAffinityEvent = [];
+    internal readonly Dictionary<string, PAffinityInteractionReward> PAffinityInteractionReward = [];
+    internal readonly Dictionary<string, CAffinityInviteLocation> CAffinityInviteLocation = [];
+    internal readonly Dictionary<string, PAffinityCharacterTask> PAffinityCharacterTask = [];
+    internal readonly Dictionary<string, PLetters> PLetters = [];
+    internal readonly Dictionary<string, PLetterReplyContent> PLetterReplyContent = [];
+    internal readonly Dictionary<string, PHouseInteriorButlerSkillTable> PHouseInteriorButlerSkillTable = [];
+    internal readonly Dictionary<string, PTaskAcceptTable> PTaskAcceptTable = [];
+    internal readonly Dictionary<string, PTaskAcceptCond> PTaskAcceptCond = [];
+    internal readonly Dictionary<string, PTaskAcceptCondType> PTaskAcceptCondType = [];
+    internal readonly Dictionary<string, CSettingTypeDiscreteDisplay> CSettingTypeDiscreteDisplay = [];
+    internal readonly Dictionary<string, CSettingTypeInputKeyDisplay> CSettingTypeInputKeyDisplay = [];
+    internal readonly Dictionary<string, CCreateRoleConfig> CCreateRoleConfig = [];
+    internal readonly Dictionary<string, PWPCreatureLevelTable> PWPCreatureLevelTable = [];
+    internal readonly Dictionary<string, SWantedPosterEventPoolTable> SWantedPosterEventPoolTable = [];
+    internal readonly Dictionary<string, PWPGem> PWPGem = [];
+    internal readonly Dictionary<string, PWPGemPool> PWPGemPool = [];
+    internal readonly Dictionary<string, PWPGemRecommend> PWPGemRecommend = [];
+    internal readonly Dictionary<string, PWPCreatureFightAttrTable> PWPCreatureFightAttrTable = [];
+    internal readonly Dictionary<string, PValidCodePointTable> PValidCodePointTable = [];
+    internal readonly Dictionary<string, PNumberCodePointTable> PNumberCodePointTable = [];
     internal readonly Dictionary<string, PGameTimeTable> PGameTimeTable = [];
     internal readonly Dictionary<string, CNPCGroupTable> CNPCGroupTable = [];
     internal readonly Dictionary<string, CSubRegionConfigReadTarget> CSubRegionConfigReadTarget = [];
@@ -39,30 +157,52 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PCharacterConstConfig> PCharacterConstConfig = [];
     internal readonly Dictionary<string, PCharacterSkillGroupTable> PCharacterSkillGroupTable = [];
     internal readonly Dictionary<string, PCharacterTable> PCharacterTable = [];
-    internal readonly Dictionary<string, PChargeAwardTable> PChargeAwardTable = [];
-    internal readonly Dictionary<string, PChargeMoneyTable> PChargeMoneyTable = [];
+    internal readonly Dictionary<string, PChargeTable> PChargeTable = [];
+    internal readonly Dictionary<string, PNewChargeMoneyTable> PNewChargeMoneyTable = [];
     internal readonly Dictionary<string, PCollectionDropTable> PCollectionDropTable = [];
     internal readonly Dictionary<string, PCollectionSubRegionMapping> PCollectionSubRegionMapping = [];
     internal readonly Dictionary<string, PCollectionTable> PCollectionTable = [];
+    internal readonly Dictionary<string, PCollectionRewardLimitTable> PCollectionRewardLimitTable = [];
     internal readonly Dictionary<string, PDailyMissionRewardTable> PDailyMissionRewardTable = [];
     internal readonly Dictionary<string, PDailyMissionTable> PDailyMissionTable = [];
     internal readonly Dictionary<string, PDevelopAttributeTable> PDevelopAttributeTable = [];
     internal readonly Dictionary<string, PDungeonsTypeTable> PDungeonsTypeTable = [];
+    internal readonly Dictionary<string, PRepeatableDungeonsGroupTable> PRepeatableDungeonsGroupTable = [];
+    internal readonly Dictionary<string, SDungeonDropTable> SDungeonDropTable = [];
     internal readonly Dictionary<string, CFixedAttributeTable> CFixedAttributeTable = [];
     internal readonly Dictionary<string, PBreakLimitTable> PBreakLimitTable = [];
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
     internal readonly Dictionary<string, PDropTableSystem> PDropTableSystem = [];
     internal readonly Dictionary<string, PFunctionalNPCTable> PFunctionalNPCTable = [];
-    internal readonly Dictionary<string, PGachaRebateTable> PGachaRebateTable = [];
-    internal readonly Dictionary<string, PGachaTable> PGachaTable = [];
+    internal readonly Dictionary<string, CGachaRebateTable> CGachaRebateTable = [];
+    internal readonly Dictionary<string, CGachaTable> CGachaTable = [];
     internal readonly Dictionary<string, PGemGlobalConfig> PGemGlobalConfig = [];
     internal readonly Dictionary<string, PGemTable> PGemTable = [];
     internal readonly Dictionary<string, PGraphicGuideTable> PGraphicGuideTable = [];
     internal readonly Dictionary<string, PHordeTable> PHordeTable = [];
     internal readonly Dictionary<string, CRepeatableDungeonsBattleTable> CRepeatableDungeonsBattleTable = [];
-    internal readonly Dictionary<string, PHouseIndustryTable> PHouseIndustryTable = [];
+    internal readonly Dictionary<string, PHouseTable> PHouseTable = [];
+    internal readonly Dictionary<string, CHouseTable> CHouseTable = [];
+    internal readonly Dictionary<string, CHouseBlock> CHouseBlock = [];
+    internal readonly Dictionary<string, CHouseZone> CHouseZone = [];
+    internal readonly Dictionary<string, PHouseGradeTable> PHouseGradeTable = [];
+    internal readonly Dictionary<string, PHouseCommTable> PHouseCommTable = [];
+    internal readonly Dictionary<string, PHouseGroupTable> PHouseGroupTable = [];
+    internal readonly Dictionary<string, PHouseTargetTable> PHouseTargetTable = [];
+    internal readonly Dictionary<string, PHouseDispatchTable> PHouseDispatchTable = [];
+    internal readonly Dictionary<string, PHouseDispatchEffectTable> PHouseDispatchEffectTable = [];
+    internal readonly Dictionary<string, PHouseCharacterTable> PHouseCharacterTable = [];
+    internal readonly Dictionary<string, PHouseGlobalEffectTable> PHouseGlobalEffectTable = [];
+    internal readonly Dictionary<string, PIntelCenterConfig> PIntelCenterConfig = [];
+    internal readonly Dictionary<string, PIntelLevel> PIntelLevel = [];
+    internal readonly Dictionary<string, PHeadIconTable> PHeadIconTable = [];
+    internal readonly Dictionary<string, PHeadFrameTable> PHeadFrameTable = [];
+    internal readonly Dictionary<string, PTitleTable> PTitleTable = [];
+    internal readonly Dictionary<string, PProfileDecorationTable> PProfileDecorationTable = [];
+    internal readonly Dictionary<string, PProfileConstConfig> PProfileConstConfig = [];
+    internal readonly Dictionary<string, PWhiteSpaceCodePointTable> PWhiteSpaceCodePointTable = [];
+    internal readonly Dictionary<string, PDoubleWidthCodePointTable> PDoubleWidthCodePointTable = [];
     internal readonly Dictionary<string, PHouseLevelTable> PHouseLevelTable = [];
-    internal readonly Dictionary<string, PHouseV2Table> PHouseV2Table = [];
     internal readonly Dictionary<string, PInsideAttributeTable> PInsideAttributeTable = [];
     internal readonly Dictionary<string, PItemEffectTable> PItemEffectTable = [];
     internal readonly Dictionary<string, PItemEffectTypeTable> PItemEffectTypeTable = [];
@@ -81,6 +221,9 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PMotiveSkinTable> PMotiveSkinTable = [];
     internal readonly Dictionary<string, PDecomposeMotiveTable> PDecomposeMotiveTable = [];
     internal readonly Dictionary<string, PDecomposeConstTable> PDecomposeConstTable = [];
+    internal readonly Dictionary<string, PDecomposeItemTable> PDecomposeItemTable = [];
+    internal readonly Dictionary<string, PExchangeTable> PExchangeTable = [];
+    internal readonly Dictionary<string, PExchangeChargeTable> PExchangeChargeTable = [];
     internal readonly Dictionary<string, PMotiveBreakTemplateTable> PMotiveBreakTemplateTable = [];
     internal readonly Dictionary<string, PMotiveLevelCostTable> PMotiveLevelCostTable = [];
     internal readonly Dictionary<string, PMotiveLevelTemplateTable> PMotiveLevelTemplateTable = [];
@@ -106,6 +249,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PShopGoodsTable> PShopGoodsTable = [];
     internal readonly Dictionary<string, PShopBuffTable> PShopBuffTable = [];
     internal readonly Dictionary<string, PShopTable> PShopTable = [];
+    internal readonly Dictionary<string, PShopGoodsPreconditionTable> PShopGoodsPreconditionTable = [];
+    internal readonly Dictionary<string, PRegionalSecurityLevel> PRegionalSecurityLevel = [];
     internal readonly Dictionary<string, PSignInActivityRewardTable> PSignInActivityRewardTable = [];
     internal readonly Dictionary<string, PSilverCreatureCommon> PSilverCreatureCommon = [];
     internal readonly Dictionary<string, PSilverCreatureInstituteLevel> PSilverCreatureInstituteLevel = [];
@@ -114,6 +259,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PSkillGrowthCostTable> PSkillGrowthCostTable = [];
     internal readonly Dictionary<string, PSkillGrowthTable> PSkillGrowthTable = [];
     internal readonly Dictionary<string, PSubRegionNPCGroup> PSubRegionNPCGroup = [];
+    internal readonly Dictionary<string, PLineMonsterLimitData> PLineMonsterLimitData = [];
+    internal readonly Dictionary<string, PRegionMonsterLimitData> PRegionMonsterLimitData = [];
     internal readonly Dictionary<string, PSubRegionTable> PSubRegionTable = [];
     internal readonly Dictionary<string, PTalentTemplateTable> PTalentTemplateTable = [];
     internal readonly Dictionary<string, PTalentSkillContentTable> PTalentSkillContentTable = [];
@@ -169,9 +316,11 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PWPAdvDialogTable> PWPAdvDialogTable = [];
     internal readonly Dictionary<string, PWPAdvOptionTable> PWPAdvOptionTable = [];
     internal readonly Dictionary<string, PWPAdventureTable> PWPAdventureTable = [];
-    internal readonly Dictionary<string, PWPBlessShop> PWPBlessShop = [];
-    internal readonly Dictionary<string, PWPCreatureShop> PWPCreatureShop = [];
-    internal readonly Dictionary<string, PWPRelicShop> PWPRelicShop = [];
+    internal readonly Dictionary<string, PWPShop> PWPShop = [];
+    internal readonly Dictionary<string, PWPTalentTable> PWPTalentTable = [];
+    internal readonly Dictionary<string, PWPTalentNodeTable> PWPTalentNodeTable = [];
+    internal readonly Dictionary<string, PWPCreditTable> PWPCreditTable = [];
+    internal readonly Dictionary<string, PWPCreditAwardTable> PWPCreditAwardTable = [];
     internal readonly Dictionary<string, SWantedPosterAwardTable> SWantedPosterAwardTable = [];
     internal readonly Dictionary<string, PWantedPosterBlessBondTable> PWantedPosterBlessBondTable = [];
     internal readonly Dictionary<string, PWantedPosterBlessTable> PWantedPosterBlessTable = [];
@@ -196,14 +345,26 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, SServerGlobalConfig> SServerGlobalConfig = [];
 
     public CharacterAssets Characters { get; private set; } = null!;
+    public HorseRaceAssets HorseRacing { get; private set; } = null!;
+    public AffinityAssets Affinity { get; private set; } = null!;
+    public MemoryAssets Memories { get; private set; } = null!;
     public AttribAssets Attribs { get; private set; } = null!;
     public InsideAttributeAssets Inside { get; private set; } = null!;
     public GlobalConfigAssets GlobalConfig { get; private set; } = null!;
+    public RoleNamingAssets RoleNaming { get; private set; } = null!;
+    public WantedCreatureAssets WantedCreatures { get; private set; } = null!;
+    public WantedEventPoolAssets WantedEventPools { get; private set; } = null!;
+    public WantedGemAssets WantedGems { get; private set; } = null!;
+    public WantedShopAssets WantedShops { get; private set; } = null!;
+    public WantedProgressAssets WantedProgress { get; private set; } = null!;
+    public WantedModifierAssets WantedModifiers { get; private set; } = null!;
     public InventoryAssets Inventory { get; private set; } = null!;
     public RookieGuideAssets RookieGuides { get; private set; } = null!;
     public ProgressionAssets Progression { get; private set; } = null!;
     public TeamExpAssets TeamExpAwards { get; private set; } = null!;
     public ItemAssets Items { get; private set; } = null!;
+    public ItemEconomyAssets ItemEconomy { get; private set; } = null!;
+    public PlayerLevelRewardAssets PlayerLevelRewards { get; private set; } = null!;
     public ItemEffectAssets ItemEffects { get; private set; } = null!;
     public MapAssets Maps { get; private set; } = null!;
     public SkillAssets Skills { get; private set; } = null!;
@@ -219,6 +380,32 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public CollectionAssets Collections { get; private set; } = null!;
     public GemAssets Gems { get; private set; } = null!;
     public ExposeAssets Expose { get; private set; } = null!;
+    public CraftingAssets Crafting { get; private set; } = null!;
+    public WindRoadAssets WindRoads { get; private set; } = null!;
+    public InteractionAssets Interactions { get; private set; } = null!;
+    public WorldSkillAssets WorldSkills { get; private set; } = null!;
+    public LockPickingAssets LockPicking { get; private set; } = null!;
+    public WantedSelectionAssets WantedSelections { get; private set; } = null!;
+    public ClientRecordAssets ClientRecords { get; private set; } = null!;
+    public FollowRewardAssets FollowRewards { get; private set; } = null!;
+    public NewspaperAssets Newspapers { get; private set; } = null!;
+    public FurnitureAssets Furniture { get; private set; } = null!;
+    public InteriorTaskAssets InteriorTasks { get; private set; } = null!;
+    public NewbieAssets Newbies { get; private set; } = null!;
+    public TaskActivityAssets TaskActivities { get; private set; } = null!;
+    public BlindBoxAssets BlindBoxes { get; private set; } = null!;
+    public CoffeeAssets Coffee { get; private set; } = null!;
+    public BalatroAssets Balatro { get; private set; } = null!;
+    public AbyssAssets Abyss { get; private set; } = null!;
+    public ChatAssets Chat { get; private set; } = null!;
+    public BattleDataAssets BattleData { get; private set; } = null!;
+    public BlackboardAssets Blackboards { get; private set; } = null!;
+    public FriendAssets Friends { get; private set; } = null!;
+    public ChallengeStageAssets ChallengeStages { get; private set; } = null!;
+    public MultiRewardAssets MultiRewards { get; private set; } = null!;
+    public BigMonthCardAssets BigMonthCards { get; private set; } = null!;
+    public MonthlyPurchaseRewardAssets MonthlyPurchaseRewards { get; private set; } = null!;
+    public HuntAssets Hunts { get; private set; } = null!;
     public TaskAssets Tasks { get; private set; } = null!;
     public GameTimeAssets GameTime { get; private set; } = null!;
     public CaseAssets Cases { get; private set; } = null!;
@@ -226,6 +413,11 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public UnlockAssets Unlocks { get; private set; } = null!;
     public BattlePassAssets BattlePasses { get; private set; } = null!;
     public HouseAssets Houses { get; private set; } = null!;
+    public HouseDispatchAssets HouseDispatch { get; private set; } = null!;
+    public ProfileAssets Profiles { get; private set; } = null!;
+    public SettingAssets Settings { get; private set; } = null!;
+    public WorldAssets Worlds { get; private set; } = null!;
+    public TaskAcceptanceAssets TaskAcceptance { get; private set; } = null!;
     public DailyMissionAssets DailyMissions { get; private set; } = null!;
     public SignInAssets SignIn { get; private set; } = null!;
     public ActivityAssets Activities { get; private set; } = null!;
@@ -239,9 +431,13 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public DropTableAssets DropTable { get; private set; } = null!;
     public BattleRewardAssets BattleRewards { get; private set; } = null!;
     public DungeonAssets Dungeons { get; private set; } = null!;
+    public DungeonRewardAssets DungeonRewards { get; private set; } = null!;
     public WantedAssets Wanted { get; private set; } = null!;
     public StarterAssets Starter { get; private set; } = null!;
     public GameplayPolicy Policy { get; private set; } = null!;
+    public FunctionDisableAssets FunctionDisable { get; private set; } = null!;
+    public VehicleAssets Vehicles { get; private set; } = null!;
+    public ButlerAssets Butlers { get; private set; } = null!;
 
     public Task StartAsync(CancellationToken cancellationToken)
     {
@@ -251,6 +447,9 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Resources.Initialize(Path.Combine(assetsDir, "tables"));
         TableLoader.Initialize(this);
         Policy = GameplayPolicy.Load(Path.Combine(assetsDir, "gameplay-policy.json"));
+        FunctionDisable = new FunctionDisableAssets(CSystemIDTable.Values, Policy.DisabledSystems);
+        WantedEventPools = new WantedEventPoolAssets(SWantedPosterEventPoolTable.Values);
+        WantedGems = new WantedGemAssets(PWPGem.Values, PWPGemPool.Values, PWPGemRecommend.Values);
 
         Inside = new InsideAttributeAssets(PInsideAttributeTable, CBattleAttributeTable);
 
@@ -258,15 +457,31 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PCharacterTable, PCharacterSkillGroupTable, PSkillGrowthTable, PBreakTemplateTable,
             PLevelUpTemplateTable, PBreakLimitTable);
         var columns = new AttributeColumns(Inside, POutsideAttributeTable);
+        WantedCreatures = new WantedCreatureAssets(PWPCreatureLevelTable.Values, PWPCreatureFightAttrTable.Values, columns);
         Attribs = new AttribAssets(PDevelopAttributeTable, CFixedAttributeTable, POutsideAttributeTable, Inside, columns);
+        if (!COutsideAttributeSourceTable.Values.Select(row => row.Id).Order().SequenceEqual(Enum.GetValues<OutsideAttributeSource>()))
+            throw new ResourceException("C_OutsideAttributeSourceTable", "Attribute source IDs differ from the native source enum");
         GlobalConfig = new GlobalConfigAssets(SServerGlobalConfig);
+        RoleNaming = new RoleNamingAssets(CCreateRoleConfig.Values, PValidCodePointTable.Values, PNumberCodePointTable.Values);
         Progression = new ProgressionAssets(PLevelUpExpTable, PTeamLevelTable, PWorldLevelTable);
         TeamExpAwards = new TeamExpAssets(PTeamExpAwardTable);
         Items = new ItemAssets(PItemTable, PItemTypeTable, PMoneyTable, PCharacterConstTable);
+        ItemEconomy = new ItemEconomyAssets(this);
         Inventory = new InventoryAssets(PBagTable, PItemTypeTable, PItemTable);
-        ItemEffects = new ItemEffectAssets(PItemTable, PItemEffectTable, PItemEffectTypeTable, POutsideBuffTable);
+        Vehicles = new VehicleAssets(this);
+        Butlers = new ButlerAssets(this, columns, Path.Combine(assetsDir, "butler-rewards.json"));
+        ItemEffects = new ItemEffectAssets(PItemTable, PItemEffectTable, PItemEffectTypeTable, POutsideBuffTable, columns);
+        if (logger is not null)
+            foreach (var missing in ItemEffects.MissingEffects)
+                logger.LogWarning("Item {ItemId} is unavailable: native item effect {EffectId} is missing", missing.ItemId, missing.EffectId);
         Maps = new MapAssets(PMapDataTable, PFunctionalNPCTable, PSavePointTemplateTable, PTeleportPointTemplateTable);
-        Expose = new ExposeAssets(PSubRegionNPCGroup, PNPCGroupEnterBattle, CNPCGroupTable);
+        Expose = new ExposeAssets(
+            PSubRegionNPCGroup, PNPCGroupEnterBattle, CNPCGroupTable,
+            PLineMonsterLimitData, PRegionMonsterLimitData, CWorldData, PSubRegionTable);
+        if (logger is not null)
+            foreach (var missing in Expose.MissingGroups)
+                logger.LogWarning("Ignoring exposure entry in subregion {SubregionId}: NPC group {NpcGroupId} has no native definition",
+                    missing.SubregionId, missing.NpcGroupId);
         Skills = new SkillAssets(PSkillGrowthTable, PSkillGrowthCostTable, Items, Policy.SkillCostItemOverrides);
         Talents = new TalentAssets(PTalentTemplateTable, PTalentNodeTable,
             PTalentSkillContentTable, PTalentAttributeContentTable, Inside);
@@ -274,19 +489,44 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
 
         Drops = new DropAssets(PFixedDropTable);
         DropTable = new DropTableAssets(SDropTable, Items);
+        Affinity = new AffinityAssets(this);
+        Memories = new MemoryAssets(this);
+        Crafting = new CraftingAssets(this);
+        WindRoads = new WindRoadAssets(this);
+        Interactions = new InteractionAssets(this);
+        WorldSkills = new WorldSkillAssets(this);
+        LockPicking = new LockPickingAssets(this);
+        WantedSelections = new WantedSelectionAssets(this);
+        ClientRecords = new ClientRecordAssets(this);
+        FollowRewards = new FollowRewardAssets(this);
+        Newspapers = new NewspaperAssets(this);
+        Furniture = new FurnitureAssets(this);
+        BlindBoxes = new BlindBoxAssets(this);
+        Coffee = new CoffeeAssets(this);
+        Balatro = new BalatroAssets(this);
+        Abyss = new AbyssAssets(this);
+        Chat = new ChatAssets(this);
+        BattleData = new BattleDataAssets(Path.Combine(assetsDir, "battle-data"));
+        Blackboards = new BlackboardAssets(this);
+        if (BattleData.Count == 0)
+            logger?.LogWarning("No encoded P_SyncBattleDataSystem rows are installed; battle-data queries will report missing AttributeIDs");
+        Friends = new FriendAssets(this);
+        MultiRewards = new MultiRewardAssets(this);
+        BigMonthCards = new BigMonthCardAssets(this);
+        MonthlyPurchaseRewards = new MonthlyPurchaseRewardAssets(this);
         BattleRewards = new BattleRewardAssets(PBattleFieldRewardTable, PBattleFieldRewardGroupTable);
-        Limits = new LimitAssets(PLimitGroupTable, PRefreshConfigTable);
+        Limits = new LimitAssets(PLimitGroupTable, PRefreshConfigTable, PCollectionRewardLimitTable);
         Mail = new MailAssets(PTemplateMailTable);
-        Shops = new ShopAssets(PShopTable, PShopGoodsTable, PShopBuffTable);
+        Shops = new ShopAssets(PShopTable, PShopGoodsTable, PShopBuffTable, PShopGoodsPreconditionTable);
 
         Motives = new MotiveAssets(this);
 
         Gacha = new GachaAssets(
-            PGachaTable, PGachaRebateTable, Characters, Motives, Items,
+            CGachaTable, CGachaRebateTable, Items,
             Path.Combine(assetsDir, "banners.json"));
         Notices = new NoticeAssets(Path.Combine(assetsDir, "notices.json"));
         Collections = new CollectionAssets(PCollectionTable, PCollectionDropTable, PWorldCollectObjTable,
-            PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values), DropTable, Limits);
+            PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values), PDropTableSystem.Values, Items, Limits);
         Gems = new GemAssets(PGemTable, PGemGlobalConfig);
 
         GameTime = new GameTimeAssets(PGameTimeTable);
@@ -297,6 +537,13 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PTasksListDailyTask, PTaskStepsDailyTask, PTaskActionsDailyTask,
             Items);
 
+        Hunts = new HuntAssets(this);
+        PlayerLevelRewards = new PlayerLevelRewardAssets(this);
+        InteriorTasks = new InteriorTaskAssets(this);
+        Newbies = new NewbieAssets(this);
+        Activities = new ActivityAssets(PNewActivityTable, Items, Policy.TaskActivityStarts);
+        TaskActivities = new TaskActivityAssets(this);
+        ChallengeStages = new ChallengeStageAssets(this);
         DailyMissions = new DailyMissionAssets(PDailyMissionTable, PDailyMissionRewardTable, Items);
         Cases = new CaseAssets(this);
         if (Cases.UnsupportedAdvanceStages.Count > 0)
@@ -305,12 +552,18 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Unlocks = new UnlockAssets(PUnlockConditionTable, PUnlockFeatureTable, CSystemIDTable,
             PGlobalEventFinishUnlock.Values.Cast<GlobalEventFinishRow>()
                 .Concat(PGlobalEventFinishNewbie.Values).Concat(PGlobalEventFinishDailyMisson.Values)
-                .Concat(PGlobalEventFinishAchievement.Values), PGlobalEventTable.Values, Achievements.Requirements.Concat(DailyMissions.Requirements));
+                .Concat(PGlobalEventFinishAchievement.Values), PGlobalEventTable.Values,
+            Achievements.Requirements.Concat(DailyMissions.Requirements).Concat(Butlers.Requirements).Concat(BigMonthCards.Requirements)
+                .Concat(InteriorTasks.Requirements).Concat(Newbies.Requirements).Concat(TaskActivities.Requirements));
         RookieGuides = new RookieGuideAssets(PGuidePlatformTable.Values, CGuideStepTable.Values);
-        BattlePasses = new BattlePassAssets(PBattlePass, PBattlePassLevel);
-        Houses = new HouseAssets(PHouseV2Table, PHouseLevelTable, PHouseIndustryTable);
+        BattlePasses = new BattlePassAssets(PBattlePass, PBattlePassLevel, Items);
+        Houses = new HouseAssets(this);
+        HouseDispatch = new HouseDispatchAssets(this);
+        Profiles = new ProfileAssets(this);
+        Settings = new SettingAssets(this);
+        Worlds = new WorldAssets(CWorldData);
+        TaskAcceptance = new TaskAcceptanceAssets(this);
 
-        Activities = new ActivityAssets(PNewActivityTable, Items);
         SignIn = new SignInAssets(Activities, PSignInActivityRewardTable, Items);
 
         RegionProgress = new RegionProgressAssets(
@@ -318,7 +571,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PSubRegionTable, PRegionTable, PRegionProgressTypeRegistTable, CSubRegionConfigReadTarget,
             PRegionProgressTableMorgue, PRegionProgressTableFour, PRegionProgressTableDayfair,
             PRegionSequenceTableMorgue, PRegionSequenceTableFour, PRegionSequenceTableDayfair,
-            PCollectionSubRegionMapping, Drops);
+            PCollectionSubRegionMapping, Items, PRegionalSecurityLevel.Values);
         SilverCreatures = new SilverCreatureAssets(this, columns);
         if (SilverCreatures.MissingGrowthItems.Count > 0)
             logger?.LogWarning("Silver creature items reference missing growth rows: {ItemIds}", string.Join(", ", SilverCreatures.MissingGrowthItems));
@@ -327,20 +580,42 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Constellations = new ConstellationAssets(PConstellationTable, PCharacterTable, Inside);
         Equipment = new EquipmentAssets(this);
         TrialLoadouts = new TrialLoadoutAssets(this);
-        Charge = new ChargeAssets(PChargeAwardTable, PChargeMoneyTable, PMonthCardTable, Items);
-        Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable, CRepeatableDungeonsBattleTable, DropTable);
+        Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices);
+        DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
+        Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,
+            CRepeatableDungeonsBattleTable, PRepeatableDungeonsGroupTable, DungeonRewards);
+        HorseRacing = new HorseRaceAssets(this);
 
         Wanted = new WantedAssets(
             PWantedPosterTable, PWantedPosterEntryTable, PWantedPosterProcessTable, PWantedPosterEventTable,
             PWantedPosterStepCountTable, PWantedPosterNPC, PWantedPosterBlessTable, PWantedPosterBlessBondTable,
             PWantedPosterRelicTable, PWantedPosterCreatureTable, PWantedPosterShop,
-            PWPBlessShop, PWPRelicShop, PWPCreatureShop, PWantedPosterRevive,
+            PWantedPosterRevive,
             PWPAdventureTable, PWPAdvContentTable, PWPAdvDialogTable, PWPAdvOptionTable,
-            PWantedPosterConfig, PWantedPosterEffect, Items, SWantedPosterAwardTable, Policy.Wanted);
+            PWantedPosterConfig, PWantedPosterEffect, SWantedPosterAwardTable, PDropTableSystem, Items);
+        WantedShops = new WantedShopAssets(PWPShop.Values, Wanted, WantedGems);
+        WantedProgress = new WantedProgressAssets(PWPTalentTable.Values, PWPTalentNodeTable.Values,
+            PWPCreditTable.Values, PWPCreditAwardTable.Values, Items);
+        WantedModifiers = new WantedModifierAssets(POutsideBuffTable.Values, columns);
 
         Starter = new StarterAssets(SPlayerIniTable, Maps, Items, Characters, GlobalConfig, Tasks);
 
         return Task.CompletedTask;
+    }
+
+    internal IReadOnlyList<ItemGrant> FixedSystemRewards(uint id)
+    {
+        var row = PDropTableSystem.Values.SingleOrDefault(row => row.Id == id);
+        if (row is null || row.SubDrops.Count != 0 || row.DropGroupId.Count != 0)
+            throw new ResourceException("P_DropTable_System.json", $"Drop {id} is missing or requires unresolved random groups");
+        var rewards = RewardStrings.Parse(id, row.FixedDrop).Select(item => Items.Exists(item.ItemId) ? item
+            : item with {
+                ItemId = Items.CurrencyItemFor(checked((int)item.ItemId))
+                ?? throw new ResourceException("P_DropTable_System.json", $"Unknown item or currency alias {item.ItemId}")
+            }).ToArray();
+        if (rewards.Length == 0)
+            throw new ResourceException("P_DropTable_System.json", $"Drop {id} has no usable fixed rewards");
+        return rewards;
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;

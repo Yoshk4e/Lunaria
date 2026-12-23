@@ -2,6 +2,26 @@ using System.Text.Json.Serialization;
 
 namespace Lunaria.Game.Resources;
 
+[JsonConverter(typeof(JsonStringEnumConverter<CreateRoleConstant>))]
+public enum CreateRoleConstant
+{
+    InitialPhase,
+    NameLengthLimit,
+    NameNumberLengthLimit,
+    SensitiveWordTimeoutSeconds,
+    PuzzleID,
+    PreScenarioID,
+    PostScenarioID_Male,
+    PostScenarioID_Female,
+    NextMapID,
+    Tips_NameTooLong,
+    Tips_NameNumberTooLong,
+    Tips_InvalidWord,
+    Tips_SensitiveWord,
+    Tips_SensitiveWordTimeout,
+    Tips_DuplicatedName
+}
+
 [JsonConverter(typeof(JsonStringEnumConverter<GemConstant>))]
 public enum GemConstant
 {
@@ -82,7 +102,14 @@ public enum WantedConstant
 {
     RuleID,
     CreatureMaxCount,
-    ReviveMaxHp
+    ReviveMaxHp,
+    GemEvolutionListLength,
+    GemMergeListLength,
+    ShopEventWaitTime,
+    CreditItemId,
+    WantedStaminaWeekFreeCnt,
+    DefaultCostAbnElem,
+    StoreJump
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ServerGlobalConstant>))]

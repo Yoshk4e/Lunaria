@@ -1,0 +1,86 @@
+{
+  "C_GameplayEntryTable": {
+    "1": {
+      "id": 1,
+      "systemFunctionType": 240,
+      "title": 1890000067,
+      "tagName": "UMG_IntelEntry_Balatro_C",
+      "bannerPath": "/Game/UI/Common/Atlas/Icon/IntelligenceCenter/IntelCenterGmae/T_IntelCenter_Gmae_Icon_000.T_IntelCenter_Gmae_Icon_000",
+      "description": 1890000111,
+      "recommendedCharacterId": [
+        1504
+      ],
+      "intelSkillId": [
+        1
+      ],
+      "previewAwardItemId": [
+        770002,
+        21100008
+      ],
+      "jumpId": 14001,
+      "staminaCostMin": 30,
+      "order": 3
+    },
+    "2": {
+      "id": 2,
+      "systemFunctionType": 241,
+      "title": 1890000066,
+      "tagName": "UMG_IntelEntry_CoffeeMake_C",
+      "bannerPath": "/Game/UI/Common/Atlas/Icon/IntelligenceCenter/IntelCenterGmae/T_IntelCenter_Gmae_Icon_001.T_IntelCenter_Gmae_Icon_001",
+      "description": 1890000112,
+      "recommendedCharacterId": [
+        1001
+      ],
+      "intelSkillId": [
+        1
+      ],
+      "previewAwardItemId": [
+        770002,
+        21100008
+      ],
+      "jumpId": 14002,
+      "staminaCostMin": 20,
+      "order": 1
+    },
+    "3": {
+      "id": 3,
+      "title": 1830900001,
+      "tagName": "UMG_IntelEntry_HorseRace_C",
+      "bannerPath": "/Game/UI/Common/Atlas/Icon/IntelligenceCenter/IntelCenterGmae/T_IntelCenter_Gmae_Icon_002.T_IntelCenter_Gmae_Icon_002",
+      "description": 1830900014,
+      "recommendedCharacterId": [
+        1001
+      ],
+      "intelSkillId": [
+        1
+      ],
+      "previewAwardItemId": [
+        770002,
+        21100008
+      ],
+      "jumpId": 14003,
+      "staminaCostMin": 30,
+      "order": 2
+    },
+    "4": {
+      "id": 4,
+      "title": 1890100001,
+      "tagName": "UMG_IntelEntry_ExposeMonster_C",
+      "bannerPath": "/Game/UI/Common/Atlas/Icon/IntelligenceCenter/IntelCenterGmae/T_IntelCenter_Gmae_Icon_002.T_IntelCenter_Gmae_Icon_002",
+      "description": 1890100002,
+      "recommendedCharacterId": [
+        1001
+      ],
+      "intelSkillId": [
+        1
+      ],
+      "previewAwardItemId": [
+        770002,
+        21100008
+      ],
+      "jumpId": 14004,
+      "staminaCostMin": 30,
+      "order": 4
+    }
+  }
+}
