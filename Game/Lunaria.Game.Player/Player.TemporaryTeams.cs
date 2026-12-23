@@ -45,13 +45,14 @@ public sealed partial class Player : TrackedObject
     private bool ValidTemporarySource(EnmTmpTeamType type, ulong source, ulong extension) => type switch {
         EnmTmpTeamType.World => assets.TmpTeams.Resolve(type, source, extension) is not null,
         EnmTmpTeamType.Map => source == Map.MapId && assets.TmpTeams.Resolve(type, source, extension) is not null,
-        EnmTmpTeamType.Dungeon => extension == 0 && source <= uint.MaxValue && assets.Dungeons.Type((uint)source) is not null,
+        EnmTmpTeamType.Dungeon => extension == 0 && source <= uint.MaxValue && assets.Dungeons.TypeInstance((uint)source) is not null,
         EnmTmpTeamType.Wanted => extension == 0 && source <= uint.MaxValue && assets.Wanted.Entry((uint)source) is not null,
+        EnmTmpTeamType.Abyss => extension == 0 && source <= uint.MaxValue && assets.Abyss.RoomById((uint)source) is not null,
         _ => false
     };
 
     private uint DungeonTeamSource(ulong dungeonId) =>
-        dungeonId <= uint.MaxValue ? assets.Dungeons.Dungeon((uint)dungeonId)?.DungeonType ?? 0 : 0;
+        assets.Dungeons.Dungeon(dungeonId)?.DungeonTypeId ?? 0;
 
     public TeamData? QueryTemporaryTeam(int type, ulong source, ulong extension = 0)
     {
@@ -59,24 +60,28 @@ public sealed partial class Player : TrackedObject
         if (!ValidTemporarySource(kind, source, extension))
             return null;
         if (ActiveTemporaryTeam is { } active && active.Type == kind && active.Source == source && active.SourceExt == extension)
-            return Teams.ToTeamData(active.TeamId, TeamManager.DefaultTeamName, active.Members);
+            return TemporaryTeamData(active);
         var selection = Selection(kind, source, extension);
-        return selection is null ? null : Teams.ToTeamData(selection.TeamId, TeamManager.DefaultTeamName, selection.Members);
+        return selection is null ? null : TemporaryTeamData(selection);
     }
 
     private TemporaryTeamSelection? Selection(EnmTmpTeamType type, ulong source, ulong extension)
     {
         if (_temporarySelections.TryGetValue((type, source, extension), out var saved))
-            return saved;
+            return type == EnmTmpTeamType.Wanted && !Wanted.MatchesRun((uint)source)
+                ? saved with { Members = saved.Members.Select(member => member with { Gems = [] }).ToArray() } : saved;
         if (type is EnmTmpTeamType.World or EnmTmpTeamType.Map)
             return CreateFixedSelection(type, source, extension);
-        return new(type, source, Teams.CurrentTeam()?.Members ?? []) { SourceExt = extension, TeamId = checked((uint)source) };
+        var members = Teams.CurrentTeam()?.Members ?? [];
+        if (type == EnmTmpTeamType.Wanted) members = members.Select(member => member with { Gems = [] }).ToArray();
+        return new(type, source, members) { SourceExt = extension, TeamId = checked((uint)source) };
     }
 
     public (int Result, TeamData? Team) UpdateTemporaryTeam(int type, ulong source, TeamData? data, ulong extension = 0)
     {
         var kind = (EnmTmpTeamType)type;
         if (!ValidTemporarySource(kind, source, extension) || data is null || Battles.Current is not null
+            || kind == EnmTmpTeamType.Abyss && Abyss.Active is not null
             || kind is EnmTmpTeamType.World or EnmTmpTeamType.Map
             || ActiveTemporaryTeam is { } active && active.Type == kind && active.Source == source && active.SourceExt == extension
             || data.TeamId != source || !ValidOwnedMembers(data.MemberData))

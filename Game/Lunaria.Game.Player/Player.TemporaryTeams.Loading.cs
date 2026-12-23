@@ -31,7 +31,7 @@ public sealed partial class Player
         };
         if (!ValidSelection(selection))
             return null;
-        if (team.Runs is { } runs && (team.Type != EnmTmpTeamType.Dungeon
+        if (team.Runs is { } runs && (team.Type is not (EnmTmpTeamType.Dungeon or EnmTmpTeamType.Abyss)
             || runs.Select(run => run.InstanceId).Distinct().Count() != runs.Count
             || runs.Any(run => team.Members.All(member => member.InstId != run.InstanceId)
                 || run.Hp < 0 || run.Hp > Characters.MaxHp(run.InstanceId)
@@ -52,15 +52,21 @@ public sealed partial class Player
             || members.Select(member => member.InstId).Distinct().Count() != members.Count
             || members.Select(member => member.CharacterId).Distinct().Count() != members.Count)
             return false;
-        var (gemCode, _) = Teams.CheckGems(members.Select(member => (member.Slot,
+        var (gemCode, _) = selection.Type == EnmTmpTeamType.Wanted && Wanted.MatchesRun((uint)selection.Source)
+            ? CheckWantedGems((uint)selection.Source, Teams.ToTeamData(selection.TeamId, TeamManager.DefaultTeamName, members))
+            : Teams.CheckGems(members.Select(member => (member.Slot,
             member.Gems.Select((gem, index) => ((uint)index + 1, gem)))),
             gem => Bag.CountOf(gem) > 0, assets.Progression.MaxGemCost(Progress.EarnedWorldLevel));
         if (gemCode != 0)
             return false;
-        if (selection.Type is not (EnmTmpTeamType.World or EnmTmpTeamType.Map))
+        var dungeonTrial = selection.Type == EnmTmpTeamType.Dungeon && selection.Trials.Count > 0;
+        if (selection.Type is not (EnmTmpTeamType.World or EnmTmpTeamType.Map) && !dungeonTrial)
             return selection.TeamId == selection.Source && selection.Trials.Count == 0
                 && members.All(member => Characters.Get(member.InstId)?.CharacterId == member.CharacterId);
-        var config = assets.TmpTeams.Resolve(selection.Type, selection.Source, selection.SourceExt);
+        var config = dungeonTrial
+            ? assets.Dungeons.Dungeons.Any(dungeon => dungeon.DungeonTypeId == selection.Source
+                && dungeon.TmpTeamId == selection.TeamId) ? assets.TmpTeams.GetBySrc(selection.TeamId) : null
+            : assets.TmpTeams.Resolve(selection.Type, selection.Source, selection.SourceExt);
         return config is not null && config.Id == selection.TeamId && selection.Trials.Count == members.Count
             && members.All(member => !Characters.Owns(member.InstId) && member.InstId != 0
                 && selection.Trials.Count(trial => trial.InstanceId == member.InstId && trial.Hp >= 0 && trial.Liquid >= 0

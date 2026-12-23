@@ -22,7 +22,8 @@ public sealed partial class Player
             || data.MemberData.Any(member => !selection.Members.Any(current => current.Slot == member.MemberSlotId
                 && current.InstId == member.InstId && current.CharacterId == member.CharacterId)))
             return reply;
-        var (code, gems) = Teams.CheckGems(data.MemberData.Select(member =>
+        var (code, gems) = kind == EnmTmpTeamType.Wanted ? CheckWantedGems((uint)source.Src, data)
+            : Teams.CheckGems(data.MemberData.Select(member =>
             (member.MemberSlotId, member.GemSlots.Select(gem => (gem.GemSlotId, gem.GemItemid)))),
             gem => Bag.CountOf(gem) > 0, assets.Progression.MaxGemCost(Progress.EarnedWorldLevel));
         reply.Result = code;
@@ -33,7 +34,7 @@ public sealed partial class Player
         if (isActive)
             ActiveTemporaryTeam = active! with { Members = members };
         reply.TmpTeamData = new TmpTeamData {
-            TeamSrc = source.Clone(), TeamData = Teams.ToTeamData(selection.TeamId, TeamManager.DefaultTeamName, members)
+            TeamSrc = source.Clone(), TeamData = TemporaryTeamData(selection with { Members = members })
         };
         return reply;
     }

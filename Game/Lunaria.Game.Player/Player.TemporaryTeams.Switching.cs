@@ -1,5 +1,6 @@
 using Lunaria.Game.Characters;
 using Lunaria.Game.Characters.Teams;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -10,6 +11,11 @@ public sealed partial class Player
     {
         if (assets.TmpTeams.Resolve(type, source, extension) is not { } config)
             return null;
+        return CreateFixedSelection(type, source, extension, config);
+    }
+
+    private TemporaryTeamSelection? CreateFixedSelection(EnmTmpTeamType type, ulong source, ulong extension, PTmpTeamTable config)
+    {
         var rows = assets.TmpTeams.MembersOf(config).Select(row => row with {
             CharacterId = assets.TmpTeams.CharacterId(row, (EnmGender)(Roles.Active()?.Gender ?? 0))
         }).ToArray();
@@ -47,18 +53,20 @@ public sealed partial class Player
             return (int)EnmTextCode.EnmTextWrongParam;
         if (type == EnmTmpTeamType.None)
         {
-            if (source.Src != 0 || source.SrcExt != 0 || InWantedRun || Dungeons.Current is not null)
+            if (source.Src != 0 || source.SrcExt != 0 || InWantedRun || InAbyss || Dungeons.Current is not null)
                 return (int)EnmTextCode.EnmTextWrongParam;
             if (ActiveTemporaryTeam is { } finished)
                 SaveActiveSelection(finished);
             ActiveTemporaryTeam = null;
             return 0;
         }
-        if (InWantedRun && (type != EnmTmpTeamType.Wanted || source.Src != Wanted.CurrentEntryId)
-            || Dungeons.Current is { } dungeon && !InWantedRun
+        if (InAbyss && (type != EnmTmpTeamType.Abyss || source.Src != AbyssRoomSource)
+            || InWantedRun && (type != EnmTmpTeamType.Wanted || source.Src != Wanted.CurrentEntryId)
+            || Dungeons.Current is { } dungeon && !InWantedRun && DungeonUsesTemporaryTeam(dungeon.DungeonId)
                 && (type != EnmTmpTeamType.Dungeon || source.Src != DungeonTeamSource(dungeon.DungeonId)))
             return (int)EnmTextCode.EnmTextWrongParam;
-        if (type == EnmTmpTeamType.Wanted && !InWantedRun
+        if (type == EnmTmpTeamType.Abyss && !InAbyss
+            || type == EnmTmpTeamType.Wanted && !InWantedRun
             || type == EnmTmpTeamType.Dungeon && Dungeons.Current is null)
             return (int)EnmTextCode.EnmTextWrongParam;
         if (!ValidTemporarySource(type, source.Src, source.SrcExt))
@@ -73,7 +81,8 @@ public sealed partial class Player
         }
         ActiveTemporaryTeam = new(type, source.Src, selection.Members.Min(member => member.Slot),
             selection.Members, selection.Trials,
-            type == EnmTmpTeamType.Dungeon ? DungeonRunVitals((uint)source.Src, selection.Members) : null) {
+            type == EnmTmpTeamType.Dungeon ? DungeonRunVitals((uint)source.Src, selection.Members)
+                : type == EnmTmpTeamType.Abyss ? AbyssRunVitals((uint)source.Src, selection.Members) : null) {
             SourceExt = source.SrcExt, TeamId = selection.TeamId, MapId = Map.MapId
         };
         return 0;
@@ -81,17 +90,19 @@ public sealed partial class Player
 
     private void SaveActiveSelection(ActiveTemporaryTeam active) =>
         _temporarySelections[(active.Type, active.Source, active.SourceExt)] = new(active.Type, active.Source, active.Members) {
-            SourceExt = active.SourceExt, TeamId = active.TeamId, Trials = active.Trials
+            SourceExt = active.SourceExt, TeamId = active.TeamId, Trials = active.Trials,
+            Members = active.Type == EnmTmpTeamType.Wanted && !Wanted.MatchesRun((uint)active.Source)
+                ? active.Members.Select(member => member with { Gems = [] }).ToArray() : active.Members
         };
 
     public bool ReconcileTemporaryTeam(bool notify = true, bool initializeMapTeam = false)
     {
         if (Battles.Current is not null)
             return false;
-        var type = InWantedRun ? EnmTmpTeamType.Wanted
-            : Dungeons.Current is not null ? EnmTmpTeamType.Dungeon : EnmTmpTeamType.None;
-        var source = type == EnmTmpTeamType.Wanted ? Wanted.CurrentEntryId
-            : type == EnmTmpTeamType.Dungeon ? DungeonTeamSource(Dungeons.Current!.Value.DungeonId) : 0;
+        var type = InAbyss ? EnmTmpTeamType.Abyss : InWantedRun ? EnmTmpTeamType.Wanted
+            : Dungeons.Current is { } dungeon && DungeonUsesTemporaryTeam(dungeon.DungeonId) ? EnmTmpTeamType.Dungeon : EnmTmpTeamType.None;
+        var source = type == EnmTmpTeamType.Abyss ? AbyssRoomSource : type == EnmTmpTeamType.Wanted ? Wanted.CurrentEntryId
+            : type == EnmTmpTeamType.Dungeon ? DungeonTeamSource(Dungeons.Current!.DungeonId) : 0;
         if (type != EnmTmpTeamType.None)
         {
             if (ActiveTemporaryTeam is { } current && current.Type == type && current.Source == source)
@@ -100,7 +111,7 @@ public sealed partial class Player
                 SuspendedStoryTeam = story;
             if (SetTemporaryTeam(type, new TeamSrc { Src = source, SrcExt = 0 }) != 0)
                 return false;
-        } else if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Dungeon or EnmTmpTeamType.Wanted } finished)
+        } else if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Dungeon or EnmTmpTeamType.Wanted or EnmTmpTeamType.Abyss } finished)
         {
             SaveActiveSelection(finished);
             ActiveTemporaryTeam = SuspendedStoryTeam is { } suspended && suspended.MapId == Map.MapId
@@ -124,8 +135,14 @@ public sealed partial class Player
         && SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = Map.MapId, SrcExt = 0 }) == 0;
 
     private IReadOnlyList<RunVitals> DungeonRunVitals(uint type, IEnumerable<TeamMemberState> members) =>
-        assets.Dungeons.Type(type) is not { } row ? [] : members.Where(member => Characters.Owns(member.InstId))
+        assets.Dungeons.TypeInstance(type) is not { } row ? [] : members.Where(member => Characters.Owns(member.InstId))
             .Select(member => new RunVitals(member.InstId,
                 TempTeamManager.Ratio(Characters.MaxHp(member.InstId), row.CharacterHpRatio),
                 TempTeamManager.Ratio(Characters.PermanentLiquidMax(member.InstId), row.CharacterPermanentLiquidRatio))).ToArray();
+
+    private IReadOnlyList<RunVitals> AbyssRunVitals(uint source, IEnumerable<TeamMemberState> members) =>
+        assets.Abyss.RoomById(source) is not { } row ? [] : members.Where(member => Characters.Owns(member.InstId))
+            .Select(member => new RunVitals(member.InstId,
+                TempTeamManager.Ratio(Characters.MaxHp(member.InstId), row.Hp),
+                TempTeamManager.Ratio(Characters.PermanentLiquidMax(member.InstId), row.Energy))).ToArray();
 }

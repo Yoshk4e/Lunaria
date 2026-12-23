@@ -25,7 +25,7 @@ public sealed partial class Player
         TeamType = (int)active.Type,
         TeamSrc = new TemporaryTeamSource(active.Source, active.SourceExt).ToProto(active.Type),
         UsingMemberSlot = active.Slot,
-        TeamData = Teams.ToTeamData(active.TeamId, TeamManager.DefaultTeamName, active.Members),
+        TeamData = TemporaryTeamData(active),
         CharacterTemporaryLiquid = { CurrentCharacterLiquid() },
         AttribData = { active.Members.Select(member => OutsideAttributes(member.InstId)) }
     } : Teams.CurTeamData(Characters);

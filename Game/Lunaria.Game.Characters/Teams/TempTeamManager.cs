@@ -28,6 +28,14 @@ public sealed class TempTeamManager(GameData assets)
     public int MaxHp(TrialCharacterContext context) => Maximum(Attributes(context), assets.Inside.Attr.Maxhp);
     public int MaxLiquid(TrialCharacterContext context) => Maximum(Attributes(context), assets.Inside.Attr.PermanentLiquidMax);
 
+    public IReadOnlyList<PBAttribDetailDataElem> AttributeDetails(TrialCharacterContext context, ulong instId, int hp, int liquid)
+    {
+        var profile = assets.Characters.AttributeProfile(context.Character.CharacterId, context.Training.Level);
+        var modifiers = assets.TrialLoadouts.SourcedModifiers(context.Character.CharacterId, context.Training, context.OwnedConstellation)
+            .Concat(context.TeamModifiers.Select(row => new SourcedAttributeModifier(OutsideAttributeSource.Buff, row)));
+        return assets.Attribs.Details(profile, assets.Characters.WithoutBreakGrowth(profile), AttribDataOf(context, instId, hp, liquid), modifiers);
+    }
+
     private Dictionary<int, AttributeTotals> Attributes(TrialCharacterContext context)
     {
         var profile = assets.Characters.AttributeProfile(context.Character.CharacterId, context.Training.Level);
