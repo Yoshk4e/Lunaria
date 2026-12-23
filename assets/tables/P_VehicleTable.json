@@ -1,0 +1,13 @@
+{
+  "P_VehicleTable": {
+    "1001": {
+      "id": 1001,
+      "pawnId": 110001,
+      "centerOffset": [
+        50,
+        0,
+        0
+      ]
+    }
+  }
+}

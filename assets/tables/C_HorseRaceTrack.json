@@ -1,0 +1,191 @@
+{
+  "C_HorseRaceTrack": {
+    "2": {
+      "id": 2,
+      "trackName": 1830908001,
+      "trackDescribe": 1830902003,
+      "trackTips": 1830902002,
+      "trackUnlockTips": 1830902004,
+      "taskTrackAim": 1830900037,
+      "trackGroupMap": "/Game/UI/Common/Atlas/Icon/HorseRace/RaceTrack/T_HorseRace_RaceTrack_02.T_HorseRace_RaceTrack_02",
+      "lockTrackGroupMap": "/Game/UI/Common/Atlas/Icon/HorseRace/RaceTrack/T_HorseRace_RaceTrack_02_Gray.T_HorseRace_RaceTrack_02_Gray",
+      "startPointUiLocation": [
+        0.0,
+        -50.0
+      ],
+      "trackMapUiLocation": [
+        255.0,
+        10.0
+      ],
+      "trackItemMap": "/Game/UI/Common/Atlas/Icon/HorseRace/StartRaceIcon/T_HorseRace_StartRaceIcon_02.T_HorseRace_StartRaceIcon_02",
+      "trackBgMap": "/Game/UI/Common/Atlas/Icon/HorseRace/RaceMap/T_HorseRace_RaceMap_02.T_HorseRace_RaceMap_02",
+      "trackReadyMap": "/Game/UI/Common/Atlas/Icon/HorseRace/CompleteRaceIcon/T_HorseRace_CompleteRaceIcon_02.T_HorseRace_CompleteRaceIcon_02",
+      "trackAiRider": [
+        "1004",
+        "1003",
+        "1006"
+      ],
+      "defaultRider": "1502",
+      "trackRoundCount": 1,
+      "extraReadyAnimId": [
+        20082
+      ],
+      "extraFinishAnimId": [
+        21009
+      ],
+      "teleportPointId": 992007,
+      "fScenarioPlayTime": [
+        0.20000000298023224,
+        0.5,
+        0.699999988079071
+      ],
+      "fScenarioPlayList": [
+        51292,
+        51294,
+        51295
+      ]
+    },
+    "6": {
+      "id": 6,
+      "trackName": 1830905001,
+      "trackDescribe": 1830905003,
+      "trackTips": 1830905002,
+      "trackUnlockTips": 1830905004,
+      "trackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Normal_06.T_HorseMap_Normal_06",
+      "lockTrackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Disable_06.T_HorseMap_Disable_06",
+      "startPointUiLocation": [
+        305.0,
+        199.0
+      ],
+      "trackMapUiLocation": [
+        -220.0,
+        0.0
+      ],
+      "trackItemMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Tab_06.T_HorseMap_Tab_06",
+      "trackBgMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_06.T_HorseMap_06",
+      "trackReadyMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Small_06.T_HorseMap_Small_06",
+      "trackAiRider": [
+        "1004",
+        "1003",
+        "1006"
+      ],
+      "trackRoundCount": 2,
+      "extraReadyAnimId": [
+        20081
+      ],
+      "teleportPointId": 2991005
+    },
+    "7": {
+      "id": 7,
+      "trackName": 1830906001,
+      "trackDescribe": 1830906003,
+      "trackTips": 1830906002,
+      "trackUnlockTips": 1830906004,
+      "trackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_Normal_07.T_HorseMap_Normal_07",
+      "lockTrackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_Disable_07.T_HorseMap_Disable_07",
+      "startPointUiLocation": [
+        -640.0,
+        17.0
+      ],
+      "trackMapUiLocation": [
+        -220.0,
+        0.0
+      ],
+      "trackItemMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_Tab_07.T_HorseMap_Tab_07",
+      "trackBgMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_07.T_HorseMap_07",
+      "trackReadyMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_Small_07.T_HorseMap_Small_07",
+      "trackAiRider": [
+        "1004",
+        "1003",
+        "1006"
+      ],
+      "trackRoundCount": 2,
+      "teleportPointId": 2991006
+    },
+    "8": {
+      "id": 8,
+      "trackName": 1830907001,
+      "trackDescribe": 1830907003,
+      "trackTips": 1830907002,
+      "trackUnlockTips": 1830907004,
+      "trackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/CompanyArea/T_HorseMap_Normal_08.T_HorseMap_Normal_08",
+      "lockTrackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/CompanyArea/T_HorseMap_Disable_08.T_HorseMap_Disable_08",
+      "startPointUiLocation": [
+        -539.0,
+        -164.0
+      ],
+      "trackMapUiLocation": [
+        -220.0,
+        0.0
+      ],
+      "trackItemMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/CompanyArea/T_HorseMap_Tab_08.T_HorseMap_Tab_08",
+      "trackBgMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/CompanyArea/T_HorseMap_08.T_HorseMap_08",
+      "trackReadyMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/CompanyArea/T_HorseMap_Small_08.T_HorseMap_Small_08",
+      "trackAiRider": [
+        "1004",
+        "1003",
+        "1006"
+      ],
+      "trackRoundCount": 2,
+      "teleportPointId": 2991007
+    },
+    "9": {
+      "id": 9,
+      "trackName": 1830905001,
+      "trackDescribe": 1830905003,
+      "trackTips": 1830905002,
+      "trackUnlockTips": 1830905004,
+      "trackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Normal_06.T_HorseMap_Normal_06",
+      "lockTrackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Disable_06.T_HorseMap_Disable_06",
+      "startPointUiLocation": [
+        305.0,
+        199.0
+      ],
+      "trackMapUiLocation": [
+        -220.0,
+        0.0
+      ],
+      "trackItemMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Tab_06.T_HorseMap_Tab_06",
+      "trackBgMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_06.T_HorseMap_06",
+      "trackReadyMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/FinancialDistrict/T_HorseMap_Small_06.T_HorseMap_Small_06",
+      "trackAiRider": [
+        "1004",
+        "1003",
+        "1006"
+      ],
+      "defaultRider": "1001",
+      "trackRoundCount": 2,
+      "extraReadyAnimId": [
+        20081
+      ],
+      "teleportPointId": 2991008
+    },
+    "10": {
+      "id": 10,
+      "trackName": 1830908001,
+      "trackDescribe": 1830908003,
+      "trackTips": 1830908002,
+      "trackUnlockTips": 1830908004,
+      "trackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/TransportationZone/T_HorseMap_Normal_10.T_HorseMap_Normal_10",
+      "lockTrackGroupMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/TransportationZone/T_HorseMap_Disable_10.T_HorseMap_Disable_10",
+      "startPointUiLocation": [
+        -320.0,
+        -50.0
+      ],
+      "trackMapUiLocation": [
+        -220.0,
+        0.0
+      ],
+      "trackItemMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/TransportationZone/T_HorseMap_Tab_10.T_HorseMap_Tab_10",
+      "trackBgMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/TransportationZone/T_HorseMap_10.T_HorseMap_10",
+      "trackReadyMap": "/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/HorseMap/TransportationZone/T_HorseMap_Small_10.T_HorseMap_Small_10",
+      "trackAiRider": [
+        "1004",
+        "1003",
+        "1006"
+      ],
+      "trackRoundCount": 2,
+      "teleportPointId": 2991009
+    }
+  }
+}

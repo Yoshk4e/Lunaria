@@ -1,0 +1,110 @@
+{
+  "P_HorseRaceTrack": {
+    "2": {
+      "id": 2,
+      "trackType": 2,
+      "ruleId": 4,
+      "mapId": 234001001001,
+      "minFinishTime": 10
+    },
+    "6": {
+      "id": 6,
+      "trackType": 1,
+      "reward1st": [
+        "770002=20",
+        "12220001=6"
+      ],
+      "reward2nd": [
+        "770002=20",
+        "1=30000"
+      ],
+      "reward3rd": [
+        "770002=20",
+        "11201003=6"
+      ],
+      "ruleId": 7,
+      "mapId": 263001123001,
+      "replayReward": [
+        "21100008=25000"
+      ],
+      "replayRiskCost": 25,
+      "minFinishTime": 20
+    },
+    "7": {
+      "id": 7,
+      "trackType": 1,
+      "reward1st": [
+        "770002=20",
+        "12220001=6"
+      ],
+      "reward2nd": [
+        "770002=20",
+        "1=30000"
+      ],
+      "reward3rd": [
+        "770002=20",
+        "11201003=6"
+      ],
+      "ruleId": 8,
+      "mapId": 270001141001,
+      "replayReward": [
+        "21100008=25000"
+      ],
+      "replayRiskCost": 25,
+      "minFinishTime": 20
+    },
+    "8": {
+      "id": 8,
+      "trackType": 1,
+      "reward1st": [
+        "770002=20",
+        "12220001=6"
+      ],
+      "reward2nd": [
+        "770002=20",
+        "1=30000"
+      ],
+      "reward3rd": [
+        "770002=20",
+        "11201003=6"
+      ],
+      "ruleId": 9,
+      "mapId": 271001125001,
+      "replayReward": [
+        "21100008=25000"
+      ],
+      "replayRiskCost": 25,
+      "minFinishTime": 20
+    },
+    "9": {
+      "id": 9,
+      "trackType": 2,
+      "ruleId": 7,
+      "mapId": 263001123001,
+      "minFinishTime": 20
+    },
+    "10": {
+      "id": 10,
+      "trackType": 1,
+      "reward1st": [
+        "770002=20",
+        "12220001=6"
+      ],
+      "reward2nd": [
+        "770002=20",
+        "1=30000"
+      ],
+      "reward3rd": [
+        "770002=20",
+        "11201003=6"
+      ],
+      "ruleId": 10,
+      "mapId": 290001001001,
+      "replayReward": [
+        "21100008=25000"
+      ],
+      "replayRiskCost": 25,
+      "minFinishTime": 20
+    }
+  }
+}

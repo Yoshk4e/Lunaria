@@ -1,0 +1,66 @@
+{
+  "P_VehicleSkinTable": {
+    "201001001": {
+      "id": 201001001,
+      "vehicleType": 1001,
+      "charaterSkinPawnId": 999,
+      "skinName": 1671000001,
+      "skinDescription": 1671000002,
+      "skinRarity": 3,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Vehicle/Tab/T_Vehicle_Tab_00.T_Vehicle_Tab_00",
+      "popupIconPath": "/Game/UI/Common/Atlas/Icon/Vehicle/StandingArt/T_Vehicle_StandingArt_00.T_Vehicle_StandingArt_00",
+      "sort": 1,
+      "showTime": "46263.5",
+      "sourceType": 1,
+      "sourceId": [
+        10801
+      ],
+      "jumpDesc": [
+        1671000020
+      ],
+      "shopProductId": 0,
+      "goodsId": 22300001
+    },
+    "201001002": {
+      "id": 201001002,
+      "vehicleType": 1001,
+      "charaterSkinPawnId": 110001002,
+      "skinName": 1671000003,
+      "skinDescription": 1671000004,
+      "skinRarity": 4,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Vehicle/Tab/T_Vehicle_Tab_01.T_Vehicle_Tab_01",
+      "popupIconPath": "/Game/UI/Common/Atlas/Icon/Vehicle/StandingArt/T_Vehicle_StandingArt_01.T_Vehicle_StandingArt_01",
+      "sort": 2,
+      "showTime": "46263.5",
+      "sourceType": 1,
+      "sourceId": [
+        11705
+      ],
+      "jumpDesc": [
+        1671000021
+      ],
+      "shopProductId": 0,
+      "goodsId": 22300002
+    },
+    "201001003": {
+      "id": 201001003,
+      "vehicleType": 1001,
+      "charaterSkinPawnId": 110001003,
+      "skinName": 1671000146,
+      "skinDescription": 1671000147,
+      "skinRarity": 5,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/Vehicle/Tab/T_Vehicle_Tab_02.T_Vehicle_Tab_02",
+      "popupIconPath": "/Game/UI/Common/Atlas/Icon/Vehicle/StandingArt/T_Vehicle_StandingArt_02.T_Vehicle_StandingArt_02",
+      "sort": 3,
+      "showTime": "46314.333333333336",
+      "sourceType": 1,
+      "sourceId": [
+        11704
+      ],
+      "jumpDesc": [
+        1671000148
+      ],
+      "goodsId": 22300003
+    }
+  }
+}

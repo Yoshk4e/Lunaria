@@ -1,0 +1,171 @@
+{
+  "C_HorseRacingTable": {
+    "1": {
+      "id": 1,
+      "gameplayId": 1001,
+      "targetLaps": 1,
+      "targetLi": 1001,
+      "readyAnimId": 0,
+      "finishAnimId": 0,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.20000000298023224
+    },
+    "2": {
+      "id": 2,
+      "gameplayId": 11141901,
+      "targetLaps": 2,
+      "targetLi": 1004,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "3": {
+      "id": 3,
+      "gameplayId": 11421901,
+      "targetLaps": 2,
+      "targetLi": 1007,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "4": {
+      "id": 4,
+      "gameplayId": 11141902,
+      "targetLaps": 1,
+      "targetLi": 1019,
+      "readyAnimId": 22501,
+      "finishAnimId": 0,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.9649999737739563
+    },
+    "5": {
+      "id": 5,
+      "gameplayId": 11261901,
+      "targetLaps": 1,
+      "targetLi": 1018,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "6": {
+      "id": 6,
+      "gameplayId": 11111901,
+      "targetLaps": 1,
+      "targetLi": 1013,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "7": {
+      "id": 7,
+      "gameplayId": 11231901,
+      "targetLaps": 2,
+      "targetLi": 1023,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "8": {
+      "id": 8,
+      "gameplayId": 11411901,
+      "targetLaps": 2,
+      "targetLi": 1028,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "9": {
+      "id": 9,
+      "gameplayId": 11251901,
+      "targetLaps": 2,
+      "targetLi": 1029,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "10": {
+      "id": 10,
+      "gameplayId": 11141901,
+      "targetLaps": 2,
+      "targetLi": 1019,
+      "readyAnimId": 22501,
+      "finishAnimId": 22502,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "991": {
+      "id": 991,
+      "gameplayId": 1002,
+      "targetLaps": 999,
+      "targetLi": 1023,
+      "readyAnimId": 0,
+      "finishAnimId": 0,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    },
+    "999": {
+      "id": 999,
+      "gameplayId": 90001999,
+      "targetLaps": 1,
+      "readyAnimId": 0,
+      "finishAnimId": 0,
+      "accompanyNpcIds": [
+        1,
+        2,
+        3
+      ],
+      "finishProcess": 0.0
+    }
+  }
+}

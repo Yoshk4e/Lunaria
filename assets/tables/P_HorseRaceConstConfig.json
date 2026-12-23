@@ -1,0 +1,9 @@
+{
+  "P_HorseRaceConstConfig": {
+    "1": {
+      "id": 1,
+      "key": "BannedCharacters",
+      "value": "1507"
+    }
+  }
+}
