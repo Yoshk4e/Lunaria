@@ -3,6 +3,7 @@ using Lunaria.Common.Tracking;
 using Lunaria.Game.Battle;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
+using Lunaria.Game.Resources;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -105,16 +106,26 @@ public sealed partial class Player
         return Dungeons.Current is {} current ? $"dungeon {current.DungeonId} in progress" : null;
     }
 
+    private bool IsStoryBossBattle(BattleSession battle) => battle.Type == EBattleType.EnmBattleTypeBoss
+        && assets.Tasks.Types.Any(type =>
+            assets.Tasks.Action(type, battle.PlayId) is {} action && (ClientTaskTarget)action.TargetType == ClientTaskTarget.StartBScenarioBattle
+            && uint.TryParse(action.ClientParam2, out var field) && field == battle.BattleFieldId
+            && Tasks.IsProcessing(type, assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, action.Id))));
+
     public BattleLeaveOutcome LeaveBattle(CSLeaveBattle report)
     {
         using var operationTime = BeginOperation();
+        var deferredData = Battles.Current is { DataKey: 0 } pending
+            && IsStoryBossBattle(pending) && report.BattleKey != 0
+            && BattleData.Matches(report.BattleKey, pending.Type, pending.PlayId);
 
         // Patrol encounters enter without battle_inst_id/monster_from_type but report them on leave,
         // so only identifiers sent at entry are checked.
         if (!Enum.IsDefined(report.BattleResult)
             || !Enum.IsDefined(report.MonsterFromType)
             || Battles.Current is {} running
-            && (running.Uid != report.BattleUid || running.PlayId != report.BattlePlayId || running.DataKey != report.BattleKey
+            && (running.Uid != report.BattleUid || running.PlayId != report.BattlePlayId
+                || running.DataKey != report.BattleKey && !deferredData
                 || !BattleData.EchoMatches(report.BattleKey, report.AntiCheatData)
                 || !ValidBattleBlackboard(report.BattleType, report.BlackboardGroup)
                 || report.BlackboardGroup == 0 && report.BlackboardChars.Count != 0
@@ -132,6 +143,17 @@ public sealed partial class Player
 
         if (blackboard is not null && Blackboards.CheckUpdate(blackboard, report.BlackboardChars) != 0)
             return new BattleLeaveOutcome((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, false, RewardDelivery.Empty, []);
+
+        // A scenario can enter before its asset handle is available. Bind the issued key
+        // only after validating the report, whether or not a zero-key start was received.
+        if (deferredData)
+        {
+            var code = Battles.BindDataKey(report.BattleType, report.BattleFieldId, report.BattleKey);
+            if (code == 0) code = Battles.Start(report.BattleType, report.BattleFieldId, report.BattleKey);
+            if (code != 0)
+                return new BattleLeaveOutcome(code, RewardDelivery.Empty, false, RewardDelivery.Empty, []);
+            _battleTrustMembers = CurrentTeamMembers().ToArray();
+        }
 
         var settlement = Battles.Leave(report.BattleType, report.BattleFieldId,
             report.BattleResult == EBattleResultType.EnmBattleResultTypeSuccess);

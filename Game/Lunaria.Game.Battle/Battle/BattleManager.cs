@@ -149,6 +149,16 @@ public sealed partial class BattleManager : TrackedObject
         return 0;
     }
 
+    public int BindDataKey(EBattleType type, uint battleFieldId, long dataKey)
+    {
+        if (dataKey == 0 || Current is not {} running || running.Type != type
+            || running.BattleFieldId != battleFieldId || running.DataKey != 0 && running.DataKey != dataKey)
+            return (int)EnmTextCode.EnmTextBattleStateNotMatch;
+
+        Current = running with { DataKey = dataKey };
+        return 0;
+    }
+
     public int Pause(EBattleType type, uint battleFieldId, bool pause)
     {
         var code = Validate(type);
