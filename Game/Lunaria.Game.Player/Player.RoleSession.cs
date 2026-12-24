@@ -56,8 +56,9 @@ public sealed partial class Player
         if (!hasSave) GrantStarterState();
         else
         {
-            Characters.GrantStarter(Guid);
-            Teams.GrantStarter(Characters);
+            var gender = (Msg.EnmGender)(Roles.Active()?.Gender ?? 0);
+            Characters.GrantStarter(Guid, gender);
+            Teams.GrantStarter(Characters, gender);
             Skills.GrantStarter(Characters);
         }
         Mails.SweepExpired(now.ToUnixTimeSeconds());

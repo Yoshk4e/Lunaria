@@ -23,20 +23,33 @@ public sealed partial class CharacterManager(GameData assets) : TrackedObject
     public bool IsEmpty => _roster.Count == 0;
     public int Count => _roster.Count;
 
-    public int GrantStarter(GuidManager guid)
+    public int GrantStarter(GuidManager guid, EnmGender gender = default)
     {
         if (_roster.Count > 0)
             return 0;
 
         var granted = 0;
 
-        foreach (var characterId in assets.Starter.Characters)
+        foreach (var characterId in assets.Starter.CharactersFor(gender))
         {
             if (Add(guid, characterId).Ok)
                 granted++;
         }
 
         return granted;
+    }
+
+    public CharacterState? SelectStarter(EnmGender gender)
+    {
+        var selected = assets.Starter.MainCharacter(gender);
+        if (InstanceOf(selected) is not null)
+            return null;
+        if (_roster.FirstOrDefault(character => assets.Starter.IsMainCharacter(character.CharacterId)) is not {} previous)
+            return null;
+
+        var character = previous with { CharacterId = selected };
+        Replace(character);
+        return character;
     }
 
     /// <summary>Skip unknown characters because missing attributes stall client loading.</summary>

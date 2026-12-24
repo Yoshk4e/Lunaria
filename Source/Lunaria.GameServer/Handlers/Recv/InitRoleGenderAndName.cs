@@ -42,6 +42,7 @@ public sealed class HandleInitRoleGenderAndName(
             };
             var row = await repo.InitializeNamingAsync(ctx.Player.Account.Id!.Value, named, ctx.Player.UtcNow).ConfigureAwait(false);
             roles.Refresh(row);
+            ctx.Player.ApplyStarterSelection();
             logger.LogInformation("role {RoleId} named with discriminator {NameCode}", row.Id, row.NameCode);
             return Reply(req, NamingOutcome.Ok, roles.Get(row.Id));
         }

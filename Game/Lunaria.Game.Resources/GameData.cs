@@ -625,7 +625,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PWPCreditTable.Values, PWPCreditAwardTable.Values, Items);
         WantedModifiers = new WantedModifierAssets(POutsideBuffTable.Values, columns);
 
-        Starter = new StarterAssets(SPlayerIniTable, Maps, Items, Characters, GlobalConfig, Tasks);
+        Starter = new StarterAssets(SPlayerIniTable, Maps, Items, Characters, GlobalConfig, Tasks, PCharacterConstConfig);
 
         return Task.CompletedTask;
     }

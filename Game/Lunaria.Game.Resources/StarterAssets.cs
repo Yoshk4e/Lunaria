@@ -1,5 +1,6 @@
 using System.Globalization;
 using Lunaria.Game.Resources.Tables;
+using Msg;
 
 namespace Lunaria.Game.Resources;
 
@@ -12,6 +13,9 @@ public sealed class StarterAssets
     private readonly MapAssets _maps;
     private readonly SPlayerIniTable _row;
     private readonly uint[] _team;
+    private readonly uint _femaleMainCharacter;
+    private readonly uint _maleMainCharacter;
+    private readonly uint _defaultMainCharacter;
 
     public StarterAssets(
         IReadOnlyDictionary<string, SPlayerIniTable> players,
@@ -19,7 +23,8 @@ public sealed class StarterAssets
         ItemAssets items,
         CharacterAssets characters,
         GlobalConfigAssets globalConfig,
-        TaskAssets tasks
+        TaskAssets tasks,
+        IReadOnlyDictionary<string, PCharacterConstConfig> constants
     )
     {
         _row = players.Values.FirstOrDefault(r => r.Id == 1)
@@ -28,6 +33,11 @@ public sealed class StarterAssets
         GameTime = ParseTod(_row.Tod);
         _maps = maps;
         _globalConfig = globalConfig;
+        _femaleMainCharacter = constants.Values.Single(row => row.Key == CharacterConstant.FemaleMainCharacterID).Value;
+        _maleMainCharacter = constants.Values.Single(row => row.Key == CharacterConstant.MaleMainCharacterID).Value;
+        if (_femaleMainCharacter == _maleMainCharacter || characters.Get(_femaleMainCharacter) is null
+            || characters.Get(_maleMainCharacter) is null)
+            throw new ResourceException("P_CharacterConstConfig.json", "both protagonists need character and skill-group rows");
 
         var grants = ParseItemColumn(_row.ItemId);
         _currency = grants.Where(g => items.IsCurrency(g.ItemId)).ToArray();
@@ -40,13 +50,17 @@ public sealed class StarterAssets
         CoinMoneyType = items.MoneyTypeOf(_currency[0].ItemId)!.Value;
 
         _characters = _row.CharacterId
-            .Where(id => characters.Exists(id) && Starter.ShippedCharacters.Contains(id))
+            .Where(characters.Exists)
             .Distinct()
             .ToArray();
 
         if (_characters.Length == 0)
             throw new ResourceException("S_PlayerIniTable.json",
-                "s_playerinitable grants no servable characters; check Starter.ShippedCharacters against the dump");
+                "s_playerinitable grants no known characters");
+
+        _defaultMainCharacter = _characters.FirstOrDefault(IsMainCharacter);
+        if (_defaultMainCharacter == 0)
+            throw new ResourceException("S_PlayerIniTable.json", "starter roster has no protagonist");
 
         _team = _row.TeamInfo.Where(_characters.Contains).Distinct().ToArray();
 
@@ -71,6 +85,21 @@ public sealed class StarterAssets
     public IReadOnlyList<uint> Characters => _characters;
 
     public IReadOnlyList<uint> Team => _team;
+
+    public bool IsMainCharacter(uint id) => id == _femaleMainCharacter || id == _maleMainCharacter;
+
+    public uint MainCharacter(EnmGender gender) => gender switch {
+        EnmGender.Male => _maleMainCharacter,
+        EnmGender.Female => _femaleMainCharacter,
+        _ => _defaultMainCharacter
+    };
+
+    public IReadOnlyList<uint> CharactersFor(EnmGender gender) => AdaptProtagonist(_characters, gender);
+
+    public IReadOnlyList<uint> TeamFor(EnmGender gender) => AdaptProtagonist(_team, gender);
+
+    private IReadOnlyList<uint> AdaptProtagonist(IEnumerable<uint> characters, EnmGender gender) =>
+        characters.Select(id => IsMainCharacter(id) ? MainCharacter(gender) : id).Distinct().ToArray();
 
     public int Satiety => (int)_row.Satiety;
 

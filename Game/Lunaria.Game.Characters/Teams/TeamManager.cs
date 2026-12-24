@@ -35,12 +35,12 @@ public sealed partial class TeamManager(GameData assets) : TrackedObject
     public IReadOnlyList<TeamState> All => _teams;
     public bool IsEmpty => _teams.Count == 0;
 
-    public bool GrantStarter(CharacterManager characters)
+    public bool GrantStarter(CharacterManager characters, EnmGender gender = default)
     {
         if (_teams.Any(t => t.Members.Count > 0))
             return false;
 
-        var members = assets.Starter.Team
+        var members = assets.Starter.TeamFor(gender)
             .Select(characters.InstanceOf)
             .OfType<CharacterState>()
             .Take(MaxMembers)

@@ -36,6 +36,15 @@ public sealed partial class SkillManager(GameData assets) : TrackedObject
         return added;
     }
 
+    public void ReconcileRoster(CharacterManager characters)
+    {
+        var owned = characters.All.SelectMany(character => assets.Characters.StartingSkillGroups(character.CharacterId))
+            .Select(group => group.Group).ToHashSet();
+        foreach (var group in _groups.Keys.Where(group => !owned.Contains(group)).ToArray())
+            _groups.Remove(group);
+        GrantStarter(characters);
+    }
+
     public void Load(
         IEnumerable<(uint Group, uint Level)> groups,
         IEnumerable<(ulong InstId, TalentState State)> talents,

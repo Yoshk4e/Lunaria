@@ -7,6 +7,15 @@ namespace Lunaria.Game.Characters;
 
 public sealed partial class TeamManager : TrackedObject
 {
+    public void RefreshCharacter(CharacterState character)
+    {
+        foreach (var team in _teams.Where(team => team.Has(character.InstId)).ToArray())
+            Replace(team with {
+                Members = team.Members.Select(member => member.InstId == character.InstId
+                    ? member with { CharacterId = character.CharacterId } : member).ToArray()
+            });
+    }
+
     public int SetMembers(
         uint teamId,
         IReadOnlyList<(uint Slot, ulong InstId, uint CharacterId)> members,
