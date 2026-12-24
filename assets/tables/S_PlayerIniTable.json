@@ -8,15 +8,14 @@
       "teamInfo": [
         1001
       ],
-      "itemId": "1#2000",
+      "itemId": "1#2000|21000000#15000|22220001#1|22240001#1",
       "satiety": 50,
       "savePoint": 1,
       "defaultMap": 900001001001,
-      "tod": "9:00",
-      "weather": 1,
+      "tod": "17:00",
+      "weather": 3,
       "task": [
         10001,
-        101004,
         99980
       ],
       "poiTask": [
