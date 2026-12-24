@@ -459,7 +459,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
 
         Characters = new CharacterAssets(
             PCharacterTable, PCharacterSkillGroupTable, PSkillGrowthTable, PBreakTemplateTable,
-            PLevelUpTemplateTable, PBreakLimitTable);
+            PLevelUpTemplateTable, PBreakLimitTable, PTalentSkillContentTable.Values);
         var columns = new AttributeColumns(Inside, POutsideAttributeTable);
         WantedCreatures = new WantedCreatureAssets(PWPCreatureLevelTable.Values, PWPCreatureFightAttrTable.Values, columns);
         Attribs = new AttribAssets(PDevelopAttributeTable, CFixedAttributeTable, POutsideAttributeTable, Inside, columns);

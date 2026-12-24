@@ -4,6 +4,7 @@ namespace Lunaria.Game.Resources;
 
 public sealed class CharacterAssets
 {
+    private const int SkillGroupsPerCharacter = 5;
     public int Gender(uint id) => _characters[id].GenderType;
     private readonly Dictionary<uint, BreakStep[]> _breaks = [];
     private readonly Dictionary<uint, PCharacterTable> _characters = [];
@@ -13,7 +14,7 @@ public sealed class CharacterAssets
     private readonly Dictionary<uint, PBreakLimitTable> _breakLimits;
     private readonly Dictionary<uint, CharacterGrowthScale> _breakGrowth = [];
 
-    private readonly Dictionary<uint, PCharacterSkillGroupTable> _skillGroups = [];
+    private readonly Dictionary<uint, uint[]> _skillGroups = [];
     private readonly Dictionary<uint, PSkillGrowthTable> _skillGrowth = [];
 
     public CharacterAssets(
@@ -22,7 +23,8 @@ public sealed class CharacterAssets
         IReadOnlyDictionary<string, PSkillGrowthTable> skillGrowth,
         IReadOnlyDictionary<string, PBreakTemplateTable> breaks,
         IReadOnlyDictionary<string, PLevelUpTemplateTable> levelUps,
-        IReadOnlyDictionary<string, PBreakLimitTable> breakLimits
+        IReadOnlyDictionary<string, PBreakLimitTable> breakLimits,
+        IEnumerable<PTalentSkillContentTable>? talentSkills = null
     )
     {
         foreach (var row in characters.Values)
@@ -32,13 +34,14 @@ public sealed class CharacterAssets
 
         foreach (var row in skillGroups.Values)
         {
-            _skillGroups[row.Id] = row;
+            _skillGroups[row.Id] = row.SkillGroup.ToArray();
         }
 
         foreach (var row in skillGrowth.Values)
         {
             _skillGrowth[row.Id] = row;
         }
+        IndexSkillGroups(talentSkills ?? []);
 
         _levels = levelUps.Values.ToDictionary(row => (row.Level, row.BreakLevel));
         LoadBreakGrowth();
@@ -69,7 +72,7 @@ public sealed class CharacterAssets
             !_skillGroups.TryGetValue(characterId, out var groups))
             return null;
 
-        if (groups.SkillGroup is not [{} a, {} b, {} c, {} d, {} e])
+        if (groups is not [var a, var b, var c, var d, var e])
             return null;
 
         return new CharacterRow(
@@ -84,6 +87,19 @@ public sealed class CharacterAssets
         Get(characterId)?.SkillGroups
             .Select(group => (group, _skillGrowth.GetValueOrDefault(group)?.InitLevel ?? 0))
             .ToList() ?? [];
+
+    private void IndexSkillGroups(IEnumerable<PTalentSkillContentTable> talentSkills)
+    {
+        foreach (var character in talentSkills.GroupBy(row => row.CharacterId))
+        {
+            var groups = character.Select(row => row.SkillId).Distinct().Order().ToArray();
+            if (!_characters.ContainsKey(character.Key) || groups.Length != SkillGroupsPerCharacter
+                || groups.Any(group => !_skillGrowth.ContainsKey(group)))
+                throw new ResourceException("P_TalentSkillContentTable.json", $"incomplete skill groups for character {character.Key}");
+
+            _skillGroups[character.Key] = groups;
+        }
+    }
 
     public uint LevelCap(uint characterId, uint breakLevel)
     {
