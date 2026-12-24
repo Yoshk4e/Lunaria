@@ -10,6 +10,6 @@ public sealed class HandleCheckTeleport
     public Task<SCResCheckTeleport> OnPacket(NetContext ctx, CSReqCheckTeleport request) =>
         Task.FromResult(new SCResCheckTeleport {
             TeleportId = request.TeleportId,
-            Result = (uint)ctx.Player.Map.CheckTeleport(request.TeleportId, request.Location)
+            Result = (uint)ctx.Player.CheckTeleport(request.TeleportId, request.Location)
         });
 }

@@ -5,7 +5,8 @@ namespace Lunaria.Game.Resources;
 /// <summary>Read comma-separated UE vectors and round after applying the wire format's scale.</summary>
 internal static class FVectorText
 {
-    public static (int X, int Y, int Z) Parse(string blob, string file, int scale = 1)
+    public static (int X, int Y, int Z) Parse(string blob, string file, int scale = 1,
+        MidpointRounding rounding = MidpointRounding.AwayFromZero)
     {
         var parts = blob.Split(separator: ',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
@@ -21,7 +22,7 @@ internal static class FVectorText
             if (double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
                 && double.IsFinite(d))
             {
-                var rounded = Math.Round(d * scale, MidpointRounding.AwayFromZero);
+                var rounded = Math.Round(d * scale, rounding);
 
                 if (rounded >= int.MinValue && rounded <= int.MaxValue)
                 {

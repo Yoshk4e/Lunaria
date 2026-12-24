@@ -16,6 +16,30 @@ public sealed class QuestTeleportTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void ScriptedSubLevelSavesMapAndPosition()
+    {
+        var player = LoadedPlayer();
+        player.Tasks.Load([(1u, 10001u, 1000189ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+        var spawn = fixture.Data.Maps.SpawnPos(205002001001)!.Value;
+        Assert.Equal(0, player.CheckTeleport(0, new Vector3Int { X = spawn.X, Y = spawn.Y, Z = spawn.Z }));
+        Assert.Equal(205002001001ul, player.Map.MapId);
+        Assert.Equal(spawn, player.Map.Position);
+        Assert.Equal(EnmBornPosType.EnmBornPosition, player.Map.BornPosType);
+        Assert.Equal(0, player.Map.BeginEnter(0, 0).Code);
+        Assert.Equal(spawn, player.Map.Position);
+    }
+
+    [Fact]
+    public void LocalTeleportDoesNotGuessAnotherMap()
+    {
+        var player = LoadedPlayer();
+        var originalMap = player.Map.MapId;
+        var spawn = fixture.Data.Maps.SpawnPos(205002001001)!.Value;
+        Assert.Equal(0, player.CheckTeleport(0, new Vector3Int { X = spawn.X, Y = spawn.Y, Z = spawn.Z }));
+        Assert.Equal(originalMap, player.Map.MapId);
+    }
+
+    [Fact]
     public void LocalTeleportRecordsItsDestination()
     {
         var player = LoadedPlayer();

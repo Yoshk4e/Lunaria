@@ -35,7 +35,8 @@ public sealed class MapAssets
                 continue;
 
             mapLookup[row.Id] = row;
-            spawns[row.Id] = FVectorText.Parse(row.DefaultPos, "P_MapDataTable.json");
+            // Match TypeConversion.NewProtoVector3Int when the client teleports to DefaultPos.
+            spawns[row.Id] = FVectorText.Parse(row.DefaultPos, "P_MapDataTable.json", rounding: MidpointRounding.ToNegativeInfinity);
         }
 
         _maps = mapLookup.ToFrozenDictionary();
