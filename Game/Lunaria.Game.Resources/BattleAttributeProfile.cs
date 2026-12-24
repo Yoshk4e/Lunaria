@@ -49,7 +49,10 @@ internal enum BattleAttribute
 
 internal sealed class BattleAttributeProfile(Dictionary<BattleAttribute, int> attributes)
 {
+    private const int RowIdField = 1;
     private const int AttributeIdField = 2;
+    private const ulong RowIdScale = 1000;
+    private const ulong RowIdOffset = 1;
     private static readonly JsonSerializerOptions Options = new() {
         Converters = { new JsonStringEnumConverter<BattleAttribute>(JsonNamingPolicy.CamelCase, allowIntegerValues: false) }
     };
@@ -95,6 +98,8 @@ internal sealed class BattleAttributeProfile(Dictionary<BattleAttribute, int> at
     {
         using var stream = new MemoryStream();
         using var output = new CodedOutputStream(stream, leaveOpen: true);
+        output.WriteTag(RowIdField, WireFormat.WireType.Varint);
+        output.WriteUInt64((ulong)attributeId * RowIdScale + RowIdOffset);
         output.WriteTag(AttributeIdField, WireFormat.WireType.Varint);
         output.WriteUInt32(attributeId);
         foreach (var (attribute, value) in attributes.OrderBy(pair => pair.Key))

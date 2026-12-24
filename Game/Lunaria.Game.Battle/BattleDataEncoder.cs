@@ -31,7 +31,7 @@ public static class BattleDataEncoder
         };
         var length = checked(HeaderSize + payload.Length);
         var framed = new byte[checked((length + alignment - 1) / alignment * alignment)];
-        BinaryPrimitives.WriteUInt32BigEndian(framed, checked((uint)payload.Length));
+        BinaryPrimitives.WriteUInt32LittleEndian(framed, checked((uint)payload.Length));
         payload.CopyTo(framed.AsSpan(HeaderSize));
 
         switch (parameters.Type)

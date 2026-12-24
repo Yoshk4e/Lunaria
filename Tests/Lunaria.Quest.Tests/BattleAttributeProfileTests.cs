@@ -58,13 +58,30 @@ public sealed class BattleAttributeProfileTests : IDisposable
         WriteProfile("""{"maxHp":2000,"elementDamageResistance":123,"counterattackMultiplier":1,"pursuitDamageReduction":-12,"staggerTriggerCount":2}""");
         var fields = ReadFields(new BattleDataAssets(_directory).Get(77)!);
 
-        Assert.Equal(6, fields.Count);
+        Assert.Equal(7, fields.Count);
+        Assert.Equal(77001L, fields[1]);
         Assert.Equal(77L, fields[2]);
         Assert.Equal(2000L, fields[4]);
         Assert.Equal(123L, fields[7]);
         Assert.Equal(1L, fields[35]);
         Assert.Equal(-12L, fields[40]);
         Assert.Equal(2L, fields[41]);
+    }
+
+    [Theory]
+    [InlineData(42011u, 42011001L)]
+    [InlineData(42012u, 42012001L)]
+    [InlineData(17u, 17001L)]
+    [InlineData(15u, 15001L)]
+    [InlineData(uint.MaxValue, 4294967295001L)]
+    public void SerializedRowIncludesTableId(uint attributeId, long expectedId)
+    {
+        WriteProfile("""{"maxHp":2000}""");
+        var fields = ReadFields(new BattleDataAssets(_directory).Get(attributeId)!);
+
+        Assert.True(fields.TryGetValue(1, out var rowId));
+        Assert.Equal(expectedId, rowId);
+        Assert.Equal((long)attributeId, fields[2]);
     }
 
     [Fact]

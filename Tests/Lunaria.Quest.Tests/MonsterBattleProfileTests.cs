@@ -18,6 +18,7 @@ public sealed class MonsterBattleProfileTests(QuestGameplayFixture fixture)
         {
             var id = uint.Parse(profile.Name);
             var fields = Fields(fixture.Data.BattleData, id);
+            Assert.Equal((long)id * 1000 + 1, fields[1]);
             Assert.Equal((long)id, fields[2]);
             Assert.True(fields[4] > 0);
         }

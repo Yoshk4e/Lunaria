@@ -21,17 +21,31 @@ public sealed class BattleDataEncoderTests
     [MemberData(nameof(DerivationCases))]
     public void RoundTripUsesDocumentKey(ulong roleId, uint worldId, ulong attributeId, int type, string keyHex)
     {
-        foreach (var length in new[] { 1, 4, 11, 12, 13, 27, 28, 29, 257 })
+        foreach (var length in new[] { 1, 4, 11, 12, 13, 27, 28, 29, 61, 64, 257 })
         {
             var payload = Enumerable.Range(0, length).Select(index => (byte)index).ToArray();
             var wire = BattleDataEncoder.Encode(payload, roleId, worldId, attributeId);
             var plaintext = Decrypt(wire, type, Convert.FromHexString(keyHex));
-            Assert.Equal((uint)payload.Length, BinaryPrimitives.ReadUInt32BigEndian(plaintext));
+            Assert.Equal((uint)payload.Length, BinaryPrimitives.ReadUInt32LittleEndian(plaintext));
             Assert.Equal(payload, plaintext.AsSpan(sizeof(uint), payload.Length).ToArray());
             Assert.All(plaintext.Skip(sizeof(uint) + payload.Length), value => Assert.Equal((byte)0, value));
             var alignment = type switch { 0 => 16, 1 => 4, _ => 1 };
             Assert.Equal((sizeof(uint) + length + alignment - 1) / alignment * alignment, wire.Length);
         }
+    }
+
+    [Theory]
+    [InlineData(61, "3D000000")]
+    [InlineData(64, "40000000")]
+    public void LengthHeaderMatchesClient(int length, string expectedHeader)
+    {
+        const ulong AesAttributeId = 4;
+        const int AesTransform = 0;
+        var key = Convert.FromHexString("8C350CE98277F085DE0607DFA2FCF960");
+        var wire = BattleDataEncoder.Encode(new byte[length], 1, 1, AesAttributeId);
+        var plaintext = Decrypt(wire, AesTransform, key);
+
+        Assert.Equal(Convert.FromHexString(expectedHeader), plaintext.AsSpan(0, sizeof(uint)).ToArray());
     }
 
     [Theory]
