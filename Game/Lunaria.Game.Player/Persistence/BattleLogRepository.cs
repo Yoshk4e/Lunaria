@@ -12,21 +12,25 @@ public sealed class BattleLogRepository(IDbContextFactory<GameDbContext> factory
         await using var db = await factory.CreateDbContextAsync();
         await using var transaction = await db.Database.BeginTransactionAsync();
 
-        var previous = await db.BattleLogSegments.Where(row => row.RoleId == role && row.BattleUid == report.BattleUid)
-            .OrderByDescending(row => row.SegmentId).FirstOrDefaultAsync();
+        var segments = db.BattleLogSegments.Where(row => row.RoleId == role && row.BattleUid == report.BattleUid);
+        var previous = await segments.SingleOrDefaultAsync(row => row.SegmentId == report.SegmentId);
 
-        if (previous is not null && report.SegmentId <= previous.SegmentId)
-            return (int)EnmTextCode.EnmTextBattleVerifySegmentDuplicate;
+        if (previous is not null)
+            return report.Equals(CSBattleLogReport.Parser.ParseFrom(previous.Payload))
+                ? (int)EnmTextCode.EnmTextBattleVerifySegmentDuplicate
+                : (int)EnmTextCode.EnmTextInvalidArgs;
 
-        if (report.SegmentId != (previous?.SegmentId ?? 0) + 1 || previous?.Final == true)
-            return (int)EnmTextCode.EnmTextBattleVerifySegmentOutOfOrder;
+        var final = report.Events.Any(value => value.BattleEnd is not null);
+        var finalId = await segments.Where(row => row.Final).Select(row => (uint?)row.SegmentId).SingleOrDefaultAsync();
 
-        if (previous is not null && report.StartFrame < previous.EndFrame)
-            return (int)EnmTextCode.EnmTextBattleVerifyFrameRangeInvalid;
+        // Retries and pipelined uploads may fill gaps after the final segment arrives.
+        if (finalId is {} end && (report.SegmentId > end || final)
+            || final && await segments.AnyAsync(row => row.SegmentId > report.SegmentId))
+            return (int)EnmTextCode.EnmTextInvalidArgs;
 
         db.BattleLogSegments.Add(new BattleLogSegment {
             RoleId = role, BattleUid = report.BattleUid, SegmentId = report.SegmentId,
-            EndFrame = report.EndFrame, Final = report.Events.Any(value => value.BattleEnd is not null),
+            EndFrame = report.EndFrame, Final = final,
             Payload = report.ToByteArray(), ReceivedAt = DateTime.UtcNow
         });
         await db.SaveChangesAsync();
