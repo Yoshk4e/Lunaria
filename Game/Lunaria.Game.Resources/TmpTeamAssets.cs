@@ -6,6 +6,7 @@ namespace Lunaria.Game.Resources;
 public sealed class TmpTeamAssets
 {
     private readonly Dictionary<uint, PTmpTeamTable> _teams;
+    private readonly Dictionary<(uint Type, ulong Source), uint> _worldTeams = [];
     private readonly Dictionary<uint, PTmpCharacterTable> _members;
     private readonly Dictionary<uint, PMapTeamTable> _mapTeams;
     private readonly Dictionary<uint, PTmpTrainingGroupTable[]> _training;
@@ -17,7 +18,8 @@ public sealed class TmpTeamAssets
         IReadOnlyDictionary<string, PTmpCharacterTable> members,
         IReadOnlyDictionary<string, PTmpTrainingGroupTable> training,
         IReadOnlyDictionary<string, PMapTeamTable> mapTeams, MapAssets maps,
-        IReadOnlyDictionary<string, PCharacterConstConfig> constants)
+        IReadOnlyDictionary<string, PCharacterConstConfig> constants,
+        IEnumerable<PTaskPersistentTable>? taskObjects = null)
     {
         _teams = teams.Values.ToDictionary(row => row.Id);
         _members = members.Values.ToDictionary(row => row.Id);
@@ -30,6 +32,15 @@ public sealed class TmpTeamAssets
         foreach (var team in _teams.Values)
             if (team.TmpCharacters.Any(id => !_members.ContainsKey(id)))
                 throw new ResourceException("P_TmpTeamTable.json", $"team {team.Id} has an unknown temporary character");
+
+        foreach (var row in taskObjects ?? [])
+        {
+            if ((TaskObjectSystem)row.SystemType != TaskObjectSystem.AreaControl)
+                continue;
+            if (!uint.TryParse(row.ObjectParam, out var teamId) || !_teams.ContainsKey(teamId))
+                throw new ResourceException("P_TaskPersistentTable", $"temporary-team object {row.Id} has an unknown team");
+            _worldTeams.Add((row.TaskType, row.Id), teamId);
+        }
     }
 
     public PTmpCharacterTable? Member(uint id) => _members.GetValueOrDefault(id);
@@ -49,6 +60,9 @@ public sealed class TmpTeamAssets
 
     public PTmpTeamTable? Resolve(EnmTmpTeamType type, ulong source, ulong extension)
     {
+        if (type == EnmTmpTeamType.World && extension <= uint.MaxValue
+            && _worldTeams.TryGetValue(((uint)extension, source), out var worldTeam))
+            return _teams[worldTeam];
         if (type == EnmTmpTeamType.World && source <= uint.MaxValue)
             return _teams.GetValueOrDefault((uint)source) is { } team && team.TaskType == extension
                 && Enum.IsDefined((EGameTaskType)extension) ? team : null;

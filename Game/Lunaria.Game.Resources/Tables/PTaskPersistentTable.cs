@@ -23,6 +23,7 @@ public abstract record PTaskPersistentTable : TableRow
     public string Rotation { get; init; } = "";
 
     public int StartState { get; init; }
+    public string ObjectParam { get; init; } = "";
 }
 
 [GameTable("P_TaskPersistentTable_QuestMain.json", Root = "P_TaskPersistentTable_QuestMain")]

@@ -10,6 +10,9 @@ namespace Lunaria.Game.Player;
 public sealed partial class Player
 {
     [Untracked] private IReadOnlyList<ulong> _battleTrustMembers = [];
+    // Queued snapshots can still name the team that a scenario has just replaced.
+    [Untracked] private readonly HashSet<ulong> _battleParticipants = [];
+    public bool IsBattleParticipant(ulong instanceId) => Battles.Current is not null && _battleParticipants.Contains(instanceId);
     public Lunaria.Game.Battle.BattleSession? CurrentBattle => Battles.Current;
     /// <summary>Patrol clusters still cooling down, as SC_PATROL_MONSTER_RES lists them.</summary>
     public IReadOnlyList<long> PatrolCooldowns =>
@@ -35,7 +38,12 @@ public sealed partial class Player
         var result = Battles.Enter(new BattleSession(type, fieldId, instanceId, monsterFrom, Started: false, Paused: false) {
             Uid = Guid.Next(), RandomSeed = (uint)Random.Shared.Next(1, int.MaxValue), PlayId = playId
         });
-        if (result == 0 && !wasActive) _battleTrustMembers = CurrentTeamMembers().ToArray();
+        if (result == 0 && !wasActive)
+        {
+            _battleTrustMembers = CurrentTeamMembers().ToArray();
+            _battleParticipants.Clear();
+            _battleParticipants.UnionWith(_battleTrustMembers);
+        }
 
         if (result == 0 && !wasActive && type == EBattleType.EnmBattleTypeWanted)
         {
@@ -53,9 +61,11 @@ public sealed partial class Player
             return (int)EnmTextCode.EnmTextBattleVerifyBattleUidMismatch;
         if (!BattleData.Matches(request.BattleKey, request.BattleType, battle.PlayId)) return (int)EnmTextCode.EnmTextBattleDataNotExist;
 
-        return BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ?
+        var result = BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ?
             Battles.Start(request.BattleType, request.BattleFieldId, request.BattleKey) :
             (int)EnmTextCode.EnmTextBattleStateNotMatch;
+        if (result == 0) _battleTrustMembers = CurrentTeamMembers().ToArray();
+        return result;
     }
 
     public int PauseBattle(EBattleType type, uint fieldId, bool paused)

@@ -58,7 +58,14 @@ public sealed partial class Player
 
     public int SetTemporaryTeam(EnmTmpTeamType type, TeamSrc? source)
     {
-        if (source is null || Battles.Current is not null)
+        if (source is null)
+            return (int)EnmTextCode.EnmTextWrongParam;
+
+        if (ActiveTemporaryTeam is {} current && current.Type == type
+            && current.Source == source.Src && current.SourceExt == source.SrcExt)
+            return 0;
+
+        if (Battles.Current is {} battle && (battle.Started || type is not (EnmTmpTeamType.World or EnmTmpTeamType.Map)))
             return (int)EnmTextCode.EnmTextWrongParam;
 
         if (type == EnmTmpTeamType.None)
@@ -103,6 +110,8 @@ public sealed partial class Player
             : type == EnmTmpTeamType.Abyss ? AbyssRunVitals((uint)source.Src, selection.Members) : null) {
             SourceExt = source.SrcExt, TeamId = selection.TeamId, MapId = Map.MapId
         };
+        if (Battles.Current is not null)
+            _battleParticipants.UnionWith(CurrentTeamMembers());
         return 0;
     }
 

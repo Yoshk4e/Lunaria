@@ -600,7 +600,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
                 string.Join(", ", SilverCreatures.MissingGrowthItems));
 
         TmpTeams = new TmpTeamAssets(PTmpTeamTable, PTmpCharacterTable, PTmpTrainingGroupTable,
-            PMapTeamTable, Maps, PCharacterConstConfig);
+            PMapTeamTable, Maps, PCharacterConstConfig,
+            PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values));
         Constellations = new ConstellationAssets(PConstellationTable, PCharacterTable, Inside);
         Equipment = new EquipmentAssets(this);
         TrialLoadouts = new TrialLoadoutAssets(this);

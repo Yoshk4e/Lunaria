@@ -20,6 +20,13 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
     {
         var code = Validate(ctx, req);
 
+        if (code != 0)
+            logger.LogWarning(
+                "Battle report rejected: uid {BattleUid} segment {SegmentId} code {Code}, frames {StartFrame}-{EndFrame}, state frame {StateFrame}, event frames {FirstEventFrame}-{LastEventFrame}, unrecognized characters {Characters}",
+                req.BattleUid, req.SegmentId, code, req.StartFrame, req.EndFrame, req.State?.FrameId,
+                req.Events.FirstOrDefault()?.FrameId, req.Events.LastOrDefault()?.FrameId,
+                req.State?.Characters.Where(actor => !ctx.Player.IsBattleParticipant(actor.InstId)).Select(actor => actor.InstId));
+
         if (code == 0)
         {
             try
@@ -61,7 +68,7 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
                     actor.InstId == 0 || actor.AttribData.Select(attribute => attribute.AttribType).Distinct().Count() !=
                     actor.AttribData.Count)
                 || actors.Select(actor => actor.InstId).Distinct().Count() != actors.Length
-                || snapshot.Characters.Any(actor => !ctx.Player.CurrentTeamMembers().Contains(actor.InstId)))
+                || snapshot.Characters.Any(actor => !ctx.Player.IsBattleParticipant(actor.InstId)))
                 return (int)EnmTextCode.EnmTextInvalidArgs;
         }
 

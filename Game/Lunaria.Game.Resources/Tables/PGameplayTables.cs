@@ -172,7 +172,7 @@ public record PSilverCreatureGrowthTable : TableRow
     public List<uint> Skill { get; init; } = [];
 }
 
-/// <summary>The row ID becomes team_src. taskType is the quest namespace, not the wire team type.</summary>
+/// <summary>Team templates selected by map configuration or persistent quest objects.</summary>
 [GameTable("P_TmpTeamTable.json", Root = "P_TmpTeamTable")]
 public record PTmpTeamTable : TableRow
 {
