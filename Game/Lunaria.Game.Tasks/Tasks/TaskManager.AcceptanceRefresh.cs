@@ -9,6 +9,7 @@ public sealed partial class TaskManager
     public IReadOnlyList<IMessage> RefreshAcceptance(Func<PTaskAcceptCond, bool> conditionMet, bool autoAccept = true)
     {
         var notifications = new List<IMessage>();
+        if (autoAccept) notifications.AddRange(StartPrerequisiteTasks());
 
         foreach (var rule in assets.TaskAcceptance.All)
         {

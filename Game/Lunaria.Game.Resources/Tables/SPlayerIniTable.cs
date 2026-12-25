@@ -12,4 +12,6 @@ public record SPlayerIniTable : TableRow
     public ulong DefaultMap { get; init; }
     public string Tod { get; init; } = "";
     public uint Weather { get; init; }
+    public List<uint> Task { get; init; } = [];
+    public List<uint> PoiTask { get; init; } = [];
 }

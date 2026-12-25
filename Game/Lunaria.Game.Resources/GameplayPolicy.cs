@@ -23,9 +23,7 @@ public sealed record GameplayPolicy
     public Dictionary<uint, DateTimeOffset> TaskActivityStarts { get; init; } = [];
     public Dictionary<uint, uint> SkillCostItemOverrides { get; init; } = [];
     /// <summary>
-    /// Root tasks not started at role creation, keyed by task type. Every root of QuestMain and POIQuest is seeded, but
-    /// some are developer test chains, such as QuestMain 31010 (no English name, a placeholder Chinese name from another
-    /// quest, no reward, and Silverfist scenarios replayed out of story order wherever the player walks).
+    /// Automatic task starts suppressed by server policy, keyed by task type.
     /// </summary>
     public Dictionary<uint, uint[]> UnseededTasks { get; init; } = [];
 

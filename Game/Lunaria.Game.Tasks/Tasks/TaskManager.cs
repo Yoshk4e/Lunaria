@@ -120,30 +120,16 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
             return [];
 
         var started = new List<(uint Type, uint Id)>();
-        // StartTask destinations must wait for that command, even when no nextTasks link points to them.
-        var scriptStarted = new HashSet<(uint Type, uint Id)>();
-
-        foreach (var action in assets.Tasks.ServerTargetActions((int)ServerTarget.StartTask))
-        {
-            if (!TargetParameter.TryId(action.ServerParam1, out var id) || id is 0 or > uint.MaxValue) continue;
-
-            var type = TargetParameter.TryCount(action.ServerParam2, out var configured) && configured != 0 ?
-                configured :
-                TaskAssets.QuestMain;
-            scriptStarted.Add((type, (uint)id));
-        }
-
+        // Graph roots are not startup grants. S_PlayerIniTable explicitly names the initial quests.
         foreach (var type in SeededNamespaces)
-            foreach (var task in assets.Tasks.StartingTasksOf(type))
+            foreach (var task in assets.Starter.InitialTasks(type).Distinct())
             {
-                if (scriptStarted.Contains((type, task))) continue;
-                if (type == TaskAssets.QuestMain && assets.Affinity.IsDateTask(task)) continue;
                 if (assets.Policy.UnseededTasks.GetValueOrDefault(type)?.Contains(task) == true) continue;
 
                 if (_processing.Count >= MaxProcessing)
                     return started;
 
-                if (TryStart(type, task))
+                if (TryStart(type, task, bypassAcceptance: true))
                     started.Add((type, task));
             }
 

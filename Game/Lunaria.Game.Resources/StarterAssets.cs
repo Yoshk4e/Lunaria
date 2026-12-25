@@ -30,6 +30,10 @@ public sealed class StarterAssets
         _row = players.Values.FirstOrDefault(r => r.Id == 1)
                ?? throw new ResourceException("S_PlayerIniTable.json", "s_playerinitable row 1 is missing");
 
+        if (_row.Task.Any(id => !tasks.TaskExists(TaskAssets.QuestMain, id))
+            || _row.PoiTask.Any(id => !tasks.TaskExists(TaskAssets.POIQuest, id)))
+            throw new ResourceException("S_PlayerIniTable.json", "initial quests must reference known tasks in their namespace");
+
         GameTime = ParseTod(_row.Tod);
         _maps = maps;
         _globalConfig = globalConfig;
@@ -67,7 +71,7 @@ public sealed class StarterAssets
         MapId = StorySpawnMap(maps, tasks)
             ?? throw new ResourceException("P_TaskActions_QuestMain.json", "the opening quest has no unique starting map");
 
-        if (!maps.MapExists(MapId) || maps.SpawnPos(MapId) is not {} spawn)
+        if (!maps.MapExists(MapId) || maps.SpawnPos(MapId) is not { } spawn)
             throw new ResourceException("P_MapDataTable.json",
                 $"p_mapdatatable has no server-side row for the fresh spawn map {MapId}");
 
@@ -85,6 +89,12 @@ public sealed class StarterAssets
     public IReadOnlyList<uint> Characters => _characters;
 
     public IReadOnlyList<uint> Team => _team;
+
+    public IReadOnlyList<uint> InitialTasks(uint type) => type switch {
+        TaskAssets.QuestMain => _row.Task,
+        TaskAssets.POIQuest => _row.PoiTask,
+        _ => []
+    };
 
     public bool IsMainCharacter(uint id) => id == _femaleMainCharacter || id == _maleMainCharacter;
 
@@ -136,7 +146,7 @@ public sealed class StarterAssets
         {
             var row = tasks.Action(TaskAssets.QuestMain, action);
 
-            if (row is { MapId: > 0 } && maps.SoleMapOfWorld(row.MapId) is {} map)
+            if (row is { MapId: > 0 } && maps.SoleMapOfWorld(row.MapId) is { } map)
                 return map;
         }
 

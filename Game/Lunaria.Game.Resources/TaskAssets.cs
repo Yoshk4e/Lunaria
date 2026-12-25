@@ -14,6 +14,7 @@ public sealed class TaskAssets
     public const uint LoginMarkerTaskId = 101004;
 
     private readonly Dictionary<uint, Namespace> _namespaces = [];
+    private readonly HashSet<(uint Type, uint Id)> _hiddenTasks = [];
     private readonly Dictionary<(uint Type, ulong Step), TaskStepEnvironment> _environments = [];
 
     private readonly Dictionary<(uint Type, uint Id), List<ItemGrant>> _rewardItems = [];
@@ -80,6 +81,7 @@ public sealed class TaskAssets
     {
         foreach (var row in rows)
         {
+            if (row.HideInpanel) _hiddenTasks.Add((type, row.Id));
             if (row.RewardItems.Count == 0)
                 continue;
 
@@ -182,6 +184,9 @@ public sealed class TaskAssets
     private Namespace? Of(uint type) => _namespaces.GetValueOrDefault(type);
 
     public IReadOnlyList<uint> StartingTasksOf(uint type) => Of(type)?.Roots ?? [];
+
+    public IEnumerable<uint> HiddenRootsOf(uint type) => StartingTasksOf(type)
+        .Where(id => _hiddenTasks.Contains((type, id)) && Definition(type, id)?.RewardId == 0);
 
     public IEnumerable<PTaskActionsTyped> ServerTargetActions(int target) => _namespaces.Values
         .SelectMany(ns => ns.StepTasks.Keys.SelectMany(step => ns.Steps[step].Actions)

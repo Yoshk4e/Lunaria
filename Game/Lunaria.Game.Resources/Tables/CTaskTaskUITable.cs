@@ -6,6 +6,7 @@ public abstract record CTaskTaskUIBase : TableRow
     public uint Id { get; init; }
 
     public uint TaskType { get; init; }
+    public bool HideInpanel { get; init; }
 
     public List<string> RewardItems { get; init; } = [];
 }
