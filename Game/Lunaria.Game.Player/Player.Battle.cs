@@ -245,6 +245,8 @@ public sealed partial class Player
             Gameplay.Publish(new BuffsChanged(
                 buffUpdates.Select(data => (data, true)).ToList(), buffRemoved));
 
+        // Local battle teardown is asynchronous. Let the client's team-switch pipeline request the restored story party.
+        ExpireStoryTeam(notify: false);
         ReconcileTemporaryTeam();
 
         return new BattleLeaveOutcome(

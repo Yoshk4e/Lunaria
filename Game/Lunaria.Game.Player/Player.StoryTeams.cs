@@ -39,7 +39,8 @@ public sealed partial class Player
         SaveActiveSelection(active);
         ActiveTemporaryTeam = null;
         CaptureBattleTeamChange();
-        if (notify)
+        // PddTempTeam requests the restored party after its UI-state transition; an unsolicited update bypasses that wait.
+        if (notify && Battles.Current is null)
             _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
         return true;
     }

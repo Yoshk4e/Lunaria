@@ -24,7 +24,7 @@ public sealed class HandleLeaveBattle(Lunaria.Game.Player.Persistence.BattleLogR
         var outcome = ctx.Player.LeaveBattle(req);
         var reborn = ctx.Player.Map.RebornPoint();
 
-        await ctx.SendAsync(new SCLeaveBattle {
+        await ctx.SendSnapshotAsync(new SCLeaveBattle {
             Ret = outcome.Result,
             BattleUid = req.BattleUid,
             BattleType = req.BattleType,
