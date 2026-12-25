@@ -39,6 +39,7 @@ public sealed partial class ClientSession
         using var tickSubscription = clock.Subscribe(() => events.Writer.TryWrite((SessionEventKind.Tick, null)));
 
         var lastActivityTick = clock.Tick;
+        var udpActivityVersion = udp.ActivityVersion;
 
         var stagger = (long)(player.SessionId % PersistTicks);
         var registered = false;
@@ -113,6 +114,14 @@ public sealed partial class ClientSession
 
                     case SessionEventKind.Tick: {
                         var tick = clock.Tick;
+
+                        // Valid UDP keepalives are answered by the listener without entering the application queue.
+                        var receivedVersion = udp.ActivityVersion;
+                        if (receivedVersion != udpActivityVersion)
+                        {
+                            lastActivityTick = tick;
+                            udpActivityVersion = receivedVersion;
+                        }
 
                         if (tick - lastActivityTick >= IdleLimitTicks)
                         {

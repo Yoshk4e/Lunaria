@@ -9,6 +9,7 @@ public sealed class UdpChannel
     private readonly Channel<UdpInbound> _inbound;
     private volatile IPEndPoint? _peer;
     private volatile UdpSender? _sender;
+    private long _activityVersion;
 
     internal UdpChannel(ulong sessionId, UdpSender? sender, GateSession? gate = null)
     {
@@ -25,6 +26,7 @@ public sealed class UdpChannel
     public GateSession? Gate { get; }
 
     public ChannelReader<UdpInbound> Inbound => _inbound.Reader;
+    internal long ActivityVersion => Interlocked.Read(ref _activityVersion);
 
     internal UdpSender? Sender
     {
@@ -32,7 +34,11 @@ public sealed class UdpChannel
         set => _sender = value;
     }
 
-    internal void NotePeer(IPEndPoint peer) => _peer = peer;
+    internal void NotePeer(IPEndPoint peer)
+    {
+        _peer = peer;
+        Interlocked.Increment(ref _activityVersion);
+    }
 
     internal bool TryEnqueue(UdpInbound datagram) => _inbound.Writer.TryWrite(datagram);
 
