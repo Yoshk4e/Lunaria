@@ -76,6 +76,9 @@ public sealed class NetContext
 
     public ValueTask SendAsync<T>(T message) where T : IMessage<T> => WriteAppAsync(message);
 
+    // Initial snapshots must reach the client before the incremental changes they already include.
+    public ValueTask SendSnapshotAsync<T>(T message) where T : IMessage<T> => WriteMessageAsync(message);
+
     public ValueTask NotifyAsync<T>(T message) where T : IMessage<T> => WriteAppAsync(message);
 
     public ValueTask NotifyAsync(IMessage message) => WriteAppAsync(message);

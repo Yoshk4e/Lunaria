@@ -10,5 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Game\Lunaria.Game.Player\Lunaria.Game.Player.csproj" />
+    <ProjectReference Include="..\..\Source\Lunaria.GameServer\Lunaria.GameServer.csproj" />
+    <ProjectReference Include="..\..\Libraries\Lunaria.Silver\Lunaria.Silver.csproj" />
   </ItemGroup>
 </Project>
