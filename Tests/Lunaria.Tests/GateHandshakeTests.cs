@@ -48,8 +48,8 @@ public sealed class GateHandshakeTests
         Assert.Equal([10, 20, 30], client.DecodeTcp((await clientInput.NextFrameAsync(timeout.Token))!));
         await clientOutput.WriteAsync(client.EncodeTcp(GateMessageType.Data, [40, 50]), timeout.Token);
         Assert.Equal([40, 50], server.DecodeTcp((await serverInput.NextFrameAsync(timeout.Token))!));
-        Assert.Equal(new byte[] { (byte)GateMessageType.Data, 60 },
-            server.DecodeUdp(client.EncodeUdp(GateMessageType.Data, [60])));
+        Assert.Equal(new byte[] { (byte)GateUdpType.Data, 60 },
+            server.DecodeUdp(client.EncodeUdp(GateUdpType.Data, [60])));
     }
 
     private static GateSession DeriveClient(byte[] privateKey, byte[] hello, byte[] serverHello, ulong connectionId)

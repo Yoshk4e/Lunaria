@@ -70,6 +70,9 @@ public sealed partial class ClientSession
                 case GateMessageType.Heartbeat when plaintext.Length == 0:
                     await ctx.SendTransportAsync(codec.HeartbeatFrame()).ConfigureAwait(false);
                     return true;
+                case GateMessageType.Heartbeat when plaintext.Length == SessionCodec.GateHeartbeatLength:
+                    // Acknowledgements carry a timestamp and metric; replying would start an echo loop.
+                    return true;
                 default:
                     logger.LogDebug("unexpected gate packet type {Type}, length {Length}", frame.Type, plaintext.Length);
                     return false;

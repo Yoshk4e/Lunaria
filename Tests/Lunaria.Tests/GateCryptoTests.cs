@@ -80,10 +80,10 @@ public sealed class GateCryptoTests
     {
         using var sender = ClientSession();
         using var receiver = new GateSession(FixedKeys(), ConnectionId);
-        var first = sender.EncodeUdp(GateMessageType.Data, [1]);
-        var second = sender.EncodeUdp(GateMessageType.Data, [2]);
-        Assert.Equal(new byte[] { (byte)GateMessageType.Data, 2 }, receiver.DecodeUdp(second));
-        Assert.Equal(new byte[] { (byte)GateMessageType.Data, 1 }, receiver.DecodeUdp(first));
+        var first = sender.EncodeUdp(GateUdpType.Data, [1]);
+        var second = sender.EncodeUdp(GateUdpType.Data, [2]);
+        Assert.Equal(new byte[] { (byte)GateUdpType.Data, 2 }, receiver.DecodeUdp(second));
+        Assert.Equal(new byte[] { (byte)GateUdpType.Data, 1 }, receiver.DecodeUdp(first));
         Assert.Throws<CryptographicException>(() => receiver.DecodeUdp(first));
     }
 
@@ -92,9 +92,9 @@ public sealed class GateCryptoTests
     {
         using var sender = ClientSession();
         using var receiver = new GateSession(FixedKeys(), ConnectionId);
-        var first = sender.EncodeUdp(GateMessageType.Data, [1]);
+        var first = sender.EncodeUdp(GateUdpType.Data, [1]);
         byte[] newest = [];
-        for (var counter = 1; counter <= 64; counter++) newest = sender.EncodeUdp(GateMessageType.Data, [2]);
+        for (var counter = 1; counter <= 64; counter++) newest = sender.EncodeUdp(GateUdpType.Data, [2]);
         receiver.DecodeUdp(newest);
         Assert.Throws<CryptographicException>(() => receiver.DecodeUdp(first));
     }
@@ -104,11 +104,11 @@ public sealed class GateCryptoTests
     {
         using var sender = ClientSession();
         using var receiver = new GateSession(FixedKeys(), ConnectionId);
-        var original = sender.EncodeUdp(GateMessageType.Data, [1]);
+        var original = sender.EncodeUdp(GateUdpType.Data, [1]);
         var forged = (byte[])original.Clone();
         BinaryPrimitives.WriteUInt64LittleEndian(forged.AsSpan(sizeof(ulong)), 1000);
         Assert.Throws<AuthenticationTagMismatchException>(() => receiver.DecodeUdp(forged));
-        Assert.Equal(new byte[] { (byte)GateMessageType.Data, 1 }, receiver.DecodeUdp(original));
+        Assert.Equal(new byte[] { (byte)GateUdpType.Data, 1 }, receiver.DecodeUdp(original));
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public sealed class GateCryptoTests
     {
         using var sender = ClientSession();
         using var receiver = new GateSession(FixedKeys(), ConnectionId + 1);
-        var forged = sender.EncodeUdp(GateMessageType.Data, [1]);
+        var forged = sender.EncodeUdp(GateUdpType.Data, [1]);
         BinaryPrimitives.WriteUInt64BigEndian(forged, ConnectionId + 1);
         Assert.Throws<AuthenticationTagMismatchException>(() => receiver.DecodeUdp(forged));
     }

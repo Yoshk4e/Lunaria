@@ -49,13 +49,13 @@ public sealed class GateSession : IDisposable
         return plaintext;
     }
 
-    public byte[] EncodeUdp(GateMessageType type, ReadOnlySpan<byte> plaintext)
+    public byte[] EncodeUdp(GateUdpType type, ReadOnlySpan<byte> plaintext)
     {
         lock (_udpSendLock)
             return EncodeUdpLocked(type, plaintext);
     }
 
-    private byte[] EncodeUdpLocked(GateMessageType type, ReadOnlySpan<byte> plaintext)
+    private byte[] EncodeUdpLocked(GateUdpType type, ReadOnlySpan<byte> plaintext)
     {
         if (_nextUdpSend == ulong.MaxValue) throw new IOException("gate UDP counter exhausted");
         var header = new byte[ConnectionIdLength];

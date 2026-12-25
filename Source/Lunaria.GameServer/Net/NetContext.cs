@@ -137,7 +137,7 @@ public sealed class NetContext
         if (_udpChannel is { } udp)
         {
             var datagram = _codec.Gate is { } gate
-                ? gate.EncodeUdp(GateMessageType.Data, body)
+                ? gate.EncodeUdp(GateUdpType.Data, body)
                 : UdpDataMessage.Encode(_codec.Aes, udp.SessionId, body);
             await udp.SendAsync(datagram).ConfigureAwait(false);
             _metrics.PacketSent();

@@ -6,6 +6,7 @@ namespace Lunaria.Silver;
 
 public sealed class SessionCodec
 {
+    public const int GateHeartbeatLength = sizeof(long) + sizeof(uint);
     private readonly SeqAllocator _seq;
     private readonly AesSession? _aes;
     private readonly long _startedAtTimestamp = Stopwatch.GetTimestamp();
@@ -48,7 +49,7 @@ public sealed class SessionCodec
 
     public static byte[] GateHeartbeat()
     {
-        var body = new byte[12];
+        var body = new byte[GateHeartbeatLength];
         BinaryPrimitives.WriteInt64BigEndian(body, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         return body;
     }

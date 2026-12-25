@@ -177,19 +177,22 @@ public sealed class UdpListenerService(
         {
             var gate = channel.Gate!;
             var plaintext = gate.DecodeUdp(bytes);
-            switch ((GateMessageType)plaintext[0])
+            switch ((GateUdpType)plaintext[0])
             {
-                case GateMessageType.Data:
+                case GateUdpType.Data:
                     var body = plaintext.AsSpan(1).ToArray();
                     channel.NotePeer(peer);
                     channel.TryEnqueue(new UdpInbound(body, (uint)body.Length, peer));
                     break;
-                case GateMessageType.Heartbeat when plaintext.Length == 1:
-                    var response = gate.EncodeUdp(GateMessageType.Heartbeat, SessionCodec.GateHeartbeat());
+                case GateUdpType.Ping when plaintext.Length == 1 + GateUdpHeartbeat.Length:
+                    var ping = GateUdpHeartbeat.Decode(plaintext.AsSpan(1));
+                    var pong = ping with { ServerTimestampMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() };
+                    channel.NotePeer(peer);
+                    var response = gate.EncodeUdp(GateUdpType.Pong, pong.Encode());
                     await socket.SendAsync(response, peer).ConfigureAwait(false);
                     break;
                 default:
-                    logger.LogDebug("unexpected gate UDP packet type {Type}", plaintext[0]);
+                    logger.LogDebug("unexpected gate UDP packet type {Type}, length {Length}", plaintext[0], plaintext.Length);
                     break;
             }
         }
