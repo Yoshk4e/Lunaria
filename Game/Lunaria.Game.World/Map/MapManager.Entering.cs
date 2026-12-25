@@ -8,8 +8,7 @@ namespace Lunaria.Game.World;
 public sealed partial class MapManager : TrackedObject
 {
     /// <summary>
-    /// Returns use saved coordinates and teleports use their selected point. New arrivals use savepoints to avoid
-    /// unloaded sublevels.
+    /// Use saved coordinates or a teleport when available, otherwise a savepoint in the destination world.
     /// </summary>
     public EnmBornPosType BornPosType
     {
@@ -18,7 +17,8 @@ public sealed partial class MapManager : TrackedObject
             if (TeleportId != 0)
                 return EnmBornPosType.EnmBornTeleport;
 
-            return _positionIsSynced ? EnmBornPosType.EnmBornPosition : EnmBornPosType.EnmBornSavePoint;
+            return _positionIsSynced || Savepoint == 0
+                ? EnmBornPosType.EnmBornPosition : EnmBornPosType.EnmBornSavePoint;
         }
     }
 
@@ -48,6 +48,7 @@ public sealed partial class MapManager : TrackedObject
                 return new EnterMapResult((int)EnmTextCode.EnmTextMapCondition, SpawnMap);
         }
 
+        Savepoint = SavepointForMap(target, Savepoint);
         if (target != SpawnMap)
         {
             if (!_assets.Maps.IsScriptedWorld(SpawnMap) && _assets.Maps.IsScriptedWorld(target))
@@ -85,8 +86,7 @@ public sealed partial class MapManager : TrackedObject
 
     private (int X, int Y, int Z) DefaultSpawnPos(ulong mapId)
     {
-        if (_assets.Maps.Savepoint(Savepoint) is { } npc && npc.MapId == mapId
-                                                        && _assets.Maps.SavepointPos(Savepoint) is { } pos)
+        if (IsOnLevelOf(Savepoint, mapId) && _assets.Maps.SavepointPos(Savepoint) is { } pos)
             return pos;
 
         return _assets.Maps.SpawnPos(mapId) ?? _position;
@@ -141,6 +141,7 @@ public sealed partial class MapManager : TrackedObject
             return false;
 
         SpawnMap = mapId;
+        Savepoint = SavepointForMap(mapId, Savepoint);
         _position = position;
         _positionIsSynced = true;
         ReturnPoint = null;
@@ -164,18 +165,20 @@ public sealed partial class MapManager : TrackedObject
         return true;
     }
 
-    public (ulong MapId, ulong Savepoint) RebornPoint()
+    public (ulong MapId, ulong Savepoint) RebornPoint() => (SpawnMap, SavepointForMap(SpawnMap, Savepoint));
+
+    private ulong SavepointForMap(ulong mapId, ulong preferred)
     {
-        if (IsOnLevelOf(Savepoint, SpawnMap))
-            return (SpawnMap, Savepoint);
+        if (_unlockedSavepoints.Contains(preferred) && IsOnLevelOf(preferred, mapId))
+            return preferred;
 
         for (var i = _unlockedSavepoints.Count - 1; i >= 0; i--)
         {
-            if (IsOnLevelOf(_unlockedSavepoints[i], SpawnMap))
-                return (SpawnMap, _unlockedSavepoints[i]);
+            if (IsOnLevelOf(_unlockedSavepoints[i], mapId))
+                return _unlockedSavepoints[i];
         }
 
-        return (SpawnMap, Savepoint);
+        return 0;
     }
 
     private bool IsOnLevelOf(ulong savepoint, ulong mapId)
@@ -186,16 +189,16 @@ public sealed partial class MapManager : TrackedObject
         if (npc.MapId == mapId)
             return true;
 
-        return _assets.Maps.Map(npc.MapId)?.LevelPath is { Length: > 0 } level
-               && level == _assets.Maps.Map(mapId)?.LevelPath;
+        // Distinct worlds can reuse the same level asset without sharing savepoints.
+        return _assets.Maps.Map(npc.MapId) is { LevelPath.Length: > 0 } origin
+               && _assets.Maps.Map(mapId) is { } target
+               && origin.WorldId == target.WorldId && origin.LevelPath == target.LevelPath;
     }
 
     public void Respawn()
     {
-        if (_assets.Maps.SavepointPos(Savepoint) is not { } pos)
-            return;
-
-        _position = pos;
+        Savepoint = SavepointForMap(SpawnMap, Savepoint);
+        _position = DefaultSpawnPos(SpawnMap);
         _positionIsSynced = false;
         ReturnPoint = null;
         TeleportId = 0;

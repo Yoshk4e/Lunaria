@@ -6,12 +6,13 @@ public sealed partial class MapManager
 {
     public int CheckSubLevelTeleport(ulong mapId, Vector3Int location)
     {
-        if (_assets.Maps.Map(mapId) is not {} target || _assets.Maps.Map(MapId) is not {} current
+        if (_assets.Maps.Map(mapId) is not { } target || _assets.Maps.Map(MapId) is not { } current
             || target.WorldId != current.WorldId || !SyncPosition((location.X, location.Y, location.Z)))
             return (int)EnmTextCode.EnmTextMapCondition;
 
         // Local streaming does not run the EnterMap/FinEnterMap handshake.
         SpawnMap = mapId;
+        Savepoint = SavepointForMap(mapId, Savepoint);
         TeleportId = 0;
         ArrivedSpawn = null;
         return 0;

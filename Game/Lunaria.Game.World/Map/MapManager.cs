@@ -31,8 +31,8 @@ public sealed partial class MapManager : TrackedObject
     {
         _assets = assets;
         SpawnMap = assets.Starter.MapId;
-        Savepoint = assets.Starter.Savepoint;
         _unlockedSavepoints = [assets.Starter.Savepoint];
+        Savepoint = SavepointForMap(SpawnMap, assets.Starter.Savepoint);
         _position = assets.Starter.SpawnPos;
     }
 
@@ -87,7 +87,7 @@ public sealed partial class MapManager : TrackedObject
         if (_unlockedSavepoints.Count == 0)
             _unlockedSavepoints.Add(_assets.Starter.Savepoint);
 
-        Savepoint = _unlockedSavepoints.Contains(savepoint) ? savepoint : _unlockedSavepoints[0];
+        Savepoint = SavepointForMap(SpawnMap, savepoint);
 
         _unlockedTeleports.Clear();
         _unlockedTeleports.AddRange(unlockedTeleports.Where(_assets.Maps.TeleportExists).Distinct());

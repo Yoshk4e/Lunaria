@@ -32,7 +32,7 @@ public sealed partial class MapManager : TrackedObject
         if (!_assets.Maps.SavepointExists(id))
             return (int)EnmTextCode.EnmTextMapConfNotFound;
 
-        if (!_unlockedSavepoints.Contains(id))
+        if (!_unlockedSavepoints.Contains(id) || !IsOnLevelOf(id, SpawnMap))
             return (int)EnmTextCode.EnmTextMapCondition;
 
         if (Savepoint == id)
