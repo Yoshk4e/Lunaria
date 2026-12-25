@@ -9,6 +9,16 @@ namespace Lunaria.GameServer.Handlers.Recv;
 
 public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<HandleBattleReports> logger)
 {
+    [Flags]
+    private enum SnapshotIssue
+    {
+        None = 0,
+        MissingActorId = 1,
+        DuplicateActorId = 2,
+        DuplicateAttribute = 4,
+        UnrecognizedCharacter = 8
+    }
+
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsBattleVerifySwitchQueryReq)]
     public Task<SCBattleVerifySwitchQueryRsp> Switch(NetContext ctx, CSBattleVerifySwitchQueryReq req) =>
@@ -22,9 +32,10 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
 
         if (code != 0)
             logger.LogWarning(
-                "Battle report rejected: uid {BattleUid} segment {SegmentId} code {Code}, frames {StartFrame}-{EndFrame}, state frame {StateFrame}, event frames {FirstEventFrame}-{LastEventFrame}, unrecognized characters {Characters}",
+                "Battle report rejected: uid {BattleUid} segment {SegmentId} code {Code}, frames {StartFrame}-{EndFrame}, state frame {StateFrame}, event frames {FirstEventFrame}-{LastEventFrame}, snapshot issues {SnapshotIssues}, unrecognized characters {Characters}",
                 req.BattleUid, req.SegmentId, code, req.StartFrame, req.EndFrame, req.State?.FrameId,
                 req.Events.FirstOrDefault()?.FrameId, req.Events.LastOrDefault()?.FrameId,
+                req.State is {} snapshot ? SnapshotIssues(ctx, snapshot) : SnapshotIssue.None,
                 req.State?.Characters.Where(actor => !ctx.Player.IsBattleParticipant(actor.InstId)).Select(actor => actor.InstId));
 
         if (code == 0)
@@ -64,11 +75,7 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
             if (actors.Any(actor => actor.AttribData.Count > limits.MaxAttributesPerActor))
                 return (int)EnmTextCode.EnmTextBattleVerifyStateAttribOversize;
 
-            if (actors.Any(actor =>
-                    actor.InstId == 0 || actor.AttribData.Select(attribute => attribute.AttribType).Distinct().Count() !=
-                    actor.AttribData.Count)
-                || actors.Select(actor => actor.InstId).Distinct().Count() != actors.Length
-                || snapshot.Characters.Any(actor => !ctx.Player.IsBattleParticipant(actor.InstId)))
+            if (SnapshotIssues(ctx, snapshot) != SnapshotIssue.None)
                 return (int)EnmTextCode.EnmTextInvalidArgs;
         }
 
@@ -95,5 +102,18 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
                 return (int)EnmTextCode.EnmTextBattleVerifyFrameRangeInvalid;
         }
         return 0;
+    }
+
+    private static SnapshotIssue SnapshotIssues(NetContext ctx, PBBattleState snapshot)
+    {
+        var actors = snapshot.Characters.Concat(snapshot.Monsters).ToArray();
+        var issues = SnapshotIssue.None;
+        if (actors.Any(actor => actor.InstId == 0)) issues |= SnapshotIssue.MissingActorId;
+        if (actors.Select(actor => actor.InstId).Distinct().Count() != actors.Length) issues |= SnapshotIssue.DuplicateActorId;
+        if (actors.Any(actor => actor.AttribData.Select(attribute => attribute.AttribType).Distinct().Count() != actor.AttribData.Count))
+            issues |= SnapshotIssue.DuplicateAttribute;
+        if (snapshot.Characters.Any(actor => !ctx.Player.IsBattleParticipant(actor.InstId)))
+            issues |= SnapshotIssue.UnrecognizedCharacter;
+        return issues;
     }
 }
