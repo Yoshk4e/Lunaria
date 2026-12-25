@@ -541,7 +541,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
 
         Collections = new CollectionAssets(PCollectionTable, PCollectionDropTable, PWorldCollectObjTable,
             PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values), PDropTableSystem.Values,
-            Items, Limits);
+            Items, Limits, DropTable);
         Gems = new GemAssets(PGemTable, PGemGlobalConfig);
 
         GameTime = new GameTimeAssets(PGameTimeTable);
