@@ -35,8 +35,8 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
                 "Battle report rejected: uid {BattleUid} segment {SegmentId} code {Code}, frames {StartFrame}-{EndFrame}, state frame {StateFrame}, event frames {FirstEventFrame}-{LastEventFrame}, snapshot issues {SnapshotIssues}, unrecognized characters {Characters}",
                 req.BattleUid, req.SegmentId, code, req.StartFrame, req.EndFrame, req.State?.FrameId,
                 req.Events.FirstOrDefault()?.FrameId, req.Events.LastOrDefault()?.FrameId,
-                req.State is {} snapshot ? SnapshotIssues(ctx, snapshot) : SnapshotIssue.None,
-                req.State?.Characters.Where(actor => !ctx.Player.IsBattleParticipant(actor.InstId)).Select(actor => actor.InstId));
+                req.State is {} snapshot ? SnapshotIssues(ctx, req.BattleUid, snapshot) : SnapshotIssue.None,
+                req.State?.Characters.Where(actor => !ctx.Player.IsBattleReportParticipant(req.BattleUid, actor.InstId)).Select(actor => actor.InstId));
 
         if (code == 0)
         {
@@ -55,8 +55,9 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
 
     private static int Validate(NetContext ctx, CSBattleLogReport report)
     {
-        if (ctx.Player.CurrentBattle is not {} battle) return (int)EnmTextCode.EnmTextBattleVerifyNotRunning;
-        if (report.BattleUid != battle.Uid) return (int)EnmTextCode.EnmTextBattleVerifyBattleUidMismatch;
+        if (!ctx.Player.AcceptsBattleReports(report.BattleUid))
+            return (int)(ctx.Player.CurrentBattle is null ? EnmTextCode.EnmTextBattleVerifyNotRunning
+                : EnmTextCode.EnmTextBattleVerifyBattleUidMismatch);
         if (report.SegmentId == 0) return (int)EnmTextCode.EnmTextBattleVerifySegmentIdInvalid;
 
         var limits = ctx.Assets.Policy.BattleReports;
@@ -75,7 +76,7 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
             if (actors.Any(actor => actor.AttribData.Count > limits.MaxAttributesPerActor))
                 return (int)EnmTextCode.EnmTextBattleVerifyStateAttribOversize;
 
-            if (SnapshotIssues(ctx, snapshot) != SnapshotIssue.None)
+            if (SnapshotIssues(ctx, report.BattleUid, snapshot) != SnapshotIssue.None)
                 return (int)EnmTextCode.EnmTextInvalidArgs;
         }
 
@@ -104,15 +105,18 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
         return 0;
     }
 
-    private static SnapshotIssue SnapshotIssues(NetContext ctx, PBBattleState snapshot)
+    private static SnapshotIssue SnapshotIssues(NetContext ctx, ulong uid, PBBattleState snapshot)
     {
         var actors = snapshot.Characters.Concat(snapshot.Monsters).ToArray();
         var issues = SnapshotIssue.None;
         if (actors.Any(actor => actor.InstId == 0)) issues |= SnapshotIssue.MissingActorId;
-        if (actors.Select(actor => actor.InstId).Distinct().Count() != actors.Length) issues |= SnapshotIssue.DuplicateActorId;
+        // Monster IDs are allocated independently of player instance IDs.
+        if (snapshot.Characters.Select(actor => actor.InstId).Distinct().Count() != snapshot.Characters.Count
+            || snapshot.Monsters.Select(actor => actor.InstId).Distinct().Count() != snapshot.Monsters.Count)
+            issues |= SnapshotIssue.DuplicateActorId;
         if (actors.Any(actor => actor.AttribData.Select(attribute => attribute.AttribType).Distinct().Count() != actor.AttribData.Count))
             issues |= SnapshotIssue.DuplicateAttribute;
-        if (snapshot.Characters.Any(actor => !ctx.Player.IsBattleParticipant(actor.InstId)))
+        if (snapshot.Characters.Any(actor => !ctx.Player.IsBattleReportParticipant(uid, actor.InstId)))
             issues |= SnapshotIssue.UnrecognizedCharacter;
         return issues;
     }

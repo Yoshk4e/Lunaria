@@ -169,6 +169,7 @@ public sealed partial class Player
                 RewardDelivery.Empty, []);
         }
 
+        RetainBattleReportContext(report.BattleUid);
         if (blackboard is not null) Blackboards.Apply(blackboard, report.BlackboardChars);
         var exposeError = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeExpose ? CheckExposeBattleLimits(report) : null;
         var rewardsAllowed = settlement.Victory && exposeError is null;
