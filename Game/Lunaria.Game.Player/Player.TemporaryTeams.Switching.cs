@@ -1,5 +1,6 @@
 using Lunaria.Game.Characters;
 using Lunaria.Game.Characters.Teams;
+using Lunaria.Game.Logging;
 using Lunaria.Game.Resources.Tables;
 using Msg;
 
@@ -58,14 +59,35 @@ public sealed partial class Player
 
     public int SetTemporaryTeam(EnmTmpTeamType type, TeamSrc? source)
     {
+        var result = TrySetTemporaryTeam(type, source);
+        if (result != 0)
+            Log.Flag("temporary team request refused: code {Code} type {Type} source {Source}/{Extension}, battle {BattleUid} started {Started}, active {ActiveType} source {ActiveSource}/{ActiveExtension}, map {MapId} scope {StoryState}",
+                result, type, source?.Src, source?.SrcExt, CurrentBattle?.Uid, CurrentBattle?.Started,
+                ActiveTemporaryTeam?.Type, ActiveTemporaryTeam?.Source, ActiveTemporaryTeam?.SourceExt, Map.MapId,
+                type == EnmTmpTeamType.World && source is not null ? StoryTeamStateOf(source.Src, source.SrcExt) : StoryTeamState.Unmanaged);
+        return result;
+    }
+
+    private int TrySetTemporaryTeam(EnmTmpTeamType type, TeamSrc? source)
+    {
         if (source is null)
             return (int)EnmTextCode.EnmTextWrongParam;
+
+        ExpireStoryTeam(notify: false);
+        if (type == EnmTmpTeamType.World)
+        {
+            var state = StoryTeamStateOf(source.Src, source.SrcExt);
+            // An area-exit callback can arrive after its task has advanced. Acknowledge it without restoring the old team.
+            if (state == StoryTeamState.Expired) return 0;
+            if (state == StoryTeamState.Pending) return (int)EnmTextCode.EnmTextWrongParam;
+            if (state == StoryTeamState.Active && IsSupersededStorySource(source)) return 0;
+        }
 
         if (ActiveTemporaryTeam is {} current && current.Type == type
             && current.Source == source.Src && current.SourceExt == source.SrcExt)
             return 0;
 
-        if (Battles.Current is {} battle && (battle.Started || type is not (EnmTmpTeamType.World or EnmTmpTeamType.Map)))
+        if (Battles.Current is { Started: true } && !CanChangeStoryTeamDuringBattle(type, source))
             return (int)EnmTextCode.EnmTextWrongParam;
 
         if (type == EnmTmpTeamType.None)
@@ -76,6 +98,7 @@ public sealed partial class Player
             if (ActiveTemporaryTeam is {} finished)
                 SaveActiveSelection(finished);
             ActiveTemporaryTeam = null;
+            CaptureBattleTeamChange();
             return 0;
         }
 
@@ -110,8 +133,7 @@ public sealed partial class Player
             : type == EnmTmpTeamType.Abyss ? AbyssRunVitals((uint)source.Src, selection.Members) : null) {
             SourceExt = source.SrcExt, TeamId = selection.TeamId, MapId = Map.MapId
         };
-        if (Battles.Current is not null)
-            _battleParticipants.UnionWith(CurrentTeamMembers());
+        CaptureBattleTeamChange();
         return 0;
     }
 
@@ -125,8 +147,9 @@ public sealed partial class Player
 
     public bool ReconcileTemporaryTeam(bool notify = true, bool initializeMapTeam = false)
     {
+        var storyExpired = ExpireStoryTeam(notify);
         if (Battles.Current is not null)
-            return false;
+            return storyExpired;
 
         var type = InAbyss ? EnmTmpTeamType.Abyss
             : InWantedRun ? EnmTmpTeamType.Wanted
@@ -139,13 +162,13 @@ public sealed partial class Player
         if (type != EnmTmpTeamType.None)
         {
             if (ActiveTemporaryTeam is {} current && current.Type == type && current.Source == source)
-                return false;
+                return storyExpired;
 
             if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.World or EnmTmpTeamType.Map } story)
                 SuspendedStoryTeam = story;
 
             if (SetTemporaryTeam(type, new TeamSrc { Src = source, SrcExt = 0 }) != 0)
-                return false;
+                return storyExpired;
         } else if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Dungeon or EnmTmpTeamType.Wanted or EnmTmpTeamType.Abyss } finished)
         {
             SaveActiveSelection(finished);
@@ -156,7 +179,7 @@ public sealed partial class Player
             SaveActiveSelection(mapTeam);
             ActiveTemporaryTeam = null;
         } else if (!initializeMapTeam || !ActivateInitialMapTeam())
-            return false;
+            return storyExpired;
 
         if (ActiveTemporaryTeam is null && initializeMapTeam)
             ActivateInitialMapTeam();

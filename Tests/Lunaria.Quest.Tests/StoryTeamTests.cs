@@ -7,6 +7,18 @@ namespace Lunaria.Quest.Tests;
 [Collection("quest-gameplay")]
 public sealed class StoryTeamTests(QuestGameplayFixture fixture)
 {
+    private Player AtStep(ulong step)
+    {
+        var player = new Player(1, fixture.Data);
+        player.Map.Load(205001001001, fixture.Data.Starter.Savepoint, [], [], (0, 0, 0));
+        SetStep(player, step);
+        player.GrantStarterState();
+        return player;
+    }
+
+    private static void SetStep(Player player, ulong step) =>
+        player.Tasks.Load([(1u, 10001u, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+
     [Theory]
     [InlineData(100010146ul, 12u)]
     [InlineData(100010135ul, 13u)]
@@ -19,7 +31,7 @@ public sealed class StoryTeamTests(QuestGameplayFixture fixture)
     [Fact]
     public void ScenarioCanSwitchTeamsAfterBattleEntry()
     {
-        var player = new Player(1, fixture.Data);
+        var player = AtStep(1000176);
         Assert.Equal(0, player.EnterBattle(new CSEnterBattle {
             BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001, BattlePlayId = 100017601
         }));
@@ -35,7 +47,7 @@ public sealed class StoryTeamTests(QuestGameplayFixture fixture)
     [Fact]
     public void StartedBattleAllowsOnlyTheExistingTeam()
     {
-        var player = new Player(1, fixture.Data);
+        var player = AtStep(1000143);
         var source = new TeamSrc { Src = 100010146, SrcExt = 1 };
         Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, source));
         Assert.Equal(0, player.EnterBattle(new CSEnterBattle {
@@ -48,5 +60,97 @@ public sealed class StoryTeamTests(QuestGameplayFixture fixture)
         Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, source));
         Assert.NotEqual(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010135, SrcExt = 1 }));
         Assert.NotEqual(0, player.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
+    }
+
+    [Fact]
+    public void PreparationCanClearStoryTeam()
+    {
+        var player = AtStep(1000143);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001 }));
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
+        Assert.Null(player.ActiveTemporaryTeam);
+        Assert.All(player.CurrentTeamMembers(), member => Assert.True(player.IsBattleParticipant(member)));
+    }
+
+    [Fact]
+    public void BattleEntryExpiresPreviousStorySegment()
+    {
+        var player = AtStep(1000143);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
+        var previous = player.CurrentTeamMembers().ToArray();
+        // 1000176 follows 1000177 in the configured graph, despite its lower ID.
+        SetStep(player, 1000176);
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001 }));
+        Assert.Null(player.ActiveTemporaryTeam);
+        Assert.All(previous, member => Assert.True(player.IsBattleParticipant(member)));
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010135, SrcExt = 1 }));
+        Assert.Equal(13u, player.ActiveTemporaryTeam!.TeamId);
+    }
+
+    [Fact]
+    public void DelayedRequestCannotRestoreExpiredTeam()
+    {
+        var player = AtStep(1000143);
+        var old = new TeamSrc { Src = 100010146, SrcExt = 1 };
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, old));
+        SetStep(player, 1000176);
+        Assert.True(player.ReconcileTemporaryTeam());
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010135, SrcExt = 1 }));
+        var next = player.ActiveTemporaryTeam;
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, old));
+        Assert.Same(next, player.ActiveTemporaryTeam);
+    }
+
+    [Fact]
+    public void ScriptedTransitionMayFollowNetworkStart()
+    {
+        var player = AtStep(1000143);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001 }));
+        Assert.Equal(0, player.StartBattle(new CSStartBattle {
+            BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001
+        }));
+        SetStep(player, 1000176);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010135, SrcExt = 1 }));
+        Assert.Equal(13u, player.ActiveTemporaryTeam!.TeamId);
+        SetStep(player, 1000189);
+        Assert.True(player.ReconcileTemporaryTeam());
+        Assert.Null(player.ActiveTemporaryTeam);
+        Assert.True(player.CurrentBattle!.Started);
+    }
+
+    [Fact]
+    public void OverlappingScopesCannotReverseHandoff()
+    {
+        var player = AtStep(1000177);
+        var old = new TeamSrc { Src = 100010146, SrcExt = 1 };
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, old));
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010135, SrcExt = 1 }));
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, old));
+        Assert.Equal(13u, player.ActiveTemporaryTeam!.TeamId);
+    }
+
+    [Fact]
+    public void TeamRequestMayLeadSavedCheckpoint()
+    {
+        var player = AtStep(1000170);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010135, SrcExt = 1 }));
+        Assert.Equal(13u, player.ActiveTemporaryTeam!.TeamId);
+    }
+
+    [Fact]
+    public void ScriptedRemovalMayFollowNetworkStart()
+    {
+        var player = AtStep(1000143);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001 }));
+        Assert.Equal(0, player.StartBattle(new CSStartBattle {
+            BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000001
+        }));
+        SetStep(player, 1000177);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
+        Assert.Null(player.ActiveTemporaryTeam);
+        Assert.True(player.CurrentBattle!.Started);
     }
 }

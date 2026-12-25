@@ -24,6 +24,7 @@ public abstract record PTaskPersistentTable : TableRow
 
     public int StartState { get; init; }
     public string ObjectParam { get; init; } = "";
+    public uint RemoveByLa { get; init; }
 }
 
 [GameTable("P_TaskPersistentTable_QuestMain.json", Root = "P_TaskPersistentTable_QuestMain")]

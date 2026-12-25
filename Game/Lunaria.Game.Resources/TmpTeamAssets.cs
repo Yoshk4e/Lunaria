@@ -7,6 +7,7 @@ public sealed class TmpTeamAssets
 {
     private readonly Dictionary<uint, PTmpTeamTable> _teams;
     private readonly Dictionary<(uint Type, ulong Source), uint> _worldTeams = [];
+    private readonly Dictionary<(uint Type, ulong Source), PTaskPersistentTable> _worldObjects = [];
     private readonly Dictionary<uint, PTmpCharacterTable> _members;
     private readonly Dictionary<uint, PMapTeamTable> _mapTeams;
     private readonly Dictionary<uint, PTmpTrainingGroupTable[]> _training;
@@ -40,10 +41,13 @@ public sealed class TmpTeamAssets
             if (!uint.TryParse(row.ObjectParam, out var teamId) || !_teams.ContainsKey(teamId))
                 throw new ResourceException("P_TaskPersistentTable", $"temporary-team object {row.Id} has an unknown team");
             _worldTeams.Add((row.TaskType, row.Id), teamId);
+            _worldObjects.Add((row.TaskType, row.Id), row);
         }
     }
 
     public PTmpCharacterTable? Member(uint id) => _members.GetValueOrDefault(id);
+    public PTaskPersistentTable? WorldObject(ulong source, ulong extension) => extension <= uint.MaxValue
+        ? _worldObjects.GetValueOrDefault(((uint)extension, source)) : null;
     public uint CharacterId(PTmpCharacterTable member, EnmGender gender)
     {
         if (member.CharacterId != _femaleMainCharacter && member.CharacterId != _maleMainCharacter)

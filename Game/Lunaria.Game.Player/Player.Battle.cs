@@ -32,6 +32,7 @@ public sealed partial class Player
         if (type == EBattleType.EnmBattleTypeAbyss && Abyss.Active?.PlayId != playId) return (int)EnmTextCode.EnmTextBattleStateNotMatch;
 
         // Select the correct story/dungeon/Wanted team before the battle freezes it.
+        var enteringMembers = CurrentTeamMembers().ToArray();
         if (Battles.Current is null) ReconcileTemporaryTeam();
         var before = Wanted.ToResource();
         var wasActive = Battles.Current is not null;
@@ -43,6 +44,7 @@ public sealed partial class Player
         {
             _battleTrustMembers = CurrentTeamMembers().ToArray();
             _battleParticipants.Clear();
+            _battleParticipants.UnionWith(enteringMembers);
             _battleParticipants.UnionWith(_battleTrustMembers);
         }
 
@@ -62,6 +64,7 @@ public sealed partial class Player
             return (int)EnmTextCode.EnmTextBattleVerifyBattleUidMismatch;
         if (!BattleData.Matches(request.BattleKey, request.BattleType, battle.PlayId)) return (int)EnmTextCode.EnmTextBattleDataNotExist;
 
+        ReconcileTemporaryTeam();
         var result = BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ?
             Battles.Start(request.BattleType, request.BattleFieldId, request.BattleKey) :
             (int)EnmTextCode.EnmTextBattleStateNotMatch;

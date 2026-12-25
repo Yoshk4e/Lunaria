@@ -75,6 +75,8 @@ public sealed class StarterSelectionTests(QuestGameplayFixture fixture)
         var player = Role(default, initialized: false);
         player.GrantStarterState();
         CompleteNaming(player, EnmGender.Male);
+        player.Map.Load(205001001001, fixture.Data.Starter.Savepoint, [], [], (0, 0, 0));
+        player.Tasks.Load([(1u, 10001u, 1000143ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
         Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
         Assert.Equal(1001u, Assert.Single(player.ActiveTemporaryTeam!.Members).CharacterId);
         Assert.Equal(1002u, Assert.Single(player.Characters.All).CharacterId);
