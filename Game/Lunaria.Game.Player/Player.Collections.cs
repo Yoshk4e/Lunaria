@@ -23,7 +23,10 @@ public sealed partial class Player
                 .Select(task => Collections.Get(task.Id)!));
 
         return nodes.DistinctBy(node => node.Uniq)
-            .Select(Collections.ToOneCollectionData)
+            .Select(node => Collections.IsTaskObject(node.Uniq)
+                ? Collections.ToOneCollectionData(node)
+                // Lua reconstructs static placements from its table; the list only needs identity and current state.
+                : new OneCollectionData { UniqId = node.Uniq, Status = node.Status })
             .ToList();
     }
 
