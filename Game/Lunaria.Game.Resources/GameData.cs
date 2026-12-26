@@ -241,6 +241,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, POutsideAttributeTable> POutsideAttributeTable = [];
     internal readonly Dictionary<string, POutsideBuffTable> POutsideBuffTable = [];
     internal readonly Dictionary<string, PRefreshConfigTable> PRefreshConfigTable = [];
+    internal readonly Dictionary<string, PRefreshTable> PRefreshTable = [];
     internal readonly Dictionary<string, PRegionProgressTable> PRegionProgressTable = [];
     internal readonly Dictionary<string, PRegionProgressTableDayfair> PRegionProgressTableDayfair = [];
     internal readonly Dictionary<string, PRegionProgressTableFour> PRegionProgressTableFour = [];
@@ -494,7 +495,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             .Concat(PFunctionalNPCCom.Values)
             .Concat(PFunctionalNPCTableMain.Values);
         Maps = new MapAssets(PMapDataTable, functionalNpcs, PSavePointTemplateTable, PTeleportPointTemplateTable);
-        Patrols = new PatrolAssets(PPatrolMonsterClusterTable.Values);
+        Patrols = new PatrolAssets(PPatrolMonsterClusterTable.Values, PRefreshTable.Values);
         if (logger is not null)
             foreach (var npcId in Maps.MissingNpcPositions)
                 logger.LogWarning("NPC {NpcId} has no complete placement; position requests will omit it", npcId);

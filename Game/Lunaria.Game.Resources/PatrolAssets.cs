@@ -10,12 +10,34 @@ public sealed class PatrolAssets
     private const int CoordinateScale = 100;
     private const string TableFile = "P_PatrolMonsterClusterTable.json";
     private readonly FrozenDictionary<long, MonsterPos[]> _byBlock;
+    private readonly FrozenDictionary<long, PPatrolMonsterClusterTable> _clusters;
+    private readonly FrozenDictionary<uint, PRefreshTable> _refreshes;
 
-    public PatrolAssets(IEnumerable<PPatrolMonsterClusterTable> rows)
+    public PatrolAssets(IEnumerable<PPatrolMonsterClusterTable> rows, IEnumerable<PRefreshTable> refreshes)
     {
-        _byBlock = rows.GroupBy(row => row.BlockId).ToFrozenDictionary(group => group.Key,
+        _clusters = rows.ToFrozenDictionary(row => row.Id);
+        _refreshes = refreshes.ToFrozenDictionary(row => row.Id);
+        foreach (var row in _clusters.Values)
+        {
+            if (row.Id < 0 || row.Id > uint.MaxValue)
+                throw new ResourceException(TableFile, $"cluster {row.Id} cannot be represented in patrol cooldown messages");
+            if (!_refreshes.TryGetValue(row.RefreshConfigId, out var refresh))
+                throw new ResourceException(TableFile, $"cluster {row.Id} references missing refresh {row.RefreshConfigId}");
+            if (refresh.RefreshType is not (RefreshPeriod.Never or RefreshPeriod.Daily))
+                throw new ResourceException("P_RefreshTable.json", $"unsupported patrol refresh type {refresh.RefreshType} for {refresh.Id}");
+        }
+        _byBlock = _clusters.Values.GroupBy(row => row.BlockId).ToFrozenDictionary(group => group.Key,
             group => group.OrderBy(row => row.Id).Select(ToMonsterPosition).ToArray());
     }
+
+    public bool MatchesBattle(long clusterId, uint battleFieldId) => clusterId != 0
+        && _clusters.TryGetValue(clusterId, out var row)
+        && (row.BattleFieldId == 0 || row.BattleFieldId == battleFieldId);
+
+    public DateTimeOffset CooldownUntil(long clusterId, DateTimeOffset defeatedAt) =>
+        _refreshes[_clusters[clusterId].RefreshConfigId].RefreshType == RefreshPeriod.Daily
+            ? GameDay.Start(defeatedAt).AddDays(1)
+            : DateTimeOffset.MaxValue;
 
     public IEnumerable<MonsterPos> Positions(IEnumerable<long> blockIds) => blockIds.Distinct().Order()
         .Where(_byBlock.ContainsKey).SelectMany(id => _byBlock[id]).Select(position => position.Clone());

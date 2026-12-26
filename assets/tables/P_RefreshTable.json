@@ -1,0 +1,82 @@
+{
+  "P_RefreshTable": {
+    "1001": {
+      "id": 1001,
+      "refreshType": 1
+    },
+    "1002": {
+      "id": 1002,
+      "refreshType": 2,
+      "param01": 86400,
+      "param02": 86400
+    },
+    "1003": {
+      "id": 1003,
+      "refreshType": 3
+    },
+    "1004": {
+      "id": 1004,
+      "refreshType": 4
+    },
+    "1005": {
+      "id": 1005,
+      "refreshType": 2,
+      "param01": 36000,
+      "param02": 50400
+    },
+    "2001": {
+      "id": 2001,
+      "refreshType": 3
+    },
+    "2002": {
+      "id": 2002,
+      "refreshType": 4
+    },
+    "3001": {
+      "id": 3001,
+      "refreshType": 5,
+      "param01": 1
+    },
+    "3002": {
+      "id": 3002,
+      "refreshType": 3
+    },
+    "3003": {
+      "id": 3003,
+      "refreshType": 1
+    },
+    "4001": {
+      "id": 4001,
+      "refreshType": 6,
+      "param01": 101
+    },
+    "5001": {
+      "id": 5001,
+      "refreshType": 3
+    },
+    "5002": {
+      "id": 5002,
+      "refreshType": 4
+    },
+    "6001": {
+      "id": 6001,
+      "refreshType": 4
+    },
+    "7001": {
+      "id": 7001,
+      "refreshType": 3
+    },
+    "8001": {
+      "id": 8001,
+      "refreshType": 2,
+      "param01": 1800,
+      "param02": 1800
+    },
+    "9001": {
+      "id": 9001,
+      "refreshType": 2,
+      "param01": 900,
+      "param02": 900
+    }
+  }
+}

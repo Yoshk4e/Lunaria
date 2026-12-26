@@ -28,11 +28,6 @@ public sealed partial class BattleManager : TrackedObject
 
     private const int MinType = (int)EBattleType.EnmBattleTypeExpose;
     private const int MaxType = (int)EBattleType.EnmBattleTypeHorde;
-    /// <summary>
-    /// CBT1 patrol clusters carry no RefreshConfigId, so a defeated cluster comes back after this fixed delay.
-    /// </summary>
-    public static readonly TimeSpan PatrolRespawnDelay = TimeSpan.FromSeconds(300);
-
     // Static patrol cluster id (the TemplateID the client reports as battle_inst_id) to the end of its cooldown.
     private readonly TrackedSortedDictionary<long, DateTimeOffset> __tracked_patrolCooldown = [];
     [Tracked]

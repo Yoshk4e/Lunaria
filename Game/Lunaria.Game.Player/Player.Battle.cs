@@ -126,6 +126,9 @@ public sealed partial class Player
         // so only identifiers sent at entry are checked.
         if (!Enum.IsDefined(report.BattleResult)
             || !Enum.IsDefined(report.MonsterFromType)
+            || report.BattleType == EBattleType.EnmBattleTypePatrol
+            && report.MonsterFromType == EnmMonsterFromType.EmonsterFromTable
+            && !assets.Patrols.MatchesBattle(report.BattleInstId, report.BattleFieldId)
             || Battles.Current is {} running
             && (running.Uid != report.BattleUid || running.PlayId != report.BattlePlayId
                 || running.DataKey != report.BattleKey && !deferredData
@@ -211,7 +214,7 @@ public sealed partial class Player
         if (settlement.Victory && report.BattleType == EBattleType.EnmBattleTypePatrol
                                && report.MonsterFromType == EnmMonsterFromType.EmonsterFromTable && report.BattleInstId != 0)
         {
-            Battles.StartPatrolCooldown(report.BattleInstId, UtcNow + BattleManager.PatrolRespawnDelay);
+            Battles.StartPatrolCooldown(report.BattleInstId, assets.Patrols.CooldownUntil(report.BattleInstId, UtcNow));
             notifications.Add(new SCPatrolMonsterNtf { MonsterId = report.BattleInstId, CdIsOk = false });
         }
 
