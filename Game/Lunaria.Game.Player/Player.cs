@@ -77,6 +77,7 @@ public sealed partial class Player : TrackedObject
         WorldSkills = new(assets.WorldSkills);
         LockPicking = new(assets.LockPicking);
         FollowRewards = new(assets.FollowRewards);
+        SignGifts = new(assets.SignGifts);
         Newspapers = new(assets.Newspapers);
         Furniture = new(assets.Furniture);
         BlindBoxes = new(assets.BlindBoxes);
@@ -160,6 +161,7 @@ public sealed partial class Player : TrackedObject
     public WorldSkillManager WorldSkills { get; }
     public LockPickingManager LockPicking { get; }
     public FollowRewardManager FollowRewards { get; }
+    public SignGiftManager SignGifts { get; }
     public NewspaperManager Newspapers { get; }
     public FurnitureManager Furniture { get; }
     public BlindBoxManager BlindBoxes { get; }

@@ -59,6 +59,7 @@ internal static class RoleSaveMapper
         FavoriteGameplayIds = player.FavoriteGameplayIds,
         RevealedTextMaskIds = player.RevealedTextMaskIds,
         FollowRewards = player.FollowRewards.Save,
+        SignGifts = player.SignGifts.Save,
         Newspapers = player.Newspapers.Save,
         Furniture = player.Furniture.Save,
         BlindBoxes = player.BlindBoxes.Save,
@@ -128,6 +129,8 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("RevealedTextMaskIds")),
         new("FollowRewards", player => System.Text.Json.JsonSerializer.Serialize(player.FollowRewards.Save, SaveJson.Options),
             player => player.Changes.IsChanged("FollowRewards")),
+        new("SignGifts", player => System.Text.Json.JsonSerializer.Serialize(player.SignGifts.Save, SaveJson.Options),
+            player => player.Changes.IsChanged("SignGifts")),
         new("Newspapers", player => System.Text.Json.JsonSerializer.Serialize(player.Newspapers.Save, SaveJson.Options),
             player => player.Changes.IsChanged("Newspapers")),
         new("Furniture", player => System.Text.Json.JsonSerializer.Serialize(player.Furniture.Save, SaveJson.Options),
@@ -732,6 +735,7 @@ internal static class RoleSaveMapper
         player.LockPicking.Load(document.LockPicking);
         player.LoadClientRecords(document.FavoriteGameplayIds, document.RevealedTextMaskIds);
         player.FollowRewards.Load(document.FollowRewards);
+        player.SignGifts.Load(document.SignGifts);
         player.Newspapers.Load(document.Newspapers);
         player.Furniture.Load(document.Furniture, player.Houses.IsOwned);
         player.BlindBoxes.Load(document.BlindBoxes);

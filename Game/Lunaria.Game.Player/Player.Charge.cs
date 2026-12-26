@@ -56,6 +56,12 @@ public sealed partial class Player
             if (error != 0) return new ChargeOrderOutcome(error, goodsId, offer.Currency, offer.Price, Delivery: null);
         }
 
+        if (offer.Row.ChargeType == ChargeType.CumulativeSignGift)
+        {
+            var error = SignGifts.CheckPurchase(offer.Row.SubId);
+            if (error != 0) return new ChargeOrderOutcome(error, goodsId, offer.Currency, offer.Price, Delivery: null);
+        }
+
         RewardDelivery? delivery = null;
 
         var code = Purchase(
@@ -78,6 +84,9 @@ public sealed partial class Player
                     var grants = offer.Row.SubId == bigMonth.Row.LowChargeId ? [] : assets.BigMonthCards.PrimeRewards(bigMonth.Row.Id);
                     delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeBigMonthCardPrime);
                     _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(bigMonth.Row.Id) });
+                } else if (offer.Row.ChargeType == ChargeType.CumulativeSignGift)
+                {
+                    delivery = DeliverSignGift(offer.Row.SubId);
                 } else
                 {
                     delivery = GrantRewards(offer.Delivery, EnmItemReason.EnmItemChangeMonthcardCharge);

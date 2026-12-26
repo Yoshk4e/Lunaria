@@ -4,6 +4,7 @@
   "friendDiscovery": { "searchCooldownMilliseconds": 1000, "recommendationCandidateLimit": 500 },
   "monthCardBindDiamondPrice": 300,
   "bigMonthCardBindDiamondPrices": {},
+  "signGiftBindDiamondPrices": { "400001": 60 },
   "taskActivityStarts": { "1021": "1970-01-05T04:00:00Z" },
   "disabledMonthCards": [],
   "disabledSystems": [],
