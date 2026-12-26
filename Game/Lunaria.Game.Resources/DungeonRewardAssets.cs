@@ -13,7 +13,7 @@ public sealed class DungeonRewardAssets
             if (!items.Exists(row.ItemId) || row.ItemCount == 0)
                 throw new ResourceException("S_DungeonDropTable.json", $"Invalid item or amount on dungeon payout row {row.Id}.");
 
-        _random = new DropTableAssets(rows.ToDictionary(pair => pair.Key, pair => (SDropTable)pair.Value), items);
+        _random = new DropTableAssets(rows.ToDictionary(pair => pair.Key, pair => (SDropTable)pair.Value), [], items);
 
         foreach (var row in system.Where(row => row.FixedDrop.Count > 0 && row.SubDrops.Count == 0 && row.DropGroupId.Count == 0))
         {

@@ -511,7 +511,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Guides = new GuideAssets(PGraphicGuideTable);
 
         Drops = new DropAssets(PFixedDropTable);
-        DropTable = new DropTableAssets(SDropTable, Items);
+        DropTable = new DropTableAssets(SDropTable, PDropTableSystem.Values, Items);
         Affinity = new AffinityAssets(this);
         Memories = new MemoryAssets(this);
         Crafting = new CraftingAssets(this);

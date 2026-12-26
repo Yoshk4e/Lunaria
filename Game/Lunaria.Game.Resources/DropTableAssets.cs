@@ -5,13 +5,18 @@ namespace Lunaria.Game.Resources;
 
 internal sealed record DropGroup(uint DropId, uint GroupId, IReadOnlyList<SDropTable> Rows);
 
-/// <summary>Fixed rows roll independently in basis points. Weighted rows make one pick per group.</summary>
+/// <summary>
+/// Fixed rows roll independently in basis points. Weighted rows make one pick per group. P_DropTable_System supplies the
+/// packs that S_DropTable lacks, when the client table lists their full content.
+/// </summary>
 public sealed class DropTableAssets
 {
+    private const uint Always = 10_000;
+
     private readonly FrozenDictionary<uint, List<uint>> _dropIdsOfItem;
     private readonly FrozenDictionary<uint, List<DropGroup>> _drops;
 
-    public DropTableAssets(IReadOnlyDictionary<string, SDropTable> rows, ItemAssets items)
+    public DropTableAssets(IReadOnlyDictionary<string, SDropTable> rows, IEnumerable<PDropTableSystem> system, ItemAssets items)
     {
         var drops = new Dictionary<uint, List<DropGroup>>();
 
@@ -25,6 +30,17 @@ public sealed class DropTableAssets
 
         if (drops.Count == 0)
             throw new ResourceException("S_DropTable.json", "s_droptable has no usable rows");
+
+        foreach (var pack in system.Where(row => row.FixedDrop.Count > 0 && row.SubDrops.Count == 0 && row.DropGroupId.Count == 0))
+        {
+            var fixedRows = RewardStrings.Parse(pack.Id, pack.FixedDrop)
+                .Where(grant => items.Exists(grant.ItemId) && grant.Count > 0)
+                .Select(grant => new SDropTable { DropId = pack.Id, ItemId = grant.ItemId, ItemCount = grant.Count, Odds = Always })
+                .ToArray();
+
+            if (fixedRows.Length > 0)
+                drops.TryAdd(pack.Id, [new DropGroup(pack.Id, GroupId: 0, fixedRows)]);
+        }
 
         var dropIdsOfItem = new Dictionary<uint, List<uint>>();
 
