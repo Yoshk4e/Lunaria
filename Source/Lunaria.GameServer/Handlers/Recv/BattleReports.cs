@@ -82,7 +82,8 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
 
         if (report.StartFrame > report.EndFrame || report.Events.Any(value =>
                                                     value.FrameId < report.StartFrame || value.FrameId > report.EndFrame)
-                                                || report.State is {} state &&
+                                                // Frame zero marks a snapshot the client did not stamp.
+                                                || report.State is { FrameId: not 0 } state &&
                                                 (state.FrameId < report.StartFrame || state.FrameId > report.EndFrame))
             return (int)EnmTextCode.EnmTextBattleVerifyFrameRangeInvalid;
 
@@ -110,9 +111,8 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
         var actors = snapshot.Characters.Concat(snapshot.Monsters).ToArray();
         var issues = SnapshotIssue.None;
         if (actors.Any(actor => actor.InstId == 0)) issues |= SnapshotIssue.MissingActorId;
-        // Monster IDs are allocated independently of player instance IDs.
-        if (snapshot.Characters.Select(actor => actor.InstId).Distinct().Count() != snapshot.Characters.Count
-            || snapshot.Monsters.Select(actor => actor.InstId).Distinct().Count() != snapshot.Monsters.Count)
+        // Monster entries carry their placement ID, which every spawn of that placement shares.
+        if (snapshot.Characters.Select(actor => actor.InstId).Distinct().Count() != snapshot.Characters.Count)
             issues |= SnapshotIssue.DuplicateActorId;
         if (actors.Any(actor => actor.AttribData.Select(attribute => attribute.AttribType).Distinct().Count() != actor.AttribData.Count))
             issues |= SnapshotIssue.DuplicateAttribute;
