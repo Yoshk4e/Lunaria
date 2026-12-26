@@ -211,6 +211,9 @@ public sealed partial class Player
         if (rewardsAllowed && report.BattleType == EBattleType.EnmBattleTypeExpose)
             notifications.AddRange(SettleExposeBattle(report));
 
+        if (rewardsAllowed && report.BattleType == EBattleType.EnmBattleTypeExpose && LeaveRewardChest(report) is {} chest)
+            notifications.Add(chest);
+
         if (settlement.Victory && report.BattleType == EBattleType.EnmBattleTypePatrol
                                && report.MonsterFromType == EnmMonsterFromType.EmonsterFromTable && report.BattleInstId != 0)
         {
@@ -270,6 +273,17 @@ public sealed partial class Player
 
         var grants = Assets.DropTable.Roll(dropId, RandomSources.Loot);
         return grants.Count > 0 ? GrantRewards(grants, EnmItemReason.EnmItemChangeBattleEnd) : RewardDelivery.Empty;
+    }
+
+    /// <summary>Places the reward chest of an exposed monster where the fight ended. Opening it costs Intel risk value.</summary>
+    private SCCollectionDataNtf? LeaveRewardChest(CSLeaveBattle report)
+    {
+        var template = Assets.BattleRewards.ChestFor(report.BattleFieldId, Progress.WorldLevel);
+        if (template == 0 || report.BattleEndInfo is not {} end) return null;
+
+        var at = end.Vector3 is {} center ? (center.X, center.Y, center.Z) : Map.Position;
+        var chest = Collections.AddBattleChest(report.BattleUid, template, end.BlockId, at, UtcNow);
+        return new SCCollectionDataNtf { NtfList = { Collections.ToOneCollectionData(chest) } };
     }
 
     /// <summary>Patrol clusters whose cooldown ended, announced as available again.</summary>

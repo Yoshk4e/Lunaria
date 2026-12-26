@@ -28,11 +28,13 @@ public sealed class BattleRewardAssets
     }
 
     /// <summary>The drop pack for a won battlefield, or 0 when it has no loot at this world level.</summary>
-    public uint DropFor(uint battleFieldId, uint worldLevel)
-    {
-        if (!_groups.TryGetValue(battleFieldId, out var group) || !_tiers.TryGetValue(group, out var tiers))
-            return 0;
+    public uint DropFor(uint battleFieldId, uint worldLevel) => Tier(battleFieldId, worldLevel)?.DropId ?? 0;
 
-        return tiers.LastOrDefault(row => row.WorldLevelLowerLimit <= worldLevel)?.DropId ?? 0;
-    }
+    /// <summary>The reward chest of a won battlefield, or 0 when it leaves none.</summary>
+    public uint ChestFor(uint battleFieldId, uint worldLevel) => Tier(battleFieldId, worldLevel)?.ChestCollectionId ?? 0;
+
+    private PBattleFieldRewardGroupTable? Tier(uint battleFieldId, uint worldLevel) =>
+        _groups.TryGetValue(battleFieldId, out var group) && _tiers.TryGetValue(group, out var tiers)
+            ? tiers.LastOrDefault(row => row.WorldLevelLowerLimit <= worldLevel)
+            : null;
 }

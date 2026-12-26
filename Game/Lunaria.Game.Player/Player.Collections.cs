@@ -22,8 +22,11 @@ public sealed partial class Player
             nodes = nodes.Concat(ActiveTaskCollections().Where(task => blocks.Contains(task.MapId))
                 .Select(task => Collections.Get(task.Id)!));
 
+        if (!skipDynamic)
+            nodes = nodes.Concat(Collections.BattleChests(blocks));
+
         return nodes.DistinctBy(node => node.Uniq)
-            .Select(node => Collections.IsTaskObject(node.Uniq)
+            .Select(node => Collections.IsTaskObject(node.Uniq) || Collections.IsBattleChest(node.Uniq)
                 ? Collections.ToOneCollectionData(node)
                 // Lua reconstructs static placements from its table; the list only needs identity and current state.
                 : new OneCollectionData { UniqId = node.Uniq, Status = node.Status })
@@ -129,7 +132,15 @@ public sealed partial class Player
         if (quota != 0)
             return (quota, null);
 
-        if (template.StaminaCost > 0)
+        if (template.StaminaType == CollectionStaminaType.IntelCenter)
+        {
+            IntelRisk.Spend(template.StaminaCost);
+            _changes.Add(IntelRiskNotification());
+
+            RecordProgress(
+                assets.Unlocks.CountEvents(GlobalEventSub.RiskValueCost).Concat(assets.Unlocks.CountEvents(GlobalEventSub.RiskValueCostTotal)),
+                template.StaminaCost);
+        } else if (template.StaminaCost > 0)
         {
             var spent = Progress.SpendStamina(checked((int)template.StaminaCost), now);
 
@@ -198,6 +209,12 @@ public sealed partial class Player
     {
         if (template.StaminaCost == 0)
             return 0;
+
+        if (template.StaminaType == CollectionStaminaType.IntelCenter)
+        {
+            IntelRiskData();
+            return IntelRisk.CheckSpend(template.StaminaCost);
+        }
 
         if (template.StaminaType != CollectionStaminaType.Common)
         {
