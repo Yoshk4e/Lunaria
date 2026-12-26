@@ -141,6 +141,38 @@ public sealed class ItemAssets
             item.Param[0] :
             null;
 
+    /// <summary>
+    /// Character EXP items returned for EXP spent past the level cap. The client rounds the smallest item up and returns
+    /// nothing when the rest does not exceed it.
+    /// </summary>
+    public IReadOnlyList<ItemGrant> RecycleExp(uint exp)
+    {
+        var items = _levelUpExpItems
+            .Select(id => (Id: id, Exp: ExpOf(id) ?? 0))
+            .Where(item => item.Exp > 0)
+            .OrderByDescending(item => item.Exp)
+            .ToArray();
+
+        if (items.Length == 0 || exp <= items[^1].Exp)
+            return [];
+
+        var grants = new List<ItemGrant>();
+
+        foreach (var item in items)
+        {
+            var count = exp / item.Exp;
+            exp %= item.Exp;
+
+            if (item.Id == items[^1].Id && exp > 0)
+                count++;
+
+            if (count > 0)
+                grants.Add(new ItemGrant(item.Id, count));
+        }
+
+        return grants;
+    }
+
     public uint? BattlePassOf(uint itemId)
     {
         var item = _items.GetValueOrDefault(itemId);

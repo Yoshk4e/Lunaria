@@ -1,0 +1,1124 @@
+{
+  "P_LevelUpCostTable": {
+    "1": {
+      "id": 1,
+      "rare": 5,
+      "level": 1,
+      "maxExp": 1000,
+      "money": 240
+    },
+    "2": {
+      "id": 2,
+      "rare": 5,
+      "level": 2,
+      "maxExp": 1400,
+      "money": 340
+    },
+    "3": {
+      "id": 3,
+      "rare": 5,
+      "level": 3,
+      "maxExp": 1800,
+      "money": 440
+    },
+    "4": {
+      "id": 4,
+      "rare": 5,
+      "level": 4,
+      "maxExp": 2200,
+      "money": 520
+    },
+    "5": {
+      "id": 5,
+      "rare": 5,
+      "level": 5,
+      "maxExp": 2600,
+      "money": 620
+    },
+    "6": {
+      "id": 6,
+      "rare": 5,
+      "level": 6,
+      "maxExp": 3000,
+      "money": 720
+    },
+    "7": {
+      "id": 7,
+      "rare": 5,
+      "level": 7,
+      "maxExp": 3400,
+      "money": 820
+    },
+    "8": {
+      "id": 8,
+      "rare": 5,
+      "level": 8,
+      "maxExp": 3800,
+      "money": 920
+    },
+    "9": {
+      "id": 9,
+      "rare": 5,
+      "level": 9,
+      "maxExp": 4200,
+      "money": 1000
+    },
+    "10": {
+      "id": 10,
+      "rare": 5,
+      "level": 10,
+      "maxExp": 5000,
+      "money": 1200
+    },
+    "11": {
+      "id": 11,
+      "rare": 5,
+      "level": 11,
+      "maxExp": 5450,
+      "money": 1300
+    },
+    "12": {
+      "id": 12,
+      "rare": 5,
+      "level": 12,
+      "maxExp": 5900,
+      "money": 1420
+    },
+    "13": {
+      "id": 13,
+      "rare": 5,
+      "level": 13,
+      "maxExp": 6350,
+      "money": 1520
+    },
+    "14": {
+      "id": 14,
+      "rare": 5,
+      "level": 14,
+      "maxExp": 6800,
+      "money": 1640
+    },
+    "15": {
+      "id": 15,
+      "rare": 5,
+      "level": 15,
+      "maxExp": 7250,
+      "money": 1740
+    },
+    "16": {
+      "id": 16,
+      "rare": 5,
+      "level": 16,
+      "maxExp": 7700,
+      "money": 1840
+    },
+    "17": {
+      "id": 17,
+      "rare": 5,
+      "level": 17,
+      "maxExp": 8150,
+      "money": 1960
+    },
+    "18": {
+      "id": 18,
+      "rare": 5,
+      "level": 18,
+      "maxExp": 8600,
+      "money": 2060
+    },
+    "19": {
+      "id": 19,
+      "rare": 5,
+      "level": 19,
+      "maxExp": 9050,
+      "money": 2180
+    },
+    "20": {
+      "id": 20,
+      "rare": 5,
+      "level": 20,
+      "maxExp": 10000,
+      "money": 2400
+    },
+    "21": {
+      "id": 21,
+      "rare": 5,
+      "level": 21,
+      "maxExp": 10900,
+      "money": 2620
+    },
+    "22": {
+      "id": 22,
+      "rare": 5,
+      "level": 22,
+      "maxExp": 11800,
+      "money": 2840
+    },
+    "23": {
+      "id": 23,
+      "rare": 5,
+      "level": 23,
+      "maxExp": 12700,
+      "money": 3040
+    },
+    "24": {
+      "id": 24,
+      "rare": 5,
+      "level": 24,
+      "maxExp": 13600,
+      "money": 3260
+    },
+    "25": {
+      "id": 25,
+      "rare": 5,
+      "level": 25,
+      "maxExp": 14500,
+      "money": 3480
+    },
+    "26": {
+      "id": 26,
+      "rare": 5,
+      "level": 26,
+      "maxExp": 15400,
+      "money": 3700
+    },
+    "27": {
+      "id": 27,
+      "rare": 5,
+      "level": 27,
+      "maxExp": 16300,
+      "money": 3920
+    },
+    "28": {
+      "id": 28,
+      "rare": 5,
+      "level": 28,
+      "maxExp": 17200,
+      "money": 4120
+    },
+    "29": {
+      "id": 29,
+      "rare": 5,
+      "level": 29,
+      "maxExp": 18100,
+      "money": 4340
+    },
+    "30": {
+      "id": 30,
+      "rare": 5,
+      "level": 30,
+      "maxExp": 20000,
+      "money": 4800
+    },
+    "31": {
+      "id": 31,
+      "rare": 5,
+      "level": 31,
+      "maxExp": 22800,
+      "money": 5480
+    },
+    "32": {
+      "id": 32,
+      "rare": 5,
+      "level": 32,
+      "maxExp": 25600,
+      "money": 6140
+    },
+    "33": {
+      "id": 33,
+      "rare": 5,
+      "level": 33,
+      "maxExp": 28400,
+      "money": 6820
+    },
+    "34": {
+      "id": 34,
+      "rare": 5,
+      "level": 34,
+      "maxExp": 31200,
+      "money": 7480
+    },
+    "35": {
+      "id": 35,
+      "rare": 5,
+      "level": 35,
+      "maxExp": 34000,
+      "money": 8160
+    },
+    "36": {
+      "id": 36,
+      "rare": 5,
+      "level": 36,
+      "maxExp": 36800,
+      "money": 8840
+    },
+    "37": {
+      "id": 37,
+      "rare": 5,
+      "level": 37,
+      "maxExp": 39600,
+      "money": 9500
+    },
+    "38": {
+      "id": 38,
+      "rare": 5,
+      "level": 38,
+      "maxExp": 42400,
+      "money": 10180
+    },
+    "39": {
+      "id": 39,
+      "rare": 5,
+      "level": 39,
+      "maxExp": 45200,
+      "money": 10840
+    },
+    "40": {
+      "id": 40,
+      "rare": 5,
+      "level": 40,
+      "maxExp": 50000,
+      "money": 12000
+    },
+    "41": {
+      "id": 41,
+      "rare": 5,
+      "level": 41,
+      "maxExp": 52000,
+      "money": 12480
+    },
+    "42": {
+      "id": 42,
+      "rare": 5,
+      "level": 42,
+      "maxExp": 54000,
+      "money": 12960
+    },
+    "43": {
+      "id": 43,
+      "rare": 5,
+      "level": 43,
+      "maxExp": 56000,
+      "money": 13440
+    },
+    "44": {
+      "id": 44,
+      "rare": 5,
+      "level": 44,
+      "maxExp": 58000,
+      "money": 13920
+    },
+    "45": {
+      "id": 45,
+      "rare": 5,
+      "level": 45,
+      "maxExp": 60000,
+      "money": 14400
+    },
+    "46": {
+      "id": 46,
+      "rare": 5,
+      "level": 46,
+      "maxExp": 62000,
+      "money": 14880
+    },
+    "47": {
+      "id": 47,
+      "rare": 5,
+      "level": 47,
+      "maxExp": 64000,
+      "money": 15360
+    },
+    "48": {
+      "id": 48,
+      "rare": 5,
+      "level": 48,
+      "maxExp": 66000,
+      "money": 15840
+    },
+    "49": {
+      "id": 49,
+      "rare": 5,
+      "level": 49,
+      "maxExp": 68000,
+      "money": 16320
+    },
+    "50": {
+      "id": 50,
+      "rare": 5,
+      "level": 50,
+      "maxExp": 75000,
+      "money": 18000
+    },
+    "51": {
+      "id": 51,
+      "rare": 5,
+      "level": 51,
+      "maxExp": 76750,
+      "money": 18420
+    },
+    "52": {
+      "id": 52,
+      "rare": 5,
+      "level": 52,
+      "maxExp": 78500,
+      "money": 18840
+    },
+    "53": {
+      "id": 53,
+      "rare": 5,
+      "level": 53,
+      "maxExp": 80250,
+      "money": 19260
+    },
+    "54": {
+      "id": 54,
+      "rare": 5,
+      "level": 54,
+      "maxExp": 82000,
+      "money": 19680
+    },
+    "55": {
+      "id": 55,
+      "rare": 5,
+      "level": 55,
+      "maxExp": 83750,
+      "money": 20100
+    },
+    "56": {
+      "id": 56,
+      "rare": 5,
+      "level": 56,
+      "maxExp": 85500,
+      "money": 20520
+    },
+    "57": {
+      "id": 57,
+      "rare": 5,
+      "level": 57,
+      "maxExp": 87250,
+      "money": 20940
+    },
+    "58": {
+      "id": 58,
+      "rare": 5,
+      "level": 58,
+      "maxExp": 89000,
+      "money": 21360
+    },
+    "59": {
+      "id": 59,
+      "rare": 5,
+      "level": 59,
+      "maxExp": 90750,
+      "money": 21780
+    },
+    "60": {
+      "id": 60,
+      "rare": 5,
+      "level": 60,
+      "maxExp": 100000,
+      "money": 24000
+    },
+    "61": {
+      "id": 61,
+      "rare": 5,
+      "level": 61,
+      "maxExp": 103500,
+      "money": 24840
+    },
+    "62": {
+      "id": 62,
+      "rare": 5,
+      "level": 62,
+      "maxExp": 107000,
+      "money": 25680
+    },
+    "63": {
+      "id": 63,
+      "rare": 5,
+      "level": 63,
+      "maxExp": 110500,
+      "money": 26520
+    },
+    "64": {
+      "id": 64,
+      "rare": 5,
+      "level": 64,
+      "maxExp": 114000,
+      "money": 27360
+    },
+    "65": {
+      "id": 65,
+      "rare": 5,
+      "level": 65,
+      "maxExp": 117500,
+      "money": 28200
+    },
+    "66": {
+      "id": 66,
+      "rare": 5,
+      "level": 66,
+      "maxExp": 121000,
+      "money": 29040
+    },
+    "67": {
+      "id": 67,
+      "rare": 5,
+      "level": 67,
+      "maxExp": 124500,
+      "money": 29880
+    },
+    "68": {
+      "id": 68,
+      "rare": 5,
+      "level": 68,
+      "maxExp": 128000,
+      "money": 30720
+    },
+    "69": {
+      "id": 69,
+      "rare": 5,
+      "level": 69,
+      "maxExp": 131500,
+      "money": 31560
+    },
+    "70": {
+      "id": 70,
+      "rare": 5,
+      "level": 70,
+      "maxExp": 150000,
+      "money": 36000
+    },
+    "71": {
+      "id": 71,
+      "rare": 5,
+      "level": 71,
+      "maxExp": 153000,
+      "money": 36720
+    },
+    "72": {
+      "id": 72,
+      "rare": 5,
+      "level": 72,
+      "maxExp": 156000,
+      "money": 37440
+    },
+    "73": {
+      "id": 73,
+      "rare": 5,
+      "level": 73,
+      "maxExp": 159000,
+      "money": 38160
+    },
+    "74": {
+      "id": 74,
+      "rare": 5,
+      "level": 74,
+      "maxExp": 162000,
+      "money": 38880
+    },
+    "75": {
+      "id": 75,
+      "rare": 5,
+      "level": 75,
+      "maxExp": 165000,
+      "money": 39600
+    },
+    "76": {
+      "id": 76,
+      "rare": 5,
+      "level": 76,
+      "maxExp": 168000,
+      "money": 40320
+    },
+    "77": {
+      "id": 77,
+      "rare": 5,
+      "level": 77,
+      "maxExp": 171000,
+      "money": 41040
+    },
+    "78": {
+      "id": 78,
+      "rare": 5,
+      "level": 78,
+      "maxExp": 174000,
+      "money": 41760
+    },
+    "79": {
+      "id": 79,
+      "rare": 5,
+      "level": 79,
+      "maxExp": 177000,
+      "money": 42480
+    },
+    "80": {
+      "id": 80,
+      "rare": 5,
+      "level": 80,
+      "maxExp": 0,
+      "money": 0
+    },
+    "81": {
+      "id": 81,
+      "rare": 4,
+      "level": 1,
+      "maxExp": 1000,
+      "money": 240
+    },
+    "82": {
+      "id": 82,
+      "rare": 4,
+      "level": 2,
+      "maxExp": 1400,
+      "money": 340
+    },
+    "83": {
+      "id": 83,
+      "rare": 4,
+      "level": 3,
+      "maxExp": 1800,
+      "money": 440
+    },
+    "84": {
+      "id": 84,
+      "rare": 4,
+      "level": 4,
+      "maxExp": 2200,
+      "money": 520
+    },
+    "85": {
+      "id": 85,
+      "rare": 4,
+      "level": 5,
+      "maxExp": 2600,
+      "money": 620
+    },
+    "86": {
+      "id": 86,
+      "rare": 4,
+      "level": 6,
+      "maxExp": 3000,
+      "money": 720
+    },
+    "87": {
+      "id": 87,
+      "rare": 4,
+      "level": 7,
+      "maxExp": 3400,
+      "money": 820
+    },
+    "88": {
+      "id": 88,
+      "rare": 4,
+      "level": 8,
+      "maxExp": 3800,
+      "money": 920
+    },
+    "89": {
+      "id": 89,
+      "rare": 4,
+      "level": 9,
+      "maxExp": 4200,
+      "money": 1000
+    },
+    "90": {
+      "id": 90,
+      "rare": 4,
+      "level": 10,
+      "maxExp": 5000,
+      "money": 1200
+    },
+    "91": {
+      "id": 91,
+      "rare": 4,
+      "level": 11,
+      "maxExp": 5450,
+      "money": 1300
+    },
+    "92": {
+      "id": 92,
+      "rare": 4,
+      "level": 12,
+      "maxExp": 5900,
+      "money": 1420
+    },
+    "93": {
+      "id": 93,
+      "rare": 4,
+      "level": 13,
+      "maxExp": 6350,
+      "money": 1520
+    },
+    "94": {
+      "id": 94,
+      "rare": 4,
+      "level": 14,
+      "maxExp": 6800,
+      "money": 1640
+    },
+    "95": {
+      "id": 95,
+      "rare": 4,
+      "level": 15,
+      "maxExp": 7250,
+      "money": 1740
+    },
+    "96": {
+      "id": 96,
+      "rare": 4,
+      "level": 16,
+      "maxExp": 7700,
+      "money": 1840
+    },
+    "97": {
+      "id": 97,
+      "rare": 4,
+      "level": 17,
+      "maxExp": 8150,
+      "money": 1960
+    },
+    "98": {
+      "id": 98,
+      "rare": 4,
+      "level": 18,
+      "maxExp": 8600,
+      "money": 2060
+    },
+    "99": {
+      "id": 99,
+      "rare": 4,
+      "level": 19,
+      "maxExp": 9050,
+      "money": 2180
+    },
+    "100": {
+      "id": 100,
+      "rare": 4,
+      "level": 20,
+      "maxExp": 10000,
+      "money": 2400
+    },
+    "101": {
+      "id": 101,
+      "rare": 4,
+      "level": 21,
+      "maxExp": 10900,
+      "money": 2620
+    },
+    "102": {
+      "id": 102,
+      "rare": 4,
+      "level": 22,
+      "maxExp": 11800,
+      "money": 2840
+    },
+    "103": {
+      "id": 103,
+      "rare": 4,
+      "level": 23,
+      "maxExp": 12700,
+      "money": 3040
+    },
+    "104": {
+      "id": 104,
+      "rare": 4,
+      "level": 24,
+      "maxExp": 13600,
+      "money": 3260
+    },
+    "105": {
+      "id": 105,
+      "rare": 4,
+      "level": 25,
+      "maxExp": 14500,
+      "money": 3480
+    },
+    "106": {
+      "id": 106,
+      "rare": 4,
+      "level": 26,
+      "maxExp": 15400,
+      "money": 3700
+    },
+    "107": {
+      "id": 107,
+      "rare": 4,
+      "level": 27,
+      "maxExp": 16300,
+      "money": 3920
+    },
+    "108": {
+      "id": 108,
+      "rare": 4,
+      "level": 28,
+      "maxExp": 17200,
+      "money": 4120
+    },
+    "109": {
+      "id": 109,
+      "rare": 4,
+      "level": 29,
+      "maxExp": 18100,
+      "money": 4340
+    },
+    "110": {
+      "id": 110,
+      "rare": 4,
+      "level": 30,
+      "maxExp": 20000,
+      "money": 4800
+    },
+    "111": {
+      "id": 111,
+      "rare": 4,
+      "level": 31,
+      "maxExp": 22800,
+      "money": 5480
+    },
+    "112": {
+      "id": 112,
+      "rare": 4,
+      "level": 32,
+      "maxExp": 25600,
+      "money": 6140
+    },
+    "113": {
+      "id": 113,
+      "rare": 4,
+      "level": 33,
+      "maxExp": 28400,
+      "money": 6820
+    },
+    "114": {
+      "id": 114,
+      "rare": 4,
+      "level": 34,
+      "maxExp": 31200,
+      "money": 7480
+    },
+    "115": {
+      "id": 115,
+      "rare": 4,
+      "level": 35,
+      "maxExp": 34000,
+      "money": 8160
+    },
+    "116": {
+      "id": 116,
+      "rare": 4,
+      "level": 36,
+      "maxExp": 36800,
+      "money": 8840
+    },
+    "117": {
+      "id": 117,
+      "rare": 4,
+      "level": 37,
+      "maxExp": 39600,
+      "money": 9500
+    },
+    "118": {
+      "id": 118,
+      "rare": 4,
+      "level": 38,
+      "maxExp": 42400,
+      "money": 10180
+    },
+    "119": {
+      "id": 119,
+      "rare": 4,
+      "level": 39,
+      "maxExp": 45200,
+      "money": 10840
+    },
+    "120": {
+      "id": 120,
+      "rare": 4,
+      "level": 40,
+      "maxExp": 50000,
+      "money": 12000
+    },
+    "121": {
+      "id": 121,
+      "rare": 4,
+      "level": 41,
+      "maxExp": 52000,
+      "money": 12480
+    },
+    "122": {
+      "id": 122,
+      "rare": 4,
+      "level": 42,
+      "maxExp": 54000,
+      "money": 12960
+    },
+    "123": {
+      "id": 123,
+      "rare": 4,
+      "level": 43,
+      "maxExp": 56000,
+      "money": 13440
+    },
+    "124": {
+      "id": 124,
+      "rare": 4,
+      "level": 44,
+      "maxExp": 58000,
+      "money": 13920
+    },
+    "125": {
+      "id": 125,
+      "rare": 4,
+      "level": 45,
+      "maxExp": 60000,
+      "money": 14400
+    },
+    "126": {
+      "id": 126,
+      "rare": 4,
+      "level": 46,
+      "maxExp": 62000,
+      "money": 14880
+    },
+    "127": {
+      "id": 127,
+      "rare": 4,
+      "level": 47,
+      "maxExp": 64000,
+      "money": 15360
+    },
+    "128": {
+      "id": 128,
+      "rare": 4,
+      "level": 48,
+      "maxExp": 66000,
+      "money": 15840
+    },
+    "129": {
+      "id": 129,
+      "rare": 4,
+      "level": 49,
+      "maxExp": 68000,
+      "money": 16320
+    },
+    "130": {
+      "id": 130,
+      "rare": 4,
+      "level": 50,
+      "maxExp": 75000,
+      "money": 18000
+    },
+    "131": {
+      "id": 131,
+      "rare": 4,
+      "level": 51,
+      "maxExp": 76750,
+      "money": 18420
+    },
+    "132": {
+      "id": 132,
+      "rare": 4,
+      "level": 52,
+      "maxExp": 78500,
+      "money": 18840
+    },
+    "133": {
+      "id": 133,
+      "rare": 4,
+      "level": 53,
+      "maxExp": 80250,
+      "money": 19260
+    },
+    "134": {
+      "id": 134,
+      "rare": 4,
+      "level": 54,
+      "maxExp": 82000,
+      "money": 19680
+    },
+    "135": {
+      "id": 135,
+      "rare": 4,
+      "level": 55,
+      "maxExp": 83750,
+      "money": 20100
+    },
+    "136": {
+      "id": 136,
+      "rare": 4,
+      "level": 56,
+      "maxExp": 85500,
+      "money": 20520
+    },
+    "137": {
+      "id": 137,
+      "rare": 4,
+      "level": 57,
+      "maxExp": 87250,
+      "money": 20940
+    },
+    "138": {
+      "id": 138,
+      "rare": 4,
+      "level": 58,
+      "maxExp": 89000,
+      "money": 21360
+    },
+    "139": {
+      "id": 139,
+      "rare": 4,
+      "level": 59,
+      "maxExp": 90750,
+      "money": 21780
+    },
+    "140": {
+      "id": 140,
+      "rare": 4,
+      "level": 60,
+      "maxExp": 100000,
+      "money": 24000
+    },
+    "141": {
+      "id": 141,
+      "rare": 4,
+      "level": 61,
+      "maxExp": 103500,
+      "money": 24840
+    },
+    "142": {
+      "id": 142,
+      "rare": 4,
+      "level": 62,
+      "maxExp": 107000,
+      "money": 25680
+    },
+    "143": {
+      "id": 143,
+      "rare": 4,
+      "level": 63,
+      "maxExp": 110500,
+      "money": 26520
+    },
+    "144": {
+      "id": 144,
+      "rare": 4,
+      "level": 64,
+      "maxExp": 114000,
+      "money": 27360
+    },
+    "145": {
+      "id": 145,
+      "rare": 4,
+      "level": 65,
+      "maxExp": 117500,
+      "money": 28200
+    },
+    "146": {
+      "id": 146,
+      "rare": 4,
+      "level": 66,
+      "maxExp": 121000,
+      "money": 29040
+    },
+    "147": {
+      "id": 147,
+      "rare": 4,
+      "level": 67,
+      "maxExp": 124500,
+      "money": 29880
+    },
+    "148": {
+      "id": 148,
+      "rare": 4,
+      "level": 68,
+      "maxExp": 128000,
+      "money": 30720
+    },
+    "149": {
+      "id": 149,
+      "rare": 4,
+      "level": 69,
+      "maxExp": 131500,
+      "money": 31560
+    },
+    "150": {
+      "id": 150,
+      "rare": 4,
+      "level": 70,
+      "maxExp": 150000,
+      "money": 36000
+    },
+    "151": {
+      "id": 151,
+      "rare": 4,
+      "level": 71,
+      "maxExp": 153000,
+      "money": 36720
+    },
+    "152": {
+      "id": 152,
+      "rare": 4,
+      "level": 72,
+      "maxExp": 156000,
+      "money": 37440
+    },
+    "153": {
+      "id": 153,
+      "rare": 4,
+      "level": 73,
+      "maxExp": 159000,
+      "money": 38160
+    },
+    "154": {
+      "id": 154,
+      "rare": 4,
+      "level": 74,
+      "maxExp": 162000,
+      "money": 38880
+    },
+    "155": {
+      "id": 155,
+      "rare": 4,
+      "level": 75,
+      "maxExp": 165000,
+      "money": 39600
+    },
+    "156": {
+      "id": 156,
+      "rare": 4,
+      "level": 76,
+      "maxExp": 168000,
+      "money": 40320
+    },
+    "157": {
+      "id": 157,
+      "rare": 4,
+      "level": 77,
+      "maxExp": 171000,
+      "money": 41040
+    },
+    "158": {
+      "id": 158,
+      "rare": 4,
+      "level": 78,
+      "maxExp": 174000,
+      "money": 41760
+    },
+    "159": {
+      "id": 159,
+      "rare": 4,
+      "level": 79,
+      "maxExp": 177000,
+      "money": 42480
+    },
+    "160": {
+      "id": 160,
+      "rare": 4,
+      "level": 80,
+      "maxExp": 0,
+      "money": 0
+    }
+  }
+}

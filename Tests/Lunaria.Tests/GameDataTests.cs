@@ -110,9 +110,8 @@ public sealed class GameDataTests(TestAssets assets)
     [Fact]
     public void Progression_ExposesBothLaddersWithOneConvention()
     {
-        Assert.Equal(expected: 10u, Data.Progression.CharacterExpToAdvance(1));
-        Assert.Equal(expected: 40u, Data.Progression.CharacterExpToAdvance(4));
-        Assert.Null(Data.Progression.CharacterExpToAdvance(5));
+        Assert.Equal(expected: 10u, Data.Characters.LevelCost(TestAssets.CharacterId, 1).MaxExp);
+        Assert.Equal(expected: 40u, Data.Characters.LevelCost(TestAssets.CharacterId, 4).MaxExp);
 
         Assert.Equal(expected: 100u, Data.Progression.TeamExpToAdvance(1));
         Assert.Null(Data.Progression.TeamExpToAdvance(3));

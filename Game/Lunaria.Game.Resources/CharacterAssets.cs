@@ -10,6 +10,7 @@ public sealed class CharacterAssets
     private readonly Dictionary<uint, PCharacterTable> _characters = [];
 
     private readonly Dictionary<(uint Level, uint Break), PLevelUpTemplateTable> _levels;
+    private readonly Dictionary<(uint Rare, uint Level), PLevelUpCostTable> _levelCosts;
     private readonly Dictionary<uint, uint> _levelCaps;
     private readonly Dictionary<uint, PBreakLimitTable> _breakLimits;
     private readonly Dictionary<uint, CharacterGrowthScale> _breakGrowth = [];
@@ -24,6 +25,7 @@ public sealed class CharacterAssets
         IReadOnlyDictionary<string, PBreakTemplateTable> breaks,
         IReadOnlyDictionary<string, PLevelUpTemplateTable> levelUps,
         IReadOnlyDictionary<string, PBreakLimitTable> breakLimits,
+        IReadOnlyDictionary<string, PLevelUpCostTable> levelCosts,
         IEnumerable<PTalentSkillContentTable>? talentSkills = null
     )
     {
@@ -44,6 +46,7 @@ public sealed class CharacterAssets
         IndexSkillGroups(talentSkills ?? []);
 
         _levels = levelUps.Values.ToDictionary(row => (row.Level, row.BreakLevel));
+        _levelCosts = levelCosts.Values.ToDictionary(row => (row.Rare, row.Level));
         LoadBreakGrowth();
 
         _levelCaps = levelUps.Values.GroupBy(row => row.BreakLevel)
@@ -112,6 +115,30 @@ public sealed class CharacterAssets
         }
 
         return breakLevel > ladder[^1].BreakLevel ? ladder[^1].MaxLevel : ladder[0].MaxLevel;
+    }
+
+    /// <summary>EXP and coins needed to leave a level. The client prices them by character rarity.</summary>
+    public PLevelUpCostTable LevelCost(uint characterId, uint level)
+    {
+        var cost = _levelCosts.GetValueOrDefault(((uint)Character(characterId).RareType, level));
+
+        return cost is { MaxExp: > 0 }
+            ? cost
+            : throw new ResourceException("P_LevelUpCostTable.json", $"missing cost for character {characterId}, level {level}");
+    }
+
+    public long LevelUpMoney(uint characterId, uint level, uint currentExp, uint addedExp, uint cap)
+    {
+        var pool = (ulong)currentExp + addedExp;
+        long money = 0;
+
+        for (; level < cap && LevelCost(characterId, level) is var cost && pool >= cost.MaxExp; level++)
+        {
+            pool -= cost.MaxExp;
+            money += cost.Money;
+        }
+
+        return money;
     }
 
     public uint MaxLevel(uint characterId) => Ladder(characterId).Max(step => step.MaxLevel);

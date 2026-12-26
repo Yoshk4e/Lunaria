@@ -4,7 +4,7 @@ using Lunaria.Game.Resources.Tables;
 namespace Lunaria.Game.Resources;
 
 /// <summary>
-/// Character rows price reaching a level and team rows price leaving it. Both APIs return the cost to advance.
+/// Team rows price leaving a level. Character level costs live in <see cref="CharacterAssets"/>.
 /// </summary>
 public sealed class ProgressionAssets
 {
@@ -55,12 +55,6 @@ public sealed class ProgressionAssets
     public uint CharacterLevelLadderMax { get; }
 
     public uint TeamLevelLadderMax { get; }
-
-    public uint? CharacterExpToAdvance(uint level) =>
-        _characterLevels.TryGetValue(level + 1, out var next) ? next.Experience : null;
-
-    public uint CharacterStarRequired(uint level) =>
-        _characterLevels.TryGetValue(level, out var row) ? row.StarRequired : 0;
 
     public uint? TeamExpToAdvance(uint level) =>
         _teamLevels.TryGetValue(level, out var row) && row.RequireTeamExp > 0 ? row.RequireTeamExp : null;
