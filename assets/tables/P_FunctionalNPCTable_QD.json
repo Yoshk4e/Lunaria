@@ -1,0 +1,76 @@
+{
+  "P_FunctionalNPCTable_QD": {
+    "2100601": {
+      "id": 2100601,
+      "mapId": 100001002005,
+      "position": "71527.44,69087.60,30221.07",
+      "rotation": "0.00,80.00,0.00",
+      "type": 106,
+      "templateId": 241406002,
+      "npcInfoId": 0,
+      "extraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)",
+      "poiTaskId": 0,
+      "importantNpc": 0
+    },
+    "2113501": {
+      "id": 2113501,
+      "mapId": 100001002001,
+      "position": "118897.25,90863.34,30946.45",
+      "rotation": "0.00,100.00,0.00",
+      "type": 106,
+      "templateId": 241406002,
+      "npcInfoId": 0,
+      "extraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)",
+      "poiTaskId": 0,
+      "importantNpc": 0
+    },
+    "8030101": {
+      "id": 8030101,
+      "mapId": 100001002001,
+      "position": "109839.86,75754.41,31000.45",
+      "rotation": "0.00,-89.08,0.00",
+      "type": 106,
+      "templateId": 241406002,
+      "npcInfoId": 0,
+      "extraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)",
+      "poiTaskId": 0,
+      "importantNpc": 0
+    },
+    "8030102": {
+      "id": 8030102,
+      "mapId": 100001002001,
+      "position": "107396.62,77679.34,32207.41",
+      "rotation": "0.00,-44.96,0.00",
+      "type": 106,
+      "templateId": 241406002,
+      "npcInfoId": 0,
+      "extraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)",
+      "poiTaskId": 0,
+      "importantNpc": 0
+    },
+    "8060101": {
+      "id": 8060101,
+      "mapId": 100001002006,
+      "position": "98045.11,101690.58,30001.02",
+      "rotation": "0.00,177.17,0.00",
+      "type": 106,
+      "templateId": 241406002,
+      "npcInfoId": 0,
+      "extraInfo": "Pos=(X=4.49085e-13,Y=-3.46651,Z=103.126);Rot=(P=0,Y=-0.412121,R=0)",
+      "poiTaskId": 0,
+      "importantNpc": 0
+    },
+    "80601005": {
+      "id": 80601005,
+      "mapId": 100001002001,
+      "position": "122214.25,67521.72,32241.00",
+      "rotation": "0.00,0.00,0.00",
+      "type": 106,
+      "templateId": 241406002,
+      "npcInfoId": 0,
+      "extraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)",
+      "poiTaskId": 0,
+      "importantNpc": 0
+    }
+  }
+}

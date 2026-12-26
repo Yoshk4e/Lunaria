@@ -178,6 +178,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
     internal readonly Dictionary<string, PDropTableSystem> PDropTableSystem = [];
     internal readonly Dictionary<string, PFunctionalNPCTable> PFunctionalNPCTable = [];
+    internal readonly Dictionary<string, PFunctionalNPCTableMain> PFunctionalNPCTableMain = [];
+    internal readonly Dictionary<string, PFunctionalNPCTableQD> PFunctionalNPCTableQD = [];
+    internal readonly Dictionary<string, PFunctionalNPCCom> PFunctionalNPCCom = [];
+    internal readonly Dictionary<string, PFunctionalNPCComQD> PFunctionalNPCComQD = [];
     internal readonly Dictionary<string, CGachaRebateTable> CGachaRebateTable = [];
     internal readonly Dictionary<string, CGachaTable> CGachaTable = [];
     internal readonly Dictionary<string, PGemGlobalConfig> PGemGlobalConfig = [];
@@ -481,7 +485,16 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         if (logger is not null)
             foreach (var missing in ItemEffects.MissingEffects)
                 logger.LogWarning("Item {ItemId} is unavailable: native item effect {EffectId} is missing", missing.ItemId, missing.EffectId);
-        Maps = new MapAssets(PMapDataTable, PFunctionalNPCTable, PSavePointTemplateTable, PTeleportPointTemplateTable);
+        // DataTableFallback.Composites gives Main precedence over Com, QD, and Com_QD; keep base-only rows as fallback.
+        var functionalNpcs = PFunctionalNPCTable.Values
+            .Concat(PFunctionalNPCComQD.Values)
+            .Concat(PFunctionalNPCTableQD.Values)
+            .Concat(PFunctionalNPCCom.Values)
+            .Concat(PFunctionalNPCTableMain.Values);
+        Maps = new MapAssets(PMapDataTable, functionalNpcs, PSavePointTemplateTable, PTeleportPointTemplateTable);
+        if (logger is not null)
+            foreach (var npcId in Maps.MissingNpcPositions)
+                logger.LogWarning("NPC {NpcId} has no complete placement; position requests will omit it", npcId);
 
         Expose = new ExposeAssets(
             PSubRegionNPCGroup, PNPCGroupEnterBattle, CNPCGroupTable,

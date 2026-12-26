@@ -1,0 +1,246 @@
+{
+  "P_FunctionalNPC_Com_QD": {
+    "3111601": {
+      "id": 3111601,
+      "mapId": 100001002005,
+      "type": 105,
+      "templateId": 1001011,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "83653.81,69666.81,32254.86",
+      "rotation": "0.00,90.00,0.00"
+    },
+    "3111602": {
+      "id": 3111602,
+      "mapId": 100001002005,
+      "type": 105,
+      "templateId": 1001011,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "83654.32,69652.95,32242.73",
+      "rotation": "0.00,90.00,0.00"
+    },
+    "8050102": {
+      "id": 8050102,
+      "mapId": 100001001002,
+      "type": 115,
+      "templateId": 53080001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "147493.20,50240.90,32128.00",
+      "rotation": "0.00,70.00,0.00"
+    },
+    "8050103": {
+      "id": 8050103,
+      "mapId": 100001001002,
+      "type": 115,
+      "templateId": 53080002,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "147786.80,50044.60,32129.70",
+      "rotation": "0.00,67.00,0.00"
+    },
+    "21414001": {
+      "id": 21414001,
+      "mapId": 100001001001,
+      "type": 113,
+      "templateId": 21414001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "133200.00,20000.00,0.00",
+      "rotation": "0.00,0.00,0.00"
+    },
+    "46080006": {
+      "id": 46080006,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 46080001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "49455.59,26970.85,38175.50",
+      "rotation": "0.00,0.00,0.00"
+    },
+    "46080007": {
+      "id": 46080007,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 46080002,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "50040.62,27468.34,38136.00",
+      "rotation": "0.00,-126.31,0.00"
+    },
+    "60080001": {
+      "id": 60080001,
+      "mapId": 100001001001,
+      "type": 115,
+      "templateId": 60080001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "140935.45,34357.35,32141.20",
+      "rotation": "0.00,30.00,0.00"
+    },
+    "60080003": {
+      "id": 60080003,
+      "mapId": 100001001003,
+      "type": 115,
+      "templateId": 60080003,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "93029.96,31445.37,33745.61",
+      "rotation": "0.00,-25.00,0.00"
+    },
+    "60080004": {
+      "id": 60080004,
+      "mapId": 100001001003,
+      "type": 115,
+      "templateId": 60080004,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "93104.32,31506.30,33745.10",
+      "rotation": "0.00,-55.00,0.00"
+    },
+    "60080005": {
+      "id": 60080005,
+      "mapId": 100001001003,
+      "type": 115,
+      "templateId": 60080005,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "93005.68,31356.34,33745.69",
+      "rotation": "0.00,35.00,0.00"
+    },
+    "71010005": {
+      "id": 71010005,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 71080001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "62358.10,39343.09,36857.29",
+      "rotation": "0.00,-147.80,0.00"
+    },
+    "71010006": {
+      "id": 71010006,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 71080002,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "62351.08,39167.68,36858.44",
+      "rotation": "0.00,114.85,0.00"
+    },
+    "71010007": {
+      "id": 71010007,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 71080003,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "62267.00,39440.92,36866.19",
+      "rotation": "0.00,-79.48,0.00"
+    },
+    "71010008": {
+      "id": 71010008,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 71080004,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "62145.12,39371.69,36865.91",
+      "rotation": "0.00,-40.22,0.00"
+    },
+    "80431001": {
+      "id": 80431001,
+      "mapId": 100001001002,
+      "type": 115,
+      "templateId": 48080005,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "125005.08,47606.49,32439.49",
+      "rotation": "0.00,171.11,0.00"
+    },
+    "80431003": {
+      "id": 80431003,
+      "mapId": 100001001002,
+      "type": 115,
+      "templateId": 48080008,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "124924.68,47556.19,32439.49",
+      "rotation": "0.00,70.12,0.00"
+    },
+    "80461001": {
+      "id": 80461001,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 48080006,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "55678.30,62452.96,33825.00",
+      "rotation": "0.00,112.03,0.00"
+    },
+    "80461002": {
+      "id": 80461002,
+      "mapId": 100001001004,
+      "type": 115,
+      "templateId": 48080007,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "55584.97,62478.63,33825.00",
+      "rotation": "0.00,55.47,0.00"
+    },
+    "80601001": {
+      "id": 80601001,
+      "mapId": 100001002001,
+      "type": 115,
+      "templateId": 48080001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "122325.84,67777.60,32133.51",
+      "rotation": "0.00,-70.00,0.00"
+    },
+    "81401005": {
+      "id": 81401005,
+      "mapId": 100001001002,
+      "type": 115,
+      "templateId": 79080001,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "134979.44,58752.48,32309.62",
+      "rotation": "0.00,-60.00,0.00"
+    },
+    "81401008": {
+      "id": 81401008,
+      "mapId": 100001001002,
+      "type": 115,
+      "templateId": 79080004,
+      "npcInfoId": 0,
+      "poiTaskId": 0,
+      "importantNpc": 0,
+      "position": "135073.38,58995.94,32110.16",
+      "rotation": "0.00,75.00,0.00"
+    }
+  }
+}

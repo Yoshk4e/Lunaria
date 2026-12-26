@@ -21,7 +21,7 @@ public sealed class MapAssets
 
     public MapAssets(
         IReadOnlyDictionary<string, PMapDataTable> maps,
-        IReadOnlyDictionary<string, PFunctionalNPCTable> functionalNpcs,
+        IEnumerable<PFunctionalNPCTable> functionalNpcs,
         IReadOnlyDictionary<string, PSavePointTemplateTable> savepointTemplates,
         IReadOnlyDictionary<string, PTeleportPointTemplateTable> teleports
     )
@@ -44,11 +44,16 @@ public sealed class MapAssets
 
         var npcLookup = new Dictionary<ulong, PFunctionalNPCTable>();
 
-        foreach (var row in functionalNpcs.Values)
+        foreach (var row in functionalNpcs)
         {
             npcLookup[row.Id] = row;
         }
 
+        MissingNpcPositions = npcLookup.Values
+            .Where(npc => string.IsNullOrWhiteSpace(npc.Position) || string.IsNullOrWhiteSpace(npc.Rotation))
+            .Select(npc => npc.Id).Order().ToArray();
+        foreach (var npcId in MissingNpcPositions)
+            npcLookup.Remove(npcId);
         _functionalNpcs = npcLookup.ToFrozenDictionary();
 
         var templateLookup = new Dictionary<ulong, PSavePointTemplateTable>();
@@ -77,6 +82,7 @@ public sealed class MapAssets
     }
 
     public ulong DefaultSavepoint { get; }
+    public IReadOnlyList<ulong> MissingNpcPositions { get; }
 
     public int SavepointCount => _functionalNpcs.Values.Count(npc => npc.Type == SavepointNpcType);
     public int TeleportCount => _functionalNpcs.Values.Count(npc => npc.Type == TeleportNpcType);
@@ -115,7 +121,7 @@ public sealed class MapAssets
     public bool IsPlayable(ulong mapId) => _maps.GetValueOrDefault(mapId)?.BManipulateRole != 0;
 
     /// <summary>Scripted levels skip the map handshake, so their arrival objectives rely on client reports.</summary>
-    public bool IsScriptedWorld(ulong mapId) => Map(mapId) is {} row && row.WorldType != OpenWorldType;
+    public bool IsScriptedWorld(ulong mapId) => Map(mapId) is { } row && row.WorldType != OpenWorldType;
 
     /// <summary>ModuleType 31 is GameLuaModuleType.WantedPoster in the client's DataEnumTypeConfig.</summary>
     public bool IsWantedPosterMap(ulong mapId) => Map(mapId)?.ModuleType == WantedPosterModuleType;
