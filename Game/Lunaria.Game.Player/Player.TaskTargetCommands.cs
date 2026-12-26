@@ -74,10 +74,8 @@ public sealed partial class Player
     {
         if (!TargetParameter.TryCount(action.ServerParam2, out var monster) || monster == 0 || Map.Phase != MapPhase.Loaded
             || TargetParameter.TryId(action.ServerParam1, out var map) && map != 0 && !TaskManager.MatchesMap(map, Map.MapId)) return null;
-        Battles.ResetMonster(monster);
-        var patrol = new SCPatrolMonsterRes();
-        patrol.CdMonsters.AddRange(PatrolCooldowns.Select(id => (uint)id));
-        effects.Notifications.Add(patrol);
+        if (Battles.ResetMonster(monster))
+            effects.Notifications.Add(new SCPatrolMonsterNtf { MonsterId = monster, CdIsOk = true });
         return 1;
     }
 
