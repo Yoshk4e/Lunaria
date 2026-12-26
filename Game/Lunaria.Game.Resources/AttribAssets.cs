@@ -84,8 +84,13 @@ public sealed partial class AttribAssets
         output[attr.PermanentLiquid] = AttributeTotals.FromBase(Scale(attr.PermanentLiquid, permanentLiquid));
         output[attr.PermanentLiquidMax] = AttributeTotals.FromBase(Scale(attr.PermanentLiquidMax, permanentLiquidMax));
 
+        // The client fills a fixed attribute only when the server omits it, so a generic default would hide it.
+        var fixedStats = _fixedStats[profile.FixedAttributeId].ToLookup(row => row.AttrId);
+
         foreach (var (id, value) in _outsideDefaults)
-            output.TryAdd(id, AttributeTotals.FromBase(Scale(id, value)));
+            output.TryAdd(id, fixedStats.Contains(id)
+                ? AttributeTotals.Sum(fixedStats[id], Scale(id, 1))
+                : AttributeTotals.FromBase(Scale(id, value)));
         return output;
     }
 
