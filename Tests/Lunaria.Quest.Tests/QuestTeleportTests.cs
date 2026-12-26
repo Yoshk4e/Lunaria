@@ -18,7 +18,11 @@ public sealed class QuestTeleportTests(QuestGameplayFixture fixture)
     [Fact]
     public void ScriptedSubLevelSavesMapAndPosition()
     {
+        const ulong airshipMap = 205001001001;
         var player = LoadedPlayer();
+        // A fresh role starts in another world; this step runs after the airship entry.
+        Assert.Equal(0, player.Map.BeginEnter(airshipMap, 0).Code);
+        Assert.Equal(0, player.Map.FinishEnter());
         player.Tasks.Load([(1u, 10001u, 1000189ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
         var spawn = fixture.Data.Maps.SpawnPos(205002001001)!.Value;
         Assert.Equal(0, player.CheckTeleport(0, new Vector3Int { X = spawn.X, Y = spawn.Y, Z = spawn.Z }));

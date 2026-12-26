@@ -19,7 +19,8 @@ public sealed partial class Player
         var nodes = blocks.SelectMany(block => Collections.ListBlock(block, now));
 
         if (!skipDynamic)
-            nodes = nodes.Concat(ActiveTaskCollections().Where(task => blocks.Contains(task.MapId))
+            // Quest placements name their world, while the client requests every map of that world.
+            nodes = nodes.Concat(ActiveTaskCollections().Where(task => blocks.Any(block => TaskManager.MatchesMap(task.MapId, block)))
                 .Select(task => Collections.Get(task.Id)!));
 
         return nodes.DistinctBy(node => node.Uniq)
