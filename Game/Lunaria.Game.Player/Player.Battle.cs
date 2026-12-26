@@ -118,8 +118,9 @@ public sealed partial class Player
     public BattleLeaveOutcome LeaveBattle(CSLeaveBattle report)
     {
         using var operationTime = BeginOperation();
-        var deferredData = Battles.Current is { DataKey: 0 } pending
-            && IsStoryBossBattle(pending) && report.BattleKey != 0
+        // The client starts a battle before its field is loaded, so the start can carry key 0
+        // and only the leave names the issued data.
+        var deferredData = Battles.Current is { DataKey: 0 } pending && report.BattleKey != 0
             && BattleData.Matches(report.BattleKey, pending.Type, pending.PlayId);
 
         // Patrol encounters enter without battle_inst_id/monster_from_type but report them on leave,
@@ -147,15 +148,15 @@ public sealed partial class Player
         if (blackboard is not null && Blackboards.CheckUpdate(blackboard, report.BlackboardChars) != 0)
             return new BattleLeaveOutcome((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, false, RewardDelivery.Empty, []);
 
-        // A scenario can enter before its asset handle is available. Bind the issued key
-        // only after validating the report, whether or not a zero-key start was received.
+        // Bind the issued key only after validating the report. A story boss scenario can also skip the start.
         if (deferredData)
         {
+            var startsOnLeave = IsStoryBossBattle(Battles.Current!);
             var code = Battles.BindDataKey(report.BattleType, report.BattleFieldId, report.BattleKey);
-            if (code == 0) code = Battles.Start(report.BattleType, report.BattleFieldId, report.BattleKey);
+            if (code == 0 && startsOnLeave) code = Battles.Start(report.BattleType, report.BattleFieldId, report.BattleKey);
             if (code != 0)
                 return new BattleLeaveOutcome(code, RewardDelivery.Empty, false, RewardDelivery.Empty, []);
-            _battleTrustMembers = CurrentTeamMembers().ToArray();
+            if (startsOnLeave) _battleTrustMembers = CurrentTeamMembers().ToArray();
         }
 
         var settlement = Battles.Leave(report.BattleType, report.BattleFieldId,
