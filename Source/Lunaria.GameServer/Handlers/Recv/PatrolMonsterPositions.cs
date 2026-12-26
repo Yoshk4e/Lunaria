@@ -9,7 +9,8 @@ public sealed class HandlePatrolMonsterPositions
     [GameHandler(EClientServerCmds.CsPatrolMonsterPosReq)]
     public Task<SCPatrolMonsterPosRes> OnPacket(NetContext ctx, CSPatrolMonsterPosReq req)
     {
-        // The 1.0 export omits cluster positions and rotations. Return no overrides until they are available.
-        return Task.FromResult(new SCPatrolMonsterPosRes { Result = 0 });
+        var reply = new SCPatrolMonsterPosRes();
+        reply.Monsters.AddRange(ctx.Assets.Patrols.Positions(req.BlockList));
+        return Task.FromResult(reply);
     }
 }

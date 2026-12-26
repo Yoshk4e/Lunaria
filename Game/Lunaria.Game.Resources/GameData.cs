@@ -182,6 +182,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PFunctionalNPCTableQD> PFunctionalNPCTableQD = [];
     internal readonly Dictionary<string, PFunctionalNPCCom> PFunctionalNPCCom = [];
     internal readonly Dictionary<string, PFunctionalNPCComQD> PFunctionalNPCComQD = [];
+    internal readonly Dictionary<string, PPatrolMonsterClusterTable> PPatrolMonsterClusterTable = [];
     internal readonly Dictionary<string, CGachaRebateTable> CGachaRebateTable = [];
     internal readonly Dictionary<string, CGachaTable> CGachaTable = [];
     internal readonly Dictionary<string, PGemGlobalConfig> PGemGlobalConfig = [];
@@ -407,6 +408,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public AbyssAssets Abyss { get; private set; } = null!;
     public ChatAssets Chat { get; private set; } = null!;
     public BattleDataAssets BattleData { get; private set; } = null!;
+    public PatrolAssets Patrols { get; private set; } = null!;
     public BlackboardAssets Blackboards { get; private set; } = null!;
     public FriendAssets Friends { get; private set; } = null!;
     public ChallengeStageAssets ChallengeStages { get; private set; } = null!;
@@ -492,6 +494,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             .Concat(PFunctionalNPCCom.Values)
             .Concat(PFunctionalNPCTableMain.Values);
         Maps = new MapAssets(PMapDataTable, functionalNpcs, PSavePointTemplateTable, PTeleportPointTemplateTable);
+        Patrols = new PatrolAssets(PPatrolMonsterClusterTable.Values);
         if (logger is not null)
             foreach (var npcId in Maps.MissingNpcPositions)
                 logger.LogWarning("NPC {NpcId} has no complete placement; position requests will omit it", npcId);
