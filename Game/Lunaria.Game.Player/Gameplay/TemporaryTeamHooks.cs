@@ -7,6 +7,9 @@ internal sealed class TemporaryTeamHooks : IGameplayHook<TaskProgressed>, IGamep
         if (change.Progress.Recorded) player.ReconcileTemporaryTeam();
     }
 
-    public void Handle(Player player, RoleLoggedIn change, PlayerChanges changes) =>
+    public void Handle(Player player, RoleLoggedIn change, PlayerChanges changes)
+    {
         player.ReconcileTemporaryTeam(notify: false);
+        player.ReleaseExpiredTrials(notify: false);
+    }
 }

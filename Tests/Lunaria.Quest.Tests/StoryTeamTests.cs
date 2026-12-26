@@ -103,6 +103,57 @@ public sealed class StoryTeamTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void ExpiredTeamGivesItsTrialCharactersBack()
+    {
+        var player = AtStep(1000143);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
+        var trials = player.CurrentTeamMembers().ToArray();
+        Assert.Equal(trials, player.TemporaryCharacters().Select(trial => trial.InstId));
+        player.DrainGameplayChanges();
+
+        SetStep(player, 1000176);
+        Assert.True(player.ReconcileTemporaryTeam());
+
+        var changes = player.DrainGameplayChanges().ToList();
+        var removal = Assert.Single(changes.OfType<SCTmpCharacterDelNtf>());
+        Assert.Equal(trials, removal.List);
+        Assert.True(changes.FindIndex(change => change is SCCharacterCurTeamRsp) < changes.IndexOf(removal));
+        Assert.Empty(player.TemporaryCharacters());
+        Assert.Empty(player.TemporarySelections);
+    }
+
+    [Fact]
+    public void ClearedTeamKeepsItsTrialsWhileTheSegmentLasts()
+    {
+        var player = AtStep(1000143);
+        var source = new TeamSrc { Src = 100010146, SrcExt = 1 };
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, source));
+        var trials = player.CurrentTeamMembers().ToArray();
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
+        player.ReleaseExpiredTrials();
+        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCTmpCharacterDelNtf);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, source));
+        Assert.Equal(trials, player.CurrentTeamMembers());
+    }
+
+    [Fact]
+    public void SavedTrialsOfAFinishedTaskAreDroppedAtLogin()
+    {
+        var before = AtStep(1000143);
+        Assert.Equal(0, before.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = 100010146, SrcExt = 1 }));
+        Assert.Equal(0, before.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
+
+        var player = AtStep(1000143);
+        player.LoadTemporaryTeams(before.TemporarySelections, null);
+        Assert.NotEmpty(player.TemporaryCharacters());
+        player.Tasks.Load([], [(1u, 10001u)]);
+        Assert.True(player.Tasks.IsFinished(1, 10001));
+        player.CompleteRoleLogin();
+
+        Assert.Empty(player.TemporaryCharacters());
+    }
+
+    [Fact]
     public void ScriptedTransitionMayFollowNetworkStart()
     {
         var player = AtStep(1000143);

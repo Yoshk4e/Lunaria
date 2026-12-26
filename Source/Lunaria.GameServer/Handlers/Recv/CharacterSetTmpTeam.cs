@@ -12,6 +12,8 @@ public sealed class HandleCharacterSetTmpTeam
     {
         var code = ctx.Player.SetTemporaryTeam((EnmTmpTeamType)req.TeamType, req.TeamSrc);
         await ctx.FlushGameplayChangesAsync().ConfigureAwait(false);
+        // Queued after the flush, so the removal follows the reply that switches the client to its new party.
+        ctx.Player.ReleaseExpiredTrials();
         return new SCSetTmpTeamRsp {
             Result = code, TeamType = req.TeamType, TeamSrc = req.TeamSrc?.Clone(), CurTeam = ctx.Player.CurrentTeamData()
         };

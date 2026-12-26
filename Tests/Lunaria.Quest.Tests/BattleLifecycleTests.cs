@@ -96,15 +96,18 @@ public sealed partial class BattleLifecycleTests(QuestGameplayFixture fixture) :
 
         Assert.True(player.ReconcileTemporaryTeam());
 
-        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCCharacterCurTeamRsp);
+        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCCharacterCurTeamRsp or SCTmpCharacterDelNtf);
         var report = LeaveReport(player);
         Assert.Equal(0, player.LeaveBattle(report).Result);
-        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCCharacterCurTeamRsp);
+        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCCharacterCurTeamRsp or SCTmpCharacterDelNtf);
         var reply = await new HandleCharacterSetTmpTeam().OnPacket(Context(player),
             new CSSetTmpTeamReq { TeamType = (int)EnmTmpTeamType.None, TeamSrc = new TeamSrc() });
         Assert.Equal(0, reply.Result);
         Assert.Equal(1u, reply.CurTeam.UsingMemberSlot);
         Assert.Equal(protagonist, Assert.Single(reply.CurTeam.TeamData.MemberData).CharacterId);
+        // The trial characters leave only after the reply that restores the party.
+        Assert.Equal(2, Assert.Single(player.DrainGameplayChanges().OfType<SCTmpCharacterDelNtf>()).List.Count);
+        Assert.Empty(player.TemporaryCharacters());
     }
 
     [Fact]
