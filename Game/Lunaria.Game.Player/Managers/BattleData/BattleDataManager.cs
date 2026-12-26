@@ -22,7 +22,7 @@ public sealed partial class BattleDataManager(BattleDataAssets assets, Func<ulon
     [Tracked] private partial BattleDataSave _state { get; set; }
     public BattleDataSave Save => _state;
 
-    public SCGetBattleDataRsp Get(CSGetBattleDataReq request)
+    public SCGetBattleDataRsp Get(CSGetBattleDataReq request, long? activeKey = null)
     {
         var play = request.PlayData;
         var response = new SCGetBattleDataRsp { BattleKey = request.BattleKey };
@@ -35,7 +35,10 @@ public sealed partial class BattleDataManager(BattleDataAssets assets, Func<ulon
         }
         var old = _state.Issued.FirstOrDefault(row => row.Key == request.BattleKey);
 
-        if (old is not null && (old.Type != play.Type || old.PlayId != play.Id || !old.Monsters.SequenceEqual(play.Monsters)))
+        var reused = old is not null
+                     && (old.Type != play.Type || old.PlayId != play.Id || !old.Monsters.SequenceEqual(play.Monsters));
+
+        if (reused && request.BattleKey == activeKey)
         {
             response.Result = (int)EnmTextCode.EnmTextInvalidArgs;
             return response;
@@ -59,8 +62,9 @@ public sealed partial class BattleDataManager(BattleDataAssets assets, Func<ulon
         var hit = response.Data.Where(row => row.Result == 0).Select(row => row.AttrId).ToArray();
         if (hit.Length == 0) return response;
 
+        // Keys are client asset handles and restart at 1 with the client, so a key left by an earlier run is replaced.
         var next = new BattleIssued(request.BattleKey, play.Type, play.Id, play.Monsters.ToArray(),
-            (old?.Attributes ?? []).Union(hit).Order().ToArray());
+            (reused ? [] : old?.Attributes ?? []).Union(hit).Order().ToArray());
 
         var state = _state with {
             Issued = _state.Issued.Where(row => row.Key != request.BattleKey).Append(next).OrderBy(row => row.Key).ToArray()

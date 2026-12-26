@@ -7,7 +7,8 @@ public sealed class HandleBattleData
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsGetBattleDataReq)]
-    public Task<SCGetBattleDataRsp> Get(NetContext ctx, CSGetBattleDataReq req) => Task.FromResult(ctx.Player.BattleData.Get(req));
+    public Task<SCGetBattleDataRsp> Get(NetContext ctx, CSGetBattleDataReq req) =>
+        Task.FromResult(ctx.Player.BattleData.Get(req, ctx.Player.CurrentBattle?.DataKey));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsClearBattleDataReq)]
