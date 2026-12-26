@@ -71,10 +71,11 @@ public sealed partial class Player
 
         if (paysCompletion)
         {
-            // UI previews include tasks with no payout. Require a reward ID before using the preview as a fallback.
-            grants.AddRange(Assets.Drops.Exists(rewardId) ?
-                Assets.Drops.Bundle(rewardId) :
-                Assets.Tasks.RewardItems(result.TaskType, result.TaskId));
+            // Quest rewards are rows of the general drop table. UI previews include tasks with no payout, so they are
+            // only a fallback for a reward ID that no table defines.
+            grants.AddRange(Assets.Drops.Exists(rewardId) ? Assets.Drops.Bundle(rewardId)
+                : Assets.DropTable.Exists(rewardId) ? Assets.DropTable.Roll(rewardId, RandomSources.Loot)
+                : Assets.Tasks.RewardItems(result.TaskType, result.TaskId));
         }
 
         var delivery = GrantRewards(grants, paysCompletion ? EnmItemReason.EnmItemChangeTask : default);
