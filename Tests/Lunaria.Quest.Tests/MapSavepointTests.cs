@@ -10,6 +10,7 @@ public sealed class MapSavepointTests(QuestGameplayFixture fixture)
     private const ulong WorldMap = 100001001001;
     private const ulong PreviewMap = 211001001001;
     private const ulong PreviewSavepoint = 1010001;
+    private const ulong WorldDefaultSavepoint = 12020019;
 
     private MapManager PreviewPlayer()
     {
@@ -26,10 +27,10 @@ public sealed class MapSavepointTests(QuestGameplayFixture fixture)
 
         Assert.Equal(0, map.BeginEnter(WorldMap, 0).Code);
 
-        Assert.Equal(0ul, map.Savepoint);
-        Assert.Equal(fixture.Data.Maps.SpawnPos(WorldMap)!.Value, map.Position);
-        Assert.Equal(EnmBornPosType.EnmBornPosition, map.BornPosType);
-        Assert.Equal((WorldMap, 0ul), map.RebornPoint());
+        Assert.Equal(WorldDefaultSavepoint, map.Savepoint);
+        Assert.Equal(fixture.Data.Maps.SavepointPos(WorldDefaultSavepoint)!.Value, map.Position);
+        Assert.Equal(EnmBornPosType.EnmBornSavePoint, map.BornPosType);
+        Assert.Equal((WorldMap, WorldDefaultSavepoint), map.RebornPoint());
         Assert.NotEqual(0, map.BindSavepoint(PreviewSavepoint));
     }
 
@@ -69,7 +70,7 @@ public sealed class MapSavepointTests(QuestGameplayFixture fixture)
 
         Assert.Equal(0, map.BeginEnter(0, 0).Code);
 
-        Assert.Equal(0ul, map.Savepoint);
+        Assert.Equal(WorldDefaultSavepoint, map.Savepoint);
         Assert.Equal(position, map.Position);
         Assert.Equal(EnmBornPosType.EnmBornPosition, map.BornPosType);
     }

@@ -70,11 +70,12 @@ public sealed class MapAssets
 
         // Choose the lowest NPC ID with a default savepoint template. The client needs the NPC ID, not the template
         // ID.
-        DefaultSavepoint = _functionalNpcs.Values
+        DefaultSavepoints = _functionalNpcs.Values
             .Where(npc => npc.Type == SavepointNpcType && _savepointTemplates.GetValueOrDefault(npc.TemplateId)?.BDefault == true)
             .Select(npc => npc.Id)
-            .DefaultIfEmpty(0UL)
-            .Min();
+            .Order()
+            .ToArray();
+        DefaultSavepoint = DefaultSavepoints.FirstOrDefault();
 
         if (DefaultSavepoint == 0)
             throw new ResourceException("P_FunctionalNPCTable.json",
@@ -82,6 +83,8 @@ public sealed class MapAssets
     }
 
     public ulong DefaultSavepoint { get; }
+    /// <summary>Savepoints the client unlocks by itself (s_CSM_LP_SavePoint:PrepareSavePointTables).</summary>
+    public IReadOnlyList<ulong> DefaultSavepoints { get; }
     public IReadOnlyList<ulong> MissingNpcPositions { get; }
 
     public int SavepointCount => _functionalNpcs.Values.Count(npc => npc.Type == SavepointNpcType);
