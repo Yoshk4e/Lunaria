@@ -24,6 +24,7 @@ public sealed class HouseGradeReplyTests(QuestGameplayFixture fixture) : IDispos
     {
         var player = new Player(1, fixture.Data);
         player.GrantStarterState();
+        player.AcceptHouseNotifications();
         player.Houses.AddExperience(fixture.Data.Houses.Grade(1)!.HouseExp);
         player.DrainGameplayChanges();
         var outbound = Channel.CreateUnbounded<byte[]>();
