@@ -27,7 +27,7 @@ public sealed partial class BattleManager : TrackedObject
     private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Battle");
 
     private const int MinType = (int)EBattleType.EnmBattleTypeExpose;
-    private const int MaxType = (int)EBattleType.EnmBattleTypeHorde;
+    private const int MaxType = (int)EBattleType.EnmBattleTypeWorldDungeon;
     // Static patrol cluster id (the TemplateID the client reports as battle_inst_id) to the end of its cooldown.
     private readonly TrackedSortedDictionary<long, DateTimeOffset> __tracked_patrolCooldown = [];
     [Tracked]

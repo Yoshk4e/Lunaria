@@ -830,7 +830,7 @@ internal static class RoleSaveMapper
             document.Dungeons?.Selections ?? [], document.Dungeons?.UnlockedGroups ?? [],
             player.UtcNow);
         player.Dungeons.LoadPendingRewards(document.Dungeons?.PendingRewards ?? [], player.UtcNow);
-        player.DropHordeRunOnLogin();
+        player.DropOpenWorldRunOnLogin();
         player.LeaveStrandedDungeonMap();
 
         player.Wanted.Load(
