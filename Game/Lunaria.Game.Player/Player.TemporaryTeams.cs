@@ -85,9 +85,28 @@ public sealed partial class Player : TrackedObject
         if (type is EnmTmpTeamType.World or EnmTmpTeamType.Map)
             return CreateFixedSelection(type, source, extension);
 
-        var members = Teams.CurrentTeam()?.Members ?? [];
+        var members = type == EnmTmpTeamType.Abyss ? DefaultAbyssMembers((uint)source) : Teams.CurrentTeam()?.Members ?? [];
         if (type == EnmTmpTeamType.Wanted) members = members.Select(member => member with { Gems = [] }).ToArray();
         return new(type, source, members) { SourceExt = extension, TeamId = checked((uint)source) };
+    }
+
+    /// <summary>A layer opens with the teams and gems of the closest layer before it whose teams are complete, else with the
+    /// current team in its first room. Characters saved for its other rooms are left out: the client sends nothing for
+    /// teams that share a character, and its screen then stops responding.</summary>
+    private IReadOnlyList<TeamMemberState> DefaultAbyssMembers(uint room)
+    {
+        var rooms = assets.Abyss.RoomsBeside(room);
+        var index = rooms.TakeWhile(other => other != room).Count();
+        var earlier = assets.Abyss.RoomsBefore(room).Select(layer => layer.Select(SavedMembers).ToArray())
+            .FirstOrDefault(teams => teams.All(team => team.Count > 0));
+        var members = earlier is not null ? earlier.ElementAtOrDefault(index) ?? []
+            : index == 0 ? Teams.CurrentTeam()?.Members ?? [] : [];
+
+        var placed = rooms.Where(other => other != room).SelectMany(SavedMembers).Select(member => member.InstId).ToHashSet();
+        return members.Where(member => !placed.Contains(member.InstId)).ToArray();
+
+        IReadOnlyList<TeamMemberState> SavedMembers(uint other) =>
+            _temporarySelections.TryGetValue((EnmTmpTeamType.Abyss, other, 0), out var saved) ? saved.Members : [];
     }
 
     public (int Result, TeamData? Team) UpdateTemporaryTeam(int type, ulong source, TeamData? data, ulong extension = 0)
@@ -95,13 +114,19 @@ public sealed partial class Player : TrackedObject
         var kind = (EnmTmpTeamType)type;
 
         if (!ValidTemporarySource(kind, source, extension) || data is null || Battles.Current is not null
-            || kind == EnmTmpTeamType.Abyss && Abyss.Active is not null
+            // A run left halfway stays active, and the formation screen saves its teams on every button, close included.
+            || kind == EnmTmpTeamType.Abyss && InAbyss
             || kind is EnmTmpTeamType.World or EnmTmpTeamType.Map
             || ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension
-            || data.TeamId != source || !ValidOwnedMembers(data.MemberData))
+            || data.TeamId != source)
             return ((int)EnmTextCode.EnmTextWrongParam, null);
 
-        var (code, gems) = Teams.CheckGems(data.MemberData.Select(member =>
+        // An Abyss team can be saved empty. A slot that only kept its gems comes without a character.
+        var proposed = data.MemberData.Where(member => kind != EnmTmpTeamType.Abyss || member.InstId != 0).ToArray();
+        if (!(kind == EnmTmpTeamType.Abyss && proposed.Length == 0) && !ValidOwnedMembers(proposed))
+            return ((int)EnmTextCode.EnmTextWrongParam, null);
+
+        var (code, gems) = Teams.CheckGems(proposed.Select(member =>
                 (member.MemberSlotId, member.GemSlots.Select(gem => (gem.GemSlotId, gem.GemItemid)))),
             gem => Bag.CountOf(gem) > 0, assets.Progression.MaxGemCost(Progress.EarnedWorldLevel));
 
@@ -111,7 +136,7 @@ public sealed partial class Player : TrackedObject
         var previous = Selection(kind, source, extension);
 
         _temporarySelections[(kind, source, extension)] = new(kind, source,
-            data.MemberData.OrderBy(member => member.MemberSlotId).Select(member => new TeamMemberState {
+            proposed.OrderBy(member => member.MemberSlotId).Select(member => new TeamMemberState {
                 Slot = member.MemberSlotId, InstId = member.InstId, CharacterId = member.CharacterId,
                 TemporaryLiquid = previous?.Members.FirstOrDefault(old => old.InstId == member.InstId)?.TemporaryLiquid ?? 0,
                 Gems = gems.GetValueOrDefault(member.MemberSlotId) ?? []

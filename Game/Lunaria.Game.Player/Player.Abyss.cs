@@ -6,6 +6,7 @@ namespace Lunaria.Game.Player;
 public sealed partial class Player
 {
     private bool InAbyss => Abyss.Active is {} run && assets.Abyss.Layer(run.Abyss, run.Layer)?.MapId == Map.MapId;
+    private uint AbyssLayerId => Abyss.Active is {} run ? assets.Abyss.Layer(run.Abyss, run.Layer)!.Id : 0;
     private uint AbyssRoomSource => Abyss.Active is {} run ? assets.Abyss.Room(run.Abyss, run.Layer, run.Room)!.Id : 0;
 
     private int AbyssAccess(uint id) => assets.Abyss.Get(id) is not {} row ? (int)EnmTextCode.EnmTextAbyssNotExist
