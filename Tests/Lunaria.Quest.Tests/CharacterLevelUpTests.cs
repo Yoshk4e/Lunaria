@@ -35,6 +35,27 @@ public sealed class CharacterLevelUpTests(QuestGameplayFixture fixture)
         Assert.Empty(result.Recycle);
     }
 
+    [Theory]
+    [InlineData(11201001u, 2_000u)]
+    [InlineData(11201002u, 5_000u)]
+    [InlineData(11201003u, 10_000u)]
+    [InlineData(11201004u, 20_000u)]
+    public void EveryClientBookGivesItsExperience(uint book, uint exp)
+    {
+        var (player, id) = Fresh(coins: 1_000_000, books: 0);
+        player.Bag.Add(book, 1);
+        var characterId = player.Characters.Get(id)!.CharacterId;
+
+        var result = player.LevelUpCharacter(id, [new ItemGrant(book, 1)]);
+
+        Assert.Equal(0, result.Code);
+        var after = player.Characters.Get(id)!;
+        var gained = Enumerable.Range(1, (int)after.Level - 1)
+            .Sum(level => (long)fixture.Data.Characters.LevelCost(characterId, (uint)level).MaxExp) + after.Exp;
+        Assert.Equal(exp, gained);
+        Assert.Equal(0u, player.Bag.CountOf(book));
+    }
+
     [Fact]
     public void MissingCoinsLeaveEverythingUntouched()
     {
