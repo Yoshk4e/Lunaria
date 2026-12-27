@@ -36,6 +36,7 @@ public sealed partial class Player
         if (_lastUnlockSnapshot is null || !current.UnlockFeatureList.SequenceEqual(_lastUnlockSnapshot.UnlockFeatureList))
             _changes.Add(new SCUnlockFeatureUpdateNtf { UnlockFeatureList = { current.UnlockFeatureList } });
         _lastUnlockSnapshot = current.Clone();
+        UnlockConditionedHouses();
 
         foreach (var group in Dungeons.GroupActivations())
             _changes.Add(new SCDungeonsGroupActivateNtf { DungeonsGroupId = group });

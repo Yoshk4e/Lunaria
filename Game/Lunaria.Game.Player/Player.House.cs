@@ -16,6 +16,19 @@ public sealed partial class Player
         return info is null ? ((int)EnmTextCode.EnmTextHouseNotUnlock, null) : (0, info);
     }
 
+    /// <summary>
+    /// Puts houses on sale once their purchase condition is met. The client only requests the unlock of houses with a
+    /// condition in C_HouseTable and expects the server to announce the ones in P_HouseTable.
+    /// </summary>
+    public void UnlockConditionedHouses(bool notify = true)
+    {
+        var unlocked = assets.Houses.All.Where(house => house.UnlockCondition != 0).OrderBy(house => house.Id)
+            .Select(house => Houses.Unlock(house.Id, IsGlobalConditionMet)).OfType<HouseInfo>().ToArray();
+
+        if (notify && unlocked.Length > 0)
+            _changes.Add(new SCUpdateHouseInfoNtf { HouseList = { unlocked }, HouseSysInfo = Houses.ToSystemInfo() });
+    }
+
     public (int Code, HouseInfo? Info) BuyHouse(uint houseId)
     {
         using var operationTime = BeginOperation();

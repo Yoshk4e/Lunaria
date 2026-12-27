@@ -1,0 +1,66 @@
+using Lunaria.Game.Player;
+using Lunaria.Game.Player.Managers;
+using Lunaria.Game.Resources;
+using Msg;
+using Xunit;
+
+namespace Lunaria.Quest.Tests;
+
+[Collection("quest-gameplay")]
+public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
+{
+    private const uint Pizzeria = 100100201;
+    private const uint OldTower = 100100216;
+    private const uint NextIntelHouse = 100100310;
+
+    private Player WithPizzeria(uint level)
+    {
+        var player = new Player(1, fixture.Data);
+        player.Account.Bind(1, "tester", "tester", DateTimeOffset.UnixEpoch);
+        player.Roles.Load([new(1, 1, 0, "tester", "", (int)EnmGender.Female, true, 0, 0, 0, null)]);
+        Assert.True(player.Roles.SetActive(1));
+        player.GrantStarterState();
+        player.TasksBootstrapped = true;
+        var now = player.UtcNow.ToUnixTimeSeconds();
+        player.Houses.Load([new HouseState(Pizzeria, EnmHouseState.Open, level, now, 0) { IntelAnchor = now }], null);
+        foreach (var currency in new[] { (int)HouseManager.HouseCurrency, (int)fixture.Data.Houses.Get(OldTower)!.PriceMoneyType })
+            player.Wallet.Credit(currency, 10_000_000);
+        // The loaded house has no income rate yet; settling it announces the full list.
+        player.SettleHouseProduction(player.UtcNow);
+        player.DrainGameplayChanges();
+        return player;
+    }
+
+    [Fact]
+    public void UpgradingThePizzeriaPutsTheOldTowerOnSale()
+    {
+        var player = WithPizzeria(level: 1);
+        Assert.Equal(EnmHouseState.Invalid, player.Houses.State(OldTower));
+        Assert.NotEqual(0, player.BuyHouse(OldTower).Code);
+        player.Houses.AddExperience(1_000);
+        while (player.Houses.System.Level < fixture.Data.Houses.Level(1, 2)!.RequiredLevel)
+            Assert.Equal(0, player.UpgradeHouseSystem());
+
+        Assert.Equal(0, player.UpgradeHouse(Pizzeria).Code);
+
+        var changes = player.DrainGameplayChanges();
+        var update = Assert.Single(changes.OfType<SCUpdateHouseInfoNtf>());
+        var tower = Assert.Single(update.HouseList);
+        Assert.Equal((OldTower, EnmHouseState.Unlocked), (tower.HouseId, tower.State));
+        Assert.Equal(EnmHouseState.Invalid, player.Houses.State(NextIntelHouse));
+        Assert.Equal(0, player.BuyHouse(OldTower).Code);
+    }
+
+    [Fact]
+    public void SaveWithTheConditionAlreadyMetCatchesUpOnce()
+    {
+        var player = WithPizzeria(level: 2);
+
+        player.RefreshGlobalUnlocks();
+        Assert.Single(player.DrainGameplayChanges().OfType<SCUpdateHouseInfoNtf>());
+        Assert.Equal(EnmHouseState.Unlocked, player.Houses.State(OldTower));
+
+        player.RefreshGlobalUnlocks();
+        Assert.Empty(player.DrainGameplayChanges().OfType<SCUpdateHouseInfoNtf>());
+    }
+}
