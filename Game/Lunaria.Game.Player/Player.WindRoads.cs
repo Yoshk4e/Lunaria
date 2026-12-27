@@ -13,6 +13,13 @@ public sealed partial class Player
                                                                   RegionProgress.CompletionPercentForBattles(road.SubRegionId)) >=
                                                               road.SecurityLevel;
 
+    /// <summary>
+    /// A road with no cost, exploration or security requirement. The client shows one banner per notified road, so these
+    /// are listed as unlocked from the start instead of being announced when their region is discovered.
+    /// </summary>
+    private bool IsOpenWindRoad(PDuctInstanceObject road) => road is { CostId: 0, TaskCompletion: 0 }
+                                                             && road.SecurityLevel <= assets.RegionProgress.SecurityLevel(0);
+
     private IEnumerable<WindRoadData> WindRoadData(IEnumerable<ulong> ids) => ids.GroupBy(id => assets.WindRoads.Road(id)!.SubRegionId)
         .OrderBy(group => group.Key).Select(group => new WindRoadData { SubRegionId = group.Key, WindRoadId = { group.Order() } });
 
@@ -23,14 +30,16 @@ public sealed partial class Player
         if (ids.Length == 0) return;
 
         WindRoads.Unlock(ids);
-        foreach (var group in WindRoadData(ids)) _changes.Add(new SCUnlockWindRoadNtf { WindRoadData = group });
+        var earned = ids.Where(id => !IsOpenWindRoad(assets.WindRoads.Road(id)!));
+        foreach (var group in WindRoadData(earned)) _changes.Add(new SCUnlockWindRoadNtf { WindRoadData = group });
     }
 
     public SCResUnlockedWindRoads UnlockedWindRoads()
     {
         using var operation = BeginOperation();
         RefreshGlobalUnlocks();
-        return new() { WindRoads = { WindRoadData(WindRoads.Save.Unlocked) } };
+        var open = assets.WindRoads.Roads.Where(IsOpenWindRoad).Select(road => road.Id);
+        return new() { WindRoads = { WindRoadData(WindRoads.Save.Unlocked.Union(open)) } };
     }
 
     public SCResUnlockWindRoadByCost UnlockWindRoadByCost(ulong id)
