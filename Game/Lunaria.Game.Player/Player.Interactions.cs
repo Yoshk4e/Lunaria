@@ -10,7 +10,7 @@ public sealed partial class Player
     {
         var instance = assets.Interactions.Instance(kind, id);
 
-        return instance is not null && assets.Maps.Map(instance.MapId)?.WorldId == assets.Maps.Map(Map.MapId)?.WorldId
+        return instance is not null && (instance.MapId == 0 || assets.Maps.Map(instance.MapId)?.WorldId == assets.Maps.Map(Map.MapId)?.WorldId)
                                     && (instance.TaskId == 0 || Tasks.Processing.ContainsKey((instance.TaskType, instance.TaskId))
                                                              || Tasks.Finished.Any(task =>
                                                                  task.Type == instance.TaskType && task.Id == instance.TaskId));

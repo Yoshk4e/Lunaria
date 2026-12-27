@@ -21,6 +21,7 @@ public sealed record PPuzzleInstanceTable : TableRow
     public ulong LocatedMapId { get; init; }
 }
 
+/// <summary>Where an instance stands. MapId 0 means the tables do not say.</summary>
 public sealed record InteractionInstance(ulong MapId, uint TaskType = 0, uint TaskId = 0);
 
 public sealed class InteractionAssets
@@ -48,7 +49,9 @@ public sealed class InteractionAssets
     }
 
     public InteractionInstance? Instance(InteractionKind kind, ulong id) => kind switch {
-        InteractionKind.Puzzle => _puzzles.GetValueOrDefault(id),
+        // Puzzles placed in the level exist only in client assets: the table lists two of them. The client holds a solved
+        // puzzle, and the quest step behind it, until the server confirms it, so an unlisted id must not be refused.
+        InteractionKind.Puzzle => _puzzles.GetValueOrDefault(id) ?? (id <= uint.MaxValue ? new(MapId: 0) : null),
         InteractionKind.ResetPoint when _maps.MapExists(id) => new(id),
         _ => null
     };
