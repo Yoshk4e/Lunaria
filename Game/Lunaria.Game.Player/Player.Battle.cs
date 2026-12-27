@@ -63,7 +63,13 @@ public sealed partial class Player
 
         if (Battles.Current is not {} battle || battle.Uid != request.BattleUid)
             return (int)EnmTextCode.EnmTextBattleVerifyBattleUidMismatch;
-        if (!BattleData.Matches(request.BattleKey, request.BattleType, battle.PlayId)) return (int)EnmTextCode.EnmTextBattleDataNotExist;
+        if (!BattleData.Matches(request.BattleKey, request.BattleType, battle.PlayId)
+            && !BattleData.IsPhasedField(request.BattleKey, request.BattleType, battle.PlayId))
+        {
+            Log.Flag("battle start refused for type {BattleType} field {BattleFieldId}: no data issued for key {BattleKey}",
+                request.BattleType, request.BattleFieldId, request.BattleKey);
+            return (int)EnmTextCode.EnmTextBattleDataNotExist;
+        }
 
         ReconcileTemporaryTeam();
         var result = BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ?
@@ -126,8 +132,10 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         // The client starts a battle before its field is loaded, so the start can carry key 0
         // and only the leave names the issued data.
+        var phasedField = Battles.Current is {} entered
+            && BattleData.IsPhasedField(report.BattleKey, entered.Type, entered.PlayId);
         var deferredData = Battles.Current is { DataKey: 0 } pending && report.BattleKey != 0
-            && BattleData.Matches(report.BattleKey, pending.Type, pending.PlayId);
+            && (phasedField || BattleData.Matches(report.BattleKey, pending.Type, pending.PlayId));
 
         // Patrol encounters enter without battle_inst_id/monster_from_type but report them on leave,
         // so only identifiers sent at entry are checked.
@@ -139,7 +147,7 @@ public sealed partial class Player
             || Battles.Current is {} running
             && (running.Uid != report.BattleUid || running.PlayId != report.BattlePlayId
                 || running.DataKey != report.BattleKey && !deferredData
-                || !BattleData.EchoMatches(report.BattleKey, report.AntiCheatData)
+                || !(phasedField ? report.AntiCheatData.Count == 0 : BattleData.EchoMatches(report.BattleKey, report.AntiCheatData))
                 || !ValidBattleBlackboard(report.BattleType, report.BlackboardGroup)
                 || report.BlackboardGroup == 0 && report.BlackboardChars.Count != 0
                 || running.BattleInstId != 0 && running.BattleInstId != report.BattleInstId

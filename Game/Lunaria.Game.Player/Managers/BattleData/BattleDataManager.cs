@@ -82,6 +82,12 @@ public sealed partial class BattleDataManager(BattleDataAssets assets, Func<ulon
                                                                        row.Key == key && row.Type == (uint)type && row.PlayId >= 0 &&
                                                                        (ulong)row.PlayId == play);
 
+    /// <summary>Whether the key names a field without monster data of its own. A battle fought in phases loads each phase
+    /// under its own key, and the client never requests data for the key of the whole field.</summary>
+    public bool IsPhasedField(long key, EBattleType type, ulong play) =>
+        key != 0 && !Matches(key, type, play)
+                 && _state.Issued.Any(row => row.Type == (uint)type && row.PlayId >= 0 && (ulong)row.PlayId == play);
+
     public bool EchoMatches(long key, IEnumerable<PBBattleAntiCheatData> echo)
     {
         var rows = echo.ToArray();
