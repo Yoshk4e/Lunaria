@@ -8,7 +8,7 @@ public sealed partial class MapManager : TrackedObject
 {
     public bool IsSavepointUnlocked(ulong id) => _unlockedSavepoints.Contains(id);
 
-    public bool IsTeleportUnlocked(ulong id) => _unlockedTeleports.Contains(id);
+    public bool IsTeleportUnlocked(ulong id) => _unlockedTeleports.Contains(id) || _assets.Maps.IsDefaultTeleport(id);
 
     public int UnlockSavepoint(ulong id)
     {
