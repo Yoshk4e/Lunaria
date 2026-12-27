@@ -14,7 +14,23 @@ public sealed partial class ProgressManager : TrackedObject
         if (exp == 0)
             return new TeamExpGrant(Code: 0, TeamLevel, TeamExp, LevelsGained: 0, WorldLevel, Dropped: 0);
 
-        var pool = (ulong)TeamExp + exp;
+        return SpendTeamExp((ulong)TeamExp + exp);
+    }
+
+    /// <summary>
+    /// Applies the levels that XP stored at the team level cap already pays for once the cap rises. Waits for the quest
+    /// gate, because without it the cap ignores the world level quests.
+    /// </summary>
+    public void ApplyStoredTeamExp()
+    {
+        if (QuestGate is null || TeamExpToNextLevel() is not 0) return;
+
+        SpendTeamExp(TeamExp);
+    }
+
+    private TeamExpGrant SpendTeamExp(ulong pool)
+    {
+        var available = pool;
         var level = TeamLevel;
         uint gained = 0;
 
@@ -34,7 +50,7 @@ public sealed partial class ProgressManager : TrackedObject
         TeamExp = (uint)Math.Min(pool, cap);
 
         if (gained > 0)
-            Log.State("team level advanced to {Level} with {LevelsGained} levels gained from {Exp} exp", level, gained, exp);
+            Log.State("team level advanced to {Level} with {LevelsGained} levels gained from {Exp} available exp", level, gained, available);
 
         // Report full only for discarded XP. Reaching the cap exactly still succeeds.
         var code = dropped > 0 && level >= TeamLevelCeiling ? (int)EnmTextCode.EnmTextTeamExpFull : 0;

@@ -14,6 +14,8 @@ public sealed partial class Player
     /// <summary>Capture each level change, including quest unlocks that grant no XP.</summary>
     private void SynchronizeLevelData()
     {
+        // A finished quest can raise the team level cap without granting XP.
+        Progress.ApplyStoredTeamExp();
         var after = LevelData();
         var before = _syncedLevelData ?? after;
         _syncedLevelData = after;
