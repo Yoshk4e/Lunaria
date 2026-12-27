@@ -44,7 +44,8 @@ public sealed partial class GachaManager
     {
         var rules = banner.Rules;
         var progress = rules.FeaturedFiveStarPity != 0 ? pity.SinceFeaturedFive : pity.SinceFive;
-        var fiveStarRate = rules.FiveStarRateAt(progress);
+        var guaranteedRate = rules.GuaranteedFiveStarRateAt(progress);
+        var fiveStarRate = guaranteedRate + rules.OtherFiveStarRate;
         var roll = random.Next(GachaAssets.RateScale);
         var featuredFiveDue = Due(rules.FeaturedFiveStarPity, pity.SinceFeaturedFive);
         var five = featuredFiveDue || Due(rules.FiveStarPity, pity.SinceFive) || roll < fiveStarRate;
@@ -55,8 +56,9 @@ public sealed partial class GachaManager
         var rarity = five ? Rarity.FiveStar : four ? Rarity.FourStar : Rarity.ThreeStar;
         var pool = five ? banner.FiveStarItems : four ? banner.FourStarItems : banner.ThreeStarItems;
 
-        var featured = banner.Limited && rarity >= Rarity.FourStar && (five && featuredFiveDue || four && featuredFourDue
-            || random.Next(GachaAssets.RateScale) < rules.FeaturedShare);
+        var featured = banner.Limited && (five
+            ? featuredFiveDue || roll < guaranteedRate
+            : four && (featuredFourDue || random.Next(GachaAssets.RateScale) < rules.FeaturedShare));
 
         var eligible = banner.Limited && rarity >= Rarity.FourStar ?
             pool.Where(item => assets.Featured(banner, item, rarity) == featured).ToArray() :
