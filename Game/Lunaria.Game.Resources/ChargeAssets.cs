@@ -22,6 +22,8 @@ public sealed class ChargeAssets
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _daily;
     private readonly IReadOnlyDictionary<uint, uint> _bigMonthPrices;
     private readonly IReadOnlyDictionary<uint, uint> _signGiftPrices;
+    private readonly StoreAssets _store;
+    private readonly IReadOnlyDictionary<uint, uint> _storeGiftPrices;
 
     public ChargeAssets(
         IReadOnlyDictionary<string, PChargeTable> goods,
@@ -30,7 +32,9 @@ public sealed class ChargeAssets
         ItemAssets items,
         IReadOnlyDictionary<uint, uint> bigMonthPrices,
         SignGiftAssets signGifts,
-        IReadOnlyDictionary<uint, uint> signGiftPrices
+        IReadOnlyDictionary<uint, uint> signGiftPrices,
+        StoreAssets store,
+        IReadOnlyDictionary<uint, uint> storeGiftPrices
     )
     {
         _cards = cards.Values.ToDictionary(row => row.Id);
@@ -38,6 +42,8 @@ public sealed class ChargeAssets
         _moneyPacks = moneyPacks.Values.ToDictionary(row => row.Id);
         _bigMonthPrices = bigMonthPrices;
         _signGiftPrices = signGiftPrices;
+        _store = store;
+        _storeGiftPrices = storeGiftPrices;
 
         if (_bigMonthPrices.Any(pair =>
                 pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good) || good.ChargeType != ChargeType.BigMonthCard))
@@ -46,6 +52,10 @@ public sealed class ChargeAssets
         if (_signGiftPrices.Any(pair => pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good)
                                                         || good.ChargeType != ChargeType.CumulativeSignGift || !signGifts.Contains(good.SubId)))
             throw new ResourceException("Gameplay policy", "Invalid sign-in gift offer");
+
+        if (_storeGiftPrices.Any(pair => pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good)
+                                                         || good.ChargeType != ChargeType.StoreGift || store.Charged(good) is null))
+            throw new ResourceException("Gameplay policy", "Invalid store gift offer");
 
         _immediate = _cards.Values.ToDictionary(row => row.Id, row => RewardStrings.Parse(row.Id, row.OnceRewards));
         _daily = _cards.Values.ToDictionary(row => row.Id, row => RewardStrings.Parse(row.Id, row.DailyRewards));
@@ -81,11 +91,25 @@ public sealed class ChargeAssets
         if (row.ChargeType == ChargeType.CumulativeSignGift)
             return new ChargeGood(row, "GEM", _signGiftPrices[row.Id], [], null);
 
+        if (row.ChargeType == ChargeType.StoreGift)
+        {
+            var gift = _store.Charged(row)!;
+            return new ChargeGood(row, "GEM", _storeGiftPrices[row.Id], [new ItemGrant(gift.ItemId, gift.ItemNum)], null);
+        }
+
         var card = _cards[row.SubId];
 
         return new ChargeGood(row, "GEM", monthCardPrice, ImmediateRewards(card.Id),
             new MonthCardDelivery(card, ImmediateRewards(card.Id), DailyRewards(card.Id)));
     }
+
+    public ChargeType? TypeOf(uint goodsId) => _goods.GetValueOrDefault(goodsId)?.ChargeType;
+
+    /// <summary>The money packs in client order, with the charge that sells each one.</summary>
+    public IEnumerable<(uint ChargeId, PNewChargeMoneyTable Pack)> MoneyPacks => _goods.Values
+        .Where(row => row.ChargeType == ChargeType.ChargeMoney && Fulfillable(row))
+        .Select(row => (row.Id, _moneyPacks[row.SubId]))
+        .OrderBy(offer => offer.Item2.Id);
 
     public PMonthCardTable? MonthCardOf(uint cardId) => _cards.GetValueOrDefault(cardId);
     public IReadOnlyCollection<PMonthCardTable> MonthCards => _cards.Values;
@@ -97,6 +121,7 @@ public sealed class ChargeAssets
         ChargeType.MonthCard => _cards.ContainsKey(row.SubId),
         ChargeType.BigMonthCard => _bigMonthPrices.ContainsKey(row.Id),
         ChargeType.CumulativeSignGift => _signGiftPrices.ContainsKey(row.Id),
+        ChargeType.StoreGift => _storeGiftPrices.ContainsKey(row.Id),
         _ => false
     };
 }

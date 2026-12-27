@@ -44,6 +44,7 @@ public static class ContentValidator
 
         var items = Ids("P_ItemTable");
         var fixedDrops = Ids("P_FixedDropTable", "dropId");
+        var packDrops = Rows("P_DropTable_Mono").Where(r => !Numbers(r, "subDrops").Any()).Select(r => Number(r, "id")).ToHashSet();
         var rolledDrops = Ids("S_DropTable", "dropId");
         var usedRolledDrops = Rows("P_CollectionTable").SelectMany(r => Numbers(r, "dropId"))
             .Concat(Rows("P_RepeatableDungeonsTable").SelectMany(r => Numbers(r, "rewardDrop").Concat(Numbers(r, "firstPassRewardDrop"))))
@@ -63,8 +64,8 @@ public static class ContentValidator
         foreach (var row in Rows("P_ItemTable").Where(r => Number(r, "useType") == (uint)ItemUseType.AddDrop))
         {
             var drop = Numbers(row, "param").FirstOrDefault();
-            if (!fixedDrops.Contains(drop))
-                Warn("P_ItemTable", row, "param", "item pack rewards", false, $"Missing P_FixedDropTable.dropId reference {drop}.");
+            if (!fixedDrops.Contains(drop) && !packDrops.Contains(drop))
+                Warn("P_ItemTable", row, "param", "item pack rewards", false, $"Missing P_FixedDropTable.dropId or P_DropTable_Mono reference {drop}.");
         }
 
         var growth = Ids("P_SkillGrowthTable");

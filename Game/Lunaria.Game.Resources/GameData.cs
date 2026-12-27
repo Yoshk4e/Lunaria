@@ -179,6 +179,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PBreakLimitTable> PBreakLimitTable = [];
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
     internal readonly Dictionary<string, PDropTableSystem> PDropTableSystem = [];
+    internal readonly Dictionary<string, PDropTableMono> PDropTableMono = [];
     internal readonly Dictionary<string, PFunctionalNPCTable> PFunctionalNPCTable = [];
     internal readonly Dictionary<string, PFunctionalNPCTableMain> PFunctionalNPCTableMain = [];
     internal readonly Dictionary<string, PFunctionalNPCTableQD> PFunctionalNPCTableQD = [];
@@ -260,6 +261,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PRepeatableDungeonsTable> PRepeatableDungeonsTable = [];
     internal readonly Dictionary<string, PSavePointTemplateTable> PSavePointTemplateTable = [];
     internal readonly Dictionary<string, PShopGoodsTable> PShopGoodsTable = [];
+    internal readonly Dictionary<string, PStoreTableGift> PStoreTableGift = [];
+    internal readonly Dictionary<string, PStoreTableItem> PStoreTableItem = [];
     internal readonly Dictionary<string, PShopBuffTable> PShopBuffTable = [];
     internal readonly Dictionary<string, PShopTable> PShopTable = [];
     internal readonly Dictionary<string, PShopGoodsPreconditionTable> PShopGoodsPreconditionTable = [];
@@ -387,6 +390,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public MailAssets Mail { get; private set; } = null!;
     public LimitAssets Limits { get; private set; } = null!;
     public ShopAssets Shops { get; private set; } = null!;
+    public StoreAssets Store { get; private set; } = null!;
     public MotiveAssets Motives { get; private set; } = null!;
     public GachaAssets Gacha { get; private set; } = null!;
     public NoticeAssets Notices { get; private set; } = null!;
@@ -518,7 +522,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PTalentSkillContentTable, PTalentAttributeContentTable, Inside);
         Guides = new GuideAssets(PGraphicGuideTable);
 
-        Drops = new DropAssets(PFixedDropTable);
+        Drops = new DropAssets(PFixedDropTable, PDropTableMono);
         DropTable = new DropTableAssets(SDropTable, PDropTableSystem.Values, Items);
         Affinity = new AffinityAssets(this);
         Memories = new MemoryAssets(this);
@@ -627,8 +631,9 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Equipment = new EquipmentAssets(this);
         TrialLoadouts = new TrialLoadoutAssets(this);
         SignGifts = new SignGiftAssets(PCumulativeSignGiftTable, PCumulativeSignGiftRewardTable, Items);
+        Store = new StoreAssets(PStoreTableGift.Values.Concat<PStoreTable>(PStoreTableItem.Values), Items);
         Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices,
-            SignGifts, Policy.SignGiftBindDiamondPrices);
+            SignGifts, Policy.SignGiftBindDiamondPrices, Store, Policy.StoreGiftBindDiamondPrices);
         DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
 
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,

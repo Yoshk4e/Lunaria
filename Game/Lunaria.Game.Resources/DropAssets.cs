@@ -7,7 +7,7 @@ public sealed class DropAssets
 {
     private readonly FrozenDictionary<uint, ItemGrant[]> _bundles;
 
-    public DropAssets(IReadOnlyDictionary<string, PFixedDropTable> rows)
+    public DropAssets(IReadOnlyDictionary<string, PFixedDropTable> rows, IReadOnlyDictionary<string, PDropTableMono> packs)
     {
         var bundles = new Dictionary<uint, ItemGrant[]>();
 
@@ -22,6 +22,11 @@ public sealed class DropAssets
 
         if (bundles.Count == 0)
             throw new ResourceException("P_FixedDropTable.json", "p_fixeddroptable has no rows");
+
+        // Store packs list their contents here. Rolled groups have no recovered rows.
+        foreach (var pack in packs.Values.Where(row => row.FixedDrop.Count > 0 && row.SubDrops.Count == 0 && row.DropGroupId.Count == 0))
+            if (!bundles.TryAdd(pack.Id, RewardStrings.Parse(pack.Id, pack.FixedDrop).ToArray()))
+                throw new ResourceException("P_DropTable_Mono.json", $"drop {pack.Id} is also a fixed drop");
 
         _bundles = bundles.ToFrozenDictionary();
     }

@@ -92,14 +92,14 @@ public sealed class ShopAssets
         Timestamp(row.StartTime, row.StartTimeType),
         Timestamp(row.EndTime, row.EndTimeType));
 
-    private static ulong Timestamp(string value, uint timeZoneType)
+    internal static ulong Timestamp(string value, uint timeZoneType, string table = "P_ShopGoodsTable.json")
     {
         if (string.IsNullOrWhiteSpace(value))
             return 0;
 
         if (!DateTime.TryParseExact(value, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out var local) || timeZoneType > 1)
-            throw new ResourceException("P_ShopGoodsTable.json", $"invalid shop time '{value}' or zone {timeZoneType}");
+            throw new ResourceException(table, $"invalid shop time '{value}' or zone {timeZoneType}");
 
         var offset = timeZoneType == 1 ? TimeSpan.FromHours(8) : TimeSpan.Zero;
         return checked((ulong)new DateTimeOffset(local, offset).ToUnixTimeSeconds());

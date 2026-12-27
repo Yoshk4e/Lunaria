@@ -113,6 +113,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("shop")]
     public IReadOnlyList<ShopSave> Shop { get; init; } = [];
 
+    [JsonPropertyName("store")]
+    public IReadOnlyList<ShopSave> Store { get; init; } = [];
+
     [JsonPropertyName("gacha")]
     public Lunaria.Game.Gacha.GachaSave? Gacha { get; init; }
 

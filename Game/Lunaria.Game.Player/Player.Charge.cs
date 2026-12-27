@@ -62,6 +62,14 @@ public sealed partial class Player
             if (error != 0) return new ChargeOrderOutcome(error, goodsId, offer.Currency, offer.Price, Delivery: null);
         }
 
+        var gift = offer.Row.ChargeType == ChargeType.StoreGift ? assets.Store.Charged(offer.Row) : null;
+
+        if (gift is not null)
+        {
+            var error = CheckStoreGood(gift, count: 1, now);
+            if (error != 0) return new ChargeOrderOutcome(error, goodsId, offer.Currency, offer.Price, Delivery: null);
+        }
+
         RewardDelivery? delivery = null;
 
         var code = Purchase(
@@ -87,6 +95,10 @@ public sealed partial class Player
                 } else if (offer.Row.ChargeType == ChargeType.CumulativeSignGift)
                 {
                     delivery = DeliverSignGift(offer.Row.SubId);
+                } else if (gift is not null)
+                {
+                    Store.Record(gift, count: 1, now);
+                    delivery = GrantRewards(offer.Delivery, EnmItemReason.EnmItemChangeShopBuy);
                 } else
                 {
                     delivery = GrantRewards(offer.Delivery, EnmItemReason.EnmItemChangeMonthcardCharge);

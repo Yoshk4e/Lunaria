@@ -21,6 +21,8 @@ public sealed record GameplayPolicy
     public Dictionary<uint, uint> BigMonthCardBindDiamondPrices { get; init; } = [];
     // Local checkout prices for sign-in gifts, keyed by charge ID. Unlisted gifts cannot be bought.
     public Dictionary<uint, uint> SignGiftBindDiamondPrices { get; init; } = [];
+    // Local checkout prices for store gifts sold for real money, keyed by charge ID. Unlisted gifts cannot be bought.
+    public Dictionary<uint, uint> StoreGiftBindDiamondPrices { get; init; } = [];
     // Permanent task activities lack native start times; reset anchors are explicit server policy.
     public Dictionary<uint, DateTimeOffset> TaskActivityStarts { get; init; } = [];
     public Dictionary<uint, uint> SkillCostItemOverrides { get; init; } = [];

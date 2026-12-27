@@ -1,4 +1,5 @@
 using Google.Protobuf;
+using Lunaria.Game.Resources.Tables;
 using Lunaria.GameServer.Net;
 using Msg;
 
@@ -8,12 +9,16 @@ public sealed class HandleChargeGoodsOrder
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsChargeGoodsOrder)]
-    public async Task<SCChargeGoodsOrder> OnPacket(NetContext ctx, CSChargeGoodsOrder req)
+    public async Task OnPacket(NetContext ctx, CSChargeGoodsOrder req)
     {
         var outcome = ctx.Player.BuyChargeGoods(req.GoodsId, req.RequestId);
 
         if (outcome.Code != 0)
-            return new SCChargeGoodsOrder { Result = outcome.Code, GoodsId = req.GoodsId, RequestId = req.RequestId };
+        {
+            await ctx.SendAsync(new SCChargeGoodsOrder { Result = outcome.Code, GoodsId = req.GoodsId, RequestId = req.RequestId })
+                .ConfigureAwait(false);
+            return;
+        }
 
         if (outcome.Delivery is not null)
         {
@@ -21,12 +26,29 @@ public sealed class HandleChargeGoodsOrder
                 .ConfigureAwait(false);
         }
 
-        return new SCChargeGoodsOrder {
+        await ctx.SendAsync(new SCChargeGoodsOrder {
             Result = 0,
             GoodsId = req.GoodsId,
             RequestId = req.RequestId,
             Currency = ByteString.CopyFromUtf8(outcome.Currency),
             Price = ByteString.CopyFromUtf8(outcome.Price.ToString(System.Globalization.CultureInfo.InvariantCulture))
-        };
+        }).ConfigureAwait(false);
+
+        // The local checkout delivers at once, so the store screens are told about it without waiting for a cashier.
+        await ctx.SendAsync(new SCChargeFinish { Result = 0, GoodsId = req.GoodsId })
+            .ConfigureAwait(false);
+
+        switch (ctx.Assets.Charge.TypeOf(req.GoodsId))
+        {
+            case ChargeType.ChargeMoney:
+                await ctx.NotifyAsync(new SCMoneyChargeGoodsListNtf { GoodsList = { ctx.Player.MoneyChargeGoods() } })
+                    .ConfigureAwait(false);
+                break;
+            case ChargeType.StoreGift:
+                const uint tab = (uint)ChargeType.StoreGift;
+                await ctx.NotifyAsync(new SCStoreGoodsListNtf { ChargeType = tab, Goods = { ctx.Player.StoreGoods(tab) } })
+                    .ConfigureAwait(false);
+                break;
+        }
     }
 }
