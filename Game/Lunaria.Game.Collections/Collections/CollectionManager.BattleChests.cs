@@ -8,8 +8,20 @@ public sealed partial class CollectionManager
     /// <summary>The client treats object IDs from this value on as dynamic.</summary>
     private const ulong DynamicBeginUid = 1_000_000_000;
 
-    // Reward chests last for the session. They are not part of the save.
-    [Untracked] private readonly Dictionary<ulong, CollectionState> _battleChests = [];
+    private readonly TrackedSortedDictionary<ulong, CollectionState> __tracked_battleChests = [];
+    [Tracked] private partial TrackedSortedDictionary<ulong, CollectionState> _battleChests { get; }
+
+    public IReadOnlyList<CollectionState> PendingBattleChests => _battleChests.Values.ToArray();
+
+    public void LoadBattleChests(IEnumerable<CollectionState> saved)
+    {
+        _battleChests.Clear();
+        foreach (var chest in saved)
+            if (chest.Uniq >= DynamicBeginUid && chest.Status == EnmCollectionStatus.EcsCanCollect &&
+                assets.Collections.Exists(chest.Cfg) && assets.Maps.Map(chest.Block) is not null)
+                _battleChests[chest.Uniq] = chest;
+        AcceptLoadedState();
+    }
 
     public CollectionState AddBattleChest(ulong battleUid, uint cfg, ulong block, (int X, int Y, int Z) at, DateTimeOffset now)
     {
@@ -22,7 +34,7 @@ public sealed partial class CollectionManager
     public bool IsBattleChest(ulong uniq) => _battleChests.ContainsKey(uniq);
 
     public IEnumerable<CollectionState> BattleChests(IReadOnlySet<ulong> blocks) =>
-        _battleChests.Values.Where(chest => blocks.Contains(chest.Block)).OrderBy(chest => chest.Uniq);
+        _battleChests.Values.Where(chest => blocks.Contains(chest.Block));
 
     private static OneCollectionData ToBattleChestData(CollectionState chest) => new() {
         UniqId = chest.Uniq,

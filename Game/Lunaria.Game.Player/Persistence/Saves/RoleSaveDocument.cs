@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Lunaria.Game.Collections;
 using Lunaria.Game.Resources;
 using Lunaria.Game.World;
 using Lunaria.Game.Player.Managers;
@@ -116,6 +117,9 @@ public sealed record RoleSaveDocument
 
     [JsonPropertyName("collections")]
     public IReadOnlyList<CollectionSave> Collections { get; init; } = [];
+
+    [JsonPropertyName("battle_chests")]
+    public IReadOnlyList<CollectionState> BattleChests { get; init; } = [];
 
     public IReadOnlyList<uint> GatheredCollections { get; init; } = [];
     public IReadOnlyList<ulong> CollectedInstances { get; init; } = [];
