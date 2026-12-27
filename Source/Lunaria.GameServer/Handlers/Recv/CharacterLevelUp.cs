@@ -6,9 +6,9 @@ namespace Lunaria.GameServer.Handlers.Recv;
 
 public sealed class HandleCharacterLevelUp
 {
-    [RequireLogin]
+    [RequireLogin(Reply = typeof(SCCharacterLevelUp))]
     [GameHandler(EClientServerCmds.CsReqCharacterLevelUp)]
-    public async Task<SCCharacterLevelUp> OnPacket(NetContext ctx, CSCharacterLevelUp req)
+    public async Task OnPacket(NetContext ctx, CSCharacterLevelUp req)
     {
         SCCharacterLevelUp Reject(int code)
         {
@@ -26,14 +26,18 @@ public sealed class HandleCharacterLevelUp
         var outcome = ctx.Player.LevelUpCharacter(req.InstId, items);
 
         if (outcome.Code != 0)
-            return Reject(outcome.Code);
+        {
+            await ctx.SendAsync(Reject(outcome.Code)).ConfigureAwait(false);
+            return;
+        }
 
         var after = ctx.Player.Characters.Get(req.InstId);
 
-        return new SCCharacterLevelUp {
+        // The client reads the old level when this reply arrives. An earlier update makes it skip the level up display.
+        await ctx.SendAheadOfAsync<SCCharacterUpdateNtf>(new SCCharacterLevelUp {
             Result = 0,
             CurrentData = after is not null ? ctx.Player.Characters.ToCharacterData(after) : null,
             RecycleItems = { outcome.Recycle.Select(grant => new ItemIdCount { ItemId = grant.ItemId, Count = grant.Count }) }
-        };
+        }).ConfigureAwait(false);
     }
 }

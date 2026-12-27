@@ -5,9 +5,9 @@ namespace Lunaria.GameServer.Handlers.Recv;
 
 public sealed class HandleCharacterLevelBreak
 {
-    [RequireLogin]
+    [RequireLogin(Reply = typeof(SCCharacterLevelBreak))]
     [GameHandler(EClientServerCmds.CsCharacterLevelBreak)]
-    public async Task<SCCharacterLevelBreak> OnPacket(NetContext ctx, CSCharacterLevelBreak req)
+    public async Task OnPacket(NetContext ctx, CSCharacterLevelBreak req)
     {
         SCCharacterLevelBreak Reject(int code)
         {
@@ -20,11 +20,15 @@ public sealed class HandleCharacterLevelBreak
         var code = ctx.Player.BreakCharacter(req.InstId);
 
         if (code != 0)
-            return Reject(code);
+        {
+            await ctx.SendAsync(Reject(code)).ConfigureAwait(false);
+            return;
+        }
 
-        return new SCCharacterLevelBreak {
+        // The client reads the old break level when this reply arrives, as for a level up.
+        await ctx.SendAheadOfAsync<SCCharacterUpdateNtf>(new SCCharacterLevelBreak {
             Result = 0,
             CurrentData = ctx.Player.Characters.ToCharacterData(ctx.Player.Characters.Get(req.InstId)!)
-        };
+        }).ConfigureAwait(false);
     }
 }

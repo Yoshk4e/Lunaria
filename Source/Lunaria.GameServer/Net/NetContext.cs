@@ -83,6 +83,26 @@ public sealed class NetContext
 
     public ValueTask NotifyAsync(IMessage message) => WriteAppAsync(message);
 
+    /// <summary>
+    /// Flush queued changes, then the reply, then the queued <typeparamref name="TUpdate"/> messages.
+    /// For replies the client compares with the state it still holds.
+    /// </summary>
+    public async ValueTask SendAheadOfAsync<TUpdate>(IMessage reply) where TUpdate : IMessage<TUpdate>
+    {
+        var held = new List<IMessage>();
+        foreach (var change in Player.DrainGameplayChanges())
+        {
+            if (change is TUpdate)
+                held.Add(change);
+            else
+                await WriteMessageAsync(change).ConfigureAwait(false);
+        }
+
+        await WriteMessageAsync(reply).ConfigureAwait(false);
+        foreach (var update in held)
+            await WriteMessageAsync(update).ConfigureAwait(false);
+    }
+
     // A rejected login must not flush pending gameplay notifications or commit player state.
     internal ValueTask SendRejectionAsync(IMessage message)
     {
