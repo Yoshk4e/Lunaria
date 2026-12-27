@@ -27,6 +27,8 @@ public sealed class HandleFinEnterMap(ILogger<HandleFinEnterMap> logger)
             return;
         }
 
+        ctx.Player.ResumeBattleReportDrain();
+
         var mapId = ctx.Player.Map.MapId;
         logger.LogInformation("world entered: map {MapId}, role {RoleId}", mapId, role.Id);
 

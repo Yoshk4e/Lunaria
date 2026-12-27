@@ -84,6 +84,27 @@ public sealed partial class BattleLifecycleTests
         Assert.Null(player.CurrentBattle);
     }
 
+    [Fact]
+    public async Task DrainWindowDoesNotRunDuringMapEntry()
+    {
+        var time = new ManualBattleTime();
+        var player = EnterStoryBattle(EnmGender.Male, time);
+        var report = new CSBattleLogReport { BattleUid = player.CurrentBattle!.Uid, SegmentId = 1, StartFrame = 1, EndFrame = 1 };
+        Assert.Equal(0, player.LeaveBattle(LeaveReport(player)).Result);
+        Assert.Equal(0, player.Map.BeginEnter(0, 0).Code);
+
+        time.Advance(TimeSpan.FromSeconds(17));
+        Assert.Equal(0, (await Reporter().Receive(Context(player), report)).Ret);
+
+        await new HandleFinEnterMap(NullLogger<HandleFinEnterMap>.Instance).OnPacket(Context(player), new CSFinEnterMap { RoleId = 1 });
+        report.SegmentId = 2;
+        Assert.Equal(0, (await Reporter().Receive(Context(player), report)).Ret);
+
+        time.Advance(TimeSpan.FromSeconds(11));
+        report.SegmentId = 3;
+        Assert.Equal((int)EnmTextCode.EnmTextBattleVerifyNotRunning, (await Reporter().Receive(Context(player), report)).Ret);
+    }
+
     private sealed class ManualBattleTime : TimeProvider
     {
         private DateTimeOffset _now = DateTimeOffset.UtcNow;
