@@ -149,7 +149,10 @@ internal sealed class SyncHooks :
         p.RefreshAffinityDay();
 
         foreach (var character in e.Characters)
+        {
             changes.Add(new SCCharacterNewcomerNtf { Newcomer = character });
+            changes.Add(new SCOutsideAttribNtf { Data = p.OutsideAttributes(character.InstId) });
+        }
     }
 
     public void Handle(Player p, BattlePassChanged e, PlayerChanges changes)
