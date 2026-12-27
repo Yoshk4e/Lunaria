@@ -13,7 +13,7 @@ public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
     private const uint OldTower = 100100216;
     private const uint NextIntelHouse = 100100310;
 
-    private Player WithPizzeria(uint level)
+    private Player WithPizzeria(uint level, bool houseListRequested = true)
     {
         var player = new Player(1, fixture.Data);
         player.Account.Bind(1, "tester", "tester", DateTimeOffset.UnixEpoch);
@@ -21,6 +21,7 @@ public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
         Assert.True(player.Roles.SetActive(1));
         player.GrantStarterState();
         player.TasksBootstrapped = true;
+        if (houseListRequested) player.AcceptHouseNotifications();
         var now = player.UtcNow.ToUnixTimeSeconds();
         player.Houses.Load([new HouseState(Pizzeria, EnmHouseState.Open, level, now, 0) { IntelAnchor = now }], null);
         foreach (var currency in new[] { (int)HouseManager.HouseCurrency, (int)fixture.Data.Houses.Get(OldTower)!.PriceMoneyType })
@@ -62,5 +63,21 @@ public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
 
         player.RefreshGlobalUnlocks();
         Assert.Empty(player.DrainGameplayChanges().OfType<SCUpdateHouseInfoNtf>());
+    }
+
+    [Fact]
+    public void HouseNotificationsWaitForTheHouseListRequest()
+    {
+        var player = WithPizzeria(level: 2, houseListRequested: false);
+
+        player.RefreshGlobalUnlocks();
+        Assert.Equal(0, player.BuyHouse(OldTower).Code);
+        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCUpdateHouseInfoNtf or SCHouseSysChangeNtf);
+        Assert.Equal(EnmHouseState.Open, player.Houses.State(OldTower));
+
+        player.AcceptHouseNotifications();
+        player.Houses.AddExperience(1_000);
+        Assert.Equal(0, player.UpgradeHouseSystem());
+        Assert.Contains(player.DrainGameplayChanges(), change => change is SCHouseSysChangeNtf);
     }
 }

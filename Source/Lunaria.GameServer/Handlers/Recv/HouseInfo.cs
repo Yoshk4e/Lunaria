@@ -9,6 +9,7 @@ public sealed class HandleHouseInfo
     [GameHandler(EClientServerCmds.CsHouseInfoReq)]
     public Task<SCHouseInfoRsp> OnPacket(NetContext ctx, CSHouseInfoReq req)
     {
+        ctx.Player.AcceptHouseNotifications();
         ctx.Player.SettleHouseProduction(ctx.Player.UtcNow);
         ctx.Player.UnlockConditionedHouses(notify: false);
         var reply = new SCHouseInfoRsp { HouseSysInfo = ctx.Player.Houses.ToSystemInfo() };

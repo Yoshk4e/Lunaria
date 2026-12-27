@@ -62,7 +62,22 @@ public sealed partial class Player
         }
     }
 
-    public IReadOnlyList<IMessage> DrainGameplayChanges() => _changes.Drain();
+    [Untracked]
+    private bool _houseListRequested;
+
+    /// <summary>
+    /// The client asks for the house list once its house module is ready. Earlier house notifications raise a Lua error
+    /// there, and the list carries the same state, so they are dropped until then.
+    /// </summary>
+    public void AcceptHouseNotifications() => _houseListRequested = true;
+
+    public IReadOnlyList<IMessage> DrainGameplayChanges()
+    {
+        var changes = _changes.Drain();
+        return _houseListRequested
+            ? changes
+            : changes.Where(change => change is not (SCUpdateHouseInfoNtf or SCHouseSysChangeNtf)).ToArray();
+    }
 
     public void CompleteRoleLogin()
     {
