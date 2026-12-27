@@ -5,7 +5,7 @@ namespace Lunaria.Game.Player.Managers;
 
 public sealed partial class TaskActivityManager
 {
-    public IReadOnlyList<uint> Refresh(TaskActivityContext context)
+    public IReadOnlyList<uint> Refresh(TaskActivityContext context, ISet<uint>? dailyResets = null)
     {
         var resets = new HashSet<uint>();
 
@@ -16,7 +16,11 @@ public sealed partial class TaskActivityManager
             if (previous is not null && period < previous.Period) continue;
 
             var saved = previous is not null && period == previous.Period ? previous : new ActivityTaskGroupState(group.Id, period);
-            if (previous is not null && previous.Period != period) resets.Add(group.ActivityId);
+            if (previous is not null && previous.Period != period)
+            {
+                resets.Add(group.ActivityId);
+                if (group.ResetDuration == 1) dailyResets?.Add(group.ActivityId);
+            }
             var days = CurrentDays(group, saved, context);
 
             var next = assets.Tasks(group.Id).Select(task => {

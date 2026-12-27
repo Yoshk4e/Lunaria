@@ -19,6 +19,7 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
     private readonly TrackedSortedDictionary<uint, ShopPurchase> __tracked_bought = [];
     [Tracked]
     private partial TrackedSortedDictionary<uint, ShopPurchase> _bought { get; }
+    [Untracked] private readonly HashSet<uint> _restocked = [];
 
     public IReadOnlyDictionary<uint, ShopPurchase> Entries => _bought;
 
@@ -29,6 +30,7 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
     public void Load(IEnumerable<(uint Good, uint Count, DateTimeOffset Anchor)> persisted)
     {
         _bought.Clear();
+        _restocked.Clear();
 
         foreach (var (good, count, anchor) in persisted)
         {
@@ -122,8 +124,19 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
             return false;
 
         _bought[good.Id] = entry with { Count = 0, Anchor = now };
+        if (entry.Count > 0) _restocked.Add(good.Id);
 
         return true;
+    }
+
+    public IReadOnlyList<uint> DrainRestocks(DateTimeOffset now)
+    {
+        foreach (var id in _bought.Keys.ToArray())
+            if (assets.Shops.Good(id) is {} good) RefreshOne(good, now);
+
+        var restocked = _restocked.Order().ToArray();
+        _restocked.Clear();
+        return restocked;
     }
 
     internal static bool HasReset(EnmPeriodType period, DateTimeOffset anchor, DateTimeOffset now) =>

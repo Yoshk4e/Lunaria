@@ -109,7 +109,19 @@ public sealed partial class ClientSession
 
                     case SessionEventKind.Notification when payload is PlayerNotification.Message message:
                         if (ctx.Player.Roles.Active()?.Id == message.RoleId)
-                            await ctx.NotifyAsync(message.Body).ConfigureAwait(false);
+                        {
+                            if (message.Body is SCFriendReceivedApplyListChangedNtf incoming)
+                            {
+                                await ctx.RunCommittedAsync(async () => {
+                                    ctx.Player.SetFriendApplicationRedPoints(incoming.ReceivedApplyList);
+                                    await ctx.NotifyAsync(incoming).ConfigureAwait(false);
+                                }, active => roleStore.SaveAsync(active)).ConfigureAwait(false);
+                            }
+                            else
+                            {
+                                await ctx.NotifyAsync(message.Body).ConfigureAwait(false);
+                            }
+                        }
                         break;
 
                     case SessionEventKind.Tick: {

@@ -1,4 +1,5 @@
 using Lunaria.Game.Resources;
+using Lunaria.Game.Player.Managers;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -34,6 +35,7 @@ public sealed partial class Player
     {
         var skin = assets.Items.Get(item)!.Param[0];
         _changes.Add(Vehicles.UnlockSkin(skin, reason));
+        RedPoints.Add((uint)ServerRedPoint.VehicleSkinNew, [skin]);
         RefreshGlobalUnlocks();
     }
 }

@@ -1,3 +1,4 @@
+using Lunaria.Common.Tracking;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Msg;
@@ -6,6 +7,14 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    [Untracked] private (ulong Id, ulong Expires)[] _redPointFriendApplications = [];
+
+    public void SetFriendApplicationRedPoints(IEnumerable<FriendApplyData> applications) =>
+        SetFriendApplicationRedPoints(applications.Select(row => (row.ProfileData.Uid, row.ExpireTime)).ToArray());
+
+    public void SetFriendApplicationRedPoints((ulong Id, ulong Expires)[] applications) =>
+        _redPointFriendApplications = applications;
+
     public SCRedPointList RedPointData()
     {
         using var operation = BeginOperation();
@@ -39,9 +48,18 @@ public sealed partial class Player
             : []);
         RedPoints.SyncDynamic(ServerRedPoint.UnlockFeature, assets.Unlocks.RedPointFeatures
             .Where(id => GlobalEvents.FeatureMet(id, CurrentGlobalProgress)).Select(id => (ulong)id));
+        RedPoints.SyncDynamic(ServerRedPoint.BagItem, Bag.All().Where(stack => stack.Count > 0
+                && (stack.ExpireTime == 0 || stack.ExpireTime > now)
+                && assets.Items.Get(stack.ItemId) is { RedPointType: 1 }).Select(stack => (ulong)stack.ItemId));
         RedPoints.SetDynamic(ServerRedPoint.NewBagItem, Bag.All().Where(stack => stack.IsNew && stack.Count > 0
                 && (stack.ExpireTime == 0 || stack.ExpireTime > now)
                 && assets.Items.Get(stack.ItemId) is { RedPointType: 0 })
             .Select(stack => (ulong)stack.ItemId));
+        RedPoints.SyncDynamic(ServerRedPoint.FriendApplication, _redPointFriendApplications
+            .Where(application => application.Expires > (ulong)now).Select(application => application.Id));
+        RefreshHouseRedPoints(UtcNow);
+        RefreshProgressRedPoints(UtcNow);
+        RefreshCharacterRedPoints();
+        RefreshStoreRedPoints(UtcNow);
     }
 }

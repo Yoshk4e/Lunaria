@@ -32,6 +32,9 @@ public sealed partial class ActivityManager(ActivityAssets assets) : TrackedObje
         && row.TaskPreUnlock != 0 && context.TaskFinished(row.TaskPreUnlock) && context.Level >= row.LevelLock
         && (row.FeatureLock == 0 || context.FeatureUnlocked(row.FeatureLock));
 
+    public bool IsUnlockable(uint id, ActivityContext context) => assets.Get(id) is { Invalid: 0 } row
+        && !IsOpen(id, context) && CanEarlyUnlock(row, context);
+
     public int AccessCode(uint id, ActivityContext context)
     {
         if (assets.Get(id) is not { } row) return (int)EnmTextCode.EnmTextActivityIdInvalid;

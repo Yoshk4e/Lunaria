@@ -41,6 +41,10 @@ public sealed class SocialViews(SocialRepository social, ProfileRepository profi
         return result;
     }
 
+    public async Task<(ulong Id, ulong Expires)[]> IncomingApplicationRedPointsAsync(long role) =>
+        (await social.ReadAsync(role)).Where(row => row.Kind == SocialRelationKind.Application && row.PeerId == role)
+            .Select(row => ((ulong)row.RoleId, checked((ulong)(row.Since + assets.Friends.ApplicationLifetime)))).ToArray();
+
     public async Task<IReadOnlyList<FriendBlacklistData>> BlacklistAsync(long role)
     {
         var result = new List<FriendBlacklistData>();

@@ -54,6 +54,7 @@ public sealed class ShopAssets
 
     public int ShopCount => _shops.Count;
     public int GoodCount => _goodsById.Count;
+    public ShopGood? Good(uint id) => _goodsById.GetValueOrDefault(id);
 
     public bool ShopExists(uint shopId) => _shops.ContainsKey(shopId);
 

@@ -1,4 +1,5 @@
 using Lunaria.Game.Resources;
+using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources.Tables;
 using Msg;
 
@@ -22,6 +23,15 @@ public sealed partial class Player
             _ => throw new ArgumentOutOfRangeException(nameof(useType))
         };
         if (!Profiles.Unlock(kind, id)) return;
+
+        var redPoint = kind switch {
+            ProfileCosmetic.HeadIcon => ServerRedPoint.ProfileHeadIcon,
+            ProfileCosmetic.HeadFrame => ServerRedPoint.ProfileHeadFrame,
+            ProfileCosmetic.Title => ServerRedPoint.ProfileTitle,
+            ProfileCosmetic.Decoration => ServerRedPoint.ProfileDecoration,
+            _ => throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+        RedPoints.Add((uint)redPoint, [id]);
 
         var value = checked((int)id);
 

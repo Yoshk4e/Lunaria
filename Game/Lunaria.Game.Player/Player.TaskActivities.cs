@@ -17,7 +17,9 @@ public sealed partial class Player
 
     private void RefreshTaskActivities()
     {
-        var resets = TaskActivities.Refresh(TaskActivityContext());
+        var dailyResets = new HashSet<uint>();
+        var resets = TaskActivities.Refresh(TaskActivityContext(), dailyResets);
+        RedPoints.Add((uint)ServerRedPoint.ActivityDailyRefresh, dailyResets.Select(id => (ulong)id));
 
         if (resets.Count > 0)
             _changes.Add(new SCTaskActivityResetNtf {

@@ -19,6 +19,7 @@ public sealed partial class Player
 
         if (code == 0)
         {
+            RedPoints.Add((uint)ServerRedPoint.HouseFurnitureNew, [id]);
             NotifyFurnitureInventory();
             RecordProgress(assets.Furniture.Events(assets.Unlocks, GlobalEventSub.InteriorCollectFurniture, id), count);
         }

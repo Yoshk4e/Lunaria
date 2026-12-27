@@ -66,7 +66,7 @@ public sealed partial class WantedManager
             run.Rewards = run.Rewards with { TalentPoints = checked(run.Rewards.TalentPoints + points) };
     }
 
-    public int ActivateTalent(uint id)
+    public int CheckActivateTalent(uint id)
     {
         if (assets.WantedProgress.Node(id) is not {} node || assets.WantedProgress.Tree(node.TreeId) is not {} definition)
             return (int)EnmTextCode.EnmTextWrongParam;
@@ -83,6 +83,16 @@ public sealed partial class WantedManager
         if (!prerequisites) return (int)EnmTextCode.EnmTextWantedTalentNodeNotUnlock;
         if (tree.Points < node.NodeConsume) return (int)EnmTextCode.EnmTextWantedTalentPointNotEnough;
 
+        return 0;
+    }
+
+    public int ActivateTalent(uint id)
+    {
+        var code = CheckActivateTalent(id);
+        if (code != 0) return code;
+
+        var node = assets.WantedProgress.Node(id)!;
+        var tree = Membership(node.TreeId);
         SetMembership(tree with { Points = tree.Points - node.NodeConsume, Nodes = tree.Nodes.Append(id).Order().ToArray() });
         return 0;
     }

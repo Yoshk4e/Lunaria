@@ -1,5 +1,6 @@
 using Lunaria.Game.Characters;
 using Lunaria.Game.Player.Gameplay;
+using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Msg;
 
@@ -67,6 +68,7 @@ public sealed partial class Player
         }
         var results = Wanted.DrainGemResults();
         var discoveries = results.Where(change => Wanted.ObtainedGems.Add(change.Result.Id)).Select(change => change.Result.Id).ToArray();
+        RedPoints.Add((uint)ServerRedPoint.GemNew, discoveries.Select(id => (ulong)id));
         var obtained = results.Where(change => !change.Transformation).Select(change => change.Result).ToArray();
 
         if (obtained.Length > 0)

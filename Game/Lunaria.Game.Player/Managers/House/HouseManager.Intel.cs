@@ -134,7 +134,7 @@ public sealed partial class HouseManager
     public int CheckIntelClaim(DateTimeOffset now) =>
         now.ToUnixTimeSeconds() - _system.LastIntelClaimTime < assets.HouseDispatch.IntelClaimCooldown ?
             (int)EnmTextCode.EnmTextIntelCollectCd :
-            IntelIncome().Count == 0 ?
+            !_houses.Values.Any(state => state.IntelPending > 0 || state.TimedItems.Count > 0) ?
                 (int)EnmTextCode.EnmTextHouseNoIncome :
                 0;
 

@@ -6,6 +6,11 @@ namespace Lunaria.Game.Player.Managers;
 
 public sealed partial class CaseManager
 {
+    public bool HasStageCluesReady(CaseState state) => assets.Cases.Candidates(state.CaseId, state.FinishedPhase).Any(stage => {
+        var clues = assets.Cases.StageClues(stage);
+        return clues.Count > 0 && clues.All(state.Clues.ContainsKey) && clues.Any(id => !state.Clues[id].Deduced);
+    });
+
     private bool StageReady(CaseState state, uint stage) => assets.Cases.StageClues(stage).All(id =>
         state.Clues.TryGetValue(id, out var clue) && clue.OnSlot && clue.Deduced && clue.NodeId == assets.Cases.NodeFor(id, stage));
 

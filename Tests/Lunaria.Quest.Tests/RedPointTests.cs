@@ -68,12 +68,13 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         player.GlobalEvents.SetAtLeast(GlobalEventSub.Task, ["11005"], 1);
         Assert.Empty(Updates(player));
 
-        var first = Assert.Single(player.RedPointData().DynamicRedPointList);
+        var first = Assert.Single(player.RedPointData().DynamicRedPointList, row => row.RedPointId == featureDot);
         Assert.Equal(featureDot, first.RedPointId);
         Assert.Equal(40UL, Assert.Single(first.BussinessIds));
 
         player.GlobalEvents.SetAtLeast(GlobalEventSub.TaskStep, ["1100304"], 1);
-        var added = Assert.Single(Assert.Single(Updates(player)).UpdatedDynamicRedPointList);
+        var added = Assert.Single(Updates(player).SelectMany(update => update.UpdatedDynamicRedPointList),
+            row => row.RedPointId == featureDot);
         Assert.Equal(featureDot, added.RedPointId);
         Assert.Equal(41UL, Assert.Single(added.BussinessIds));
 
@@ -81,7 +82,7 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
             MarkDynamicReadList = { new DynamicRedPointData { RedPointId = featureDot, BussinessIds = { 40, 999 } } }
         });
         Assert.Equal(40UL, Assert.Single(Assert.Single(reply.UpdatedDynamicReadList).BussinessIds));
-        Assert.Equal(41UL, Assert.Single(Assert.Single(player.RedPointData().DynamicRedPointList).BussinessIds));
+        Assert.Equal(41UL, Assert.Single(Assert.Single(player.RedPointData().DynamicRedPointList, row => row.RedPointId == featureDot).BussinessIds));
     }
 
     [Fact]
@@ -109,7 +110,7 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         const uint experienceBook = 11201003;
         var player = new Player(1, fixture.Data, new RedPointClock());
         var bagDot = (uint)ServerRedPoint.NewBagItem;
-        Assert.Empty(player.RedPointData().DynamicRedPointList);
+        Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == bagDot);
 
         player.GrantRewards([new ItemGrant(experienceBook, 1)], EnmItemReason.EnmItemChangeNormal);
         var added = Assert.Single(Assert.Single(Updates(player)).UpdatedDynamicRedPointList);
@@ -120,7 +121,7 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
             MarkDynamicReadList = { new DynamicRedPointData { RedPointId = bagDot, BussinessIds = { experienceBook } } }
         });
         Assert.False(player.Bag.IsNew(experienceBook));
-        Assert.Empty(player.RedPointData().DynamicRedPointList);
+        Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == bagDot);
 
         player.GrantRewards([new ItemGrant(experienceBook, 1)], EnmItemReason.EnmItemChangeNormal);
         Assert.Equal(bagDot, Assert.Single(Assert.Single(Updates(player)).UpdatedDynamicRedPointList).RedPointId);
@@ -131,6 +132,93 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         var (mail, _) = player.Mails.SendSystem(player.Guid, [], important: false, player.UtcNow.ToUnixTimeSeconds(),
             [new MailText("en", "Notice", "City Office", "Test message")]);
         return Assert.IsType<MailEntry>(mail).MailId;
+    }
+
+    [Fact]
+    public void HouseStockBadgeFollowsTheClaimCooldownAndReappearsAfterEarningMore()
+    {
+        var clock = new RedPointClock();
+        var player = new Player(1, fixture.Data, clock);
+        var time = clock.Now.ToUnixTimeSeconds();
+        var stock = (uint)ServerRedPoint.HouseStocks;
+        var house = fixture.Data.Houses.All.First();
+        player.Houses.Load([new HouseState(house.Id, EnmHouseState.Open, 1, time, 0) { IncomePerMinute = 60 }],
+            player.Houses.System with { LastClaimTime = time });
+
+        Assert.DoesNotContain(stock, player.RedPointData().StaticRedPointList);
+        clock.Now += TimeSpan.FromSeconds(fixture.Data.Houses.IncomeClaimCooldown);
+        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntAdd
+            && update.UpdatedStaticRedPointList.Contains(stock));
+        Assert.Equal(0, player.ClaimHouseIncome().Code);
+        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntRemove
+            && update.UpdatedStaticRedPointList.Contains(stock));
+
+        clock.Now += TimeSpan.FromSeconds(fixture.Data.Houses.IncomeClaimCooldown);
+        Assert.Contains(stock, player.RedPointData().StaticRedPointList);
+    }
+
+    [Fact]
+    public void IncomingFriendBadgeUsesTheSenderAndExpiresWithTheApplication()
+    {
+        const ulong sender = 12;
+        var clock = new RedPointClock();
+        var player = new Player(1, fixture.Data, clock);
+        var friend = (uint)ServerRedPoint.FriendApplication;
+        Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == friend);
+
+        player.SetFriendApplicationRedPoints([new FriendApplyData {
+            ProfileData = new ProfileData { Uid = sender }, ExpireTime = (ulong)clock.Now.AddMinutes(1).ToUnixTimeSeconds()
+        }]);
+        Assert.Contains(Updates(player).SelectMany(update => update.UpdatedDynamicRedPointList),
+            row => row.RedPointId == friend && row.BussinessIds.SequenceEqual([sender]));
+
+        clock.Now = clock.Now.AddMinutes(1);
+        Assert.Contains(Updates(player).Where(update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntRemove)
+                .SelectMany(update => update.UpdatedDynamicRedPointList),
+            row => row.RedPointId == friend && row.BussinessIds.SequenceEqual([sender]));
+    }
+
+    [Fact]
+    public void DispatchBadgeAppearsAtCompletionAndClearsAfterClaim()
+    {
+        var clock = new RedPointClock();
+        var player = new Player(1, fixture.Data, clock);
+        player.GrantStarterState();
+        var house = fixture.Data.Houses.All.First(row => fixture.Data.HouseDispatch.Get(row.Id)?.DispatchTime > 0);
+        var rule = fixture.Data.HouseDispatch.Get(house.Id)!;
+        var time = clock.Now.ToUnixTimeSeconds();
+        player.Houses.Load([new HouseState(house.Id, EnmHouseState.Open, 1, time, 0) {
+            DispatchTime = time, Characters = [player.Characters.All[0].InstId]
+        }], player.Houses.System);
+        var dispatch = (uint)ServerRedPoint.HouseDispatch;
+
+        Assert.DoesNotContain(dispatch, player.RedPointData().StaticRedPointList);
+        clock.Now += TimeSpan.FromSeconds(rule.DispatchTime);
+        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntAdd &&
+            update.UpdatedStaticRedPointList.Contains(dispatch));
+        Assert.Equal(0, player.ClaimHouseDispatch(house.Id).Code);
+        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntRemove &&
+            update.UpdatedStaticRedPointList.Contains(dispatch));
+    }
+
+    [Fact]
+    public void ShopRestockBadgeUsesTheCommodityIdAndStaysClearedAfterReading()
+    {
+        const uint commodity = 10200004;
+        var clock = new RedPointClock();
+        var player = new Player(1, fixture.Data, clock);
+        var shop = (uint)ServerRedPoint.ShopGoodsRefreshed;
+        player.Shop.Load([(commodity, 1, clock.Now)]);
+        Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == shop);
+
+        clock.Now = GameDay.Start(clock.Now).AddDays(1);
+        var added = Assert.Single(Updates(player).SelectMany(update => update.UpdatedDynamicRedPointList),
+            row => row.RedPointId == shop);
+        Assert.Equal((ulong)commodity, Assert.Single(added.BussinessIds));
+        player.MarkRedPointsRead(new() {
+            MarkDynamicReadList = { new DynamicRedPointData { RedPointId = shop, BussinessIds = { commodity } } }
+        });
+        Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == shop);
     }
 
     private static SCRedPointUpdateNotify[] Updates(Player player) =>

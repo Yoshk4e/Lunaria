@@ -1,14 +1,17 @@
 using Lunaria.GameServer.Net;
+using Lunaria.GameServer.Services;
 using Msg;
 
 namespace Lunaria.GameServer.Handlers.Recv;
 
-public sealed class HandleRedPointList
+public sealed class HandleRedPointList(SocialViews social)
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqRedpointList)]
-    public Task<SCRedPointList> OnPacket(NetContext ctx, CSRedPointList req)
+    public async Task<SCRedPointList> OnPacket(NetContext ctx, CSRedPointList req)
     {
-        return Task.FromResult(ctx.Player.RedPointData());
+        var role = ctx.Player.Roles.Active()!.Id;
+        ctx.Player.SetFriendApplicationRedPoints(await social.IncomingApplicationRedPointsAsync(role));
+        return ctx.Player.RedPointData();
     }
 }

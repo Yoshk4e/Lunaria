@@ -1,4 +1,5 @@
 using Google.Protobuf;
+using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Tasks;
 using Msg;
@@ -10,8 +11,13 @@ public sealed partial class Player
     private void FlushCaseChanges(ICollection<IMessage>? notifications = null)
     {
         foreach (var notification in Cases.DrainNotifications())
+        {
+            if (notification is SCCaseReceiveNtf received)
+                RedPoints.Add((uint)ServerRedPoint.CaseNew, [received.CaseId]);
+
             if (notifications is null) _changes.Add(notification);
             else notifications.Add(notification);
+        }
 
         foreach (var task in Cases.DrainTasks())
             if (Tasks.StartTask(TaskAssets.QuestMain, task) is {} started)

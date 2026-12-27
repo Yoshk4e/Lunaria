@@ -8,13 +8,19 @@ public sealed partial class HouseManager
 {
     public void AddExperience(ulong amount) => _system = _system with { Experience = checked(_system.Experience + amount) };
 
-    public int UpgradeSystem()
+    public int CheckSystemUpgrade()
     {
         if (_system.Level >= assets.Houses.MaxSystemLevel) return (int)EnmTextCode.EnmTextHouseLevelMax;
 
         var required = assets.Houses.Grade(_system.Level)!.HouseExp;
-        if (_system.Experience < required) return (int)EnmTextCode.EnmTextItemNotEnough;
+        return _system.Experience < required ? (int)EnmTextCode.EnmTextItemNotEnough : 0;
+    }
 
+    public int UpgradeSystem()
+    {
+        var code = CheckSystemUpgrade();
+        if (code != 0) return code;
+        var required = assets.Houses.Grade(_system.Level)!.HouseExp;
         _system = _system with { Level = _system.Level + 1, Experience = _system.Experience - required };
         return 0;
     }

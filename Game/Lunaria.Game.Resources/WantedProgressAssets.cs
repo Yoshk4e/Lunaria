@@ -42,6 +42,7 @@ public sealed class WantedProgressAssets
     }
 
     public IEnumerable<PWPTalentTable> Trees => _trees.Values;
+    public IEnumerable<PWPTalentNodeTable> Nodes => _nodes.Values;
     public PWPTalentTable? Tree(uint id) => _trees.GetValueOrDefault(id);
     public PWPTalentNodeTable? Node(uint id) => _nodes.GetValueOrDefault(id);
     public PWPCreditTable CreditGroup(uint worldLevel) => _credits.LastOrDefault(row => row.WorldLevel <= worldLevel) ?? _credits[0];

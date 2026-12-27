@@ -16,6 +16,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     [Tracked]
     private partial TrackedSortedDictionary<uint, uint> _finishes { get; }
     private readonly Random _random = random ?? new();
+    [Untracked] private readonly Dictionary<uint, string?> _missingEntryData = [];
 
     /// <summary>Set by <see cref="Over"/> so the client's follow-up CS_WANTED_LEAVE still succeeds.</summary>
     [Untracked]
@@ -207,29 +208,41 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             return (int)EnmTextCode.EnmTextWantedIsInWanted;
         }
 
-        if (assets.Wanted.MissingRunData(entryId, assets.WantedEventPools) is {} missing)
+        if (MissingEntryData(entryId) is {} missing)
         {
             Log.Flag("wanted entry {EntryId} unavailable: {MissingData}", entryId, missing);
             return (int)EnmTextCode.EnmTextWrongParam;
         }
 
-        if (!IsConditionMet(entry.UnlockCondition) || !IsConditionMet(assets.Wanted.Poster(entry.WantedPosterId)!.UnlockCondition))
+        if (!MeetsEntryConditions(entry))
             return (int)EnmTextCode.EnmTextWantedNpcNotUnlock;
 
-        if (entry.Difficulty > 1)
+        if (!HasClearedPreviousDifficulty(entry))
         {
-            var previous = PreviousDifficultyEntry(entry);
-
-            if (previous is null || _finishes.GetValueOrDefault(previous.Id) == 0)
-            {
-                Log.Flag("wanted enter refused, entry {EntryId} difficulty {Difficulty} needs the lower difficulty cleared first",
-                    entryId, entry.Difficulty);
-                return (int)EnmTextCode.EnmTextWantedAdventureNotExists;
-            }
+            Log.Flag("wanted enter refused, entry {EntryId} difficulty {Difficulty} needs the lower difficulty cleared first",
+                entryId, entry.Difficulty);
+            return (int)EnmTextCode.EnmTextWantedAdventureNotExists;
         }
 
         return 0;
     }
+
+    public bool IsEntryUnlocked(uint id) => assets.Wanted.Entry(id) is {} entry
+        && MeetsEntryConditions(entry) && HasClearedPreviousDifficulty(entry)
+        && MissingEntryData(id) is null;
+
+    private string? MissingEntryData(uint id)
+    {
+        if (!_missingEntryData.TryGetValue(id, out var missing))
+            _missingEntryData[id] = missing = assets.Wanted.MissingRunData(id, assets.WantedEventPools);
+        return missing;
+    }
+
+    private bool MeetsEntryConditions(PWantedPosterEntryTable entry) =>
+        IsConditionMet(entry.UnlockCondition) && IsConditionMet(assets.Wanted.Poster(entry.WantedPosterId)!.UnlockCondition);
+
+    private bool HasClearedPreviousDifficulty(PWantedPosterEntryTable entry) => entry.Difficulty <= 1
+        || PreviousDifficultyEntry(entry) is {} previous && _finishes.GetValueOrDefault(previous.Id) > 0;
 
     public void Enter(uint entryId, IReadOnlyList<uint> characters)
     {
