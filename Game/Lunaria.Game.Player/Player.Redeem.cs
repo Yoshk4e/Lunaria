@@ -1,11 +1,13 @@
 using Lunaria.Common.Tracking;
-using Lunaria.Game.Mail;
 using Msg;
 
 namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    /// <summary>The "Your Redeemed Rewards" row of P_TemplateMailTable.</summary>
+    private const uint RedeemedRewardsMail = 31100018;
+
     private readonly TrackedSet<string> __tracked_redeemedCodes = [];
     [Tracked]
     private partial TrackedSet<string> _redeemedCodes { get; }
@@ -22,15 +24,12 @@ public sealed partial class Player
         if (entry.ExpiresAt <= UtcNow) return EnmTextCode.EnmTextRedeemIneligible;
 
         ExpireMailBeforeClaim();
-        var (mail, evicted) = Mails.SendSystem(Guid, entry.Rewards, important: false, UtcNow.ToUnixTimeSeconds(),
-            [new MailText("en_US", "Redemption code rewards", "Lunaria", $"The rewards for code {entry.Code} are attached.")]);
-        if (mail is null) return EnmTextCode.EnmTextRedeemInternal;
+        var sent = entry.Mail is {} letter ?
+            SendLetter(letter, entry.Rewards, UtcNow, UtcNow) :
+            NotifyMail(Mails.SendFromTemplate(Guid, RedeemedRewardsMail, entry.Rewards, UtcNow.ToUnixTimeSeconds()));
+        if (!sent) return EnmTextCode.EnmTextRedeemInternal;
 
         _redeemedCodes.Add(entry.Code);
-
-        var update = new SCMailAddDelNft { AddMails = { Mails.ToMailData(mail) } };
-        if (evicted is {} id) update.DelMailIds.Add(id);
-        _changes.Add(update);
         return EnmTextCode.EnmTextOk;
     }
 
