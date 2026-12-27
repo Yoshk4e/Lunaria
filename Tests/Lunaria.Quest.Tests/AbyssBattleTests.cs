@@ -80,4 +80,41 @@ public sealed class AbyssBattleTests(QuestGameplayFixture fixture)
         Assert.Null(player.ActiveTemporaryTeam);
         Assert.Equal(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Abyss, RoomId, team).Result);
     }
+
+    private Player WithTwoRooms(out uint first, out uint second)
+    {
+        var layer = fixture.Data.Abyss.Layers(AbyssId).First(row => row.RoomId.Count == 2);
+        (first, second) = (layer.RoomId[0], layer.RoomId[1]);
+        var player = new Player(1, fixture.Data);
+        player.GrantStarterState();
+        return player;
+    }
+
+    private static TeamData Team(Player player, uint room) => player.QueryTemporaryTeam((int)EnmTmpTeamType.Abyss, room)!;
+
+    [Fact]
+    public void RoomsOfALayerDoNotStartWithTheSameCharacters()
+    {
+        var player = WithTwoRooms(out var first, out var second);
+        var starter = Team(player, first);
+
+        Assert.NotEmpty(starter.MemberData);
+        Assert.Empty(Team(player, second).MemberData);
+
+        starter.TeamId = second;
+        Assert.Equal(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Abyss, second, starter).Result);
+        Assert.Empty(Team(player, first).MemberData.Select(member => member.InstId)
+            .Intersect(Team(player, second).MemberData.Select(member => member.InstId)));
+    }
+
+    [Fact]
+    public void RoomTeamCanBeSavedEmpty()
+    {
+        var player = WithTwoRooms(out var first, out _);
+
+        Assert.Equal(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Abyss, first,
+            new TeamData { TeamId = first, MemberData = { new TeamMemberData { MemberSlotId = 1 } } }).Result);
+        Assert.Empty(Team(player, first).MemberData);
+        Assert.NotEqual(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Dungeon, 3, new TeamData { TeamId = 3 }).Result);
+    }
 }

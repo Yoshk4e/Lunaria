@@ -85,9 +85,22 @@ public sealed partial class Player : TrackedObject
         if (type is EnmTmpTeamType.World or EnmTmpTeamType.Map)
             return CreateFixedSelection(type, source, extension);
 
-        var members = Teams.CurrentTeam()?.Members ?? [];
+        var members = type == EnmTmpTeamType.Abyss ? DefaultAbyssMembers((uint)source) : Teams.CurrentTeam()?.Members ?? [];
         if (type == EnmTmpTeamType.Wanted) members = members.Select(member => member with { Gems = [] }).ToArray();
         return new(type, source, members) { SourceExt = extension, TeamId = checked((uint)source) };
+    }
+
+    /// <summary>The current team opens the first room of a layer, without the characters saved for its other rooms. Those
+    /// rooms start empty: the client sends nothing for teams that share a character, and its screen then stops responding.</summary>
+    private IReadOnlyList<TeamMemberState> DefaultAbyssMembers(uint room)
+    {
+        var rooms = assets.Abyss.RoomsBeside(room);
+        if (rooms[0] != room) return [];
+
+        var placed = rooms.Skip(1).SelectMany(other =>
+                _temporarySelections.TryGetValue((EnmTmpTeamType.Abyss, other, 0), out var saved) ? saved.Members : [])
+            .Select(member => member.InstId).ToHashSet();
+        return (Teams.CurrentTeam()?.Members ?? []).Where(member => !placed.Contains(member.InstId)).ToArray();
     }
 
     public (int Result, TeamData? Team) UpdateTemporaryTeam(int type, ulong source, TeamData? data, ulong extension = 0)
@@ -99,10 +112,15 @@ public sealed partial class Player : TrackedObject
             || kind == EnmTmpTeamType.Abyss && InAbyss
             || kind is EnmTmpTeamType.World or EnmTmpTeamType.Map
             || ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension
-            || data.TeamId != source || !ValidOwnedMembers(data.MemberData))
+            || data.TeamId != source)
             return ((int)EnmTextCode.EnmTextWrongParam, null);
 
-        var (code, gems) = Teams.CheckGems(data.MemberData.Select(member =>
+        // An Abyss team can be saved empty. A slot that only kept its gems comes without a character.
+        var proposed = data.MemberData.Where(member => kind != EnmTmpTeamType.Abyss || member.InstId != 0).ToArray();
+        if (!(kind == EnmTmpTeamType.Abyss && proposed.Length == 0) && !ValidOwnedMembers(proposed))
+            return ((int)EnmTextCode.EnmTextWrongParam, null);
+
+        var (code, gems) = Teams.CheckGems(proposed.Select(member =>
                 (member.MemberSlotId, member.GemSlots.Select(gem => (gem.GemSlotId, gem.GemItemid)))),
             gem => Bag.CountOf(gem) > 0, assets.Progression.MaxGemCost(Progress.EarnedWorldLevel));
 
@@ -112,7 +130,7 @@ public sealed partial class Player : TrackedObject
         var previous = Selection(kind, source, extension);
 
         _temporarySelections[(kind, source, extension)] = new(kind, source,
-            data.MemberData.OrderBy(member => member.MemberSlotId).Select(member => new TeamMemberState {
+            proposed.OrderBy(member => member.MemberSlotId).Select(member => new TeamMemberState {
                 Slot = member.MemberSlotId, InstId = member.InstId, CharacterId = member.CharacterId,
                 TemporaryLiquid = previous?.Members.FirstOrDefault(old => old.InstId == member.InstId)?.TemporaryLiquid ?? 0,
                 Gems = gems.GetValueOrDefault(member.MemberSlotId) ?? []

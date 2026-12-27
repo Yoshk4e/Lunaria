@@ -38,6 +38,8 @@ public sealed class AbyssAssets
 
     public PAbyssTable? Get(uint id) => _abysses.GetValueOrDefault(id);
     public PAbyssRoomTable? RoomById(uint id) => _rooms.GetValueOrDefault(id);
+    /// <summary>The rooms of the layer a room belongs to, in the order they are fought.</summary>
+    public IReadOnlyList<uint> RoomsBeside(uint room) => _layers.Values.First(row => row.RoomId.Contains(room)).RoomId;
     public ActivityWindow Window(uint id) => _windows[id];
 
     public IReadOnlyList<PAbyssLayerTable> Layers(uint abyss) =>
