@@ -107,6 +107,11 @@ public sealed partial class Player
                 : assets.Dungeons.FightsOn(dungeon.DungeonId, fieldId) ? null
                 : $"not a battle of dungeon {dungeon.DungeonId}";
 
+        // An open world dungeon names its battles by these types. The client also uses them for world fights without a dungeon.
+        if (type is EBattleType.EnmBattleTypeWorldDungeon or EBattleType.EnmBattleTypeWorldBoss
+            && Dungeons.Current is {} running && assets.Dungeons.FightsOn(running.DungeonId, fieldId))
+            return null;
+
         return Dungeons.Current is {} current ? $"dungeon {current.DungeonId} in progress" : null;
     }
 

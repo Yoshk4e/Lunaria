@@ -9,17 +9,17 @@ namespace Lunaria.Game.Player;
 public sealed partial class Player
 {
     /// <summary>
-    /// A horde is fought on the open world and the client cannot resume one: it only sends CS_DUNGEONS_ENTER and
-    /// CS_DUNGEONS_FINISH (s_CSM_WDG_ZombieWaveGameplaySystem). A horde run saved in progress would refuse every
-    /// later dungeon entry, so it ends at login.
+    /// The client cannot resume a dungeon fought on the open world: it only sends CS_DUNGEONS_ENTER and
+    /// CS_DUNGEONS_FINISH (s_CSM_WDG_ZombieWaveGameplaySystem, s_CSM_WDG_WorldRepeatableDungeonsGameplaySystem).
+    /// Such a run saved in progress would refuse every later battle and dungeon entry, so it ends at login.
     /// </summary>
-    internal void DropHordeRunOnLogin()
+    internal void DropOpenWorldRunOnLogin()
     {
         if (Dungeons.Current is not { } current
-            || Assets.Dungeons.KindOf(current.DungeonId) != DungeonKind.ZombieWave)
+            || Assets.Dungeons.Dungeon(current.DungeonId) is not { } dungeon || Assets.Maps.IsScriptedWorld(dungeon.MapId))
             return;
 
-        Log.Flag("horde {DungeonId} left in progress, dropped at login", current.DungeonId);
+        Log.Flag("open world dungeon {DungeonId} left in progress, dropped at login", current.DungeonId);
         Dungeons.AbandonCurrent();
     }
 
