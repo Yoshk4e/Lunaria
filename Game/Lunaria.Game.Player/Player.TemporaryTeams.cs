@@ -95,7 +95,8 @@ public sealed partial class Player : TrackedObject
         var kind = (EnmTmpTeamType)type;
 
         if (!ValidTemporarySource(kind, source, extension) || data is null || Battles.Current is not null
-            || kind == EnmTmpTeamType.Abyss && Abyss.Active is not null
+            // A run left halfway stays active, and the formation screen saves its teams on every button, close included.
+            || kind == EnmTmpTeamType.Abyss && InAbyss
             || kind is EnmTmpTeamType.World or EnmTmpTeamType.Map
             || ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension
             || data.TeamId != source || !ValidOwnedMembers(data.MemberData))

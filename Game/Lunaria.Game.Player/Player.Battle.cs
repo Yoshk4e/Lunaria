@@ -30,7 +30,13 @@ public sealed partial class Player
         var playId = request.BattlePlayId;
         if (!ValidBattleBlackboard(type, request.BlackboardGroup)) return (int)EnmTextCode.EnmTextWrongParam;
         if (!BattleContextMatches(type, fieldId, "entry")) return (int)EnmTextCode.EnmTextBattleStateNotMatch;
-        if (type == EBattleType.EnmBattleTypeAbyss && Abyss.Active?.PlayId != playId) return (int)EnmTextCode.EnmTextBattleStateNotMatch;
+
+        // An Abyss battle is played under its layer row. The run id only tags the battle logs.
+        if (type == EBattleType.EnmBattleTypeAbyss && AbyssLayerId != playId)
+        {
+            Log.Flag("battle entry refused for Abyss field {BattleFieldId}: play {PlayId} is not layer {LayerId}", fieldId, playId, AbyssLayerId);
+            return (int)EnmTextCode.EnmTextBattleStateNotMatch;
+        }
 
         // Select the correct story/dungeon/Wanted team before the battle freezes it.
         var enteringMembers = CurrentTeamMembers().ToArray();
