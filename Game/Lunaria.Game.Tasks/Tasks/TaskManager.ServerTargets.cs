@@ -159,6 +159,16 @@ public sealed partial class TaskManager : TrackedObject
                     if (changed is not null) break;
                 }
                 if (changed is not null) break;
+            }
+
+            // Leaving a story map completes its quest and also matches the map guard of the quest that waits for it.
+            // Settle unguarded steps first, so the waiting quest sees the completion before its guard rolls it back.
+            changed ??= SettleCurrentSteps(state => !HasMapGuard(state), evaluate);
+
+            foreach (var state in _processing.Values.ToArray())
+            {
+                if (changed is not null) break;
+                if (!state.IsActivated) continue;
 
                 foreach (var id in assets.Tasks.FailureActions(state.Type, state.CurrentStep.StepId))
                 {
@@ -172,28 +182,40 @@ public sealed partial class TaskManager : TrackedObject
                     changed = FailStep(state);
                     break;
                 }
-                if (changed is not null) break;
-
-                foreach (var id in assets.Tasks.Actions(state.Type, state.CurrentStep.StepId))
-                {
-                    var action = assets.Tasks.Action(state.Type, id)!;
-
-                    if (action.ServerTargetType == 0
-                        || state.CurrentStep.Actions.GetValueOrDefault(id)?.IsComplete == true
-                        || IsCommand(action.ServerTargetType) && action.TargetType != 0
-                                                              && !_reportedTargets.Contains((state.Type, id)))
-                        continue;
-
-                    if (evaluate(action) is { } progress)
-                        changed = SettleServerAction(state.Type, state.TaskId, id, progress);
-                    if (changed is not null) break;
-                }
-                if (changed is not null) break;
             }
+
+            changed ??= SettleCurrentSteps(HasMapGuard, evaluate);
             if (changed is null) yield break;
 
             yield return changed;
         }
+    }
+
+    private bool HasMapGuard(TaskState state) => assets.Tasks.FailureActions(state.Type, state.CurrentStep.StepId)
+        .Any(id => assets.Tasks.Action(state.Type, id) is { ServerTargetType: (int)ServerTarget.MapState });
+
+    private TaskProgressResult? SettleCurrentSteps(Func<TaskState, bool> include, Func<PTaskActionsTyped, uint?> evaluate)
+    {
+        foreach (var state in _processing.Values.ToArray())
+        {
+            if (!state.IsActivated || !include(state)) continue;
+
+            foreach (var id in assets.Tasks.Actions(state.Type, state.CurrentStep.StepId))
+            {
+                var action = assets.Tasks.Action(state.Type, id)!;
+
+                if (action.ServerTargetType == 0
+                    || state.CurrentStep.Actions.GetValueOrDefault(id)?.IsComplete == true
+                    || IsCommand(action.ServerTargetType) && action.TargetType != 0
+                                                          && !_reportedTargets.Contains((state.Type, id)))
+                    continue;
+
+                if (evaluate(action) is { } progress
+                    && SettleServerAction(state.Type, state.TaskId, id, progress) is { } changed)
+                    return changed;
+            }
+        }
+        return null;
     }
 
     private TaskProgressResult FailStep(TaskState state)
