@@ -86,6 +86,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         Progress.QuestGate = taskId => Tasks.IsFinished(TaskAssets.QuestMain, taskId);
+        Tasks.RolePosition = () => new TaskSavePosition(Map.MapId, Map.Position.X, Map.Position.Y, Map.Position.Z);
         Wanted.IsConditionMet = IsGlobalConditionMet;
         Dungeons.IsConditionMet = IsGlobalConditionMet;
     }

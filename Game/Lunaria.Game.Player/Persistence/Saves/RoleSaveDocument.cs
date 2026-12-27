@@ -452,6 +452,24 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("actions")]
         public IReadOnlyList<TaskActionSave> Actions { get; init; } = [];
+
+        [JsonPropertyName("save_position")]
+        public QuestSavePositionSave? SavePosition { get; init; }
+    }
+
+    public sealed record QuestSavePositionSave
+    {
+        [JsonPropertyName("map_id")]
+        public ulong MapId { get; init; }
+
+        [JsonPropertyName("x")]
+        public int X { get; init; }
+
+        [JsonPropertyName("y")]
+        public int Y { get; init; }
+
+        [JsonPropertyName("z")]
+        public int Z { get; init; }
     }
 
     public sealed record QuestRefSave

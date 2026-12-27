@@ -454,7 +454,9 @@ internal static class RoleSaveMapper
                             Progress = pair.Value.Progress,
                             Max = pair.Value.MaxProgress
                         })
-                        .ToList()
+                        .ToList(),
+                    SavePosition = state.SavePosition is { } point ?
+                        new RoleSaveDocument.QuestSavePositionSave { MapId = point.MapId, X = point.X, Y = point.Y, Z = point.Z } : null
                 })
                 .ToList(),
             Finished = player.Tasks.Finished
@@ -712,6 +714,9 @@ internal static class RoleSaveMapper
         player.Tasks.LoadAppliedEffects(document.Quests?.AppliedEffects.Select(e => (e.TaskType, e.Action)) ?? []);
         player.Tasks.LoadActivation(document.Quests?.Processing.Where(row => row.IsActivated.HasValue)
             .Select(row => new Lunaria.Game.Tasks.TaskActivationState(row.TaskType, row.Task, row.IsActivated!.Value)) ?? []);
+        foreach (var row in document.Quests?.Processing ?? [])
+            if (row.SavePosition is { } point)
+                player.Tasks.LoadSavePosition(row.TaskType, row.Task, new(point.MapId, point.X, point.Y, point.Z));
         player.Tasks.LoadVariables(document.Quests?.LocalVariables ?? []);
         player.Tasks.LoadTracking(document.Quests?.Tracked ?? []);
         player.Tasks.LoadAcceptance(document.Quests?.Acceptance ?? []);

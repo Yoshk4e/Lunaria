@@ -26,10 +26,12 @@ public sealed partial class TaskManager
 
     /// <summary>
     /// The client rebuilds quests at login and cannot resume a step whose setup came from earlier unsaved steps, such as a
-    /// running battle. Return to the save point that Lua GetTaskSaveStep selects.
+    /// running battle. Return to the save point that Lua GetTaskSaveStep selects, with the positions where the role reached them.
     /// </summary>
-    public void ResumeFromSavePoints()
+    public IReadOnlyList<TaskSavePosition> ResumeFromSavePoints()
     {
+        var positions = new List<TaskSavePosition>();
+
         foreach (var state in _processing.Values.ToArray())
         {
             var current = state.CurrentStep.StepId;
@@ -41,15 +43,26 @@ public sealed partial class TaskManager
             _processing[(state.Type, state.TaskId)] = state with { CurrentStep = FreshStep(state.Type, saved) };
             Log.State("task {TaskType} {TaskId} resumed at save point {SavedStep} instead of {StepId}",
                 state.Type, state.TaskId, saved, current);
+            if (state.SavePosition is { } position) positions.Add(position);
         }
+        return positions;
     }
+
+    public void LoadSavePosition(uint type, uint task, TaskSavePosition position)
+    {
+        if (_processing.TryGetValue((type, task), out var state))
+            _processing[(type, task)] = state with { SavePosition = position };
+    }
+
+    private bool IsSavePoint(uint type, ulong step) =>
+        assets.Tasks.Actions(type, step).Any(action => assets.Tasks.IsServerSaved(type, action));
 
     private ulong SavePoint(uint type, uint task, ulong current)
     {
         var steps = assets.Tasks.Steps(type, task);
         var index = assets.Tasks.StepIndex(type, task, current);
 
-        while (index > 0 && !assets.Tasks.Actions(type, steps[index]).Any(action => assets.Tasks.IsServerSaved(type, action)))
+        while (index > 0 && !IsSavePoint(type, steps[index]))
             index--;
 
         return index < 0 ? current : steps[index];

@@ -115,7 +115,7 @@ public sealed partial class TaskManager : TrackedObject
                     return ((int)EnmTextCode.EnmTextActionNotProcessing, null);
 
                 passed.Add(state.CurrentStep.StepId);
-                state = state with { CurrentStep = EnteredStep(taskType, following, state.CurrentStep) };
+                state = EnterStep(state, following);
                 advanced = true;
             }
 
@@ -236,7 +236,7 @@ public sealed partial class TaskManager : TrackedObject
                 taskType, taskId, Recorded: true, echoProgress, echoMax, StepAdvanced: true, TaskCompleted: true, started, passed));
         }
 
-        _processing[(taskType, taskId)] = state with { CurrentStep = EnteredStep(taskType, following, state.CurrentStep) };
+        _processing[(taskType, taskId)] = EnterStep(state, following);
 
         return Snapshot(new TaskProgressResult(
             taskType, taskId, Recorded: true, echoProgress, echoMax, StepAdvanced: true, TaskCompleted: false, [], passed));
