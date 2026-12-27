@@ -40,6 +40,12 @@ public sealed class AbyssAssets
     public PAbyssRoomTable? RoomById(uint id) => _rooms.GetValueOrDefault(id);
     /// <summary>The rooms of the layer a room belongs to, in the order they are fought.</summary>
     public IReadOnlyList<uint> RoomsBeside(uint room) => _layers.Values.First(row => row.RoomId.Contains(room)).RoomId;
+    /// <summary>The rooms of the layers before the one a room belongs to, the closest layer first.</summary>
+    public IEnumerable<IReadOnlyList<uint>> RoomsBefore(uint room)
+    {
+        var layer = _layers.Values.First(row => row.RoomId.Contains(room)).Id;
+        return _layers.Values.Where(row => row.Id < layer).OrderByDescending(row => row.Id).Select(row => row.RoomId);
+    }
     public ActivityWindow Window(uint id) => _windows[id];
 
     public IReadOnlyList<PAbyssLayerTable> Layers(uint abyss) =>

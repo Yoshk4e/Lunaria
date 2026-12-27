@@ -90,17 +90,23 @@ public sealed partial class Player : TrackedObject
         return new(type, source, members) { SourceExt = extension, TeamId = checked((uint)source) };
     }
 
-    /// <summary>The current team opens the first room of a layer, without the characters saved for its other rooms. Those
-    /// rooms start empty: the client sends nothing for teams that share a character, and its screen then stops responding.</summary>
+    /// <summary>A layer opens with the teams and gems of the closest layer before it whose teams are complete, else with the
+    /// current team in its first room. Characters saved for its other rooms are left out: the client sends nothing for
+    /// teams that share a character, and its screen then stops responding.</summary>
     private IReadOnlyList<TeamMemberState> DefaultAbyssMembers(uint room)
     {
         var rooms = assets.Abyss.RoomsBeside(room);
-        if (rooms[0] != room) return [];
+        var index = rooms.TakeWhile(other => other != room).Count();
+        var earlier = assets.Abyss.RoomsBefore(room).Select(layer => layer.Select(SavedMembers).ToArray())
+            .FirstOrDefault(teams => teams.All(team => team.Count > 0));
+        var members = earlier is not null ? earlier.ElementAtOrDefault(index) ?? []
+            : index == 0 ? Teams.CurrentTeam()?.Members ?? [] : [];
 
-        var placed = rooms.Skip(1).SelectMany(other =>
-                _temporarySelections.TryGetValue((EnmTmpTeamType.Abyss, other, 0), out var saved) ? saved.Members : [])
-            .Select(member => member.InstId).ToHashSet();
-        return (Teams.CurrentTeam()?.Members ?? []).Where(member => !placed.Contains(member.InstId)).ToArray();
+        var placed = rooms.Where(other => other != room).SelectMany(SavedMembers).Select(member => member.InstId).ToHashSet();
+        return members.Where(member => !placed.Contains(member.InstId)).ToArray();
+
+        IReadOnlyList<TeamMemberState> SavedMembers(uint other) =>
+            _temporarySelections.TryGetValue((EnmTmpTeamType.Abyss, other, 0), out var saved) ? saved.Members : [];
     }
 
     public (int Result, TeamData? Team) UpdateTemporaryTeam(int type, ulong source, TeamData? data, ulong extension = 0)

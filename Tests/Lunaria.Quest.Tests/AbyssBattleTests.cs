@@ -1,4 +1,5 @@
 using Lunaria.Game.Player;
+using Lunaria.Game.Resources;
 using Msg;
 using Xunit;
 
@@ -106,6 +107,41 @@ public sealed class AbyssBattleTests(QuestGameplayFixture fixture)
         Assert.Empty(Team(player, first).MemberData.Select(member => member.InstId)
             .Intersect(Team(player, second).MemberData.Select(member => member.InstId)));
     }
+
+    [Fact]
+    public void NextLayerOpensWithTheTeamsAndGemsOfThePreviousOne()
+    {
+        var player = WithTwoRooms(out var first, out var second);
+        var next = fixture.Data.Abyss.Layers(AbyssId).Where(row => row.RoomId.Count == 2).ElementAt(1).RoomId;
+        player.GrantRewards([
+            new ItemGrant(fixture.Data.Items.CharacterCardFor(1501)!.Value, 1), new ItemGrant(Gem, 1)
+        ], EnmItemReason.EnmItemChangeNormal);
+        var starter = Team(player, first);
+        var other = player.Characters.InstanceOf(1501)!.InstId;
+
+        // Half a layer is not a choice of teams yet.
+        Save(player, first, starter.MemberData[0].InstId, starter.MemberData[0].CharacterId);
+        Assert.Empty(Team(player, next[1]).MemberData);
+
+        Save(player, second, other, 1501);
+        Assert.Equal([starter.MemberData[0].InstId], Team(player, next[0]).MemberData.Select(member => member.InstId));
+        Assert.Equal([other], Team(player, next[1]).MemberData.Select(member => member.InstId));
+        Assert.All(next, room => Assert.Contains(Gem, Team(player, room).MemberData.Single().GemSlots.Select(gem => gem.GemItemid)));
+
+        // Moving a character to the other room does not bring it back in its former one.
+        Save(player, next[0], other, 1501);
+        Assert.Empty(Team(player, next[1]).MemberData);
+    }
+
+    private const uint Gem = 21501037;
+
+    private static void Save(Player player, uint room, ulong inst, uint character) =>
+        Assert.Equal(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Abyss, room, new TeamData {
+            TeamId = room, MemberData = { new TeamMemberData {
+                MemberSlotId = 1, InstId = inst, CharacterId = character,
+                GemSlots = { new GemSlotData { GemSlotId = 1, GemItemid = Gem } }
+            } }
+        }).Result);
 
     [Fact]
     public void RoomTeamCanBeSavedEmpty()
