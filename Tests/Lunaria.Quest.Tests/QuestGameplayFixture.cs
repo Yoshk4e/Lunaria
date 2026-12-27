@@ -17,7 +17,12 @@ public sealed class QuestGameplayFixture
         AssetsPath = Path.Combine(root, "assets");
         Data = new GameData(AssetsPath);
         Data.StartAsync(default).GetAwaiter().GetResult();
+        UseCheckout(ChargeCheckout.BindDiamond);
     }
+
+    /// <summary>Tests choose their checkout, whatever the local gameplay policy says.</summary>
+    public void UseCheckout(ChargeCheckout checkout) =>
+        typeof(ChargeAssets).GetProperty(nameof(ChargeAssets.IsFree))!.SetValue(Data.Charge, checkout == ChargeCheckout.Free);
 
     public GameData Data { get; }
     public string AssetsPath { get; }

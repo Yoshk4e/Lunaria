@@ -118,7 +118,7 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
         if (!_bought.TryGetValue(good.Id, out var entry))
             return false;
 
-        if (!HasReset(good.LimitType, entry.Anchor, now))
+        if (!HasReset(ToPeriodType(good.LimitType), entry.Anchor, now))
             return false;
 
         _bought[good.Id] = entry with { Count = 0, Anchor = now };
@@ -126,8 +126,8 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
         return true;
     }
 
-    private static bool HasReset(int limitType, DateTimeOffset anchor, DateTimeOffset now) =>
-        ToPeriodType(limitType) switch {
+    internal static bool HasReset(EnmPeriodType period, DateTimeOffset anchor, DateTimeOffset now) =>
+        period switch {
             EnmPeriodType.EnmPeriodDaily => GameDay.Start(now) > GameDay.Start(anchor),
             EnmPeriodType.EnmPeriodWeekly => WeekOf(now) > WeekOf(anchor),
             EnmPeriodType.EnmPeriodMonthly => MonthOf(now) > MonthOf(anchor),

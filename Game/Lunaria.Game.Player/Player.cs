@@ -55,6 +55,7 @@ public sealed partial class Player : TrackedObject
         Limits = new(assets);
         Mails = new(assets);
         Shop = new(assets);
+        Store = new(assets.Store);
         Motives = new(assets);
         Equipment = new(assets.Equipment, RandomSources.Equipment);
         Characters.Modifiers = BonusModifiers;
@@ -202,6 +203,8 @@ public sealed partial class Player : TrackedObject
     public MailManager Mails { get; }
 
     public ShopManager Shop { get; }
+
+    public StoreManager Store { get; }
 
     internal MotiveManager Motives { get; }
     internal EquipmentManager Equipment { get; }

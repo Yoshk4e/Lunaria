@@ -16,13 +16,20 @@ public sealed class HandleChargeGoodsList
         {
             var offer = ctx.Assets.Charge.Offer(good.Id, ctx.Player.IsFirstChargeOf(good.Id), ctx.Assets.Policy.MonthCardBindDiamondPrice)!;
 
-            reply.GoodsList.Add(new ChargeGoodsCfg {
+            var goods = new ChargeGoodsCfg {
                 GoodsId = good.Id,
                 ChargeType = (uint)good.ChargeType,
-                SubId = good.SubId,
-                Currency = ByteString.CopyFromUtf8("GEM"),
-                Price = ByteString.CopyFromUtf8(offer.Price.ToString(System.Globalization.CultureInfo.InvariantCulture))
-            });
+                SubId = good.SubId
+            };
+
+            // Without a server price the client shows the regional price of its own tables.
+            if (!ctx.Assets.Charge.IsFree)
+            {
+                goods.Currency = ByteString.CopyFromUtf8(offer.Currency);
+                goods.Price = ByteString.CopyFromUtf8(offer.Price.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+
+            reply.GoodsList.Add(goods);
         }
 
         return Task.FromResult(reply);

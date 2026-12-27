@@ -2,6 +2,7 @@ using Lunaria.Game.Characters;
 using Lunaria.Game.Dungeons;
 using Lunaria.Game.Inventory;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Shop;
 using Lunaria.Game.Wanted;
 using Msg;
 
@@ -36,6 +37,7 @@ internal static class RoleSaveMapper
         Wallet = CaptureWallet(player),
         Limits = CaptureLimits(player),
         Shop = CaptureShop(player),
+        Store = CaptureStore(player),
         Gacha = CaptureGacha(player),
         Collections = CaptureCollections(player),
         BattleChests = player.Collections.PendingBattleChests,
@@ -227,6 +229,8 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("Limits")),
         new("shop", player => System.Text.Json.JsonSerializer.Serialize(CaptureShop(player), SaveJson.Options),
             player => player.Changes.IsChanged("Shop")),
+        new("store", player => System.Text.Json.JsonSerializer.Serialize(CaptureStore(player), SaveJson.Options),
+            player => player.Changes.IsChanged("Store")),
         new("gacha", player => System.Text.Json.JsonSerializer.Serialize(CaptureGacha(player), SaveJson.Options),
             player => player.Changes.IsChanged("Gacha")),
         new("collections", player => System.Text.Json.JsonSerializer.Serialize(CaptureCollections(player), SaveJson.Options),
@@ -405,7 +409,13 @@ internal static class RoleSaveMapper
             .ToList();
 
     internal static IReadOnlyList<RoleSaveDocument.ShopSave> CaptureShop(Player player) =>
-        player.Shop.Entries
+        CapturePurchases(player.Shop.Entries);
+
+    internal static IReadOnlyList<RoleSaveDocument.ShopSave> CaptureStore(Player player) =>
+        CapturePurchases(player.Store.Entries);
+
+    private static List<RoleSaveDocument.ShopSave> CapturePurchases(IReadOnlyDictionary<uint, ShopPurchase> entries) =>
+        entries
             .Select(pair => new RoleSaveDocument.ShopSave {
                 Good = pair.Key,
                 Count = pair.Value.Count,
@@ -688,6 +698,9 @@ internal static class RoleSaveMapper
             (row.Group, row.Count, DateTimeOffset.FromUnixTimeSeconds(row.Anchor))));
 
         player.Shop.Load(document.Shop.Select(row =>
+            (row.Good, row.Count, DateTimeOffset.FromUnixTimeSeconds(row.Anchor))));
+
+        player.Store.Load(document.Store.Select(row =>
             (row.Good, row.Count, DateTimeOffset.FromUnixTimeSeconds(row.Anchor))));
 
         player.Gacha.Load(document.Gacha);
