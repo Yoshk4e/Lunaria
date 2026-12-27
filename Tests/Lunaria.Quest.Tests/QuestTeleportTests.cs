@@ -76,7 +76,7 @@ public sealed class QuestTeleportTests(QuestGameplayFixture fixture)
     {
         var player = LoadedPlayer();
         var teleport = fixture.Data.Maps.NpcPositions([100001001001ul])
-            .First(row => fixture.Data.Maps.TeleportExists(row.Id)).Id;
+            .First(row => fixture.Data.Maps.TeleportExists(row.Id) && !fixture.Data.Maps.IsDefaultTeleport(row.Id)).Id;
         var previousMap = player.Map.MapId;
         var previous = player.Map.Position;
         Assert.NotEqual(0, player.Map.CheckTeleport(teleport, null));
@@ -85,6 +85,20 @@ public sealed class QuestTeleportTests(QuestGameplayFixture fixture)
         Assert.Equal(0, player.Map.CheckTeleport(teleport, null));
         Assert.Equal(previousMap, player.Map.MapId);
         Assert.Equal(previous, player.Map.Position);
+    }
+
+    [Fact]
+    public void DefaultTeleportNeedsNoUnlock()
+    {
+        // Lower end of the door used by step 11010055 of the main story.
+        const ulong basementDoor = 11232403;
+        var player = LoadedPlayer();
+        Assert.DoesNotContain(basementDoor, player.Map.UnlockedTeleports);
+        Assert.Equal(0, player.CheckTeleport(basementDoor, new Vector3Int { X = 44213, Y = 117105, Z = 31698 }));
+
+        var map = fixture.Data.Maps.Teleport(basementDoor)!.MapId;
+        Assert.Equal(0, player.Map.BeginEnter(map, basementDoor).Code);
+        Assert.Equal(map, player.Map.MapId);
     }
 
     [Fact]

@@ -8,6 +8,8 @@ public sealed class MapAssets
 {
     private const uint SavepointNpcType = 101;
     private const uint TeleportNpcType = 106;
+    // The client treats every point of this template as unlocked (s_CSM_LP_TeleportPoint) and never asks to unlock it.
+    private const uint DefaultTeleportTemplate = 241406002;
     // cs_npc.proto encodes both position and rotation at 100 times their native values.
     private const int NpcCoordinateScale = 100;
 
@@ -152,6 +154,8 @@ public sealed class MapAssets
 
     public bool TeleportExists(ulong id) =>
         _functionalNpcs.TryGetValue(id, out var npc) && npc.Type == TeleportNpcType;
+
+    public bool IsDefaultTeleport(ulong id) => Teleport(id)?.TemplateId == DefaultTeleportTemplate;
 
     public PFunctionalNPCTable? Savepoint(ulong id) =>
         _functionalNpcs.TryGetValue(id, out var npc) && npc.Type == SavepointNpcType ? npc : null;

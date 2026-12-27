@@ -41,7 +41,7 @@ public sealed partial class MapManager : TrackedObject
             if (!_assets.Maps.TeleportExists(teleportId))
                 return new EnterMapResult((int)EnmTextCode.EnmTextMapConfNotFound, SpawnMap);
 
-            if (!_unlockedTeleports.Contains(teleportId))
+            if (!IsTeleportUnlocked(teleportId))
                 return new EnterMapResult((int)EnmTextCode.EnmTextMapCondition, SpawnMap);
 
             if (_assets.Maps.Teleport(teleportId)?.MapId != target)
