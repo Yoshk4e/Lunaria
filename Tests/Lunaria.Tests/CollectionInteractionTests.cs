@@ -115,14 +115,14 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     [InlineData(EnmCollectionOp.EnCollectionOpDestroy)]
     public void LockedPlacement_RemainsLockedAfterListingAndLoading(EnmCollectionOp op)
     {
-        var placed = Assets.Collections.WorldObjects(0).First(row => row.CollectUnlockType != 0);
+        var placed = Assets.Collections.WorldObjects(0).First(row => row.CollectUnlockType == CollectUnlockType.BattleWin);
         var player = At(placed);
         Assert.Equal(EnmCollectionStatus.EcsLock,
             player.GetCollections(placed.BlockId, Now).Single(row => row.UniqId == placed.Id).Status);
         Assert.NotEqual(0, player.Collect(placed.Id, op, Now).Code);
         Assert.Empty(player.Collections.Entries);
 
-        player.Collections.Load([(placed.Id, placed.TemplateId, (int)EnmCollectionStatus.EcsCanCollect, Now, 0UL, (0, 0, 0))]);
+        player.Collections.Load([(placed.Id, placed.TemplateId, (int)EnmCollectionStatus.EcsLock, Now, 0UL, (0, 0, 0))]);
         Assert.Equal(EnmCollectionStatus.EcsLock, player.CollectionData(placed.Id)!.Status);
         Assert.NotEqual(0, player.Collect(placed.Id, op, Now).Code);
         Assert.Empty(player.Limits.Entries);

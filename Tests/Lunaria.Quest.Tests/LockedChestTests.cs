@@ -1,0 +1,119 @@
+using Lunaria.Game.Player;
+using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
+using Msg;
+using Xunit;
+
+namespace Lunaria.Quest.Tests;
+
+[Collection("quest-gameplay")]
+public sealed class LockedChestTests(QuestGameplayFixture fixture)
+{
+    private const ulong QuestChest = 102026;
+    private const uint Quest = 9021;
+    private const ulong LastStep = 902102;
+    private const ulong LastAction = 90210200;
+    private const ulong PatrolChest = 100001;
+    private const uint Patrol = 11230701;
+
+    private PWorldCollectObjTable Placed(ulong id) => fixture.Data.Collections.WorldObject(id)!;
+
+    private Player NextTo(ulong chest)
+    {
+        var at = Placed(chest);
+        var player = new Player(1, fixture.Data);
+        player.Roles.Load([new(1, 1, 0, "tester", "", 0, true, 0, 0, 0, null)]);
+        Assert.True(player.Roles.SetActive(1));
+        player.GrantStarterState();
+        player.Map.Load(at.BlockId, 0, [], [], ((int)at.PosX, (int)at.PosY, (int)at.PosZ));
+        return player;
+    }
+
+    private EnmCollectionStatus Listed(Player player, ulong chest) =>
+        player.GetCollections([Placed(chest).BlockId], skipDynamic: false, player.UtcNow).Single(item => item.UniqId == chest).Status;
+
+    private static void LoadQuest(Player player, ulong step) =>
+        player.Tasks.Load([(TaskAssets.POIQuest, Quest, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+
+    private static IEnumerable<OneCollectionData> Pushed(IEnumerable<object> messages) =>
+        messages.OfType<SCCollectionDataNtf>().SelectMany(ntf => ntf.NtfList);
+
+    [Fact]
+    public void FinishingTheStepOpensTheQuestChest()
+    {
+        var player = NextTo(QuestChest);
+        LoadQuest(player, LastStep);
+        player.DrainGameplayChanges();
+        Assert.Equal(EnmCollectionStatus.EcsLock, Listed(player, QuestChest));
+        Assert.NotEqual(0, player.Collect(QuestChest, ENU_COLLECTION_OP.EnCollectionOpCollect, player.UtcNow).Code);
+
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.POIQuest, LastAction, 1).Code);
+
+        var pushed = Assert.Single(Pushed(player.DrainGameplayChanges()), item => item.UniqId == QuestChest);
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, pushed.Status);
+        Assert.Equal(0, player.Collect(QuestChest, ENU_COLLECTION_OP.EnCollectionOpCollect, player.UtcNow).Code);
+        Assert.Equal(EnmCollectionStatus.EcsDestroyed, Listed(player, QuestChest));
+    }
+
+    [Fact]
+    public void QuestFinishedEarlierOpensItsChestWhenListed()
+    {
+        var player = NextTo(QuestChest);
+        player.Tasks.Load([], [(TaskAssets.POIQuest, Quest)]);
+
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(player, QuestChest));
+    }
+
+    [Fact]
+    public void OpenedChestStaysOpenWhenItsQuestRestarts()
+    {
+        var player = NextTo(QuestChest);
+        player.Tasks.Load([], [(TaskAssets.POIQuest, Quest)]);
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(player, QuestChest));
+
+        var restored = NextTo(QuestChest);
+        LoadQuest(restored, fixture.Data.Tasks.FirstStep(TaskAssets.POIQuest, Quest));
+        restored.Collections.Load(player.Collections.Entries.Values.Select(node =>
+            (node.Uniq, node.Cfg, (int)node.Status, node.StatusTime, node.Block, (node.X, node.Y, node.Z))));
+
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(restored, QuestChest));
+    }
+
+    [Fact]
+    public void DefeatingThePatrolOpensItsChest()
+    {
+        var player = NextTo(PatrolChest);
+        const uint field = 109100401;
+        Assert.Equal(EnmCollectionStatus.EcsLock, Listed(player, PatrolChest));
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle {
+            BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field, BattlePlayId = field
+        }));
+        Assert.Equal(0, player.StartBattle(new CSStartBattle {
+            BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field
+        }));
+
+        var outcome = player.LeaveBattle(new CSLeaveBattle {
+            BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field,
+            BattlePlayId = field, BattleInstId = Patrol, MonsterFromType = EnmMonsterFromType.EmonsterFromTable,
+            BattleResult = EBattleResultType.EnmBattleResultTypeSuccess
+        });
+
+        Assert.Equal(0, outcome.Result);
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect,
+            Assert.Single(Pushed(outcome.Notifications), item => item.UniqId == PatrolChest).Status);
+
+        Assert.True(player.Battles.ResetMonster(Patrol));
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(player, PatrolChest));
+    }
+
+    [Fact]
+    public void LockpickingChestsAreLeftToTheClient()
+    {
+        var player = new Player(1, fixture.Data);
+        var chests = Enumerable.Range(30001, 15)
+            .SelectMany(instance => fixture.Data.Collections.LockedObjects(CollectUnlockType.LockPicking, (ulong)instance)).ToArray();
+
+        Assert.NotEmpty(chests);
+        Assert.All(chests, chest => Assert.Equal(EnmCollectionStatus.EcsCanCollect, player.CollectionData(chest.Id)!.Status));
+    }
+}

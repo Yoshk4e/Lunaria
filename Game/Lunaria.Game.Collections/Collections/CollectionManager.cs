@@ -88,8 +88,19 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
             return node;
 
         return PlacementOf(uniq) is { } placed
-            ? FromPlacement(placed, EnmCollectionStatus.EcsCanCollect, DateTimeOffset.UnixEpoch)
+            ? FromPlacement(placed, placed.Locked ? EnmCollectionStatus.EcsLock : EnmCollectionStatus.EcsCanCollect,
+                DateTimeOffset.UnixEpoch)
             : null;
+    }
+
+    /// <summary>Opens a sealed object. The saved node keeps it open after its patrol respawns or its quest resets.</summary>
+    public CollectionState? Unlock(ulong uniq, DateTimeOffset now)
+    {
+        if (Get(uniq) is not { Status: EnmCollectionStatus.EcsLock } node)
+            return null;
+
+        Log.Event("collection {UniqId} with config {ConfigId} unlocked", uniq, node.Cfg);
+        return _nodes[uniq] = node with { Status = EnmCollectionStatus.EcsCanCollect, StatusTime = now };
     }
 
     public bool IsTaskObject(ulong uniq) => assets.Collections.TaskCollection(uniq) is not null;
@@ -167,7 +178,8 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
             return new Placement(world.Id, world.TemplateId, world.BlockId,
                 (int)MathF.Round(world.PosX), (int)MathF.Round(world.PosY), (int)MathF.Round(world.PosZ),
                 (int)MathF.Round(world.Direction), (int)MathF.Round(world.Pitch), (int)MathF.Round(world.Roll),
-                Locked: world.CollectUnlockType != 0, Task: false);
+                // The client itself holds lockpicking chests shut, and refuses to open one the server still reports as locked.
+                Locked: world.CollectUnlockType is CollectUnlockType.BattleWin or CollectUnlockType.TaskStepFinish, Task: false);
         }
 
         return assets.Collections.TaskCollection(uniq) is { } task
@@ -176,13 +188,8 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
             : null;
     }
 
-    private static CollectionState FromPlacement(Placement placed, EnmCollectionStatus status, DateTimeOffset time)
-    {
-        // The table has no unlock parameters, so locked placements must stay locked.
-        if (status == EnmCollectionStatus.EcsCanCollect && placed.Locked)
-            status = EnmCollectionStatus.EcsLock;
-        return new(placed.Id, placed.Template, status, time, placed.Block, placed.X, placed.Y, placed.Z);
-    }
+    private static CollectionState FromPlacement(Placement placed, EnmCollectionStatus status, DateTimeOffset time) =>
+        new(placed.Id, placed.Template, status, time, placed.Block, placed.X, placed.Y, placed.Z);
 
     private readonly record struct Placement(
         ulong Id, uint Template, ulong Block, int X, int Y, int Z, int Yaw, int Pitch, int Roll, bool Locked, bool Task);

@@ -4,6 +4,7 @@ using Lunaria.Game.Battle;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -217,6 +218,9 @@ public sealed partial class Player
         {
             Battles.StartPatrolCooldown(report.BattleInstId, assets.Patrols.CooldownUntil(report.BattleInstId, UtcNow));
             notifications.Add(new SCPatrolMonsterNtf { MonsterId = report.BattleInstId, CdIsOk = false });
+
+            if (UnlockCollections(assets.Collections.LockedObjects(CollectUnlockType.BattleWin, report.BattleInstId)) is { } unlocked)
+                notifications.Add(unlocked);
         }
 
         var (buffUpdates, buffRemoved) = Buffs.BattleEnded(UtcNow);

@@ -14,5 +14,17 @@ public record PWorldCollectObjTable : TableRow
     public float Direction { get; init; }
     public float Pitch { get; init; }
     public float Roll { get; init; }
-    public int CollectUnlockType { get; init; }
+    public CollectUnlockType CollectUnlockType { get; init; }
+
+    /// <summary>Patrol cluster, quest step or lock instance, depending on the unlock type.</summary>
+    public List<ulong> UnlockParam { get; init; } = [];
+}
+
+/// <summary>Client DataEnumTypeConfig.CollectUnlockType.</summary>
+public enum CollectUnlockType
+{
+    None = 0,
+    BattleWin = 1,
+    TaskStepFinish = 2,
+    LockPicking = 3
 }

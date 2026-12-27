@@ -16,6 +16,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation(now);
         var blocks = blockIds.ToHashSet();
+        UnlockCollections(blocks.SelectMany(assets.Collections.WorldObjects));
         var nodes = blocks.SelectMany(block => Collections.ListBlock(block, now));
 
         if (!skipDynamic)
@@ -61,6 +62,43 @@ public sealed partial class Player
         }
 
         return ntf.NtfList.Count > 0 || ntf.DeleteUid.Count > 0 ? ntf : null;
+    }
+
+    /// <summary>Objects sealed by a step of these tasks that is now behind the player.</summary>
+    public SCCollectionDataNtf? TaskCollectionUnlocks(IEnumerable<(uint Type, uint Id)> tasks) =>
+        UnlockCollections(tasks.Distinct().SelectMany(task => assets.Tasks.Steps(task.Type, task.Id))
+            .SelectMany(step => assets.Collections.LockedObjects(CollectUnlockType.TaskStepFinish, step)));
+
+    private SCCollectionDataNtf? UnlockCollections(IEnumerable<PWorldCollectObjTable> objects)
+    {
+        var ntf = new SCCollectionDataNtf();
+
+        foreach (var row in objects.Where(MeetsUnlockCondition))
+        {
+            if (Collections.Unlock(row.Id, UtcNow) is { } node)
+                ntf.NtfList.Add(Collections.ToOneCollectionData(node));
+        }
+
+        return ntf.NtfList.Count > 0 ? ntf : null;
+    }
+
+    private bool MeetsUnlockCondition(PWorldCollectObjTable row) => row.CollectUnlockType switch {
+        CollectUnlockType.BattleWin => row.UnlockParam.Any(cluster => Battles.PatrolCooldownEnds.ContainsKey((long)cluster)),
+        // Every sealing step belongs to a POI quest.
+        CollectUnlockType.TaskStepFinish => row.UnlockParam.Any(step => IsStepBehind(TaskAssets.POIQuest, step)),
+        _ => false
+    };
+
+    private bool IsStepBehind(uint type, ulong step)
+    {
+        var task = assets.Tasks.TaskOfStep(type, step);
+
+        if (task == 0)
+            return false;
+
+        return Tasks.IsFinished(type, task)
+               || Tasks.Processing.TryGetValue((type, task), out var state)
+               && assets.Tasks.StepIndex(type, task, state.CurrentStep.StepId) > assets.Tasks.StepIndex(type, task, step);
     }
 
     /// <summary>The client only re-lists a block when it loads it, so respawned objects are pushed.</summary>
