@@ -8,6 +8,7 @@ public record PItemTable : TableRow
     public int UseType { get; init; }
     public List<uint> Param { get; init; } = [];
     public bool AutoUse { get; init; }
+    public int RedPointType { get; init; }
     public int Rare { get; init; }
     public uint HoldLimit { get; init; }
     public uint UseLimit { get; init; }

@@ -6,6 +6,7 @@ public record PUnlockFeatureTable : TableRow
 {
     public uint Id { get; init; }
     public uint ClientSystemType { get; init; }
+    public bool NeedRedDot { get; init; }
     public GlobalEventSub SubType1 { get; init; }
     public ulong NeedCount1 { get; init; }
     public List<string> Args1 { get; init; } = [];

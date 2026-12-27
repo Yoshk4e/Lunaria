@@ -79,6 +79,12 @@ public sealed partial class Player
 
     public IReadOnlyList<IMessage> DrainGameplayChanges()
     {
+        if (RedPoints.HasAdvertised)
+        {
+            RefreshRedPoints();
+            foreach (var update in RedPoints.DrainNotifications()) _changes.Add(update);
+        }
+
         var changes = _changes.Drain();
         return _houseListRequested
             ? changes

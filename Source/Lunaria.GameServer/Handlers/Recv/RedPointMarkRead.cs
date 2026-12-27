@@ -9,6 +9,6 @@ public sealed class HandleRedPointMarkRead
     [GameHandler(EClientServerCmds.CsReqRedpointMarkread)]
     public Task<SCRedPointMarkRead> OnPacket(NetContext ctx, CSRedPointMarkRead req)
     {
-        return Task.FromResult(ctx.Player.RedPoints.MarkRead(req));
+        return Task.FromResult(ctx.Player.MarkRedPointsRead(req));
     }
 }

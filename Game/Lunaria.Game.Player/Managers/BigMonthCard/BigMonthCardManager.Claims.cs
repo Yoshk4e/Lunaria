@@ -65,14 +65,7 @@ public sealed partial class BigMonthCardManager
         foreach (var row in config.Where(row => all || row.Id == id))
         {
             var progress = events.GetValueOrDefault(row.Id) ?? new(row.Id, 0, false);
-
-            var error = progress.Claimed ?
-                EnmTextCode.EnmTextBigMonthCardEventClaimed :
-                !feature(row.PreCondition) || row.IsChargeShow && state.Grade == EnmBigMonthCardGrade.None ?
-                    EnmTextCode.EnmTextBigMonthCardEventLocked :
-                    progress.Progress < row.NeedCount ?
-                        EnmTextCode.EnmTextBigMonthCardEventNotFinish :
-                        (EnmTextCode)0;
+            var error = EventClaimError(state, row, progress, feature);
 
             if (error != 0)
             {
@@ -106,6 +99,44 @@ public sealed partial class BigMonthCardManager
         reply.NewExp = state.Exp;
         return reply;
     }
+
+    private static EnmTextCode EventClaimError(BigMonthCardState state, BigMonthCardEventRow row,
+        BigMonthCardEventState progress, Func<uint, bool> feature) =>
+        progress.Claimed ? EnmTextCode.EnmTextBigMonthCardEventClaimed :
+        !feature(row.PreCondition) || row.IsChargeShow && state.Grade == EnmBigMonthCardGrade.None ?
+            EnmTextCode.EnmTextBigMonthCardEventLocked :
+        progress.Progress < row.NeedCount ? EnmTextCode.EnmTextBigMonthCardEventNotFinish : (EnmTextCode)0;
+
+    public IEnumerable<ulong> UnclaimedRedPointSources(BigMonthCardPeriod period, Func<uint, bool> feature)
+    {
+        var state = State(period.Row.Id);
+        foreach (var row in assets.Events(state.Period))
+        {
+            var progress = state.Events.FirstOrDefault(item => item.Id == row.Id);
+            if (progress is null || EventClaimError(state, row, progress, feature) != 0
+                || row.EventPeriod != BigMonthCardEventPeriod.Period && state.WeeklyExp >= assets.WeeklyExperienceLimit)
+                continue;
+
+            var cycle = row.EventPeriod switch {
+                BigMonthCardEventPeriod.Daily => state.Day,
+                BigMonthCardEventPeriod.Weekly => state.Week,
+                _ => period.Start.ToUnixTimeSeconds()
+            };
+            yield return RedPointSource(cycle, row.Id);
+        }
+
+        foreach (var row in assets.Levels(state.Period).Take((int)state.Level))
+        {
+            var claim = state.Claims.FirstOrDefault(item => item.Level == row.Level);
+            // Reward slot IDs are below the native objective IDs and distinguish the free and paid tracks.
+            if (row.Free.Count > 0 && claim?.Free != true)
+                yield return RedPointSource(period.Start.ToUnixTimeSeconds(), row.Level * 2);
+            if (row.Paid.Count > 0 && state.Grade != EnmBigMonthCardGrade.None && claim?.Paid != true)
+                yield return RedPointSource(period.Start.ToUnixTimeSeconds(), row.Level * 2 + 1);
+        }
+    }
+
+    private static ulong RedPointSource(long cycle, uint id) => ((ulong)cycle << 32) | id;
 
     private BigMonthCardState AddExperience(BigMonthCardState state, uint amount)
     {

@@ -569,7 +569,8 @@ internal static class RoleSaveMapper
     internal static RoleSaveDocument.RedPointSave? CaptureRedPoint(Player player) =>
         new RoleSaveDocument.RedPointSave {
             Static = player.RedPoints.Static.Order().ToArray(),
-            Dynamic = player.RedPoints.Dynamic.ToArray()
+            Dynamic = player.RedPoints.Dynamic.ToArray(),
+            Acknowledged = player.RedPoints.Acknowledged.ToArray()
         };
 
     internal static IReadOnlyList<RoleSaveDocument.MonthCardSave> CaptureMonthCards(Player player) =>
@@ -819,7 +820,7 @@ internal static class RoleSaveMapper
             document.Buffs.Select(row => (row.BuffId, row.AttachUnix, row.LeftBattle)),
             player.UtcNow);
 
-        player.RedPoints.Load(document.RedPoint?.Static ?? [], document.RedPoint?.Dynamic ?? []);
+        player.RedPoints.Load(document.RedPoint?.Static ?? [], document.RedPoint?.Dynamic ?? [], document.RedPoint?.Acknowledged);
 
         player.MonthCards.Load(
             document.MonthCards.Select(card => (card.CardId, card.OverdueUnix, card.RewardUnix)));

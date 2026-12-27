@@ -647,6 +647,7 @@ public sealed record RoleSaveDocument
     {
         public IReadOnlyList<uint> Static { get; init; } = [];
         public IReadOnlyList<DynamicRedPointState> Dynamic { get; init; } = [];
+        public IReadOnlyList<DynamicRedPointState> Acknowledged { get; init; } = [];
     }
 
     public sealed record MonthCardSave

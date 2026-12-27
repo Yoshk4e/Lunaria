@@ -9,6 +9,6 @@ public sealed class HandleRedPointList
     [GameHandler(EClientServerCmds.CsReqRedpointList)]
     public Task<SCRedPointList> OnPacket(NetContext ctx, CSRedPointList req)
     {
-        return Task.FromResult(ctx.Player.RedPoints.Query());
+        return Task.FromResult(ctx.Player.RedPointData());
     }
 }

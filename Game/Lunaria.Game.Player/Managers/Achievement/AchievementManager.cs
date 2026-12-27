@@ -16,6 +16,10 @@ public sealed partial class AchievementManager(AchievementAssets assets) : Track
     public AchievementSave Save => new(_achievements.Values.OrderBy(row => row.Id).ToArray(),
         _groups.Values.OrderBy(row => row.Id).ToArray());
 
+    public IEnumerable<ulong> UnclaimedRedPointSources() =>
+        _achievements.Values.Where(row => ClaimCode(row.Id, group: false) == 0).Select(row => (ulong)row.Id << 1)
+            .Concat(_groups.Values.Where(row => ClaimCode(row.Id, group: true) == 0).Select(row => ((ulong)row.Id << 1) | 1));
+
     public void Load(AchievementSave? saved)
     {
         _achievements.Clear();

@@ -51,6 +51,7 @@ public sealed class UnlockAssets
 
     public IReadOnlyList<uint> Conditions => _conditions.Keys.Order().ToArray();
     public IReadOnlyList<uint> Features => _features.Keys.Order().ToArray();
+    public IEnumerable<uint> RedPointFeatures => _features.Values.Where(row => row.NeedRedDot).Select(row => row.Id);
     public IReadOnlyList<uint> Systems => _defaultUnlock.Keys.Concat(_features.Values.Select(row => row.ClientSystemType)).Distinct().Order().ToArray();
     public bool HasCondition(uint id) => id == 0 || _conditions.ContainsKey(id);
     public bool HasFeature(uint id) => _features.ContainsKey(id);
