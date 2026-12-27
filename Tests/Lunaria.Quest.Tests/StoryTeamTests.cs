@@ -153,4 +153,24 @@ public sealed class StoryTeamTests(QuestGameplayFixture fixture)
         Assert.Null(player.ActiveTemporaryTeam);
         Assert.True(player.CurrentBattle!.Started);
     }
+
+    [Fact]
+    public void MapTeamHandsOverWithoutTheOwnedPartyInBetween()
+    {
+        const ulong first = 207001001001, second = 207002001001;
+        var player = new Player(1, fixture.Data);
+        player.Map.Load(first, fixture.Data.Starter.Savepoint, [], [], (0, 0, 0));
+        player.Tasks.Load([(1u, 91003u, 91003009ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+        player.GrantStarterState();
+        player.SettleMapArrival(first);
+        Assert.Equal((EnmTmpTeamType.Map, first), (player.ActiveTemporaryTeam!.Type, player.ActiveTemporaryTeam.Source));
+        player.DrainGameplayChanges();
+
+        player.Map.Load(second, fixture.Data.Starter.Savepoint, [], [], (0, 0, 0));
+        player.SettleMapArrival(second);
+
+        var update = Assert.Single(player.DrainGameplayChanges().OfType<SCCharacterCurTeamRsp>());
+        Assert.Equal((int)EnmTmpTeamType.Map, (int)update.CurTeam.TeamType);
+        Assert.Equal((EnmTmpTeamType.Map, second), (player.ActiveTemporaryTeam!.Type, player.ActiveTemporaryTeam.Source));
+    }
 }
