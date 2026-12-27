@@ -71,12 +71,15 @@ public sealed partial class ActivityManager(ActivityAssets assets) : TrackedObje
         StartTime = assets.Window(row.Id).Start is { } start ? checked((ulong)start.ToUnixTimeSeconds()) : 0,
         EndTime = assets.Window(row.Id).End is { } end ? checked((ulong)end.ToUnixTimeSeconds()) : 0,
         State = state, SortId = row.SortId, ShowLevel = row.ShowLock, OpenLevel = row.LevelLock,
-        OpenRequiredTasks = { row.TaskLock.Select(Task) }, RecommendTask = row.TaskRecommend == 0 ? null : Task(row.TaskRecommend),
-        CanEarlyUnlock = row.PreUnlockOrNot != 0, EarlyRequiredTask = row.TaskPreUnlock == 0 ? null : Task(row.TaskPreUnlock),
+        OpenRequiredTasks = { row.TaskLock.Select(Task) }, RecommendTask = OptionalTask(row.TaskRecommend),
+        CanEarlyUnlock = row.PreUnlockOrNot != 0, EarlyRequiredTask = OptionalTask(row.TaskPreUnlock),
         PreviewRewards = { assets.Preview(row.Id).Select(item => new ItemIdCount { ItemId = item.ItemId, Count = item.Count }) },
         DisplayCurrencies = { assets.Currencies(row.Id).Select(item => new DisplayCurrency { CurrencyId = item.ItemId, ShowAdd = item.Count }) },
         ShowPermanentInLimitedTab = row.ShowUnlimitedActivityInLimitedTab, LockDisplay = row.LockDisplay, FeatureLock = row.FeatureLock
     };
+
+    // The client reads the fields of both optional tasks without checking that they are present.
+    private static TaskIdType OptionalTask(uint id) => id == 0 ? new() : Task(id);
 
     private static TaskIdType Task(uint id) => new() { TaskId = id, TaskType = TaskAssets.QuestMain };
 }
