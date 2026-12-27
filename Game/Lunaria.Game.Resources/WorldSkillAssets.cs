@@ -8,6 +8,7 @@ public sealed class WorldSkillAssets
 {
     private readonly Dictionary<uint, PWorldSkillTreeNodeTable> _nodes;
     private readonly Dictionary<(uint Node, uint Level), PWorldSkillTreeNodeLevelTable> _levels;
+    private readonly Dictionary<uint, PWorldSkillTreeNodeLevelTable> _levelRows;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _items;
     private readonly Dictionary<uint, IReadOnlyList<(int MoneyType, long Amount)>> _coins;
 
@@ -15,6 +16,7 @@ public sealed class WorldSkillAssets
     {
         _nodes = data.PWorldSkillTreeNodeTable.Values.ToDictionary(row => row.Id);
         _levels = data.PWorldSkillTreeNodeLevelTable.Values.ToDictionary(row => (row.NodeId, row.Level));
+        _levelRows = _levels.Values.ToDictionary(row => row.Id);
 
         _items = _levels.Values.ToDictionary(row => row.Id, row => (IReadOnlyList<ItemGrant>)RewardStrings.Parse(row.Id,
             row.CostItems.SelectMany(value => value.Split('#')).Select(value => value.Replace(':', '='))));
@@ -44,6 +46,7 @@ public sealed class WorldSkillAssets
     public IReadOnlyCollection<PWorldSkillTreeNodeTable> Nodes => _nodes.Values;
     public PWorldSkillTreeNodeTable? Node(uint id) => _nodes.GetValueOrDefault(id);
     public PWorldSkillTreeNodeLevelTable? Level(uint node, uint level) => _levels.GetValueOrDefault((node, level));
+    public PWorldSkillTreeNodeLevelTable? LevelRow(uint id) => _levelRows.GetValueOrDefault(id);
     public IReadOnlyList<ItemGrant> Items(PWorldSkillTreeNodeLevelTable row) => _items[row.Id];
     public IReadOnlyList<(int MoneyType, long Amount)> Coins(PWorldSkillTreeNodeLevelTable row) => _coins[row.Id];
 

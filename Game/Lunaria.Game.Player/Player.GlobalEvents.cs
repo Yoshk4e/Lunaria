@@ -92,7 +92,9 @@ public sealed partial class Player
             GlobalEventSub.AbyssHighestLayer => first <= uint.MaxValue ? Abyss.Highest((uint)first) : 0,
             GlobalEventSub.NewbieStage => first == 0 ? checked((ulong)Newbies.Save.ClaimedStages.Count)
                 : first <= uint.MaxValue && Newbies.StageClaimed((uint)first) ? 1u : 0u,
-            GlobalEventSub.WorldSkillNodeLevel => first <= uint.MaxValue ? WorldSkills.Level((uint)first) : 0,
+            // The argument is a row of P_WorldSkillTreeNodeLevelTable: one node at one level.
+            GlobalEventSub.WorldSkillNodeLevel => first <= uint.MaxValue && assets.WorldSkills.LevelRow((uint)first) is {} skill
+                                                                         && WorldSkills.Level(skill.NodeId) >= skill.Level ? 1u : 0u,
             GlobalEventSub.MotiveLvUp => checked((ulong)Motives.All.Count(row => row.Level >= first)),
             GlobalEventSub.EquipMotiveRare => checked((ulong)Motives.All.Count(row => row.EquipedTarget != 0
                                                                                       && (first == 0 ||
