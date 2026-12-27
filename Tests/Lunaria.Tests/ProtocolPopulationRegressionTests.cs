@@ -139,11 +139,14 @@ public sealed partial class RoleSessionTests
     [Fact]
     public async Task DungeonRewards_IncludeInventoryMarkersAndRewardQuantities()
     {
-        var ctx = Context();
+        var outbound = Channel.CreateUnbounded<byte[]>();
+        var ctx = Context(outbound);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
         Assert.Equal(0, ctx.Player.EnterDungeon(201001).Code);
-        var reply = await new HandleDungeonsFinish().OnPacket(ctx, new() { DungeonsId = 201001, Victory = true });
+        ReadReplyPackets(outbound);
+        await new HandleDungeonsFinish().OnPacket(ctx, new() { DungeonsId = 201001, Victory = true });
+        var reply = DungeonFinishReply(ReadReplyPackets(outbound));
         Assert.Equal(0, reply.Result);
         Assert.NotEmpty(reply.RewardList);
         var stored = reply.RewardList.Where(g => ctx.Player.Bag.CountOf(g.ItemId) > 0).ToArray();
@@ -170,12 +173,13 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, ctx.Player.EnterDungeon(11120201).Code);
         ReadReplyPackets(outbound);
 
-        var reply = await new HandleDungeonsFinish().OnPacket(ctx,
+        await new HandleDungeonsFinish().OnPacket(ctx,
             new() { DungeonsId = 11120201, Victory = true, HordeData = new HordeFinishDataReq { KillCount = 40 } });
 
-        Assert.Equal(0, reply.Result);
+        var packets = ReadReplyPackets(outbound);
+        Assert.Equal(0, DungeonFinishReply(packets).Result);
         var command = MessageCmdRegistry.CmdIdOf(new SCHordeDataNtf());
-        var ntf = SCHordeDataNtf.Parser.ParseFrom(Assert.Single(ReadReplyPackets(outbound), p => p.Head.Cmd == command).Body);
+        var ntf = SCHordeDataNtf.Parser.ParseFrom(Assert.Single(packets, p => p.Head.Cmd == command).Body);
         Assert.Equal(11120201u, ntf.Id);
         Assert.Equal(40u, ntf.KillCount);
         Assert.Equal(2u, ntf.StarAward);
@@ -184,19 +188,25 @@ public sealed partial class RoleSessionTests
     [Fact]
     public async Task HordeSettlement_ShowsTheKillsOfThisRun()
     {
-        var ctx = Context();
+        var outbound = Channel.CreateUnbounded<byte[]>();
+        var ctx = Context(outbound);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
         foreach (var (kills, shown) in new[] { (40u, 40u), (12u, 12u) })
         {
             Assert.Equal(0, ctx.Player.EnterDungeon(11120201).Code);
-            var reply = await new HandleDungeonsFinish().OnPacket(ctx,
+            ReadReplyPackets(outbound);
+            await new HandleDungeonsFinish().OnPacket(ctx,
                 new() { DungeonsId = 11120201, Victory = true, HordeData = new HordeFinishDataReq { KillCount = kills } });
+            var reply = DungeonFinishReply(ReadReplyPackets(outbound));
             Assert.Equal(0, reply.Result);
             Assert.Equal(shown, reply.HordeData.KillCount);
         }
         Assert.Equal(40u, ctx.Player.Dungeons.Hordes[11120201].KillCount);
     }
+
+    private static SCDungeonsFinish DungeonFinishReply(IEnumerable<CSMsgPkg> packets) => SCDungeonsFinish.Parser.ParseFrom(
+        Assert.Single(packets, packet => packet.Head.Cmd == (uint)EClientServerCmds.ScDungeonsFinish).Body);
 
     [Fact]
     public async Task MailText_AndTemplateParametersSurviveDatabaseReloadAndWireEncoding()
