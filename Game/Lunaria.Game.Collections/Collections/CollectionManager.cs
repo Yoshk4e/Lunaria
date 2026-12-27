@@ -184,8 +184,9 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
             return new Placement(world.Id, world.TemplateId, world.BlockId,
                 (int)MathF.Round(world.PosX), (int)MathF.Round(world.PosY), (int)MathF.Round(world.PosZ),
                 (int)MathF.Round(world.Direction), (int)MathF.Round(world.Pitch), (int)MathF.Round(world.Roll),
-                // The client itself holds lockpicking chests shut, and refuses to open one the server still reports as locked.
-                Locked: world.CollectUnlockType is CollectUnlockType.BattleWin or CollectUnlockType.TaskStepFinish, Task: false);
+                // Lockpicking starts from the locked state only (BP_InteractableObjectCollectable_Door, _ChestOpenLock).
+                Locked: world.CollectUnlockType is CollectUnlockType.BattleWin or CollectUnlockType.TaskStepFinish
+                    or CollectUnlockType.LockPicking, Task: false);
         }
 
         return assets.Collections.TaskCollection(uniq) is { } task

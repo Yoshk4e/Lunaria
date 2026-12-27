@@ -89,6 +89,7 @@ public sealed partial class Player
         CollectUnlockType.BattleWin => row.UnlockParam.Any(cluster => Battles.PatrolCooldownEnds.ContainsKey((long)cluster)),
         // Every sealing step belongs to a POI quest.
         CollectUnlockType.TaskStepFinish => row.UnlockParam.Any(step => IsStepBehind(TaskAssets.POIQuest, step)),
+        CollectUnlockType.LockPicking => row.UnlockParam.Any(instance => LockPicking.Save.CompletedLocks.Contains((uint)instance)),
         _ => false
     };
 
