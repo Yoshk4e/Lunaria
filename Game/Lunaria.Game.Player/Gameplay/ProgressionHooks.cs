@@ -34,6 +34,9 @@ internal sealed class ProgressionHooks :
     {
         p.RecordTaskEvent(ServerTarget.CompleteBattle, e.BattleId);
         p.GrantBattleTrust(e.Type, e.Members);
+
+        if (e.Type == Msg.EBattleType.EnmBattleTypeExpose)
+            p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.ExposeSucc), count: 1);
     }
 
     public void Handle(Player p, CharacterLeveled e, PlayerChanges changes) => ReconcileCharacters(p, changes);
