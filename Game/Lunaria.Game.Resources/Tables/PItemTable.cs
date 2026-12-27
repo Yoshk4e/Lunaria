@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Lunaria.Game.Resources.Tables;
 
 [GameTable("P_ItemTable.json", Root = "P_ItemTable")]
@@ -19,4 +21,29 @@ public record PItemTable : TableRow
     public bool ExpireTimeType { get; init; }
     public uint ExpireCDSecond { get; init; }
     public ItemRefreshType ClearCycle { get; init; }
+
+    [JsonIgnore]
+    public SelectAwardParameters? SelectAward =>
+        (ItemUseType)UseType == ItemUseType.SelectAward ? SelectAwardParameters.Decode(Param) : null;
+}
+
+public sealed record SelectAwardParameters(uint SelectionCount, IReadOnlyList<ItemGrant> Options)
+{
+    internal static SelectAwardParameters? Decode(IReadOnlyList<uint> parameters)
+    {
+        // The native layout is [selection count, reward item ID, quantity, ...].
+        if (parameters is not [var selectionCount, _, _, ..] || parameters.Count % 2 == 0)
+            return null;
+
+        var options = new ItemGrant[(parameters.Count - 1) / 2];
+        if (selectionCount == 0 || selectionCount > options.Length) return null;
+
+        for (var index = 0; index < options.Length; index++)
+        {
+            var itemIndex = 1 + index * 2;
+            options[index] = new ItemGrant(parameters[itemIndex], parameters[itemIndex + 1]);
+        }
+
+        return new SelectAwardParameters(selectionCount, options);
+    }
 }

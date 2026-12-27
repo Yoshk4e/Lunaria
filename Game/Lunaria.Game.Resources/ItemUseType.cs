@@ -47,6 +47,7 @@ public enum ItemUseType
     AddHeadFrame = 25,
     AddTitle = 26,
     AddProfileDecoration = 27,
+    SelectAward = 28,
     AddLockPickingExp = 29,
     ConvertFurniture = 31,
     AddVehicleSkin = 34,

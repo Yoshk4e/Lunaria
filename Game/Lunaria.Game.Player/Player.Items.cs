@@ -1,6 +1,7 @@
 using Lunaria.Game.Characters;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -200,6 +201,9 @@ public sealed partial class Player
 
         if (held < count)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+        if (item.SelectAward is {} crate)
+            return UseSelectableRewardCrate(itemId, count, parameters, expireTime, crate, reject);
 
         if (assets.ItemEffects.Effect(itemId) is not {} effect)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
@@ -432,6 +436,31 @@ public sealed partial class Player
             .Select(member => (int)member.TemporaryLiquid).DefaultIfEmpty(TeamLiquid.MaxBasisPoints).Min();
         var missing = TeamLiquid.MaxBasisPoints - current;
         return missing <= 0 ? 0 : (uint)Math.Ceiling((double)missing / plan.Value);
+    }
+
+    private ItemUseEffects UseSelectableRewardCrate(uint itemId, uint count, IReadOnlyList<ulong> selections, uint expireTime,
+        SelectAwardParameters crate, ItemUseEffects reject)
+    {
+        var invalidSelection = reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
+        if (selections.Count != crate.SelectionCount) return invalidSelection;
+
+        var selectedItems = new HashSet<ulong>();
+        var rewards = new List<ItemGrant>(selections.Count);
+        foreach (var selection in selections)
+        {
+            var option = crate.Options.FirstOrDefault(option => option.ItemId == selection);
+            if (option.Count == 0 || !assets.Items.Exists(option.ItemId) || !selectedItems.Add(selection) ||
+                (ulong)option.Count * count > uint.MaxValue)
+                return invalidSelection;
+
+            rewards.Add(option with { Count = option.Count * count });
+        }
+
+        if (Bag.Remove(itemId, count, expireTime) != 0)
+            return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+        foreach (var message in GrantRewards(rewards, EnmItemReason.EnmItemChangeUse).Presentation) _changes.Add(message);
+        return reject with { Used = count, Remaining = Bag.CountOf(itemId) };
     }
 
     public readonly record struct ItemUseOutcome(int Code, uint Used, uint Remaining);
