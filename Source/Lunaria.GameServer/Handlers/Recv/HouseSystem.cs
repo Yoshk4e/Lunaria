@@ -13,12 +13,16 @@ public sealed class HandleHouseSystem
         return Task.FromResult(new SCUnlockHouseRsp { Result = code, HouseInfo = info });
     }
 
-    [RequireLogin]
+    [RequireLogin(Reply = typeof(SCUpgradeHouseSysRsp))]
     [GameHandler(EClientServerCmds.CsUpgradeHouseSysReq)]
-    public Task<SCUpgradeHouseSysRsp> Upgrade(NetContext ctx, CSUpgradeHouseSysReq req)
+    public async Task Upgrade(NetContext ctx, CSUpgradeHouseSysReq req)
     {
         var code = ctx.Player.UpgradeHouseSystem();
-        return Task.FromResult(new SCUpgradeHouseSysRsp { Result = code, HouseSysInfo = ctx.Player.Houses.ToSystemInfo() });
+
+        // The client compares this reply with the level it still holds to show the level-up screen, so the queued
+        // SC_HOUSE_SYS_CHANGE_NTF has to follow it.
+        await ctx.SendSnapshotAsync(new SCUpgradeHouseSysRsp { Result = code, HouseSysInfo = ctx.Player.Houses.ToSystemInfo() })
+            .ConfigureAwait(false);
     }
 
     [RequireLogin]
