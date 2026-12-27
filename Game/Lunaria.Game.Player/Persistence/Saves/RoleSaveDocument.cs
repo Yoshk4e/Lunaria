@@ -689,6 +689,8 @@ public sealed record RoleSaveDocument
         public uint StaminaPaid { get; init; }
         [JsonPropertyName("last_completed_battle")]
         public uint LastCompletedBattle { get; init; }
+        [JsonPropertyName("training_settled")]
+        public bool TrainingSettled { get; init; }
         [JsonPropertyName("dungeon_id")]
         public ulong DungeonId { get; init; }
 

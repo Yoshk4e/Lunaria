@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Lunaria.Game.Player;
+using Lunaria.Game.Player.Persistence.Saves;
 using Msg;
 using Xunit;
 
@@ -50,6 +52,8 @@ public sealed class TutorialDungeonFinishTests(QuestGameplayFixture fixture)
         Assert.Equal(0, code);
         Assert.NotEqual(0, rewards);
         Assert.Equal(1u, player.Dungeons.Finishes[dungeon]);
+        Assert.Equal((0, 0), Finish(player, dungeon, victory: true, leave: false));
+        Assert.Equal(1u, player.Dungeons.Finishes[dungeon]);
 
         Win(player, dungeon, 1);
         Assert.Equal((0, 0), Finish(player, dungeon, victory: true, leave: true));
@@ -63,8 +67,27 @@ public sealed class TutorialDungeonFinishTests(QuestGameplayFixture fixture)
         var player = InDungeon(Combat);
         Win(player, Combat, 0);
         Assert.NotEqual(0, Finish(player, Combat, victory: true, leave: false).Rewards);
+        Assert.Equal((0, 0), Finish(player, Combat, victory: true, leave: true));
+
+        player.Dungeons.Enter(Combat, 0, 1);
         Win(player, Combat, 0);
         Assert.Equal((0, 0), Finish(player, Combat, victory: true, leave: false));
+        Assert.Equal(2u, player.Dungeons.Finishes[Combat]);
+    }
+
+    [Fact]
+    public void RetriedSettlementAfterReloadDoesNotCountAgain()
+    {
+        var player = InDungeon(Combat);
+        Win(player, Combat, 0);
+        Assert.NotEqual(0, Finish(player, Combat, victory: true, leave: false).Rewards);
+        var save = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
+        var restored = new Player(1, fixture.Data);
+        RoleSaveMapper.Apply(restored, RoleSaveMigrations.Read(save));
+
+        Assert.Equal(player.Dungeons.Current!.PlayId, restored.Dungeons.Current!.PlayId);
+        Assert.Equal((0, 0), Finish(restored, Combat, victory: true, leave: false));
+        Assert.Equal(1u, restored.Dungeons.Finishes[Combat]);
     }
 
     [Fact]

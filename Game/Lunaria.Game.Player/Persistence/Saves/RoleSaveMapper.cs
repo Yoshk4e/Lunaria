@@ -611,7 +611,8 @@ internal static class RoleSaveMapper
                     DungeonId = current.DungeonId,
                     BattleId = current.BattleId, PlayId = current.PlayId, SelectDropId = current.SelectDropId,
                     ContinuousTimes = current.ContinuousTimes, StaminaPaid = current.StaminaPaid,
-                    LastCompletedBattle = current.LastCompletedBattle
+                    LastCompletedBattle = current.LastCompletedBattle,
+                    TrainingSettled = current.TrainingSettled
                 } :
                 null
         };
@@ -825,7 +826,9 @@ internal static class RoleSaveMapper
             document.Dungeons?.Hordes.Select(row => (row.HordeId, row.KillCount, row.StarAward)) ?? [],
             document.Dungeons?.Current is { } current ?
                 new DungeonRun(current.DungeonId, current.BattleId,
-                    current.PlayId, current.SelectDropId, current.ContinuousTimes, current.StaminaPaid, current.LastCompletedBattle) :
+                    current.PlayId, current.SelectDropId, current.ContinuousTimes, current.StaminaPaid, current.LastCompletedBattle) {
+                    TrainingSettled = current.TrainingSettled
+                } :
                 null,
             document.Dungeons?.Selections ?? [], document.Dungeons?.UnlockedGroups ?? [],
             player.UtcNow);

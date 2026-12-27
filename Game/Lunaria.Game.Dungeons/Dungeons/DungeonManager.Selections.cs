@@ -128,7 +128,7 @@ public sealed partial class DungeonManager
 
         _current = run with {
             BattleId = checked((uint)assets.Dungeons.Dungeon(run.DungeonId)!.BattleId.FirstOrDefault()),
-            LastCompletedBattle = 0, PlayId = ids.Next()
+            LastCompletedBattle = 0, PlayId = ids.Next(), TrainingSettled = false
         };
     }
 }
