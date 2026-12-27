@@ -32,9 +32,8 @@ public sealed partial class CharacterManager : TrackedObject
         uint gained = 0;
 
         while (level < cap
-               && assets.Progression.CharacterExpToAdvance(level) is {} need
-               && pool >= need
-               && assets.Progression.CharacterStarRequired(level + 1) <= character.BreakLevel)
+               && assets.Characters.LevelCost(character.CharacterId, level).MaxExp is var need
+               && pool >= need)
         {
             pool -= need;
             level++;

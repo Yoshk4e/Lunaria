@@ -32,7 +32,8 @@ public sealed class HandleCharacterLevelUp
 
         return new SCCharacterLevelUp {
             Result = 0,
-            CurrentData = after is not null ? ctx.Player.Characters.ToCharacterData(after) : null
+            CurrentData = after is not null ? ctx.Player.Characters.ToCharacterData(after) : null,
+            RecycleItems = { outcome.Recycle.Select(grant => new ItemIdCount { ItemId = grant.ItemId, Count = grant.Count }) }
         };
     }
 }

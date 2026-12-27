@@ -218,6 +218,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PItemTable> PItemTable = [];
     internal readonly Dictionary<string, PBagTable> PBagTable = [];
     internal readonly Dictionary<string, PItemTypeTable> PItemTypeTable = [];
+    internal readonly Dictionary<string, PLevelUpCostTable> PLevelUpCostTable = [];
     internal readonly Dictionary<string, PLevelUpExpTable> PLevelUpExpTable = [];
     internal readonly Dictionary<string, PLevelUpTemplateTable> PLevelUpTemplateTable = [];
     internal readonly Dictionary<string, PLimitGroupTable> PLimitGroupTable = [];
@@ -466,7 +467,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
 
         Characters = new CharacterAssets(
             PCharacterTable, PCharacterSkillGroupTable, PSkillGrowthTable, PBreakTemplateTable,
-            PLevelUpTemplateTable, PBreakLimitTable, PTalentSkillContentTable.Values);
+            PLevelUpTemplateTable, PBreakLimitTable, PLevelUpCostTable, PTalentSkillContentTable.Values);
         var columns = new AttributeColumns(Inside, POutsideAttributeTable);
         WantedCreatures = new WantedCreatureAssets(PWPCreatureLevelTable.Values, PWPCreatureFightAttrTable.Values, columns);
         Attribs = new AttribAssets(PDevelopAttributeTable, CFixedAttributeTable, POutsideAttributeTable, Inside, columns);

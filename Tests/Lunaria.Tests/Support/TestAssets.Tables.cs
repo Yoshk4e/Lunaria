@@ -53,6 +53,15 @@ public sealed partial class TestAssets
                     "5": {"Id": 5, "TemplateId": 1001, "Level": 5, "DevelopAttributeId": 100105}}}
                   """);
 
+        Write(tables, "P_LevelUpCostTable.json",
+            json: """
+                  {"P_LevelUpCostTable": {
+                    "1": {"Id": 1, "Rare": 5, "Level": 1, "MaxExp": 10},
+                    "2": {"Id": 2, "Rare": 5, "Level": 2, "MaxExp": 20},
+                    "3": {"Id": 3, "Rare": 5, "Level": 3, "MaxExp": 30},
+                    "4": {"Id": 4, "Rare": 5, "Level": 4, "MaxExp": 40}}}
+                  """);
+
         Write(tables, "P_LevelUpExpTable.json",
             json: """
                   {"P_LevelUpExpTable": {

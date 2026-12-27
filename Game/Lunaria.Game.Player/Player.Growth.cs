@@ -54,7 +54,7 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
 
         var reject = new CharacterLevelUpOutcome(
-            Code: 0, instId, [], ExpGrant.Rejected(0));
+            Code: 0, instId, [], ExpGrant.Rejected(0), []);
 
         if (items.Count == 0)
             return reject with { Code = (int)EnmTextCode.EnmTextCharacterLevelUpItemsEmpty };
@@ -81,20 +81,37 @@ public sealed partial class Player
             return reject with { Code = (int)EnmTextCode.EnmTextCharacterLevelUpCostItemFailed };
         }
 
-        // Charge for banked XP even when it does not gain a level.
-        var grant = Characters.GrantExp(instId, (uint)totalExp);
+        if (Characters.Get(instId) is not {} character)
+            return reject with { Code = (int)EnmTextCode.EnmTextCharacterNotExist };
 
-        if (grant.Code != 0)
-            return reject with { Grant = grant, Code = grant.Code };
+        var money = assets.Characters.LevelUpMoney(
+            character.CharacterId, character.Level, character.Exp, (uint)totalExp, Characters.LevelCap(instId));
 
-        foreach (var (itemId, count) in items)
+        if (!Wallet.CanAfford(Wallet.CoinMoneyType, money))
         {
-            Bag.Remove(itemId, count);
+            Log.Flag("character {InstId} level up refused, the wallet lacks {Money} coins", instId, money);
+            return reject with { Code = (int)EnmTextCode.EnmTextCharacterLevelUpCostMoneyFailed };
         }
 
+        var grant = ExpGrant.Rejected((int)EnmTextCode.EnmTextCharacterLevelUpFailed);
+
+        // Charge for banked XP even when it does not gain a level.
+        var paid = Purchase(items, [(Wallet.CoinMoneyType, money)], () => {
+            grant = Characters.GrantExp(instId, (uint)totalExp);
+            return grant.Code;
+        }, EnmItemReason.EnmItemChangeCharacterLevelUp);
+
+        if (paid != 0)
+            return reject with { Grant = grant, Code = paid };
+
         Gameplay.Publish(new CharacterLeveled(instId));
-        Gameplay.Publish(new BagChanged(EnmItemReason.EnmItemChangeCharacterLevelUp));
-        return new CharacterLevelUpOutcome(Code: 0, instId, items, grant);
+
+        var recycle = assets.Items.RecycleExp(grant.Dropped);
+
+        if (recycle.Count > 0)
+            GrantRewards(recycle, EnmItemReason.EnmItemChangeCharacterLevelUp);
+
+        return new CharacterLevelUpOutcome(Code: 0, instId, items, grant, recycle);
     }
 
     private int Purchase(
@@ -180,6 +197,7 @@ public sealed partial class Player
         int Code,
         ulong InstId,
         IReadOnlyList<ItemGrant> Spent,
-        ExpGrant Grant
+        ExpGrant Grant,
+        IReadOnlyList<ItemGrant> Recycle
     );
 }
