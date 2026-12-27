@@ -64,6 +64,9 @@ public sealed partial class Player
         if (code == 0 && request.IsSuccess && definition is not null)
         {
             LockPicking.Successful(request.LockInstanceId);
+            // The client opens the door or chest when it stops being locked.
+            if (UnlockCollections(assets.Collections.LockedObjects(CollectUnlockType.LockPicking, request.LockInstanceId)) is { } unlocked)
+                _changes.Add(unlocked);
             var delivery = GrantRewards(assets.LockPicking.Rewards(definition.Difficulty), EnmItemReason.EnmItemChangeLockPicking);
             foreach (var message in delivery.Presentation) _changes.Add(message);
             RefreshGlobalUnlocks();

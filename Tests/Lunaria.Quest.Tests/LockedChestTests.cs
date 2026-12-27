@@ -15,6 +15,8 @@ public sealed class LockedChestTests(QuestGameplayFixture fixture)
     private const ulong LastAction = 90210200;
     private const ulong PatrolChest = 100001;
     private const uint Patrol = 11230701;
+    private const ulong PickedDoor = 620301;
+    private const ulong PickedChest = 103012;
 
     private PWorldCollectObjTable Placed(ulong id) => fixture.Data.Collections.WorldObject(id)!;
 
@@ -106,14 +108,45 @@ public sealed class LockedChestTests(QuestGameplayFixture fixture)
         Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(player, PatrolChest));
     }
 
+    [Theory]
+    [InlineData(PickedDoor)]
+    [InlineData(PickedChest)]
+    public void PickingTheLockOpensItsObject(ulong id)
+    {
+        var player = NextTo(id);
+        var instance = (uint)Placed(id).UnlockParam[0];
+        player.DrainGameplayChanges();
+        Assert.Equal(EnmCollectionStatus.EcsLock, Listed(player, id));
+        Assert.NotEqual(0, player.Collect(id, ENU_COLLECTION_OP.EnCollectionOpCollect, player.UtcNow).Code);
+
+        player.LockPickingAction(new CSLockPickingActionReq { LockInstanceId = instance, IsSuccess = false });
+        Assert.Empty(Pushed(player.DrainGameplayChanges()));
+        Assert.Equal(EnmCollectionStatus.EcsLock, Listed(player, id));
+
+        Assert.Equal(0, player.LockPickingAction(new CSLockPickingActionReq { LockInstanceId = instance, IsSuccess = true }).Result);
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect,
+            Assert.Single(Pushed(player.DrainGameplayChanges()), item => item.UniqId == id).Status);
+        Assert.Equal(0, player.Collect(id, ENU_COLLECTION_OP.EnCollectionOpCollect, player.UtcNow).Code);
+        Assert.NotEqual(EnmCollectionStatus.EcsLock, Listed(player, id));
+    }
+
     [Fact]
-    public void LockpickingChestsAreLeftToTheClient()
+    public void EveryLockpickingObjectStartsLocked()
     {
         var player = new Player(1, fixture.Data);
-        var chests = Enumerable.Range(30001, 15)
+        var objects = Enumerable.Range(30001, 15)
             .SelectMany(instance => fixture.Data.Collections.LockedObjects(CollectUnlockType.LockPicking, (ulong)instance)).ToArray();
 
-        Assert.NotEmpty(chests);
-        Assert.All(chests, chest => Assert.Equal(EnmCollectionStatus.EcsCanCollect, player.CollectionData(chest.Id)!.Status));
+        Assert.Equal(16, objects.Length);
+        Assert.All(objects, row => Assert.Equal(EnmCollectionStatus.EcsLock, player.CollectionData(row.Id)!.Status));
+    }
+
+    [Fact]
+    public void LockPickedEarlierOpensItsObjectWhenListed()
+    {
+        var player = NextTo(PickedDoor);
+        player.LockPicking.Load(player.LockPicking.Save with { CompletedLocks = [(uint)Placed(PickedDoor).UnlockParam[0]] });
+
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(player, PickedDoor));
     }
 }
