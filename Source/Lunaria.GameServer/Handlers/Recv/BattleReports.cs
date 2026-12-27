@@ -43,6 +43,8 @@ public sealed class HandleBattleReports(BattleLogRepository reports, ILogger<Han
             try
             {
                 code = await reports.AppendAsync(ctx.Player.Roles.Active()!.Id, req);
+                // A resent segment returns the duplicate code, so its events count once.
+                if (code == 0) ctx.Player.RecordBattleReport(req);
             }
             catch (Exception error) when (error is DbUpdateException or System.Data.Common.DbException)
             {

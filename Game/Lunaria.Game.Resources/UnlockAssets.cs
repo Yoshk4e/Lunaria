@@ -86,6 +86,13 @@ public sealed class UnlockAssets
         && row.Args.Select(Normalize).Contains(arg.ToString(CultureInfo.InvariantCulture))).ToArray();
     public IReadOnlyList<EventRequirement> CountEvents(GlobalEventSub type) => _requirements.Where(row => row.SubType == type
         && (row.Args.Count == 0 || row.Args.Count == 1 && Normalize(row.Args[0]) == "0")).ToArray();
+    /// <summary>Rules about casting skills: the characters that count (0 for anyone), then the skill types or skill IDs.</summary>
+    public static bool MatchesSkill(EventRequirement rule, ulong character, ulong skill)
+    {
+        if (rule.Args.Count != 2) return false;
+        var characters = NumericArgs([rule.Args[0]]);
+        return (characters.Contains(0UL) || characters.Contains(character)) && NumericArgs([rule.Args[1]]).Contains(skill);
+    }
     public IReadOnlyList<EventRequirement> StepEvents(ulong id) => ArgEvents(GlobalEventSub.TaskStep, id);
     public IReadOnlyList<EventRequirement> TaskEvents(uint id) => ArgEvents(GlobalEventSub.Task, id);
     public IReadOnlyList<EventRequirement> LoginEvents() => EventsOfSubType(GlobalEventSub.PlayerLogin);
