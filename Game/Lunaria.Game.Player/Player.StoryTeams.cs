@@ -41,9 +41,48 @@ public sealed partial class Player
         CaptureBattleTeamChange();
         // PddTempTeam requests the restored party after its UI-state transition; an unsolicited update bypasses that wait.
         if (notify && Battles.Current is null)
+        {
             _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
+            ReleaseExpiredTrials();
+        }
         return true;
     }
+
+    /// <summary>
+    /// Takes back the trial characters whose story segment or dungeon is over. Call this only once the client has been
+    /// given its restored party: it drops all data of a removed character, including one still on the field.
+    /// </summary>
+    public void ReleaseExpiredTrials(bool notify = true)
+    {
+        // Battle reports and settlement still refer to the characters that took part.
+        if (Battles.Current is not null)
+            return;
+
+        var expired = _temporarySelections.Where(entry => TrialsExpired(entry.Value)).ToArray();
+        if (expired.Length == 0)
+            return;
+
+        foreach (var (key, _) in expired)
+            _temporarySelections.Remove(key);
+
+        var kept = KnownTrials().Select(trial => trial.InstanceId).ToHashSet();
+        var released = expired.SelectMany(entry => entry.Value.Trials).Select(trial => trial.InstanceId)
+            .Where(id => !kept.Contains(id)).Distinct().ToArray();
+        if (notify && released.Length > 0)
+            _changes.Add(new SCTmpCharacterDelNtf { List = { released } });
+    }
+
+    private bool TrialsExpired(TemporaryTeamSelection selection) => selection.Trials.Count > 0
+        && !IsSelectionOf(ActiveTemporaryTeam, selection) && !IsSelectionOf(SuspendedStoryTeam, selection)
+        && selection.Type switch {
+            EnmTmpTeamType.World => StoryTeamStateOf(selection.Source, selection.SourceExt) == StoryTeamState.Expired,
+            EnmTmpTeamType.Map => selection.Source != Map.MapId,
+            EnmTmpTeamType.Dungeon => Dungeons.Current is not {} dungeon || DungeonTeamSource(dungeon.DungeonId) != selection.Source,
+            _ => false
+        };
+
+    private static bool IsSelectionOf(ActiveTemporaryTeam? team, TemporaryTeamSelection selection) =>
+        team is not null && team.Type == selection.Type && team.Source == selection.Source && team.SourceExt == selection.SourceExt;
 
     private bool CanChangeStoryTeamDuringBattle(EnmTmpTeamType type, TeamSrc source) =>
         type == EnmTmpTeamType.World && ActiveTemporaryTeam is null or { Type: EnmTmpTeamType.World }
