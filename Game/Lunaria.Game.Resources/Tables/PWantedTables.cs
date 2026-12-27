@@ -154,6 +154,20 @@ public enum WantedShopResource : uint
     Gem = 4
 }
 
+public enum WantedSwitchValue : uint
+{
+    Disabled = 0,
+    Enabled = 1
+}
+
+[GameTable("P_WPSwitch.json", Root = "P_WPSwitch")]
+public sealed record PWPSwitch : TableRow
+{
+    public uint Id { get; init; }
+    public WantedShopResource ShopType { get; init; }
+    public WantedSwitchValue DefaultValue { get; init; }
+}
+
 [GameTable("P_WPShop.json", Root = "P_WPShop")]
 public record PWPShop : TableRow
 {

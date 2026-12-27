@@ -1,3 +1,4 @@
+using Lunaria.Game.Resources.Tables;
 using Lunaria.GameServer.Net;
 using Msg;
 
@@ -11,4 +12,14 @@ public sealed class HandleWantedOutsideData
     {
         return Task.FromResult(ctx.Player.Wanted.ToOutsideData(req.GroupId));
     }
+
+    [RequireLogin(Reply = typeof(SCWantedWPSwitchQueryRsp))]
+    [GameHandler(EClientServerCmds.CsWantedWpSwitchQueryReq)]
+    public Task<SCWantedWPSwitchQueryRsp> QuerySwitches(NetContext ctx, CSWantedWPSwitchQueryReq req) =>
+        Task.FromResult(ctx.Player.Wanted.QuerySwitches());
+
+    [RequireLogin(Reply = typeof(SCWantedWPSwitchSetRsp))]
+    [GameHandler(EClientServerCmds.CsWantedWpSwitchSetReq)]
+    public Task<SCWantedWPSwitchSetRsp> SetSwitch(NetContext ctx, CSWantedWPSwitchSetReq req) =>
+        Task.FromResult(ctx.Player.Wanted.SetSwitch(req.Id, (WantedSwitchValue)req.Value));
 }

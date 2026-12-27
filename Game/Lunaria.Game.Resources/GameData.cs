@@ -338,6 +338,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PWPAdvOptionTable> PWPAdvOptionTable = [];
     internal readonly Dictionary<string, PWPAdventureTable> PWPAdventureTable = [];
     internal readonly Dictionary<string, PWPShop> PWPShop = [];
+    internal readonly Dictionary<string, PWPSwitch> PWPSwitch = [];
     internal readonly Dictionary<string, PWPTalentTable> PWPTalentTable = [];
     internal readonly Dictionary<string, PWPTalentNodeTable> PWPTalentNodeTable = [];
     internal readonly Dictionary<string, PWPCreditTable> PWPCreditTable = [];
@@ -658,7 +659,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PWantedPosterRevive,
             PWPAdventureTable, PWPAdvContentTable, PWPAdvDialogTable, PWPAdvOptionTable,
             PWantedPosterConfig, PWantedPosterEffect, SWantedPosterAwardTable, PDropTableSystem, Items);
-        WantedShops = new WantedShopAssets(PWPShop.Values, Wanted, WantedGems);
+        WantedShops = new WantedShopAssets(PWPShop.Values, Wanted, WantedGems, PWPSwitch.Values);
 
         WantedProgress = new WantedProgressAssets(PWPTalentTable.Values, PWPTalentNodeTable.Values,
             PWPCreditTable.Values, PWPCreditAwardTable.Values, Items);

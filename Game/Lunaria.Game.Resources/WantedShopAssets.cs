@@ -1,4 +1,5 @@
 using Lunaria.Game.Resources.Tables;
+using Msg;
 
 namespace Lunaria.Game.Resources;
 
@@ -9,9 +10,16 @@ public sealed class WantedShopAssets
     private readonly Dictionary<uint, PWPShop> _goods;
     private readonly Dictionary<uint, PWPShop[]> _groups;
     private readonly Dictionary<uint, WantedShopGroup[]> _shops;
+    public IReadOnlyList<PWPSwitch> Switches { get; }
 
-    public WantedShopAssets(IEnumerable<PWPShop> goods, WantedAssets wanted, WantedGemAssets gems)
+    public WantedShopAssets(IEnumerable<PWPShop> goods, WantedAssets wanted, WantedGemAssets gems, IEnumerable<PWPSwitch> switches)
     {
+        Switches = switches.OrderBy(row => row.Id).ToArray();
+        if (Switches.Count > (int)EnmSizeLimit.MaxWantedSwitchLen || Switches.Select(row => row.Id).Distinct().Count() != Switches.Count
+            || Switches.Select(row => row.ShopType).Distinct().Count() != Switches.Count
+            || Switches.Any(row => row.Id == 0 || !Enum.IsDefined(row.ShopType) || !Enum.IsDefined(row.DefaultValue)))
+            throw new ResourceException("P_WPSwitch.json", "Invalid Wanted shop description switches.");
+
         _goods = goods.ToDictionary(row => row.Id);
         _groups = _goods.Values.GroupBy(row => row.Group).ToDictionary(group => group.Key, group => group.OrderBy(row => row.Id).ToArray());
 

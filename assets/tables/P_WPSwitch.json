@@ -1,0 +1,16 @@
+{
+  "P_WPSwitch": {
+    "1": {
+      "id": 1,
+      "shopType": 4
+    },
+    "2": {
+      "id": 2,
+      "shopType": 1
+    },
+    "3": {
+      "id": 3,
+      "shopType": 2
+    }
+  }
+}

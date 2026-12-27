@@ -167,7 +167,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public SCWantedOutsideData ToOutsideData(uint groupId)
     {
-        var reply = new SCWantedOutsideData { Result = 0 };
+        var reply = new SCWantedOutsideData { Switches = { DescribeSwitches() } };
 
         foreach (var posterId in assets.Wanted.AllPosters)
         {
