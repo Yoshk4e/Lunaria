@@ -100,13 +100,31 @@ public sealed partial class BattleLifecycleTests(QuestGameplayFixture fixture) :
         var report = LeaveReport(player);
         Assert.Equal(0, player.LeaveBattle(report).Result);
         Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCCharacterCurTeamRsp or SCTmpCharacterDelNtf);
-        var reply = await new HandleCharacterSetTmpTeam().OnPacket(Context(player),
-            new CSSetTmpTeamReq { TeamType = (int)EnmTmpTeamType.None, TeamSrc = new TeamSrc() });
+        var outbound = Channel.CreateUnbounded<byte[]>();
+        var aes = new AesSession(new byte[16]);
+        var context = Context(player, outbound, aes);
+        var request = new CSSetTmpTeamReq { TeamType = (int)EnmTmpTeamType.None, TeamSrc = new TeamSrc() };
+        await context.RunCommittedAsync(() => new HandleCharacterSetTmpTeam().OnPacket(context, request), _ => Task.CompletedTask);
+
+        var transition = new List<CSMsgPkg>();
+        while (outbound.Reader.TryRead(out var bytes))
+        {
+            using var reader = new FrameReader(new MemoryStream(bytes));
+            var incoming = Assert.IsType<Incoming.Data>(Incoming.Decode((await reader.NextFrameAsync())!));
+            var packet = CSMsgPkg.Parser.ParseFrom(incoming.Decrypt(aes));
+            if (packet.Head.Cmd is (uint)EClientServerCmds.ScSetTmpTeamRsp or (uint)EClientServerCmds.ScTmpCharacterDelNtf)
+                transition.Add(packet);
+        }
+
+        Assert.Equal([(uint)EClientServerCmds.ScSetTmpTeamRsp, (uint)EClientServerCmds.ScTmpCharacterDelNtf],
+            transition.Select(packet => packet.Head.Cmd));
+        var reply = SCSetTmpTeamRsp.Parser.ParseFrom(transition[0].Body);
         Assert.Equal(0, reply.Result);
         Assert.Equal(1u, reply.CurTeam.UsingMemberSlot);
         Assert.Equal(protagonist, Assert.Single(reply.CurTeam.TeamData.MemberData).CharacterId);
-        // The trial characters leave only after the reply that restores the party.
-        Assert.Equal(2, Assert.Single(player.DrainGameplayChanges().OfType<SCTmpCharacterDelNtf>()).List.Count);
+        var removal = SCTmpCharacterDelNtf.Parser.ParseFrom(transition[1].Body);
+        Assert.Equal(2, removal.List.Count);
+        Assert.Contains(partner.InstId, removal.List);
         Assert.Empty(player.TemporaryCharacters());
     }
 
