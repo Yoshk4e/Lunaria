@@ -15,6 +15,8 @@ public sealed record GameplayPolicy
     public HashSet<SystemFunction> DisabledSystems { get; init; } = [];
     public uint StarterVehicleId { get; init; }
     public AffinityGiftPolicy AffinityGifts { get; init; } = new();
+    // How goods sold for real money are paid for. Free ignores the bind-diamond prices below.
+    public ChargeCheckout ChargeCheckout { get; init; } = ChargeCheckout.BindDiamond;
     // Local checkout preserves the previous bind-diamond price; this is not a fiat price tier.
     public uint MonthCardBindDiamondPrice { get; init; } = 300;
     // Empty keeps paid battle-pass offers unavailable until local prepaid prices are chosen.
@@ -68,6 +70,12 @@ public sealed record GameplayPolicy
 
         return policy;
     }
+}
+
+public enum ChargeCheckout
+{
+    BindDiamond,
+    Free
 }
 
 /// <summary>Local request limits where no native server policy was exported.</summary>

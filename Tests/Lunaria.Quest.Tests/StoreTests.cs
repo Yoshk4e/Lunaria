@@ -9,7 +9,7 @@ using Xunit;
 namespace Lunaria.Quest.Tests;
 
 [Collection("quest-gameplay")]
-public sealed class StoreTests(QuestGameplayFixture fixture)
+public sealed class StoreTests(QuestGameplayFixture fixture) : IDisposable
 {
     private const uint Gifts = (uint)ChargeType.StoreGift;
     private const uint Items = (uint)ChargeType.StoreItem;
@@ -34,6 +34,8 @@ public sealed class StoreTests(QuestGameplayFixture fixture)
             EnmItemReason.EnmItemChangeGm);
         return (player, clock);
     }
+
+    public void Dispose() => fixture.UseCheckout(ChargeCheckout.BindDiamond);
 
     private static StoreGoodsInfo Info(Player player, uint tab, uint id) => player.StoreGoods(tab).Single(good => good.Id == id);
 
@@ -115,6 +117,27 @@ public sealed class StoreTests(QuestGameplayFixture fixture)
 
         Assert.Equal((int)EnmTextCode.EnmTextGiftGoodsNotEnough, player.BuyChargeGoods(210003, 2).Code);
         Assert.Equal(2020, player.Wallet.Balance((int)MoneyType.BindDiamond));
+    }
+
+    [Fact]
+    public void FreeCheckoutDeliversWithoutDebit()
+    {
+        fixture.UseCheckout(ChargeCheckout.Free);
+        var (player, _) = Role(MoneyType.BindDiamond, 1);
+
+        Assert.Contains(fixture.Data.Charge.Offered, row => row.ChargeType == ChargeType.BigMonthCard);
+
+        Assert.Equal(0, player.BuyChargeGoods(210003, 1).Code);
+        Assert.Equal(10ul, (ulong)player.Bag.CountOf(21100002));
+        Assert.Equal((int)EnmTextCode.EnmTextGiftGoodsNotEnough, player.BuyChargeGoods(210003, 2).Code);
+        Assert.Equal(1, player.Wallet.Balance((int)MoneyType.BindDiamond));
+
+        var card = fixture.Data.Charge.Offered.First(row => row.ChargeType == ChargeType.MonthCard);
+        Assert.Equal(0, player.BuyChargeGoods(card.Id, 3).Code);
+        var pack = player.BuyChargeGoods(100001, 4);
+        Assert.Equal((0, 0u), (pack.Code, pack.Price));
+        Assert.NotNull(pack.Delivery);
+        Assert.False(player.IsFirstChargeOf(100001));
     }
 
     [Fact]

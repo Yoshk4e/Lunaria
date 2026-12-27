@@ -633,7 +633,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         SignGifts = new SignGiftAssets(PCumulativeSignGiftTable, PCumulativeSignGiftRewardTable, Items);
         Store = new StoreAssets(PStoreTableGift.Values.Concat<PStoreTable>(PStoreTableItem.Values), Items);
         Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices,
-            SignGifts, Policy.SignGiftBindDiamondPrices, Store, Policy.StoreGiftBindDiamondPrices);
+            SignGifts, Policy.SignGiftBindDiamondPrices, Store, Policy.StoreGiftBindDiamondPrices, Policy.ChargeCheckout);
         DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
 
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,

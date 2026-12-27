@@ -2,6 +2,7 @@
   "provenance": "Lunaria server policy for Wanted balance, skill cost overrides, quest startup, and affinity milestones.",
   "dungeons": { "pendingRewardLifetimeSeconds": 300 },
   "friendDiscovery": { "searchCooldownMilliseconds": 1000, "recommendationCandidateLimit": 500 },
+  "chargeCheckout": "BindDiamond",
   "monthCardBindDiamondPrice": 300,
   "bigMonthCardBindDiamondPrices": {},
   "signGiftBindDiamondPrices": { "400001": 60 },

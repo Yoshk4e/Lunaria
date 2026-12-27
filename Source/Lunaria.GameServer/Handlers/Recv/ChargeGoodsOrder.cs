@@ -26,8 +26,10 @@ public sealed class HandleChargeGoodsOrder
                 .ConfigureAwait(false);
         }
 
+        // The goods are already delivered, so the client must not open its cashier. A success without a cashier payload
+        // is reported as an order anomaly; this code is in C_PayMentNoPopupErrorTable and closes the order silently.
         await ctx.SendAsync(new SCChargeGoodsOrder {
-            Result = 0,
+            Result = (int)EnmTextCode.EnmTextSystemDisabledByAdmin,
             GoodsId = req.GoodsId,
             RequestId = req.RequestId,
             Currency = ByteString.CopyFromUtf8(outcome.Currency),
