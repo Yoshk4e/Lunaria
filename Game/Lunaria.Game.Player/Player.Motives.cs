@@ -199,7 +199,8 @@ public sealed partial class Player
 
     private (int Result, uint Exp) MotiveLevelInput(MotiveState target, IReadOnlyList<ItemGrant> items, IReadOnlyList<ulong> feeds)
     {
-        var count = items.Sum(item => (long)item.Count) + feeds.Count;
+        // The client limits the material lines, not the quantity of each one.
+        var count = items.Count + feeds.Count;
 
         if (count == 0 || count > assets.Motives.MaxCostCount || assets.Motives.IsSouvenir(target.MotiveId))
             return ((int)EnmTextCode.EnmTextMotiveLevelupItemInvalid, 0);
