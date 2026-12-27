@@ -21,23 +21,31 @@ public sealed class ChargeAssets
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _immediate;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _daily;
     private readonly IReadOnlyDictionary<uint, uint> _bigMonthPrices;
+    private readonly IReadOnlyDictionary<uint, uint> _signGiftPrices;
 
     public ChargeAssets(
         IReadOnlyDictionary<string, PChargeTable> goods,
         IReadOnlyDictionary<string, PNewChargeMoneyTable> moneyPacks,
         IReadOnlyDictionary<string, PMonthCardTable> cards,
         ItemAssets items,
-        IReadOnlyDictionary<uint, uint> bigMonthPrices
+        IReadOnlyDictionary<uint, uint> bigMonthPrices,
+        SignGiftAssets signGifts,
+        IReadOnlyDictionary<uint, uint> signGiftPrices
     )
     {
         _cards = cards.Values.ToDictionary(row => row.Id);
         _goods = goods.Values.ToDictionary(row => row.Id);
         _moneyPacks = moneyPacks.Values.ToDictionary(row => row.Id);
         _bigMonthPrices = bigMonthPrices;
+        _signGiftPrices = signGiftPrices;
 
         if (_bigMonthPrices.Any(pair =>
                 pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good) || good.ChargeType != ChargeType.BigMonthCard))
             throw new ResourceException("Gameplay policy", "Invalid prepaid battle-pass offer");
+
+        if (_signGiftPrices.Any(pair => pair.Value == 0 || !_goods.TryGetValue(pair.Key, out var good)
+                                                        || good.ChargeType != ChargeType.CumulativeSignGift || !signGifts.Contains(good.SubId)))
+            throw new ResourceException("Gameplay policy", "Invalid sign-in gift offer");
 
         _immediate = _cards.Values.ToDictionary(row => row.Id, row => RewardStrings.Parse(row.Id, row.OnceRewards));
         _daily = _cards.Values.ToDictionary(row => row.Id, row => RewardStrings.Parse(row.Id, row.DailyRewards));
@@ -70,6 +78,9 @@ public sealed class ChargeAssets
         if (row.ChargeType == ChargeType.BigMonthCard)
             return new ChargeGood(row, "GEM", _bigMonthPrices[row.Id], [], null);
 
+        if (row.ChargeType == ChargeType.CumulativeSignGift)
+            return new ChargeGood(row, "GEM", _signGiftPrices[row.Id], [], null);
+
         var card = _cards[row.SubId];
 
         return new ChargeGood(row, "GEM", monthCardPrice, ImmediateRewards(card.Id),
@@ -85,6 +96,7 @@ public sealed class ChargeAssets
         ChargeType.ChargeMoney => _moneyPacks.ContainsKey(row.SubId),
         ChargeType.MonthCard => _cards.ContainsKey(row.SubId),
         ChargeType.BigMonthCard => _bigMonthPrices.ContainsKey(row.Id),
+        ChargeType.CumulativeSignGift => _signGiftPrices.ContainsKey(row.Id),
         _ => false
     };
 }

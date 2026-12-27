@@ -25,6 +25,7 @@ public sealed record RoleSaveDocument
     public IReadOnlyList<uint> FavoriteGameplayIds { get; init; } = [];
     public IReadOnlyList<uint> RevealedTextMaskIds { get; init; } = [];
     public FollowRewardSave FollowRewards { get; init; } = new();
+    public SignGiftSave SignGifts { get; init; } = new();
     public NewspaperSave Newspapers { get; init; } = new();
     public FurnitureSave Furniture { get; init; } = new();
     public BlindBoxSave BlindBoxes { get; init; } = new();

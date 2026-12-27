@@ -25,6 +25,7 @@ public sealed partial class Player
         _lastActivityList = null;
         _signInPopDays.Clear();
         _queriedSignInActivity = 0;
+        _signGiftsQueried = false;
     }
 
     public SCActivityListRes ActivityData()
@@ -67,6 +68,7 @@ public sealed partial class Player
         var context = ActivityContext();
         var changed = SignIn.Attend(id => Activities.IsOpen(id, context), UtcNow);
         if (previous != SignIn.AttendanceDays) Gameplay.Publish(new AttendanceChanged());
+        RefreshSignGifts();
 
         if (changed.Contains(_queriedSignInActivity) && _signInPopDays.ContainsKey(_queriedSignInActivity) &&
             TrySignInPop(_queriedSignInActivity))

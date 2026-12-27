@@ -61,6 +61,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, CGameplayEntryTable> CGameplayEntryTable = [];
     internal readonly Dictionary<string, PFollowChannelTable> PFollowChannelTable = [];
     internal readonly Dictionary<string, PFollowAwardTable> PFollowAwardTable = [];
+    internal readonly Dictionary<string, PCumulativeSignGiftTable> PCumulativeSignGiftTable = [];
+    internal readonly Dictionary<string, PCumulativeSignGiftRewardTable> PCumulativeSignGiftRewardTable = [];
     internal readonly Dictionary<string, PBlindBoxTable> PBlindBoxTable = [];
     internal readonly Dictionary<string, PBlindBoxDropTable> PBlindBoxDropTable = [];
     internal readonly Dictionary<string, PBlindBoxConstTable> PBlindBoxConstTable = [];
@@ -399,6 +401,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public WantedSelectionAssets WantedSelections { get; private set; } = null!;
     public ClientRecordAssets ClientRecords { get; private set; } = null!;
     public FollowRewardAssets FollowRewards { get; private set; } = null!;
+    public SignGiftAssets SignGifts { get; private set; } = null!;
     public NewspaperAssets Newspapers { get; private set; } = null!;
     public FurnitureAssets Furniture { get; private set; } = null!;
     public InteriorTaskAssets InteriorTasks { get; private set; } = null!;
@@ -623,7 +626,9 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Constellations = new ConstellationAssets(PConstellationTable, PCharacterTable, Inside);
         Equipment = new EquipmentAssets(this);
         TrialLoadouts = new TrialLoadoutAssets(this);
-        Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices);
+        SignGifts = new SignGiftAssets(PCumulativeSignGiftTable, PCumulativeSignGiftRewardTable, Items);
+        Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices,
+            SignGifts, Policy.SignGiftBindDiamondPrices);
         DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
 
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,

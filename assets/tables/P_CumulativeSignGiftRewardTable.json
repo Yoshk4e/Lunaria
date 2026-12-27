@@ -1,0 +1,34 @@
+{
+  "P_CumulativeSignGiftRewardTable": {
+    "1": {
+      "id": 1,
+      "giftId": 1001,
+      "day": 1,
+      "items": [
+        "12051001=1",
+        "12230001=3"
+      ],
+      "jackpot": true
+    },
+    "2": {
+      "id": 2,
+      "giftId": 1001,
+      "day": 2,
+      "items": [
+        "21100001=1",
+        "11201002=3"
+      ],
+      "jackpot": false
+    },
+    "3": {
+      "id": 3,
+      "giftId": 1001,
+      "day": 3,
+      "items": [
+        "770002=160",
+        "1=6000"
+      ],
+      "jackpot": false
+    }
+  }
+}
