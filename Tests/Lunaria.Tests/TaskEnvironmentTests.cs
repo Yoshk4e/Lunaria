@@ -46,7 +46,7 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
                     Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
                     Assert.Equal(0, player.Map.FinishEnter());
                     break;
-                case ServerTarget.ResetMonster:
+                case ServerTarget.SetSavepoint:
                     Assert.Equal(0, player.Map.BeginEnter(100001001001, 0).Code);
                     Assert.Equal(0, player.Map.FinishEnter());
                     break;

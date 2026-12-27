@@ -29,7 +29,8 @@ public enum ServerTarget
     ReachGameTime = 26,
     OwnItem = 27,
     CompleteDungeon = 28,
-    ResetMonster = 31,
+    /// <summary>Move the role to a savepoint: it respawns there, and a scripted world returns there.</summary>
+    SetSavepoint = 31,
     CompleteBattle = 33,
     AdvanceCaseStage = 34,
     HideCase = 35,

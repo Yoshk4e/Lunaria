@@ -15,7 +15,7 @@ public sealed partial class Player
             or ServerTarget.DecryptEvidence or ServerTarget.AdvanceCaseStage or ServerTarget.HideCase => ApplyCaseTarget(action, effects),
         ServerTarget.StartTask => StartTargetQuest(action, effects),
         ServerTarget.ResetTask => ResetTargetQuest(action, effects),
-        ServerTarget.ResetMonster => ResetTaskMonster(action, effects),
+        ServerTarget.SetSavepoint => SetTaskSavepoint(action),
         ServerTarget.PrepareMapSpawn => Map.PrepareQuestSpawn(TaskSpawnPoint.Parse(action)) == 0 ? 1u : null,
         ServerTarget.DisableSettings or ServerTarget.RestoreSettings => ApplyQuestSettings(action, effects),
         ServerTarget.GrantAffinityGiftQuota => GrantTaskAffinityQuota(action, effects),
@@ -70,14 +70,8 @@ public sealed partial class Player
         return 1;
     }
 
-    private uint? ResetTaskMonster(PTaskActionsTyped action, TargetEffects effects)
-    {
-        if (!TargetParameter.TryCount(action.ServerParam2, out var monster) || monster == 0 || Map.Phase != MapPhase.Loaded
-            || TargetParameter.TryId(action.ServerParam1, out var map) && map != 0 && !TaskManager.MatchesMap(map, Map.MapId)) return null;
-        if (Battles.ResetMonster(monster))
-            effects.Notifications.Add(new SCPatrolMonsterNtf { MonsterId = monster, CdIsOk = true });
-        return 1;
-    }
+    private uint? SetTaskSavepoint(PTaskActionsTyped action) =>
+        TargetParameter.TryId(action.ServerParam2, out var savepoint) && Map.SetQuestSavepoint(savepoint) == 0 ? 1u : null;
 
     private uint? ApplyQuestSettings(PTaskActionsTyped action, TargetEffects effects)
     {
