@@ -150,6 +150,21 @@ public sealed partial class MapManager : TrackedObject
         return true;
     }
 
+    /// <summary>
+    /// Scripted worlds move walls and doors as the role walks past triggers and forget them at logout. Stand before the
+    /// triggers again when a quest resumes at an earlier step. The open world keeps the position of the role.
+    /// </summary>
+    public bool RestoreSavePointPosition(ulong mapId, (int X, int Y, int Z) position)
+    {
+        if (Phase != MapPhase.Idle || mapId != SpawnMap || !_assets.Maps.IsScriptedWorld(mapId))
+            return false;
+
+        _position = position;
+        _positionIsSynced = true;
+
+        return true;
+    }
+
     /// <summary>Ignore position syncs during loading because they belong to the previous map.</summary>
     public bool SyncPosition((int X, int Y, int Z) position)
     {

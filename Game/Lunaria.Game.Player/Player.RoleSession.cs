@@ -48,7 +48,9 @@ public sealed partial class Player
             Mails.Entries.Select(m => (ulong)m.MailId).DefaultIfEmpty().Max()
         }.Max());
         TasksBootstrapped = false;
-        if (hasSave) Tasks.ResumeFromSavePoints();
+        if (hasSave)
+            foreach (var point in Tasks.ResumeFromSavePoints())
+                Map.RestoreSavePointPosition(point.MapId, (point.X, point.Y, point.Z));
         Tasks.EnsureStarted();
         Vehicles.Initialize(Guid);
         InstallQuestGates();

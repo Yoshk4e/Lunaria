@@ -27,6 +27,10 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
 
     public IReadOnlyCollection<(uint Type, uint Id)> Finished => _finished;
 
+    /// <summary>Supplies the position to remember when a task reaches a save point.</summary>
+    [Untracked]
+    public Func<TaskSavePosition>? RolePosition { get; set; }
+
     public int ProcessingCount => _processing.Count;
 
     public int FinishedCount => _finished.Count;
@@ -212,6 +216,12 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
             actions[action] = new TaskActionState(Progress: 0, Maximum(type, action));
         }
         return new TaskStepState(stepId, actions);
+    }
+
+    private TaskState EnterStep(TaskState state, ulong stepId)
+    {
+        var next = state with { CurrentStep = EnteredStep(state.Type, stepId, state.CurrentStep) };
+        return IsSavePoint(state.Type, stepId) ? next with { SavePosition = RolePosition?.Invoke() } : next;
     }
 
     private TaskStepState EnteredStep(uint type, ulong stepId, TaskStepState previous)
