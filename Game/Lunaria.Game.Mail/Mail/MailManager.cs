@@ -73,7 +73,8 @@ public sealed partial class MailManager(GameData assets) : TrackedObject
             TemplateId = entry.TemplateId,
             HasRcvAttach = entry.HasRcvAttach,
             Type = entry.Type,
-            ExpireTime = entry.ExpireTime,
+            // The client drops any mail whose expiry is in the past, so zero cannot mean "never" on the wire.
+            ExpireTime = entry.ExpireTime == 0 ? uint.MaxValue : entry.ExpireTime,
             TemplateContentParams = { entry.TemplateContentParams.Select(param => new MailTemplateContentParam {
                 Param = ByteString.CopyFromUtf8(param)
             }) },

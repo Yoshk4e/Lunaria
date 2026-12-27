@@ -165,4 +165,29 @@ public sealed class BattleRewardChestTests(QuestGameplayFixture fixture)
         Assert.Null(player.CollectionData(chest.UniqId));
         Assert.Single(player.Mails.Entries);
     }
+
+    [Fact]
+    public void ExpiredChestMailIsNotSentAsAlreadyExpired()
+    {
+        var (player, chest) = WinExposeBattle();
+        var now = player.UtcNow.AddSeconds(120);
+
+        player.AdvanceTime(now);
+
+        Assert.Null(player.CollectionData(chest.UniqId));
+        var mail = Assert.Single(player.MailData(0, -1));
+        Assert.True(mail.ExpireTime > now.ToUnixTimeSeconds());
+    }
+
+    [Fact]
+    public void MailWithAnExpiryKeepsItOnTheWire()
+    {
+        var (player, _) = WinExposeBattle();
+        var now = player.UtcNow;
+        var expiry = (uint)now.AddDays(1).ToUnixTimeSeconds();
+        var mail = player.Mails.SendSystem(player.Guid, [], important: false, now.ToUnixTimeSeconds(),
+            [new MailText("en_US", "Test", "Test", "Test")], expiry).Added!;
+
+        Assert.Equal(expiry, player.Mails.ToMailData(mail).ExpireTime);
+    }
 }
