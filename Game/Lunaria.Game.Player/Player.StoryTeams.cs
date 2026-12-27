@@ -91,7 +91,24 @@ public sealed partial class Player
     private bool CanChangeStoryTeamDuringBattle(EnmTmpTeamType type, TeamSrc source) =>
         type == EnmTmpTeamType.World && ActiveTemporaryTeam is null or { Type: EnmTmpTeamType.World }
             && StoryTeamStateOf(source.Src, source.SrcExt) == StoryTeamState.Active
+        || type == EnmTmpTeamType.Map && CanChangeMapTeam(source)
         || type == EnmTmpTeamType.None && CanClearStoryTeam();
+
+    /// <summary>
+    /// A quest step can swap the team of its map while the battle runs (P_MapTeamTable StepTmpTeam). The client may ask
+    /// ahead of the saved step, but not across an unfinished server gate.
+    /// </summary>
+    private bool CanChangeMapTeam(TeamSrc source)
+    {
+        if (ActiveTemporaryTeam is not { Type: EnmTmpTeamType.Map } || source.Src != Map.MapId
+            || assets.TmpTeams.MapTaskType(source.Src) is not {} type)
+            return false;
+
+        var taskId = assets.Tasks.TaskOfStep(type, source.SrcExt);
+        return Tasks.Processing.TryGetValue((type, taskId), out var task) && task.IsActivated
+            && (assets.Tasks.StepIndex(type, taskId, source.SrcExt) <= assets.Tasks.StepIndex(type, taskId, task.CurrentStep.StepId)
+                || Tasks.CanReachStep(type, taskId, source.SrcExt));
+    }
 
     private bool CanClearStoryTeam()
     {

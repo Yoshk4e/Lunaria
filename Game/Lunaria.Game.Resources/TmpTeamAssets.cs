@@ -60,6 +60,10 @@ public sealed class TmpTeamAssets
             _ => member.CharacterId
         };
     }
+    /// <summary>Quest type of the steps that change the team of a map.</summary>
+    public uint? MapTaskType(ulong mapId) => _maps.Map(mapId) is { } map
+        && _mapTeams.TryGetValue(map.MapTeamId, out var config) ? config.TaskType : null;
+
     public PTmpTeamTable? GetBySrc(uint id) => _teams.GetValueOrDefault(id);
 
     public PTmpTeamTable? Resolve(EnmTmpTeamType type, ulong source, ulong extension)
