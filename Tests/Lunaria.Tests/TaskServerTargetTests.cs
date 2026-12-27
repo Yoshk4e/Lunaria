@@ -109,7 +109,7 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
     [InlineData(ServerTarget.OpenCase, 4)]
     [InlineData(ServerTarget.GiveClue, 18)]
     [InlineData(ServerTarget.StartTask, 2)]
-    [InlineData(ServerTarget.ResetMonster, 3)]
+    [InlineData(ServerTarget.SetSavepoint, 5)]
     public void EveryStoryCommand_WaitsForReportAndDoesNotReplayAfterRewind(ServerTarget target, int expected)
     {
         var actions = Actions(target).ToArray();
@@ -118,12 +118,6 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
         {
             var player = new Player(1, Assets);
             AtAction(player, action);
-            if (target == ServerTarget.ResetMonster)
-            {
-                Assert.Equal(0, player.Map.BeginEnter(100001001001, 0).Code);
-                Assert.Equal(0, player.Map.FinishEnter());
-                player.Battles.StartPatrolCooldown(12020016, DateTimeOffset.MaxValue);
-            }
             Assert.Empty(player.SettleServerTargets());
             Completed(player, action);
             Assert.True(player.Tasks.HasAppliedEffect(action.TaskType, action.Id));
@@ -137,8 +131,8 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
                 TargetParameter.TryId(action.ServerParam1, out var clue);
                 Assert.Contains(clue, player.Cases.Processing[Assets.Cases.Clue(clue)!.CaseId].OwnedClues);
             }
-            if (target == ServerTarget.ResetMonster)
-                Assert.DoesNotContain(12020016L, player.Battles.PatrolCooldown);
+            if (target == ServerTarget.SetSavepoint)
+                Assert.Equal(ulong.Parse(action.ServerParam2), player.Map.Savepoint);
 
             var inventory = player.InventoryItems().ToArray();
             var wallet = player.Wallet.All().ToArray();
@@ -147,7 +141,6 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             var effects = player.Tasks.AppliedEffects.ToArray();
             AtAction(player, action);
             player.Tasks.LoadAppliedEffects(effects);
-            if (target == ServerTarget.ResetMonster) player.Battles.StartPatrolCooldown(12020016, DateTimeOffset.MaxValue);
             var replay = player.ReportTaskAction(action.TaskType, action.Id, 1);
             Assert.Equal(0, replay.Code);
             Assert.True(replay.Outcome!.Progress.Recorded);
@@ -157,8 +150,6 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             Assert.Equal(wallet, player.Wallet.All());
             Assert.Equal(characters, player.Characters.All);
             Assert.Equal(cases, player.Cases.ToCaseData());
-            if (target == ServerTarget.ResetMonster)
-                Assert.Contains(12020016L, player.Battles.PatrolCooldown);
         }
     }
 

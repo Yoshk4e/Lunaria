@@ -236,7 +236,7 @@ public sealed partial class TaskManager : TrackedObject
     public static bool IsCommand(int type) => (ServerTarget)type is
         ServerTarget.GiveItems or ServerTarget.TakeItems or ServerTarget.OpenCase
         or ServerTarget.GiveClue or ServerTarget.GiveEvidence or ServerTarget.DecryptEvidence
-        or ServerTarget.StartTask or ServerTarget.ResetMonster or ServerTarget.AdvanceCaseStage
+        or ServerTarget.StartTask or ServerTarget.SetSavepoint or ServerTarget.AdvanceCaseStage
         or ServerTarget.HideCase or ServerTarget.ResetTask
         or ServerTarget.PrepareMapSpawn or ServerTarget.DisableSettings or ServerTarget.RestoreSettings
         or ServerTarget.GrantAffinityGiftQuota;

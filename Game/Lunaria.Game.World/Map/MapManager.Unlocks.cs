@@ -43,6 +43,30 @@ public sealed partial class MapManager : TrackedObject
         return 0;
     }
 
+    /// <summary>
+    /// Quests set the savepoint before they leave a scripted world, so the way back leads there instead of the entrance.
+    /// </summary>
+    public int SetQuestSavepoint(ulong id)
+    {
+        if (_assets.Maps.Savepoint(id) is not { } npc || _assets.Maps.SavepointPos(id) is not { } pos)
+            return (int)EnmTextCode.EnmTextMapConfNotFound;
+
+        var code = UnlockSavepoint(id);
+
+        if (code != 0 && code != (int)EnmTextCode.EnmTextCollectionAlreadyOp)
+            return code;
+
+        Savepoint = id;
+
+        if (_assets.Maps.IsScriptedWorld(SpawnMap))
+        {
+            var map = ReturnPoint is { } origin && IsOnLevelOf(id, origin.MapId) ? origin.MapId : npc.MapId;
+            ReturnPoint = new MapReturnPoint(map, pos.X, pos.Y, pos.Z, IsSynced: true);
+        }
+
+        return 0;
+    }
+
     public int Activate(ulong id)
     {
         var code = UnlockSavepoint(id);
