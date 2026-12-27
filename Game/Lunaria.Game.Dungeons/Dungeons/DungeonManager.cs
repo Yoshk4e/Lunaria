@@ -290,12 +290,20 @@ public sealed partial class DungeonManager(GameData assets, GuidManager ids) : T
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsCountMax);
         }
 
-        if (settled && victory && dungeon.BattleId.Count > 0 && current.LastCompletedBattle != dungeon.BattleId[^1])
+        // The client settles a tutorial after its training battle (s_CSM_D_CharacterTrialGameplay.DealSettlement) and then
+        // goes on to an optional practice battle in the same run.
+        var tutorial = assets.Dungeons.KindOf(dungeonId) == DungeonKind.CharacterTutorial;
+
+        if (settled && victory && dungeon.BattleId.Count > 0
+            && (tutorial ? current.LastCompletedBattle == 0 : current.LastCompletedBattle != dungeon.BattleId[^1]))
+        {
+            Log.Flag("dungeon {DungeonId} settlement refused, last battle won {BattleId}", dungeonId, current.LastCompletedBattle);
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsFail);
+        }
 
         _lastRun = current;
         _lastVictory = settled && victory;
-        _current = null;
+        if (!tutorial || leave || !victory) _current = null;
         var rewards = new List<ItemGrant>();
 
         if (settled)
