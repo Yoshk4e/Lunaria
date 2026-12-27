@@ -42,18 +42,20 @@ public sealed class CollectionSnapshotTests(QuestGameplayFixture fixture)
     [Fact]
     public void TaskSnapshotKeepsPlacementData()
     {
-        const ulong taskObject = 41001004;
+        const ulong taskObject = 410040002;
         const ulong mapId = 100001001001;
         var player = new Player(1, fixture.Data);
         player.Map.Load(mapId, 0, [], [], (0, 0, 0));
-        player.Tasks.Load([(1u, 41001u, 4100108ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+        player.Tasks.Load([(1u, 41004u, 41004007ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
 
         var items = player.GetCollections([mapId], skipDynamic: false, DateTimeOffset.UtcNow);
 
         var item = Assert.Single(items, entry => entry.UniqId == taskObject);
-        Assert.Equal(30000u, item.CfgId);
+        Assert.Equal(3002u, item.CfgId);
         Assert.NotNull(item.Location);
         Assert.NotNull(item.Rotation);
         Assert.Equal(EnmCollectionFromType.EcollectFromTask, item.FromType);
+        Assert.DoesNotContain(player.GetCollections([205001001001], skipDynamic: false, DateTimeOffset.UtcNow),
+            entry => entry.UniqId == taskObject);
     }
 }
