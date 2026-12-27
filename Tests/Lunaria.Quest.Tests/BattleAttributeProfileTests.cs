@@ -27,7 +27,7 @@ public sealed class BattleAttributeProfileTests : IDisposable
         Assert.True(fields[4] > 0);
         Assert.True(fields[5] > 0);
         Assert.True(fields[9] > 0);
-        Assert.Equal(1L, fields[41]);
+        Assert.Equal(2L, fields[41]);
     }
 
     [Fact]

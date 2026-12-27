@@ -30,26 +30,31 @@ public sealed class MonsterBattleProfileTests(QuestGameplayFixture fixture)
         }
     }
 
-    [Fact]
-    public void PrologueWeaponsHaveDifferentStats()
+    // The first three rows are captured. The others come from the 0.14 C_MonsterFightAttributeTable, absent from the 1.0 client.
+    [Theory]
+    [InlineData(42011u, 279, 33, 200, 1350)]
+    [InlineData(35002u, 698, 26, 65, 4500)]
+    [InlineData(35003u, 698, 26, 200, 4500)]
+    [InlineData(33001u, 18000, 144, 50, 10000)]
+    [InlineData(70101u, 2880, 29, 200, 4000)]
+    public void ProfilesKeepSourceValues(uint id, long maxHp, long attack, long defense, long maxStun)
     {
-        var knife = Fields(fixture.Data.BattleData, 42011);
-        var gun = Fields(fixture.Data.BattleData, 42012);
-        var boss = Fields(fixture.Data.BattleData, 70101);
-        Assert.True(knife[4] > gun[4]);
-        Assert.True(knife[5] < gun[5]);
-        Assert.True(boss[4] > knife[4]);
-        Assert.True(boss[9] > knife[9]);
+        var fields = Fields(fixture.Data.BattleData, id);
+        Assert.Equal(maxHp, fields[4]);
+        Assert.Equal(attack, fields[5]);
+        Assert.Equal(defense, fields[6]);
+        Assert.Equal(maxStun, fields[9]);
     }
 
-    [Fact]
-    public void ShieldIsTougherThanRifleUser()
+    [Theory]
+    [InlineData(360070u, 36007u)]
+    [InlineData(360080u, 36008u)]
+    [InlineData(3100201u, 31002u)]
+    public void VariantsWithoutSourceRowsUseTheirBaseMonster(uint variant, uint original)
     {
-        var shield = Fields(fixture.Data.BattleData, 35002);
-        var rifle = Fields(fixture.Data.BattleData, 35003);
-        Assert.True(shield[4] > rifle[4]);
-        Assert.True(shield[6] > rifle[6]);
-        Assert.True(shield[9] > rifle[9]);
+        var expected = Fields(fixture.Data.BattleData, original);
+        var actual = Fields(fixture.Data.BattleData, variant);
+        Assert.Equal(expected.Where(field => field.Key > 2), actual.Where(field => field.Key > 2));
     }
 
     [Fact]
