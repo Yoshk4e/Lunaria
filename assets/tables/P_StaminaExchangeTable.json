@@ -1,0 +1,20 @@
+{
+  "P_StaminaExchangeTable": {
+    "1": {
+      "id": 1,
+      "staminaType": 2,
+      "exchangeCount": 60,
+      "moneyType": 3,
+      "costGroupId": 1,
+      "limitGroupId": 601
+    },
+    "2": {
+      "id": 2,
+      "staminaType": 1,
+      "exchangeCount": 60,
+      "moneyType": 3,
+      "costGroupId": 2,
+      "limitGroupId": 701
+    }
+  }
+}

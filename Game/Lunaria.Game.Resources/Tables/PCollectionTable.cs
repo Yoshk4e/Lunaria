@@ -20,11 +20,11 @@ public record PCollectionTable : TableRow
     public List<uint> LiquidValue { get; init; } = [];
     public List<uint> HealthTeamValue { get; init; } = [];
     public uint HealthCurValue { get; init; }
-    public CollectionStaminaType StaminaType { get; init; }
+    public StaminaType StaminaType { get; init; }
     public uint StaminaCost { get; init; }
 }
 
-public enum CollectionStaminaType
+public enum StaminaType
 {
     None = 0,
     Common = 1,

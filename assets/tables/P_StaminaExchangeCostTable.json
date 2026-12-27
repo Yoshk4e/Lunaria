@@ -1,0 +1,52 @@
+{
+  "P_StaminaExchangeCostTable": {
+    "1": {
+      "id": 1,
+      "groupId": 1,
+      "exchangeCount": 1,
+      "costCount": 60
+    },
+    "2": {
+      "id": 2,
+      "groupId": 1,
+      "exchangeCount": 5,
+      "costCount": 120
+    },
+    "3": {
+      "id": 3,
+      "groupId": 2,
+      "exchangeCount": 1,
+      "costCount": 60
+    },
+    "4": {
+      "id": 4,
+      "groupId": 2,
+      "exchangeCount": 2,
+      "costCount": 60
+    },
+    "5": {
+      "id": 5,
+      "groupId": 2,
+      "exchangeCount": 3,
+      "costCount": 120
+    },
+    "6": {
+      "id": 6,
+      "groupId": 2,
+      "exchangeCount": 4,
+      "costCount": 120
+    },
+    "7": {
+      "id": 7,
+      "groupId": 2,
+      "exchangeCount": 5,
+      "costCount": 120
+    },
+    "8": {
+      "id": 8,
+      "groupId": 2,
+      "exchangeCount": 6,
+      "costCount": 120
+    }
+  }
+}

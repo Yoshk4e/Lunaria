@@ -234,13 +234,13 @@ public sealed partial class Player
         if (template.StaminaCost == 0)
             return 0;
 
-        if (template.StaminaType == CollectionStaminaType.IntelCenter)
+        if (template.StaminaType == StaminaType.IntelCenter)
         {
             IntelRiskData();
             return IntelRisk.CheckSpend(template.StaminaCost);
         }
 
-        if (template.StaminaType != CollectionStaminaType.Common)
+        if (template.StaminaType != StaminaType.Common)
         {
             Log.Flag("collection template {Template} uses unavailable stamina type {StaminaType}", template.Id, template.StaminaType);
             return (int)EnmTextCode.EnmTextCmdForbiddenByServer;
@@ -253,7 +253,7 @@ public sealed partial class Player
 
     private void SpendCollectionStamina(PCollectionTable template, DateTimeOffset now)
     {
-        if (template.StaminaType == CollectionStaminaType.IntelCenter)
+        if (template.StaminaType == StaminaType.IntelCenter)
         {
             IntelRisk.Spend(template.StaminaCost);
             _changes.Add(IntelRiskNotification());
