@@ -33,6 +33,9 @@ public sealed partial class Player
         if (DailyMissions.AdvanceTime(now))
             messages.Add(new SCDailyMissionNtf { Data = DailyMissions.ToDailyMissionData(now) });
 
+        if (Limits.Refresh(now) > 0)
+            messages.Add(new SCLimitGroupNtf { Groups = { Limits.Groups(now) } });
+
         if (RespawnedCollections(now) is {} respawned) messages.Add(respawned);
         messages.AddRange(RespawnedPatrols(now));
         messages.AddRange(AdvanceExposeDay());

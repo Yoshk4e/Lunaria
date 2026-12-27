@@ -27,6 +27,8 @@ public sealed record GameplayPolicy
     public Dictionary<uint, uint> StoreGiftBindDiamondPrices { get; init; } = [];
     // Permanent task activities lack native start times; reset anchors are explicit server policy.
     public Dictionary<uint, DateTimeOffset> TaskActivityStarts { get; init; } = [];
+    // Fallback schedules keyed by the missing P_RefreshConfigTable ID.
+    public Dictionary<uint, LimitRefreshSchedule> LimitRefreshSchedules { get; init; } = [];
     public Dictionary<uint, uint> SkillCostItemOverrides { get; init; } = [];
     /// <summary>
     /// Automatic task starts suppressed by server policy, keyed by task type.
@@ -54,6 +56,10 @@ public sealed record GameplayPolicy
         if (policy.AffinityGifts is null)
             throw new ResourceException(path, "affinityGifts must be an object");
 
+        if (policy.LimitRefreshSchedules is null || policy.LimitRefreshSchedules.Any(pair =>
+                pair.Key == 0 || !Enum.IsDefined(pair.Value)))
+            throw new ResourceException(path, "invalid limit refresh schedules");
+
         if (policy.FriendDiscovery is null || policy.FriendDiscovery.SearchCooldownMilliseconds <= 0 ||
             policy.FriendDiscovery.RecommendationCandidateLimit <= 0)
             throw new ResourceException(path, "invalid friend discovery resource limits");
@@ -76,6 +82,12 @@ public enum ChargeCheckout
 {
     BindDiamond,
     Free
+}
+
+public enum LimitRefreshSchedule
+{
+    Daily = RefreshPeriod.Daily,
+    Weekly = RefreshPeriod.Weekly
 }
 
 /// <summary>Local request limits where no native server policy was exported.</summary>

@@ -93,9 +93,49 @@ public sealed class StaminaExchangeTests(QuestGameplayFixture fixture)
         Assert.Empty(player.DrainGameplayChanges());
     }
 
-    private Player NewPlayer(long balance = 1_000)
+    [Fact]
+    public void OnlineQuotaResetsNotifyAtTheDailyAndWeeklyBoundaries()
     {
-        var player = new Player(1, fixture.Data, new FixedTime());
+        var sundayReset = new DateTimeOffset(2026, 12, 27, 4, 0, 0, TimeSpan.Zero);
+        var mondayReset = sundayReset.AddDays(1);
+        var beforeSundayReset = sundayReset.AddSeconds(-1);
+        var player = NewPlayer();
+        player.Limits.Load([(IntelLimitGroup, 10, beforeSundayReset), (CommonLimitGroup, 6, beforeSundayReset)]);
+
+        Assert.Empty(player.AdvanceTime(beforeSundayReset).OfType<SCLimitGroupNtf>());
+        var daily = Assert.Single(player.AdvanceTime(sundayReset).OfType<SCLimitGroupNtf>());
+        Assert.Equal(0u, daily.Groups.Single(group => group.Id == CommonLimitGroup).Count);
+        Assert.Equal(10u, daily.Groups.Single(group => group.Id == IntelLimitGroup).Count);
+        Assert.Empty(player.AdvanceTime(mondayReset.AddSeconds(-1)).OfType<SCLimitGroupNtf>());
+
+        var weekly = Assert.Single(player.AdvanceTime(mondayReset).OfType<SCLimitGroupNtf>());
+        Assert.Equal(0u, weekly.Groups.Single(group => group.Id == IntelLimitGroup).Count);
+        Assert.Empty(player.AdvanceTime(mondayReset).OfType<SCLimitGroupNtf>());
+    }
+
+    [Theory]
+    [InlineData(CommonExchange, CommonLimitGroup, 6u, 27)]
+    [InlineData(IntelExchange, IntelLimitGroup, 10u, 28)]
+    public void FirstPurchaseAfterOfflineResetUsesTheStartingPrice(uint exchange, uint group, uint cap, int resetDay)
+    {
+        var reset = new DateTimeOffset(2026, 12, resetDay, 4, 0, 0, TimeSpan.Zero);
+        var clock = new FixedTime { CurrentTime = reset.AddSeconds(-1) };
+        var player = NewPlayer(clock: clock);
+        player.Progress.Load(player.Progress.TeamLevel, player.Progress.TeamExp, player.Progress.Satiety, 0, clock.CurrentTime);
+        player.IntelRisk.Load(new IntelRiskState(true, 0, clock.CurrentTime.ToUnixTimeSeconds()));
+        player.Limits.Load([(group, cap, clock.CurrentTime)]);
+
+        Assert.Equal((int)EnmTextCode.EnmTextCountGroupLimit, player.ExchangeStamina(exchange).Result);
+
+        clock.CurrentTime = reset;
+        Assert.Equal(0, player.ExchangeStamina(exchange).Result);
+        Assert.Equal(940L, player.Wallet.Balance(Currency));
+        Assert.Equal(1u, player.Limits.CountOf(group, reset));
+    }
+
+    private Player NewPlayer(long balance = 1_000, TimeProvider? clock = null)
+    {
+        var player = new Player(1, fixture.Data, clock ?? new FixedTime());
         player.Wallet.Load([(Currency, balance)]);
         return player;
     }
@@ -108,6 +148,8 @@ public sealed class StaminaExchangeTests(QuestGameplayFixture fixture)
 
     private sealed class FixedTime : TimeProvider
     {
-        public override DateTimeOffset GetUtcNow() => Now;
+        public DateTimeOffset CurrentTime { get; set; } = Now;
+
+        public override DateTimeOffset GetUtcNow() => CurrentTime;
     }
 }

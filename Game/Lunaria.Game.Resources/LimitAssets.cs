@@ -10,13 +10,17 @@ public sealed class LimitAssets
     public LimitAssets(
         IReadOnlyDictionary<string, PLimitGroupTable> groups,
         IReadOnlyDictionary<string, PRefreshConfigTable> refreshes,
-        IReadOnlyDictionary<string, PCollectionRewardLimitTable> collections
+        IReadOnlyDictionary<string, PCollectionRewardLimitTable> collections,
+        IReadOnlyDictionary<uint, LimitRefreshSchedule> fallbackSchedules
     )
     {
         foreach (var row in refreshes.Values)
         {
             _periods[row.Id] = new RefreshPeriod(row.Id, row.RefreshType, row.Param01, row.Param02);
         }
+
+        foreach (var (id, schedule) in fallbackSchedules)
+            _periods.TryAdd(id, new RefreshPeriod(id, (int)schedule, Param01: 0, Param02: 0));
 
         foreach (var row in groups.Values)
         {
