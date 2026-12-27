@@ -13,9 +13,13 @@ public sealed partial class CollectionManager : TrackedObject
 
         var status = assets.Collections.AutoDestroys(node.Cfg) ? EnmCollectionStatus.EcsDestroyed : EnmCollectionStatus.EcsCollected;
         var next = node with { Status = status, StatusTime = now };
-        _nodes[uniq] = next;
         _gathered.Add(node.Cfg);
-        _collectedInstances.Add(uniq);
+
+        if (!_battleChests.Remove(uniq))
+        {
+            _nodes[uniq] = next;
+            _collectedInstances.Add(uniq);
+        }
 
         Log.Event("collection {UniqId} with config {ConfigId} collected, new status {Status}", uniq, node.Cfg, status);
         return (0, next);
@@ -27,7 +31,9 @@ public sealed partial class CollectionManager : TrackedObject
             return (code, null);
 
         var next = node with { Status = EnmCollectionStatus.EcsDestroyed, StatusTime = now };
-        _nodes[uniq] = next;
+
+        if (!_battleChests.Remove(uniq))
+            _nodes[uniq] = next;
 
         return (0, next);
     }

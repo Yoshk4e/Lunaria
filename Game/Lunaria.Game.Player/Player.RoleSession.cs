@@ -63,6 +63,7 @@ public sealed partial class Player
             Skills.GrantStarter(Characters);
         }
         Mails.SweepExpired(now.ToUnixTimeSeconds());
+        CollectExpiredBattleChests(now, notifyRemoval: false);
         ReissueExpiredBigMonthCardRewards(now);
         SettleLevelMilestones();
         Progress.Regenerate(now);

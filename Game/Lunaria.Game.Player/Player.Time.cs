@@ -46,6 +46,7 @@ public sealed partial class Player
         if (IntelRisk.Settle(now, Butlers.Scalar(Resources.Tables.ButlerSkillEffect.IntelStaminaLimit, Houses.IsOwned)))
             messages.Add(IntelRiskNotification());
 
+        CollectExpiredBattleChests(now, notifyRemoval: true);
         messages.AddRange(SettleMonthCards(now));
 
         if (TasksBootstrapped)

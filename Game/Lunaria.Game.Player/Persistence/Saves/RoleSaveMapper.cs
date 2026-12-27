@@ -38,6 +38,7 @@ internal static class RoleSaveMapper
         Shop = CaptureShop(player),
         Gacha = CaptureGacha(player),
         Collections = CaptureCollections(player),
+        BattleChests = player.Collections.PendingBattleChests,
         Quests = CaptureQuests(player),
         Cases = CaptureCases(player),
         Achievements = CaptureAchievements(player),
@@ -230,6 +231,8 @@ internal static class RoleSaveMapper
         new("gacha", player => System.Text.Json.JsonSerializer.Serialize(CaptureGacha(player), SaveJson.Options),
             player => player.Changes.IsChanged("Gacha")),
         new("collections", player => System.Text.Json.JsonSerializer.Serialize(CaptureCollections(player), SaveJson.Options),
+            player => player.Changes.IsChanged("Collections")),
+        new("battle_chests", player => System.Text.Json.JsonSerializer.Serialize(player.Collections.PendingBattleChests, SaveJson.Options),
             player => player.Changes.IsChanged("Collections")),
         new("quests", player => System.Text.Json.JsonSerializer.Serialize(CaptureQuests(player), SaveJson.Options),
             player => player.Changes.IsChanged("Tasks")),
@@ -696,6 +699,7 @@ internal static class RoleSaveMapper
                 (row.X, row.Y, row.Z))));
         player.Collections.LoadGathered(document.GatheredCollections);
         player.Collections.LoadCollectedInstances(document.CollectedInstances);
+        player.Collections.LoadBattleChests(document.BattleChests);
         player.RestoreGameTime(document.GameTimeMinutes);
         player.LoadWeather(document.CurrentWeather);
         player.LoadPendingRewardMail(document.PendingRewardMail);

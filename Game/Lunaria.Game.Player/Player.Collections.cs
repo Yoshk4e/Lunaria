@@ -23,8 +23,11 @@ public sealed partial class Player
             nodes = nodes.Concat(ActiveTaskCollections().Where(task => blocks.Any(block => TaskManager.MatchesMap(task.MapId, block)))
                 .Select(task => Collections.Get(task.Id)!));
 
+        if (!skipDynamic)
+            nodes = nodes.Concat(Collections.BattleChests(blocks));
+
         return nodes.DistinctBy(node => node.Uniq)
-            .Select(node => Collections.IsTaskObject(node.Uniq)
+            .Select(node => Collections.IsTaskObject(node.Uniq) || Collections.IsBattleChest(node.Uniq)
                 ? Collections.ToOneCollectionData(node)
                 // Lua reconstructs static placements from its table; the list only needs identity and current state.
                 : new OneCollectionData { UniqId = node.Uniq, Status = node.Status })
@@ -130,15 +133,7 @@ public sealed partial class Player
         if (quota != 0)
             return (quota, null);
 
-        if (template.StaminaCost > 0)
-        {
-            var spent = Progress.SpendStamina(checked((int)template.StaminaCost), now);
-
-            if (spent != 0)
-                throw new InvalidOperationException("Collection stamina changed after validation.");
-
-            Gameplay.Publish(new StaminaSpent(template.StaminaCost));
-        }
+        SpendCollectionStamina(template, now);
 
         var delivery = GrantRewards(assets.Collections.Rewards(node.Cfg, RandomSources.Loot), EnmItemReason.EnmItemChangeCollect);
 
@@ -200,6 +195,12 @@ public sealed partial class Player
         if (template.StaminaCost == 0)
             return 0;
 
+        if (template.StaminaType == CollectionStaminaType.IntelCenter)
+        {
+            IntelRiskData();
+            return IntelRisk.CheckSpend(template.StaminaCost);
+        }
+
         if (template.StaminaType != CollectionStaminaType.Common)
         {
             Log.Flag("collection template {Template} uses unavailable stamina type {StaminaType}", template.Id, template.StaminaType);
@@ -209,5 +210,25 @@ public sealed partial class Player
         if (Progress.Regenerate(now) > 0)
             Gameplay.Publish(new StaminaChanged(Progress.Stamina));
         return template.StaminaCost <= Progress.Stamina ? 0 : (int)EnmTextCode.EnmTextStaminaNotEnough;
+    }
+
+    private void SpendCollectionStamina(PCollectionTable template, DateTimeOffset now)
+    {
+        if (template.StaminaType == CollectionStaminaType.IntelCenter)
+        {
+            IntelRisk.Spend(template.StaminaCost);
+            _changes.Add(IntelRiskNotification());
+
+            RecordProgress(
+                assets.Unlocks.CountEvents(GlobalEventSub.RiskValueCost).Concat(assets.Unlocks.CountEvents(GlobalEventSub.RiskValueCostTotal)),
+                template.StaminaCost);
+        }
+        else if (template.StaminaCost > 0)
+        {
+            if (Progress.SpendStamina(checked((int)template.StaminaCost), now) != 0)
+                throw new InvalidOperationException("Collection stamina changed after validation.");
+
+            Gameplay.Publish(new StaminaSpent(template.StaminaCost));
+        }
     }
 }

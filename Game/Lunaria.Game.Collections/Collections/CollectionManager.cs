@@ -84,6 +84,9 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
     /// <summary>Current state of a placed object, or null if the id has no placement.</summary>
     public CollectionState? Get(ulong uniq)
     {
+        if (_battleChests.TryGetValue(uniq, out var chest))
+            return chest;
+
         if (_nodes.TryGetValue(uniq, out var node))
             return node;
 
@@ -141,6 +144,9 @@ public sealed partial class CollectionManager(GameData assets) : TrackedObject
 
     public OneCollectionData ToOneCollectionData(CollectionState node)
     {
+        if (node.Uniq >= DynamicBeginUid && PlacementOf(node.Uniq) is null)
+            return ToBattleChestData(node);
+
         var placed = PlacementOf(node.Uniq);
 
         return new OneCollectionData {

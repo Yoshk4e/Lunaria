@@ -15,6 +15,9 @@ public sealed record PBattleFieldRewardGroupTable : TableRow
     public uint WorldLevelLowerLimit { get; init; }
     public uint DropId { get; init; }
 
+    /// <summary>P_CollectionTable chest left on the battlefield after a victory.</summary>
+    public uint ChestCollectionId { get; init; }
+
     /// <summary>Daily cap group. Not enforced yet.</summary>
     public uint RewardLimitId { get; init; }
 
