@@ -26,9 +26,9 @@ public sealed partial class BattleLifecycleTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task DuplicateIdsWithinAListAreRejected(bool monsters)
+    [InlineData(false, (int)EnmTextCode.EnmTextInvalidArgs)]
+    [InlineData(true, 0)]
+    public async Task OnlyCharacterIdsMustBeUnique(bool monsters, int expected)
     {
         var player = EnterStoryBattle(EnmGender.Male);
         var actor = player.CurrentTeamMembers().First();
@@ -40,7 +40,22 @@ public sealed partial class BattleLifecycleTests
             BattleUid = player.CurrentBattle!.Uid, SegmentId = 1, StartFrame = 1, EndFrame = 1, State = snapshot
         };
 
-        Assert.Equal((int)EnmTextCode.EnmTextInvalidArgs, (await Reporter().Receive(Context(player), report)).Ret);
+        Assert.Equal(expected, (await Reporter().Receive(Context(player), report)).Ret);
+    }
+
+    [Theory]
+    [InlineData(0u, 0)]
+    [InlineData(4u, (int)EnmTextCode.EnmTextBattleVerifyFrameRangeInvalid)]
+    [InlineData(5u, 0)]
+    public async Task OnlyStampedSnapshotsMustFitTheFrameRange(uint frame, int expected)
+    {
+        var player = EnterStoryBattle(EnmGender.Male);
+        var report = new CSBattleLogReport {
+            BattleUid = player.CurrentBattle!.Uid, SegmentId = 1, StartFrame = 5, EndFrame = 9,
+            State = new PBBattleState { FrameId = frame }
+        };
+
+        Assert.Equal(expected, (await Reporter().Receive(Context(player), report)).Ret);
     }
 
     [Fact]
