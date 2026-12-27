@@ -26,6 +26,7 @@ public sealed partial class Player
         var expiredMail = Mails.SweepExpired(now.ToUnixTimeSeconds());
         if (expiredMail.Count > 0) messages.Add(new SCMailAddDelNft { DelMailIds = { expiredMail } });
         RetryPendingRewardMail(now);
+        DeliverSystemMails(now);
         ReissueExpiredBigMonthCardRewards(now);
         RetryStoredCreatures();
         RetryStoredMotives(now);

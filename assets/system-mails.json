@@ -1,0 +1,188 @@
+[
+  {
+    "id": "pre-registration",
+    "sendAt": "2026-12-11T19:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 11051011, "count": 1 },
+      { "itemId": 21100001, "count": 20 },
+      { "itemId": 11201003, "count": 10 },
+      { "itemId": 1, "count": 80000 }
+    ],
+    "mail": {
+      "title": "\"Global Pre-Registration Milestone\" Reward Distribution",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\nAll global pre-registration and official social media follower milestones for Silver Palace have now been successfully achieved. Thank you for your interest and support!\nYour rewards have been sent via in-game mail. Please remember to claim them in time.\n\nWelcome back to Silvernia. We look forward to crossing paths with you in the city.",
+      "important": true,
+      "expirationDays": 180
+    }
+  },
+  {
+    "id": "survey-1",
+    "sendAt": "2026-12-11T19:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 1, "count": 50000 }
+    ],
+    "mail": {
+      "title": "Survey Completion Rewards",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\nThank you for your continued support of Silver Palace!\n<S_Mail_24>Please claim the survey completion rewards attached to this mail.</>",
+      "important": true,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "survey-3",
+    "sendAt": "2026-12-11T19:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 770002, "count": 60 }
+    ],
+    "mail": {
+      "title": "Survey Completion Rewards",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\nThank you for your continued support of Silver Palace!\n<S_Mail_24>Please claim the survey completion rewards attached to this mail.</>",
+      "important": true,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "survey-2",
+    "sendAt": "2026-12-11T19:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 770002, "count": 60 }
+    ],
+    "mail": {
+      "title": "Survey Completion Rewards",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\nThank you for your continued support of Silver Palace!\n<S_Mail_24>Please claim the survey completion rewards attached to this mail.</>",
+      "important": true,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "welcome-gift-1",
+    "sendAt": "2026-12-15T10:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 21100002, "count": 10 }
+    ],
+    "mail": {
+      "title": "A Welcome Gift for Detectives (1/3)",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\n\nWelcome back to Silvernia!\n\nAs the curtain rises, so too does the grand opening celebration of Silver Palace. We're delighted to give you a glimpse of everything this revitalised side of Silvernia has to offer. Here, you will find mysteries waiting to be solved, perplexing cases shrouded in intrigue, and countless sights worth stopping to admire. We hope you will find joy in piecing together clues and uncovering the truth, while also creating stories of your own through every stroll and encounter in the city's streets and alleyways.\nWe have also received a great deal of feedback and suggestions from our Detectives. Please rest assured that we will continue to pay close attention to your feedback and work hard to provide everyone with an even better experience in the future.\n\n<S_Mail_24>Enclosed Gift:\n • Judgement Shot ×10</>\n\nWe hope this small token of our appreciation will help you uncover more clues, forge new partnerships and work together to uncover the truth behind this city.",
+      "important": true,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "welcome-gift-2",
+    "sendAt": "2026-12-16T10:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 21100005, "count": 10 }
+    ],
+    "mail": {
+      "title": "A Welcome Gift for Detectives (2/3)",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\n\nThe launch celebration of Silver Palace is still in full swing. Thank you for your continued interest and support.\nToday's celebratory rewards have arrived! Please accept this small token of our appreciation, prepared especially for you.\n\n<S_Mail_24>Enclosed Gift:\nDeduction Shot ×10</>\n\nMay this gift aid you in your investigations and accompany you as you uncover more mysteries and truths hidden within Silvernia.",
+      "important": false,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "firtho-parcel",
+    "sendAt": "2026-12-16T20:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 21308001, "count": 10 }
+    ],
+    "mail": {
+      "title": "Sparrow Post: Parcel From Firtho",
+      "from": "Firtho",
+      "content": "It's been three years, and you're still the same. The moment a case comes along, your sleeping habits go straight out the window.\n\nIf I were to lecture you about it, I suspect all I'd get in return is a dismissive little \"Look who's talking.\" But as your doctor, I can't very well let you carry on treating yourself like this.\n\nI had a few spare vials of Stabiliser lying around. Came across them while taking stock, so I thought I'd pass them on to you. Since you're so determined to see this through to the bitter end, the least I can do is make sure you are fit to face whatever lies ahead. Try not to get yourself hurt.\n\nAnd when all is said and done, do remember to get some proper rest for once.\n\nFirtho",
+      "important": false,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "welcome-gift-3",
+    "sendAt": "2026-12-17T10:00:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 21100002, "count": 10 }
+    ],
+    "mail": {
+      "title": "A Welcome Gift for Detectives (3/3)",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\n\nThe launch celebration of Silver Palace is still in full swing. Thank you for your continued interest and support.\nToday's celebratory rewards have arrived! Please accept this small token of our appreciation, prepared especially for you.\n\n<S_Mail_24>Enclosed Gift:\nJudgement Shot ×10</>\n\nMay this gift aid you in your investigations and accompany you as you uncover more mysteries and truths hidden within Silvernia.",
+      "important": false,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "tinsley-fix",
+    "sendAt": "2026-12-19T16:45:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 770002, "count": 100 }
+    ],
+    "mail": {
+      "title": "Tinsley Issue Fix Compensation",
+      "from": "Silver Palace Operations Team",
+      "content": "The issue where the character Tinsley would fail to exit the Artillery Form when there was insufficient Ammunition for \"Triple Steel Shot\" has been fixed via a live update.\nWe sincerely apologize for any inconvenience caused. Thank you for your patience and understanding, Detective.\n<S_Mail_24>The relevant compensation for these fixes has been sent along with this mail. Please claim it in time.</>",
+      "important": false,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "studio-letter",
+    "sendAt": "2026-12-19T18:00:00+08:00",
+    "unlockedBy": "GachaUI",
+    "rewards": [
+      { "itemId": 60200001, "count": 1 },
+      { "itemId": 60200002, "count": 1 }
+    ],
+    "mail": {
+      "title": "A Letter From the Studio: A Gift for You",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\n\nSince the story of Silver Palace began, we have received a great deal of feedback and suggestions from Detectives like you. We know that every thoughtfully written comment and every heartfelt piece of feedback reflects your care for this city. They also help us better understand where we should focus our efforts moving forward.\nThe curtain has only just risen, and there are still many details in Silvernia that we hope to refine. We will continue to listen carefully to your voices and work tirelessly to improve your gaming experience, making life in this city all the more comfortable and enjoyable. We hope you will continue to enjoy all that lies ahead for Silvernia.\nTo express our gratitude for your continued interest and support, we have prepared a special gift for you. May it help you uncover more clues, forge new partnerships and work together to uncover the truth behind this city.\n\n<S_Mail_24>Enclosed Gift:</>\nAssistant Résumé Folder (5-Star) ×1\nUse this to select one of the following 5-star characters to be your Partner: Cynthia II, Rex, Gratia, Morgane, or Tinsley. (Character duplicates obtained will be converted into the corresponding Traits instead.)\nMysteries of the Unwitting (5-Star) ×1\n(Use this to obtain one of the follow 5-star Motives: The Daydream Mystery, The Ordinance Mystery, The Chivalry Mystery, The Love and Death Mystery, or The Unrecognised Gear Mystery.)\n\n※ Items will be delivered via in-game mail. Once claimed, they can be used under Inventory > Valuables.\n\nMuch still lies ahead on the road before us. Silver Studio will continue to listen to your feedback and refine your gaming experience. We look forward to writing a brand-new chapter of Silvernia together with you.",
+      "important": true,
+      "expirationDays": 180
+    }
+  },
+  {
+    "id": "revelation-fix",
+    "sendAt": "2026-12-19T18:00:00+08:00",
+    "unlockedBy": "GachaUI",
+    "rewards": [
+      { "itemId": 21100002, "count": 10 },
+      { "itemId": 21100005, "count": 10 },
+      { "itemId": 21100001, "count": 10 }
+    ],
+    "mail": {
+      "title": "Revelation: Fix Compensation",
+      "from": "Silver Palace Operations Team",
+      "content": "Dear Detective,\n\nThe abnormal issues affecting Limited-Time Repertoire and Limited-Time Monologue in Revelation under certain circumstances have now been fixed.\nAs compensation for this issue, we are sending you Judgement Shot ×10, Deduction Shot ×10, and Simulation Shot ×10 with this message. Please check your in-game mail.\n\nThank you for your understanding and support.",
+      "important": true,
+      "expirationDays": 30
+    }
+  },
+  {
+    "id": "character-fixes",
+    "sendAt": "2026-12-24T19:20:00+08:00",
+    "unlockedBy": "MailUI",
+    "rewards": [
+      { "itemId": 770002, "count": 100 }
+    ],
+    "mail": {
+      "title": "Compensation for Character Issues",
+      "from": "Silver Palace Operations Team",
+      "content": "Some issues affecting the combat experience of certain characters have been fixed in an update.\nPlease refer to the in-game announcements for full details of the fixes.\nWe sincerely apologize for any inconvenience caused. Thank you for your patience and understanding, Detective.\n<S_Mail_24>The relevant compensation for these fixes has been sent along with this mail. Please claim it in time.</>",
+      "important": false,
+      "expirationDays": 30
+    }
+  }
+]

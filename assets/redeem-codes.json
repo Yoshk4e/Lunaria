@@ -11,7 +11,13 @@
       { "itemId": 11300001, "count": 1 },
       { "itemId": 11300002, "count": 1 },
       { "itemId": 11300000, "count": 1 }
-    ]
+    ],
+    "mail": {
+      "title": "\"Where Shadows Whisper\" Silver Palace Preview Livestream Revelation Rewards and a Thank-You Letter to Our Players",
+      "from": "Silver Studio",
+      "content": "Dear Detective,\nWelcome to Silvernia.\nEver since we first unveiled Silver Palace, you've been with us every step of the way, from pre-registering and following our updates to sharing your thoughts and leaving us messages. Your support and excitement have meant the world to us, and they've inspired our team to keep moving forward.\nNow, a new chapter in this city's story is about to begin, and you'll be the one to write it. As promised, we've prepared a special set of \"Revelation\" rewards to help you on your journey as you solve cases, uncover clues, and get closer to the truth.",
+      "important": true
+    }
   },
   {
     "code": "SP1214",

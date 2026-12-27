@@ -33,6 +33,19 @@ public sealed class RedeemCodeTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void ACodeUsesTheClientTemplateUnlessItHasItsOwnMail()
+    {
+        var player = new Player(1, fixture.Data);
+
+        Assert.Equal(EnmTextCode.EnmTextOk, player.RedeemCode("SP777"));
+        Assert.Equal((31100018u, (uint)EMailType.EnmMailTypeTemplate), player.Mails.Entries.Select(mail => (mail.TemplateId, mail.Type)).Single());
+
+        Assert.Equal(EnmTextCode.EnmTextOk, player.RedeemCode("SILVERPALACE1214"));
+        var letter = Assert.Single(player.Mails.Entries, mail => mail.Type == (uint)EMailType.EnmMailTypeSys);
+        Assert.Equal(("Silver Studio", true, 0u), (letter.Contents[0].From, letter.Important, letter.ExpireTime));
+    }
+
+    [Fact]
     public void ACodeWorksOncePerCharacter()
     {
         var player = new Player(1, fixture.Data);

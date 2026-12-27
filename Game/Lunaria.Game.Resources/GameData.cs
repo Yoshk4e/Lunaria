@@ -397,6 +397,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public GachaAssets Gacha { get; private set; } = null!;
     public NoticeAssets Notices { get; private set; } = null!;
     public RedeemCodeAssets RedeemCodes { get; private set; } = null!;
+    public SystemMailAssets SystemMails { get; private set; } = null!;
     public CollectionAssets Collections { get; private set; } = null!;
     public GemAssets Gems { get; private set; } = null!;
     public ExposeAssets Expose { get; private set; } = null!;
@@ -567,6 +568,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             Path.Combine(assetsDir, "banners.json"));
         Notices = new NoticeAssets(Path.Combine(assetsDir, "notices.json"));
         RedeemCodes = new RedeemCodeAssets(Path.Combine(assetsDir, "redeem-codes.json"), Items);
+        SystemMails = new SystemMailAssets(Path.Combine(assetsDir, "system-mails.json"), Items);
 
         Collections = new CollectionAssets(PCollectionTable, PCollectionDropTable, PWorldCollectObjTable,
             PTaskPersistentTableQuestMain.Values.Concat<PTaskPersistentTable>(PTaskPersistentTablePOIQuest.Values), PDropTableSystem.Values,
