@@ -600,7 +600,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         HouseDispatch = new HouseDispatchAssets(this);
         Profiles = new ProfileAssets(this);
         Settings = new SettingAssets(this);
-        Worlds = new WorldAssets(CWorldData);
+        Worlds = new WorldAssets(CWorldData, PMapDataTable.Values);
         TaskAcceptance = new TaskAcceptanceAssets(this);
 
         SignIn = new SignInAssets(Activities, PSignInActivityRewardTable, Items);
