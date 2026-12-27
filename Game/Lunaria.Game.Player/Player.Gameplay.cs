@@ -71,6 +71,8 @@ public sealed partial class Player
     /// </summary>
     public void AcceptHouseNotifications() => _houseListRequested = true;
 
+    private void HoldHouseNotifications() => _houseListRequested = false;
+
     public IReadOnlyList<IMessage> DrainGameplayChanges()
     {
         var changes = _changes.Drain();
