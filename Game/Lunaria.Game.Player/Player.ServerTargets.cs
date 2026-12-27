@@ -120,7 +120,8 @@ public sealed partial class Player : TrackedObject
         switch (target)
         {
             case ServerTarget.ArriveMap:
-                if (hasId && Map.Phase == MapPhase.Loaded && Map.MapId == id) result = 1;
+                // Coming back to the agency enters another region of the open world than the one named by the step.
+                if (hasId && Map.Phase == MapPhase.Loaded && assets.Maps.ShareLevel(Map.MapId, id)) result = 1;
                 break;
             case ServerTarget.TeamLevel:
                 if (hasId && id > 0 && Progress.TeamLevel >= id) result = 1;

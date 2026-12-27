@@ -315,6 +315,21 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     }
 
     [Theory]
+    [InlineData(100001001001ul, true)]
+    [InlineData(100001004001ul, true)]
+    [InlineData(203001001001ul, false)]
+    public void ReturningToAnyRegionOfTheOpenWorldArrivesThere(ulong map, bool arrives)
+    {
+        const ulong returnAction = 4100800300;
+        var player = AtAction(returnAction);
+        player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+        Assert.Equal(0, player.Map.FinishEnter());
+
+        Assert.Equal(arrives, player.SettleServerTargets().Any(result => result.Progress.SettledActions.Any(row => row.ActionId == returnAction)));
+    }
+
+    [Theory]
     [InlineData(ServerTarget.ShopPurchase)]
     public void SuccessfulGameplayEventsSatisfyTheirNativeObjectives(ServerTarget target)
     {
