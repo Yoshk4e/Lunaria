@@ -114,7 +114,8 @@ public sealed partial class CharacterManager(GameData assets) : TrackedObject
         Level = character.Level,
         Exp = character.Exp,
         BreakLevel = character.BreakLevel,
-        MotiveUniqId = character.MotiveUniqId
+        MotiveUniqId = character.MotiveUniqId,
+        SkinId = EquippedSkin(character.InstId)
     };
 
     /// <summary>Attributes of an owned character, optionally with run-scoped vitals instead of its own.</summary>

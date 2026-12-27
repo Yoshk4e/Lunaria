@@ -243,6 +243,23 @@ public sealed partial class Player
                     // Duplicate skin tokens remain inventory items; no conversion reward is defined natively.
                     break;
 
+                case ItemUseType.AddCharacterSkin:
+                    var characterSkinCode = CheckCharacterSkinItem(grant.ItemId);
+                    if (characterSkinCode == 0)
+                    {
+                        UnlockCharacterSkin(assets.CharacterSkins.ForToken(grant.ItemId)!, reason);
+                        Acquired(grant.ItemId, 1);
+                        if (grant.Count == 1) continue;
+
+                        grant = grant with { Count = grant.Count - 1 };
+                    }
+                    else if (characterSkinCode != (int)EnmTextCode.EnmTextCharacterSkinAlreadyUnlocked)
+                    {
+                        undelivered.Add(grant);
+                        continue;
+                    }
+                    break;
+
                 case ItemUseType.AddSilverCreature: {
                     uint added = 0;
 

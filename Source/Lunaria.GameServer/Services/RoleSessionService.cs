@@ -10,13 +10,12 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
     public async Task<SCCharacterListRsp> CharacterListAsync(NetContext ctx)
     {
         if (!ctx.Player.IsLoggedIn) return new SCCharacterListRsp { Result = (int)EnmTextCode.EnmTextNotAccLogin };
-        if (ctx.Player.HasActiveRole) return new SCCharacterListRsp { Result = 0, List = { ctx.Player.Characters.ListData() } };
+        if (ctx.Player.HasActiveRole) return ctx.Player.Characters.RosterData();
         if (ctx.Player.Roles.Newest() is not {} newest) return new SCCharacterListRsp { Result = 0 };
 
         try
         {
-            return new SCCharacterListRsp
-                { Result = 0, List = { await store.PreviewCharactersAsync(ctx.Player, newest.Id).ConfigureAwait(false) } };
+            return await store.PreviewCharacterListAsync(ctx.Player, newest.Id).ConfigureAwait(false);
         }
         catch (Exception ex)
         {

@@ -111,6 +111,19 @@ public sealed partial class Player
             return new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
         }
 
+        if ((ItemUseType)item.UseType == ItemUseType.AddCharacterSkin)
+        {
+            if (count != 1 || parameters.Count != 0) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (held == 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+            var code = CheckCharacterSkinItem(itemId);
+            if (code != 0) return reject with { Code = code };
+            if (Bag.Remove(itemId, 1, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+            UnlockCharacterSkin(assets.CharacterSkins.ForToken(itemId)!, EnmItemReason.EnmItemChangeUse);
+            return new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
         if ((ItemUseType)item.UseType == ItemUseType.AddRiskValue)
         {
             if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };

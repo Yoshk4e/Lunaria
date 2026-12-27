@@ -10,6 +10,8 @@ namespace Lunaria.Game.Player.Persistence.Saves;
 
 internal static class RoleSaveMapper
 {
+    internal const string CharacterSkinSection = "character_skins";
+
     public static RoleSaveDocument Capture(Player player) => new() {
         SchemaVersion = CaptureSchemaVersion(player),
         MotiveAppearance = player.Motives.Appearance,
@@ -26,6 +28,7 @@ internal static class RoleSaveMapper
         CollectedInstances = player.Collections.CollectedInstances.Order().ToArray(),
         Progress = CaptureProgress(player),
         CharacterVitals = CaptureCharacterVitals(player),
+        CharacterSkins = player.Characters.SkinSave,
         Map = CaptureMap(player),
         Teams = CaptureTeams(player),
         CurrentTeam = CaptureCurrentTeam(player),
@@ -207,6 +210,8 @@ internal static class RoleSaveMapper
         new("progress", player => System.Text.Json.JsonSerializer.Serialize(CaptureProgress(player), SaveJson.Options),
             player => player.Changes.IsChanged("Progress")),
         new("character_vitals", player => System.Text.Json.JsonSerializer.Serialize(CaptureCharacterVitals(player), SaveJson.Options),
+            player => player.Changes.IsChanged("Characters")),
+        new(CharacterSkinSection, player => System.Text.Json.JsonSerializer.Serialize(player.Characters.SkinSave, SaveJson.Options),
             player => player.Changes.IsChanged("Characters")),
         new("map", player => System.Text.Json.JsonSerializer.Serialize(CaptureMap(player), SaveJson.Options),
             player => player.Changes.IsChanged("Map")),
@@ -676,6 +681,7 @@ internal static class RoleSaveMapper
 
         player.Characters.LoadVitals(document.CharacterVitals
             .Select(vital => (vital.InstId, vital.Hp, vital.PermanentLiquid)));
+        player.Characters.LoadSkins(document.CharacterSkins);
 
         player.Teams.Load(
             document.Teams.Select(ToTeamState),

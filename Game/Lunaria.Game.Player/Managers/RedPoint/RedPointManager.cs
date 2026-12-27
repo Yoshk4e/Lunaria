@@ -31,6 +31,7 @@ public enum ServerRedPoint : uint
     GachaSelfSelect = 10200,
     CharacterNew = 11001,
     CharacterBreak = 11101,
+    CharacterSkinNew = 11103,
     Constellation1 = 11401,
     Constellation2 = 11402,
     Constellation3 = 11403,

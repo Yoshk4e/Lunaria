@@ -49,5 +49,6 @@ public enum ItemUseType
     AddProfileDecoration = 27,
     AddLockPickingExp = 29,
     ConvertFurniture = 31,
-    AddVehicleSkin = 34
+    AddVehicleSkin = 34,
+    AddCharacterSkin = 35
 }

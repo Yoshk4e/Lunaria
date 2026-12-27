@@ -80,6 +80,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("character_vitals")]
     public IReadOnlyList<CharacterVitalSave> CharacterVitals { get; init; } = [];
 
+    [JsonPropertyName(RoleSaveMapper.CharacterSkinSection)]
+    public Lunaria.Game.Characters.CharacterSkinSave? CharacterSkins { get; init; }
+
     [JsonPropertyName("map")]
     public MapSave? Map { get; init; }
 

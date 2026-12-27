@@ -1,3 +1,5 @@
+using System.Text.Json;
+using Lunaria.Game.Characters;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Persistence.Saves;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +19,7 @@ public sealed class RoleStateStore(
 {
     private static readonly ILogger Log = GameLog.Create("Lunaria.Game.Persistence");
 
-    public async Task<IReadOnlyList<Msg.CharacterData>> PreviewCharactersAsync(Player session, long roleId,
+    public async Task<Msg.SCCharacterListRsp> PreviewCharacterListAsync(Player session, long roleId,
         CancellationToken cancellationToken = default)
     {
         using var logScope = Log.BeginPlayerScope(session.SessionId, roleId);
@@ -28,8 +30,13 @@ public sealed class RoleStateStore(
         var (roster, _) = await characters.LoadAsync(db, roleId, cancellationToken);
         var preview = session.CreateRoleSession();
         preview.Characters.Load(roster);
+        var appearance = await db.RoleSaveSections.AsNoTracking()
+            .Where(section => section.RoleId == roleId && section.Name == RoleSaveMapper.CharacterSkinSection)
+            .Select(section => section.State).SingleOrDefaultAsync(cancellationToken);
+        if (appearance is not null)
+            preview.Characters.LoadSkins(JsonSerializer.Deserialize<CharacterSkinSave>(appearance, SaveJson.Options));
         await transaction.CommitAsync(cancellationToken);
-        return preview.Characters.ListData();
+        return preview.Characters.RosterData();
     }
 
     public async Task SaveAsync(Player player, CancellationToken cancellationToken = default)
