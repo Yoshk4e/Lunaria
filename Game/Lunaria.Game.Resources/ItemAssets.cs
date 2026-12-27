@@ -11,8 +11,6 @@ public sealed class ItemAssets
 
     private const int ExpItemShowType = 4;
 
-    private const uint FirstLevelUpItemRow = 2;
-    private const uint LastLevelUpItemRow = 4;
     private readonly FrozenDictionary<int, uint> _currencyItemFor;
     private readonly FrozenDictionary<uint, int> _currencyItems;
     private readonly FrozenDictionary<uint, uint> _characterCards;
@@ -26,7 +24,7 @@ public sealed class ItemAssets
         IReadOnlyDictionary<string, PItemTable> items,
         IReadOnlyDictionary<string, PItemTypeTable> itemTypes,
         IReadOnlyDictionary<string, PMoneyTable> money,
-        IReadOnlyDictionary<string, PCharacterConstTable> characterConst
+        IReadOnlyDictionary<string, PCharacterConstConfig> characterConst
     )
     {
         var itemMap = new Dictionary<uint, PItemTable>();
@@ -68,7 +66,8 @@ public sealed class ItemAssets
 
         foreach (var row in characterConst.Values)
         {
-            if (row.Id is >= FirstLevelUpItemRow and <= LastLevelUpItemRow)
+            if (row.Key is CharacterConstant.LevelUpItemID1 or CharacterConstant.LevelUpItemID2
+                or CharacterConstant.LevelUpItemID3 or CharacterConstant.LevelUpItemID4)
                 levelUpExpItems.Add(row.Value);
         }
 

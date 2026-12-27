@@ -14,7 +14,7 @@ public sealed class RewardResolutionTests
         ["20"] = new() { Id = 20 }
     }, new Dictionary<string, PItemTypeTable>(), new Dictionary<string, PMoneyTable> {
         ["1"] = new() { Id = 1, MoneyType = 1 }
-    }, new Dictionary<string, PCharacterConstTable>());
+    }, new Dictionary<string, PCharacterConstConfig>());
 
     private static DropAssets Drops(params (uint Drop, uint Item, uint Count)[] rows) => new(rows
         .Select((r, i) => new PFixedDropTable { Id = (uint)i + 1, DropId = r.Drop, ItemId = r.Item, ItemCount = r.Count })
