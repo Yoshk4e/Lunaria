@@ -1,3 +1,4 @@
+using Lunaria.Game.Logging;
 using Msg;
 
 namespace Lunaria.Game.Tasks;
@@ -22,4 +23,45 @@ public sealed partial class TaskManager
         // Applied effects survive rollback, including grants whose activation report is transient.
         return result;
     }
+
+    /// <summary>
+    /// The client rebuilds quests at login and cannot resume a step whose setup came from earlier unsaved steps, such as a
+    /// running battle. Return to the save point that Lua GetTaskSaveStep selects.
+    /// </summary>
+    public void ResumeFromSavePoints()
+    {
+        foreach (var state in _processing.Values.ToArray())
+        {
+            var current = state.CurrentStep.StepId;
+            var saved = SavePoint(state.Type, state.TaskId, current);
+
+            // The role stays on its saved map, so a save point on another map would strand it.
+            if (saved == current || !SharesMap(state.Type, current, saved)) continue;
+
+            _processing[(state.Type, state.TaskId)] = state with { CurrentStep = FreshStep(state.Type, saved) };
+            Log.State("task {TaskType} {TaskId} resumed at save point {SavedStep} instead of {StepId}",
+                state.Type, state.TaskId, saved, current);
+        }
+    }
+
+    private ulong SavePoint(uint type, uint task, ulong current)
+    {
+        var steps = assets.Tasks.Steps(type, task);
+        var index = assets.Tasks.StepIndex(type, task, current);
+
+        while (index > 0 && !assets.Tasks.Actions(type, steps[index]).Any(action => assets.Tasks.IsServerSaved(type, action)))
+            index--;
+
+        return index < 0 ? current : steps[index];
+    }
+
+    private bool SharesMap(uint type, ulong left, ulong right)
+    {
+        var leftMaps = StepMaps(type, left);
+        var rightMaps = StepMaps(type, right);
+        return leftMaps.Count == 0 || rightMaps.Count == 0 || leftMaps.Overlaps(rightMaps);
+    }
+
+    private HashSet<ulong> StepMaps(uint type, ulong step) => assets.Tasks.Actions(type, step)
+        .Select(action => (ulong)(assets.Tasks.Action(type, action)?.MapId ?? 0)).Where(map => map != 0).ToHashSet();
 }
