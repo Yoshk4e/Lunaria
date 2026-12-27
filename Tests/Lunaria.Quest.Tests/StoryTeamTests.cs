@@ -205,6 +205,53 @@ public sealed class StoryTeamTests(QuestGameplayFixture fixture)
         Assert.True(player.CurrentBattle!.Started);
     }
 
+    private const ulong PeerageMap = 209001001001;
+
+    private Player InPeerageBattle(ulong step)
+    {
+        var player = new Player(1, fixture.Data);
+        player.Map.Load(PeerageMap, fixture.Data.Starter.Savepoint, [], [], (0, 0, 0));
+        player.Tasks.Load([(1u, 91004u, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+        player.GrantStarterState();
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = PeerageMap }));
+        Assert.Equal(4u, player.ActiveTemporaryTeam!.TeamId);
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle {
+            BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000103, BattlePlayId = 9100402602
+        }));
+        Assert.Equal(0, player.StartBattle(new CSStartBattle {
+            BattleType = EBattleType.EnmBattleTypeBoss, BattleFieldId = 1000103, BattleUid = player.CurrentBattle!.Uid
+        }));
+        return player;
+    }
+
+    [Theory]
+    [InlineData(91004025ul)]
+    [InlineData(91004026ul)]
+    public void QuestStepSwapsTheMapTeamDuringBattle(ulong savedStep)
+    {
+        var player = InPeerageBattle(savedStep);
+
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = PeerageMap, SrcExt = 91004026 }));
+
+        Assert.Equal(5u, player.ActiveTemporaryTeam!.TeamId);
+        var members = player.CurrentTeamMembers().ToArray();
+        Assert.Equal(3, members.Length);
+        Assert.All(members, id => Assert.True(player.IsBattleParticipant(id)));
+
+        // The step after the boss gives the single character back, possibly before the battle is settled.
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = PeerageMap, SrcExt = 91004028 }));
+        Assert.Equal(4u, player.ActiveTemporaryTeam!.TeamId);
+    }
+
+    [Fact]
+    public void MapTeamSwapDuringBattleWaitsForItsStep()
+    {
+        var player = InPeerageBattle(91004023);
+
+        Assert.NotEqual(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = PeerageMap, SrcExt = 91004026 }));
+        Assert.Equal(4u, player.ActiveTemporaryTeam!.TeamId);
+    }
+
     [Fact]
     public void MapTeamHandsOverWithoutTheOwnedPartyInBetween()
     {
