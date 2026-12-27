@@ -178,7 +178,8 @@ public sealed partial class MapManager : TrackedObject
                 return _unlockedSavepoints[i];
         }
 
-        return 0;
+        // The client has the default savepoints unlocked from the start, so a first visit arrives at one of them.
+        return _assets.Maps.DefaultSavepoints.FirstOrDefault(id => IsOnLevelOf(id, mapId));
     }
 
     private bool IsOnLevelOf(ulong savepoint, ulong mapId)
