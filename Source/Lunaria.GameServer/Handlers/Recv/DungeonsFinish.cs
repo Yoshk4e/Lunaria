@@ -5,24 +5,28 @@ namespace Lunaria.GameServer.Handlers.Recv;
 
 public sealed class HandleDungeonsFinish
 {
-    [RequireLogin]
+    [RequireLogin(Reply = typeof(SCDungeonsFinish))]
     [GameHandler(EClientServerCmds.CsDungeonsFinish)]
-    public async Task<SCDungeonsFinish> OnPacket(NetContext ctx, CSDungeonsFinish req)
+    public async Task OnPacket(NetContext ctx, CSDungeonsFinish req)
     {
         var run = ctx.Player.Dungeons.Current;
-        var levelBefore = ctx.Player.Progress.TeamLevel;
+        // The client reads team_lv_before and team_lv_after as world levels (s_CSM_GDSUI_DungeonSettlementUI).
+        var worldLevelBefore = ctx.Player.Progress.EarnedWorldLevel;
 
         var (code, delivery, horde) = ctx.Player.FinishDungeon(
             req.DungeonsId, req.Victory, req.Leave, req.HordeData?.KillCount ?? 0, req.Replay);
 
         if (code != 0)
-            return new SCDungeonsFinish { Result = code };
+        {
+            await ctx.SendAsync(new SCDungeonsFinish { Result = code }).ConfigureAwait(false);
+            return;
+        }
 
         // The settlement screen shows this run's kills (s_CSM_WDG_ZombieWaveGameplaySystem); the best one stays saved.
         var reply = new SCDungeonsFinish {
             Result = 0,
             ContinuousTimes = run!.ContinuousTimes,
-            TeamLvBefore = levelBefore, TeamLvAfter = ctx.Player.Progress.TeamLevel,
+            TeamLvBefore = worldLevelBefore,
             RemainCount = ctx.Player.Dungeons.RemainingClaims(req.DungeonsId, ctx.Player.UtcNow),
             HordeData = new HordeFinishDataRes { KillCount = req.HordeData?.KillCount ?? 0 }
         };
@@ -48,6 +52,13 @@ public sealed class HandleDungeonsFinish
                 })
                 .ConfigureAwait(false);
 
-        return reply;
+        // Clearing a world level boss completes the quest that raises the world level, so settle it before reading the
+        // new level. Its notifications still follow the reply.
+        var outcomes = ctx.Player.TasksBootstrapped ? ctx.Player.SettleServerTargets() : [];
+        reply.TeamLvAfter = ctx.Player.Progress.EarnedWorldLevel;
+        await ctx.SendSnapshotAsync(reply).ConfigureAwait(false);
+
+        foreach (var outcome in outcomes)
+            await ctx.NotifyAsync(outcome.AllNotifications).ConfigureAwait(false);
     }
 }
