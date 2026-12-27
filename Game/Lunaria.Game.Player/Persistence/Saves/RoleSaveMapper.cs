@@ -92,7 +92,6 @@ internal static class RoleSaveMapper
         RedPoint = CaptureRedPoint(player),
         MonthCards = CaptureMonthCards(player),
         ChargePurchases = CaptureChargePurchases(player),
-        ChargeReceipts = player.ChargeReceipts,
         Dungeons = CaptureDungeons(player),
         Wanted = CaptureWanted(player),
         WantedRun = CaptureWantedRun(player),
@@ -266,8 +265,6 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("MonthCards")),
         new("charge_purchases", player => System.Text.Json.JsonSerializer.Serialize(CaptureChargePurchases(player), SaveJson.Options),
             player => player.Changes.IsChanged("_boughtMoneyPacks")),
-        new("charge_receipts", player => System.Text.Json.JsonSerializer.Serialize(player.ChargeReceipts, SaveJson.Options),
-            player => player.Changes.IsChanged("_chargeReceipts")),
         new("dungeons", player => System.Text.Json.JsonSerializer.Serialize(CaptureDungeons(player), SaveJson.Options),
             player => player.Changes.IsChanged("Dungeons")),
         new("wanted", player => System.Text.Json.JsonSerializer.Serialize(CaptureWanted(player), SaveJson.Options),
@@ -807,7 +804,7 @@ internal static class RoleSaveMapper
         player.MonthCards.Load(
             document.MonthCards.Select(card => (card.CardId, card.OverdueUnix, card.RewardUnix)));
 
-        player.LoadChargePurchases(document.ChargePurchases, document.ChargeReceipts);
+        player.LoadChargePurchases(document.ChargePurchases);
 
         player.Dungeons.Load(
             document.Dungeons?.Finishes.Select(row => (row.DungeonId, row.Count)) ?? [],

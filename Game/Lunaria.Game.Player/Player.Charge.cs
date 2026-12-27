@@ -12,10 +12,9 @@ public sealed partial class Player
 
     public IReadOnlyCollection<uint> BoughtMoneyPacks => _boughtMoneyPacks;
 
-    private readonly TrackedSortedDictionary<uint, ChargeReceipt> __tracked_chargeReceipts = [];
-    [Tracked] private partial TrackedSortedDictionary<uint, ChargeReceipt> _chargeReceipts { get; }
-
-    internal IReadOnlyList<ChargeReceipt> ChargeReceipts => _chargeReceipts.Values.ToArray();
+    // The client numbers its orders from 1 at every launch, so a receipt only means something within one session.
+    [Untracked]
+    private readonly Dictionary<uint, ChargeReceipt> _chargeReceipts = [];
 
     public ChargeOrderOutcome BuyChargeGoods(uint goodsId, uint requestId)
     {
@@ -27,7 +26,7 @@ public sealed partial class Player
         var outcome = PurchaseChargeGoods(goodsId);
 
         if (requestId != 0 && outcome.Code == 0)
-            _chargeReceipts.Add(requestId, new ChargeReceipt(requestId, goodsId, outcome.Currency, outcome.Price));
+            _chargeReceipts.Add(requestId, new ChargeReceipt(goodsId, outcome.Currency, outcome.Price));
         return outcome;
     }
 
@@ -103,18 +102,10 @@ public sealed partial class Player
 
     public bool IsFirstChargeOf(uint goodsId) => !_boughtMoneyPacks.Contains(goodsId);
 
-    internal void LoadChargePurchases(IEnumerable<uint> boughtMoneyPacks, IReadOnlyList<ChargeReceipt> receipts)
+    internal void LoadChargePurchases(IEnumerable<uint> boughtMoneyPacks)
     {
-        if (receipts.Any(receipt => receipt.RequestId == 0 || receipt.GoodsId == 0 || string.IsNullOrEmpty(receipt.Currency))
-            || receipts.Select(receipt => receipt.RequestId).Distinct().Count() != receipts.Count)
-            throw new InvalidDataException("Invalid saved charge receipts");
-
         using var operationTime = BeginOperation();
         _boughtMoneyPacks.Clear();
-        _chargeReceipts.Clear();
-
-        foreach (var receipt in receipts)
-            _chargeReceipts.Add(receipt.RequestId, receipt);
 
         foreach (var goodsId in boughtMoneyPacks)
         {
@@ -123,7 +114,7 @@ public sealed partial class Player
         }
     }
 
-    public sealed record ChargeReceipt(uint RequestId, uint GoodsId, string Currency, uint Price);
+    private sealed record ChargeReceipt(uint GoodsId, string Currency, uint Price);
 
     public readonly record struct ChargeOrderOutcome(
         int Code,

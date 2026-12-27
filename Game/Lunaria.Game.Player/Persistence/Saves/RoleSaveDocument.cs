@@ -171,9 +171,6 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("charge_purchases")]
     public IReadOnlyList<uint> ChargePurchases { get; init; } = [];
 
-    [JsonPropertyName("charge_receipts")]
-    public IReadOnlyList<Player.ChargeReceipt> ChargeReceipts { get; init; } = [];
-
     [JsonPropertyName("dungeons")]
     public DungeonSave? Dungeons { get; init; }
 
