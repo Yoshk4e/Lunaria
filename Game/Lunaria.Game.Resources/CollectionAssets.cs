@@ -168,6 +168,10 @@ public sealed class CollectionAssets
 
     public PWorldCollectObjTable? WorldObject(ulong id) => _worldObjects.GetValueOrDefault(id);
 
+    /// <summary>Objects sealed until their condition named by UnlockParam is met.</summary>
+    public IEnumerable<PWorldCollectObjTable> LockedObjects(CollectUnlockType type, ulong param) =>
+        _worldObjects.Values.Where(row => row.CollectUnlockType == type && row.UnlockParam.Contains(param)).OrderBy(row => row.Id);
+
     public IReadOnlyList<PWorldCollectObjTable> WorldObjects(ulong blockId) =>
         _worldObjectsByBlock.GetValueOrDefault(blockId) ?? [];
 

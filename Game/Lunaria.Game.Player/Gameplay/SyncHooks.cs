@@ -129,10 +129,13 @@ internal sealed class SyncHooks :
     public void Handle(Player p, TaskProgressed e, PlayerChanges changes)
     {
         var progress = e.Progress;
-        var tasks = progress.StartedTasks.Select(id => (progress.TaskType, id)).Append((progress.TaskType, progress.TaskId));
+        var tasks = progress.StartedTasks.Select(id => (progress.TaskType, id)).Append((progress.TaskType, progress.TaskId)).ToList();
 
         if (p.TaskCollectionChanges(tasks) is {} ntf)
             changes.Add(ntf);
+
+        if (p.TaskCollectionUnlocks(tasks) is {} unlocked)
+            changes.Add(unlocked);
     }
 
     public void Handle(Player p, CharacterLeveled e, PlayerChanges changes)
