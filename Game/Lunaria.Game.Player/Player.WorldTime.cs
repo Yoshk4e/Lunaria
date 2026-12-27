@@ -43,7 +43,7 @@ public sealed partial class Player : TrackedObject
             return reply;
         }
         var weather = request.Weather;
-        if (_gameTimeLocks.Count != 0 || request.SlipToTime >= WorldTimeRules.MinutesPerDay)
+        if (_gameTimeLocks.Count != 0 || request.SlipToTime >= 2 * WorldTimeRules.MinutesPerDay)
         {
             reply.Result = (int)EnmTextCode.EnmTextInvalidArgs;
             return reply;
@@ -51,9 +51,11 @@ public sealed partial class Player : TrackedObject
         if (weather != 0 && !WorldTimeRules.WeatherExists(weather))
             return new SCGameTimeSetupRes { Result = (int)EnmTextCode.EnmTextInvalidArgs };
 
-        var elapsedMinutes = (request.SlipToTime + WorldTimeRules.MinutesPerDay - GameTimeMinutes) % WorldTimeRules.MinutesPerDay;
+        // The client adds a day to any time that falls on the next one, so 6:00 tomorrow arrives as 30:00.
+        var target = request.SlipToTime % WorldTimeRules.MinutesPerDay;
+        var elapsedMinutes = (target + WorldTimeRules.MinutesPerDay - GameTimeMinutes) % WorldTimeRules.MinutesPerDay;
         var selected = weather == 0
-            ? assets.GameTime.ChooseWeather(request.SlipToTime, RandomSources.Weather)
+            ? assets.GameTime.ChooseWeather(target, RandomSources.Weather)
             : (WeatherType)weather;
         if (selected != CurrentWeather)
         {
@@ -61,7 +63,7 @@ public sealed partial class Player : TrackedObject
 
         }
         // Capture the reply before a completed target changes time again. Later changes use slip notifications.
-        reply.SlipToTime = request.SlipToTime;
+        reply.SlipToTime = target;
         reply.Weather = (uint)CurrentWeather;
         AdvanceGameTime(elapsedMinutes);
         return reply;
