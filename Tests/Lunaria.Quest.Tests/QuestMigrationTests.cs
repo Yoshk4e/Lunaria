@@ -300,7 +300,21 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(ServerTarget.CompleteWanted)]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ThoughtExperimentObjectiveNeedsAPassedAbyssLayer(bool passedBefore)
+    {
+        var action = Assets.Tasks.ServerTargetActions((int)ServerTarget.CompleteAbyss).Single();
+        var passed = new AbyssSave { Layers = [new(1000, 1, 3, 1, [new(1, Assets.Abyss.Room(1000, 1, 1)!.Id, 30_000)])] };
+        var player = AtAction(action.Id, action.TaskType);
+
+        if (!passedBefore)
+            Assert.DoesNotContain(player.SettleServerTargets(), result => result.Progress.SettledActions.Any(row => row.ActionId == action.Id));
+        player.Abyss.Load(passed);
+        Assert.Contains(player.SettleServerTargets(), result => result.Progress.SettledActions.Any(row => row.ActionId == action.Id));
+    }
+
+    [Theory]
     [InlineData(ServerTarget.ShopPurchase)]
     public void SuccessfulGameplayEventsSatisfyTheirNativeObjectives(ServerTarget target)
     {

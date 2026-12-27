@@ -168,7 +168,6 @@ internal sealed class ProgressionHooks :
 
     public void Handle(Player p, WantedCleared e, PlayerChanges changes)
     {
-        p.RecordTaskEvent(ServerTarget.CompleteWanted, e.EntryId);
         p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.WantedPosterFinish), count: 1);
         p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.WantedPosterFinish, e.EntryId), count: 1);
     }

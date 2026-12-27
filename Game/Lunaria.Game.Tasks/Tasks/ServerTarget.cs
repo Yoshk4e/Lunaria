@@ -38,7 +38,7 @@ public enum ServerTarget
     CompleteHorseRace = 37,
     ReplyLetter = 41,
     AffinityGift = 42,
-    CompleteWanted = 43,
+    CompleteAbyss = 43,
     PrepareMapSpawn = 44,
     EnterMap = 46,
     DisableSettings = 47,

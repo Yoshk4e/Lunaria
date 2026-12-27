@@ -29,10 +29,13 @@ public sealed partial class Player
             ServerTarget.ReadLetter => hasId && id <= uint.MaxValue
                 && Affinities.Letter((uint)id) is { ReadAt: > 0 },
             ServerTarget.CompleteLock => hasId && id <= uint.MaxValue && LockPicking.Save.CompletedLocks.Contains((uint)id),
+            // The only objective of this kind passes 0: a layer of any Abyss, even one passed before the step.
+            ServerTarget.CompleteAbyss => hasId && id <= uint.MaxValue && Abyss.Highest((uint)id) > 0,
             _ => false
         };
         if (met) progress = 1;
         return target is ServerTarget.OwnClue or ServerTarget.CaseStageReached or ServerTarget.EnterMap
-            or ServerTarget.TaskAccepted or ServerTarget.ReadLetter or ServerTarget.CompleteLock;
+            or ServerTarget.TaskAccepted or ServerTarget.ReadLetter or ServerTarget.CompleteLock
+            or ServerTarget.CompleteAbyss;
     }
 }
