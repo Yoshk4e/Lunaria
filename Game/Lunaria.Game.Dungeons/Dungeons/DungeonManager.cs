@@ -283,6 +283,19 @@ public sealed partial class DungeonManager(GameData assets, GuidManager ids) : T
         }
 
         var settled = !leave;
+        var tutorial = assets.Dungeons.KindOf(dungeonId) == DungeonKind.CharacterTutorial;
+
+        if (tutorial && current.TrainingSettled)
+        {
+            // The client can resend settlement on reconnect while this run is still open for practice.
+            if (leave || !victory)
+            {
+                _lastRun = current;
+                _lastVictory = false;
+                _current = null;
+            }
+            return new DungeonSettlement(0, Settled: false, Victory: false, [], null);
+        }
 
         if (settled && victory && !CanConsumeAttempt(dungeon, current.ContinuousTimes, now))
         {
@@ -290,12 +303,18 @@ public sealed partial class DungeonManager(GameData assets, GuidManager ids) : T
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsCountMax);
         }
 
-        if (settled && victory && dungeon.BattleId.Count > 0 && current.LastCompletedBattle != dungeon.BattleId[^1])
+        // The client settles a tutorial after its training battle (s_CSM_D_CharacterTrialGameplay.DealSettlement) and then
+        // goes on to an optional practice battle in the same run.
+        if (settled && victory && dungeon.BattleId.Count > 0
+            && (tutorial ? current.LastCompletedBattle == 0 : current.LastCompletedBattle != dungeon.BattleId[^1]))
+        {
+            Log.Flag("dungeon {DungeonId} settlement refused, last battle won {BattleId}", dungeonId, current.LastCompletedBattle);
             return DungeonSettlement.Rejected((int)EnmTextCode.EnmTextDungeonsFail);
+        }
 
         _lastRun = current;
         _lastVictory = settled && victory;
-        _current = null;
+        _current = tutorial && _lastVictory ? current with { TrainingSettled = true } : null;
         var rewards = new List<ItemGrant>();
 
         if (settled)
