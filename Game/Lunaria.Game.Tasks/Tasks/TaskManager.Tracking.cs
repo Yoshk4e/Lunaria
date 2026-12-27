@@ -43,10 +43,10 @@ public sealed partial class TaskManager
         var code = ValidateTrackingTarget(worldId, task);
         if (code != 0) return code;
 
-        if (!_trackedTasks.TryGetValue(worldId, out var tracked) || tracked.TaskType != task!.TaskType || tracked.TaskId != task.TaskId)
-            return (int)EnmTextCode.EnmTextTaskTrackNotTracked;
-
-        _trackedTasks.Remove(worldId);
+        // The client can show a task the server does not track, since it drops a refused track request silently when the task
+        // has just completed. Any error here raises a popup and leaves that task tracked on the client.
+        if (_trackedTasks.TryGetValue(worldId, out var tracked) && tracked.TaskType == task!.TaskType && tracked.TaskId == task.TaskId)
+            _trackedTasks.Remove(worldId);
         return 0;
     }
 
