@@ -1,0 +1,72 @@
+[
+  {
+    "code": "SILVERPALACE1214",
+    "rewards": [
+      { "itemId": 770002, "count": 1600 },
+      { "itemId": 1, "count": 30000 },
+      { "itemId": 11201001, "count": 40 },
+      { "itemId": 12220001, "count": 40 },
+      { "itemId": 60200004, "count": 10 },
+      { "itemId": 14300001, "count": 4 },
+      { "itemId": 11300001, "count": 1 },
+      { "itemId": 11300002, "count": 1 },
+      { "itemId": 11300000, "count": 1 }
+    ]
+  },
+  {
+    "code": "SP1214",
+    "rewards": [
+      { "itemId": 11201003, "count": 2 },
+      { "itemId": 12240001, "count": 2 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  },
+  {
+    "code": "SP777",
+    "rewards": [
+      { "itemId": 11201003, "count": 2 },
+      { "itemId": 12240001, "count": 2 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  },
+  {
+    "code": "SP888",
+    "rewards": [
+      { "itemId": 11201003, "count": 2 },
+      { "itemId": 12240001, "count": 2 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  },
+  {
+    "code": "SILVERGIFT",
+    "rewards": [
+      { "itemId": 11201003, "count": 2 },
+      { "itemId": 12240001, "count": 2 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  },
+  {
+    "code": "SILVERPALACESPB",
+    "rewards": [
+      { "itemId": 11201003, "count": 3 },
+      { "itemId": 12240001, "count": 3 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  },
+  {
+    "code": "SHIBUYA",
+    "rewards": [
+      { "itemId": 11201003, "count": 2 },
+      { "itemId": 12240001, "count": 2 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  },
+  {
+    "code": "JPOOH",
+    "rewards": [
+      { "itemId": 11201003, "count": 2 },
+      { "itemId": 12240001, "count": 2 },
+      { "itemId": 1, "count": 20000 }
+    ]
+  }
+]

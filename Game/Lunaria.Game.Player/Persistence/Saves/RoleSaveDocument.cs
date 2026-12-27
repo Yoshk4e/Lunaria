@@ -62,6 +62,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("completed_surveys")]
     public IReadOnlyList<uint> CompletedSurveys { get; init; } = [];
 
+    [JsonPropertyName("redeemed_codes")]
+    public IReadOnlyList<string> RedeemedCodes { get; init; } = [];
+
     [JsonPropertyName("rookie_guides")]
     public Lunaria.Game.Guide.RookieGuideSave? RookieGuides { get; init; }
 

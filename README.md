@@ -69,6 +69,9 @@ All options are validated at startup.
 Configure server-disabled UI systems in `assets/gameplay-policy.json` under `disabledSystems`, using names from
 [SystemFunction.cs](Game/Lunaria.Game.Resources/SystemFunction.cs). The default is empty. Restart the server to apply changes.
 
+Redemption codes live in `assets/redeem-codes.json`: a `code`, its `rewards`, and an optional `expiresAt` date such as
+`2027-01-31T23:59:00+08:00`. Each character can redeem a code once and receives the rewards by mail.
+
 ## Feature List
 
 Checked entries have server implementations. Unchecked entries list remaining work.
