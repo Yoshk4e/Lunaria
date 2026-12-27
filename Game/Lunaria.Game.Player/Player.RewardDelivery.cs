@@ -125,9 +125,10 @@ public sealed partial class Player
                     Acquired(grant.ItemId, grant.Count);
                     continue;
 
-                // Duplicate character cards go to the bag. Only gacha converts them.
+                // The client announces that duplicates become the trait item of the character.
                 case ItemUseType.AddCharacter when assets.Items.Get(grant.ItemId)!.Param.Count > 0: {
-                    var character = Characters.Add(Guid, assets.Items.Get(grant.ItemId)!.Param[0]);
+                    var characterId = assets.Items.Get(grant.ItemId)!.Param[0];
+                    var character = Characters.Add(Guid, characterId);
 
                     if (character.Ok)
                     {
@@ -140,6 +141,9 @@ public sealed partial class Player
 
                         grant = grant with { Count = grant.Count - 1 };
                     }
+
+                    if (Characters.InstanceOf(characterId) is not null && assets.Constellations.CostItem(characterId) is not 0 and var traitItem)
+                        grant = grant with { ItemId = traitItem };
                     break;
                 }
 
