@@ -80,4 +80,39 @@ public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
         Assert.Equal(0, player.UpgradeHouseSystem());
         Assert.Contains(player.DrainGameplayChanges(), change => change is SCHouseSysChangeNtf);
     }
+
+    [Fact]
+    public void HouseNotificationsWaitAgainAfterADungeonOnItsOwnMap()
+    {
+        var player = WithPizzeria(level: 2);
+        Assert.Equal(0, EnterFirstDungeon(player, ownMap: true));
+
+        player.RefreshGlobalUnlocks();
+        Assert.DoesNotContain(player.DrainGameplayChanges(), change => change is SCUpdateHouseInfoNtf or SCHouseSysChangeNtf);
+        Assert.Equal(EnmHouseState.Unlocked, player.Houses.State(OldTower));
+
+        player.AcceptHouseNotifications();
+        player.Houses.AddExperience(1_000);
+        Assert.Equal(0, player.UpgradeHouseSystem());
+        Assert.Contains(player.DrainGameplayChanges(), change => change is SCHouseSysChangeNtf);
+    }
+
+    [Fact]
+    public void OpenWorldDungeonKeepsHouseNotifications()
+    {
+        var player = WithPizzeria(level: 2);
+        Assert.Equal(0, EnterFirstDungeon(player, ownMap: false));
+
+        player.RefreshGlobalUnlocks();
+        Assert.Single(player.DrainGameplayChanges().OfType<SCUpdateHouseInfoNtf>());
+    }
+
+    /// <summary>Enters the first dungeon open to this player, either on its own map or in the open world.</summary>
+    private int EnterFirstDungeon(Player player, bool ownMap)
+    {
+        player.Progress.Load(60, 0, 0, 240, player.UtcNow);
+        return fixture.Data.Dungeons.Dungeons.Where(row => fixture.Data.Maps.IsScriptedWorld(row.MapId) == ownMap)
+            .Select(row => player.EnterDungeon(row.Id, row.RewardDrop.FirstOrDefault(), 1).Code)
+            .DefaultIfEmpty(-1).FirstOrDefault(code => code == 0, -1);
+    }
 }
