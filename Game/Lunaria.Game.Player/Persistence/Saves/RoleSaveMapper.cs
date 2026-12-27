@@ -487,7 +487,8 @@ internal static class RoleSaveMapper
     internal static RoleSaveDocument.HouseSave? CaptureHouses(Player player) =>
         new RoleSaveDocument.HouseSave {
             Houses = player.Houses.Houses.Values.ToArray(),
-            System = player.Houses.System
+            System = player.Houses.System,
+            Shop = player.Houses.Shop
         };
 
     internal static RoleSaveDocument.DailyMissionSave? CaptureDailyMissions(Player player) =>
@@ -744,6 +745,7 @@ internal static class RoleSaveMapper
         player.Achievements.Load(document.Achievements);
 
         player.Houses.Load(document.Houses?.Houses ?? [], document.Houses?.System);
+        player.Houses.LoadShop(document.Houses?.Shop);
         player.Profiles.Load(document.Profile);
         player.Settings.Load(document.Settings);
         player.CharacterGuideBook.Load(document.CharacterGuideBook);

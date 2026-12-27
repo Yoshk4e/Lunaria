@@ -516,6 +516,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("houses")]
         public IReadOnlyList<Managers.HouseState> Houses { get; init; } = [];
         public Managers.HouseSystemState? System { get; init; }
+
+        [JsonPropertyName("shop")]
+        public Managers.HouseShopState? Shop { get; init; }
     }
 
     public sealed record DailyMissionSave

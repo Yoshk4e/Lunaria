@@ -38,6 +38,7 @@ public sealed partial class Player
         messages.AddRange(AdvanceExposeDay());
         if (LockPicking.Settle(WorldSkills.LockPinDurability, now)) messages.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
         SettleHouseProduction(now);
+        if (HouseShopCrossDay(now) is {} shop) messages.Add(shop);
         SettleButlers();
         RefreshAffinityDay();
         ReconcileAffinityDates();

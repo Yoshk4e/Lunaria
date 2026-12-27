@@ -1,0 +1,19 @@
+{
+  "P_HouseShopMemberLevelTable": {
+    "1": {
+      "id": 1,
+      "goodsNum": 3,
+      "exp": 5000000
+    },
+    "2": {
+      "id": 2,
+      "goodsNum": 4,
+      "exp": 25000000
+    },
+    "3": {
+      "id": 3,
+      "goodsNum": 5,
+      "exp": 999999999
+    }
+  }
+}

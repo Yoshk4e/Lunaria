@@ -1,0 +1,28 @@
+{
+  "P_HouseShopRefreshTable": {
+    "1": {
+      "id": 1,
+      "refreshCost": 100000
+    },
+    "2": {
+      "id": 2,
+      "refreshCost": 110000
+    },
+    "3": {
+      "id": 3,
+      "refreshCost": 120000
+    },
+    "4": {
+      "id": 4,
+      "refreshCost": 130000
+    },
+    "5": {
+      "id": 5,
+      "refreshCost": 140000
+    },
+    "6": {
+      "id": 6,
+      "refreshCost": 150000
+    }
+  }
+}

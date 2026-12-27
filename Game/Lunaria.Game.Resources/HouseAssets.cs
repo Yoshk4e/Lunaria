@@ -34,6 +34,9 @@ public sealed class HouseAssets
             if (!_constants.ContainsKey(constant) || _constants[constant] == 0)
                 throw new ResourceException("P_HouseCommTable.json", $"missing or zero constant {constant}");
 
+        Shop = new HouseShopAssets(data, _constants[HouseCommType.MaxShopMemberLevel],
+            _constants[HouseCommType.FreeShopRefreshes], _constants[HouseCommType.ShopExperienceCoefficient]);
+
         foreach (var house in _houses.Values.Where(house => house.LevelGroup != 0))
         {
             if (MaxLevel(house.LevelGroup) == 0)
@@ -64,6 +67,7 @@ public sealed class HouseAssets
     }
 
     public IReadOnlyCollection<PHouseTable> All => _houses.Values;
+    public HouseShopAssets Shop { get; }
     public uint MaxSystemLevel => _constants[HouseCommType.MaxSystemLevel];
     public uint IncomeClaimCooldown => _constants[HouseCommType.IncomeClaimCooldown];
     public uint IncomeLimitSeconds => _constants[HouseCommType.IncomeLimitSeconds];
