@@ -39,6 +39,10 @@ public sealed partial class Player
         SaveActiveSelection(active);
         ActiveTemporaryTeam = null;
         CaptureBattleTeamChange();
+        // Announce the team of the new map directly. The client drops a team change that arrives while it still assembles
+        // the previous one, so naming the owned party first left it in place.
+        if (active.MapId != Map.MapId && Battles.Current is null)
+            ActivateInitialMapTeam();
         // PddTempTeam requests the restored party after its UI-state transition; an unsolicited update bypasses that wait.
         if (notify && Battles.Current is null)
         {
