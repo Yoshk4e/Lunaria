@@ -103,8 +103,10 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
         var events = state.Events.ToDictionary(row => row.Id);
         var changed = false;
 
-        foreach (var row in assets.Events(period).Where(row => row.EventPeriod == BigMonthCardEventPeriod.Period && feature(row.PreCondition)
-                     && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)))
+        // Repeatable objectives count actions during the season. Only milestones can use existing progress.
+        foreach (var row in assets.Events(period).Where(row => row.EventPeriod == BigMonthCardEventPeriod.Period
+                     && row.SubType is (GlobalEventSub.Task or GlobalEventSub.AbyssLayerPassCount or GlobalEventSub.AbyssTotalStar)
+                     && feature(row.PreCondition) && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)))
         {
             var previous = events.GetValueOrDefault(row.Id) ?? new(row.Id, 0, false);
             var current = (uint)Math.Min(row.NeedCount, progress(row.SubType, row.Args));

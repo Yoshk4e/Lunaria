@@ -100,8 +100,14 @@ public sealed partial class Player
         ReconcileTemporaryTeam();
 
         if (request.IsWin)
-            RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.AbyssLayerPassCount)
-                .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.AbyssLayerPassCount, request.AbyssId)), 1);
+        {
+            var layerId = assets.Abyss.Layer(result.AbyssId, result.Layer)!.Id;
+            var rules = assets.Unlocks.ArgEvents(GlobalEventSub.AbyssLayerPassCount, result.AbyssId)
+                .Where(rule => rule.Args.Count == 1 || rule.Args.Count == 2
+                    && uint.TryParse(UnlockAssets.Normalize(rule.Args[0]), out var abyss) && abyss == result.AbyssId
+                    && uint.TryParse(UnlockAssets.Normalize(rule.Args[1]), out var layer) && layer == layerId);
+            RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.AbyssLayerPassCount).Concat(rules), 1);
+        }
         RefreshGlobalUnlocks();
         return result;
     }

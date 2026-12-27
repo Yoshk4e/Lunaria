@@ -1,4 +1,5 @@
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Lunaria.Game.Tasks;
 using Msg;
 
@@ -134,7 +135,8 @@ internal sealed class ProgressionHooks :
     }
 
     public void Handle(Player p, StaminaSpent e, PlayerChanges changes) =>
-        p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.StaminaCost), e.Amount);
+        p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.StaminaCost)
+            .Concat(p.Assets.Unlocks.ArgEvents(GlobalEventSub.StaminaCost, (uint)StaminaType.Common)), e.Amount);
 
     public void Handle(Player p, TaskProgressed e, PlayerChanges changes)
     {

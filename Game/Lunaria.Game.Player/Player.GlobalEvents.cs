@@ -90,6 +90,10 @@ public sealed partial class Player
             GlobalEventSub.PlayerLv => Progress.TeamLevel,
             GlobalEventSub.BalatroLevelPassCount => BalatroPassedProgress(args),
             GlobalEventSub.AbyssTotalStar => first <= uint.MaxValue ? Abyss.Stars((uint)first) : 0,
+            GlobalEventSub.AbyssLayerPassCount when args.Count == 2 && first <= uint.MaxValue
+                && uint.TryParse(UnlockAssets.Normalize(args[1]), out var layerId) =>
+                assets.Abyss.Layers((uint)first).FirstOrDefault(layer => layer.Id == layerId) is {} layer
+                    ? Abyss.Layer(layer.AbyssId, layer.LayerIndex).Clears : 0,
             GlobalEventSub.AbyssHighestLayer => first <= uint.MaxValue ? Abyss.Highest((uint)first) : 0,
             GlobalEventSub.NewbieStage => first == 0 ? checked((ulong)Newbies.Save.ClaimedStages.Count)
                 : first <= uint.MaxValue && Newbies.StageClaimed((uint)first) ? 1u : 0u,

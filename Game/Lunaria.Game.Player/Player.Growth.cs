@@ -188,10 +188,17 @@ public sealed partial class Player
 
             if (items.Count > 0)
                 Gameplay.Publish(new BagChanged(bagReason));
+
+            foreach (var (moneyType, amount) in debited)
+                RecordCurrencySpend(moneyType, amount);
         }
 
         return code;
     }
+
+    private void RecordCurrencySpend(int moneyType, long amount) =>
+        RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.CurrencyCost)
+            .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.CurrencyCost, (uint)moneyType)), (ulong)amount);
 
     public readonly record struct CharacterLevelUpOutcome(
         int Code,

@@ -7,6 +7,8 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    private const uint HouseStockClaim = 2; // ClaimHouseIncome objective argument for Stocks.
+
     public (int Code, HouseInfo? Info) UnlockHouse(uint houseId)
     {
         if (assets.Houses.Get(houseId) is null) return ((int)EnmTextCode.EnmTextHouseNotExist, null);
@@ -91,7 +93,8 @@ public sealed partial class Player
         var trustRecipients = Houses.Houses.Values.Where(house => Houses.AccruedIncome(house.HouseId, now) > 0)
             .SelectMany(house => house.Characters).Distinct().ToArray();
         Houses.MarkIncomeClaimed(now);
-        RecordProgress(assets.Unlocks.CountEvents(Resources.GlobalEventSub.ClaimHouseIncome), 1);
+        RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.ClaimHouseIncome)
+            .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.ClaimHouseIncome, HouseStockClaim)), 1);
         var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeHouseIncome);
         GrantActivityTrust(Resources.Tables.AffinityEventType.RealEstate, trustRecipients);
         NotifyHouseSystem();

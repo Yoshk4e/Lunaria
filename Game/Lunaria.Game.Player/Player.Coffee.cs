@@ -63,6 +63,12 @@ public sealed partial class Player
 
         reply.IsNewBest = request.TotalScore > Coffee.Progress(request.StageId).BestScore;
         var added = Coffee.Finish(request.StageId, request.TotalScore, request.IndexStar);
+        if (Coffee.Save.ReplayStage == request.StageId)
+        {
+            RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.CoffeeFinishLevel)
+                .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.CoffeeFinishLevel, request.StageId)), 1);
+        }
+
         var rewards = assets.Coffee.Rank(request.StageId, added);
         var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeCoffeeStageReward);
         foreach (var message in delivery.Presentation) _changes.Add(message);
