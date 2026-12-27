@@ -1,6 +1,7 @@
 using Lunaria.Game.Characters;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -70,6 +71,18 @@ public sealed partial class Player
             if (Bag.Remove(itemId, count, expireTime) != 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
             ConvertFurniture(itemId, count);
+            return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
+        if ((ItemUseType)item.UseType == ItemUseType.SelectAward)
+        {
+            if (item.UseLimit != 0 && count > item.UseLimit) return reject with { Code = (int)EnmTextCode.EnmTextItemUseTooMuch };
+            if (SelectedAwards(item, count, parameters) is not {} awards) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (held < count || Bag.Remove(itemId, count, expireTime) != 0)
+                return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+            var delivery = GrantRewards(awards, EnmItemReason.EnmItemChangeUse);
+            foreach (var notification in delivery.Presentation) _changes.Add(notification);
             return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
         }
 
@@ -422,6 +435,18 @@ public sealed partial class Player
     }
 
     public readonly record struct ItemUseOutcome(int Code, uint Used, uint Remaining);
+
+    /// <summary>The client sends the chosen item IDs. Each choice must be a different entry of the item.</summary>
+    private static ItemGrant[]? SelectedAwards(PItemTable item, uint count, IReadOnlyList<ulong> choices)
+    {
+        if (item.Param.Count < 3 || item.Param.Count % 2 == 0 || (uint)choices.Count != item.Param[0]
+            || choices.Distinct().Count() != choices.Count) return null;
+
+        var offered = item.Param.Skip(1).Chunk(2).ToDictionary(pair => (ulong)pair[0], pair => (ulong)pair[1] * count);
+        if (choices.Any(choice => !offered.TryGetValue(choice, out var total) || total is 0 or > uint.MaxValue)) return null;
+
+        return choices.Select(choice => new ItemGrant((uint)choice, (uint)offered[choice])).ToArray();
+    }
 
     private readonly record struct ItemUseEffects(
         int Code,
