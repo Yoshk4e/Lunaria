@@ -29,18 +29,28 @@ public sealed record GachaRules
     public uint SelfSelectDraws { get; init; }
     public GachaSoftPity? SoftPity { get; init; }
 
-    public uint FiveStarRateAt(uint progress)
+    /// <summary>Draws within which the guaranteed five-star arrives: the featured one on limited banners, any other elsewhere.</summary>
+    public uint Guarantee => FeaturedFiveStarPity != 0 ? FeaturedFiveStarPity : FiveStarPity;
+
+    public uint GuaranteedFiveStarBaseRate =>
+        FeaturedFiveStarPity != 0 ? FiveStarRate * FeaturedShare / GachaAssets.RateScale : FiveStarRate;
+
+    /// <summary>Rate of the five-stars outside the guarantee. Soft pity never raises it.</summary>
+    public uint OtherFiveStarRate => FiveStarRate - GuaranteedFiveStarBaseRate;
+
+    public uint GuaranteedFiveStarRateAt(uint progress)
     {
         var draw = progress + 1UL;
-        if (SoftPity is not {} curve || draw < curve.StartDraw) return FiveStarRate;
+        if (SoftPity is not {} curve || draw < curve.StartDraw) return GuaranteedFiveStarBaseRate;
 
-        var rate = FiveStarRate + (draw - curve.StartDraw + 1) * curve.FiveStarRateIncrease;
-        var capped = Math.Min(GachaAssets.RateScale - FourStarRate, rate);
-        return checked((uint)decimal.Round(capped, 0, MidpointRounding.AwayFromZero));
+        // The peak falls on the last draw before the guarantee.
+        var climb = Math.Min(1, (draw - curve.StartDraw + 1) / (double)(Guarantee - curve.StartDraw));
+        var increase = (curve.PeakRate - GuaranteedFiveStarBaseRate) * Math.Pow(climb, curve.Exponent);
+        return GuaranteedFiveStarBaseRate + (uint)Math.Round(increase, MidpointRounding.AwayFromZero);
     }
 }
 
-public sealed record GachaSoftPity(uint StartDraw, decimal FiveStarRateIncrease);
+public sealed record GachaSoftPity(uint StartDraw, uint PeakRate, double Exponent);
 
 public sealed record GachaBonuses(
     uint MindShardItem,

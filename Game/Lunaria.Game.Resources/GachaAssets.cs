@@ -88,16 +88,21 @@ public sealed class GachaAssets
     private void Validate(GachaBanner banner)
     {
         var rules = banner.Rules;
-        var hardPity = rules.FeaturedFiveStarPity != 0 ? rules.FeaturedFiveStarPity : rules.FiveStarPity;
 
-        if (rules.SoftPity is {} curve && (curve.StartDraw == 0 || curve.StartDraw >= hardPity
-                                                                || curve.FiveStarRateIncrease <= 0 || curve.FiveStarRateIncrease > RateScale))
+        if (banner.Limited ? rules.FeaturedFiveStarPity == 0 || rules.FiveStarPity != 0
+                : rules.FeaturedFiveStarPity != 0 || rules.FiveStarPity == 0)
+            throw new ResourceException("banners.json", $"pool {banner.Id} needs one guarantee, for the featured five-star on limited banners only");
+
+        if (rules.SoftPity is {} curve && (curve.StartDraw == 0 || curve.StartDraw >= rules.Guarantee
+                                                                || curve.PeakRate <= rules.GuaranteedFiveStarBaseRate
+                                                                || curve.PeakRate + (ulong)rules.OtherFiveStarRate + rules.FourStarRate > RateScale
+                                                                || !(curve.Exponent > 0)))
             throw new ResourceException("banners.json", $"invalid soft-pity curve for pool {banner.Id}");
 
         if (!Enum.IsDefined(banner.Family) || rules.SingleCost == 0 || rules.MultiCost == 0 || rules.CurrencyIds.Count == 0
             || rules.CurrencyIds.Distinct().Count() != rules.CurrencyIds.Count || rules.CurrencyIds.Any(id => !_items.Exists(id))
             || rules.FiveStarRate + (ulong)rules.FourStarRate > RateScale || rules.FeaturedShare > RateScale
-            || rules.FourStarPity == 0 || rules.FiveStarPity == 0 && rules.FeaturedFiveStarPity == 0
+            || rules.FourStarPity == 0
             || banner.Availability.Start is {} start && banner.Availability.End <= start)
             throw new ResourceException("banners.json", $"invalid rules for pool {banner.Id}");
 
