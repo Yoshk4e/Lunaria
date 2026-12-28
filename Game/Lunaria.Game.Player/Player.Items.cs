@@ -59,6 +59,26 @@ public sealed partial class Player
         if (assets.Items.Get(itemId) is not { } item)
             return reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
 
+        if ((ItemUseType)item.UseType == ItemUseType.ConvertMonthCard)
+        {
+            if (count != 1) return reject with { Code = (int)EnmTextCode.EnmTextItemUseTooMuch };
+            if (parameters.Count != 0 || item.Param is not [var cardId])
+                return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (held == 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+            var purchase = MonthCards.Buy(cardId, UtcNow);
+            if (purchase.Result != 0) return reject with { Code = purchase.Result };
+
+            // The checked stack and card are updated in the same role operation.
+            if (Bag.Remove(itemId, 1, expireTime) != 0)
+                throw new InvalidOperationException("The checked monthly card voucher could not be consumed.");
+
+            foreach (var notification in DeliverMonthCardPurchase(cardId, purchase).Presentation)
+                _changes.Add(notification);
+
+            return new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
         if ((ItemUseType)item.UseType == ItemUseType.ConvertFurniture)
         {
             if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
