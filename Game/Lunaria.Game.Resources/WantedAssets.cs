@@ -52,6 +52,7 @@ public sealed class WantedAssets
     private readonly Dictionary<uint, PWantedPosterEffect> _effects = [];
     private readonly Dictionary<uint, PWantedPosterEntryTable> _entries = [];
     private readonly Dictionary<uint, PWantedPosterEventTable> _events = [];
+    private readonly Dictionary<uint, PWPRoomTable> _roomEntrances = [];
     private readonly Dictionary<uint, PWantedPosterNPC> _npcs = [];
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _firstClearRewards = [];
 
@@ -64,11 +65,14 @@ public sealed class WantedAssets
     private readonly Dictionary<(uint EntryId, uint StepCount), PWantedPosterStepCountTable> _stepCounts = [];
     private readonly Dictionary<(uint Route, uint Step), List<PWantedPosterProcessTable>> _steps = [];
 
+    private const uint RoomEntranceIndex = 1;
+
     public WantedAssets(
         IReadOnlyDictionary<string, PWantedPosterTable> posters,
         IReadOnlyDictionary<string, PWantedPosterEntryTable> entries,
         IReadOnlyDictionary<string, PWantedPosterProcessTable> processes,
         IReadOnlyDictionary<string, PWantedPosterEventTable> events,
+        IReadOnlyDictionary<string, PWPRoomTable> roomPoints,
         IReadOnlyDictionary<string, PWantedPosterStepCountTable> stepCounts,
         IReadOnlyDictionary<string, PWantedPosterNPC> npcs,
         IReadOnlyDictionary<string, PWantedPosterBlessTable> blesses,
@@ -141,6 +145,11 @@ public sealed class WantedAssets
         foreach (var row in events.Values)
         {
             _events[row.Id] = row;
+        }
+
+        foreach (var row in roomPoints.Values.Where(row => row.Index == RoomEntranceIndex))
+        {
+            _roomEntrances[row.RoomId] = row;
         }
 
         foreach (var row in stepCounts.Values)
@@ -309,6 +318,16 @@ public sealed class WantedAssets
     public PWantedPosterEntryTable? Entry(uint id) => _entries.GetValueOrDefault(id);
     public IReadOnlyList<ItemGrant> FirstClearRewards(uint entryId) => _firstClearRewards[entryId];
     public PWantedPosterEventTable? Event(uint id) => _events.GetValueOrDefault(id);
+
+    /// <summary>The client puts the role back at the same point of the room when it retries a battle.</summary>
+    public TaskSpawnPoint? RoomEntrance(ulong mapId, uint eventId)
+    {
+        if (Event(eventId) is not {} row || !_roomEntrances.TryGetValue(row.RoomId, out var point)) return null;
+
+        var position = FVectorText.Parse(point.BirthPos, "P_WPRoomTable.birthPos");
+        var rotation = FVectorText.Parse(point.BirthRotation, "P_WPRoomTable.birthRotation");
+        return new(mapId, position.X, position.Y, position.Z, rotation.X, rotation.Y, rotation.Z);
+    }
     public PWantedPosterNPC? Npc(uint id) => _npcs.GetValueOrDefault(id);
 
     /// <summary>Whether a NormalBattle or EndlessBattle wanted NPC starts this battlefield (P_WantedPosterNPC.Params).</summary>
