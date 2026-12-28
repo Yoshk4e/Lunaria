@@ -39,7 +39,7 @@ public sealed partial class WantedManager
     private (bool, SCWantedStepNtf?, IReadOnlyList<ItemGrant>) CompleteEvent(RunState run, uint defeatedEnemies = 0)
     {
         Log.Event("wanted event {EventId} completed at step {Step} of {MaxStep}", run.Current.EventId, run.Step, run.MaxStep);
-        var drop = StepDrop(run).ToList();
+        var drop = new List<ItemGrant>();
         ApplyEventInterest(run);
 
         if (IsBattleType(assets.Wanted.Event(run.Current.EventId)!.WantedEventType))
@@ -80,11 +80,18 @@ public sealed partial class WantedManager
         return (true, ToStepNotification(), drop);
     }
 
-    private IReadOnlyList<ItemGrant> StepDrop(RunState run)
+    /// <summary>
+    /// Each row already holds the total for a run that ends on that step, so only the last finished one is paid.
+    /// </summary>
+    public IReadOnlyList<ItemGrant> SettlementRewards()
     {
-        var row = assets.Wanted.StepCount(run.EntryId, run.Step);
+        if (_run is not { } run) return [];
+
+        var row = assets.Wanted.StepCount(run.EntryId, FinishedStep(run));
         return row is null ? [] : row.Award.Select(ParseStepGrant).ToArray();
     }
+
+    private static uint FinishedStep(RunState run) => run.Current.EventDone ? run.Step : run.Step - 1;
 
     private int ApplyAward(RunState run, uint type, uint award, ulong replacedBionicsUniqId)
     {
