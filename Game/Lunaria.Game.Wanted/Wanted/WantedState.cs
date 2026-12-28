@@ -45,7 +45,10 @@ public sealed record WantedStepState(
     uint EventId,
     bool EventDone,
     IReadOnlyList<WantedStepAward> Awards
-);
+)
+{
+    public bool Recovered { get; init; }
+}
 
 public sealed record WantedAdventure(uint AdventureId, uint ContentId, uint DialogId, int OptionResult);
 public sealed record WantedShopState(uint Id, IReadOnlyList<uint> Stock, IReadOnlyDictionary<uint, uint> Purchases);
@@ -56,7 +59,10 @@ public sealed record WantedStepSnapshot(
     uint EventId,
     bool EventDone,
     IReadOnlyList<WantedStepAward> Awards
-);
+)
+{
+    public bool Recovered { get; init; }
+}
 
 public sealed record WantedRunSnapshot(
     uint EntryId,

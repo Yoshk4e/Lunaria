@@ -852,6 +852,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("event_done")]
         public bool EventDone { get; init; }
 
+        [JsonPropertyName("recovered")]
+        public bool Recovered { get; init; }
+
         [JsonPropertyName("awards")]
         public IReadOnlyList<WantedStepAwardSave> Awards { get; init; } = [];
     }

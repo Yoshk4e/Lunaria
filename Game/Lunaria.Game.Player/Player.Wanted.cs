@@ -233,12 +233,15 @@ public sealed partial class Player
         return code;
     }
 
-    public bool WantedRecover()
+    public int WantedRecover()
     {
         using var operationTime = BeginOperation();
 
-        if (Battles.Current is not null || !Wanted.CanRecover())
-            return false;
+        if (Battles.Current is not null) return (int)EnmTextCode.EnmTextWrongParam;
+
+        var beforeNpcs = Wanted.Npcs();
+        var code = Wanted.UseRecovery();
+        if (code != 0) return code;
 
         var team = CurrentTeamMembers().ToList();
 
@@ -249,7 +252,8 @@ public sealed partial class Player
         }
 
         Gameplay.Publish(new VitalsChanged(team));
-        return true;
+        NotifyWantedNpcs(beforeNpcs);
+        return 0;
     }
 
     public (int Result, SCWantedOver? Settlement, RewardDelivery? Delivery) WantedOver()

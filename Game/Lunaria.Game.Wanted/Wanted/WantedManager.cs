@@ -86,7 +86,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
                 run.Step,
                 new WantedStepSnapshot(
                     run.Current.Status, run.Current.ProcessId, run.Current.EventId,
-                    run.Current.EventDone, run.Current.Awards),
+                    run.Current.EventDone, run.Current.Awards) { Recovered = run.Current.Recovered },
                 run.History.ToList(),
                 run.Blesses.ToList(),
                 run.Bionics.ToList(),
@@ -113,7 +113,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             throw new InvalidDataException($"Invalid saved Wanted step for {snapshot.EntryId}.");
 
         var current = new WantedStepState(step, snapshot.Current.Status, snapshot.Current.ProcessId, snapshot.Current.EventId,
-            snapshot.Current.EventDone, snapshot.Current.Awards);
+            snapshot.Current.EventDone, snapshot.Current.Awards) { Recovered = snapshot.Current.Recovered };
 
         var blesses = snapshot.Blesses.Where(id => assets.Wanted.Bless(id) is not null).ToList();
         var relics = snapshot.Relics.Where(id => assets.Wanted.Relic(id) is not null).ToList();
@@ -449,9 +449,23 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         return 0;
     }
 
-    public bool CanRecover() => _run is { } run
-                                && assets.Wanted.Event(run.Current.EventId) is { } row
-                                && row.StepStartAdd.Any(id => assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.RecoverHp);
+    /// <summary>A room restores the team once.</summary>
+    public int UseRecovery()
+    {
+        if (_run is not { } run || Suspended)
+            return (int)EnmTextCode.EnmTextWantedNotInWanted;
+
+        if (assets.Wanted.Event(run.Current.EventId)?.StepStartAdd.Any(IsRecovery) != true)
+            return (int)EnmTextCode.EnmTextWantedRecoverNotExists;
+
+        if (run.Current.Recovered)
+            return (int)EnmTextCode.EnmTextWantedRecoverFinished;
+
+        run.Current = run.Current with { Recovered = true };
+        return 0;
+    }
+
+    private bool IsRecovery(uint npcId) => assets.Wanted.Npc(npcId)?.NpcType == (uint)WantedNpcType.RecoverHp;
 
     /// <summary>The current event's active battle NPCs determine the allowed battlefields.</summary>
     public bool MatchesBattle(uint battlefieldId) => _run is { } run && !run.Current.EventDone

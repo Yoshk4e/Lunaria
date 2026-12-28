@@ -20,6 +20,9 @@ public sealed partial class WantedManager
             active.ExceptWith(row.EventFinishRemove);
             active.UnionWith(row.EventFinishAdd);
         }
+        // The client keeps offering the recovery as long as its NPC is in the room.
+        if (run.Current.Recovered) active.RemoveWhere(IsRecovery);
+
         var result = active.Select(id => new CmdNpcData { Id = id, IsFinish = IsFinishedNpc(run, id) }).ToList();
 
         if (run.Current.EventDone)
