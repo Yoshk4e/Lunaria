@@ -172,9 +172,9 @@ public sealed partial class Player
         } else if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Dungeon or EnmTmpTeamType.Wanted or EnmTmpTeamType.Abyss } finished)
         {
             SaveActiveSelection(finished);
-            ActiveTemporaryTeam = SuspendedStoryTeam is {} suspended && suspended.MapId == Map.MapId ? suspended : null;
+            ActiveTemporaryTeam = SuspendedStoryTeam is {} suspended && !LeftMapOf(suspended) ? suspended : null;
             SuspendedStoryTeam = null;
-        } else if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Map or EnmTmpTeamType.World } mapTeam && mapTeam.MapId != Map.MapId)
+        } else if (ActiveTemporaryTeam is { Type: EnmTmpTeamType.Map or EnmTmpTeamType.World } mapTeam && LeftMapOf(mapTeam))
         {
             SaveActiveSelection(mapTeam);
             ActiveTemporaryTeam = null;

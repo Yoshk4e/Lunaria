@@ -11,7 +11,7 @@ public sealed class HandleLocationSync(ILogger<HandleLocationSync> logger)
     public Task OnPacket(NetContext ctx, CSLocationSync req)
     {
         // Syncs keep arriving every half second while a map loads, so ignored ones stay at debug level.
-        if (req.Location is {} location && !ctx.Player.Map.SyncPosition((location.X, location.Y, location.Z)))
+        if (req.Location is {} location && !ctx.Player.Map.SyncLocation(req.MapId, (location.X, location.Y, location.Z)))
             logger.LogDebug("location sync ignored in map phase {Phase}: {X} {Y} {Z}",
                 ctx.Player.Map.Phase, location.X, location.Y, location.Z);
 
