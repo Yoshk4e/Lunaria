@@ -268,6 +268,7 @@ public sealed partial class Player
             return (code, null, null);
 
         NotifyWantedCurrency(currencyId);
+        if (Wanted.OutsideUpdate(settlement.WantedId) is { } update) _changes.Add(update);
 
         Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
 
