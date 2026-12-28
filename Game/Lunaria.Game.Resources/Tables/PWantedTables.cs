@@ -61,6 +61,16 @@ public record PWantedPosterEventTable : TableRow
     public List<uint> EventFinishAward { get; init; } = [];
 }
 
+[GameTable("P_WPRoomTable.json", Root = "P_WPRoomTable")]
+public record PWPRoomTable : TableRow
+{
+    public uint Id { get; init; }
+    public uint RoomId { get; init; }
+    public uint Index { get; init; }
+    public string BirthPos { get; init; } = "";
+    public string BirthRotation { get; init; } = "";
+}
+
 [GameTable("P_WantedPosterStepCountTable.json", Root = "P_WantedPosterStepCountTable")]
 public record PWantedPosterStepCountTable : TableRow
 {

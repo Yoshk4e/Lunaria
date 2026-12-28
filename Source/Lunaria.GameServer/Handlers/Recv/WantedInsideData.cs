@@ -9,7 +9,7 @@ public sealed class HandleWantedInsideData
     [GameHandler(EClientServerCmds.CsWantedInsideData)]
     public Task<SCWantedInsideData> OnPacket(NetContext ctx, CSWantedInsideData req)
     {
-        return Task.FromResult(ctx.Player.Wanted.MatchesRun(req.WantedId) ?
+        return Task.FromResult(ctx.Player.Wanted.AddressesRun(req.WantedId) ?
             ctx.Player.Wanted.ToInsideData()! :
             new SCWantedInsideData { Result = (int)EnmTextCode.EnmTextWantedNotInWanted });
     }

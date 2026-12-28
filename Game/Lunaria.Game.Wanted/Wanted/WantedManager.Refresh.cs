@@ -34,7 +34,7 @@ public sealed partial class WantedManager
             Gems = award.Type == (uint)EWantedAwardType.AddGemSelect ? options.Select(id => PreviewGem(run, id)).ToArray() : []
         };
         run.Current = run.Current with { Awards = run.Current.Awards.Select(row => row.Uid == uid ? refreshed : row).ToArray() };
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
         return 0;
     }
 }

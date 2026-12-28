@@ -1,6 +1,7 @@
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.World;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -75,6 +76,9 @@ public sealed partial class Player
         NotifyWantedCurrency(Wanted.CurrencyId);
         return 0;
     }
+
+    public EnterMapResult EnterMap(ulong mapId, ulong teleportId) =>
+        Map.BeginEnter(mapId, teleportId, Wanted.Arrival(mapId == 0 ? Map.SpawnMap : mapId));
 
     /// <summary>
     /// CS_WANTED_LEAVE is "End for now": the client goes back to the open world and Case Simulation then offers
@@ -264,20 +268,28 @@ public sealed partial class Player
         var currencyId = Wanted.CurrencyId;
         // Settling empties the Catalyst bag and releases the team, so read the lineup first.
         var team = Wanted.IsRunning ? WantedRunTeam(Wanted.CurrentEntryId) : null;
+
+        // Paid while the run still exists: the settlement reports the experience and points recorded on it.
+        Wanted.Suspend(false);
+        var stepRewards = Wanted.SettlementRewards();
+        var stepDelivery = GrantRewards(stepRewards, EnmItemReason.EnmItemChangeWantedOver);
+
         var (code, settlement, grants) = Wanted.Over();
 
         if (code != 0)
             return (code, null, null);
 
         NotifyWantedCurrency(currencyId);
+        if (Wanted.OutsideUpdate(settlement.WantedId) is { } update) _changes.Add(update);
 
         Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
 
         ReconcileTemporaryTeam();
 
-        var delivery = GrantRewards(grants, settlement.Victory ? EnmItemReason.EnmItemChangeWantedOver : default);
+        var delivery = RewardDelivery.Combine([stepDelivery, GrantRewards(grants, EnmItemReason.EnmItemChangeWantedOver)]);
         settlement.AwardFirst.Clear();
         settlement.AwardFirst.AddRange(RewardItems(grants));
+        settlement.AwardCommon.AddRange(RewardItems(stepRewards));
         if (settlement.Victory) Gameplay.Publish(new WantedCleared(settlement.WantedId));
 
         if (assets.BattlePasses.Exists(settlement.BattlePassId))

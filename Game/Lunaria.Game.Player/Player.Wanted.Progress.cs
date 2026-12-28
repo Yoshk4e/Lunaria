@@ -16,7 +16,7 @@ public sealed partial class Player
 
         return new() {
             Result = result, WantedId = wantedId,
-            AwardList = { result == 0 ? Wanted.ToInsideData()!.StepData.AwardList : [] }
+            AwardList = { result == 0 ? Wanted.ToInsideData()!.StepData.AwardList.Where(award => award.Uid == uid) : [] }
         };
     }
 

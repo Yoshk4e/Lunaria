@@ -49,6 +49,14 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public uint CurrentEventId => _run?.Current.EventId ?? 0;
     public bool MatchesRun(uint wantedId) => _run is { } run && run.EntryId == wantedId;
 
+    /// <summary>Client 1.0.1 leaves the entry out of the requests that only make sense inside the run.</summary>
+    public bool AddressesRun(uint wantedId) => _run is not null && (wantedId == 0 || MatchesRun(wantedId));
+
+    /// <summary>The hotel map default lies outside every room, so a run enters at the room of its current event.</summary>
+    public TaskSpawnPoint? Arrival(ulong mapId) =>
+        _run is { } run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.MapId == mapId
+            ? assets.Wanted.RoomEntrance(mapId, run.Current.EventId) : null;
+
     public uint ReviveCount => _run?.ReviveCount ?? 0;
 
     public IReadOnlyList<WantedAdventure> Adventures => _run?.Adventures ?? [];
@@ -58,7 +66,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ObtainedGems.Clear();
         ObtainedGems.UnionWith(obtainedGems ?? []);
         _gemResults.Clear();
-        _awardNotifications.Clear();
+        _offeredAward = 0;
         _finishes.Clear();
 
         foreach (var (entryId, count) in finishes)
@@ -173,25 +181,43 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         {
             if (groupId != 0 && assets.Wanted.Poster(posterId)!.Group != groupId) continue;
 
-            var typeData = new CmdWantedTypeData { TypeId = posterId };
-
-            if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
-            {
-                typeData.CurrentId = run.EntryId;
-                typeData.CurrentStep = run.Step;
-            }
-
-            foreach (var entry in assets.Wanted.EntriesOf(posterId))
-            {
-                typeData.WantedList.Add(new CmdOneWantedBrief {
-                    Id = entry.Id,
-                    FinishCount = _finishes.GetValueOrDefault(entry.Id)
-                });
-            }
-            reply.WantedTypes.Add(typeData);
+            reply.WantedTypes.Add(DescribePoster(posterId));
         }
 
         return reply;
+    }
+
+    /// <summary>
+    /// The Case Simulation screen keeps the run it was opened with and offers Continue or End for it until this notice
+    /// replaces it. Send it whenever a run closes while that screen can be open.
+    /// </summary>
+    public SCWantedOutsideDataNtf? OutsideUpdate(uint entryId) => assets.Wanted.Entry(entryId) is not { } entry ?
+        null :
+        new SCWantedOutsideDataNtf {
+            Data = DescribePoster(entry.WantedPosterId),
+            ChooseDrops = {
+                Progress.ChooseDrops.Where(row => assets.Wanted.Entry(row.Entry)?.WantedPosterId == entry.WantedPosterId).Select(ToSelection)
+            }
+        };
+
+    private CmdWantedTypeData DescribePoster(uint posterId)
+    {
+        var typeData = new CmdWantedTypeData { TypeId = posterId };
+
+        if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
+        {
+            typeData.CurrentId = run.EntryId;
+            typeData.CurrentStep = run.Step;
+        }
+
+        foreach (var entry in assets.Wanted.EntriesOf(posterId))
+        {
+            typeData.WantedList.Add(new CmdOneWantedBrief {
+                Id = entry.Id,
+                FinishCount = _finishes.GetValueOrDefault(entry.Id)
+            });
+        }
+        return typeData;
     }
 
     public int CheckEnter(uint entryId)
@@ -247,7 +273,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public void Enter(uint entryId, IReadOnlyList<uint> characters)
     {
         _gemResults.Clear();
-        _awardNotifications.Clear();
+        _offeredAward = 0;
         var entry = assets.Wanted.Entry(entryId)!;
         var route = _finishes.GetValueOrDefault(entryId) == 0 ? entry.FristRouteId : entry.NormalRouteId;
         var maxStep = assets.Wanted.MaxStep(route);
@@ -394,10 +420,12 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ulong replacedBionicsUniqId
     )
     {
-        if (_run is not { } run || run.EntryId != wantedId)
+        if (_run is not { } run || !AddressesRun(wantedId))
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, false, null);
 
-        var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId && a.Uid == stepAwardUid);
+        // Client 1.0.1 names the award group only: take the pending group with that ID that offers the option.
+        var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId
+                                                             && (stepAwardUid == 0 ? !a.Chosen && a.Options.Contains(award) : a.Uid == stepAwardUid));
 
         if (!run.Current.EventDone || offered is null || offered.Chosen || !offered.Options.Contains(award))
         {
@@ -413,22 +441,20 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         if (code != 0)
             return (code, false, null);
 
-        var awards = run.Current.Awards.Select(a => a.Uid == stepAwardUid ? a with { Chosen = true } : a).ToList();
+        var awards = run.Current.Awards.Select(a => a.Uid == offered.Uid ? a with { Chosen = true } : a).ToList();
         var finished = awards.All(a => a.Chosen);
 
         run.Current = run.Current with {
             Awards = awards,
             Status = EnmWantedStepStatus.EnmWssFinished
         };
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
         finished = run.Current.Awards.All(award => award.Chosen);
 
         Log.Stage("wanted award group {StepAwardId} option {AwardId} applied to entry {EntryId}, all choices finished {Finished}", stepAwardId,
             award, run.EntryId, finished);
 
-        // The client queues a choice screen for every award_list entry of each finished step it receives
-        // (RequestGetAwardFor3Choose1) and ignores `finish`. While other choices remain, the reply alone updates
-        // it; a step notification would queue the remaining choices again and leave a spent screen open.
+        // The step is announced once every choice is made. Until then the next choice is offered on its own (TakeAwardOffer).
         return (0, finished, finished ? ToStepNotification() : null);
     }
 
@@ -581,7 +607,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         var settlement = new SCWantedOver {
             Result = 0,
             WantedId = run.EntryId,
-            FinishStep = run.Current.EventDone ? run.Step : run.Step - 1,
+            FinishStep = FinishedStep(run),
             Victory = victory,
             FinishCount = _finishes.GetValueOrDefault(run.EntryId),
             Resource = ToResource(),
@@ -633,30 +659,32 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             UnlimitedNum = _run?.UnlimitedNum ?? 0
         };
 
-        // Chosen awards are left out: the client offers every listed award again (see ChooseAward).
-        foreach (var award in step.Awards.Where(a => !a.Chosen))
-        {
-            var cmd = new CmdWantedStepAward {
-                Id = award.AwardId,
-                Uid = award.Uid,
-                Type = award.Type,
-                Finish = award.Chosen,
-                RefreshMax = RefreshMax(award.Type),
-                RefreshNum = award.RefreshNum,
-                RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
-            };
+        data.AwardList.AddRange(step.Awards.Where(a => !a.Chosen).Select(ToAwardData));
+        return data;
+    }
 
-            if (award.Type == (uint)EWantedAwardType.AddGemSelect)
-                foreach (var gem in award.Gems)
-                {
-                    cmd.AwardId.Add(gem.Id);
-                    cmd.AwardId.Add(gem.Boosted ? 1UL : 0UL);
-                    cmd.AwardId.Add(gem.FinalLevel);
-                }
-            else
-                cmd.AwardId.AddRange(award.Options.Select(option => (ulong)option));
-            data.AwardList.Add(cmd);
-        }
+    private CmdWantedStepAward ToAwardData(WantedStepAward award)
+    {
+        var data = new CmdWantedStepAward {
+            Id = award.AwardId,
+            Uid = award.Uid,
+            Type = award.Type,
+            Finish = award.Chosen,
+            RefreshMax = RefreshMax(award.Type),
+            // Refreshes left: the client hides the button at 0.
+            RefreshNum = RefreshMax(award.Type) - Math.Min(award.RefreshNum, RefreshMax(award.Type)),
+            RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
+        };
+
+        if (award.Type == (uint)EWantedAwardType.AddGemSelect)
+            foreach (var gem in award.Gems)
+            {
+                data.AwardId.Add(gem.Id);
+                data.AwardId.Add(gem.Boosted ? 1UL : 0UL);
+                data.AwardId.Add(gem.FinalLevel);
+            }
+        else
+            data.AwardId.AddRange(award.Options.Select(option => (ulong)option));
 
         return data;
     }

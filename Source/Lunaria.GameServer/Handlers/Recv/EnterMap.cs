@@ -18,7 +18,7 @@ public sealed class HandleEnterMap(ILogger<HandleEnterMap> logger)
             return;
         }
 
-        var entry = ctx.Player.Map.BeginEnter(req.MapId, req.TeleportId);
+        var entry = ctx.Player.EnterMap(req.MapId, req.TeleportId);
 
         await ctx.SendAsync(new SCEnterMap {
             Result = entry.Code,
