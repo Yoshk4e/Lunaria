@@ -20,14 +20,20 @@ public static class TextValidator
         }
     }
 
-    public static int? ValidatePlayerName(ReadOnlySpan<byte> raw, RoleNamingAssets rules)
+    public static int? ValidatePlayerName(ReadOnlySpan<byte> raw, RoleNamingAssets rules) =>
+        ValidateName(raw, rules, (uint)rules.NameLengthLimit, (uint)EnmSizeLimit.MaxNameLen);
+
+    public static int? ValidateProfileName(ReadOnlySpan<byte> raw, RoleNamingAssets rules, ProfileAssets profile) =>
+        ValidateName(raw, rules, profile.NameLength, Math.Min(profile.NameBytes, (uint)EnmSizeLimit.MaxNameLen));
+
+    private static int? ValidateName(ReadOnlySpan<byte> raw, RoleNamingAssets rules, uint lengthLimit, uint byteLimit)
     {
         var s = AsUtf8(raw);
 
         if (s is null || s.Length == 0)
             return (int)EnmTextCode.EnmTextIllegalRoleName;
 
-        if (raw.Length > (int)EnmSizeLimit.MaxNameLen)
+        if (raw.Length > byteLimit)
             return (int)EnmTextCode.EnmTextRoleNameTooLong;
 
         uint weight = 0;
@@ -42,7 +48,7 @@ public static class TextValidator
             if (rules.IsNumber(rune.Value)) digits++;
         }
 
-        if (weight > rules.NameLengthLimit)
+        if (weight > lengthLimit)
             return (int)EnmTextCode.EnmTextRoleNameTooLong;
 
         if (digits > rules.NameNumberLengthLimit)

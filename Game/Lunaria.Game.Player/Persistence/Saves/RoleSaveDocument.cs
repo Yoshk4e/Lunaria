@@ -666,6 +666,10 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("reward_unix")]
         public long RewardUnix { get; init; }
+
+        [JsonPropertyName("last_notice")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public MonthCardExpiryNotice LastNotice { get; init; }
     }
 
     public sealed record DungeonSave
@@ -847,6 +851,9 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("event_done")]
         public bool EventDone { get; init; }
+
+        [JsonPropertyName("recovered")]
+        public bool Recovered { get; init; }
 
         [JsonPropertyName("awards")]
         public IReadOnlyList<WantedStepAwardSave> Awards { get; init; } = [];

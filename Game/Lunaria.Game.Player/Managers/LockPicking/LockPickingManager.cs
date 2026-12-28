@@ -104,6 +104,7 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
     public LockPickingInfo Info()
     {
         var level = assets.Level(_state.Experience);
+        // RecoverInterval restores one durability point. The client timestamp is for the next increase in pin count.
         var ticks = _state.Pins == 0 ? 1 : (long)_state.MaxDurability - _state.Durability + 1;
 
         return new() {

@@ -36,11 +36,13 @@ public sealed class SdkV3Middleware(RequestDelegate next, ILogger<SdkV3Middlewar
         }
         catch (Exception ex) when (ex is CryptographicException or FormatException or ArgumentException)
         {
-            logger.LogDebug("SDK v3 request rejected: {Reason}", ex.Message);
+            logger.LogWarning("SDK v3 request rejected on {Path}: {Reason}", context.Request.Path, ex.Message);
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
             await context.Response.WriteAsJsonAsync(new { code = 3, message = "Invalid encrypted request", data = (string?)null });
             return;
         }
+
+        logger.LogInformation("SDK v3 {Path} decrypted ({Bytes} bytes)", context.Request.Path, plaintext.Length);
 
         using (session)
         using (var requestBody = new MemoryStream(plaintext))

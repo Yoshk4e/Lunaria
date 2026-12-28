@@ -80,11 +80,7 @@ public sealed partial class Player
                     var purchase = MonthCards.Buy(card.Card.Id, now);
                     if (purchase.Result != 0) return purchase.Result;
 
-                    _changes.Add(new SCMonthCardDeliverNtf { Card = MonthCards.CardData(card.Card.Id) });
-
-                    foreach (var notification in DeliverMonthCardReward(card.Card.Id, purchase.Daily))
-                        _changes.Add(notification);
-                    delivery = GrantRewards(purchase.Immediate, EnmItemReason.EnmItemChangeMonthcardCharge);
+                    delivery = DeliverMonthCardPurchase(card.Card.Id, purchase);
                 } else if (bigMonth is not null)
                 {
                     BigMonthCards.BuyGrade(bigMonth, offer.Row.SubId);

@@ -86,8 +86,9 @@ public sealed partial class Player
                     DeleteIds = { before.EffectIds.Except(Wanted.ActiveEffectIds) }
                 });
 
-            if (Wanted.DrainAwardNotification())
-                changes.Add(new SCWantedAwardNtf { AwardList = { Wanted.ToInsideData()!.StepData.AwardList } });
+            // The client opens the choice screen on this message only, the step notification does not open it.
+            if (Wanted.TakeAwardOffer() is {} award)
+                changes.Add(new SCWantedAwardNtf { AwardList = { award } });
             foreach (var offer in WantedGemOffers()) changes.Add(offer);
         }
     }
@@ -105,7 +106,7 @@ public sealed partial class Player
         if (merges.Count > 0) yield return new SCWantedGemMergeNtf { MergeList = { merges } };
     }
 
-    private void EquipWantedGems()
+    private void EquipWantedGems(bool notify = true)
     {
         if (ActiveTemporaryTeam is not { Type: EnmTmpTeamType.Wanted } active) return;
 
@@ -117,7 +118,15 @@ public sealed partial class Player
 
         ActiveTemporaryTeam = active with { Members = members };
         SaveActiveSelection(ActiveTemporaryTeam);
-        _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
+        // The Catalyst screen reads its slots from this notice, a team update leaves them empty.
+        if (notify)
+            _changes.Add(new SCTmpTeamUpdateGemNtf {
+                TeamType = (uint)active.Type,
+                TmpTeamData = new TmpTeamData {
+                    TeamSrc = new TeamSrc { Src = active.Source, SrcExt = active.SourceExt },
+                    TeamData = TemporaryTeamData(ActiveTemporaryTeam)
+                }
+            });
     }
 
     public SCWantedGemAutoEquipRsp SetWantedGemAutoEquip(uint wantedId, bool off)

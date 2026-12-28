@@ -19,9 +19,14 @@ public sealed class HandleWantedEffects
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWantedAwardDataReq)]
-    public Task<SCWantedAwardDataRsp> Awards(NetContext ctx, CSWantedAwardDataReq req) => Task.FromResult(
-        ctx.Player.Wanted.MatchesRun(req.WantedId) ?
-            new SCWantedAwardDataRsp
-                { Result = 0, WantedId = req.WantedId, AwardList = { ctx.Player.Wanted.ToInsideData()!.StepData.AwardList } } :
-            new SCWantedAwardDataRsp { Result = (int)EnmTextCode.EnmTextWantedNotInWanted, WantedId = req.WantedId });
+    public Task<SCWantedAwardDataRsp> Awards(NetContext ctx, CSWantedAwardDataReq req)
+    {
+        if (!ctx.Player.Wanted.MatchesRun(req.WantedId))
+            return Task.FromResult(new SCWantedAwardDataRsp
+                { Result = (int)EnmTextCode.EnmTextWantedNotInWanted, WantedId = req.WantedId });
+
+        var reply = new SCWantedAwardDataRsp { Result = 0, WantedId = req.WantedId };
+        if (ctx.Player.Wanted.AwardOffer() is {} award) reply.AwardList.Add(award);
+        return Task.FromResult(reply);
+    }
 }

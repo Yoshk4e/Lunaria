@@ -1,6 +1,7 @@
 using Lunaria.Game.Characters;
 using Lunaria.Game.Dungeons;
 using Lunaria.Game.Inventory;
+using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Shop;
 using Lunaria.Game.Wanted;
@@ -586,7 +587,8 @@ internal static class RoleSaveMapper
             .Select(card => new RoleSaveDocument.MonthCardSave {
                 CardId = card.CardId,
                 OverdueUnix = card.OverdueAt.ToUnixTimeSeconds(),
-                RewardUnix = card.RewardAt.ToUnixTimeSeconds()
+                RewardUnix = card.RewardAt.ToUnixTimeSeconds(),
+                LastNotice = card.LastNotice
             })
             .ToList();
 
@@ -832,8 +834,9 @@ internal static class RoleSaveMapper
 
         player.RedPoints.Load(document.RedPoint?.Static ?? [], document.RedPoint?.Dynamic ?? [], document.RedPoint?.Acknowledged);
 
-        player.MonthCards.Load(
-            document.MonthCards.Select(card => (card.CardId, card.OverdueUnix, card.RewardUnix)));
+        player.MonthCards.LoadStates(document.MonthCards.Select(card => new MonthCardState(card.CardId,
+            DateTimeOffset.FromUnixTimeSeconds(card.OverdueUnix), DateTimeOffset.FromUnixTimeSeconds(card.RewardUnix),
+            card.LastNotice)));
 
         player.LoadChargePurchases(document.ChargePurchases);
 
@@ -882,6 +885,7 @@ internal static class RoleSaveMapper
                     ProcessId = run.Current.ProcessId,
                     EventId = run.Current.EventId,
                     EventDone = run.Current.EventDone,
+                    Recovered = run.Current.Recovered,
                     Awards = run.Current.Awards
                         .Select(award => new RoleSaveDocument.WantedStepAwardSave {
                             AwardId = award.AwardId,
@@ -943,7 +947,7 @@ internal static class RoleSaveMapper
                     run.Current.EventDone,
                     run.Current.Awards
                         .Select(award => new WantedStepAward(award.AwardId, award.Uid, award.Type, award.Options.ToList(), award.Chosen) { Gems = award.Gems, RefreshNum = award.RefreshNum })
-                        .ToList()),
+                        .ToList()) { Recovered = run.Current.Recovered },
                 run.History.ToList(),
                 run.Blesses.ToList(),
                 run.Bionics
