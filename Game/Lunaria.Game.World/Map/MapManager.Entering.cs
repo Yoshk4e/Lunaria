@@ -182,6 +182,25 @@ public sealed partial class MapManager : TrackedObject
         return true;
     }
 
+    /// <summary>
+    /// The districts of the open world are maps of one level, and walking from one to another loads nothing. The map
+    /// reported with the position is the only notice of that change.
+    /// </summary>
+    public bool SyncLocation(ulong mapId, (int X, int Y, int Z) position)
+    {
+        if (!SyncPosition(position))
+            return false;
+
+        if (mapId == SpawnMap || !_assets.Maps.MapExists(mapId) || !_assets.Maps.ShareLevel(SpawnMap, mapId))
+            return true;
+
+        Log.Stage("walked from map {PreviousMap} to map {MapId}", SpawnMap, mapId);
+        SpawnMap = mapId;
+        TeleportId = 0;
+        ArrivedSpawn = null;
+        return true;
+    }
+
     public (ulong MapId, ulong Savepoint) RebornPoint() => (SpawnMap, SavepointForMap(SpawnMap, Savepoint));
 
     private ulong SavepointForMap(ulong mapId, ulong preferred)
