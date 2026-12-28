@@ -52,9 +52,10 @@ public sealed partial class WantedManager
         run.Current = run.Current with {
             EventDone = true,
             Status = EnmWantedStepStatus.EnmWssFinished,
-            Awards = awards
+            // Effects may have granted awards before the event ended.
+            Awards = [..run.Current.Awards, ..awards]
         };
-        FlushEffectAwards(notify: false);
+        FlushEffectAwards();
 
         if (run.Step < run.MaxStep)
         {
