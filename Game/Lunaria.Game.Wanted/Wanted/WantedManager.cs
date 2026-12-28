@@ -181,25 +181,43 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         {
             if (groupId != 0 && assets.Wanted.Poster(posterId)!.Group != groupId) continue;
 
-            var typeData = new CmdWantedTypeData { TypeId = posterId };
-
-            if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
-            {
-                typeData.CurrentId = run.EntryId;
-                typeData.CurrentStep = run.Step;
-            }
-
-            foreach (var entry in assets.Wanted.EntriesOf(posterId))
-            {
-                typeData.WantedList.Add(new CmdOneWantedBrief {
-                    Id = entry.Id,
-                    FinishCount = _finishes.GetValueOrDefault(entry.Id)
-                });
-            }
-            reply.WantedTypes.Add(typeData);
+            reply.WantedTypes.Add(DescribePoster(posterId));
         }
 
         return reply;
+    }
+
+    /// <summary>
+    /// The Case Simulation screen keeps the run it was opened with and offers Continue or End for it until this notice
+    /// replaces it. Send it whenever a run closes while that screen can be open.
+    /// </summary>
+    public SCWantedOutsideDataNtf? OutsideUpdate(uint entryId) => assets.Wanted.Entry(entryId) is not { } entry ?
+        null :
+        new SCWantedOutsideDataNtf {
+            Data = DescribePoster(entry.WantedPosterId),
+            ChooseDrops = {
+                Progress.ChooseDrops.Where(row => assets.Wanted.Entry(row.Entry)?.WantedPosterId == entry.WantedPosterId).Select(ToSelection)
+            }
+        };
+
+    private CmdWantedTypeData DescribePoster(uint posterId)
+    {
+        var typeData = new CmdWantedTypeData { TypeId = posterId };
+
+        if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
+        {
+            typeData.CurrentId = run.EntryId;
+            typeData.CurrentStep = run.Step;
+        }
+
+        foreach (var entry in assets.Wanted.EntriesOf(posterId))
+        {
+            typeData.WantedList.Add(new CmdOneWantedBrief {
+                Id = entry.Id,
+                FinishCount = _finishes.GetValueOrDefault(entry.Id)
+            });
+        }
+        return typeData;
     }
 
     public int CheckEnter(uint entryId)
