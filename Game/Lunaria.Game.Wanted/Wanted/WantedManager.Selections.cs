@@ -31,5 +31,12 @@ public sealed partial class WantedManager
         return new() { ChooseDrop = new() { EntryId = entry, Indexes = { indexes.Order() } } };
     }
 
+    /// <summary>The items the player selected for the Stay Bonus of <paramref name="entry"/>.</summary>
+    public IReadOnlyList<uint> SelectedItems(uint entry) =>
+        assets.WantedSelections.Entry(entry) is { } definition
+        && Progress.ChooseDrops.FirstOrDefault(row => row.Entry == entry) is { } selection ?
+            selection.Indexes.Select(index => definition.Items[(int)index]).ToArray() :
+            [];
+
     private static CmdWantedChooseDrop ToSelection(WantedDropSelection row) => new() { EntryId = row.Entry, Indexes = { row.Indexes } };
 }

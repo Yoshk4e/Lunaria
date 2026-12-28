@@ -61,6 +61,16 @@ public record PWantedPosterEventTable : TableRow
     public List<uint> EventFinishAward { get; init; } = [];
 }
 
+[GameTable("P_WPRoomTable.json", Root = "P_WPRoomTable")]
+public record PWPRoomTable : TableRow
+{
+    public uint Id { get; init; }
+    public uint RoomId { get; init; }
+    public uint Index { get; init; }
+    public string BirthPos { get; init; } = "";
+    public string BirthRotation { get; init; } = "";
+}
+
 [GameTable("P_WantedPosterStepCountTable.json", Root = "P_WantedPosterStepCountTable")]
 public record PWantedPosterStepCountTable : TableRow
 {
@@ -93,6 +103,9 @@ public record PWantedPosterBlessTable : TableRow
     public List<uint> Effect { get; init; } = [];
     public uint LockType { get; init; }
     public uint LockParam { get; init; }
+    /// <summary>The cards written for one character name it here.</summary>
+    public WantedTeamLimit TeamLimitType { get; init; }
+    public List<uint> TeamLimitParam { get; init; } = [];
 }
 
 [GameTable("P_WantedPosterBlessBondTable.json", Root = "P_WantedPosterBlessBondTable")]
@@ -210,6 +223,7 @@ public record PWPAdvOptionTable : TableRow
 {
     public uint Id { get; init; }
     public uint SuccessNextContentId { get; init; }
+    public uint BattleNpcid { get; init; }
 }
 
 [GameTable("P_WantedPosterConfig.json", Root = "P_WantedPosterConfig")]

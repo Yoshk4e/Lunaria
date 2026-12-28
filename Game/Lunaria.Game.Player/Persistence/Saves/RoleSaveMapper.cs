@@ -885,6 +885,7 @@ internal static class RoleSaveMapper
                     ProcessId = run.Current.ProcessId,
                     EventId = run.Current.EventId,
                     EventDone = run.Current.EventDone,
+                    Recovered = run.Current.Recovered,
                     Awards = run.Current.Awards
                         .Select(award => new RoleSaveDocument.WantedStepAwardSave {
                             AwardId = award.AwardId,
@@ -946,7 +947,7 @@ internal static class RoleSaveMapper
                     run.Current.EventDone,
                     run.Current.Awards
                         .Select(award => new WantedStepAward(award.AwardId, award.Uid, award.Type, award.Options.ToList(), award.Chosen) { Gems = award.Gems, RefreshNum = award.RefreshNum })
-                        .ToList()),
+                        .ToList()) { Recovered = run.Current.Recovered },
                 run.History.ToList(),
                 run.Blesses.ToList(),
                 run.Bionics

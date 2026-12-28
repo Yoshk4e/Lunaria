@@ -85,8 +85,9 @@ public sealed partial class Player
                     DeleteIds = { before.EffectIds.Except(Wanted.ActiveEffectIds) }
                 });
 
-            if (Wanted.DrainAwardNotification())
-                changes.Add(new SCWantedAwardNtf { AwardList = { Wanted.ToInsideData()!.StepData.AwardList } });
+            // The client opens the choice screen on this message only, the step notification does not open it.
+            if (Wanted.TakeAwardOffer() is {} award)
+                changes.Add(new SCWantedAwardNtf { AwardList = { award } });
             changes.Add(new SCWantedGemEvolveNtf { EvolveList = { Wanted.GemEvolutions() } });
             changes.Add(new SCWantedGemMergeNtf { MergeList = { Wanted.GemMerges() } });
         }

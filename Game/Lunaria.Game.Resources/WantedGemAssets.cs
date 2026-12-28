@@ -33,13 +33,6 @@ public sealed class WantedGemAssets
     public IEnumerable<PWPGem> Recipes => _gems.Values.Where(row => row.ModeType != WantedGemForm.Base);
     public PWPGemRecommend? Recommendation(uint character, bool main) => _recommendations.GetValueOrDefault((character, main));
 
-    public bool TeamAllows(PWPGem gem, IReadOnlyList<uint> characters) => gem.TeamLimitType switch {
-        WantedGemTeamLimit.None => true,
-        WantedGemTeamLimit.AnyMember => characters.Any(gem.TeamLimitParam.Contains),
-        WantedGemTeamLimit.MainCharacter => characters.Count > 0 && gem.TeamLimitParam.Contains(characters[0]),
-        _ => false
-    };
-
     public CmdWantedGemChain Chain()
     {
         var result = new CmdWantedGemChain();
