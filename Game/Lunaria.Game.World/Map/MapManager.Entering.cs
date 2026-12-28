@@ -197,19 +197,8 @@ public sealed partial class MapManager : TrackedObject
         return _assets.Maps.DefaultSavepoints.FirstOrDefault(id => IsOnLevelOf(id, mapId));
     }
 
-    private bool IsOnLevelOf(ulong savepoint, ulong mapId)
-    {
-        if (_assets.Maps.Savepoint(savepoint) is not { } npc)
-            return false;
-
-        if (npc.MapId == mapId)
-            return true;
-
-        // Distinct worlds can reuse the same level asset without sharing savepoints.
-        return _assets.Maps.Map(npc.MapId) is { LevelPath.Length: > 0 } origin
-               && _assets.Maps.Map(mapId) is { } target
-               && origin.WorldId == target.WorldId && origin.LevelPath == target.LevelPath;
-    }
+    private bool IsOnLevelOf(ulong savepoint, ulong mapId) =>
+        _assets.Maps.Savepoint(savepoint) is { } npc && _assets.Maps.ShareLevel(npc.MapId, mapId);
 
     public void Respawn()
     {

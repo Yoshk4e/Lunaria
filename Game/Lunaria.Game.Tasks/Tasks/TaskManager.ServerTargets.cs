@@ -328,7 +328,7 @@ public sealed partial class TaskManager : TrackedObject
             if (action.ServerTargetType != (int)target) continue;
 
             var matches = TargetParameter.TryId(action.ServerParam1, out var expected)
-                          && (expected == id || target is ServerTarget.CompleteBattle or ServerTarget.CompleteWanted && expected == 0);
+                          && (expected == id || target is ServerTarget.CompleteBattle && expected == 0);
             if (!matches) continue;
 
             var previous = state.CurrentStep.Actions.GetValueOrDefault(candidate.Action)?.Progress ?? 0;

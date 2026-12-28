@@ -120,6 +120,14 @@ public sealed class MapAssets
 
     public PMapDataTable? Map(ulong mapId) => _maps.GetValueOrDefault(mapId);
 
+    /// <summary>
+    /// Whether two maps are regions of one level, which the player crosses without entering a map. Distinct worlds can
+    /// reuse the same level asset.
+    /// </summary>
+    public bool ShareLevel(ulong first, ulong second) => first == second
+        || Map(first) is { LevelPath.Length: > 0 } origin && Map(second) is { } target
+        && origin.WorldId == target.WorldId && origin.LevelPath == target.LevelPath;
+
     public (int X, int Y, int Z)? SpawnPos(ulong mapId) =>
         _spawns.TryGetValue(mapId, out var pos) ? pos : null;
 
