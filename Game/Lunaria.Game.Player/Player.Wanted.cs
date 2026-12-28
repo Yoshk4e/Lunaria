@@ -266,6 +266,8 @@ public sealed partial class Player
             return ((int)EnmTextCode.EnmTextWrongParam, null, null);
         }
         var currencyId = Wanted.CurrencyId;
+        // Settling empties the Catalyst bag and releases the team, so read the lineup first.
+        var team = Wanted.IsRunning ? WantedRunTeam(Wanted.CurrentEntryId) : null;
 
         // Paid while the run still exists: the settlement reports the experience and points recorded on it.
         Wanted.Suspend(false);
@@ -295,8 +297,24 @@ public sealed partial class Player
             settlement.BattlePassTotalScore = BattlePasses.TotalExperience(settlement.BattlePassId);
         }
 
+        if (team is not null)
+        {
+            settlement.TeamData = team.TeamData;
+            settlement.CurTeam = team;
+        }
+
         return (0, settlement, delivery);
     }
+
+    /// <summary>The team of the run, also when the player ends it from outside while another team is active.</summary>
+    private CurTeamData? WantedRunTeam(uint entryId) =>
+        QueryTemporaryTeam((int)EnmTmpTeamType.Wanted, entryId) is { } members ?
+            new CurTeamData {
+                TeamType = (int)EnmTmpTeamType.Wanted,
+                TeamSrc = new TeamSrc { Src = entryId },
+                TeamData = members
+            } :
+            null;
 
     public (int Result, RewardDelivery Delivery, uint SpentStamina, IReadOnlyList<AwardShowRoundInfo> Rounds) WantedStaminaExchange(
         uint wantedId,
