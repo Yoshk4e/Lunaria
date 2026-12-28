@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Lunaria.Game.Player;
+using Lunaria.Game.Player.Persistence.Saves;
 using Lunaria.Game.Resources;
 using Msg;
 using Xunit;
@@ -152,5 +154,32 @@ public sealed class AbyssBattleTests(QuestGameplayFixture fixture)
             new TeamData { TeamId = first, MemberData = { new TeamMemberData { MemberSlotId = 1 } } }).Result);
         Assert.Empty(Team(player, first).MemberData);
         Assert.NotEqual(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Dungeon, 3, new TeamData { TeamId = 3 }).Result);
+    }
+
+    [Fact]
+    public void EmptyRoomTeamStaysEmptyAfterReload()
+    {
+        var player = WithTwoRooms(out var first, out _);
+        Assert.NotEmpty(Team(player, first).MemberData);
+        Assert.Equal(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Abyss, first, new TeamData { TeamId = first }).Result);
+
+        var save = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
+        var restored = new Player(1, fixture.Data);
+        restored.Characters.Load(player.Characters.All);
+        RoleSaveMapper.Apply(restored, RoleSaveMigrations.Read(save));
+
+        Assert.Contains(restored.TemporarySelections, selection =>
+            selection.Type == EnmTmpTeamType.Abyss && selection.Source == first && selection.Members.Count == 0);
+        Assert.Empty(Team(restored, first).MemberData);
+    }
+
+    [Fact]
+    public void ARoomWithoutALayerHasNoFormation()
+    {
+        const uint roomWithoutLayer = 400101;
+        Assert.NotNull(fixture.Data.Abyss.RoomById(roomWithoutLayer));
+        var player = new Player(1, fixture.Data);
+
+        Assert.Null(player.QueryTemporaryTeam((int)EnmTmpTeamType.Abyss, roomWithoutLayer));
     }
 }

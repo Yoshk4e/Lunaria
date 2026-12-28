@@ -37,7 +37,7 @@ public sealed partial class Player
             SourceExt = team.SourceExt, TeamId = team.TeamId, Trials = team.Trials
         };
 
-        if (!ValidSelection(selection))
+        if (team.Members.Count == 0 || !ValidSelection(selection))
             return null;
 
         if (team.Runs is {} runs && (team.Type is not (EnmTmpTeamType.Dungeon or EnmTmpTeamType.Abyss)
@@ -56,7 +56,10 @@ public sealed partial class Player
     {
         var members = selection.Members;
 
-        if (members.Count is 0 or > TeamManager.MaxMembers
+        if (members.Count == 0)
+            return selection.Type == EnmTmpTeamType.Abyss && selection.TeamId == selection.Source && selection.Trials.Count == 0;
+
+        if (members.Count > TeamManager.MaxMembers
             || members.Any(member => member.Slot is 0 or > TeamManager.MaxMembers || member.TemporaryLiquid > TeamLiquid.MaxBasisPoints)
             || members.Select(member => member.Slot).Distinct().Count() != members.Count
             || members.Select(member => member.InstId).Distinct().Count() != members.Count

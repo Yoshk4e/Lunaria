@@ -54,7 +54,7 @@ public sealed partial class Player : TrackedObject
         EnmTmpTeamType.Map => source == Map.MapId && assets.TmpTeams.Resolve(type, source, extension) is not null,
         EnmTmpTeamType.Dungeon => extension == 0 && source <= uint.MaxValue && assets.Dungeons.TypeInstance((uint)source) is not null,
         EnmTmpTeamType.Wanted => extension == 0 && source <= uint.MaxValue && assets.Wanted.Entry((uint)source) is not null,
-        EnmTmpTeamType.Abyss => extension == 0 && source <= uint.MaxValue && assets.Abyss.RoomById((uint)source) is not null,
+        EnmTmpTeamType.Abyss => extension == 0 && source <= uint.MaxValue && assets.Abyss.LayerForRoom((uint)source) is not null,
         _ => false
     };
 
@@ -95,9 +95,11 @@ public sealed partial class Player : TrackedObject
     /// teams that share a character, and its screen then stops responding.</summary>
     private IReadOnlyList<TeamMemberState> DefaultAbyssMembers(uint room)
     {
-        var rooms = assets.Abyss.RoomsBeside(room);
+        if (assets.Abyss.LayerForRoom(room) is not {} layer) return [];
+
+        var rooms = layer.RoomId;
         var index = rooms.TakeWhile(other => other != room).Count();
-        var earlier = assets.Abyss.RoomsBefore(room).Select(layer => layer.Select(SavedMembers).ToArray())
+        var earlier = assets.Abyss.RoomsBefore(layer).Select(layerRooms => layerRooms.Select(SavedMembers).ToArray())
             .FirstOrDefault(teams => teams.All(team => team.Count > 0));
         var members = earlier is not null ? earlier.ElementAtOrDefault(index) ?? []
             : index == 0 ? Teams.CurrentTeam()?.Members ?? [] : [];
