@@ -45,7 +45,7 @@ builder.Services.AddDbContextFactory<SdkDbContext>((sp, dbOptions) => {
     }
 
     var sqlite = new SqliteConnectionStringBuilder {
-        DataSource = settings.SqlitePath,
+        DataSource = Path.GetFullPath(settings.SqlitePath, builder.Environment.ContentRootPath),
         Mode = SqliteOpenMode.ReadWriteCreate
     }.ToString();
 
@@ -149,6 +149,24 @@ using (var scope = app.Services.CreateScope())
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     logger.LogInformation("SDK database ready ({Provider})", db.Database.ProviderName);
 }
+
+app.Use(async (context, next) => {
+    if (context.Request.Path.StartsWithSegments("/v3/api", out var remainder))
+        context.Request.Path = "/api" + remainder;
+
+    await next();
+
+    var path = context.Request.Path.Value ?? "";
+    if (!path.StartsWith("/logservice/", StringComparison.OrdinalIgnoreCase) &&
+        !path.Equals("/collect", StringComparison.OrdinalIgnoreCase))
+    {
+        var reqLogger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+        if (context.Response.StatusCode >= 400)
+            reqLogger.LogWarning("SDK HTTP {Method} {Path} -> {Status}", context.Request.Method, path, context.Response.StatusCode);
+        else
+            reqLogger.LogInformation("SDK HTTP {Method} {Path} -> {Status}", context.Request.Method, path, context.Response.StatusCode);
+    }
+});
 
 app.UseMiddleware<SdkV3Middleware>();
 app.UseRateLimiter();

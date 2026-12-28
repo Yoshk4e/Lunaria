@@ -43,6 +43,46 @@ public sealed partial class AuthController
             : AuthFailure(SdkErrorCodes.InvalidCredentials, "Passport session expired");
     }
 
+    [HttpPost("/api/v3/passport/identity-token/issue")]
+    [EnableRateLimiting("login")]
+    public async Task<IActionResult> IssueIdentityToken()
+    {
+        var parse = await ParseEnvelope<PassportRequest>(await ReadBodyAsync()).ConfigureAwait(false);
+        if (parse.Error is { } error) return AuthFailure(SdkErrorCodes.InvalidExtraParams, error);
+        var request = parse.Value!;
+        var session = PassportSession(request);
+        if (session is null || await ActiveUserAsync(session).ConfigureAwait(false) is null)
+            return AuthFailure(SdkErrorCodes.InvalidCredentials, "Invalid passport session");
+
+        return PassportResponse(new PassportIdentityTokenResponse {
+            IdentityToken = Guid.CreateVersion7().ToString("N"),
+            ExpireDuration = options.Value.TokenTtlSeconds
+        });
+    }
+
+    [HttpPost("/api/passport/relations")]
+    [HttpPost("/api/v3/passport/relations")]
+    public IActionResult PassportRelations() => PassportResponse(new PassportRelationsResponse());
+
+    [HttpPost("/api/passport-marketing-sub/query")]
+    [HttpPost("/api/v3/passport-marketing-sub/query")]
+    [HttpPost("/api/passport-marketing-sub/enable")]
+    [HttpPost("/api/v3/passport-marketing-sub/enable")]
+    [HttpPost("/api/passport-marketing-sub/disable")]
+    [HttpPost("/api/v3/passport-marketing-sub/disable")]
+    public IActionResult PassportMarketingSub() =>
+        PassportResponse(new PassportMarketingSubResponse { SubStatus = 1 });
+
+    [HttpPost("/api/v3/generateRefreshToken")]
+    public IActionResult GenerateRefreshToken() =>
+        PassportResponse(new PassportRefreshTokenResponse {
+            RefreshToken = Guid.CreateVersion7().ToString("N")
+        });
+
+    [HttpPost("/api/v3/getLoginState")]
+    public IActionResult GetLoginState() =>
+        PassportResponse(new PassportLoginStateResponse { State = 0 });
+
     private SessionStore.SessionEntry? PassportSession(PassportRequest request)
     {
         var session = sessions.Get(request.HeiToken);

@@ -24,6 +24,8 @@ public sealed partial class AuthController(
 
     [HttpPost("/api/safeLogin")]
     [HttpPost("/api/v3/safeLogin")]
+    [HttpPost("/api/v3/webLogin")]
+    [HttpPost("/v3/api/v3/webLogin")]
     [EnableRateLimiting("login")]
     public async Task<IActionResult> SafeLogin()
     {
@@ -38,6 +40,9 @@ public sealed partial class AuthController(
 
         logger.LogInformation("SDK login request: platform {Platform}, channel {Channel}, sub {Sub}, app {AppId}, node {Node}",
             payload.Platform, payload.ChannelName, payload.SubChannelName, payload.AppId, payload.ServerNode);
+
+        if (IsPhoneLogin(payload))
+            return await PhoneLoginAsync(payload).ConfigureAwait(false);
 
         if (WireJson.Deserialize<ExtraParamsEmail>(payload.ExtraParams) is not { } extraParams)
             return AuthFailure(SdkErrorCodes.InvalidExtraParams, "Failed to parse extraParams");
@@ -88,6 +93,123 @@ public sealed partial class AuthController(
         }
 
         return IssueLogin(user, payload.ChannelName, payload.SubChannelName);
+    }
+
+    private async Task<IActionResult> PhoneLoginAsync(SdkLoginRequest payload)
+    {
+        var extra = ParsePhoneExtraParams(payload.ExtraParams);
+        var rawPhone = FirstNonEmpty(
+            payload.Phone,
+            payload.Account,
+            extra?.Phone,
+            extra?.Account,
+            extra?.Mobile);
+        var code = FirstNonEmpty(
+            payload.Code,
+            extra?.Code,
+            extra?.VerifyCode,
+            extra?.SmsCode);
+        var phone = NormalizePhone(rawPhone);
+        if (phone.Length == 0 || string.IsNullOrWhiteSpace(code))
+        {
+            var reason = phone.Length == 0 ? "missing phone" : "missing verification code";
+            logger.LogWarning("phone login rejected: {Reason}", reason);
+            return AuthFailure(SdkErrorCodes.InvalidCredentials, "Invalid phone or verification code");
+        }
+
+        var user = await users.FindByEmailAsync(phone).ConfigureAwait(false);
+        if (user is null)
+            user = await users.CreateAsync(phone, hasher.Hash(code), phone).ConfigureAwait(false);
+
+        if (user.Locked)
+        {
+            logger.LogWarning("phone login rejected: account locked");
+            return AuthFailure(SdkErrorCodes.AccountLocked, "Account locked");
+        }
+
+        await users.ResetFailedAttemptsAsync(phone).ConfigureAwait(false);
+        await users.UpdateLastLoginAsync(user.Id).ConfigureAwait(false);
+        var channel = string.IsNullOrWhiteSpace(payload.ChannelName) ? "mobile" : payload.ChannelName;
+        logger.LogInformation("phone login successful: channel {Channel}", channel);
+        return IssueLogin(user, channel, ResolvePhoneSubChannel(payload, extra));
+    }
+
+    [HttpPost("/api/safeCode")]
+    [HttpPost("/api/v3/safeCode")]
+    [HttpPost("/v3/api/v3/safeCode")]
+    [HttpPost("/api/safeCode2")]
+    [HttpPost("/api/v3/safeCode2")]
+    [HttpPost("/v3/api/v3/safeCode2")]
+    [EnableRateLimiting("login")]
+    public async Task<IActionResult> SendPhoneCode()
+    {
+        var parse = await ParseEnvelope<SdkLoginRequest>(await ReadBodyAsync()).ConfigureAwait(false);
+        if (parse.Error is { } error)
+            return AuthFailure(SdkErrorCodes.InvalidExtraParams, error);
+
+        var extra = ParsePhoneExtraParams(parse.Value!.ExtraParams);
+        var rawPhone = FirstNonEmpty(
+            parse.Value.Phone,
+            parse.Value.Account,
+            extra?.Phone,
+            extra?.Account,
+            extra?.Mobile);
+        var phone = NormalizePhone(rawPhone);
+        if (phone.Length == 0)
+        {
+            logger.LogWarning("phone verification code rejected: missing phone");
+            return AuthFailure(SdkErrorCodes.InvalidCredentials, "Invalid phone number");
+        }
+
+        logger.LogInformation("phone verification code issued");
+        return Ok(new SafeLoginResponse(0, "", crypto.Encrypt(WireJson.Serialize(new PhoneCodeResponse {
+            CodeLength = 4,
+            CoolDownSeconds = 60
+        }))));
+    }
+
+    private static bool IsPhoneLogin(SdkLoginRequest payload)
+    {
+        if (!string.IsNullOrWhiteSpace(payload.Phone) || !string.IsNullOrWhiteSpace(payload.Code) ||
+            payload.ChannelName.Equals("phone", StringComparison.OrdinalIgnoreCase) ||
+            payload.ChannelName.Equals("sms", StringComparison.OrdinalIgnoreCase) ||
+            payload.ChannelName.Equals("mobile", StringComparison.OrdinalIgnoreCase) ||
+            payload.ChannelName.Equals("mobile_onekey", StringComparison.OrdinalIgnoreCase) ||
+            payload.SubChannelName.Equals("sms", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        var extra = ParsePhoneExtraParams(payload.ExtraParams);
+        return !string.IsNullOrWhiteSpace(FirstNonEmpty(extra?.Code, extra?.VerifyCode, extra?.SmsCode));
+    }
+
+    private static ExtraParamsPhone? ParsePhoneExtraParams(string? extraParams) =>
+        string.IsNullOrWhiteSpace(extraParams) ? null : WireJson.Deserialize<ExtraParamsPhone>(extraParams);
+
+    private static string FirstNonEmpty(params string?[] values)
+    {
+        foreach (var value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+                return value.Trim();
+        }
+        return "";
+    }
+
+    private static string ResolvePhoneSubChannel(SdkLoginRequest payload, ExtraParamsPhone? extra)
+    {
+        if (!string.IsNullOrWhiteSpace(payload.SubChannelName))
+            return payload.SubChannelName;
+
+        if (!string.IsNullOrWhiteSpace(extra?.SubChannel))
+            return extra.SubChannel;
+
+        return "sms";
+    }
+
+    private static string NormalizePhone(string value)
+    {
+        var normalized = new string(value.Where(character => char.IsDigit(character) || character == '+').ToArray());
+        return normalized.Length == 0 || normalized[0] == '+' ? normalized : $"+{normalized}";
     }
 
     [HttpPost("/api/risk/checkAccount")]

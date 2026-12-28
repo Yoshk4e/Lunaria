@@ -13,6 +13,9 @@
   <ItemGroup>
     <EmbeddedResource Include="../../assets/queryversionres.json"
                       LogicalName="Lunaria.SdkServer.queryversionres.json" />
+    <Content Include="../../assets/cn_queryversionres.json"
+             CopyToOutputDirectory="PreserveNewest"
+             Link="cn_queryversionres.json" />
   </ItemGroup>
 
 </Project>
