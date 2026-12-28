@@ -103,6 +103,9 @@ public record PWantedPosterBlessTable : TableRow
     public List<uint> Effect { get; init; } = [];
     public uint LockType { get; init; }
     public uint LockParam { get; init; }
+    /// <summary>The cards written for one character name it here.</summary>
+    public WantedTeamLimit TeamLimitType { get; init; }
+    public List<uint> TeamLimitParam { get; init; } = [];
 }
 
 [GameTable("P_WantedPosterBlessBondTable.json", Root = "P_WantedPosterBlessBondTable")]
