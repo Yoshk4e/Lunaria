@@ -210,6 +210,7 @@ public record PWPAdvOptionTable : TableRow
 {
     public uint Id { get; init; }
     public uint SuccessNextContentId { get; init; }
+    public uint BattleNpcid { get; init; }
 }
 
 [GameTable("P_WantedPosterConfig.json", Root = "P_WantedPosterConfig")]
