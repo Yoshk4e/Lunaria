@@ -62,7 +62,7 @@ public sealed partial class HouseManager
     private bool TargetComplete(PHouseTargetTable target)
     {
         var aim = target.TargetType is HouseTargetType.BuyHouse or HouseTargetType.DispatchHouse ? 1u : target.TargetParam;
-        return TargetValue(target) is {} value && Compare(value, aim, target.CompareType);
+        return TargetValue(target) is { } value && Compare(value, aim, target.CompareType);
     }
 
     public bool TargetGroupComplete(uint group)

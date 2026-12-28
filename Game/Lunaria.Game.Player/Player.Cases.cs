@@ -20,9 +20,8 @@ public sealed partial class Player
         }
 
         foreach (var task in Cases.DrainTasks())
-            if (Tasks.StartTask(TaskAssets.QuestMain, task) is {} started)
-                _changes.Add(new SCTaskProgressUpdateNtf
-                    { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
+            if (Tasks.StartTask(TaskAssets.QuestMain, task) is { } started)
+                _changes.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
         RefreshGlobalUnlocks();
     }
 

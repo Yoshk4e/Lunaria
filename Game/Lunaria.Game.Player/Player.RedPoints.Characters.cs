@@ -32,7 +32,7 @@ public sealed partial class Player
 
     private bool CanAffordCharacterBreak(ulong character)
     {
-        if (Characters.CheckBreak(character, Progress.WorldLevel) != 0 || Characters.NextBreak(character) is not {} step)
+        if (Characters.CheckBreak(character, Progress.WorldLevel) != 0 || Characters.NextBreak(character) is not { } step)
             return false;
 
         return Bag.CanAfford(step.CostItems) && Wallet.CanAfford(Wallet.CoinMoneyType, step.CostCurrency);

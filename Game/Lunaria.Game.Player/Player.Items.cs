@@ -32,7 +32,7 @@ public sealed partial class Player
             if (result.ChangedTemporaryLiquid)
                 Gameplay.Publish(new LiquidChanged());
 
-            if (result.ChangedSatiety is {} satiety)
+            if (result.ChangedSatiety is { } satiety)
                 Gameplay.Publish(new SatietyChanged(satiety));
 
             if (result.ChangedBattlePass != 0)
@@ -56,14 +56,14 @@ public sealed partial class Player
         if (count == 0)
             return reject with { Code = (int)EnmTextCode.EnmTextItemUseZero };
 
-        if (assets.Items.Get(itemId) is not {} item)
+        if (assets.Items.Get(itemId) is not { } item)
             return reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
 
         if ((ItemUseType)item.UseType == ItemUseType.ConvertFurniture)
         {
             if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
-            if (assets.Furniture.Token(itemId) is not {} furniture || item.UseLimit != 0 && count > item.UseLimit)
+            if (assets.Furniture.Token(itemId) is not { } furniture || item.UseLimit != 0 && count > item.UseLimit)
                 return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
 
             var code = Furniture.CheckAcquire(furniture, count, Houses.IsOwned);
@@ -77,7 +77,7 @@ public sealed partial class Player
         if ((ItemUseType)item.UseType == ItemUseType.SelectAward)
         {
             if (item.UseLimit != 0 && count > item.UseLimit) return reject with { Code = (int)EnmTextCode.EnmTextItemUseTooMuch };
-            if (SelectedAwards(item, count, parameters) is not {} awards) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (SelectedAwards(item, count, parameters) is not { } awards) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
             if (held < count || Bag.Remove(itemId, count, expireTime) != 0)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
@@ -155,7 +155,7 @@ public sealed partial class Player
             return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
         }
 
-        if (assets.SilverCreatures.InstituteExpOf(itemId) is {} instituteExp)
+        if (assets.SilverCreatures.InstituteExpOf(itemId) is { } instituteExp)
         {
             if (held < count || Bag.Remove(itemId, count, expireTime) != 0)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
@@ -165,7 +165,7 @@ public sealed partial class Player
         }
 
         // Battle-pass XP items have no effect row. Each gives one XP, and UseLimit 0 means unlimited.
-        if (assets.BattlePasses.PassForItem(itemId) is {} passId)
+        if (assets.BattlePasses.PassForItem(itemId) is { } passId)
         {
             if (parameters.Count != 0 || item.UseLimit != 0 && count > item.UseLimit)
                 return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
@@ -184,7 +184,7 @@ public sealed partial class Player
         }
 
         // Stamina items have no effect row and can exceed the natural regeneration cap.
-        if (assets.Items.StaminaOf(itemId) is {} staminaPerUse)
+        if (assets.Items.StaminaOf(itemId) is { } staminaPerUse)
         {
             if (staminaPerUse <= 0)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
@@ -214,7 +214,7 @@ public sealed partial class Player
         if (held < count)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
 
-        if (assets.ItemEffects.Effect(itemId) is not {} effect)
+        if (assets.ItemEffects.Effect(itemId) is not { } effect)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
 
         var now = UtcNow;
@@ -222,7 +222,7 @@ public sealed partial class Player
         uint cdSeconds = 0;
         uint cdReadyUnix = 0;
 
-        if (assets.ItemEffects.Cooldown(itemId) is {} cooldown)
+        if (assets.ItemEffects.Cooldown(itemId) is { } cooldown)
         {
             if (Cooldowns.ReadyAt(cooldown.TypeId) > now)
                 return reject with { Code = (int)EnmTextCode.EnmTextItemCd };
@@ -325,7 +325,7 @@ public sealed partial class Player
         targets = targetType switch {
             1 or 2 => CurrentTeamMembers(),
             3 => parameters.Count == 1 && (Characters.Owns(parameters[0]) || Trial(parameters[0]) is not null) ? [parameters[0]] : [],
-            4 => parameters.Count == 1 && Characters.InstanceOf((uint)parameters[0]) is {} character ? [character.InstId] : [],
+            4 => parameters.Count == 1 && Characters.InstanceOf((uint)parameters[0]) is { } character ? [character.InstId] : [],
             _ => []
         };
 
@@ -452,7 +452,7 @@ public sealed partial class Player
     /// <summary>The client sends the chosen item IDs. Each choice must be a different entry of the item.</summary>
     private ItemGrant[]? SelectedAwards(PItemTable item, uint count, IReadOnlyList<ulong> choices)
     {
-        if (item.SelectAward is not {} crate || choices.Count != crate.SelectionCount
+        if (item.SelectAward is not { } crate || choices.Count != crate.SelectionCount
             || choices.Distinct().Count() != choices.Count) return null;
 
         var awards = new ItemGrant[choices.Count];

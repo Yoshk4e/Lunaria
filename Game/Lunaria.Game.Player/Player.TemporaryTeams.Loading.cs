@@ -40,7 +40,7 @@ public sealed partial class Player
         if (team.Members.Count == 0 || !ValidSelection(selection))
             return null;
 
-        if (team.Runs is {} runs && (team.Type is not (EnmTmpTeamType.Dungeon or EnmTmpTeamType.Abyss)
+        if (team.Runs is { } runs && (team.Type is not (EnmTmpTeamType.Dungeon or EnmTmpTeamType.Abyss)
                                      || runs.Select(run => run.InstanceId).Distinct().Count() != runs.Count
                                      || runs.Any(run => team.Members.All(member => member.InstId != run.InstanceId)
                                                         || run.Hp < 0 || run.Hp > Characters.MaxHp(run.InstanceId)
@@ -95,7 +95,7 @@ public sealed partial class Player
                                                                             trial.Hp >= 0 && trial.Liquid >= 0
                                                                             && config.TmpCharacters.Contains(trial.TemplateId)
                                                                             && trial.CharacterId == member.CharacterId
-                                                                            && assets.TmpTeams.Member(trial.TemplateId) is {} template
+                                                                            && assets.TmpTeams.Member(trial.TemplateId) is { } template
                                                                             && assets.TmpTeams.CharacterId(template,
                                                                                 (EnmGender)(Roles.Active()?.Gender ?? 0)) ==
                                                                             member.CharacterId) == 1);

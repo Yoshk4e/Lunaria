@@ -47,7 +47,7 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
 
-        if (assets.TaskActivities.Task(task) is not {} row)
+        if (assets.TaskActivities.Task(task) is not { } row)
             return new() { Result = (int)EnmTextCode.EnmTextTaskActivityTaskIdInvalid, ActivityTaskId = task };
 
         var code = TaskActivityAccess(assets.TaskActivities.Group(row.GroupId)!.ActivityId);

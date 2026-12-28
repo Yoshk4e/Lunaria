@@ -75,7 +75,7 @@ public sealed partial class Player
                     }
                     continue;
 
-                case ItemUseType.AddCoin when assets.Items.MoneyTypeOf(grant.ItemId) is {} moneyType:
+                case ItemUseType.AddCoin when assets.Items.MoneyTypeOf(grant.ItemId) is { } moneyType:
                     if (Wallet.Credit(moneyType, grant.Count) != 0)
                         undelivered.Add(grant);
                     else
@@ -91,7 +91,7 @@ public sealed partial class Player
                     }
                     continue;
 
-                case ItemUseType.AddTeamExp when assets.Items.TeamExpOf(grant.ItemId) is {} perItem:
+                case ItemUseType.AddTeamExp when assets.Items.TeamExpOf(grant.ItemId) is { } perItem:
                     var experience = (ulong)perItem * grant.Count + teamExpFromItems;
 
                     if (experience > uint.MaxValue)
@@ -113,7 +113,7 @@ public sealed partial class Player
                     Acquired(grant.ItemId, grant.Count);
                     continue;
 
-                case ItemUseType.AddBpExp when assets.BattlePasses.PassForItem(grant.ItemId) is {} passId:
+                case ItemUseType.AddBpExp when assets.BattlePasses.PassForItem(grant.ItemId) is { } passId:
                     // Preserve out-of-window XP items instead of acknowledging XP that was never applied.
                     if (BattlePasses.CheckOpen(passId) != 0) break;
 
@@ -126,71 +126,74 @@ public sealed partial class Player
                     continue;
 
                 // The client announces that duplicates become the trait item of the character.
-                case ItemUseType.AddCharacter when assets.Items.Get(grant.ItemId)!.Param.Count > 0: {
-                    var characterId = assets.Items.Get(grant.ItemId)!.Param[0];
-                    var character = Characters.Add(Guid, characterId);
-
-                    if (character.Ok)
+                case ItemUseType.AddCharacter when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
                     {
-                        newcomers.Add(Characters.ToCharacterData(Characters.Get(character.InstId)!));
-                        enrolled.Add(new ItemGrant(grant.ItemId, 1));
-                        Acquired(grant.ItemId, count: 1);
+                        var characterId = assets.Items.Get(grant.ItemId)!.Param[0];
+                        var character = Characters.Add(Guid, characterId);
 
-                        if (grant.Count == 1)
+                        if (character.Ok)
+                        {
+                            newcomers.Add(Characters.ToCharacterData(Characters.Get(character.InstId)!));
+                            enrolled.Add(new ItemGrant(grant.ItemId, 1));
+                            Acquired(grant.ItemId, count: 1);
+
+                            if (grant.Count == 1)
+                                continue;
+
+                            grant = grant with { Count = grant.Count - 1 };
+                        }
+
+                        if (Characters.InstanceOf(characterId) is not null && assets.Constellations.CostItem(characterId) is not 0 and var traitItem)
+                            grant = grant with { ItemId = traitItem };
+                        break;
+                    }
+
+                case ItemUseType.AddEquipment when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
+                    {
+                        uint added = 0;
+                        var tid = assets.Items.Get(grant.ItemId)!.Param[0];
+                        while (added < grant.Count && Equipment.Add(Guid, tid)) added++;
+
+                        if (added > 0)
+                        {
+                            enrolled.Add(new ItemGrant(grant.ItemId, added));
+                            Acquired(grant.ItemId, added);
+                        }
+                        if (added == grant.Count) continue;
+
+                        undelivered.Add(grant with { Count = grant.Count - added });
+                        continue;
+                    }
+
+                case ItemUseType.AddMotive when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
+                    {
+                        uint added = 0;
+                        var motiveId = assets.Items.Get(grant.ItemId)!.Param[0];
+
+                        while (added < grant.Count)
+                        {
+                            var addition = Motives.Add(Guid, motiveId, claimTime);
+                            if (!addition.Ok) break;
+
+                            newMotives.Add(Motives.ToCmdMotiveData(Motives.Get(addition.UniqId)!));
+                            added++;
+                        }
+
+                        if (added > 0)
+                        {
+                            enrolled.Add(new ItemGrant(grant.ItemId, added));
+                            Acquired(grant.ItemId, added);
+                            motivesAcquired[motiveId] = (uint)Math.Min(uint.MaxValue, (ulong)motivesAcquired.GetValueOrDefault(motiveId) + added);
+                        }
+
+                        if (added == grant.Count)
                             continue;
 
-                        grant = grant with { Count = grant.Count - 1 };
-                    }
-
-                    if (Characters.InstanceOf(characterId) is not null && assets.Constellations.CostItem(characterId) is not 0 and var traitItem)
-                        grant = grant with { ItemId = traitItem };
-                    break;
-                }
-
-                case ItemUseType.AddEquipment when assets.Items.Get(grant.ItemId)!.Param.Count > 0: {
-                    uint added = 0;
-                    var tid = assets.Items.Get(grant.ItemId)!.Param[0];
-                    while (added < grant.Count && Equipment.Add(Guid, tid)) added++;
-
-                    if (added > 0)
-                    {
-                        enrolled.Add(new ItemGrant(grant.ItemId, added));
-                        Acquired(grant.ItemId, added);
-                    }
-                    if (added == grant.Count) continue;
-
-                    undelivered.Add(grant with { Count = grant.Count - added });
-                    continue;
-                }
-
-                case ItemUseType.AddMotive when assets.Items.Get(grant.ItemId)!.Param.Count > 0: {
-                    uint added = 0;
-                    var motiveId = assets.Items.Get(grant.ItemId)!.Param[0];
-
-                    while (added < grant.Count)
-                    {
-                        var addition = Motives.Add(Guid, motiveId, claimTime);
-                        if (!addition.Ok) break;
-
-                        newMotives.Add(Motives.ToCmdMotiveData(Motives.Get(addition.UniqId)!));
-                        added++;
-                    }
-
-                    if (added > 0)
-                    {
-                        enrolled.Add(new ItemGrant(grant.ItemId, added));
-                        Acquired(grant.ItemId, added);
-                        motivesAcquired[motiveId] = (uint)Math.Min(uint.MaxValue, (ulong)motivesAcquired.GetValueOrDefault(motiveId) + added);
-                    }
-
-                    if (added == grant.Count)
+                        undelivered.Add(grant with { Count = grant.Count - added });
                         continue;
+                    }
 
-                    undelivered.Add(grant with { Count = grant.Count - added });
-                    continue;
-                }
-
-                case ItemUseType.AddStamina when assets.Items.StaminaOf(grant.ItemId) is {} perPoint:
+                case ItemUseType.AddStamina when assets.Items.StaminaOf(grant.ItemId) is { } perPoint:
                     var staminaAmount = perPoint * grant.Count;
 
                     if (staminaAmount <= int.MaxValue && Progress.AddStamina((int)staminaAmount, now) == 0)
@@ -213,7 +216,7 @@ public sealed partial class Player
                     } else undelivered.Add(grant);
                     continue;
 
-                case ItemUseType.AddSilverCreatureInstituteExp when assets.SilverCreatures.InstituteExpOf(grant.ItemId) is {} instituteExp:
+                case ItemUseType.AddSilverCreatureInstituteExp when assets.SilverCreatures.InstituteExpOf(grant.ItemId) is { } instituteExp:
                     if (SilverCreatures.AddInstituteExp((ulong)instituteExp * grant.Count)) NotifySilverCreatureInstitute();
                     Acquired(grant.ItemId, grant.Count);
                     continue;
@@ -256,37 +259,37 @@ public sealed partial class Player
                         if (grant.Count == 1) continue;
 
                         grant = grant with { Count = grant.Count - 1 };
-                    }
-                    else if (characterSkinCode != (int)EnmTextCode.EnmTextCharacterSkinAlreadyUnlocked)
+                    } else if (characterSkinCode != (int)EnmTextCode.EnmTextCharacterSkinAlreadyUnlocked)
                     {
                         undelivered.Add(grant);
                         continue;
                     }
                     break;
 
-                case ItemUseType.AddSilverCreature: {
-                    uint added = 0;
-
-                    while (added < grant.Count)
+                case ItemUseType.AddSilverCreature:
                     {
-                        var creature = SilverCreatures.TryCollect(grant.ItemId, Guid, Progress.WorldLevel);
+                        uint added = 0;
 
-                        if (creature is null)
-                            break;
+                        while (added < grant.Count)
+                        {
+                            var creature = SilverCreatures.TryCollect(grant.ItemId, Guid, Progress.WorldLevel);
 
-                        collectedCreatures.Add(creature);
-                        added++;
+                            if (creature is null)
+                                break;
+
+                            collectedCreatures.Add(creature);
+                            added++;
+                        }
+
+                        if (added > 0) Acquired(grant.ItemId, added);
+
+                        if (added == grant.Count)
+                            continue;
+
+                        grant = grant with { Count = grant.Count - added };
+
+                        break;
                     }
-
-                    if (added > 0) Acquired(grant.ItemId, added);
-
-                    if (added == grant.Count)
-                        continue;
-
-                    grant = grant with { Count = grant.Count - added };
-
-                    break;
-                }
             }
 
             var result = Bag.Add(grant.ItemId, grant.Count);

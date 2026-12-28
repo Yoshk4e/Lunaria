@@ -191,7 +191,7 @@ public sealed partial class RedPointManager : TrackedObject
 
     public IEnumerable<SCRedPointUpdateNotify> DrainNotifications()
     {
-        if (_advertised is not {} previous) yield break;
+        if (_advertised is not { } previous) yield break;
         var current = Snapshot();
         _advertised = current;
         if (current.Equals(previous)) yield break;

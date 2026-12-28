@@ -11,7 +11,7 @@ public sealed class RoleSessionService(RoleStateStore store, ILogger<RoleSession
     {
         if (!ctx.Player.IsLoggedIn) return new SCCharacterListRsp { Result = (int)EnmTextCode.EnmTextNotAccLogin };
         if (ctx.Player.HasActiveRole) return ctx.Player.Characters.RosterData();
-        if (ctx.Player.Roles.Newest() is not {} newest) return new SCCharacterListRsp { Result = 0 };
+        if (ctx.Player.Roles.Newest() is not { } newest) return new SCCharacterListRsp { Result = 0 };
 
         try
         {

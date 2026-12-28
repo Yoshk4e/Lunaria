@@ -44,7 +44,7 @@ public sealed partial class Player
             return false;
 
         var level = Math.Min(Butlers.Level(timer.Group, Houses.IsOwned), assets.Butlers.HouseCap(timer.House, timer.Group));
-        if (assets.Butlers.Skill(timer.Group, level) is not {} skill || !ButlerManager.Periodic(skill.SkillEffectType))
+        if (assets.Butlers.Skill(timer.Group, level) is not { } skill || !ButlerManager.Periodic(skill.SkillEffectType))
             return false;
 
         var rule = ButlerAssets.Periodic(skill);

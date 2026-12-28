@@ -13,7 +13,7 @@ public sealed partial class Player
 
     private int ConvertFurniture(uint item, uint count)
     {
-        if (assets.Furniture.Token(item) is not {} id) return (int)EnmTextCode.EnmTextInvalidArgs;
+        if (assets.Furniture.Token(item) is not { } id) return (int)EnmTextCode.EnmTextInvalidArgs;
 
         var code = Furniture.Acquire(id, count, Houses.IsOwned);
 

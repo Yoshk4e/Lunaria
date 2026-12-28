@@ -67,7 +67,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
 
-        if (Battles.Current is not {} battle || battle.Uid != request.BattleUid)
+        if (Battles.Current is not { } battle || battle.Uid != request.BattleUid)
             return (int)EnmTextCode.EnmTextBattleVerifyBattleUidMismatch;
         if (!BattleData.Matches(request.BattleKey, request.BattleType, battle.PlayId)
             && !BattleData.IsPhasedField(request.BattleKey, request.BattleType, battle.PlayId))
@@ -115,21 +115,21 @@ public sealed partial class Player
         if (InWantedRun) return $"wanted entry {Wanted.CurrentEntryId} in progress";
 
         if (type is EBattleType.EnmBattleTypeRepeatDungeon or EBattleType.EnmBattleTypeWeekDungeon or EBattleType.EnmBattleTypeHorde)
-            return Dungeons.Current is not {} dungeon ? "no dungeon in progress"
+            return Dungeons.Current is not { } dungeon ? "no dungeon in progress"
                 : assets.Dungeons.FightsOn(dungeon.DungeonId, fieldId) ? null
                 : $"not a battle of dungeon {dungeon.DungeonId}";
 
         // An open world dungeon names its battles by these types. The client also uses them for world fights without a dungeon.
         if (type is EBattleType.EnmBattleTypeWorldDungeon or EBattleType.EnmBattleTypeWorldBoss
-            && Dungeons.Current is {} running && assets.Dungeons.FightsOn(running.DungeonId, fieldId))
+            && Dungeons.Current is { } running && assets.Dungeons.FightsOn(running.DungeonId, fieldId))
             return null;
 
-        return Dungeons.Current is {} current ? $"dungeon {current.DungeonId} in progress" : null;
+        return Dungeons.Current is { } current ? $"dungeon {current.DungeonId} in progress" : null;
     }
 
     private bool IsStoryBossBattle(BattleSession battle) => battle.Type == EBattleType.EnmBattleTypeBoss
         && assets.Tasks.Types.Any(type =>
-            assets.Tasks.Action(type, battle.PlayId) is {} action && (ClientTaskTarget)action.TargetType == ClientTaskTarget.StartBScenarioBattle
+            assets.Tasks.Action(type, battle.PlayId) is { } action && (ClientTaskTarget)action.TargetType == ClientTaskTarget.StartBScenarioBattle
             && uint.TryParse(action.ClientParam2, out var field) && field == battle.BattleFieldId
             && Tasks.IsProcessing(type, assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, action.Id))));
 
@@ -138,7 +138,7 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         // The client starts a battle before its field is loaded, so the start can carry key 0
         // and only the leave names the issued data.
-        var phasedField = Battles.Current is {} entered
+        var phasedField = Battles.Current is { } entered
             && BattleData.IsPhasedField(report.BattleKey, entered.Type, entered.PlayId);
         var deferredData = Battles.Current is { DataKey: 0 } pending && report.BattleKey != 0
             && (phasedField || BattleData.Matches(report.BattleKey, pending.Type, pending.PlayId));
@@ -150,7 +150,7 @@ public sealed partial class Player
             || report.BattleType == EBattleType.EnmBattleTypePatrol
             && report.MonsterFromType == EnmMonsterFromType.EmonsterFromTable
             && !assets.Patrols.MatchesBattle(report.BattleInstId, report.BattleFieldId)
-            || Battles.Current is {} running
+            || Battles.Current is { } running
             && (running.Uid != report.BattleUid || running.PlayId != report.BattlePlayId
                 || running.DataKey != report.BattleKey && !deferredData
                 || !(phasedField ? report.AntiCheatData.Count == 0 : BattleData.EchoMatches(report.BattleKey, report.AntiCheatData))
@@ -232,7 +232,7 @@ public sealed partial class Player
         if (rewardsAllowed && report.BattleType == EBattleType.EnmBattleTypeExpose)
             notifications.AddRange(SettleExposeBattle(report));
 
-        if (rewardsAllowed && report.BattleType == EBattleType.EnmBattleTypeExpose && LeaveRewardChest(report) is {} chest)
+        if (rewardsAllowed && report.BattleType == EBattleType.EnmBattleTypeExpose && LeaveRewardChest(report) is { } chest)
             notifications.Add(chest);
 
         if (settlement.Victory && report.BattleType == EBattleType.EnmBattleTypePatrol
@@ -303,9 +303,9 @@ public sealed partial class Player
     private SCCollectionDataNtf? LeaveRewardChest(CSLeaveBattle report)
     {
         var template = Assets.BattleRewards.ChestFor(report.BattleFieldId, Progress.WorldLevel);
-        if (template == 0 || report.BattleEndInfo is not {} end) return null;
+        if (template == 0 || report.BattleEndInfo is not { } end) return null;
 
-        var at = end.Vector3 is {} center ? (center.X, center.Y, center.Z) : Map.Position;
+        var at = end.Vector3 is { } center ? (center.X, center.Y, center.Z) : Map.Position;
         var chest = Collections.AddBattleChest(report.BattleUid, template, end.BlockId, at, UtcNow);
         return new SCCollectionDataNtf { NtfList = { Collections.ToOneCollectionData(chest) } };
     }

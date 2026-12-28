@@ -5,11 +5,11 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    private bool InAbyss => Abyss.Active is {} run && assets.Abyss.Layer(run.Abyss, run.Layer)?.MapId == Map.MapId;
-    private uint AbyssLayerId => Abyss.Active is {} run ? assets.Abyss.Layer(run.Abyss, run.Layer)!.Id : 0;
-    private uint AbyssRoomSource => Abyss.Active is {} run ? assets.Abyss.Room(run.Abyss, run.Layer, run.Room)!.Id : 0;
+    private bool InAbyss => Abyss.Active is { } run && assets.Abyss.Layer(run.Abyss, run.Layer)?.MapId == Map.MapId;
+    private uint AbyssLayerId => Abyss.Active is { } run ? assets.Abyss.Layer(run.Abyss, run.Layer)!.Id : 0;
+    private uint AbyssRoomSource => Abyss.Active is { } run ? assets.Abyss.Room(run.Abyss, run.Layer, run.Room)!.Id : 0;
 
-    private int AbyssAccess(uint id) => assets.Abyss.Get(id) is not {} row ? (int)EnmTextCode.EnmTextAbyssNotExist
+    private int AbyssAccess(uint id) => assets.Abyss.Get(id) is not { } row ? (int)EnmTextCode.EnmTextAbyssNotExist
         : !assets.Abyss.Window(id).Contains(UtcNow) || !IsGlobalConditionMet(row.Condition) ? (int)EnmTextCode.EnmTextAbyssNotUnlocked : 0;
 
     public SCResAbyssInfo AbyssData()
@@ -55,7 +55,7 @@ public sealed partial class Player
     public SCResAbyssEnterAlready EnterAbyssAlready()
     {
         using var operation = BeginOperation();
-        if (!InAbyss || Abyss.Active is not {} run) return new() { Result = (int)EnmTextCode.EnmTextAbyssNotStart };
+        if (!InAbyss || Abyss.Active is not { } run) return new() { Result = (int)EnmTextCode.EnmTextAbyssNotStart };
 
         ReconcileTemporaryTeam();
         return new() { AbyssId = run.Abyss, Layer = run.Layer, Room = run.Room };
@@ -66,7 +66,7 @@ public sealed partial class Player
         using var operation = BeginOperation();
         ReconcileTemporaryTeam();
 
-        return InAbyss && Abyss.Active is {} run ?
+        return InAbyss && Abyss.Active is { } run ?
             new() {
                 CurSystem = EnmDungeonsSystemType.EstAbyss,
                 AbyssInfo = new AbyssCurrentData {

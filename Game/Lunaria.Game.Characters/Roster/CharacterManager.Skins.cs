@@ -30,7 +30,7 @@ public sealed partial class CharacterManager
         foreach (var id in saved.Unlocked)
             if (assets.CharacterSkins.Get(id) is { UnlockItemId: not 0 }) _unlockedSkins.Add(id);
         foreach (var (instance, skin) in saved.Equipped)
-            if (Get(instance) is {} character && _unlockedSkins.Contains(skin)
+            if (Get(instance) is { } character && _unlockedSkins.Contains(skin)
                 && assets.CharacterSkins.Get(skin)?.CharacterId == character.CharacterId)
                 _equippedSkins[instance] = skin;
     }
@@ -47,7 +47,7 @@ public sealed partial class CharacterManager
 
     public int ChangeSkin(ulong instance, uint id)
     {
-        if (Get(instance) is not {} character) return (int)EnmTextCode.EnmTextCharacterNotExist;
+        if (Get(instance) is not { } character) return (int)EnmTextCode.EnmTextCharacterNotExist;
 
         if (id == 0 || id == assets.CharacterSkins.DefaultFor(character.CharacterId))
         {

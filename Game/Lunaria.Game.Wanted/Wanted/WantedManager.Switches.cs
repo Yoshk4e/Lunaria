@@ -9,7 +9,7 @@ public sealed partial class WantedManager
 
     public SCWantedWPSwitchSetRsp SetSwitch(uint id, WantedSwitchValue value)
     {
-        if (assets.WantedShops.Switches.FirstOrDefault(row => row.Id == id) is not {} definition)
+        if (assets.WantedShops.Switches.FirstOrDefault(row => row.Id == id) is not { } definition)
             return new() { Result = (int)EnmTextCode.EnmTextInvalidArgs, Id = id };
 
         var current = SwitchValue(definition);

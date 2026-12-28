@@ -20,8 +20,8 @@ public sealed partial class Player
             var inventory = Wanted.Gems.Select(gem => gem.GemId).ToHashSet();
 
             foreach (var member in data.MemberData)
-            foreach (var gem in member.GemSlots)
-                gem.GemState = inventory.Contains(gem.GemItemid) ? EnmGemStatus.Valid : EnmGemStatus.Invalid;
+                foreach (var gem in member.GemSlots)
+                    gem.GemState = inventory.Contains(gem.GemItemid) ? EnmGemStatus.Valid : EnmGemStatus.Invalid;
         }
         return data;
     }

@@ -45,15 +45,15 @@ public sealed class DropTableAssets
         var dropIdsOfItem = new Dictionary<uint, List<uint>>();
 
         foreach (var groups in drops.Values)
-        foreach (var group in groups)
-        foreach (var row in group.Rows)
-        {
-            if (!dropIdsOfItem.TryGetValue(row.ItemId, out var ids))
-                dropIdsOfItem[row.ItemId] = ids = [];
+            foreach (var group in groups)
+                foreach (var row in group.Rows)
+                {
+                    if (!dropIdsOfItem.TryGetValue(row.ItemId, out var ids))
+                        dropIdsOfItem[row.ItemId] = ids = [];
 
-            if (!ids.Contains(group.DropId))
-                ids.Add(group.DropId);
-        }
+                    if (!ids.Contains(group.DropId))
+                        ids.Add(group.DropId);
+                }
 
         _drops = drops.ToFrozenDictionary();
         _dropIdsOfItem = dropIdsOfItem.ToFrozenDictionary();

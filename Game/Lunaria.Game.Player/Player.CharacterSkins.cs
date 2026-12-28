@@ -7,7 +7,7 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
-    private int CheckCharacterSkinItem(uint item) => assets.CharacterSkins.ForToken(item) is not {} skin
+    private int CheckCharacterSkinItem(uint item) => assets.CharacterSkins.ForToken(item) is not { } skin
         ? (int)EnmTextCode.EnmTextCharacterSkinNotExist
         : Characters.HasSkin(skin.Id) ? (int)EnmTextCode.EnmTextCharacterSkinAlreadyUnlocked : 0;
 

@@ -108,7 +108,8 @@ public sealed partial class HouseManager
         var income = Math.Min(remaining, checked(windows * interval / 60 * house.BasicOutput));
 
         _houses[id] = state with {
-            IntelAnchor = now.ToUnixTimeSeconds() / interval * interval, IntelPending = checked(state.IntelPending + (uint)income)
+            IntelAnchor = now.ToUnixTimeSeconds() / interval * interval,
+            IntelPending = checked(state.IntelPending + (uint)income)
         };
         return true;
     }

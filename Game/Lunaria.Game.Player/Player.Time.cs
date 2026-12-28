@@ -14,7 +14,7 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation(now);
         // Moving the system clock backward must not reset daily counters.
-        if (_lastTimeSettlement is {} previous && now < previous) return [];
+        if (_lastTimeSettlement is { } previous && now < previous) return [];
 
         _lastTimeSettlement = now;
         ExpireInventory(now);
@@ -37,12 +37,12 @@ public sealed partial class Player
         if (Limits.Refresh(now) > 0)
             messages.Add(new SCLimitGroupNtf { Groups = { Limits.Groups(now) } });
 
-        if (RespawnedCollections(now) is {} respawned) messages.Add(respawned);
+        if (RespawnedCollections(now) is { } respawned) messages.Add(respawned);
         messages.AddRange(RespawnedPatrols(now));
         messages.AddRange(AdvanceExposeDay());
         if (LockPicking.Settle(WorldSkills.LockPinDurability, now)) messages.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
         SettleHouseProduction(now);
-        if (HouseShopCrossDay(now) is {} shop) messages.Add(shop);
+        if (HouseShopCrossDay(now) is { } shop) messages.Add(shop);
         SettleButlers();
         RefreshAffinityDay();
         ReconcileAffinityDates();

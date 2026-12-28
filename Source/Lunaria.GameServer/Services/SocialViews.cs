@@ -59,7 +59,7 @@ public sealed class SocialViews(SocialRepository social, ProfileRepository profi
 
     public async Task NotifyAsync(long role)
     {
-        if (runtime.Sessions.ForRole(role) is not {} handle) return;
+        if (runtime.Sessions.ForRole(role) is not { } handle) return;
 
         handle.TryNotify(role, new SCFriendListChangedNtf { FriendList = { await FriendsAsync(role) } });
         handle.TryNotify(role, new SCFriendReceivedApplyListChangedNtf { ReceivedApplyList = { await ApplicationsAsync(role, true) } });

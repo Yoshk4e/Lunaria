@@ -57,8 +57,8 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
             .ToList();
 
     public bool MeetsPrecondition(ShopGood good, uint? intelCenterLevel = null) =>
-        assets.Shops.Precondition(good.Id) is not {} condition
-        || intelCenterLevel is {} level && level >= condition.Params1[0];
+        assets.Shops.Precondition(good.Id) is not { } condition
+        || intelCenterLevel is { } level && level >= condition.Params1[0];
 
     /// <summary>The client shows period_num as the stock left (StoreNum) over the table's LimitNum.</summary>
     private ShopGoodsInfo ToGoodsInfo(ShopGood good, uint left, uint? intelCenterLevel) => new() {
@@ -132,7 +132,7 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
     public IReadOnlyList<uint> DrainRestocks(DateTimeOffset now)
     {
         foreach (var id in _bought.Keys.ToArray())
-            if (assets.Shops.Good(id) is {} good) RefreshOne(good, now);
+            if (assets.Shops.Good(id) is { } good) RefreshOne(good, now);
 
         var restocked = _restocked.Order().ToArray();
         _restocked.Clear();
@@ -171,7 +171,7 @@ public sealed partial class ShopManager(GameData assets) : TrackedObject
         var refreshes = Goods(shopId).Select(good => NextReset(ToPeriodType(good.LimitType), now))
             .Where(time => time is not null).Select(time => time!.Value);
         var next = refreshes.Cast<DateTimeOffset?>().Min();
-        return next is {} at ? checked((ulong)at.ToUnixTimeSeconds()) : 0;
+        return next is { } at ? checked((ulong)at.ToUnixTimeSeconds()) : 0;
     }
 
     private static DateTimeOffset? NextReset(EnmPeriodType period, DateTimeOffset now)

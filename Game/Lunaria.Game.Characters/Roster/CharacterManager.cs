@@ -44,7 +44,7 @@ public sealed partial class CharacterManager(GameData assets) : TrackedObject
         var selected = assets.Starter.MainCharacter(gender);
         if (InstanceOf(selected) is not null)
             return null;
-        if (_roster.FirstOrDefault(character => assets.Starter.IsMainCharacter(character.CharacterId)) is not {} previous)
+        if (_roster.FirstOrDefault(character => assets.Starter.IsMainCharacter(character.CharacterId)) is not { } previous)
             return null;
 
         var character = previous with { CharacterId = selected };

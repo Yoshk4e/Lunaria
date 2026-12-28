@@ -25,9 +25,9 @@ public sealed partial class WantedManager
                                                             || tree.Nodes.Any(id => assets.WantedProgress.Node(id)?.TreeId != tree.Id))
                 throw new InvalidDataException($"Invalid saved Wanted membership {tree.Id}.");
 
-        if (state.Week != 0 && (assets.WantedProgress.CreditGroupById(state.CreditGroup) is not {} group
+        if (state.Week != 0 && (assets.WantedProgress.CreditGroupById(state.CreditGroup) is not { } group
                                 || state.WeeklyCredit > group.CreditMaxWeek || state.Claimed.Distinct().Count() != state.Claimed.Count
-                                || state.Claimed.Any(id => assets.WantedProgress.Award(id) is not {} award
+                                || state.Claimed.Any(id => assets.WantedProgress.Award(id) is not { } award
                                                            || award.GroupId != state.CreditGroup || award.Target > state.WeeklyCredit)))
             throw new InvalidDataException("Invalid saved Wanted weekly rewards.");
 
@@ -62,13 +62,13 @@ public sealed partial class WantedManager
         var tree = Membership(id);
         SetMembership(tree with { Points = checked(tree.Points + points) });
 
-        if (_run is {} run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.TreeId == id)
+        if (_run is { } run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.TreeId == id)
             run.Rewards = run.Rewards with { TalentPoints = checked(run.Rewards.TalentPoints + points) };
     }
 
     public int CheckActivateTalent(uint id)
     {
-        if (assets.WantedProgress.Node(id) is not {} node || assets.WantedProgress.Tree(node.TreeId) is not {} definition)
+        if (assets.WantedProgress.Node(id) is not { } node || assets.WantedProgress.Tree(node.TreeId) is not { } definition)
             return (int)EnmTextCode.EnmTextWrongParam;
 
         var tree = Membership(node.TreeId);

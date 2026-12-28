@@ -69,7 +69,7 @@ public sealed class ShopAssets
 
     public IReadOnlyList<ShopGood> Goods(uint shopId)
     {
-        if (_shops.GetValueOrDefault(shopId) is not {} shop)
+        if (_shops.GetValueOrDefault(shopId) is not { } shop)
             return [];
 
         return shop.GoodsGroupArray.SelectMany(group => _goodsByGroup.GetValueOrDefault(group) ?? [])

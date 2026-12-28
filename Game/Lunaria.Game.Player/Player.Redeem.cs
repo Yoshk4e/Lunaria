@@ -19,12 +19,12 @@ public sealed partial class Player
     {
         using var operationTime = BeginOperation();
         if (string.IsNullOrWhiteSpace(code)) return EnmTextCode.EnmTextRedeemError;
-        if (assets.RedeemCodes.Find(code) is not {} entry) return EnmTextCode.EnmTextRedeemNotFound;
+        if (assets.RedeemCodes.Find(code) is not { } entry) return EnmTextCode.EnmTextRedeemNotFound;
         if (_redeemedCodes.Contains(entry.Code)) return EnmTextCode.EnmTextRedeemAlreadyDone;
         if (entry.ExpiresAt <= UtcNow) return EnmTextCode.EnmTextRedeemIneligible;
 
         ExpireMailBeforeClaim();
-        var sent = entry.Mail is {} letter ?
+        var sent = entry.Mail is { } letter ?
             SendLetter(letter, entry.Rewards, UtcNow, UtcNow) :
             NotifyMail(Mails.SendFromTemplate(Guid, RedeemedRewardsMail, entry.Rewards, UtcNow.ToUnixTimeSeconds()));
         if (!sent) return EnmTextCode.EnmTextRedeemInternal;

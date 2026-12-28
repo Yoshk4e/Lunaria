@@ -43,7 +43,7 @@ public sealed partial class Player
         RedPoints.SyncStatic(ServerRedPoint.LevelReward, IsSystemUnlocked((uint)SystemFunction.LevelRewardUI)
             ? PlayerLevelRewards.Claimable(Progress.TeamLevel, LevelRewardTaskFinished, milestones: false).Select(row => (ulong)row.Level)
             : []);
-        RedPoints.SyncStatic(ServerRedPoint.Warrant, CurrentBigMonthCard() is {} period
+        RedPoints.SyncStatic(ServerRedPoint.Warrant, CurrentBigMonthCard() is { } period
             ? BigMonthCards.UnclaimedRedPointSources(period, BigMonthCardFeature)
             : []);
         RedPoints.SyncDynamic(ServerRedPoint.UnlockFeature, assets.Unlocks.RedPointFeatures

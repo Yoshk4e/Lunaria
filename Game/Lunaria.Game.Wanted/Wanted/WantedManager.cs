@@ -47,7 +47,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public uint CurrentStep => _run?.Step ?? 0;
 
     public uint CurrentEventId => _run?.Current.EventId ?? 0;
-    public bool MatchesRun(uint wantedId) => _run is {} run && run.EntryId == wantedId;
+    public bool MatchesRun(uint wantedId) => _run is { } run && run.EntryId == wantedId;
 
     public uint ReviveCount => _run?.ReviveCount ?? 0;
 
@@ -77,7 +77,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     }
 
     public WantedRunSnapshot? CaptureRun() =>
-        _run is not {} run ?
+        _run is not { } run ?
             null :
             new WantedRunSnapshot(
                 run.EntryId,
@@ -100,7 +100,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     private void AdoptRun(WantedRunSnapshot snapshot)
     {
-        if (assets.Wanted.Entry(snapshot.EntryId) is not {} entry || assets.Wanted.MaxStep(snapshot.RouteId) == 0)
+        if (assets.Wanted.Entry(snapshot.EntryId) is not { } entry || assets.Wanted.MaxStep(snapshot.RouteId) == 0)
             throw new InvalidDataException($"Unknown saved Wanted entry or route for {snapshot.EntryId}.");
 
         var maxStep = assets.Wanted.MaxStep(snapshot.RouteId);
@@ -149,7 +149,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
         RestoreShops(_run, snapshot.Shops);
 
-        if (_run.Gems.Inventory.Any(pair => assets.WantedGems.Get(pair.Key) is not {} gem
+        if (_run.Gems.Inventory.Any(pair => assets.WantedGems.Get(pair.Key) is not { } gem
                                             || pair.Value == 0 || pair.Value > gem.GemLevelMax))
             throw new InvalidDataException($"Invalid saved Wanted Catalysts for {snapshot.EntryId}.");
 
@@ -160,7 +160,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         _run.RedeemedSteps.UnionWith(snapshot.RedeemedSteps ?? []);
     }
 
-    public bool IsEventComplete(uint eventId) => _run is {} run
+    public bool IsEventComplete(uint eventId) => _run is { } run
                                                  && (run.Current.EventId == eventId ?
                                                      run.Current.EventDone :
                                                      run.History.Contains(eventId));
@@ -175,7 +175,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
             var typeData = new CmdWantedTypeData { TypeId = posterId };
 
-            if (_run is {} run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
+            if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
             {
                 typeData.CurrentId = run.EntryId;
                 typeData.CurrentStep = run.Step;
@@ -196,7 +196,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public int CheckEnter(uint entryId)
     {
-        if (assets.Wanted.Entry(entryId) is not {} entry)
+        if (assets.Wanted.Entry(entryId) is not { } entry)
         {
             Log.Flag("wanted enter refused, entry {EntryId} does not exist", entryId);
             return (int)EnmTextCode.EnmTextWantedNotInWanted;
@@ -208,7 +208,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             return (int)EnmTextCode.EnmTextWantedIsInWanted;
         }
 
-        if (MissingEntryData(entryId) is {} missing)
+        if (MissingEntryData(entryId) is { } missing)
         {
             Log.Flag("wanted entry {EntryId} unavailable: {MissingData}", entryId, missing);
             return (int)EnmTextCode.EnmTextWrongParam;
@@ -227,7 +227,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         return 0;
     }
 
-    public bool IsEntryUnlocked(uint id) => assets.Wanted.Entry(id) is {} entry
+    public bool IsEntryUnlocked(uint id) => assets.Wanted.Entry(id) is { } entry
         && MeetsEntryConditions(entry) && HasClearedPreviousDifficulty(entry)
         && MissingEntryData(id) is null;
 
@@ -242,7 +242,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         IsConditionMet(entry.UnlockCondition) && IsConditionMet(assets.Wanted.Poster(entry.WantedPosterId)!.UnlockCondition);
 
     private bool HasClearedPreviousDifficulty(PWantedPosterEntryTable entry) => entry.Difficulty <= 1
-        || PreviousDifficultyEntry(entry) is {} previous && _finishes.GetValueOrDefault(previous.Id) > 0;
+        || PreviousDifficultyEntry(entry) is { } previous && _finishes.GetValueOrDefault(previous.Id) > 0;
 
     public void Enter(uint entryId, IReadOnlyList<uint> characters)
     {
@@ -267,7 +267,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public SCWantedInsideData? ToInsideData()
     {
-        if (_run is not {} run)
+        if (_run is not { } run)
             return null;
 
         var reply = new SCWantedInsideData {
@@ -288,14 +288,14 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     }
 
     public SCWantedStepNtf? ToStepNotification() =>
-        _run is {} run ? new SCWantedStepNtf { StepData = ToStepData(run.Current) } : null;
+        _run is { } run ? new SCWantedStepNtf { StepData = ToStepData(run.Current) } : null;
 
     public (bool Completed, SCWantedStepNtf? Notification, IReadOnlyList<ItemGrant> StepDrop) OnBattleEnded(
         bool success,
         uint defeatedEnemies = 0
     )
     {
-        if (_run is not {} run || !success || run.Current.EventDone)
+        if (_run is not { } run || !success || run.Current.EventDone)
             return (false, null, []);
 
         var @event = assets.Wanted.Event(run.Current.EventId);
@@ -313,7 +313,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         int optionResult
     )
     {
-        if (_run is not {} run)
+        if (_run is not { } run)
         {
             Log.Stage("wanted adventure {AdventureId} update refused, no active run", adventureId);
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, false, null, []);
@@ -334,7 +334,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
         }
 
-        if (assets.Wanted.Adventure(adventureId) is not {} adventure
+        if (assets.Wanted.Adventure(adventureId) is not { } adventure
             || !assets.Wanted.TryAdvanceAdventure(adventureId, contentId, dialogId, out var next))
         {
             Log.Stage("wanted adventure update refused for adventure {AdventureId} content {ContentId} dialog {DialogId}, no valid transition",
@@ -394,7 +394,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ulong replacedBionicsUniqId
     )
     {
-        if (_run is not {} run || run.EntryId != wantedId)
+        if (_run is not { } run || run.EntryId != wantedId)
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, false, null);
 
         var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId && a.Uid == stepAwardUid);
@@ -434,10 +434,10 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public int ReviveCharacters(uint count)
     {
-        if (_run is not {} run || Suspended)
+        if (_run is not { } run || Suspended)
             return (int)EnmTextCode.EnmTextWantedNotInWanted;
 
-        if (assets.Wanted.ReviveCost(run.ReviveCount, count) is not {} cost)
+        if (assets.Wanted.ReviveCost(run.ReviveCount, count) is not { } cost)
             return (int)EnmTextCode.EnmTextWantedReviveAllFailed;
 
         var result = SpendCoins(cost);
@@ -449,13 +449,13 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         return 0;
     }
 
-    public bool CanRecover() => _run is {} run
-                                && assets.Wanted.Event(run.Current.EventId) is {} row
+    public bool CanRecover() => _run is { } run
+                                && assets.Wanted.Event(run.Current.EventId) is { } row
                                 && row.StepStartAdd.Any(id => assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.RecoverHp);
 
     /// <summary>The current event's active battle NPCs determine the allowed battlefields.</summary>
-    public bool MatchesBattle(uint battlefieldId) => _run is {} run && !run.Current.EventDone
-                                                                    && assets.Wanted.Event(run.Current.EventId) is {} row &&
+    public bool MatchesBattle(uint battlefieldId) => _run is { } run && !run.Current.EventDone
+                                                                    && assets.Wanted.Event(run.Current.EventId) is { } row &&
                                                                     IsBattleType(row.WantedEventType)
                                                                     && battlefieldId != 0
                                                                     && Npcs().Select(npc => assets.Wanted.Npc(npc.Id)).Any(npc =>
@@ -478,7 +478,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     {
         var resource = new CmdWantedResource();
 
-        if (_run is not {} run)
+        if (_run is not { } run)
             return resource;
 
         resource.BlessIds.AddRange(run.Blesses);
@@ -524,7 +524,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     /// <summary>Wanted creature levels depend on the entry, and use P_WPCreatureFightAttrTable.</summary>
     public IReadOnlyList<PBCharacterAttribData> BionicsAttribData(IReadOnlyList<ulong> requested)
     {
-        if (_run is not {} run)
+        if (_run is not { } run)
             return [];
 
         return run.Bionics
@@ -532,7 +532,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             .Select(bionics => {
                 var data = new PBCharacterAttribData { InstId = bionics.UniqId };
 
-                if (assets.Wanted.Creature(bionics.EntryId) is {} creature)
+                if (assets.Wanted.Creature(bionics.EntryId) is { } creature)
                 {
                     // The client reads wire values times 0.0001 (OutsideAttributeData attr_common_ratio): flat stats
                     // are sent times 10000, permyriad rates as they are.
@@ -550,7 +550,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public int GiveUpBionics(ulong uniqId)
     {
-        if (_run is not {} run)
+        if (_run is not { } run)
             return (int)EnmTextCode.EnmTextWantedNotInWanted;
 
         var bionics = run.Bionics.FirstOrDefault(b => b.UniqId == uniqId);
@@ -565,7 +565,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public (int Result, SCWantedOver Settlement, IReadOnlyList<ItemGrant> Grants) Over()
     {
-        if (_run is not {} run)
+        if (_run is not { } run)
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, new SCWantedOver(), []);
 
         var victory = MainRouteCleared(run);

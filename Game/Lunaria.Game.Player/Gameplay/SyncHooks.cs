@@ -121,7 +121,7 @@ internal sealed class SyncHooks :
         var update = new SCCharacterUpdateNtf();
 
         foreach (var id in e.InstIds.Distinct())
-            if (p.Characters.Get(id) is {} character)
+            if (p.Characters.Get(id) is { } character)
                 update.Characters.Add(p.Characters.ToCharacterData(character));
         if (update.Characters.Count > 0) changes.Add(update);
     }
@@ -131,10 +131,10 @@ internal sealed class SyncHooks :
         var progress = e.Progress;
         var tasks = progress.StartedTasks.Select(id => (progress.TaskType, id)).Append((progress.TaskType, progress.TaskId)).ToList();
 
-        if (p.TaskCollectionChanges(tasks) is {} ntf)
+        if (p.TaskCollectionChanges(tasks) is { } ntf)
             changes.Add(ntf);
 
-        if (p.TaskCollectionUnlocks(tasks) is {} unlocked)
+        if (p.TaskCollectionUnlocks(tasks) is { } unlocked)
             changes.Add(unlocked);
     }
 
@@ -157,7 +157,7 @@ internal sealed class SyncHooks :
 
     public void Handle(Player p, BattlePassChanged e, PlayerChanges changes)
     {
-        if (p.BattlePasses.NotificationOf(e.PassId) is {} data)
+        if (p.BattlePasses.NotificationOf(e.PassId) is { } data)
             changes.Add(new SCBattlePassNtf { Data = data });
     }
 

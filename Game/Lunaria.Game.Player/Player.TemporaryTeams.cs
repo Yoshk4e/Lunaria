@@ -68,7 +68,7 @@ public sealed partial class Player : TrackedObject
         if (!ValidTemporarySource(kind, source, extension))
             return null;
 
-        if (ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension)
+        if (ActiveTemporaryTeam is { } active && active.Type == kind && active.Source == source && active.SourceExt == extension)
             return TemporaryTeamData(active);
 
         var selection = Selection(kind, source, extension);
@@ -95,7 +95,7 @@ public sealed partial class Player : TrackedObject
     /// teams that share a character, and its screen then stops responding.</summary>
     private IReadOnlyList<TeamMemberState> DefaultAbyssMembers(uint room)
     {
-        if (assets.Abyss.LayerForRoom(room) is not {} layer) return [];
+        if (assets.Abyss.LayerForRoom(room) is not { } layer) return [];
 
         var rooms = layer.RoomId;
         var index = rooms.TakeWhile(other => other != room).Count();
@@ -119,7 +119,7 @@ public sealed partial class Player : TrackedObject
             // A run left halfway stays active, and the formation screen saves its teams on every button, close included.
             || kind == EnmTmpTeamType.Abyss && InAbyss
             || kind is EnmTmpTeamType.World or EnmTmpTeamType.Map
-            || ActiveTemporaryTeam is {} active && active.Type == kind && active.Source == source && active.SourceExt == extension
+            || ActiveTemporaryTeam is { } active && active.Type == kind && active.Source == source && active.SourceExt == extension
             || data.TeamId != source)
             return ((int)EnmTextCode.EnmTextWrongParam, null);
 

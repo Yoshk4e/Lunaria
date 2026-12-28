@@ -45,7 +45,7 @@ public sealed partial class Player
         if (delivery.Added is null) return false;
 
         var update = new SCMailAddDelNft { AddMails = { Mails.ToMailData(delivery.Added) } };
-        if (delivery.EvictedMailId is {} id) update.DelMailIds.Add(id);
+        if (delivery.EvictedMailId is { } id) update.DelMailIds.Add(id);
         _changes.Add(update);
         return true;
     }

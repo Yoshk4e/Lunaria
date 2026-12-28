@@ -51,7 +51,7 @@ public sealed class AbyssAssets
     public PAbyssLayerTable? Layer(uint abyss, uint layer) => _layers.GetValueOrDefault((abyss, layer));
 
     public PAbyssRoomTable? Room(uint abyss, uint layer, uint room) =>
-        Layer(abyss, layer) is {} definition && room > 0 && room <= definition.RoomId.Count ? _rooms[definition.RoomId[(int)room - 1]] : null;
+        Layer(abyss, layer) is { } definition && room > 0 && room <= definition.RoomId.Count ? _rooms[definition.RoomId[(int)room - 1]] : null;
 
     public IReadOnlyList<uint> Targets(uint abyss, uint layer, ulong elapsedMilliseconds) => Layer(abyss, layer)!.TargetTasks
         .Where(id => elapsedMilliseconds <= (ulong)_targets[id].CostTime * 1000).ToArray();
