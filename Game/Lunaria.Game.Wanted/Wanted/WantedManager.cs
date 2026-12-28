@@ -49,6 +49,14 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public uint CurrentEventId => _run?.Current.EventId ?? 0;
     public bool MatchesRun(uint wantedId) => _run is { } run && run.EntryId == wantedId;
 
+    /// <summary>Client 1.0.1 leaves the entry out of the requests that only make sense inside the run.</summary>
+    public bool AddressesRun(uint wantedId) => _run is not null && (wantedId == 0 || MatchesRun(wantedId));
+
+    /// <summary>The hotel map default lies outside every room, so a run enters at the room of its current event.</summary>
+    public TaskSpawnPoint? Arrival(ulong mapId) =>
+        _run is { } run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.MapId == mapId
+            ? assets.Wanted.RoomEntrance(mapId, run.Current.EventId) : null;
+
     public uint ReviveCount => _run?.ReviveCount ?? 0;
 
     public IReadOnlyList<WantedAdventure> Adventures => _run?.Adventures ?? [];
@@ -394,10 +402,12 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ulong replacedBionicsUniqId
     )
     {
-        if (_run is not { } run || run.EntryId != wantedId)
+        if (_run is not { } run || !AddressesRun(wantedId))
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, false, null);
 
-        var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId && a.Uid == stepAwardUid);
+        // Client 1.0.1 names the award group only: take the pending group with that ID that offers the option.
+        var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId
+                                                             && (stepAwardUid == 0 ? !a.Chosen && a.Options.Contains(award) : a.Uid == stepAwardUid));
 
         if (!run.Current.EventDone || offered is null || offered.Chosen || !offered.Options.Contains(award))
         {
@@ -413,7 +423,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         if (code != 0)
             return (code, false, null);
 
-        var awards = run.Current.Awards.Select(a => a.Uid == stepAwardUid ? a with { Chosen = true } : a).ToList();
+        var awards = run.Current.Awards.Select(a => a.Uid == offered.Uid ? a with { Chosen = true } : a).ToList();
         var finished = awards.All(a => a.Chosen);
 
         run.Current = run.Current with {

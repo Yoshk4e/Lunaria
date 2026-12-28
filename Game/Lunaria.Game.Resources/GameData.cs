@@ -351,6 +351,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PWantedPosterEffect> PWantedPosterEffect = [];
     internal readonly Dictionary<string, PWantedPosterEntryTable> PWantedPosterEntryTable = [];
     internal readonly Dictionary<string, PWantedPosterEventTable> PWantedPosterEventTable = [];
+    internal readonly Dictionary<string, PWPRoomTable> PWPRoomTable = [];
     internal readonly Dictionary<string, PWantedPosterNPC> PWantedPosterNPC = [];
     internal readonly Dictionary<string, PWantedPosterProcessTable> PWantedPosterProcessTable = [];
     internal readonly Dictionary<string, PWantedPosterRelicTable> PWantedPosterRelicTable = [];
@@ -655,7 +656,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         HorseRacing = new HorseRaceAssets(this);
 
         Wanted = new WantedAssets(
-            PWantedPosterTable, PWantedPosterEntryTable, PWantedPosterProcessTable, PWantedPosterEventTable,
+            PWantedPosterTable, PWantedPosterEntryTable, PWantedPosterProcessTable, PWantedPosterEventTable, PWPRoomTable,
             PWantedPosterStepCountTable, PWantedPosterNPC, PWantedPosterBlessTable, PWantedPosterBlessBondTable,
             PWantedPosterRelicTable, PWantedPosterCreatureTable, PWantedPosterShop,
             PWantedPosterRevive,
