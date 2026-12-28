@@ -643,7 +643,8 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             Type = award.Type,
             Finish = award.Chosen,
             RefreshMax = RefreshMax(award.Type),
-            RefreshNum = award.RefreshNum,
+            // Refreshes left: the client hides the button at 0.
+            RefreshNum = RefreshMax(award.Type) - Math.Min(award.RefreshNum, RefreshMax(award.Type)),
             RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
         };
 

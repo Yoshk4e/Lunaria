@@ -88,4 +88,23 @@ public sealed class WantedAwardChoiceTests(QuestGameplayFixture fixture)
 
         Assert.Equal(901UL, player.Wanted.TakeAwardOffer()!.Uid);
     }
+
+    [Fact]
+    public void ARefreshRedrawsOnlyTheOfferedChoiceAndCountsDown()
+    {
+        const uint relicAllowingOneRefresh = 2001;
+        var player = NewRun(eventDone: true, TwoChoices);
+        player.Wanted.Load([], player.Wanted.CaptureRun()! with { Relics = [relicAllowingOneRefresh] });
+
+        var offer = player.Wanted.AwardOffer()!;
+        Assert.Equal((1u, 1u), (offer.RefreshNum, offer.RefreshMax));
+
+        var reply = player.RefreshWantedAward(Entry, offer.Id, offer.Uid);
+        Assert.Equal(0, reply.Result);
+        var refreshed = Assert.Single(reply.AwardList);
+        Assert.Equal((offer.Uid, 0u, 1u), (refreshed.Uid, refreshed.RefreshNum, refreshed.RefreshMax));
+        Assert.Null(Offered(player));
+
+        Assert.NotEqual(0, player.RefreshWantedAward(Entry, offer.Id, offer.Uid).Result);
+    }
 }
