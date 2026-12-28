@@ -145,6 +145,12 @@ public sealed partial class Player
                 active.Members
         };
 
+    /// <param name="notify">
+    /// False when the client travels to another map on the reply. It builds a team as soon as it is announced, and the
+    /// characters it is still loading then outlive the map: they register their attacks before the damage table of the
+    /// next map is loaded, and every hit of the team deals 0. The client asks for its teams again on arrival.
+    /// </param>
+    /// <param name="initializeMapTeam">True on arrival, to activate the fixed team of the map.</param>
     public bool ReconcileTemporaryTeam(bool notify = true, bool initializeMapTeam = false)
     {
         var storyExpired = ExpireStoryTeam(notify);
