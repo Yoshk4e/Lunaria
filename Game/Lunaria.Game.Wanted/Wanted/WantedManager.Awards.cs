@@ -83,7 +83,7 @@ public sealed partial class WantedManager : TrackedObject
         IEnumerable<uint> ids = type switch {
             EWantedAwardType.AddGemSelect or EWantedAwardType.AddGemRandom => GemCandidates(run),
             EWantedAwardType.AddBlessSelect or EWantedAwardType.AddBlessRandom => assets.Wanted.AllBlesses
-                .Where(b => AwardUnlocked(b.LockType, b.LockParam) && Quality(b.BlessType) && !run.Blesses.Contains(b.Id)).Select(b => b.Id),
+                .Where(b => BlessAvailable(run, b) && Quality(b.BlessType)).Select(b => b.Id),
             EWantedAwardType.AddRelicSelect or EWantedAwardType.AddRelicRandom => assets.Wanted.AllRelics
                 .Where(r => AwardUnlocked(r.LockType, r.LockParam) && Quality(r.Quality) && !run.Relics.Contains(r.Id)).Select(r => r.Id),
             EWantedAwardType.AddCreatureSelect or EWantedAwardType.AddOneCreature => assets.Wanted.AllCreatures
@@ -96,6 +96,9 @@ public sealed partial class WantedManager : TrackedObject
 
         bool Quality(uint quality) => rule.Qualities.Length == 0 || rule.Qualities.Contains(quality);
     }
+
+    private bool BlessAvailable(RunState run, PWantedPosterBlessTable bless) => AwardUnlocked(bless.LockType, bless.LockParam)
+        && bless.TeamLimitType.Allows(bless.TeamLimitParam, run.Gems.Characters) && !run.Blesses.Contains(bless.Id);
 
     private List<uint> Draw(List<uint> pool, int count, SWantedPosterAwardTable definition, RunState run)
     {

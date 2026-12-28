@@ -64,9 +64,7 @@ public sealed partial class WantedManager
     }
 
     private bool CanReceiveGood(RunState run, PWPShop good, uint count) => good.ShopType switch {
-        WantedShopResource.Bless => count == 1 && !run.Blesses.Contains(good.ResourceId)
-                                               && assets.Wanted.Bless(good.ResourceId) is {} bless &&
-                                               AwardUnlocked(bless.LockType, bless.LockParam),
+        WantedShopResource.Bless => count == 1 && assets.Wanted.Bless(good.ResourceId) is {} bless && BlessAvailable(run, bless),
         WantedShopResource.Relic => count == 1 && !run.Relics.Contains(good.ResourceId)
                                                && assets.Wanted.Relic(good.ResourceId) is {} relic &&
                                                AwardUnlocked(relic.LockType, relic.LockParam),
