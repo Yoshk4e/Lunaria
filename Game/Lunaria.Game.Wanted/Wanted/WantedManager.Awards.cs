@@ -98,6 +98,7 @@ public sealed partial class WantedManager : TrackedObject
     }
 
     private bool BlessAvailable(RunState run, PWantedPosterBlessTable bless) => AwardUnlocked(bless.LockType, bless.LockParam)
+        && !assets.Policy.Wanted.UnreleasedBlesses.Contains(bless.Id)
         && bless.TeamLimitType.Allows(bless.TeamLimitParam, run.Gems.Characters) && !run.Blesses.Contains(bless.Id);
 
     private List<uint> Draw(List<uint> pool, int count, SWantedPosterAwardTable definition, RunState run)
