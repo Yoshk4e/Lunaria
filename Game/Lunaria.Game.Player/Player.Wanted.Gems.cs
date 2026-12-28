@@ -104,7 +104,15 @@ public sealed partial class Player
 
         ActiveTemporaryTeam = active with { Members = members };
         SaveActiveSelection(ActiveTemporaryTeam);
-        if (notify) _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
+        // The Catalyst screen reads its slots from this notice, a team update leaves them empty.
+        if (notify)
+            _changes.Add(new SCTmpTeamUpdateGemNtf {
+                TeamType = (uint)active.Type,
+                TmpTeamData = new TmpTeamData {
+                    TeamSrc = new TeamSrc { Src = active.Source, SrcExt = active.SourceExt },
+                    TeamData = TemporaryTeamData(ActiveTemporaryTeam)
+                }
+            });
     }
 
     public SCWantedGemAutoEquipRsp SetWantedGemAutoEquip(uint wantedId, bool off)
