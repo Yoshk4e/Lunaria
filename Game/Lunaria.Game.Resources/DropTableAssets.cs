@@ -8,6 +8,7 @@ internal sealed record DropGroup(uint DropId, uint GroupId, IReadOnlyList<SDropT
 /// <summary>
 /// Fixed rows roll independently in basis points. Weighted rows make one pick per group. When P_DropTable_System
 /// lists the full content of a pack, that content wins: S_DropTable predates 1.0 and pays other amounts.
+/// For the other packs, the amounts the client shows win.
 /// </summary>
 public sealed class DropTableAssets
 {
@@ -18,10 +19,16 @@ public sealed class DropTableAssets
 
     public DropTableAssets(IReadOnlyDictionary<string, SDropTable> rows, IEnumerable<PDropTableSystem> system, ItemAssets items)
     {
+        // "item=0" means the amount varies.
+        var shown = system.SelectMany(pack => pack.RewardShow.Select(entry => entry.Split('='))
+                .Where(parts => parts.Length == 2 && uint.TryParse(parts[0], out _) && uint.TryParse(parts[1], out var count) && count > 0)
+                .Select(parts => (Key: (pack.Id, uint.Parse(parts[0])), Count: uint.Parse(parts[1]))))
+            .DistinctBy(entry => entry.Key).ToDictionary(entry => entry.Key, entry => entry.Count);
         var drops = new Dictionary<uint, List<DropGroup>>();
 
         foreach (var group in rows.Values
                      .Where(row => items.Exists(row.ItemId) && row.ItemCount > 0)
+                     .Select(row => shown.TryGetValue((row.DropId, row.ItemId), out var count) ? row with { ItemCount = count } : row)
                      .GroupBy(row => (row.DropId, row.GroupId)))
         {
             (drops.TryGetValue(group.Key.DropId, out var groups) ? groups : drops[group.Key.DropId] = []).Add(new DropGroup(group.Key.DropId,

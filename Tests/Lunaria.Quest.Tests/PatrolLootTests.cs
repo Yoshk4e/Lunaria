@@ -36,7 +36,7 @@ public sealed class PatrolLootTests(QuestGameplayFixture fixture)
         Assert.Equal(EnmItemReason.EnmItemChangeBattleEnd, outcome.BattleReward.Reason);
         Assert.Equal((5ul, 1ul), ((ulong)player.Bag.CountOf(CrudeClaw), (ulong)player.Bag.CountOf(IntactClaw)));
         var show = Assert.Single(outcome.BattleReward.Presentation.OfType<SCAwardShowNtf>());
-        Assert.Equal([(1u, 500u), (CrudeClaw, 5u), (IntactClaw, 1u)],
+        Assert.Equal([(1u, 120u), (CrudeClaw, 5u), (IntactClaw, 1u)],
             show.Items.Select(item => (item.ItemId, (uint)item.ItemCount)).OrderBy(pair => pair.ItemId));
     }
 
