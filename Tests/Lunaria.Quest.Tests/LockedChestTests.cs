@@ -131,6 +131,31 @@ public sealed class LockedChestTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void BrokenPinLetsTheClientTryAgain()
+    {
+        var player = NextTo(PickedChest);
+        var instance = (uint)Placed(PickedChest).UnlockParam[0];
+        var before = player.LockPickingData().Info.PinInfo;
+
+        var broken = player.LockPickingAction(new CSLockPickingActionReq {
+            LockInstanceId = instance,
+            DurabilityConsume = before.Durability,
+            IsSuccess = false
+        });
+
+        Assert.Equal(0, broken.Result);
+        Assert.False(broken.IsSuccess);
+        Assert.Equal(before.Count - 1, broken.Info.PinInfo.Count);
+        Assert.Equal(before.MaxDurability, broken.Info.PinInfo.Durability);
+        Assert.Equal(EnmCollectionStatus.EcsLock, Listed(player, PickedChest));
+
+        var retried = player.LockPickingAction(new CSLockPickingActionReq { LockInstanceId = instance, IsSuccess = true });
+        Assert.Equal(0, retried.Result);
+        Assert.True(retried.IsSuccess);
+        Assert.Equal(EnmCollectionStatus.EcsCanCollect, Listed(player, PickedChest));
+    }
+
+    [Fact]
     public void EveryLockpickingObjectStartsLocked()
     {
         var player = new Player(1, fixture.Data);

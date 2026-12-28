@@ -71,7 +71,7 @@ public sealed partial class Player
             foreach (var message in delivery.Presentation) _changes.Add(message);
             RefreshGlobalUnlocks();
         }
-        if (code == 0 && !request.IsSuccess) code = (int)EnmTextCode.EnmTextLockPickingGameFailed;
+        // The client accepts a broken pin with Result = 0 and uses IsSuccess to decide whether the lock opened.
         return new() { Result = code, IsSuccess = code == 0 && request.IsSuccess, Info = LockPicking.Info() };
     }
 }
