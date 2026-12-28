@@ -361,7 +361,9 @@ public sealed partial class Player
             rounds.Add(new AwardShowRoundInfo
                 { Items = { delivery.Presentation.OfType<SCAwardShowNtf>().SelectMany(message => message.Items) } });
         }
+        var beforeNpcs = Wanted.Npcs();
         Wanted.MarkRedeemed();
+        NotifyWantedNpcs(beforeNpcs);
         Gameplay.Publish(new StaminaSpent((uint)totalCost));
         return (0, RewardDelivery.Combine(deliveries), (uint)totalCost, rounds);
     }
