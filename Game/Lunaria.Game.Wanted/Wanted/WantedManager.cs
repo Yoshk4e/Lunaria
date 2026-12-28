@@ -175,7 +175,11 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public SCWantedOutsideData ToOutsideData(uint groupId)
     {
-        var reply = new SCWantedOutsideData { Switches = { DescribeSwitches() } };
+        // The client forgets the selected rewards when its screen reloads and reads them again here.
+        var reply = new SCWantedOutsideData {
+            ChooseDrops = { Progress.ChooseDrops.Select(ToSelection) },
+            Switches = { DescribeSwitches() }
+        };
 
         foreach (var posterId in assets.Wanted.AllPosters)
         {
