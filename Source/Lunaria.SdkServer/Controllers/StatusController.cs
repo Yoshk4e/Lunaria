@@ -16,6 +16,7 @@ public sealed class StatusController(
 ) : ControllerBase
 {
     [HttpGet("/hotupdate/{**path}")]
+    [HttpHead("/hotupdate/{**path}")]
     public IActionResult HotupdateFile(string? path)
     {
         var full = hotupdate.Resolve(path);
@@ -74,9 +75,13 @@ public sealed class StatusController(
     [HttpPost("/collect")]
     public IActionResult Collect() => NoContent();
 
+    [HttpPost("/logservice/v4")]
+    [HttpPost("/crash/crashreport/v2")]
+    public IActionResult SdkTelemetry() => NoContent();
+
     [HttpGet("/server_info")]
     [HttpGet("/{branch}/{tag}/server_info")]
-    public async Task<IActionResult> ServerInfo()
+    public async Task<IActionResult> ServerInfo(string? branch = null, string? tag = null)
     {
         var gatewayUrl = options.Value.GatewayUrl.TrimEnd('/');
         List<GatewayInstance> instances = [];
@@ -95,6 +100,9 @@ public sealed class StatusController(
 
         logger.LogInformation("server info response from gateway: {Count} entries", instances.Count);
 
+        var resolvedBranch = string.IsNullOrWhiteSpace(branch) ? "1.0" : branch;
+        var resolvedTag = string.IsNullOrWhiteSpace(tag) ? "Release" : tag;
+
         var serverInfo = instances.Select(inst => {
             var addrs = inst.Addrs.Count == 0 ?
                 [new ServerAddr { Ip = inst.Ip, Port = inst.Port }] :
@@ -106,18 +114,24 @@ public sealed class StatusController(
                 Name = options.Value.WorldName,
                 Addr = new ServerAddr { Ip = inst.Ip, Port = inst.Port },
                 Addrs = addrs,
-                Branch = "1.0",
+                Branch = resolvedBranch,
                 Private = 0,
-                Tag = "Release",
+                Tag = resolvedTag,
                 Status = inst.State is "Ready" or "Allocated" ? 1 : 0
             };
         }).ToList();
+
+        var lastAccount = lastLogin.Email;
+        var isPhone = !string.IsNullOrEmpty(lastAccount) && !lastAccount.Contains('@');
 
         return Ok(new ServerInfoResponse {
             Code = 200,
             ErrorMsg = "",
             ServerInfo = serverInfo,
-            AuthInfo = new AuthInfo { Phone = "", Mail = lastLogin.Email }
+            AuthInfo = new AuthInfo {
+                Phone = isPhone ? lastAccount : "",
+                Mail = isPhone ? "" : lastAccount
+            }
         });
     }
 

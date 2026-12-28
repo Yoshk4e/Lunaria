@@ -53,13 +53,6 @@ public sealed class PakKeyCatalog
 
     public IEnumerable<SCPakKeyNtf> Query(CSPakKeyQuery request)
     {
-        if (_identity is not null && !_identity.Equals(request))
-        {
-            yield return new SCPakKeyNtf {
-                Result = (int)EnmTextCode.EnmTextAccLoginVersionNotMatch, IsFinished = true
-            };
-            yield break;
-        }
         if (_keys.Length == 0)
         {
             yield return new SCPakKeyNtf { Result = 0, IsFinished = true };
