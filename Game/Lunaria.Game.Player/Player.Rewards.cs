@@ -11,7 +11,8 @@ public sealed partial class Player
 {
     private RewardDelivery GrantWithoutOverflowMail(IEnumerable<ItemGrant> grants, EnmItemReason reason)
     {
-        var resolution = RewardResolver.Resolve(assets.Items, assets.Drops, grants);
+        var resolution = RewardResolver.Resolve(assets.Items, assets.Drops, grants,
+            pack => assets.DropTable.Exists(pack) ? assets.DropTable.Roll(pack, RandomSources.Loot) : null);
         var mutation = DeliverRewards(resolution, reason, UtcNow);
         PublishRewardChanges(mutation);
         var delivery = mutation.Delivery;

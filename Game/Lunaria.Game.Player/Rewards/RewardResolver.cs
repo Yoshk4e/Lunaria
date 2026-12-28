@@ -9,7 +9,9 @@ internal static class RewardResolver
 {
     private const int MaxExpansion = 4096;
 
-    public static RewardResolution Resolve(ItemAssets itemAssets, DropAssets drops, IEnumerable<ItemGrant> grants)
+    /// <param name="roll">Draws a pack with random contents, or returns null when no table defines it.</param>
+    public static RewardResolution Resolve(ItemAssets itemAssets, DropAssets drops, IEnumerable<ItemGrant> grants,
+        Func<uint, IReadOnlyList<ItemGrant>?>? roll = null)
     {
         var items = new List<ItemGrant>();
         var unresolved = new List<ItemGrant>();
@@ -29,10 +31,22 @@ internal static class RewardResolver
                     expanded.Add(entry.Grant);
                     continue;
                 }
-                var contents = drops.Bundle(pack.Param[0]);
-                if (entry.Ancestors.Contains(entry.Grant.ItemId) || contents.Count == 0)
-                { valid = false; break; }
+                if (entry.Ancestors.Contains(entry.Grant.ItemId)) { valid = false; break; }
                 uint[] ancestors = [.. entry.Ancestors, entry.Grant.ItemId];
+                var contents = drops.Bundle(pack.Param[0]);
+                if (contents.Count == 0)
+                {
+                    // Every pack of a stack draws its own contents. A draw may be empty, a missing table may not.
+                    if (entry.Grant.Count > (ulong)Math.Max(0, budget - pending.Count)) { valid = false; break; }
+                    budget -= (int)entry.Grant.Count;
+                    for (uint opened = 0; valid && opened < entry.Grant.Count; opened++)
+                    {
+                        if (roll?.Invoke(pack.Param[0]) is not { } drawn) { valid = false; break; }
+                        foreach (var content in drawn) pending.Enqueue((content, ancestors));
+                    }
+                    if (!valid) break;
+                    continue;
+                }
                 foreach (var content in contents)
                 {
                     var count = (ulong)content.Count * entry.Grant.Count;
