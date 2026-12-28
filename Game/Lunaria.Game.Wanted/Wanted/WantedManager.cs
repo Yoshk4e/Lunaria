@@ -66,7 +66,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ObtainedGems.Clear();
         ObtainedGems.UnionWith(obtainedGems ?? []);
         _gemResults.Clear();
-        _awardNotifications.Clear();
+        _offeredAward = 0;
         _finishes.Clear();
 
         foreach (var (entryId, count) in finishes)
@@ -255,7 +255,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public void Enter(uint entryId, IReadOnlyList<uint> characters)
     {
         _gemResults.Clear();
-        _awardNotifications.Clear();
+        _offeredAward = 0;
         var entry = assets.Wanted.Entry(entryId)!;
         var route = _finishes.GetValueOrDefault(entryId) == 0 ? entry.FristRouteId : entry.NormalRouteId;
         var maxStep = assets.Wanted.MaxStep(route);
@@ -430,15 +430,13 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             Awards = awards,
             Status = EnmWantedStepStatus.EnmWssFinished
         };
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
         finished = run.Current.Awards.All(award => award.Chosen);
 
         Log.Stage("wanted award group {StepAwardId} option {AwardId} applied to entry {EntryId}, all choices finished {Finished}", stepAwardId,
             award, run.EntryId, finished);
 
-        // The client queues a choice screen for every award_list entry of each finished step it receives
-        // (RequestGetAwardFor3Choose1) and ignores `finish`. While other choices remain, the reply alone updates
-        // it; a step notification would queue the remaining choices again and leave a spent screen open.
+        // The step is announced once every choice is made. Until then the next choice is offered on its own (TakeAwardOffer).
         return (0, finished, finished ? ToStepNotification() : null);
     }
 
@@ -643,30 +641,32 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             UnlimitedNum = _run?.UnlimitedNum ?? 0
         };
 
-        // Chosen awards are left out: the client offers every listed award again (see ChooseAward).
-        foreach (var award in step.Awards.Where(a => !a.Chosen))
-        {
-            var cmd = new CmdWantedStepAward {
-                Id = award.AwardId,
-                Uid = award.Uid,
-                Type = award.Type,
-                Finish = award.Chosen,
-                RefreshMax = RefreshMax(award.Type),
-                RefreshNum = award.RefreshNum,
-                RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
-            };
+        data.AwardList.AddRange(step.Awards.Where(a => !a.Chosen).Select(ToAwardData));
+        return data;
+    }
 
-            if (award.Type == (uint)EWantedAwardType.AddGemSelect)
-                foreach (var gem in award.Gems)
-                {
-                    cmd.AwardId.Add(gem.Id);
-                    cmd.AwardId.Add(gem.Boosted ? 1UL : 0UL);
-                    cmd.AwardId.Add(gem.FinalLevel);
-                }
-            else
-                cmd.AwardId.AddRange(award.Options.Select(option => (ulong)option));
-            data.AwardList.Add(cmd);
-        }
+    private CmdWantedStepAward ToAwardData(WantedStepAward award)
+    {
+        var data = new CmdWantedStepAward {
+            Id = award.AwardId,
+            Uid = award.Uid,
+            Type = award.Type,
+            Finish = award.Chosen,
+            RefreshMax = RefreshMax(award.Type),
+            // Refreshes left: the client hides the button at 0.
+            RefreshNum = RefreshMax(award.Type) - Math.Min(award.RefreshNum, RefreshMax(award.Type)),
+            RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
+        };
+
+        if (award.Type == (uint)EWantedAwardType.AddGemSelect)
+            foreach (var gem in award.Gems)
+            {
+                data.AwardId.Add(gem.Id);
+                data.AwardId.Add(gem.Boosted ? 1UL : 0UL);
+                data.AwardId.Add(gem.FinalLevel);
+            }
+        else
+            data.AwardId.AddRange(award.Options.Select(option => (ulong)option));
 
         return data;
     }
