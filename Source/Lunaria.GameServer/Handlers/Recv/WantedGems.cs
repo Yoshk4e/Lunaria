@@ -13,8 +13,7 @@ public sealed class HandleWantedGems
             return new SCWantedGemsRsp { Result = (int)EnmTextCode.EnmTextWantedNotInWanted };
 
         await ctx.NotifyAsync(new SCWantedGemsNtf { Gems = { ctx.Player.Wanted.Gems } }).ConfigureAwait(false);
-        await ctx.NotifyAsync(new SCWantedGemEvolveNtf { EvolveList = { ctx.Player.Wanted.GemEvolutions() } }).ConfigureAwait(false);
-        await ctx.NotifyAsync(new SCWantedGemMergeNtf { MergeList = { ctx.Player.Wanted.GemMerges() } }).ConfigureAwait(false);
+        await ctx.NotifyAsync(ctx.Player.WantedGemOffers()).ConfigureAwait(false);
         return new SCWantedGemsRsp { Result = 0, Gems = { ctx.Player.Wanted.Gems } };
     }
 
