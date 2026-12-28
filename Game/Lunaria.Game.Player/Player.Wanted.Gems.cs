@@ -1,3 +1,4 @@
+using Google.Protobuf;
 using Lunaria.Game.Characters;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Player.Managers;
@@ -87,9 +88,21 @@ public sealed partial class Player
 
             if (Wanted.DrainAwardNotification())
                 changes.Add(new SCWantedAwardNtf { AwardList = { Wanted.ToInsideData()!.StepData.AwardList } });
-            changes.Add(new SCWantedGemEvolveNtf { EvolveList = { Wanted.GemEvolutions() } });
-            changes.Add(new SCWantedGemMergeNtf { MergeList = { Wanted.GemMerges() } });
+            foreach (var offer in WantedGemOffers()) changes.Add(offer);
         }
+    }
+
+    /// <summary>
+    /// The client opens a screen for each of these notices, even for an empty list, and that screen only closes on a
+    /// transformation. Send one only when it offers something.
+    /// </summary>
+    public IEnumerable<IMessage> WantedGemOffers()
+    {
+        var evolutions = Wanted.GemEvolutions();
+        if (evolutions.Count > 0) yield return new SCWantedGemEvolveNtf { EvolveList = { evolutions } };
+
+        var merges = Wanted.GemMerges();
+        if (merges.Count > 0) yield return new SCWantedGemMergeNtf { MergeList = { merges } };
     }
 
     private void EquipWantedGems()
