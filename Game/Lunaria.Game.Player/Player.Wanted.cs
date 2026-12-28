@@ -302,9 +302,10 @@ public sealed partial class Player
         if (!Wanted.CanRedeem)
             return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
 
-        // Native choice previews have zero quantities and no recovered weighted payout rows.
-        if (entry.ChooseDropId != 0)
-            return ((int)EnmTextCode.EnmTextDataNotLoad, RewardDelivery.Empty, 0, []);
+        // The client asks for the choice before the run starts, so a missing one is a bad request.
+        var selected = Wanted.SelectedItems(entry.Id);
+        if (entry.ChooseDropId != 0 && selected.Count == 0)
+            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
 
         var spent = assets.Wanted.Poster(entry.WantedPosterId)?.OptionalAwardCost ?? 0;
         var totalCost = (ulong)spent * times;
@@ -321,6 +322,10 @@ public sealed partial class Player
         for (uint round = 0; round < times; round++)
         {
             var grants = assets.DropTable.Roll(entry.OptionalAward, RandomSources.Loot);
+            // Every opening adds one of the selected items, each with the same chance.
+            if (selected.Count != 0)
+                grants = [.. grants, new ItemGrant(selected[RandomSources.Loot.Next(selected.Count)], 1)];
+
             var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeWantedExchange);
             deliveries.Add(delivery);
 
