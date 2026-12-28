@@ -20,6 +20,9 @@ public sealed partial class Player
         using var operationTime = BeginOperation(now);
         var notifications = new List<IMessage>();
 
+        MonthCards.SendDueExpiryNotices(now, template => Mails.CanSend(1)
+            && NotifyMail(Mails.SendFromTemplate(Guid, template, now.ToUnixTimeSeconds())));
+
         foreach (var (cardId, grant) in MonthCards.DueDailyGrants(now))
             notifications.AddRange(DeliverMonthCardReward(cardId, grant));
         return notifications;

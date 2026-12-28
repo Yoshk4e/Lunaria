@@ -666,6 +666,10 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("reward_unix")]
         public long RewardUnix { get; init; }
+
+        [JsonPropertyName("last_notice")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public MonthCardExpiryNotice LastNotice { get; init; }
     }
 
     public sealed record DungeonSave
