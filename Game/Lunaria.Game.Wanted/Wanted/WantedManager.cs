@@ -589,7 +589,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         var settlement = new SCWantedOver {
             Result = 0,
             WantedId = run.EntryId,
-            FinishStep = run.Current.EventDone ? run.Step : run.Step - 1,
+            FinishStep = FinishedStep(run),
             Victory = victory,
             FinishCount = _finishes.GetValueOrDefault(run.EntryId),
             Resource = ToResource(),

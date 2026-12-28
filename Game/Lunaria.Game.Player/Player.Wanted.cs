@@ -266,6 +266,12 @@ public sealed partial class Player
             return ((int)EnmTextCode.EnmTextWrongParam, null, null);
         }
         var currencyId = Wanted.CurrencyId;
+
+        // Paid while the run still exists: the settlement reports the experience and points recorded on it.
+        Wanted.Suspend(false);
+        var stepRewards = Wanted.SettlementRewards();
+        var stepDelivery = GrantRewards(stepRewards, EnmItemReason.EnmItemChangeWantedOver);
+
         var (code, settlement, grants) = Wanted.Over();
 
         if (code != 0)
@@ -277,9 +283,10 @@ public sealed partial class Player
 
         ReconcileTemporaryTeam();
 
-        var delivery = GrantRewards(grants, settlement.Victory ? EnmItemReason.EnmItemChangeWantedOver : default);
+        var delivery = RewardDelivery.Combine([stepDelivery, GrantRewards(grants, EnmItemReason.EnmItemChangeWantedOver)]);
         settlement.AwardFirst.Clear();
         settlement.AwardFirst.AddRange(RewardItems(grants));
+        settlement.AwardCommon.AddRange(RewardItems(stepRewards));
         if (settlement.Victory) Gameplay.Publish(new WantedCleared(settlement.WantedId));
 
         if (assets.BattlePasses.Exists(settlement.BattlePassId))
