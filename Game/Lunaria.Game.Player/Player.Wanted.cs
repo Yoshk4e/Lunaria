@@ -1,6 +1,7 @@
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.World;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -75,6 +76,9 @@ public sealed partial class Player
         NotifyWantedCurrency(Wanted.CurrencyId);
         return 0;
     }
+
+    public EnterMapResult EnterMap(ulong mapId, ulong teleportId) =>
+        Map.BeginEnter(mapId, teleportId, Wanted.Arrival(mapId == 0 ? Map.SpawnMap : mapId));
 
     /// <summary>
     /// CS_WANTED_LEAVE is "End for now": the client goes back to the open world and Case Simulation then offers

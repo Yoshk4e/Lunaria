@@ -24,8 +24,9 @@ public sealed partial class MapManager : TrackedObject
 
     /// <summary>
     /// Map ID 0 keeps the current map. Otherwise use the saved story return, bound savepoint, or map default.
+    /// A quest spawn comes before the arrival of the caller, and both replace the position otherwise used.
     /// </summary>
-    public EnterMapResult BeginEnter(ulong mapId, ulong teleportId)
+    public EnterMapResult BeginEnter(ulong mapId, ulong teleportId, TaskSpawnPoint? arrival = null)
     {
         var target = mapId == 0 ? SpawnMap : mapId;
 
@@ -69,12 +70,13 @@ public sealed partial class MapManager : TrackedObject
                 ReturnPoint = null;
         }
 
-        if (PreparedSpawn is { } spawn && spawn.MapId == target && teleportId == 0)
+        var prepared = PreparedSpawn is { } quest && quest.MapId == target ? quest : null;
+        if (teleportId == 0 && (prepared ?? arrival) is { } spawn)
         {
             _position = (spawn.X, spawn.Y, spawn.Z);
             _positionIsSynced = true;
             ArrivedSpawn = spawn;
-            PreparedSpawn = null;
+            if (prepared is not null) PreparedSpawn = null;
         }
         Log.Stage("map entry prepared for map {MapId} teleport {TeleportId} savepoint {Savepoint}, saved position {PositionSynced}, return map {ReturnMapId}",
             target, teleportId, Savepoint, _positionIsSynced, ReturnPoint?.MapId);
