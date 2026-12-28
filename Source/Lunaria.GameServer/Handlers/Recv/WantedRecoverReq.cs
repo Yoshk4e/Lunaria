@@ -7,12 +7,6 @@ public sealed class HandleWantedRecoverReq
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWantedRecoverReq)]
-    public async Task<SCWantedRecoverRes> OnPacket(NetContext ctx, CSWantedRecoverReq req)
-    {
-        if (!ctx.Player.WantedRecover())
-            return new SCWantedRecoverRes { Result = (int)EnmTextCode.EnmTextWantedNotInWanted };
-
-
-        return new SCWantedRecoverRes { Result = 0 };
-    }
+    public Task<SCWantedRecoverRes> OnPacket(NetContext ctx, CSWantedRecoverReq req) =>
+        Task.FromResult(new SCWantedRecoverRes { Result = ctx.Player.WantedRecover() });
 }

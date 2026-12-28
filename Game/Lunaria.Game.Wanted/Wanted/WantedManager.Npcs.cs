@@ -20,6 +20,11 @@ public sealed partial class WantedManager
             active.ExceptWith(row.EventFinishRemove);
             active.UnionWith(row.EventFinishAdd);
         }
+        // The client offers these for as long as their NPC is in the room. A finished adventure has no dialogue left, so
+        // it would open an empty window the player cannot close.
+        if (run.Current.Recovered) active.RemoveWhere(IsRecovery);
+        if (run.Current.EventDone) active.RemoveWhere(id => assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.Adventure);
+
         var result = active.Select(id => new CmdNpcData { Id = id, IsFinish = IsFinishedNpc(run, id) }).ToList();
 
         if (run.Current.EventDone)

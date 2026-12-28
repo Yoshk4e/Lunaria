@@ -85,7 +85,7 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
     public void WantedDefeat_FreeRecoveryCannotBypassUnaffordablePaidRevival()
     {
         var player = Fresh();
-        Assert.False(player.WantedRecover());
+        Assert.NotEqual(0, player.WantedRecover());
         var npc = EnterWantedBattle(player);
         var eventId = player.Wanted.CurrentEventId;
         Assert.Equal((uint)WantedNpcType.NormalBattle, npc.NpcType);
@@ -108,7 +108,7 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         Assert.All(members, id => Assert.Equal(0, player.TeamCharacterHp(id)));
         Assert.NotEqual(0, player.BuyWantedRevive(members));
 
-        var recovered = player.WantedRecover();
+        var recovered = player.WantedRecover() == 0;
 
         output.WriteLine($"Defeated wanted event {eventId} (battle NPC): paid revival unaffordable, free recovery accepted={recovered}, revive count={player.Wanted.ReviveCount}, ThoughtSand={player.Wallet.Balance((int)MoneyType.ThoughtSand)}.");
         output.WriteLine($"HP after free recovery: {string.Join(", ", members.Select(player.TeamCharacterHp))}.");
@@ -199,17 +199,17 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         var member = player.CurrentTeamMembers().First();
         player.SetTeamCharacterVitals(member, hp: 1);
         Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypeWanted, battle.Params, 123, default));
-        Assert.False(player.WantedRecover());
+        Assert.NotEqual(0, player.WantedRecover());
         Assert.Equal(1, player.TeamCharacterHp(member));
         Assert.Equal(0, player.LeaveBattle(new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = battle.Params,
             BattleInstId = 123, BattleResult = EBattleResultType.EnmBattleResultTypeDeadFail
         }).Result);
-        Assert.True(player.WantedRecover());
+        Assert.Equal(0, player.WantedRecover());
         Assert.Equal(player.TeamCharacterMaxHp(member), player.TeamCharacterHp(member));
         player.Wanted.Load([], run with {
             Current = run.Current with { EventDone = true }
         });
-        Assert.False(player.WantedRecover());
+        Assert.NotEqual(0, player.WantedRecover());
     }
 }
