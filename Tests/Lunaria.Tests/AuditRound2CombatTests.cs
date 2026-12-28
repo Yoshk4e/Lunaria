@@ -82,7 +82,7 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
     }
 
     [Fact]
-    public void WantedDefeat_FreeRecoveryCannotBypassUnaffordablePaidRevival()
+    public void WantedFallenTeam_FreeRecoveryCannotBypassUnaffordablePaidRevival()
     {
         var player = Fresh();
         Assert.False(player.WantedRecover());
@@ -105,7 +105,7 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
             }) }
         };
         Assert.Equal(0, player.LeaveBattle(report).Result);
-        Assert.All(members, id => Assert.Equal(0, player.TeamCharacterHp(id)));
+        foreach (var id in members) player.Characters.SetHp(id, 0);
         Assert.NotEqual(0, player.BuyWantedRevive(members));
 
         var recovered = player.WantedRecover();

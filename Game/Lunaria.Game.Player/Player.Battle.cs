@@ -202,8 +202,14 @@ public sealed partial class Player
         // Ignore client vitals of -1, which mean untracked.
         var changed = new List<ulong>();
 
-        var respawn = report.BattleResult == EBattleResultType.EnmBattleResultTypeDeadFail
-                      && report.BattleType is not (EBattleType.EnmBattleTypeWanted or EBattleType.EnmBattleTypeAbyss);
+        // A lost hotel battle is offered for retry, wiped or timed out, and the whole team comes back at full HP
+        // (AllTeamDieRebirthRatio is 10000 in C_BattleFailed).
+        var respawn = report.BattleType switch {
+            EBattleType.EnmBattleTypeAbyss => false,
+            EBattleType.EnmBattleTypeWanted => report.BattleResult is EBattleResultType.EnmBattleResultTypeDeadFail
+                or EBattleResultType.EnmBattleResultTypeTimeoutFail,
+            _ => report.BattleResult == EBattleResultType.EnmBattleResultTypeDeadFail
+        };
 
         foreach (var character in report.CharacterData)
         {
