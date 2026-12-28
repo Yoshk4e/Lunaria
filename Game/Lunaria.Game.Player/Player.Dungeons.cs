@@ -31,7 +31,7 @@ public sealed partial class Player
         Dungeons.Enter(dungeonId, dropId, times);
         // A dungeon on its own map runs without the client's house module, which asks for the house list again on return.
         if (assets.Maps.IsScriptedWorld(assets.Dungeons.Dungeon(dungeonId)!.MapId)) HoldHouseNotifications();
-        ReconcileTemporaryTeam();
+        ReconcileTemporaryTeam(notify: assets.Dungeons.Dungeon(dungeonId)!.MapId == Map.MapId);
         if (cost > 0) Gameplay.Publish(new StaminaChanged(Progress.Stamina));
         return new(0, dungeonId, (uint)cost);
     }

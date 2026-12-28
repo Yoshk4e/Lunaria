@@ -70,8 +70,10 @@ public sealed partial class Player
             Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
         }
         Wanted.Suspend(false);
-        ReconcileTemporaryTeam();
+        // Publish before the team of the run is active, or its first catalysts announce that team ahead of the travel.
         if (!resume) Gameplay.Publish(new WantedResourcesChanged(resourcesBefore));
+        ReconcileTemporaryTeam(notify: false);
+        if (!resume) EquipWantedGems(notify: false);
         NotifyWantedCurrency(Wanted.CurrencyId);
         return 0;
     }
@@ -89,7 +91,7 @@ public sealed partial class Player
         {
             Log.Event("wanted run on entry {EntryId} left at step {Step}, kept for Continue", Wanted.CurrentEntryId, Wanted.CurrentStep);
             Wanted.Suspend(true);
-            ReconcileTemporaryTeam();
+            ReconcileTemporaryTeam(notify: false);
             return 0;
         }
         var code = Wanted.Leave();
@@ -98,7 +100,7 @@ public sealed partial class Player
         if (code == 0)
         {
             Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
-            ReconcileTemporaryTeam();
+            ReconcileTemporaryTeam(notify: false);
         }
         return code;
     }

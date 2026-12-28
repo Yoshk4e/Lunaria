@@ -92,7 +92,7 @@ public sealed partial class Player
         }
     }
 
-    private void EquipWantedGems()
+    private void EquipWantedGems(bool notify = true)
     {
         if (ActiveTemporaryTeam is not { Type: EnmTmpTeamType.Wanted } active) return;
 
@@ -104,7 +104,7 @@ public sealed partial class Player
 
         ActiveTemporaryTeam = active with { Members = members };
         SaveActiveSelection(ActiveTemporaryTeam);
-        _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
+        if (notify) _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
     }
 
     public SCWantedGemAutoEquipRsp SetWantedGemAutoEquip(uint wantedId, bool off)
