@@ -493,18 +493,39 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     private bool IsRecovery(uint npcId) => assets.Wanted.Npc(npcId)?.NpcType == (uint)WantedNpcType.RecoverHp;
 
-    /// <summary>The current event's active battle NPCs determine the allowed battlefields.</summary>
-    public bool MatchesBattle(uint battlefieldId) => _run is { } run && !run.Current.EventDone
-                                                                    && assets.Wanted.Event(run.Current.EventId) is { } row &&
-                                                                    IsBattleType(row.WantedEventType)
-                                                                    && battlefieldId != 0
-                                                                    && Npcs().Select(npc => assets.Wanted.Npc(npc.Id)).Any(npc =>
-                                                                        npc is not null
-                                                                        && npc.NpcType is (uint)WantedNpcType.NormalBattle
-                                                                            or (uint)WantedNpcType.EndlessBattle
-                                                                            or (uint)WantedNpcType.ZombieBattle
-                                                                            or (uint)WantedNpcType.UninjuredBattle
-                                                                        && npc.Params == battlefieldId);
+    /// <summary>The current event's active battle NPCs, or its adventure options, determine the allowed battlefields.</summary>
+    public bool MatchesBattle(uint battlefieldId)
+    {
+        if (_run is not { } run || run.Current.EventDone || battlefieldId == 0 || assets.Wanted.Event(run.Current.EventId) is not { } row)
+            return false;
+
+        var npcs = Npcs().Select(npc => assets.Wanted.Npc(npc.Id)).OfType<PWantedPosterNPC>();
+
+        if (row.WantedEventType == (uint)WantedEventType.Adventure)
+            return npcs.Any(npc => npc.NpcType == (uint)WantedNpcType.Adventure && OffersBattle(run, npc.Params, battlefieldId));
+
+        return IsBattleType(row.WantedEventType) && npcs.Any(npc => IsBattleNpc(npc) && npc.Params == battlefieldId);
+    }
+
+    private static bool IsBattleNpc(PWantedPosterNPC npc) => npc.NpcType is (uint)WantedNpcType.NormalBattle
+        or (uint)WantedNpcType.EndlessBattle
+        or (uint)WantedNpcType.ZombieBattle
+        or (uint)WantedNpcType.UninjuredBattle;
+
+    /// <summary>The client fights the battle of an option first and only sends the option once it is won.</summary>
+    private bool OffersBattle(RunState run, uint adventureId, uint battlefieldId)
+    {
+        if (assets.Wanted.Adventure(adventureId) is not { } adventure) return false;
+
+        var contentId = adventure.ContentHeadId;
+        if (run.Adventures.LastOrDefault(a => a.AdventureId == adventureId) is { } previous
+            && !assets.Wanted.TryAdvanceAdventure(adventureId, previous.ContentId, previous.DialogId, out contentId))
+            return false;
+
+        return assets.Wanted.AdventureContent(contentId) is { Type: 2 } content
+            && content.DialogId.Select(id => assets.Wanted.AdventureOption(id)?.BattleNpcid ?? 0)
+                .Any(npcId => assets.Wanted.Npc(npcId) is { } npc && IsBattleNpc(npc) && npc.Params == battlefieldId);
+    }
 
     public void SetResetPoint(uint id, (int X, int Y, int Z) position)
     {
