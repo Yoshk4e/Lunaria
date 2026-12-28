@@ -157,15 +157,14 @@ app.Use(async (context, next) => {
     await next();
 
     var path = context.Request.Path.Value ?? "";
-    var query = context.Request.QueryString.Value ?? "";
     if (!path.StartsWith("/logservice/", StringComparison.OrdinalIgnoreCase) &&
         !path.Equals("/collect", StringComparison.OrdinalIgnoreCase))
     {
         var reqLogger = context.RequestServices.GetRequiredService<ILogger<Program>>();
         if (context.Response.StatusCode >= 400)
-            reqLogger.LogWarning("SDK HTTP {Method} {Path}{Query} -> {Status}", context.Request.Method, path, query, context.Response.StatusCode);
+            reqLogger.LogWarning("SDK HTTP {Method} {Path} -> {Status}", context.Request.Method, path, context.Response.StatusCode);
         else
-            reqLogger.LogInformation("SDK HTTP {Method} {Path}{Query} -> {Status}", context.Request.Method, path, query, context.Response.StatusCode);
+            reqLogger.LogInformation("SDK HTTP {Method} {Path} -> {Status}", context.Request.Method, path, context.Response.StatusCode);
     }
 });
 

@@ -97,18 +97,23 @@ public sealed partial class AuthController(
 
     private async Task<IActionResult> PhoneLoginAsync(SdkLoginRequest payload)
     {
+        var extra = ParsePhoneExtraParams(payload.ExtraParams);
         var rawPhone = FirstNonEmpty(
             payload.Phone,
             payload.Account,
-            ReadExtraParam(payload.ExtraParams, "phone", "account", "mobile"));
+            extra?.Phone,
+            extra?.Account,
+            extra?.Mobile);
         var code = FirstNonEmpty(
             payload.Code,
-            ReadExtraParam(payload.ExtraParams, "code", "verifyCode", "smsCode"));
+            extra?.Code,
+            extra?.VerifyCode,
+            extra?.SmsCode);
         var phone = NormalizePhone(rawPhone);
         if (phone.Length == 0 || string.IsNullOrWhiteSpace(code))
         {
-            logger.LogWarning("phone login rejected: rawPhone='{RawPhone}', codeLen={CodeLen}, extra='{Extra}'",
-                rawPhone, code.Length, payload.ExtraParams);
+            var reason = phone.Length == 0 ? "missing phone" : "missing verification code";
+            logger.LogWarning("phone login rejected: {Reason}", reason);
             return AuthFailure(SdkErrorCodes.InvalidCredentials, "Invalid phone or verification code");
         }
 
@@ -117,13 +122,16 @@ public sealed partial class AuthController(
             user = await users.CreateAsync(phone, hasher.Hash(code), phone).ConfigureAwait(false);
 
         if (user.Locked)
-            return AuthFailure(SdkErrorCodes.AccountLocked, $"Account locked: {phone}");
+        {
+            logger.LogWarning("phone login rejected: account locked");
+            return AuthFailure(SdkErrorCodes.AccountLocked, "Account locked");
+        }
 
         await users.ResetFailedAttemptsAsync(phone).ConfigureAwait(false);
         await users.UpdateLastLoginAsync(user.Id).ConfigureAwait(false);
-        logger.LogInformation("phone login successful for {Phone}", phone);
-        return IssueLogin(user, string.IsNullOrWhiteSpace(payload.ChannelName) ? "mobile" : payload.ChannelName,
-            ResolvePhoneSubChannel(payload));
+        var channel = string.IsNullOrWhiteSpace(payload.ChannelName) ? "mobile" : payload.ChannelName;
+        logger.LogInformation("phone login successful: channel {Channel}", channel);
+        return IssueLogin(user, channel, ResolvePhoneSubChannel(payload, extra));
     }
 
     [HttpPost("/api/safeCode")]
@@ -139,31 +147,45 @@ public sealed partial class AuthController(
         if (parse.Error is { } error)
             return AuthFailure(SdkErrorCodes.InvalidExtraParams, error);
 
+        var extra = ParsePhoneExtraParams(parse.Value!.ExtraParams);
         var rawPhone = FirstNonEmpty(
-            parse.Value!.Phone,
+            parse.Value.Phone,
             parse.Value.Account,
-            ReadExtraParam(parse.Value.ExtraParams, "phone", "account", "mobile"));
+            extra?.Phone,
+            extra?.Account,
+            extra?.Mobile);
         var phone = NormalizePhone(rawPhone);
         if (phone.Length == 0)
+        {
+            logger.LogWarning("phone verification code rejected: missing phone");
             return AuthFailure(SdkErrorCodes.InvalidCredentials, "Invalid phone number");
+        }
 
-        logger.LogInformation("phone verification code accepted for {Phone} (use any 4-digit code e.g. 1111)", phone);
-        return Ok(new SafeLoginResponse(0, "", crypto.Encrypt(WireJson.Serialize(new {
-            codeLength = 4,
-            coolDownSeconds = 60
+        logger.LogInformation("phone verification code issued");
+        return Ok(new SafeLoginResponse(0, "", crypto.Encrypt(WireJson.Serialize(new PhoneCodeResponse {
+            CodeLength = 4,
+            CoolDownSeconds = 60
         }))));
     }
 
-    private static bool IsPhoneLogin(SdkLoginRequest payload) =>
-        !string.IsNullOrWhiteSpace(payload.Phone) || !string.IsNullOrWhiteSpace(payload.Code) ||
-        payload.ChannelName.Equals("phone", StringComparison.OrdinalIgnoreCase) ||
-        payload.ChannelName.Equals("sms", StringComparison.OrdinalIgnoreCase) ||
-        payload.ChannelName.Equals("mobile", StringComparison.OrdinalIgnoreCase) ||
-        payload.ChannelName.Equals("mobile_onekey", StringComparison.OrdinalIgnoreCase) ||
-        payload.SubChannelName.Equals("sms", StringComparison.OrdinalIgnoreCase) ||
-        !string.IsNullOrWhiteSpace(ReadExtraParam(payload.ExtraParams, "code", "verifyCode", "smsCode"));
+    private static bool IsPhoneLogin(SdkLoginRequest payload)
+    {
+        if (!string.IsNullOrWhiteSpace(payload.Phone) || !string.IsNullOrWhiteSpace(payload.Code) ||
+            payload.ChannelName.Equals("phone", StringComparison.OrdinalIgnoreCase) ||
+            payload.ChannelName.Equals("sms", StringComparison.OrdinalIgnoreCase) ||
+            payload.ChannelName.Equals("mobile", StringComparison.OrdinalIgnoreCase) ||
+            payload.ChannelName.Equals("mobile_onekey", StringComparison.OrdinalIgnoreCase) ||
+            payload.SubChannelName.Equals("sms", StringComparison.OrdinalIgnoreCase))
+            return true;
 
-    private static string FirstNonEmpty(params string[] values)
+        var extra = ParsePhoneExtraParams(payload.ExtraParams);
+        return !string.IsNullOrWhiteSpace(FirstNonEmpty(extra?.Code, extra?.VerifyCode, extra?.SmsCode));
+    }
+
+    private static ExtraParamsPhone? ParsePhoneExtraParams(string? extraParams) =>
+        string.IsNullOrWhiteSpace(extraParams) ? null : WireJson.Deserialize<ExtraParamsPhone>(extraParams);
+
+    private static string FirstNonEmpty(params string?[] values)
     {
         foreach (var value in values)
         {
@@ -173,51 +195,13 @@ public sealed partial class AuthController(
         return "";
     }
 
-    private static string ReadExtraParam(string? extraParams, params string[] names)
-    {
-        if (string.IsNullOrWhiteSpace(extraParams))
-            return "";
-
-        try
-        {
-            using var document = JsonDocument.Parse(extraParams);
-            if (document.RootElement.ValueKind != JsonValueKind.Object)
-                return "";
-
-            foreach (var name in names)
-            {
-                if (document.RootElement.TryGetProperty(name, out var prop) &&
-                    prop.ValueKind == JsonValueKind.String &&
-                    !string.IsNullOrWhiteSpace(prop.GetString()))
-                    return prop.GetString()!;
-            }
-        }
-        catch (JsonException)
-        {
-        }
-
-        return "";
-    }
-
-    private static string ResolvePhoneSubChannel(SdkLoginRequest payload)
+    private static string ResolvePhoneSubChannel(SdkLoginRequest payload, ExtraParamsPhone? extra)
     {
         if (!string.IsNullOrWhiteSpace(payload.SubChannelName))
             return payload.SubChannelName;
 
-        if (!string.IsNullOrWhiteSpace(payload.ExtraParams))
-        {
-            try
-            {
-                using var document = JsonDocument.Parse(payload.ExtraParams);
-                if (document.RootElement.TryGetProperty("sub_channel", out var subChannel) &&
-                    subChannel.ValueKind == JsonValueKind.String &&
-                    !string.IsNullOrWhiteSpace(subChannel.GetString()))
-                    return subChannel.GetString()!;
-            }
-            catch (JsonException)
-            {
-            }
-        }
+        if (!string.IsNullOrWhiteSpace(extra?.SubChannel))
+            return extra.SubChannel;
 
         return "sms";
     }

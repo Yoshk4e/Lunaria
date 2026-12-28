@@ -58,8 +58,8 @@ public sealed class BootstrapController(IOptions<SdkServerOptions> options) : Co
 
     [HttpGet("/query_quality_device")]
     [HttpGet("/{branch}/{tag}/query_quality_device")]
-    public IActionResult QualityDevice() => Ok(new BootstrapResponse<object> {
-        Data = new { }
+    public IActionResult QualityDevice() => Ok(new BootstrapResponse<QualityDeviceData> {
+        Data = new QualityDeviceData()
     });
 
     [HttpGet("/announcement")]
