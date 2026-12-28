@@ -100,7 +100,7 @@ public sealed partial class WantedManager
         var purchases = shop.Purchases.ToDictionary();
         purchases[goodsId] = (uint)totalCount;
         run.Shops[shopId] = shop with { Purchases = purchases };
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
         return (0, new CmdWantedGoods { GoodsId = goodsId, BuyCount = (uint)totalCount, Price = price });
     }
 
