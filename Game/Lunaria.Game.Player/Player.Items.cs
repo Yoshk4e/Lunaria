@@ -74,6 +74,18 @@ public sealed partial class Player
             return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
         }
 
+        if ((ItemUseType)item.UseType == ItemUseType.SelectAward)
+        {
+            if (item.UseLimit != 0 && count > item.UseLimit) return reject with { Code = (int)EnmTextCode.EnmTextItemUseTooMuch };
+            if (SelectedAwards(item, count, parameters) is not {} awards) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (held < count || Bag.Remove(itemId, count, expireTime) != 0)
+                return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+            var delivery = GrantRewards(awards, EnmItemReason.EnmItemChangeUse);
+            foreach (var notification in delivery.Presentation) _changes.Add(notification);
+            return new ItemUseEffects(Code: 0, Used: count, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
+        }
+
         if ((ItemUseType)item.UseType == ItemUseType.AddLockPickingExp)
         {
             if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
@@ -201,9 +213,6 @@ public sealed partial class Player
 
         if (held < count)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
-
-        if (item.SelectAward is {} crate)
-            return UseSelectableRewardCrate(itemId, count, parameters, expireTime, crate, reject);
 
         if (assets.ItemEffects.Effect(itemId) is not {} effect)
             return reject with { Code = (int)EnmTextCode.EnmTextItemNoUsehandler };
@@ -438,32 +447,27 @@ public sealed partial class Player
         return missing <= 0 ? 0 : (uint)Math.Ceiling((double)missing / plan.Value);
     }
 
-    private ItemUseEffects UseSelectableRewardCrate(uint itemId, uint count, IReadOnlyList<ulong> selections, uint expireTime,
-        SelectAwardParameters crate, ItemUseEffects reject)
+    public readonly record struct ItemUseOutcome(int Code, uint Used, uint Remaining);
+
+    /// <summary>The client sends the chosen item IDs. Each choice must be a different entry of the item.</summary>
+    private ItemGrant[]? SelectedAwards(PItemTable item, uint count, IReadOnlyList<ulong> choices)
     {
-        var invalidSelection = reject with { Code = (int)EnmTextCode.EnmTextWrongParam };
-        if (selections.Count != crate.SelectionCount) return invalidSelection;
+        if (item.SelectAward is not {} crate || choices.Count != crate.SelectionCount
+            || choices.Distinct().Count() != choices.Count) return null;
 
-        var selectedItems = new HashSet<ulong>();
-        var rewards = new List<ItemGrant>(selections.Count);
-        foreach (var selection in selections)
+        var awards = new ItemGrant[choices.Count];
+        for (var index = 0; index < choices.Count; index++)
         {
-            var option = crate.Options.FirstOrDefault(option => option.ItemId == selection);
-            if (option.Count == 0 || !assets.Items.Exists(option.ItemId) || !selectedItems.Add(selection) ||
-                (ulong)option.Count * count > uint.MaxValue)
-                return invalidSelection;
+            var choice = choices[index];
+            var option = crate.Options.FirstOrDefault(option => option.ItemId == choice);
+            var total = (ulong)option.Count * count;
+            if (total is 0 or > uint.MaxValue || !assets.Items.Exists(option.ItemId)) return null;
 
-            rewards.Add(option with { Count = option.Count * count });
+            awards[index] = option with { Count = (uint)total };
         }
 
-        if (Bag.Remove(itemId, count, expireTime) != 0)
-            return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
-
-        foreach (var message in GrantRewards(rewards, EnmItemReason.EnmItemChangeUse).Presentation) _changes.Add(message);
-        return reject with { Used = count, Remaining = Bag.CountOf(itemId) };
+        return awards;
     }
-
-    public readonly record struct ItemUseOutcome(int Code, uint Used, uint Remaining);
 
     private readonly record struct ItemUseEffects(
         int Code,

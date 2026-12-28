@@ -3,8 +3,8 @@ using Msg;
 
 namespace Lunaria.Game.Resources;
 
-/// <summary>A code without an expiry date stays valid.</summary>
-public sealed record RedeemCode(string Code, IReadOnlyList<ItemGrant> Rewards, DateTimeOffset? ExpiresAt = null);
+/// <summary>A code without an expiry date stays valid. A code without its own mail uses the client template.</summary>
+public sealed record RedeemCode(string Code, IReadOnlyList<ItemGrant> Rewards, DateTimeOffset? ExpiresAt = null, MailLetter? Mail = null);
 
 public sealed class RedeemCodeAssets
 {
@@ -40,6 +40,8 @@ public sealed class RedeemCodeAssets
 
             foreach (var reward in entry.Rewards.Where(reward => reward.Count == 0 || !items.Exists(reward.ItemId)))
                 throw new ResourceException(FileName, $"redeem code {code} has an invalid reward {reward.ItemId}:{reward.Count}");
+
+            entry.Mail?.Validate(FileName, $"redeem code {code}");
 
             if (!_codes.TryAdd(code, entry with { Code = code }))
                 throw new ResourceException(FileName, $"redeem code {code} is listed twice");

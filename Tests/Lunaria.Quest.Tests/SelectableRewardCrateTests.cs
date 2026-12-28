@@ -43,7 +43,7 @@ public sealed class SelectableRewardCrateTests(QuestGameplayFixture fixture)
 
         var result = player.UseItem(MaterialCrate, 2, [first, second]);
 
-        Assert.Equal(new Player.ItemUseOutcome((int)EnmTextCode.EnmTextWrongParam, 0, 3), result);
+        Assert.Equal(new Player.ItemUseOutcome((int)EnmTextCode.EnmTextInvalidArgs, 0, 3), result);
         Assert.Equal(3u, player.Bag.CountOf(MaterialCrate));
         Assert.Equal(0u, player.Bag.CountOf(FirstMaterial));
         Assert.Equal(0u, player.Bag.CountOf(SecondMaterial));
@@ -54,7 +54,7 @@ public sealed class SelectableRewardCrateTests(QuestGameplayFixture fixture)
     public void RedemptionRequiresTheFullSelectionAndRequestedStack()
     {
         var player = PlayerWithCrates(MaterialCrate, 1);
-        Assert.Equal((int)EnmTextCode.EnmTextWrongParam, player.UseItem(MaterialCrate, 1, [FirstMaterial]).Code);
+        Assert.Equal((int)EnmTextCode.EnmTextInvalidArgs, player.UseItem(MaterialCrate, 1, [FirstMaterial]).Code);
         Assert.Equal((int)EnmTextCode.EnmTextItemNotEnough,
             player.UseItem(MaterialCrate, 2, [FirstMaterial, SecondMaterial]).Code);
         Assert.Equal((int)EnmTextCode.EnmTextItemNotEnough,

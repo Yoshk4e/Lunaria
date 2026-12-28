@@ -21,6 +21,7 @@ internal static class RoleSaveMapper
         PendingRewardMail = CapturePendingRewardMail(player),
         CompletedSurveys = player.Mails.CompletedSurveys,
         RedeemedCodes = player.RedeemedCodes,
+        ReceivedSystemMails = player.ReceivedSystemMails,
         RookieGuides = player.Guides.RookieSave,
         GlobalEvents = player.GlobalEvents.Save,
         ActivityUnlocks = player.Activities.EarlyUnlocks,
@@ -191,6 +192,8 @@ internal static class RoleSaveMapper
             player => player.Changes.IsChanged("Mails")),
         new("redeemed_codes", player => System.Text.Json.JsonSerializer.Serialize(player.RedeemedCodes, SaveJson.Options),
             player => player.Changes.IsChanged("_redeemedCodes")),
+        new("received_system_mails", player => System.Text.Json.JsonSerializer.Serialize(player.ReceivedSystemMails, SaveJson.Options),
+            player => player.Changes.IsChanged("_receivedSystemMails")),
         new("equipment", player => System.Text.Json.JsonSerializer.Serialize(player.Equipment.All, SaveJson.Options),
             player => player.Changes.IsChanged("Equipment")),
         new("motive_appearance", player => System.Text.Json.JsonSerializer.Serialize(player.Motives.Appearance, SaveJson.Options),
@@ -728,6 +731,7 @@ internal static class RoleSaveMapper
         player.LoadWeather(document.CurrentWeather);
         player.LoadPendingRewardMail(document.PendingRewardMail);
         player.LoadRedeemedCodes(document.RedeemedCodes);
+        player.LoadReceivedSystemMails(document.ReceivedSystemMails);
 
         player.Tasks.Load(
             document.Quests?.Processing.Select(row =>

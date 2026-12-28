@@ -6,8 +6,8 @@ namespace Lunaria.Game.Resources;
 internal sealed record DropGroup(uint DropId, uint GroupId, IReadOnlyList<SDropTable> Rows);
 
 /// <summary>
-/// Fixed rows roll independently in basis points. Weighted rows make one pick per group. P_DropTable_System supplies the
-/// packs that S_DropTable lacks, when the client table lists their full content.
+/// Fixed rows roll independently in basis points. Weighted rows make one pick per group. When P_DropTable_System
+/// lists the full content of a pack, that content wins: S_DropTable predates 1.0 and pays other amounts.
 /// </summary>
 public sealed class DropTableAssets
 {
@@ -39,7 +39,7 @@ public sealed class DropTableAssets
                 .ToArray();
 
             if (fixedRows.Length > 0)
-                drops.TryAdd(pack.Id, [new DropGroup(pack.Id, GroupId: 0, fixedRows)]);
+                drops[pack.Id] = [new DropGroup(pack.Id, GroupId: 0, fixedRows)];
         }
 
         var dropIdsOfItem = new Dictionary<uint, List<uint>>();

@@ -10,7 +10,10 @@ public sealed class HandleOutsideAttribQuery(ILogger<HandleOutsideAttribQuery> l
     [GameHandler(EClientServerCmds.CsOutsideAttribQuery)]
     public Task<SCOutsideAttribQuery> OnPacket(NetContext ctx, CSOutsideAttribQuery req)
     {
-        var wanted = req.InstId.Count == 0 ? ctx.Player.CurrentTeamMembers() : req.InstId;
+        // An empty list asks for the whole roster. The client takes a character without attributes for dead.
+        IEnumerable<ulong> wanted = req.InstId.Count == 0 ?
+            ctx.Player.Characters.All.Select(character => character.InstId).Union(ctx.Player.CurrentTeamMembers()) :
+            req.InstId;
 
         var data = wanted.Select(instId => ctx.Player.OutsideAttributes(instId)).ToList();
 

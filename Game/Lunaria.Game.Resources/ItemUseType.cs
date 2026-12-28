@@ -47,7 +47,10 @@ public enum ItemUseType
     AddHeadFrame = 25,
     AddTitle = 26,
     AddProfileDecoration = 27,
+
+    /// <summary>Param[0] is how many items to choose. Item and count pairs follow.</summary>
     SelectAward = 28,
+
     AddLockPickingExp = 29,
     ConvertFurniture = 31,
     AddVehicleSkin = 34,

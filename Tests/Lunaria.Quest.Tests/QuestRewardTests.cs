@@ -9,8 +9,8 @@ namespace Lunaria.Quest.Tests;
 public sealed class QuestRewardTests(QuestGameplayFixture fixture)
 {
     [Theory]
-    [InlineData(10001u, 1000195ul, 211001001001ul, 30_000L, 2ul)]
-    [InlineData(11001u, 1100121ul, 100001001001ul, 50_000L, 5ul)]
+    [InlineData(10001u, 1000195ul, 211001001001ul, 40_000L, 5ul)]
+    [InlineData(11001u, 1100121ul, 100001001001ul, 40_000L, 5ul)]
     public void CompletionPaysTheQuestDrop(uint task, ulong lastStep, ulong nextMap, long coins, ulong books)
     {
         const uint experienceBook = 11201003;
