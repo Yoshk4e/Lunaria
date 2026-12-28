@@ -25,7 +25,7 @@ public sealed class ProfileAssets
         };
 
         foreach (var key in Enum.GetValues<ProfileConstant>())
-            if (!_constants.ContainsKey(key))
+            if (key != ProfileConstant.ChangeFamilyNameIntervalSeconds && !_constants.ContainsKey(key))
                 throw new ResourceException("P_ProfileConstConfig.json", $"missing {key}");
 
         foreach (var kind in Enum.GetValues<ProfileCosmetic>())
@@ -46,6 +46,15 @@ public sealed class ProfileAssets
             if (Default(kind, gender) is var id && id != 0 && !Exists(kind, id))
                 throw new ResourceException("P_ProfileConstConfig.json", $"invalid default {kind} {id}");
     }
+
+    public uint NameLength => _constants[ProfileConstant.NameLengthLimit];
+    public uint NameBytes => _constants[ProfileConstant.NameByteLengthLimit];
+    public TimeSpan RenameInterval => TimeSpan.FromSeconds(_constants[ProfileConstant.ChangeNameIntervalSeconds]);
+
+    // The client uses 72 hours when the family-name interval is absent.
+    public TimeSpan SecondRenameInterval => _constants.TryGetValue(ProfileConstant.ChangeFamilyNameIntervalSeconds, out var seconds)
+        ? TimeSpan.FromSeconds(seconds)
+        : TimeSpan.FromHours(72);
 
     public uint IntroductionLength(bool playStation) =>
         _constants[playStation ? ProfileConstant.PSIntroductionLengthLimit : ProfileConstant.IntroductionLengthLimit];

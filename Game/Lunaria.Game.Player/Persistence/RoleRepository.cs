@@ -2,8 +2,15 @@ using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Player.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Msg;
 
 namespace Lunaria.Game.Player.Persistence;
+
+public enum RoleNameTarget
+{
+    Protagonist,
+    Twin
+}
 
 public sealed class RoleRepository(
     IDbContextFactory<GameDbContext> factory,
@@ -105,22 +112,65 @@ public sealed class RoleRepository(
 
         if (!row.Initialized)
         {
-            var lastCode = await db.Roles.Where(r => r.Initialized && r.Name == namedRole.Name)
-                .MaxAsync(r => (int?)r.NameCode, cancellationToken) ?? 0;
-
-            if (lastCode == int.MaxValue)
-                throw new RoleRepositoryException(RoleRepositoryError.NameCodeExhausted);
-
             row.Name = namedRole.Name;
             row.SecondName = namedRole.SecondName;
             row.Gender = namedRole.Gender;
-            row.NameCode = lastCode + 1;
+            row.NameCode = await AllocateNameCodeAsync(db, namedRole.Name, cancellationToken);
             row.Initialized = true;
             row.UpdatedAt = now.UtcDateTime;
             await db.SaveChangesAsync(cancellationToken);
         }
         await transaction.CommitAsync(cancellationToken);
         return ToRow(row);
+    }
+
+    public async Task<(EnmTextCode Result, RoleRow? Row)> RenameAsync(
+        long accountId,
+        long roleId,
+        RoleNameTarget target,
+        string name,
+        DateTimeOffset now,
+        TimeSpan interval,
+        CancellationToken cancellationToken = default
+    )
+    {
+        await using var db = await factory.CreateDbContextAsync(cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var row = await db.Roles.SingleOrDefaultAsync(r => r.Id == roleId && r.AccountId == accountId && r.Initialized, cancellationToken);
+        if (row is null) return (EnmTextCode.EnmTextNotAccLogin, null);
+
+        var twin = target == RoleNameTarget.Twin;
+        var nextRenameTime = twin ? row.NextSecondRenameTime : row.NextRenameTime;
+        if (nextRenameTime > now.ToUnixTimeSeconds()) return (EnmTextCode.EnmTextRenameInCooldown, ToRow(row));
+        if (name == (twin ? row.SecondName : row.Name)) return (EnmTextCode.EnmTextRenameSameAsCurrent, null);
+        if (name == (twin ? row.Name : row.SecondName)) return (EnmTextCode.EnmTextRoleNameSame, null);
+
+        var deadline = now.Add(interval).ToUnixTimeSeconds();
+        if (twin)
+        {
+            row.SecondName = name;
+            row.NextSecondRenameTime = deadline;
+        }
+        else
+        {
+            row.NameCode = await AllocateNameCodeAsync(db, name, cancellationToken);
+            row.Name = name;
+            row.NextRenameTime = deadline;
+        }
+        row.UpdatedAt = now.UtcDateTime;
+        await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return (EnmTextCode.EnmTextOk, ToRow(row));
+    }
+
+    private static async Task<int> AllocateNameCodeAsync(GameDbContext db, string name, CancellationToken cancellationToken)
+    {
+        var lastCode = await db.Roles.Where(r => r.Initialized && r.Name == name)
+            .MaxAsync(r => (int?)r.NameCode, cancellationToken) ?? 0;
+        if (lastCode == int.MaxValue)
+            throw new RoleRepositoryException(RoleRepositoryError.NameCodeExhausted);
+
+        return lastCode + 1;
     }
 
     private static RoleRow ToRow(Role role) => new(role.Id, role.AccountId, role.Slot,

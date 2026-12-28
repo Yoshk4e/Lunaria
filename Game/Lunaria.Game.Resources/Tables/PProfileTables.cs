@@ -27,7 +27,8 @@ public enum ProfileConstant
     DefaultHeadIconFemale,
     DefaultHeadFrame,
     DefaultTitle,
-    DefaultProfileDecoration
+    DefaultProfileDecoration,
+    ChangeFamilyNameIntervalSeconds
 }
 
 [GameTable("P_HeadIconTable.json", Root = "P_HeadIconTable")]
