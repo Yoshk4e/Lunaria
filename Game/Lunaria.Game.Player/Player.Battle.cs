@@ -182,6 +182,17 @@ public sealed partial class Player
             if (startsOnLeave) _battleTrustMembers = CurrentTeamMembers().ToArray();
         }
 
+        // The client can skip the start when a lost hotel battle is retried. The report is validated by now,
+        // so the battle starts here, else a win would not complete the step.
+        if (Battles.Current is { Started: false, Type: EBattleType.EnmBattleTypeWanted }
+            && BattleContextMatches(report.BattleType, report.BattleFieldId, "leave"))
+        {
+            var code = Battles.Start(report.BattleType, report.BattleFieldId, report.BattleKey);
+            if (code != 0)
+                return new BattleLeaveOutcome(code, RewardDelivery.Empty, false, RewardDelivery.Empty, []);
+            _battleTrustMembers = CurrentTeamMembers().ToArray();
+        }
+
         var settlement = Battles.Leave(report.BattleType, report.BattleFieldId,
             report.BattleResult == EBattleResultType.EnmBattleResultTypeSuccess);
 
