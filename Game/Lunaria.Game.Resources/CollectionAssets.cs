@@ -38,6 +38,8 @@ public sealed class CollectionAssets
 
         foreach (var row in collections.Values)
         {
+            if (row.LiquidValue.Count > 0 && row.LiquidRestore is null)
+                throw new ResourceException("P_CollectionTable.json", $"collection {row.Id} has invalid LiquidValue");
             _collections[row.Id] = row;
         }
 

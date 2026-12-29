@@ -181,6 +181,9 @@ public sealed partial class Player
         if (collectCode != 0 || collected is null)
             return (collectCode, null);
 
+        if (template.LiquidRestore is { } liquid && AddCurrentTeamLiquid(liquid.Element, liquid.Amount))
+            Gameplay.Publish(new LiquidChanged());
+
         if (Memories.Save.TrackedCore == uniq) Memories.SetTrack(0);
 
         Gameplay.Publish(new CollectionGathered(assets.Collections.Get(collected.Cfg)?.CollectionType ?? 0, collected.Cfg, collected.Block));
