@@ -1,12 +1,16 @@
 using System.Text.Json;
+using System.Threading.Channels;
 using Lunaria.Game.Player;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Player.Persistence.Saves;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Resources.Tables;
 using Lunaria.Game.Wanted;
+using Lunaria.GameServer;
 using Lunaria.GameServer.Handlers.Recv;
 using Lunaria.GameServer.Net;
+using Lunaria.Silver;
+using Microsoft.Extensions.Logging.Abstractions;
 using Msg;
 using Xunit;
 
@@ -27,17 +31,16 @@ public sealed class WantedAdventureChoiceTests(QuestGameplayFixture fixture)
     {
         var player = EnterAdventure(roll);
         Assert.Equal(0, player.ResolveWantedAdventure(Adventure, 10801, 1080104).Result);
-        var handler = new HandleWantedAdventureChangeReq();
         var request = new CSWantedAdventureChangeReq { AdventureId = Adventure, ContentId = 10802, DialogId = Choice };
 
-        var reply = await handler.OnPacket(Context(player), request);
+        var reply = await SendChoice(player, request);
 
         Assert.Equal(0, reply.Result);
         Assert.Equal((int)expected, reply.Adventure.OptionResult);
         var json = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
         var restored = NewPlayer(99 - roll);
         RoleSaveMapper.Apply(restored, RoleSaveMigrations.Read(json));
-        Assert.Equal(reply, await handler.OnPacket(Context(restored), request));
+        Assert.Equal(reply, await SendChoice(restored, request));
 
         const uint successContent = 10804;
         const uint successDialog = 1080109;
@@ -51,7 +54,29 @@ public sealed class WantedAdventureChoiceTests(QuestGameplayFixture fixture)
         Assert.True(completed.Completed);
     }
 
-    private NetContext Context(Player player) => new(player, null!, null!, null!, fixture.Data, null!);
+    private async Task<SCWantedAdventureChangeRes> SendChoice(Player player, CSWantedAdventureChangeReq request)
+    {
+        var outbound = Channel.CreateUnbounded<byte[]>();
+        var aes = new AesSession(new byte[16]);
+        using var metrics = new GameServerMetrics(
+            new ConnectionGate(new GameServerOptions(), NullLogger<ConnectionGate>.Instance),
+            new SessionClock(NullLogger<SessionClock>.Instance));
+        var context = new NetContext(player, null!, new SessionCodec(aes), outbound.Writer, fixture.Data, metrics);
+        var handler = new HandleWantedAdventureChangeReq();
+        await context.RunCommittedAsync(() => handler.OnPacket(context, request), _ => Task.CompletedTask);
+
+        var replies = new List<SCWantedAdventureChangeRes>();
+        while (outbound.Reader.TryRead(out var bytes))
+        {
+            using var reader = new FrameReader(new MemoryStream(bytes));
+            var incoming = Assert.IsType<Incoming.Data>(Incoming.Decode((await reader.NextFrameAsync())!));
+            var message = CSMsgPkg.Parser.ParseFrom(incoming.Decrypt(aes));
+            if (message.Head.Cmd == (uint)EClientServerCmds.ScWantedAdventureChangeRes)
+                replies.Add(SCWantedAdventureChangeRes.Parser.ParseFrom(message.Body));
+        }
+
+        return Assert.Single(replies);
+    }
 
     [Theory]
     [InlineData(1202u, 102u, 1021u, EWantedAwardType.AddRelicSelect)]
