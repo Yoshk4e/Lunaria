@@ -598,6 +598,7 @@ internal static class RoleSaveMapper
     internal static RoleSaveDocument.DungeonSave? CaptureDungeons(Player player) =>
         new RoleSaveDocument.DungeonSave {
             PendingRewards = player.Dungeons.PendingRewards.ToArray(),
+            LastHordeSettlement = player.Dungeons.LastHordeSettlement,
             Selections = player.Dungeons.Selections.Values.ToArray(),
             UnlockedGroups = player.Dungeons.UnlockedGroups.Order().ToArray(),
             Finishes = player.Dungeons.Finishes
@@ -851,7 +852,7 @@ internal static class RoleSaveMapper
                 } :
                 null,
             document.Dungeons?.Selections ?? [], document.Dungeons?.UnlockedGroups ?? [],
-            player.UtcNow);
+            player.UtcNow, document.Dungeons?.LastHordeSettlement);
         player.Dungeons.LoadPendingRewards(document.Dungeons?.PendingRewards ?? [], player.UtcNow);
         player.DropOpenWorldRunOnLogin();
         player.LeaveStrandedDungeonMap();

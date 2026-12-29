@@ -690,6 +690,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("hordes")]
         public IReadOnlyList<HordeSave> Hordes { get; init; } = [];
 
+        [JsonPropertyName("last_horde_settlement")]
+        public Lunaria.Game.Dungeons.HordeSettlementReceipt? LastHordeSettlement { get; init; }
+
         [JsonPropertyName("current")]
         public DungeonCurrentSave? Current { get; init; }
     }
