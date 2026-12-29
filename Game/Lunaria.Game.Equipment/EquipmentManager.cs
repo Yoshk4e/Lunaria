@@ -80,8 +80,12 @@ public sealed partial class EquipmentManager(EquipmentAssets assets, Random rand
         };
     }
 
-    public IEnumerable<AttributeModifier> Modifiers(ulong owner) => assets.Modifiers(_equipment.Values
-        .Where(entry => entry.OwnerUid == owner).Select(entry => new EquipmentLoadout(entry.Tid, entry.Refinements, entry.Enchants)));
+    public IEnumerable<AttributeModifier> Modifiers(ulong owner) => assets.Modifiers(Loadouts(owner));
+
+    public IReadOnlyDictionary<uint, uint> SkillLevels(ulong owner) => assets.SkillLevels(Loadouts(owner));
+
+    private IEnumerable<EquipmentLoadout> Loadouts(ulong owner) => _equipment.Values
+        .Where(entry => entry.OwnerUid == owner).Select(entry => new EquipmentLoadout(entry.Tid, entry.Refinements, entry.Enchants));
 
     public static CmdEquipmentData ToData(EquipmentState entry) => new() {
         Tid = entry.Tid, Uid = entry.Uid, OwnerUid = entry.OwnerUid, IsLock = entry.Locked,

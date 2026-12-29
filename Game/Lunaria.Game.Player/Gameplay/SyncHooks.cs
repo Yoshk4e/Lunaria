@@ -86,6 +86,8 @@ internal sealed class SyncHooks :
         foreach (var instId in e.InstIds)
         {
             changes.Add(new SCOutsideAttribNtf { Data = p.OutsideAttributes(instId) });
+            foreach (var node in p.RefreshExtraSkillLevels(instId))
+                changes.Add(new SCTalentLevelChangedNtf { InstId = instId, NodeInfo = node.ToProto() });
         }
         Handle(p, new CharactersChanged(e.InstIds), changes);
     }
