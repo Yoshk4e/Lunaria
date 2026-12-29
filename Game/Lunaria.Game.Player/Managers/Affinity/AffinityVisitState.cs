@@ -15,6 +15,7 @@ public sealed record AffinityVisitState
 {
     public long MeetTimestamp { get; init; }
     public uint CompanionDays { get; init; }
+    public ulong CompanionSeconds { get; init; }
     public uint DailyEventExp { get; init; }
     public uint TotalCoupleActions { get; init; }
     public IReadOnlyList<AffinityEventUsage> DailyEvents { get; init; } = [];

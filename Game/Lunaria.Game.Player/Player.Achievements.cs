@@ -22,6 +22,8 @@ public sealed partial class Player
     private ulong CurrentAchievementProgress(GlobalEventSub type, IReadOnlyList<string> args, ulong first)
     {
         return type switch {
+            GlobalEventSub.CharacterFollowMinute => Affinities.Save.Characters.Select(character => character.Visits.CompanionSeconds)
+                .DefaultIfEmpty().Max(),
             GlobalEventSub.FirstCharacterBreakLevelUp => Characters.All.Select(character => (ulong)character.BreakLevel).DefaultIfEmpty().Max(),
             GlobalEventSub.FirstTalentLevelUp => Characters.All.SelectMany(character => Skills.TalentsOf(character.InstId).Nodes.Values)
                 .Select(node => (ulong)node.Level).DefaultIfEmpty().Max(),

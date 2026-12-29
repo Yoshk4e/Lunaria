@@ -7,6 +7,13 @@ public sealed partial class AffinityManager
 {
     private const long SecondsPerDay = 24 * 60 * 60;
 
+    public void RecordCompanionTime(ulong uid, uint seconds)
+    {
+        var state = Get(uid);
+        var total = Math.Min(state.Visits.CompanionSeconds, ulong.MaxValue - seconds) + seconds;
+        _state = Replace(_state, state with { Visits = state.Visits with { CompanionSeconds = total } });
+    }
+
     public bool ObserveMeeting(ulong uid, uint character, DateTimeOffset now)
     {
         var state = Get(uid);

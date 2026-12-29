@@ -8,10 +8,14 @@ public sealed partial class AffinityAssets
     private HashSet<(uint Character, AffinityEventType Event)> _memoirEvents = [];
     private Dictionary<(uint Character, AffinityEventType Event), HashSet<uint>> _memoirParameters = [];
     private Dictionary<(uint Character, uint Action), uint> _couplePhotos = [];
+    private HashSet<uint> _followActions = [];
 
     private void LoadEvents(GameData data)
     {
         _events = data.PAffinityEvent.Values.ToDictionary(row => row.Event);
+        _followActions = data.CAffinityAnimation.Values.Where(row => row is {
+            AnimType: AffinityAnimationType.Couple, InteractionType: RomanticDateInteractionType.Follow
+        }).Select(row => row.Id).ToHashSet();
         _memoirEvents = data.CAffinityEvent.Values.Select(row => (row.CharacterId, row.Event)).ToHashSet();
 
         _memoirParameters = data.CAffinityEvent.Values.Where(row => row.Titles.Contains('='))
@@ -35,6 +39,7 @@ public sealed partial class AffinityAssets
         .Any(row => row.CharacterId == character && row.Level <= level && row.UnlockAnimation.Contains(action));
 
     public uint CouplePhoto(uint character, uint action) => _couplePhotos.GetValueOrDefault((character, action));
+    public bool IsFollowAction(uint action) => _followActions.Contains(action);
 
     public bool CanRecord(uint character, AffinityEventType type, uint parameter) => Event(type) is { IsRecord: > 0 } row
                                                                                      && _memoirEvents.Contains((character, type)) &&

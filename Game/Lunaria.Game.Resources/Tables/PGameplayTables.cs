@@ -53,6 +53,11 @@ public record PAchievementTable : TableRow
     public GlobalEventSub SubType { get; init; }
     public ulong NeedCount { get; init; }
     public List<string> Args { get; init; } = [];
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public ulong ProgressTarget => SubType == GlobalEventSub.CharacterFollowMinute
+        ? checked(NeedCount * TimeSpan.SecondsPerMinute)
+        : NeedCount;
 }
 
 [GameTable("P_AchievementGroupTable.json", Root = "P_AchievementGroupTable")]

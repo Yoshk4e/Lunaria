@@ -32,6 +32,7 @@ public sealed partial class Player
             Profiles.SetPlatform(Account.Origin);
         }
         ClearActivitySession();
+        _companionFollow = null;
         ExpireInventory(now);
 
         foreach (var motive in Motives.All.ToArray())

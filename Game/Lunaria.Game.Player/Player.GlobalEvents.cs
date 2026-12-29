@@ -61,6 +61,12 @@ public sealed partial class Player
         var values = args.Select(arg => arg.ToStringUtf8()).ToArray();
         var response = new SCProgressEventTrigger { Event = eventType, Args = { args } };
 
+        if (type == GlobalEventSub.CharacterFollowMinute && assets.Unlocks.ClientCanReport(type))
+        {
+            response.Result = ReportCompanionTime(values);
+            return response;
+        }
+
         if (!assets.Unlocks.ClientCanReport(type) || !assets.Unlocks.HasCounter(type, values))
             response.Result = (int)EnmTextCode.EnmTextAchievementInvalidEvent;
         else
@@ -131,6 +137,7 @@ public sealed partial class Player
                                                                                                    (uint)assets.Butlers.Interior(house)!
                                                                                                        .SizeType))),
             GlobalEventSub.InteriorInviteResident => (ulong)Butlers.Production.Residents.Sum(row => row.Characters.Count),
+            GlobalEventSub.AppointmentUnlock => UnlockedAppointmentCount(),
             GlobalEventSub.AffinityLevelCharCount => (ulong)Characters.All.Count(character =>
                 assets.Affinity.Level(character.CharacterId, 1) is not null && Affinities.Level(character.InstId) >= first),
             GlobalEventSub.AffinityGiftCharCount => (ulong)Affinities.Save.Characters.Count(character => character.TotalGifts > 0),

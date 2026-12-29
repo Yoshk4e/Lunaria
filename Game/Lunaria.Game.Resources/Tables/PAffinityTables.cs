@@ -139,6 +139,18 @@ public sealed record CAffinityEvent : TableRow
     public string Titles { get; init; } = "";
 }
 
+public enum AffinityAnimationType : uint { Single = 1, Couple = 2 }
+
+public enum RomanticDateInteractionType : uint { None, Waiting, Follow, HoldHand, RelyOn, SeqPerform }
+
+[GameTable("C_AffinityAnimation.json", Root = "C_AffinityAnimation")]
+public sealed record CAffinityAnimation : TableRow
+{
+    public uint Id { get; init; }
+    public AffinityAnimationType AnimType { get; init; }
+    public RomanticDateInteractionType InteractionType { get; init; }
+}
+
 [GameTable("P_AffinityInteractionReward.json", Root = "P_AffinityInteractionReward")]
 public sealed record PAffinityInteractionReward : TableRow
 {

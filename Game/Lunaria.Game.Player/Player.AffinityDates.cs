@@ -12,12 +12,10 @@ public sealed partial class Player
         RefreshAffinityDay();
         var reply = new SCResAffinityAcceptDateTask { Id = id };
         var date = assets.Affinity.Date(id);
-        var character = date is null ? null : Characters.All.FirstOrDefault(row => row.CharacterId == date.CharacterId);
+        var character = date is null ? null : Characters.InstanceOf(date.CharacterId);
 
         if (date is null || character is null) reply.Result = (int)EnmTextCode.EnmTextAffinityInvalidCharuid;
-        else if (CheckAffinityCharacter(character.InstId) != 0
-                 || !assets.Affinity.DateUnlocked(character.CharacterId, Affinities.Level(character.InstId), id)
-                 || date.UnlockTaskId.Count > 0 && !date.UnlockTaskId.Any(AffinityTaskFinished))
+        else if (!IsAffinityDateUnlocked(date, character.InstId))
             reply.Result = (int)EnmTextCode.EnmTextTaskAcceptFailed;
         if (reply.Result != 0) return reply;
 
@@ -44,6 +42,15 @@ public sealed partial class Player
         RefreshLetters();
         return reply;
     }
+
+    private bool IsAffinityDateUnlocked(PAffinityInteractionReward date, ulong uid) =>
+        assets.Affinity.DateUnlocked(date.CharacterId, Affinities.Level(uid), date.Id)
+        && (date.UnlockTaskId.Count == 0 || date.UnlockTaskId.Any(task => Tasks.IsFinished(TaskAssets.QuestMain, task)))
+        && CheckAffinityCharacter(uid) == 0;
+
+    private ulong UnlockedAppointmentCount() =>
+        (ulong)assets.Affinity.Dates.Count(date => Characters.InstanceOf(date.CharacterId) is { } character
+                                                  && IsAffinityDateUnlocked(date, character.InstId));
 
     private void ReconcileAffinityDates()
     {

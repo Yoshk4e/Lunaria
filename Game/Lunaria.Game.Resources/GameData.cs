@@ -105,6 +105,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PAffinityGift> PAffinityGift = [];
     internal readonly Dictionary<string, PAffinityAssistantPos> PAffinityAssistantPos = [];
     internal readonly Dictionary<string, CAffinityCharacterBaseInfo> CAffinityCharacterBaseInfo = [];
+    internal readonly Dictionary<string, CAffinityAnimation> CAffinityAnimation = [];
     internal readonly Dictionary<string, PTextMaskTable> PTextMaskTable = [];
     internal readonly Dictionary<string, PAffinityCommon> PAffinityCommon = [];
     internal readonly Dictionary<string, PAffinityEvent> PAffinityEvent = [];
