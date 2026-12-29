@@ -27,6 +27,7 @@ public sealed partial class ClientSession
         var codec = new SessionCodec(established);
         var handle = new PlayerHandle(notifications, logger);
         var ctx = new NetContext(player, runtime, codec, outbound.Writer, assets, metrics);
+        var announcements = new SessionAnnouncements(assets.Policy.Announcements);
         using var logScope = logger.BeginPlayerScope(sessionId, () => ctx.Player.Roles.Active()?.Id);
 
         using var readersStopped = CancellationTokenSource.CreateLinkedTokenSource(shutdown);
@@ -144,7 +145,10 @@ public sealed partial class ClientSession
                             }
 
                             if ((tick + stagger) % HeartbeatTicks == 0)
+                            {
                                 await outbound.Writer.WriteAsync(codec.HeartbeatFrame(), shutdown).ConfigureAwait(false);
+                                await announcements.PublishAsync(ctx).ConfigureAwait(false);
+                            }
 
                             if ((tick + stagger) % IncomeTicks == 0 && ctx.Player.HasActiveRole)
                             {

@@ -12,6 +12,8 @@ public sealed class SdkServerOptions
 
     public string HotupdateDir { get; set; } = "hotupdate";
 
+    public string? GameplayPolicyPath { get; set; }
+
     public bool SkipHotupdate { get; set; }
 
     public int WorldId { get; set; } = 1;

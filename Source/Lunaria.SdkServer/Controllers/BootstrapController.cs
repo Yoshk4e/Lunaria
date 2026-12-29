@@ -1,3 +1,4 @@
+using Lunaria.Game.Resources;
 using Lunaria.SdkServer.Wire;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -5,8 +6,9 @@ using Microsoft.Extensions.Options;
 namespace Lunaria.SdkServer.Controllers;
 
 [ApiController]
-public sealed class BootstrapController(IOptions<SdkServerOptions> options) : ControllerBase
+public sealed class BootstrapController(IOptions<SdkServerOptions> options, TimeProvider? timeProvider = null) : ControllerBase
 {
+    private const int ScheduledNotice = 2;
     private static readonly string[] Regions = ["CN", "NA"];
 
     private string BaseUrl => $"{Request.Scheme}://{Request.Host}{Request.PathBase}";
@@ -64,5 +66,26 @@ public sealed class BootstrapController(IOptions<SdkServerOptions> options) : Co
 
     [HttpGet("/announcement")]
     [HttpGet("/{branch}/{tag}/announcement")]
-    public IActionResult Announcements() => Ok(new { ret = new { data = Array.Empty<object>() } });
+    public IActionResult Announcements([FromServices] GameplayPolicy gameplay)
+    {
+        var now = (timeProvider ?? TimeProvider.System).GetUtcNow();
+        var notices = gameplay.Announcements.Where(notice => notice.IsPublished(now)).Select(notice => new {
+            noticeId = notice.Id,
+            noticeType = (uint)notice.Kind,
+            noticeTimerType = ScheduledNotice,
+            isDelete = 0,
+            createTime = notice.StartsAt.ToUnixTimeMilliseconds(),
+            pushTime = notice.StartsAt.ToUnixTimeMilliseconds(),
+            endTime = notice.EndsAt.ToUnixTimeMilliseconds(),
+            loginForcePopup = notice.LoginForcePopup ? 1 : 0,
+            priority = 0,
+            contentList = new[] { new {
+                languageType = "en_US",
+                shortTitle = notice.Title,
+                longTitle = notice.Title,
+                noticeContent = notice.Content
+            } }
+        });
+        return Ok(new { ret = new { data = notices } });
+    }
 }

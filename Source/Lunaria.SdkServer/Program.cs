@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Threading.RateLimiting;
+using Lunaria.Game.Resources;
 using Lunaria.SdkServer;
 using Lunaria.SdkServer.Persistence;
 using Lunaria.SdkServer.Services;
@@ -64,6 +65,11 @@ builder.Services.AddSingleton<PasswordHasher>();
 builder.Services.AddSingleton<SessionStore>();
 builder.Services.AddSingleton<LastLoginTracker>();
 builder.Services.AddSingleton<HotupdateStore>();
+var policyPath = identitySettings.GameplayPolicyPath;
+var announcementsPath = Path.GetFullPath(policyPath ?? "assets/gameplay-policy.json", builder.Environment.ContentRootPath);
+builder.Services.AddSingleton(policyPath is not null || File.Exists(announcementsPath)
+    ? GameplayPolicy.Load(announcementsPath)
+    : new GameplayPolicy());
 
 builder.Services.AddSingleton(sp => {
     var settings = sp.GetRequiredService<IOptions<SdkServerOptions>>().Value.Queue;

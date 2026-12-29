@@ -12,6 +12,7 @@ public sealed record GameplayPolicy
     public DungeonPolicy Dungeons { get; init; } = new();
     public BattleReportPolicy BattleReports { get; init; } = new();
     public FriendDiscoveryPolicy FriendDiscovery { get; init; } = new();
+    public List<ScheduledAnnouncement> Announcements { get; init; } = [];
     public HashSet<uint> DisabledMonthCards { get; init; } = [];
     public HashSet<SystemFunction> DisabledSystems { get; init; } = [];
     public uint StarterVehicleId { get; init; }
@@ -52,6 +53,18 @@ public sealed record GameplayPolicy
         catch (Exception ex) when (ex is IOException or JsonException)
         {
             throw new ResourceException(path, $"cannot load gameplay policy: {ex.Message}");
+        }
+
+        if (policy.Announcements is null)
+            throw new ResourceException(path, "announcements must be a list");
+
+        var announcementIds = new HashSet<uint>();
+        foreach (var announcement in policy.Announcements)
+        {
+            if (announcement is null || !announcement.IsValid())
+                throw new ResourceException(path, $"invalid announcement {announcement?.Id}");
+            if (!announcementIds.Add(announcement.Id))
+                throw new ResourceException(path, $"duplicate announcement ID {announcement.Id}");
         }
 
         if (policy.DisabledSystems is null)
