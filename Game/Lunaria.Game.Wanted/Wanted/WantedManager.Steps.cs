@@ -36,15 +36,24 @@ public sealed partial class WantedManager
         return assets.WantedEventPools.Choose(pool, _random);
     }
 
-    private (bool, SCWantedStepNtf?, IReadOnlyList<ItemGrant>) CompleteEvent(RunState run, uint defeatedEnemies = 0)
+    private (bool, SCWantedStepNtf?, IReadOnlyList<ItemGrant>) CompleteEvent(
+        RunState run, uint defeatedEnemies = 0, IReadOnlyList<WantedBattleAwardRow>? tiers = null)
     {
         Log.Event("wanted event {EventId} completed at step {Step} of {MaxStep}", run.Current.EventId, run.Step, run.MaxStep);
         var drop = new List<ItemGrant>();
         ApplyEventInterest(run);
 
-        if (IsBattleType(assets.Wanted.Event(run.Current.EventId)!.WantedEventType))
+        var currentEvent = assets.Wanted.Event(run.Current.EventId)!;
+        var isBattle = IsBattleType(currentEvent.WantedEventType);
+
+        if (isBattle)
             TriggerEffects(WantedEffectTrigger.BattleWin, ActiveEffectIds, defeatedEnemies);
-        var awards = BuildAwards(run, drop);
+
+        var awardIds = tiers is null
+            ? currentEvent.EventFinishAward
+            : currentEvent.EventFinishAward.Concat(tiers.SelectMany(tier => tier.Award));
+        var awards = BuildAwards(run, drop, awardIds.Concat(run.Rewards.AdventureAwards), applyBattleCoinRate: isBattle);
+        if (run.Rewards.AdventureAwards.Count > 0) run.Rewards = run.Rewards with { AdventureAwards = [] };
         var localCurrency = drop.Where(grant => grant.ItemId == CurrencyId).Sum(grant => (long)grant.Count);
         if (localCurrency > 0) CreditCoins(checked((uint)localCurrency));
         drop.RemoveAll(grant => grant.ItemId == CurrencyId);
@@ -148,6 +157,7 @@ public sealed partial class WantedManager
         var next = run.Step + 1;
         run.History.Add(run.Current.EventId);
         run.Current = BuildStep(entry, run.RouteId, next) with { EventId = eventId };
+        run.ClearedAdventureBattlefield = 0;
         run.UnlimitedNum = assets.Wanted.StepsOf(run.RouteId, next).Single().StepType == (uint)WantedStepType.Bonus ? 1U : 0U;
         run.Gems = run.Gems with { BoostUsed = false, Transformations = 0 };
         run.NextEvents.Clear();

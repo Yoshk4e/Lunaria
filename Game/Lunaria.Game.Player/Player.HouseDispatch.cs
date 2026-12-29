@@ -1,4 +1,5 @@
 using Lunaria.Game.Player.Gameplay;
+using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Msg;
 
@@ -9,7 +10,8 @@ public sealed record HouseDispatchReward(
     uint HouseId,
     RewardDelivery Delivery,
     IReadOnlyList<ItemGrant> Rewards,
-    IReadOnlyList<ItemGrant> EffectRewards
+    IReadOnlyList<ItemGrant> EffectRewards,
+    HouseFragmentReward Fragment = default
 );
 
 public sealed partial class Player
@@ -74,11 +76,25 @@ public sealed partial class Player
 
         var rewards = Houses.DispatchRewards(house);
         var extra = Houses.DispatchExtraRewards(house);
+        var drop = assets.HouseDispatch.RollFragment(house, RandomSources.Loot);
         Houses.ExitDispatch(house, UtcNow);
+        var fragment = drop is null ? default : AddHouseFragment(drop.FragmentId, drop.Count);
         var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeHouseDispatchReward);
         var effects = GrantRewards(extra, EnmItemReason.EnmItemChangeHouseDispatchRewardByEffect);
         NotifyHouseSystem();
-        return new(0, house, delivery with { Presentation = delivery.Presentation.Concat(effects.Presentation).ToArray() }, rewards, extra);
+        return new(0, house, delivery with { Presentation = delivery.Presentation.Concat(effects.Presentation).ToArray() },
+            rewards, extra, fragment);
+    }
+
+    private HouseFragmentReward AddHouseFragment(uint id, uint count)
+    {
+        var result = Houses.AddFragment(id, count);
+        if (result.UnlockedHouseId != 0)
+        {
+            var unlocked = Houses.ToHouseInfoList(UtcNow).Single(info => info.HouseId == result.UnlockedHouseId);
+            _changes.Add(new SCUpdateHouseInfoNtf { HouseList = { unlocked }, HouseSysInfo = Houses.ToSystemInfo() });
+        }
+        return result;
     }
 
     public SCIntelCenterInfoRsp IntelCenterInfo()

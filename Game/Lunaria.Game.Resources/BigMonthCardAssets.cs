@@ -13,6 +13,7 @@ public sealed class BigMonthCardAssets
     private readonly Dictionary<uint, BigMonthCardLevel[]> _levels;
     private readonly Dictionary<uint, BigMonthCardEventRow[]> _events;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _primeRewards;
+    private readonly Dictionary<uint, uint> _voucherSubIds = [];
     public uint BuyLevelItem { get; }
     public uint BuyLevelCost { get; }
     public uint WeeklyExperienceLimit { get; }
@@ -40,6 +41,18 @@ public sealed class BigMonthCardAssets
         _primeRewards = _periods.Values.ToDictionary(row => row.Row.Id,
             row => Rewards(data, row.Row.HighChargeAwardList, row.Row.HighChargeAwardCount));
 
+        var chargeGoods = data.PChargeTable.Values.ToDictionary(row => row.Id);
+        foreach (var item in data.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.ConvertBattlePass))
+        {
+            if (item.Param is not [var chargeId, var subId]
+                || !chargeGoods.TryGetValue(chargeId, out var charge)
+                || charge.ChargeType != ChargeType.BigMonthCard || charge.SubId != subId
+                || !_periods.Values.Any(period => period.Row.LowChargeId == subId || period.Row.HighChargeId == subId))
+                throw new ResourceException("P_ItemTable.json", $"Invalid Big Month Card voucher {item.Id}");
+
+            _voucherSubIds.Add(item.Id, subId);
+        }
+
         var levels = data.PBigMonthCardLevelTable1.Values.Cast<BigMonthCardLevelRow>()
             .Concat(data.PBigMonthCardLevelTable2.Values).Concat(data.PBigMonthCardLevelTable3.Values);
 
@@ -66,6 +79,7 @@ public sealed class BigMonthCardAssets
     public IReadOnlyList<BigMonthCardLevel> Levels(uint period) => _levels[period];
     public IReadOnlyList<BigMonthCardEventRow> Events(uint period) => _events[period];
     public IReadOnlyList<ItemGrant> PrimeRewards(uint period) => _primeRewards[period];
+    public uint VoucherSubId(uint item) => _voucherSubIds.GetValueOrDefault(item);
 
     public static DateTimeOffset Boundary(string text, uint type = 0) => new(
         DateTime.ParseExact(text, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),

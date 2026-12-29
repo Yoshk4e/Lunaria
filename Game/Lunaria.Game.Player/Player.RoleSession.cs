@@ -32,6 +32,7 @@ public sealed partial class Player
             Profiles.SetPlatform(Account.Origin);
         }
         ClearActivitySession();
+        _companionFollow = null;
         ExpireInventory(now);
 
         foreach (var motive in Motives.All.ToArray())
@@ -52,6 +53,7 @@ public sealed partial class Player
             foreach (var point in Tasks.ResumeFromSavePoints())
                 Map.RestoreSavePointPosition(point.MapId, (point.X, point.Y, point.Z));
         Tasks.EnsureStarted();
+        if (hasSave) ResumeCaseEndings();
         Vehicles.Initialize(Guid);
         InstallQuestGates();
 

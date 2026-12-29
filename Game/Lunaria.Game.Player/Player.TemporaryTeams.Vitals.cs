@@ -121,7 +121,7 @@ public sealed partial class Player
         return 0;
     }
 
-    private bool AddCurrentTeamLiquid(int element, int amount)
+    private bool AddCurrentTeamLiquid(int element, long amount)
     {
         if (amount <= 0 || element is < 1 or > 7)
             return false;

@@ -8,20 +8,31 @@ public sealed partial class Player
     private void GrantLockPickingExperience(uint amount)
     {
         LockPicking.Settle(WorldSkills.LockPinDurability, UtcNow);
-        var points = LockPicking.AddExperience(amount);
-
-        if (points > 0)
-        {
-            WorldSkills.AddPoints(WorldSkillTreeKind.LockPicking, points);
+        if (ApplyLockPickingPoints(LockPicking.AddExperience(amount)))
             _changes.Add(WorldSkills.Query());
-        }
         _changes.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
+    }
+
+    private bool ApplyLockPickingPoints(uint nativePoints = 0)
+    {
+        var points = checked(nativePoints + LockPicking.TakeSupplementalPoints());
+        if (points == 0) return false;
+
+        WorldSkills.AddPoints(WorldSkillTreeKind.LockPicking, points);
+        return true;
+    }
+
+    public SCWorldSkillTreeDataRsp WorldSkillData()
+    {
+        ApplyLockPickingPoints();
+        return WorldSkills.Query();
     }
 
     public SCWorldSkillTreeUpgradeNodeRsp UpgradeWorldSkill(uint node, uint tree)
     {
         using var operation = BeginOperation();
         var kind = (WorldSkillTreeKind)tree;
+        if (kind == WorldSkillTreeKind.LockPicking) ApplyLockPickingPoints();
         var code = WorldSkills.CheckUpgrade(node, kind, IsGlobalConditionMet);
 
         if (code == 0)
@@ -58,6 +69,9 @@ public sealed partial class Player
         var definition = assets.LockPicking.Instance(request.LockInstanceId);
         var difficulty = request.LockInstanceId == 0 ? LockDifficulty.Free : definition?.Difficulty;
         var code = difficulty is null ? (int)EnmTextCode.EnmTextLockPickingInvalidDiff : 0;
+        if (code == 0 && request.IsSuccess && LockPicking.IsCompleted(request.LockInstanceId))
+            return new() { Result = 0, IsSuccess = true, Info = LockPicking.Info() };
+
         var consumes = definition?.IsConsumeLockPin == true && difficulty != LockDifficulty.Free;
         if (code == 0 && consumes) code = LockPicking.Consume(request.DurabilityConsume);
 
@@ -67,7 +81,12 @@ public sealed partial class Player
             // The client opens the door or chest when it stops being locked.
             if (UnlockCollections(assets.Collections.LockedObjects(CollectUnlockType.LockPicking, request.LockInstanceId)) is { } unlocked)
                 _changes.Add(unlocked);
-            var delivery = GrantRewards(assets.LockPicking.Rewards(definition.Difficulty), EnmItemReason.EnmItemChangeLockPicking);
+            var rewards = assets.LockPicking.Rewards(definition.Difficulty);
+            if (consumes && rewards.Count == 0
+                         && assets.Policy.LockPickingExperience.TryGetValue(definition.Difficulty, out var experience))
+                GrantLockPickingExperience(experience);
+
+            var delivery = GrantRewards(rewards, EnmItemReason.EnmItemChangeLockPicking);
             foreach (var message in delivery.Presentation) _changes.Add(message);
             RefreshGlobalUnlocks();
         }

@@ -1,3 +1,5 @@
+using System.Globalization;
+using Lunaria.Common.Tracking;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Resources.Tables;
@@ -7,6 +9,10 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    private sealed record CompanionFollow(ulong CharacterUid, long StartedAt);
+
+    [Untracked] private CompanionFollow? _companionFollow;
+
     public SCResAffinityEvent TriggerAffinityEvent(uint type, ulong uid, uint count, ulong parameter)
     {
         using var operation = BeginOperation();
@@ -41,12 +47,39 @@ public sealed partial class Player
             return reply;
         }
         reply.MemoirPhotoId = Affinities.CompleteCoupleAction(uid, character.CharacterId, action);
+        if (assets.Affinity.IsFollowAction(action) && _companionFollow?.CharacterUid != uid)
+            _companionFollow = new(uid, UtcNow.ToUnixTimeSeconds());
 
         if (!ApplyAffinityVisitorEvent(uid, AffinityEventType.CoupleAction))
             _changes.Add(new SCAffinityUpdateNtf { UpdateType = EnmAffinityUpdateType.Character, AffinityList = { ToAffinityInfo(uid) } });
         RefreshGlobalUnlocks();
         RefreshLetters();
         return reply;
+    }
+
+    private int ReportCompanionTime(IReadOnlyList<string> args)
+    {
+        if (args is not [var characterArg, var durationArg]
+            || !uint.TryParse(characterArg, NumberStyles.None, CultureInfo.InvariantCulture, out var characterId)
+            || !uint.TryParse(durationArg, NumberStyles.None, CultureInfo.InvariantCulture, out var duration) || duration == 0
+            || Characters.InstanceOf(characterId) is not { } character || CheckAffinityCharacter(character.InstId) != 0)
+            return (int)EnmTextCode.EnmTextAchievementInvalidEvent;
+
+        if (_companionFollow is not { } follow)
+            return 0;
+        if (follow.CharacterUid != character.InstId)
+            return (int)EnmTextCode.EnmTextAchievementInvalidEvent;
+
+        _companionFollow = null;
+        var elapsed = Math.Max(0, UtcNow.ToUnixTimeSeconds() - follow.StartedAt);
+        var seconds = (uint)Math.Min(duration, elapsed);
+        if (seconds > 0)
+        {
+            Affinities.RecordCompanionTime(character.InstId, seconds);
+            RefreshAchievements();
+        }
+
+        return 0;
     }
 
     private bool ApplyAffinityVisitorEvent(ulong uid, AffinityEventType type, uint parameter = 0, uint count = 1)

@@ -92,6 +92,8 @@ public sealed record PMainEquipmentEnchantTable : TableRow
     public uint UpgradeId { get; init; }
     public List<string> AttributeType { get; init; } = [];
     public List<int> AttributeValue { get; init; } = [];
+    public List<uint> SkillType { get; init; } = [];
+    public List<uint> SkillLevel { get; init; } = [];
 }
 
 [GameTable("P_MainEquipmentEnchantLvTable.json", Root = "P_MainEquipmentEnchantLvTable")]

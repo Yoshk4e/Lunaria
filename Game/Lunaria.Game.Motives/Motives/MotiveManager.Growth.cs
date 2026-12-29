@@ -86,6 +86,8 @@ public sealed partial class MotiveManager : TrackedObject
 
         var motive = Get(uniqId)!;
         var step = assets.Motives.NextBreak(motive.MotiveId, motive.BreakLevel)!;
+        if (assets.Motives.BreakSkin(motive.MotiveId, step.BreakLevel) is not 0 and var skin)
+            _skins[uniqId] = skin;
         Replace(motive with { BreakLevel = step.BreakLevel });
         Log.Stage("motive {UniqId} advanced to break level {BreakLevel}", uniqId, step.BreakLevel);
         return 0;

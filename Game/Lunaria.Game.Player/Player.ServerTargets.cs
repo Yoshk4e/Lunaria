@@ -142,8 +142,10 @@ public sealed partial class Player : TrackedObject
                 result = (uint)Houses.Houses.Count;
                 break;
             case ServerTarget.MapState:
+                // server_param2 does not negate the condition: every step whose guard names world 100 with a 1 plays in
+                // another world, so the negation failed those steps as soon as the player got there.
                 if (hasId && id > 0 && Map.Phase == MapPhase.Loaded
-                    && TaskManager.MatchesMap(action.ServerParam1, Map.MapId) != (hasCount && count == 1)) result = 1;
+                    && TaskManager.MatchesMap(action.ServerParam1, Map.MapId)) result = 1;
                 break;
             // Some purchase objectives name an item supplied by a collectible spawned for that step.
             case ServerTarget.BuyItem when hasId && id is > 0 and <= uint.MaxValue

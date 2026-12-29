@@ -568,7 +568,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
                     dialogId = nextDialog;
             }
             Assert.True(Assets.Wanted.TryAdvanceAdventure(adventureId, contentId, dialogId, out var next));
-            var result = player.Wanted.OnAdventureResolved(adventureId, contentId, dialogId, optionResult: 0);
+            var result = player.Wanted.OnAdventureResolved(adventureId, contentId, dialogId);
             Assert.Equal(0, result.Result);
             Assert.Equal(next == 0, result.Completed);
             if (next == 0) return result.Completed;
@@ -917,7 +917,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var first = Assets.Wanted.Event(player.Wanted.CurrentEventId)!;
         player.SettleServerTargets().ToArray();
         Assert.All(first.EventStartAddTask, id => Assert.True(player.Tasks.IsProcessing(TaskAssets.Wanted, id)));
-        Assert.False(player.Wanted.OnAdventureResolved(adventureId: 0, contentId: 0, dialogId: 0, optionResult: 0).Completed);
+        Assert.False(player.Wanted.OnAdventureResolved(adventureId: 0, contentId: 0, dialogId: 0).Completed);
         var run = player.Wanted.CaptureRun()!;
         player.Wanted.Load([], run with { Step = 6, Current = run.Current with { ProcessId = 7, EventId = 8 } });
         AtAction(player, actionId: 80201, TaskAssets.Wanted);

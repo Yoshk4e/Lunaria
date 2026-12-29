@@ -4448,22 +4448,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4523": {
-      "id": 4523,
-      "dropId": 337011,
-      "groupId": 2,
-      "itemId": 72010013,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4524": {
-      "id": 4524,
-      "dropId": 337011,
-      "groupId": 3,
-      "itemId": 72010006,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4525": {
       "id": 4525,
       "dropId": 337011,
@@ -4479,22 +4463,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4527": {
-      "id": 4527,
-      "dropId": 337012,
-      "groupId": 2,
-      "itemId": 72020013,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4528": {
-      "id": 4528,
-      "dropId": 337012,
-      "groupId": 3,
-      "itemId": 72020006,
-      "itemCount": 1,
-      "weight": 100
     },
     "4529": {
       "id": 4529,
@@ -4512,22 +4480,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4531": {
-      "id": 4531,
-      "dropId": 337013,
-      "groupId": 2,
-      "itemId": 72030013,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4532": {
-      "id": 4532,
-      "dropId": 337013,
-      "groupId": 3,
-      "itemId": 72030006,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4533": {
       "id": 4533,
       "dropId": 337013,
@@ -4543,22 +4495,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4535": {
-      "id": 4535,
-      "dropId": 337014,
-      "groupId": 2,
-      "itemId": 72040013,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4536": {
-      "id": 4536,
-      "dropId": 337014,
-      "groupId": 3,
-      "itemId": 72040006,
-      "itemCount": 1,
-      "weight": 100
     },
     "4537": {
       "id": 4537,
@@ -4576,22 +4512,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4539": {
-      "id": 4539,
-      "dropId": 337015,
-      "groupId": 2,
-      "itemId": 72050013,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4540": {
-      "id": 4540,
-      "dropId": 337015,
-      "groupId": 3,
-      "itemId": 72050006,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4541": {
       "id": 4541,
       "dropId": 337015,
@@ -4607,22 +4527,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4543": {
-      "id": 4543,
-      "dropId": 337016,
-      "groupId": 2,
-      "itemId": 72060013,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4544": {
-      "id": 4544,
-      "dropId": 337016,
-      "groupId": 3,
-      "itemId": 72060006,
-      "itemCount": 1,
-      "weight": 100
     },
     "4545": {
       "id": 4545,
@@ -4640,22 +4544,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4547": {
-      "id": 4547,
-      "dropId": 337021,
-      "groupId": 2,
-      "itemId": 72010010,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4548": {
-      "id": 4548,
-      "dropId": 337021,
-      "groupId": 3,
-      "itemId": 72010011,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4549": {
       "id": 4549,
       "dropId": 337021,
@@ -4671,22 +4559,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4551": {
-      "id": 4551,
-      "dropId": 337022,
-      "groupId": 2,
-      "itemId": 72020010,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4552": {
-      "id": 4552,
-      "dropId": 337022,
-      "groupId": 3,
-      "itemId": 72020011,
-      "itemCount": 1,
-      "weight": 100
     },
     "4553": {
       "id": 4553,
@@ -4704,22 +4576,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4555": {
-      "id": 4555,
-      "dropId": 337023,
-      "groupId": 2,
-      "itemId": 72030010,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4556": {
-      "id": 4556,
-      "dropId": 337023,
-      "groupId": 3,
-      "itemId": 72030011,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4557": {
       "id": 4557,
       "dropId": 337023,
@@ -4735,22 +4591,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4559": {
-      "id": 4559,
-      "dropId": 337024,
-      "groupId": 2,
-      "itemId": 72040010,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4560": {
-      "id": 4560,
-      "dropId": 337024,
-      "groupId": 3,
-      "itemId": 72040011,
-      "itemCount": 1,
-      "weight": 100
     },
     "4561": {
       "id": 4561,
@@ -4768,22 +4608,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4563": {
-      "id": 4563,
-      "dropId": 337025,
-      "groupId": 2,
-      "itemId": 72050010,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4564": {
-      "id": 4564,
-      "dropId": 337025,
-      "groupId": 3,
-      "itemId": 72050011,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4565": {
       "id": 4565,
       "dropId": 337025,
@@ -4799,22 +4623,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4567": {
-      "id": 4567,
-      "dropId": 337026,
-      "groupId": 2,
-      "itemId": 72060010,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4568": {
-      "id": 4568,
-      "dropId": 337026,
-      "groupId": 3,
-      "itemId": 72060011,
-      "itemCount": 1,
-      "weight": 100
     },
     "4569": {
       "id": 4569,
@@ -4832,22 +4640,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4571": {
-      "id": 4571,
-      "dropId": 337031,
-      "groupId": 2,
-      "itemId": 72010002,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4572": {
-      "id": 4572,
-      "dropId": 337031,
-      "groupId": 3,
-      "itemId": 72010008,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4573": {
       "id": 4573,
       "dropId": 337031,
@@ -4863,22 +4655,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4575": {
-      "id": 4575,
-      "dropId": 337032,
-      "groupId": 2,
-      "itemId": 72020002,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4576": {
-      "id": 4576,
-      "dropId": 337032,
-      "groupId": 3,
-      "itemId": 72020008,
-      "itemCount": 1,
-      "weight": 100
     },
     "4577": {
       "id": 4577,
@@ -4896,22 +4672,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4579": {
-      "id": 4579,
-      "dropId": 337033,
-      "groupId": 2,
-      "itemId": 72030002,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4580": {
-      "id": 4580,
-      "dropId": 337033,
-      "groupId": 3,
-      "itemId": 72030008,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4581": {
       "id": 4581,
       "dropId": 337033,
@@ -4927,22 +4687,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4583": {
-      "id": 4583,
-      "dropId": 337034,
-      "groupId": 2,
-      "itemId": 72040002,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4584": {
-      "id": 4584,
-      "dropId": 337034,
-      "groupId": 3,
-      "itemId": 72040008,
-      "itemCount": 1,
-      "weight": 100
     },
     "4585": {
       "id": 4585,
@@ -4960,22 +4704,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4587": {
-      "id": 4587,
-      "dropId": 337035,
-      "groupId": 2,
-      "itemId": 72050002,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4588": {
-      "id": 4588,
-      "dropId": 337035,
-      "groupId": 3,
-      "itemId": 72050008,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4589": {
       "id": 4589,
       "dropId": 337035,
@@ -4991,22 +4719,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4591": {
-      "id": 4591,
-      "dropId": 337036,
-      "groupId": 2,
-      "itemId": 72060002,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4592": {
-      "id": 4592,
-      "dropId": 337036,
-      "groupId": 3,
-      "itemId": 72060008,
-      "itemCount": 1,
-      "weight": 100
     },
     "4593": {
       "id": 4593,
@@ -5024,22 +4736,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4595": {
-      "id": 4595,
-      "dropId": 337041,
-      "groupId": 2,
-      "itemId": 72010001,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4596": {
-      "id": 4596,
-      "dropId": 337041,
-      "groupId": 3,
-      "itemId": 72010007,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4597": {
       "id": 4597,
       "dropId": 337041,
@@ -5055,22 +4751,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4599": {
-      "id": 4599,
-      "dropId": 337042,
-      "groupId": 2,
-      "itemId": 72020001,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4600": {
-      "id": 4600,
-      "dropId": 337042,
-      "groupId": 3,
-      "itemId": 72020007,
-      "itemCount": 1,
-      "weight": 100
     },
     "4601": {
       "id": 4601,
@@ -5088,22 +4768,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4603": {
-      "id": 4603,
-      "dropId": 337043,
-      "groupId": 2,
-      "itemId": 72030001,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4604": {
-      "id": 4604,
-      "dropId": 337043,
-      "groupId": 3,
-      "itemId": 72030007,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4605": {
       "id": 4605,
       "dropId": 337043,
@@ -5119,22 +4783,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4607": {
-      "id": 4607,
-      "dropId": 337044,
-      "groupId": 2,
-      "itemId": 72040001,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4608": {
-      "id": 4608,
-      "dropId": 337044,
-      "groupId": 3,
-      "itemId": 72040007,
-      "itemCount": 1,
-      "weight": 100
     },
     "4609": {
       "id": 4609,
@@ -5152,22 +4800,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4611": {
-      "id": 4611,
-      "dropId": 337045,
-      "groupId": 2,
-      "itemId": 72050001,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4612": {
-      "id": 4612,
-      "dropId": 337045,
-      "groupId": 3,
-      "itemId": 72050007,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4613": {
       "id": 4613,
       "dropId": 337045,
@@ -5183,22 +4815,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4615": {
-      "id": 4615,
-      "dropId": 337046,
-      "groupId": 2,
-      "itemId": 72060001,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4616": {
-      "id": 4616,
-      "dropId": 337046,
-      "groupId": 3,
-      "itemId": 72060007,
-      "itemCount": 1,
-      "weight": 100
     },
     "4617": {
       "id": 4617,
@@ -5216,22 +4832,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4619": {
-      "id": 4619,
-      "dropId": 337051,
-      "groupId": 2,
-      "itemId": 72010014,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4620": {
-      "id": 4620,
-      "dropId": 337051,
-      "groupId": 3,
-      "itemId": 72010003,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4621": {
       "id": 4621,
       "dropId": 337051,
@@ -5247,22 +4847,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4623": {
-      "id": 4623,
-      "dropId": 337052,
-      "groupId": 2,
-      "itemId": 72020014,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4624": {
-      "id": 4624,
-      "dropId": 337052,
-      "groupId": 3,
-      "itemId": 72020003,
-      "itemCount": 1,
-      "weight": 100
     },
     "4625": {
       "id": 4625,
@@ -5280,22 +4864,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4627": {
-      "id": 4627,
-      "dropId": 337053,
-      "groupId": 2,
-      "itemId": 72030014,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4628": {
-      "id": 4628,
-      "dropId": 337053,
-      "groupId": 3,
-      "itemId": 72030003,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4629": {
       "id": 4629,
       "dropId": 337053,
@@ -5311,22 +4879,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4631": {
-      "id": 4631,
-      "dropId": 337054,
-      "groupId": 2,
-      "itemId": 72040014,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4632": {
-      "id": 4632,
-      "dropId": 337054,
-      "groupId": 3,
-      "itemId": 72040003,
-      "itemCount": 1,
-      "weight": 100
     },
     "4633": {
       "id": 4633,
@@ -5344,22 +4896,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4635": {
-      "id": 4635,
-      "dropId": 337055,
-      "groupId": 2,
-      "itemId": 72050014,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4636": {
-      "id": 4636,
-      "dropId": 337055,
-      "groupId": 3,
-      "itemId": 72050003,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4637": {
       "id": 4637,
       "dropId": 337055,
@@ -5375,22 +4911,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4639": {
-      "id": 4639,
-      "dropId": 337056,
-      "groupId": 2,
-      "itemId": 72060014,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4640": {
-      "id": 4640,
-      "dropId": 337056,
-      "groupId": 3,
-      "itemId": 72060003,
-      "itemCount": 1,
-      "weight": 100
     },
     "4641": {
       "id": 4641,
@@ -5408,22 +4928,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4643": {
-      "id": 4643,
-      "dropId": 337061,
-      "groupId": 2,
-      "itemId": 72010004,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4644": {
-      "id": 4644,
-      "dropId": 337061,
-      "groupId": 3,
-      "itemId": 72010005,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4645": {
       "id": 4645,
       "dropId": 337061,
@@ -5439,22 +4943,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4647": {
-      "id": 4647,
-      "dropId": 337062,
-      "groupId": 2,
-      "itemId": 72020004,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4648": {
-      "id": 4648,
-      "dropId": 337062,
-      "groupId": 3,
-      "itemId": 72020005,
-      "itemCount": 1,
-      "weight": 100
     },
     "4649": {
       "id": 4649,
@@ -5472,22 +4960,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4651": {
-      "id": 4651,
-      "dropId": 337063,
-      "groupId": 2,
-      "itemId": 72030004,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4652": {
-      "id": 4652,
-      "dropId": 337063,
-      "groupId": 3,
-      "itemId": 72030005,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4653": {
       "id": 4653,
       "dropId": 337063,
@@ -5503,22 +4975,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4655": {
-      "id": 4655,
-      "dropId": 337064,
-      "groupId": 2,
-      "itemId": 72040004,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4656": {
-      "id": 4656,
-      "dropId": 337064,
-      "groupId": 3,
-      "itemId": 72040005,
-      "itemCount": 1,
-      "weight": 100
     },
     "4657": {
       "id": 4657,
@@ -5536,22 +4992,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4659": {
-      "id": 4659,
-      "dropId": 337065,
-      "groupId": 2,
-      "itemId": 72050004,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4660": {
-      "id": 4660,
-      "dropId": 337065,
-      "groupId": 3,
-      "itemId": 72050005,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4661": {
       "id": 4661,
       "dropId": 337065,
@@ -5567,22 +5007,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4663": {
-      "id": 4663,
-      "dropId": 337066,
-      "groupId": 2,
-      "itemId": 72060004,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4664": {
-      "id": 4664,
-      "dropId": 337066,
-      "groupId": 3,
-      "itemId": 72060005,
-      "itemCount": 1,
-      "weight": 100
     },
     "4665": {
       "id": 4665,
@@ -5600,22 +5024,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4667": {
-      "id": 4667,
-      "dropId": 337071,
-      "groupId": 2,
-      "itemId": 72010009,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4668": {
-      "id": 4668,
-      "dropId": 337071,
-      "groupId": 3,
-      "itemId": 72010012,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4669": {
       "id": 4669,
       "dropId": 337071,
@@ -5631,22 +5039,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4671": {
-      "id": 4671,
-      "dropId": 337072,
-      "groupId": 2,
-      "itemId": 72020009,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4672": {
-      "id": 4672,
-      "dropId": 337072,
-      "groupId": 3,
-      "itemId": 72020012,
-      "itemCount": 1,
-      "weight": 100
     },
     "4673": {
       "id": 4673,
@@ -5664,22 +5056,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4675": {
-      "id": 4675,
-      "dropId": 337073,
-      "groupId": 2,
-      "itemId": 72030009,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4676": {
-      "id": 4676,
-      "dropId": 337073,
-      "groupId": 3,
-      "itemId": 72030012,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4677": {
       "id": 4677,
       "dropId": 337073,
@@ -5695,22 +5071,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4679": {
-      "id": 4679,
-      "dropId": 337074,
-      "groupId": 2,
-      "itemId": 72040009,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4680": {
-      "id": 4680,
-      "dropId": 337074,
-      "groupId": 3,
-      "itemId": 72040012,
-      "itemCount": 1,
-      "weight": 100
     },
     "4681": {
       "id": 4681,
@@ -5728,22 +5088,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4683": {
-      "id": 4683,
-      "dropId": 337075,
-      "groupId": 2,
-      "itemId": 72050009,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4684": {
-      "id": 4684,
-      "dropId": 337075,
-      "groupId": 3,
-      "itemId": 72050012,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4685": {
       "id": 4685,
       "dropId": 337075,
@@ -5759,22 +5103,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4687": {
-      "id": 4687,
-      "dropId": 337076,
-      "groupId": 2,
-      "itemId": 72060009,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4688": {
-      "id": 4688,
-      "dropId": 337076,
-      "groupId": 3,
-      "itemId": 72060012,
-      "itemCount": 1,
-      "weight": 100
     },
     "4689": {
       "id": 4689,
@@ -5792,22 +5120,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4691": {
-      "id": 4691,
-      "dropId": 337081,
-      "groupId": 2,
-      "itemId": 72010016,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4692": {
-      "id": 4692,
-      "dropId": 337081,
-      "groupId": 3,
-      "itemId": 72010015,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4693": {
       "id": 4693,
       "dropId": 337081,
@@ -5823,22 +5135,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4695": {
-      "id": 4695,
-      "dropId": 337082,
-      "groupId": 2,
-      "itemId": 72020016,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4696": {
-      "id": 4696,
-      "dropId": 337082,
-      "groupId": 3,
-      "itemId": 72020015,
-      "itemCount": 1,
-      "weight": 100
     },
     "4697": {
       "id": 4697,
@@ -5856,22 +5152,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4699": {
-      "id": 4699,
-      "dropId": 337083,
-      "groupId": 2,
-      "itemId": 72030016,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4700": {
-      "id": 4700,
-      "dropId": 337083,
-      "groupId": 3,
-      "itemId": 72030015,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4701": {
       "id": 4701,
       "dropId": 337083,
@@ -5887,22 +5167,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4703": {
-      "id": 4703,
-      "dropId": 337084,
-      "groupId": 2,
-      "itemId": 72040016,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4704": {
-      "id": 4704,
-      "dropId": 337084,
-      "groupId": 3,
-      "itemId": 72040015,
-      "itemCount": 1,
-      "weight": 100
     },
     "4705": {
       "id": 4705,
@@ -5920,22 +5184,6 @@
       "itemCount": 150,
       "odds": 10000
     },
-    "4707": {
-      "id": 4707,
-      "dropId": 337085,
-      "groupId": 2,
-      "itemId": 72050016,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4708": {
-      "id": 4708,
-      "dropId": 337085,
-      "groupId": 3,
-      "itemId": 72050015,
-      "itemCount": 1,
-      "weight": 100
-    },
     "4709": {
       "id": 4709,
       "dropId": 337085,
@@ -5951,22 +5199,6 @@
       "itemId": 770004,
       "itemCount": 150,
       "odds": 10000
-    },
-    "4711": {
-      "id": 4711,
-      "dropId": 337086,
-      "groupId": 2,
-      "itemId": 72060016,
-      "itemCount": 1,
-      "weight": 100
-    },
-    "4712": {
-      "id": 4712,
-      "dropId": 337086,
-      "groupId": 3,
-      "itemId": 72060015,
-      "itemCount": 1,
-      "weight": 100
     },
     "4713": {
       "id": 4713,

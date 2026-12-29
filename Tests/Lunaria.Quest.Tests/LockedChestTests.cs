@@ -156,6 +156,70 @@ public sealed class LockedChestTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void FirstPickAwardsSkillPointsOnce()
+    {
+        var player = NextTo(PickedChest);
+        var instance = (uint)Placed(PickedChest).UnlockParam[0];
+        var difficulty = fixture.Data.LockPicking.Instance(instance)!.Difficulty;
+        var awarded = fixture.Data.Policy.LockPickingExperience[difficulty];
+        var nextLevel = fixture.Data.LockPicking.Levels[1];
+        var pointsAtNextLevel = nextLevel.TalentPointReward + fixture.Data.LockPicking.SupplementalPoints(nextLevel.ExpRequired);
+        var start = nextLevel.ExpRequired - awarded;
+        player.LockPicking.Load(player.LockPicking.Save with { Experience = start });
+        const WorldSkillTreeKind tree = WorldSkillTreeKind.LockPicking;
+
+        var request = new CSLockPickingActionReq { LockInstanceId = instance, DurabilityConsume = 1 };
+        Assert.False(player.LockPickingAction(request).IsSuccess);
+        Assert.Equal(start, player.LockPicking.Save.Experience);
+        Assert.Equal(0u, player.WorldSkills.Points(tree));
+
+        request.IsSuccess = true;
+        Assert.True(player.LockPickingAction(request).IsSuccess);
+        Assert.Equal(nextLevel.ExpRequired, player.LockPicking.Save.Experience);
+        Assert.Equal(pointsAtNextLevel, player.WorldSkills.Points(tree));
+
+        var completed = player.LockPicking.Save;
+        player.LockPicking.Load(completed);
+        Assert.True(player.LockPickingAction(request).IsSuccess);
+        Assert.Equal(completed.Experience, player.LockPicking.Save.Experience);
+        Assert.Equal(completed.Durability, player.LockPicking.Save.Durability);
+        Assert.Equal(pointsAtNextLevel, player.WorldSkills.Points(tree));
+    }
+
+    [Fact]
+    public void LockpickingEarnsPointsBetweenLevels()
+    {
+        var player = NextTo(PickedChest);
+        player.LockPicking.Load(player.LockPicking.Save with { Experience = 36 });
+
+        player.WorldSkillData();
+
+        Assert.Equal(1u, player.LockPickingData().Info.Level);
+        Assert.Equal(1u, player.WorldSkills.Points(WorldSkillTreeKind.LockPicking));
+    }
+
+    [Fact]
+    public void MaxLevelFundsAllRanksAfterReload()
+    {
+        const WorldSkillTreeKind tree = WorldSkillTreeKind.LockPicking;
+        var player = NextTo(PickedChest);
+        var levels = fixture.Data.LockPicking.Levels;
+        var nativePoints = (uint)levels.Sum(level => (long)level.TalentPointReward);
+        var treeCost = (uint)fixture.Data.WorldSkills.TotalPointCost(tree);
+        player.LockPicking.Load(player.LockPicking.Save with { Experience = levels[^1].ExpRequired });
+        player.WorldSkills.AddPoints(tree, nativePoints);
+
+        player.WorldSkillData();
+        Assert.Equal(treeCost, player.WorldSkills.Points(tree));
+
+        var restored = NextTo(PickedChest);
+        restored.LockPicking.Load(player.LockPicking.Save);
+        restored.WorldSkills.Load(player.WorldSkills.Save);
+        restored.WorldSkillData();
+        Assert.Equal(treeCost, restored.WorldSkills.Points(tree));
+    }
+
+    [Fact]
     public void EveryLockpickingObjectStartsLocked()
     {
         var player = new Player(1, fixture.Data);

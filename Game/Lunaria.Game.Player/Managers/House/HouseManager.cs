@@ -23,6 +23,7 @@ public sealed record HouseSystemState(uint Level, ulong Experience, uint TargetG
     public uint IntelLevel { get; init; } = 1;
     public ulong IntelExperience { get; init; }
     public long LastIntelClaimTime { get; init; }
+    public IReadOnlyDictionary<uint, uint> Fragments { get; init; } = new Dictionary<uint, uint>();
 }
 
 public sealed record HouseAttributes(uint Fame, uint Positive, uint Passenger)
@@ -80,6 +81,7 @@ public sealed partial class HouseManager(GameData assets) : TrackedObject
         if (_system.Level == 0 || _system.Level > assets.Houses.MaxSystemLevel || _system.LastClaimTime < 0
             || (_system.TargetGroup != 0 && assets.Houses.Targets(_system.TargetGroup).Count == 0)
             || assets.HouseDispatch.IntelLevel(_system.IntelLevel) is null || _system.LastIntelClaimTime < 0
+            || _system.Fragments.Any(pair => assets.HouseDispatch.Fragment(pair.Key) is not { } fragment || pair.Value > fragment.LimitNum)
             || _houses.Values.SelectMany(state => state.Characters).Distinct().Count() != _houses.Values.Sum(state => state.Characters.Count))
             throw new InvalidDataException("Invalid saved housing system state");
 

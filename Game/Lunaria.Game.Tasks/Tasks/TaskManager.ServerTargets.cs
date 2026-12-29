@@ -68,6 +68,14 @@ public sealed partial class TaskManager : TrackedObject
         return data;
     }
 
+    /// <summary>Complete a task from whichever step it is on, with its rewards and follow up tasks.</summary>
+    public TaskProgressResult? FinishTask(uint type, uint id)
+    {
+        if (!_processing.ContainsKey((type, id)) && !TryStart(type, id, bypassAcceptance: true)) return null;
+
+        return AdvancePast(type, id, _processing[(type, id)], assets.Tasks.Steps(type, id)[^1], 1, 1, []);
+    }
+
     public void ResetNamespace(uint type, IReadOnlySet<uint>? preservedTasks = null)
     {
         bool Preserved(uint id) => preservedTasks?.Contains(id) == true;

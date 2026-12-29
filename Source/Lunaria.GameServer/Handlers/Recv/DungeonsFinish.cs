@@ -9,7 +9,14 @@ public sealed class HandleDungeonsFinish
     [GameHandler(EClientServerCmds.CsDungeonsFinish)]
     public async Task OnPacket(NetContext ctx, CSDungeonsFinish req)
     {
-        var run = ctx.Player.Dungeons.Current;
+        var dungeons = ctx.Player.Dungeons;
+        if (dungeons.RetryHordeSettlement(req) is { } previous)
+        {
+            await ctx.SendSnapshotAsync(previous).ConfigureAwait(false);
+            return;
+        }
+
+        var run = dungeons.Current;
         // The client reads team_lv_before and team_lv_after as world levels (s_CSM_GDSUI_DungeonSettlementUI).
         var worldLevelBefore = ctx.Player.Progress.EarnedWorldLevel;
 
@@ -27,7 +34,7 @@ public sealed class HandleDungeonsFinish
             Result = 0,
             ContinuousTimes = run!.ContinuousTimes,
             TeamLvBefore = worldLevelBefore,
-            RemainCount = ctx.Player.Dungeons.RemainingClaims(req.DungeonsId, ctx.Player.UtcNow),
+            RemainCount = dungeons.RemainingClaims(req.DungeonsId, ctx.Player.UtcNow),
             HordeData = new HordeFinishDataRes { KillCount = req.HordeData?.KillCount ?? 0 }
         };
 
@@ -41,7 +48,7 @@ public sealed class HandleDungeonsFinish
                 .ConfigureAwait(false);
         }
 
-        await ctx.NotifyAsync(ctx.Player.Dungeons.ToDataNotification(ctx.Player.UtcNow))
+        await ctx.NotifyAsync(dungeons.ToDataNotification(ctx.Player.UtcNow))
             .ConfigureAwait(false);
 
         // The horde panel keeps its best score and claimed stars from SC_HORDE_DATA_NTF
@@ -56,6 +63,7 @@ public sealed class HandleDungeonsFinish
         // new level. Its notifications still follow the reply.
         var outcomes = ctx.Player.TasksBootstrapped ? ctx.Player.SettleServerTargets() : [];
         reply.TeamLvAfter = ctx.Player.Progress.EarnedWorldLevel;
+        if (horde is not null) dungeons.SaveHordeSettlement(req, reply);
         await ctx.SendSnapshotAsync(reply).ConfigureAwait(false);
 
         foreach (var outcome in outcomes)

@@ -8,6 +8,7 @@ public sealed record LockPickingSave
 {
     public bool Initialized { get; init; }
     public uint Experience { get; init; }
+    public uint SupplementalPointsGranted { get; init; }
     public uint Pins { get; init; }
     public uint Durability { get; init; }
     public uint MaxDurability { get; init; }
@@ -95,9 +96,21 @@ public sealed partial class LockPickingManager(LockPickingAssets assets) : Track
         return checked((uint)assets.Levels.Where(row => row.Id > before && row.Id <= after).Sum(row => (long)row.TalentPointReward));
     }
 
+    public bool IsCompleted(uint instance) => _state.CompletedLocks.Contains(instance);
+
+    public uint TakeSupplementalPoints()
+    {
+        var earned = assets.SupplementalPoints(_state.Experience);
+        var granted = _state.SupplementalPointsGranted;
+        if (earned <= granted) return 0;
+
+        _state = _state with { SupplementalPointsGranted = earned };
+        return earned - granted;
+    }
+
     public void Successful(uint instance = 0) => _state = _state with {
         Successes = (uint)Math.Min(uint.MaxValue, (ulong)_state.Successes + 1),
-        CompletedLocks = instance == 0 || _state.CompletedLocks.Contains(instance) ? _state.CompletedLocks
+        CompletedLocks = instance == 0 || IsCompleted(instance) ? _state.CompletedLocks
             : _state.CompletedLocks.Append(instance).Order().ToArray()
     };
 

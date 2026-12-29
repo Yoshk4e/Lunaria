@@ -2,6 +2,7 @@ using System.Text.Json;
 using Lunaria.Game.Player;
 using Lunaria.Game.Player.Persistence.Saves;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 using Xunit;
 
@@ -134,7 +135,7 @@ public sealed class WantedRoomNpcTests(QuestGameplayFixture fixture)
         for (var completed = false; !completed;)
         {
             var content = fixture.Data.Wanted.AdventureContent(next)!;
-            var dialog = content.Type == 2 ? content.DialogId.First() : LastDialogOf(content.DialogId.First());
+            var dialog = content.Type == WantedAdventureContentType.Choice ? content.DialogId.First() : LastDialogOf(content.DialogId.First());
             Assert.True(fixture.Data.Wanted.TryAdvanceAdventure(Adventure, content.Id, dialog, out next));
 
             (var code, completed) = Advance(player, content.Id, dialog);

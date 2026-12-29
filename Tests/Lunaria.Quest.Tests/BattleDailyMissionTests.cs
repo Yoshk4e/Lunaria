@@ -21,6 +21,9 @@ public sealed class BattleDailyMissionTests(QuestGameplayFixture fixture) : IAsy
     private const uint ExposeMission = 10;
     private const uint Skill = 3;
     private const uint Ultimate = 8;
+    private const uint BattleDamageGoal = 40108;
+    private const uint CumulativeDamageGoal = 40109;
+    private const ulong Enemy = 900;
 
     private readonly SqliteConnection _connection = new("Data Source=:memory:");
     private HandleBattleReports _handler = null!;
@@ -47,13 +50,18 @@ public sealed class BattleDailyMissionTests(QuestGameplayFixture fixture) : IAsy
         Assert.True(player.Roles.SetActive(1));
         player.GrantStarterState();
         player.Map.Load(100001001001, 0, [], [], (152669, 38242, 32211));
+        EnterExposeBattle(player);
+        return player;
+    }
+
+    private static void EnterExposeBattle(Player player)
+    {
         Assert.Equal(0, player.EnterBattle(new CSEnterBattle {
             BattleType = EBattleType.EnmBattleTypeExpose, BattleFieldId = Field, BattlePlayId = Field
         }));
         Assert.Equal(0, player.StartBattle(new CSStartBattle {
             BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypeExpose, BattleFieldId = Field
         }));
-        return player;
     }
 
     private static void Leave(Player player, EBattleResultType result) => Assert.Equal(0, player.LeaveBattle(new CSLeaveBattle {
@@ -117,6 +125,129 @@ public sealed class BattleDailyMissionTests(QuestGameplayFixture fixture) : IAsy
         Assert.Equal((int)EnmTextCode.EnmTextBattleVerifySegmentDuplicate, await Send(player, report.Clone()));
         Assert.Equal(1u, Progress(player, UltimateMission));
     }
+
+    [Fact]
+    public async Task CombatActionsCountInTheFinalDrain()
+    {
+        const uint parryGoal = 40103;
+        const uint stunGoal = 40105;
+        const uint dodgeGoal = 40106;
+        const uint reactionGoal = 40107;
+        const ulong enemy = 900;
+        var player = StartExposeBattle();
+        var battle = player.CurrentBattle!.Uid;
+        var actor = player.CurrentTeamMembers().First();
+        Leave(player, EBattleResultType.EnmBattleResultTypeSuccess);
+
+        var report = new CSBattleLogReport { BattleUid = battle, SegmentId = 1, StartFrame = 1, EndFrame = 1 };
+        report.Events.AddRange(new PBBattleEvent[] {
+            new() { FrameId = 1, SeqInFrame = 1, ParrySuccess = new() { InstId = actor } },
+            new() { FrameId = 1, SeqInFrame = 2, PerfectDodge = new() { InstId = actor, TargetInstId = enemy } },
+            new() { FrameId = 1, SeqInFrame = 3, StunTriggered = new() { InstId = actor, TargetInstId = enemy } },
+            new() { FrameId = 1, SeqInFrame = 4, ElementReaction = new() { InstId = actor, TargetInstId = enemy } },
+            new() { FrameId = 1, SeqInFrame = 5, ParryStreakReached = new() { InstId = actor, Count = 5 } },
+            new() { FrameId = 1, SeqInFrame = 6, ParrySuccess = new() { InstId = enemy } }
+        });
+
+        Assert.Equal(0, await Send(player, report));
+        Assert.Equal((int)EnmTextCode.EnmTextBattleVerifySegmentDuplicate, await Send(player, report.Clone()));
+
+        var achievements = player.AchievementData().AchievementList;
+        foreach (var goal in new[] { parryGoal, stunGoal, dodgeGoal, reactionGoal })
+            Assert.Equal(1ul, Assert.Single(achievements, row => row.AchievementId == goal).Progress);
+    }
+
+    [Fact]
+    public async Task MonsterKillsMatchListedArchetypes()
+    {
+        const uint monsterGoal = 40322;
+        const int firstArchetype = 35004;
+        const int secondArchetype = 35003;
+        const int otherArchetype = 35001;
+        var player = StartExposeBattle();
+        var actor = player.CurrentTeamMembers().First();
+        var report = new CSBattleLogReport { BattleUid = player.CurrentBattle!.Uid, SegmentId = 1, StartFrame = 1, EndFrame = 1 };
+        var deaths = new PBPawnDeathEvent[] {
+            new() { InstId = 901, KillerInstId = actor, CharacterId = firstArchetype },
+            new() { InstId = 902, KillerInstId = actor, CharacterId = secondArchetype },
+            new() { InstId = 903, KillerInstId = actor, CharacterId = otherArchetype },
+            new() { InstId = 904, KillerInstId = 903, CharacterId = firstArchetype }
+        };
+        report.Events.AddRange(deaths.Select((death, index) => new PBBattleEvent {
+            FrameId = 1, SeqInFrame = index + 1, PawnDeath = death
+        }));
+
+        Assert.Equal(0, await Send(player, report));
+
+        var achieved = Assert.Single(player.AchievementData().AchievementList, row => row.AchievementId == monsterGoal);
+        Assert.Equal(2ul, achieved.Progress);
+    }
+
+    [Fact]
+    public async Task DamageGoalUsesOneBattleThroughFinalDrain()
+    {
+        var player = StartExposeBattle();
+        var firstBattle = player.CurrentBattle!.Uid;
+        var member = player.CurrentTeamMembers().First();
+        const ulong partialDamage = 60 * BattleDamageRule.UnitsPerPoint;
+        const ulong remainingDamage = 40 * BattleDamageRule.UnitsPerPoint;
+
+        Assert.Equal(0, await Send(player, DamageSegment(firstBattle, 1, member, Enemy, partialDamage)));
+        Leave(player, EBattleResultType.EnmBattleResultTypeSuccess);
+        EnterExposeBattle(player);
+        Assert.Equal(0, await Send(player, DamageSegment(player.CurrentBattle!.Uid, 1, member, Enemy, partialDamage)));
+        Assert.Equal(0ul, AchievementProgress(player, BattleDamageGoal));
+
+        Assert.Equal(0, await Send(player, DamageSegment(firstBattle, 2, member, Enemy, remainingDamage)));
+
+        Assert.Equal(160ul, AchievementProgress(player, CumulativeDamageGoal));
+        Assert.Contains(player.DrainGameplayChanges().OfType<SCAchievementCompleteNotify>(),
+            completed => completed.AchievementId == BattleDamageGoal);
+    }
+
+    [Fact]
+    public async Task CumulativeDamagePreservesFractionalPoints()
+    {
+        var player = StartExposeBattle();
+        var battle = player.CurrentBattle!.Uid;
+        var member = player.CurrentTeamMembers().First();
+        const ulong halfPoint = BattleDamageRule.UnitsPerPoint / 2;
+
+        Assert.Equal(0, await Send(player, DamageSegment(battle, 1, member, Enemy, halfPoint)));
+        Assert.Equal(0ul, AchievementProgress(player, CumulativeDamageGoal));
+        player.GlobalEvents.Load(player.GlobalEvents.Save);
+
+        var segment = DamageSegment(battle, 2, member, Enemy, BattleDamageRule.UnitsPerPoint + halfPoint);
+        Assert.Equal(0, await Send(player, segment));
+        Assert.Equal((int)EnmTextCode.EnmTextBattleVerifySegmentDuplicate, await Send(player, segment.Clone()));
+        Assert.Equal(2ul, AchievementProgress(player, CumulativeDamageGoal));
+    }
+
+    [Fact]
+    public async Task DamageGoalsIgnoreHitsOnThePlayersTeam()
+    {
+        var player = StartExposeBattle();
+        var battle = player.CurrentBattle!.Uid;
+        var member = player.CurrentTeamMembers().First();
+        const ulong damage = 200 * BattleDamageRule.UnitsPerPoint;
+
+        Assert.Equal(0, await Send(player, DamageSegment(battle, 1, member, member, damage)));
+        Assert.Equal(0, await Send(player, DamageSegment(battle, 2, Enemy, member, damage)));
+
+        Assert.Equal(0ul, AchievementProgress(player, CumulativeDamageGoal));
+        Assert.Equal(0ul, AchievementProgress(player, BattleDamageGoal));
+    }
+
+    private static CSBattleLogReport DamageSegment(ulong battle, uint segment, ulong attacker, ulong target, ulong damage) => new() {
+        BattleUid = battle, SegmentId = segment, StartFrame = segment, EndFrame = segment,
+        Events = { new PBBattleEvent {
+            FrameId = segment, SeqInFrame = 1,
+            AttackHit = new PBAttackHitEvent { InstId = attacker, TargetInstIds = { target }, DamageValue = damage }
+        } }
+    };
+
+    private static ulong AchievementProgress(Player player, uint goal) =>
+        Assert.Single(player.AchievementData().AchievementList, row => row.AchievementId == goal).Progress;
 
     [Theory]
     [InlineData("0", "8", 1509, 8, true)]

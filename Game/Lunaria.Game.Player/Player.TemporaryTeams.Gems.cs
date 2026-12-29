@@ -46,6 +46,7 @@ public sealed partial class Player
         if (isActive)
             ActiveTemporaryTeam = active! with { Members = members };
 
+        if (kind != EnmTmpTeamType.Wanted) RefreshAchievements();
         reply.TmpTeamData = new TmpTeamData {
             TeamSrc = source.Clone(), TeamData = TemporaryTeamData(selection with { Members = members })
         };

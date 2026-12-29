@@ -110,6 +110,7 @@ public sealed partial class MapManager : TrackedObject
         TeleportId = 0;
         PreparedSpawn = preparedSpawn is not null && _assets.Maps.MapExists(preparedSpawn.MapId) ? preparedSpawn : null;
         ArrivedSpawn = arrivedSpawn is not null && arrivedSpawn.MapId == SpawnMap ? arrivedSpawn : null;
+        _locationSyncWorld = null;
         Phase = MapPhase.Idle;
         AcceptLoadedState();
     }

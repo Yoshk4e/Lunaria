@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Lunaria.Game.Player;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
@@ -50,6 +51,33 @@ public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
         Assert.Equal((OldTower, EnmHouseState.Unlocked), (tower.HouseId, tower.State));
         Assert.Equal(EnmHouseState.Invalid, player.Houses.State(NextIntelHouse));
         Assert.Equal(0, player.BuyHouse(OldTower).Code);
+    }
+
+    [Fact]
+    public void FragmentProgressSurvivesReloadAndUnlocksPurchase()
+    {
+        const uint fragmentId = 101;
+        var fragment = fixture.Data.HouseDispatch.Fragment(fragmentId)!;
+        var player = WithPizzeria(level: 1);
+        var reason = EnmItemReason.EnmItemChangeHouseDispatchReward;
+
+        player.GrantRewards([new ItemGrant(fragment.ItemId, fragment.LimitNum - 1)], reason);
+
+        Assert.Equal(EnmHouseState.Invalid, player.Houses.State(OldTower));
+        var saved = JsonSerializer.Deserialize<HouseSystemState>(JsonSerializer.Serialize(player.Houses.System));
+        var restored = WithPizzeria(level: 1);
+        restored.Houses.Load(restored.Houses.Houses.Values.ToArray(), saved);
+        Assert.Equal(fragment.LimitNum - 1, Assert.Single(restored.Houses.ToSystemInfo().FragmentList).Count);
+
+        restored.GrantRewards([new ItemGrant(fragment.ItemId, 2)], reason);
+
+        var progress = Assert.Single(restored.Houses.ToSystemInfo().FragmentList);
+        Assert.Equal(fragmentId, progress.FragId);
+        Assert.Equal(fragment.LimitNum, progress.Count);
+        Assert.Equal(EnmHouseState.Unlocked, restored.Houses.State(OldTower));
+        Assert.Contains(restored.DrainGameplayChanges().OfType<SCUpdateHouseInfoNtf>(),
+            update => update.HouseList.Any(house => house.HouseId == OldTower && house.State == EnmHouseState.Unlocked));
+        Assert.Equal(0, restored.BuyHouse(OldTower).Code);
     }
 
     [Fact]

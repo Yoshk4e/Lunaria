@@ -61,7 +61,10 @@ public sealed partial class GlobalEventManager(UnlockAssets assets) : TrackedObj
     {
         if (type == GlobalEventSub.UnlockFeature)
             return (ulong)UnlockAssets.NumericArgs(args).Count(feature => feature <= uint.MaxValue && FeatureMet((uint)feature, current, visiting));
-        return Math.Max(Value(type, args), current(type, args));
+        var recorded = Value(type, args);
+        // Keep fractional damage in the saved counter when progress is split across reports.
+        if (type == GlobalEventSub.CharacterDamageTotal) recorded /= BattleDamageRule.UnitsPerPoint;
+        return Math.Max(recorded, current(type, args));
     }
 
     public IReadOnlyList<uint> Conditions(Func<GlobalEventSub, IReadOnlyList<string>, ulong> current) =>

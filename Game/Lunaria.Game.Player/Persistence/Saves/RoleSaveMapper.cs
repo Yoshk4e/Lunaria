@@ -598,6 +598,7 @@ internal static class RoleSaveMapper
     internal static RoleSaveDocument.DungeonSave? CaptureDungeons(Player player) =>
         new RoleSaveDocument.DungeonSave {
             PendingRewards = player.Dungeons.PendingRewards.ToArray(),
+            LastHordeSettlement = player.Dungeons.LastHordeSettlement,
             Selections = player.Dungeons.Selections.Values.ToArray(),
             UnlockedGroups = player.Dungeons.UnlockedGroups.Order().ToArray(),
             Finishes = player.Dungeons.Finishes
@@ -699,6 +700,8 @@ internal static class RoleSaveMapper
             document.Talents.Select(row => (row.InstId, new TalentState(
                 row.Nodes.Select(node => new TalentNodeState(node.NodeId, node.Level, node.ExtraLevel))))),
             player.Characters);
+        foreach (var character in player.Characters.All)
+            player.RefreshExtraSkillLevels(character.InstId);
 
         player.Bag.Load(document.Bag.Select(row => new ItemStack {
             ItemId = row.ItemId,
@@ -851,7 +854,7 @@ internal static class RoleSaveMapper
                 } :
                 null,
             document.Dungeons?.Selections ?? [], document.Dungeons?.UnlockedGroups ?? [],
-            player.UtcNow);
+            player.UtcNow, document.Dungeons?.LastHordeSettlement);
         player.Dungeons.LoadPendingRewards(document.Dungeons?.PendingRewards ?? [], player.UtcNow);
         player.DropOpenWorldRunOnLogin();
         player.LeaveStrandedDungeonMap();
@@ -913,6 +916,7 @@ internal static class RoleSaveMapper
                 CoinsTotal = run.CoinsTotal,
                 CoinsCurrent = run.CoinsCurrent,
                 ReviveCount = run.ReviveCount,
+                ClearedAdventureBattlefield = run.ClearedAdventureBattlefield,
                 ResetPoint = run.ResetPoint is { } point ?
                     new RoleSaveDocument.WantedResetPointSave {
                         Id = point.Id,
@@ -962,7 +966,9 @@ internal static class RoleSaveMapper
                         adventure.AdventureId, adventure.ContentId, adventure.DialogId, adventure.OptionResult))
                     .ToList(),
                 run.Shops, run.Uid, run.NextEvents, run.RedeemedSteps, run.Suspended,
-                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards);
+                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards) {
+                ClearedAdventureBattlefield = run.ClearedAdventureBattlefield
+            };
 
     private static TeamState ToTeamState(RoleSaveDocument.TeamSave team) => new() {
         TeamId = team.TeamId,

@@ -15,12 +15,12 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
 {
     private GameData Assets => fixture.Data;
 
-    private Player AtAction(ulong id, uint type = TaskAssets.QuestMain)
+    private Player AtAction(ulong id, uint type = TaskAssets.QuestMain, TimeProvider? clock = null)
     {
         var step = Assets.Tasks.StepOfAction(type, id);
         var task = Assets.Tasks.TaskOfStep(type, step);
         Assert.NotEqual(0u, task);
-        var player = new Player(1, Assets);
+        var player = new Player(1, Assets, clock);
         player.Tasks.Load([(type, task, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
         return player;
     }
@@ -153,6 +153,32 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void RaceQuestWaitsForACompletedRetry()
+    {
+        const ulong raceAction = 2112003000;
+        const ulong track = 2;
+        const uint rider = 1502;
+        const uint unfinishedTime = 0;
+        const uint finishTimeMs = 1000;
+        var clock = new RaceClock();
+        var player = AtAction(raceAction, clock: clock);
+
+        Assert.Equal(0, player.UnlockHorseTrack(track).Result);
+        Assert.Equal(0, player.JoinHorseTrack(track, rider).Result);
+        Assert.Equal(0, player.StartHorseRace(track, rider).Result);
+        Assert.Equal(0, player.SubmitHorseRace(track, unfinishedTime).Result);
+        Assert.DoesNotContain(player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions),
+            row => row.ActionId == raceAction);
+
+        Assert.Equal(0, player.StartHorseRace(track, rider).Result);
+        clock.Now += TimeSpan.FromMilliseconds(finishTimeMs);
+        Assert.Equal(0, player.SubmitHorseRace(track, finishTimeMs).Result);
+        Assert.Equal(0, player.SubmitHorseRace(track, finishTimeMs).Result);
+        var actions = player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions);
+        Assert.Equal(1u, Assert.Single(actions, row => row.ActionId == raceAction).Progress);
+    }
+
+    [Fact]
     public void LockTargetWaitsForTheNamedLock()
     {
         var player = AtAction(8030500200);
@@ -218,7 +244,7 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     public void ScriptResetHonorsItsActivationFlag(bool active)
     {
         var action = Assets.Tasks.ServerTargetActions((int)ServerTarget.ResetTask)
-            .First(row => row.ServerParam3 == (active ? "1" : "0"));
+            .First(row => row.ServerParam3 == (active ? "1" : "0") && (!active || Resettable(row)));
         var player = AtAction(action.Id, action.TaskType);
         Assert.True(TargetParameter.TryCount(action.ServerParam1, out var destination));
         Assert.True(TargetParameter.TryCount(action.ServerParam2, out var type));
@@ -226,6 +252,9 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         Assert.Equal(active, player.Tasks.TaskDataOf(type, destination)!.IsActivated);
         Assert.True(player.Tasks.HasAppliedEffect(action.TaskType, action.Id));
     }
+
+    private bool Resettable(Lunaria.Game.Resources.Tables.PTaskActionsTyped row) =>
+        Assets.Tasks.Definition(uint.Parse(row.ServerParam2), uint.Parse(row.ServerParam1))!.Resettable == 1;
 
     private static string SettingValue(Player player, uint key) => player.Settings.Query().Modules
         .SelectMany(module => module.Settings).Single(setting => setting.Key == key).Value.ToStringUtf8();
@@ -330,6 +359,70 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     }
 
     [Theory]
+    [InlineData(267001001001ul, false)]
+    [InlineData(100001001001ul, true)]
+    public void TheStudyAfterTheResearchSocietyOnlyFailsBackInTheOpenWorld(ulong map, bool fails)
+    {
+        const uint quest = 70112;
+        const ulong scene = 70112010, study = 70112009, arrival = 7011200900;
+        var player = AtAction(arrival);
+        player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+        Assert.Equal(0, player.Map.FinishEnter());
+
+        Assert.Equal(fails, player.SettleMapArrival(map).Any(result => result.Progress.TaskFailed));
+        Assert.Equal(fails ? scene : study, player.Tasks.ToPlayerTaskData().ProcessingTasks.Single(task => task.TaskId == quest).CurrentStep.StepId);
+        if (fails) return;
+
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, arrival, 1).Code);
+        Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, quest));
+    }
+
+    /// <summary>A guard that names the map its own step plays on would fail the step on arrival.</summary>
+    [Theory]
+    [InlineData("QuestMain", TaskAssets.QuestMain)]
+    [InlineData("POIQuest", TaskAssets.POIQuest)]
+    public void MapGuardsHoldWhileTheRoleIsWhereTheStepPlays(string name, uint type)
+    {
+        var maps = Rows("P_MapDataTable").Select(row => row.GetProperty("id").GetUInt64()).Where(Assets.Maps.IsPlayable).ToArray();
+        var failures = new List<string>();
+        var tested = 0;
+
+        foreach (var row in Rows("P_TaskSteps_" + name))
+        {
+            var step = row.GetProperty("id").GetUInt64();
+            var guards = Assets.Tasks.FailureActions(type, step).Select(id => Assets.Tasks.Action(type, id)!)
+                .Where(action => action.ServerTargetType == (int)ServerTarget.MapState).ToArray();
+            if (guards.Length == 0 || Assets.Tasks.TaskOfStep(type, step) == 0) continue;
+
+            foreach (var action in Assets.Tasks.Actions(type, step).Select(id => Assets.Tasks.Action(type, id)!))
+            {
+                var map = maps.FirstOrDefault(id => TaskManager.MatchesMap((ulong)action.MapId, id));
+                // Waiting for a subquest names the world the player returns to once it is done.
+                if (map == 0 || guards.Any(guard => TaskManager.MatchesMap(guard.ServerParam1, map))) continue;
+
+                var player = AtAction(action.Id, type);
+                player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+                Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+                Assert.Equal(0, player.Map.FinishEnter());
+                if (player.SettleServerTargets().Any(result => result.Progress.TaskFailed)) failures.Add($"{step} on {map}");
+                tested++;
+            }
+        }
+
+        Assert.True(tested > 0);
+        Assert.True(failures.Count == 0, $"{failures.Count}/{tested}: {string.Join(", ", failures)}");
+    }
+
+    private JsonElement[] Rows(string table)
+    {
+        using var document = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixture.AssetsPath, "tables", table + ".json")));
+        var root = document.RootElement.Clone();
+        if (root.ValueKind == JsonValueKind.Object && root.EnumerateObject().Count() == 1) root = root.EnumerateObject().First().Value;
+        return root.ValueKind == JsonValueKind.Array ? [.. root.EnumerateArray()] : [.. root.EnumerateObject().Select(row => row.Value)];
+    }
+
+    [Theory]
     [InlineData(ServerTarget.ShopPurchase)]
     public void SuccessfulGameplayEventsSatisfyTheirNativeObjectives(ServerTarget target)
     {
@@ -344,5 +437,11 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         }
         player.RecordTaskEvent(target, expected == 0 ? 1ul : expected);
         Assert.Contains(player.SettleServerTargets(), result => result.Progress.SettledActions.Any(row => row.ActionId == action.Id));
+    }
+
+    private sealed class RaceClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = new(2026, 12, 29, 12, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => Now;
     }
 }

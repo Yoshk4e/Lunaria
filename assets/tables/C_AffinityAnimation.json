@@ -1,0 +1,239 @@
+{
+  "C_AffinityAnimation": {
+    "100000": {
+      "id": 100000,
+      "name": 1951000128,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_006.T_AffinityUI_Action_006",
+      "animType": 2,
+      "interactionType": 2
+    },
+    "100401": {
+      "id": 100401,
+      "name": 1951000131,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_001.T_AffinityUI_Action_001",
+      "scenarioId": 31332,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 95.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 147.46182250976562,
+      "offsetYaw": -3.4017810821533203
+    },
+    "100402": {
+      "id": 100402,
+      "name": 1951000129,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_004.T_AffinityUI_Action_004",
+      "animType": 2,
+      "interactionType": 3
+    },
+    "100801": {
+      "id": 100801,
+      "name": 1951000134,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_000.T_AffinityUI_Action_000",
+      "scenarioId": 31331,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 65.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 69.30236053466797,
+      "offsetYaw": -4.269986629486084
+    },
+    "100301": {
+      "id": 100301,
+      "name": 1951000132,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_005.T_AffinityUI_Action_005",
+      "scenarioId": 31334,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 110.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 88.8102035522461,
+      "offsetYaw": 0.12257831543684006
+    },
+    "150101": {
+      "id": 150101,
+      "name": 1951000129,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_004.T_AffinityUI_Action_004",
+      "animType": 2,
+      "interactionType": 3
+    },
+    "150501": {
+      "id": 150501,
+      "name": 1951000130,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_007.T_AffinityUI_Action_007",
+      "scenarioId": 79991,
+      "animType": 2,
+      "interactionType": 4
+    },
+    "150502": {
+      "id": 150502,
+      "name": 1951000129,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_004.T_AffinityUI_Action_004",
+      "animType": 2,
+      "interactionType": 3
+    },
+    "150401": {
+      "id": 150401,
+      "name": 1951000133,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_003.T_AffinityUI_Action_003",
+      "scenarioId": 31333,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 360.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 300.0,
+      "offsetYaw": 40.0
+    },
+    "150301": {
+      "id": 150301,
+      "name": 1951000135,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_002.T_AffinityUI_Action_002",
+      "scenarioId": 31330,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 150.0,
+      "checkHeight": 190.0,
+      "offsetDistance": 0.0,
+      "offsetYaw": 0.0
+    },
+    "100901": {
+      "id": 100901,
+      "name": 1951000129,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_004.T_AffinityUI_Action_004",
+      "animType": 2,
+      "interactionType": 3
+    },
+    "150701": {
+      "id": 150701,
+      "name": 1951000231,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_010.T_AffinityUI_Action_010",
+      "scenarioId": 31335,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 90.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 129.5159149169922,
+      "offsetYaw": -6.221971035003662
+    },
+    "150201": {
+      "id": 150201,
+      "name": 1951000232,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_008.T_AffinityUI_Action_008",
+      "scenarioId": 31337,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 70.0,
+      "checkHeight": 190.0,
+      "offsetDistance": 77.78860473632812,
+      "offsetYaw": 5.063796043395996
+    },
+    "101301": {
+      "id": 101301,
+      "name": 1951000233,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Action/T_AffinityUI_Action_011.T_AffinityUI_Action_011",
+      "scenarioId": 880000,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 75.0,
+      "checkHeight": 260.0,
+      "offsetDistance": 87.94999694824219,
+      "offsetYaw": -1.2881245613098145
+    },
+    "101601": {
+      "id": 101601,
+      "name": 1951000234,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_016.T_AffinityUI_Icon_016",
+      "scenarioId": 880001,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 75.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 95.5999984741211,
+      "offsetYaw": 2.253422975540161
+    },
+    "101401": {
+      "id": 101401,
+      "name": 1951000235,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_014.T_AffinityUI_Icon_014",
+      "scenarioId": 880002,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 75.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 87.06400299072266,
+      "offsetYaw": 6.528088092803955
+    },
+    "101101": {
+      "id": 101101,
+      "name": 1951000236,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_010.T_AffinityUI_Icon_010",
+      "scenarioId": 880003,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 75.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 76.9000015258789,
+      "offsetYaw": 1.0559440851211548
+    },
+    "100701": {
+      "id": 100701,
+      "name": 1951000237,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_013.T_AffinityUI_Icon_013",
+      "scenarioId": 880004,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 150.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 109.15924072265625,
+      "offsetYaw": -11.064956665039062
+    },
+    "100601": {
+      "id": 100601,
+      "name": 1951000238,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_009.T_AffinityUI_Icon_009",
+      "scenarioId": 880005,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 80.0,
+      "checkHeight": 190.0,
+      "offsetDistance": 111.74826049804688,
+      "offsetYaw": -4.37932014465332
+    },
+    "100501": {
+      "id": 100501,
+      "name": 1951000239,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_011.T_AffinityUI_Icon_011",
+      "scenarioId": 880006,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 120.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 100.0,
+      "offsetYaw": -4.150623321533203
+    },
+    "101001": {
+      "id": 101001,
+      "name": 1951000240,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_012.T_AffinityUI_Icon_012",
+      "scenarioId": 880007,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 80.0,
+      "checkHeight": 200.0,
+      "offsetDistance": 90.22000122070312,
+      "offsetYaw": 1.2722218036651611
+    },
+    "150901": {
+      "id": 150901,
+      "name": 1951000241,
+      "iconPath": "/Game/UI/Common/Atlas/Icon/AffinityUI/Icon/T_AffinityUI_Icon_015.T_AffinityUI_Icon_015",
+      "scenarioId": 880008,
+      "animType": 2,
+      "interactionType": 5,
+      "checkRadius": 70.0,
+      "checkHeight": 180.0,
+      "offsetDistance": 74.61000061035156,
+      "offsetYaw": 1.106296181678772
+    }
+  }
+}

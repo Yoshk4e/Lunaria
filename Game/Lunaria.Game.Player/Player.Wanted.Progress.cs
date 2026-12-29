@@ -5,6 +5,14 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    private void RecordWantedRoomClear()
+    {
+        var entry = assets.Wanted.Entry(Wanted.CurrentEntryId)!;
+        var poster = assets.Wanted.Poster(entry.WantedPosterId)!;
+        var rules = assets.Unlocks.WantedRoomClearEvents(poster.WantedMode, Wanted.CurrentEventId);
+        if (rules.Count > 0) RecordProgress(rules, 1);
+    }
+
     public SCWantedAwardRefreshRsp RefreshWantedAward(uint wantedId, uint awardId, ulong uid)
     {
         using var operation = BeginOperation();
@@ -42,7 +50,11 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         var result = Wanted.ActivateTalent(id);
-        if (result == 0) NotifyWantedTalent(assets.WantedProgress.Node(id)!.TreeId);
+        if (result == 0)
+        {
+            NotifyWantedTalent(assets.WantedProgress.Node(id)!.TreeId);
+            RefreshAchievements();
+        }
         return new() { Result = result, NodeId = id };
     }
 

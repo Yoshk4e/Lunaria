@@ -43,7 +43,8 @@ public sealed partial class HuntManager(HuntAssets assets) : TrackedObject
     public HuntBook Book() => new() { CurHuntId = _state.Current, HuntEntries = { _state.Entries.Select(ToProto) } };
 
     public static HuntEntry ToProto(HuntEntryState entry) => new() {
-        HuntId = entry.Id, Status = entry.Status, StageId = entry.Stage,
+        HuntId = entry.Id, Status = entry.Status,
+        StageId = entry.Status == EnmHuntStatus.Completed ? 0 : entry.Stage,
         Nodes = { entry.Nodes.Select(row => new HuntNode { NodeId = row.Id, Status = row.Status }) }
     };
 
@@ -80,8 +81,7 @@ public sealed partial class HuntManager(HuntAssets assets) : TrackedObject
             var first = assets.Hunt(id)!.StageIdList.First();
 
             entry = new(id, EnmHuntStatus.Accepted, first,
-                    assets.Stage(first)!.NodeIdList.Select(node => new HuntNodeState(node, EnmHuntNodeStatus.Active)).ToArray())
-                { Completions = entry?.Completions ?? 0 };
+                    assets.Stage(first)!.NodeIdList.Select(node => new HuntNodeState(node, EnmHuntNodeStatus.Active)).ToArray()) { Completions = entry?.Completions ?? 0 };
         }
         Store(entry with { Status = EnmHuntStatus.Accepted });
         _state = _state with { Current = id };
@@ -125,13 +125,26 @@ public sealed partial class HuntManager(HuntAssets assets) : TrackedObject
 
     public int CheckUnlock(uint id, uint stage)
     {
-        if (Entry(id) is not { Status: EnmHuntStatus.Accepted } entry) return (int)EnmTextCode.EnmTextHuntEntryStatusInvalid;
-
-        var stages = assets.Hunt(id)!.StageIdList;
-        var current = stages.IndexOf(entry.Stage);
-        if (current + 1 >= stages.Count || stages[current + 1] != stage) return (int)EnmTextCode.EnmTextHuntStageNotFound;
+        if (Entry(id) is not { } entry || entry.Status is not (EnmHuntStatus.Accepted or EnmHuntStatus.Completed))
+            return (int)EnmTextCode.EnmTextHuntEntryStatusInvalid;
+        if (IsUnlockReplay(entry, stage)) return 0;
+        if (entry.Stage != stage) return (int)EnmTextCode.EnmTextHuntStageNotFound;
 
         return StageComplete(entry) ? 0 : (int)EnmTextCode.EnmTextHuntStageProgressNotEnough;
+    }
+
+    public bool IsUnlockReplay(HuntEntryState entry, uint stage)
+    {
+        if (entry.Status == EnmHuntStatus.Completed) return stage == entry.Stage;
+        var stages = assets.Hunt(entry.Id)!.StageIdList;
+        var current = stages.IndexOf(entry.Stage);
+        return current > 0 && stage == stages[current - 1];
+    }
+
+    public uint NextStage(HuntEntryState entry)
+    {
+        var stages = assets.Hunt(entry.Id)!.StageIdList;
+        return stages.ElementAtOrDefault(stages.IndexOf(entry.Stage) + 1);
     }
 
     public void Unlock(uint id, uint stage)
@@ -149,10 +162,14 @@ public sealed partial class HuntManager(HuntAssets assets) : TrackedObject
         });
     }
 
-    public IReadOnlyList<uint> Reconcile(Func<uint, uint, bool> finished)
+    public void Complete(HuntEntryState entry)
     {
-        var completed = new List<uint>();
+        Store(entry with { Status = EnmHuntStatus.Completed, Completions = checked(entry.Completions + 1) });
+        if (_state.Current == entry.Id) _state = _state with { Current = 0 };
+    }
 
+    public void Reconcile(Func<uint, uint, bool> finished)
+    {
         foreach (var original in _state.Entries.Where(row => row.Status == EnmHuntStatus.Accepted).ToArray())
         {
             var entry = original with {
@@ -164,18 +181,8 @@ public sealed partial class HuntManager(HuntAssets assets) : TrackedObject
             Store(entry);
             if (!StageComplete(entry)) continue;
 
-            var stages = assets.Hunt(entry.Id)!.StageIdList;
-            var index = stages.IndexOf(entry.Stage);
-
-            if (index + 1 < stages.Count)
-            {
-                if (assets.Stage(stages[index + 1])!.AutoUnlock != 0) Unlock(entry.Id, stages[index + 1]);
-                continue;
-            }
-            Store(entry with { Status = EnmHuntStatus.Completed, Completions = checked(entry.Completions + 1) });
-            if (_state.Current == entry.Id) _state = _state with { Current = 0 };
-            completed.Add(entry.Id);
+            var next = NextStage(entry);
+            if (next != 0 && assets.Stage(next)!.AutoUnlock != 0) Unlock(entry.Id, next);
         }
-        return completed;
     }
 }

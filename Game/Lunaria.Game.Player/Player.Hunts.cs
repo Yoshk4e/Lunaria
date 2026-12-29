@@ -82,13 +82,38 @@ public sealed partial class Player
     public SCHuntUnlockStageRsp UnlockHuntStage(uint id, uint stage)
     {
         using var operation = BeginOperation();
+        RefreshHuntProgress();
         var code = Hunts.CheckUnlock(id, stage);
-        if (code == 0) code = HuntTaskCapacity(stage);
         if (code != 0) return new() { Result = code };
 
-        Hunts.Unlock(id, stage);
+        var entry = Hunts.Entry(id)!;
+        if (Hunts.IsUnlockReplay(entry, stage)) return new() { Entry = HuntManager.ToProto(entry) };
+
+        var next = Hunts.NextStage(entry);
+        if (next == 0) return CompleteHunt(entry);
+
+        code = HuntTaskCapacity(next);
+        if (code != 0) return new() { Result = code };
+
+        Hunts.Unlock(id, next);
         RefreshHuntProgress();
         return new() { Entry = HuntManager.ToProto(Hunts.Entry(id)!) };
+    }
+
+    private SCHuntUnlockStageRsp CompleteHunt(HuntEntryState entry)
+    {
+        Hunts.Complete(entry);
+        var delivery = GrantRewards(assets.Hunts.Rewards(entry.Id), EnmItemReason.EnmItemChangeTask);
+        foreach (var message in delivery.Presentation) _changes.Add(message);
+
+        RecordProgress(assets.Unlocks.CountEvents(GlobalEventSub.HuntFinishIncr)
+            .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.HuntFinishIncr, entry.Id)), 1);
+
+        foreach (var board in Hunts.Save.Boards.Where(board => assets.Hunts.Board(board.Id)!.HuntIds.Contains(entry.Id)))
+            if (board.Columns.Any(column => column.Hunt == 0 && column.RefreshAt <= UtcNow.ToUnixTimeSeconds()))
+                NotifyHuntBoard(board.Id);
+
+        return new() { Entry = HuntManager.ToProto(Hunts.Entry(entry.Id)!) };
     }
 
     public SCHuntBoardColumnSpeedUpRsp SpeedUpHuntBoard(uint board, uint column)
@@ -123,18 +148,35 @@ public sealed partial class Player
 
     private void CancelHuntTask(PHuntNodeTable node)
     {
-        if (Tasks.CancelTask(node.TaskType, node.TaskId) is {} removed)
-            _changes.Add(new SCTaskProgressUpdateNtf
-                { UpdatedData = removed, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeRemoved });
+        if (Tasks.CancelTask(node.TaskType, node.TaskId) is { } removed)
+            _changes.Add(new SCTaskProgressUpdateNtf { UpdatedData = removed, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeRemoved });
     }
 
-    private void NotifyHuntEntry(uint id) => _changes.Add(new SCHuntEntryUpdateNtf
-        { UpdateType = EnmHuntUpdateType.Update, HuntEntries = { HuntManager.ToProto(Hunts.Entry(id)!) } });
+    private void NotifyHuntEntry(uint id) => _changes.Add(new SCHuntEntryUpdateNtf { UpdateType = EnmHuntUpdateType.Update, HuntEntries = { HuntManager.ToProto(Hunts.Entry(id)!) } });
 
-    private void NotifyHuntBoard(uint id) => _changes.Add(new SCHuntBoardColumnUpdateNtf {
-        BoardId = id, UpdateType = EnmHuntUpdateType.Update,
-        Columns = { HuntManager.ToProto(Hunts.RefreshBoard(id, UtcNow, RandomSources.Loot)).Columns }
-    });
+    private void NotifyHuntBoard(uint id) => _changes.Add(HuntBoardUpdate(Hunts.RefreshBoard(id, UtcNow, RandomSources.Loot)));
+
+    private static SCHuntBoardColumnUpdateNtf HuntBoardUpdate(HuntBoardState board) => new() {
+        BoardId = board.Id, UpdateType = EnmHuntUpdateType.Update,
+        Columns = { board.Columns.Select(HuntManager.ToProto) }
+    };
+
+    private IEnumerable<SCHuntBoardColumnUpdateNtf> RefreshDueHuntBoards(DateTimeOffset now)
+    {
+        var timestamp = now.ToUnixTimeSeconds();
+        foreach (var board in Hunts.Save.Boards)
+            if (board.Columns.Any(column => column.RefreshAt > 0 && column.RefreshAt <= timestamp))
+                yield return HuntBoardUpdate(Hunts.RefreshBoard(board.Id, now, RandomSources.Loot));
+    }
+
+    private void NotifyHuntNodes(HuntEntry previous, HuntEntry current)
+    {
+        var oldStatus = previous.Nodes.ToDictionary(node => node.NodeId, node => node.Status);
+        var changes = current.Nodes.Where(node => oldStatus.TryGetValue(node.NodeId, out var old) && old != node.Status).ToArray();
+        if (changes.Length == 0) return;
+
+        _changes.Add(new SCHuntNodeUpdateNtf { HuntId = current.HuntId, UpdateType = EnmHuntUpdateType.Update, Nodes = { changes } });
+    }
 
     internal void RefreshHuntProgress()
     {
@@ -145,7 +187,7 @@ public sealed partial class Player
         try
         {
             var before = Hunts.Save.Entries.ToDictionary(row => row.Id, HuntManager.ToProto);
-            var completed = Hunts.Reconcile(Tasks.IsFinished);
+            Hunts.Reconcile(Tasks.IsFinished);
 
             foreach (var entry in Hunts.Save.Entries)
             {
@@ -155,26 +197,16 @@ public sealed partial class Player
                 if (entry.Status == EnmHuntStatus.Accepted)
                     foreach (var node in entry.Nodes.Where(row => row.Status == EnmHuntNodeStatus.Active)
                                  .Select(row => assets.Hunts.Node(row.Id)))
-                        if (Tasks.StartTask(node.TaskType, node.TaskId) is {} started)
-                            _changes.Add(new SCTaskProgressUpdateNtf
-                                { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
-                if (!before.TryGetValue(entry.Id, out var previous) || !previous.Equals(HuntManager.ToProto(entry))) NotifyHuntEntry(entry.Id);
+                        if (Tasks.StartTask(node.TaskType, node.TaskId) is { } started)
+                            _changes.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
+                var current = HuntManager.ToProto(entry);
+                if (before.TryGetValue(entry.Id, out var previous))
+                {
+                    if (previous.Equals(current)) continue;
+                    NotifyHuntNodes(previous, current);
+                }
+                NotifyHuntEntry(entry.Id);
             }
-
-            foreach (var id in completed)
-            {
-                var delivery = GrantRewards(assets.Hunts.Rewards(id), EnmItemReason.EnmItemChangeTask);
-                foreach (var message in delivery.Presentation) _changes.Add(message);
-
-                RecordProgress(
-                    assets.Unlocks.CountEvents(GlobalEventSub.HuntFinishIncr)
-                        .Concat(assets.Unlocks.ArgEvents(GlobalEventSub.HuntFinishIncr, id)), 1);
-            }
-
-            if (completed.Count > 0)
-                foreach (var board in Hunts.Save.Boards.Where(board => assets.Hunts.Board(board.Id)!.HuntIds.Any(completed.Contains)))
-                    if (board.Columns.Any(column => column.Hunt == 0 && column.RefreshAt <= UtcNow.ToUnixTimeSeconds()))
-                        NotifyHuntBoard(board.Id);
         }
         finally
         {

@@ -105,6 +105,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PAffinityGift> PAffinityGift = [];
     internal readonly Dictionary<string, PAffinityAssistantPos> PAffinityAssistantPos = [];
     internal readonly Dictionary<string, CAffinityCharacterBaseInfo> CAffinityCharacterBaseInfo = [];
+    internal readonly Dictionary<string, CAffinityAnimation> CAffinityAnimation = [];
     internal readonly Dictionary<string, PTextMaskTable> PTextMaskTable = [];
     internal readonly Dictionary<string, PAffinityCommon> PAffinityCommon = [];
     internal readonly Dictionary<string, PAffinityEvent> PAffinityEvent = [];
@@ -177,6 +178,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PDungeonsTypeTable> PDungeonsTypeTable = [];
     internal readonly Dictionary<string, PRepeatableDungeonsGroupTable> PRepeatableDungeonsGroupTable = [];
     internal readonly Dictionary<string, SDungeonDropTable> SDungeonDropTable = [];
+    internal readonly Dictionary<string, SImplementDropTable> SImplementDropTable = [];
     internal readonly Dictionary<string, CFixedAttributeTable> CFixedAttributeTable = [];
     internal readonly Dictionary<string, PBreakLimitTable> PBreakLimitTable = [];
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
@@ -208,6 +210,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PHouseTargetTable> PHouseTargetTable = [];
     internal readonly Dictionary<string, PHouseDispatchTable> PHouseDispatchTable = [];
     internal readonly Dictionary<string, PHouseDispatchEffectTable> PHouseDispatchEffectTable = [];
+    internal readonly Dictionary<string, PHouseFragment> PHouseFragment = [];
     internal readonly Dictionary<string, PHouseCharacterTable> PHouseCharacterTable = [];
     internal readonly Dictionary<string, PHouseGlobalEffectTable> PHouseGlobalEffectTable = [];
     internal readonly Dictionary<string, PIntelCenterConfig> PIntelCenterConfig = [];
@@ -337,8 +340,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PWPAdvDialogTable> PWPAdvDialogTable = [];
     internal readonly Dictionary<string, PWPAdvOptionTable> PWPAdvOptionTable = [];
     internal readonly Dictionary<string, PWPAdventureTable> PWPAdventureTable = [];
+    internal readonly Dictionary<string, PWPAwardGroup> PWPAwardGroup = [];
     internal readonly Dictionary<string, PWPShop> PWPShop = [];
     internal readonly Dictionary<string, PWPSwitch> PWPSwitch = [];
+    internal readonly Dictionary<string, PWPZombieContent> PWPZombieContent = [];
     internal readonly Dictionary<string, PWPTalentTable> PWPTalentTable = [];
     internal readonly Dictionary<string, PWPTalentNodeTable> PWPTalentNodeTable = [];
     internal readonly Dictionary<string, PWPCreditTable> PWPCreditTable = [];
@@ -376,6 +381,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public InsideAttributeAssets Inside { get; private set; } = null!;
     public GlobalConfigAssets GlobalConfig { get; private set; } = null!;
     public RoleNamingAssets RoleNaming { get; private set; } = null!;
+    public WantedBattleAwardAssets WantedBattleAwards { get; private set; } = null!;
     public WantedCreatureAssets WantedCreatures { get; private set; } = null!;
     public WantedEventPoolAssets WantedEventPools { get; private set; } = null!;
     public WantedGemAssets WantedGems { get; private set; } = null!;
@@ -531,7 +537,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Skills = new SkillAssets(PSkillGrowthTable, PSkillGrowthCostTable, Items, Policy.SkillCostItemOverrides);
 
         Talents = new TalentAssets(PTalentTemplateTable, PTalentNodeTable,
-            PTalentSkillContentTable, PTalentAttributeContentTable, Inside);
+            PTalentSkillContentTable, PTalentAttributeContentTable, PSkillGrowthTable, Inside);
         Guides = new GuideAssets(PGraphicGuideTable);
 
         Drops = new DropAssets(PFixedDropTable, PDropTableMono);
@@ -649,7 +655,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Store = new StoreAssets(PStoreTableGift.Values.Concat<PStoreTable>(PStoreTableItem.Values), Items);
         Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices,
             SignGifts, Policy.SignGiftBindDiamondPrices, Store, Policy.StoreGiftBindDiamondPrices, Policy.ChargeCheckout);
-        DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
+        DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items,
+            new ImplementDropAssets(PDropTableSystem.Values, SImplementDropTable.Values, PSubEquipmentTable.Values, Items));
 
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,
             CRepeatableDungeonsBattleTable, PRepeatableDungeonsGroupTable, DungeonRewards);
@@ -662,6 +669,11 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PWantedPosterRevive,
             PWPAdventureTable, PWPAdvContentTable, PWPAdvDialogTable, PWPAdvOptionTable,
             PWantedPosterConfig, PWantedPosterEffect, SWantedPosterAwardTable, PDropTableSystem, Items);
+        foreach (var (effect, award) in Policy.Wanted.AdventureEffectAwards)
+            if (Wanted.Award(award) is null || !PWPAdvOptionTable.Values.Any(option => option.OptionEffect.Contains(effect)))
+                throw new ResourceException("gameplay-policy.json", $"Invalid Wanted adventure effect {effect} or award {award}.");
+
+        WantedBattleAwards = new WantedBattleAwardAssets(PWPAwardGroup.Values, PWPZombieContent.Values, PWantedPosterNPC.Values, Wanted);
         WantedShops = new WantedShopAssets(PWPShop.Values, Wanted, WantedGems, PWPSwitch.Values);
 
         WantedProgress = new WantedProgressAssets(PWPTalentTable.Values, PWPTalentNodeTable.Values,

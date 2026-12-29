@@ -11,6 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../../Game/Lunaria.Game.Resources/Lunaria.Game.Resources.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Include="../../assets/queryversionres.json"
                       LogicalName="Lunaria.SdkServer.queryversionres.json" />
     <Content Include="../../assets/cn_queryversionres.json"

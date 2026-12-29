@@ -1,0 +1,28 @@
+{
+  "P_HouseFragment": {
+    "101": {
+      "id": 101,
+      "limitNum": 10,
+      "houseId": 100100216,
+      "itemid": 21800103
+    },
+    "102": {
+      "id": 102,
+      "limitNum": 10,
+      "houseId": 100100310,
+      "itemid": 21800104
+    },
+    "103": {
+      "id": 103,
+      "limitNum": 10,
+      "houseId": 100200101,
+      "itemid": 21800105
+    },
+    "104": {
+      "id": 104,
+      "limitNum": 10,
+      "houseId": 100400103,
+      "itemid": 21800102
+    }
+  }
+}

@@ -79,6 +79,18 @@ public sealed partial class Player
             return new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false);
         }
 
+        if ((ItemUseType)item.UseType == ItemUseType.ConvertBattlePass)
+        {
+            if (count != 1) return reject with { Code = (int)EnmTextCode.EnmTextItemUseTooMuch };
+            if (parameters.Count != 0) return reject with { Code = (int)EnmTextCode.EnmTextInvalidArgs };
+            if (held == 0) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };
+
+            var code = RedeemBigMonthCardVoucher(itemId, expireTime);
+            return code == 0 ?
+                new ItemUseEffects(Code: 0, Used: 1, Bag.CountOf(itemId), [], ChangedTemporaryLiquid: false) :
+                reject with { Code = code };
+        }
+
         if ((ItemUseType)item.UseType == ItemUseType.ConvertFurniture)
         {
             if (held < count) return reject with { Code = (int)EnmTextCode.EnmTextItemNotEnough };

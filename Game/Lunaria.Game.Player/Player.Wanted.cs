@@ -6,6 +6,8 @@ using Msg;
 
 namespace Lunaria.Game.Player;
 
+public sealed record WantedAdventureOutcome(int Result, bool Completed, SCWantedStepNtf? Step, RewardDelivery Delivery, int OptionResult);
+
 public sealed partial class Player
 {
     public int EnterWanted(uint entryId, IReadOnlyList<uint>? characterIds = null)
@@ -155,7 +157,7 @@ public sealed partial class Player
         if (price > 0) Wanted.CreditCoins(checked((uint)price));
     }
 
-    public (int Result, bool Completed, SCWantedStepNtf? Step, RewardDelivery Delivery) ResolveWantedAdventure(
+    public WantedAdventureOutcome ResolveWantedAdventure(
         uint adventureId,
         uint contentId,
         uint dialogId
@@ -164,11 +166,12 @@ public sealed partial class Player
         using var operationTime = BeginOperation();
         var before = Wanted.ToResource();
         var beforeNpcs = Wanted.Npcs();
-        var (code, completed, step, grants) = Wanted.OnAdventureResolved(adventureId, contentId, dialogId, optionResult: 0);
+        var (code, completed, step, grants) = Wanted.OnAdventureResolved(adventureId, contentId, dialogId);
         if (completed) Gameplay.Publish(new WantedResourcesChanged(before));
         if (completed) NotifyWantedNpcs(beforeNpcs);
         var delivery = completed ? GrantRewards(grants, EnmItemReason.EnmItemChangeWantedAdventure) : RewardDelivery.Empty;
-        return (code, completed, step, delivery);
+        var optionResult = code == 0 ? Wanted.Adventures.Last(entry => entry.AdventureId == adventureId).OptionResult : 0;
+        return new(code, completed, step, delivery, optionResult);
     }
 
     public (int Result, SCWantedStepNtf? Step, RewardDelivery Delivery) InteractWantedNpc(uint npcId)

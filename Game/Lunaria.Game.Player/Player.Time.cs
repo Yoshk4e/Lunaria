@@ -40,6 +40,7 @@ public sealed partial class Player
         if (RespawnedCollections(now) is { } respawned) messages.Add(respawned);
         messages.AddRange(RespawnedPatrols(now));
         messages.AddRange(AdvanceExposeDay());
+        messages.AddRange(RefreshDueHuntBoards(now));
         if (LockPicking.Settle(WorldSkills.LockPinDurability, now)) messages.Add(new SCLockPickingUpdateNtf { Info = LockPicking.Info() });
         SettleHouseProduction(now);
         if (HouseShopCrossDay(now) is { } shop) messages.Add(shop);

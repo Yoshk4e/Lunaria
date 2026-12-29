@@ -39,7 +39,8 @@ public sealed partial class Player
         if (check != 0) return (check, null);
 
         var house = assets.Houses.Get(houseId)!;
-        if (!IsGlobalConditionMet(house.UnlockCondition)) return ((int)EnmTextCode.EnmTextHouseNotUnlock, null);
+        if (!IsGlobalConditionMet(house.UnlockCondition) && !Houses.HasCompletedFragment(houseId))
+            return ((int)EnmTextCode.EnmTextHouseNotUnlock, null);
 
         var wasOwned = Houses.IsOwned(houseId);
         var price = wasOwned ? 0 : house.Price;

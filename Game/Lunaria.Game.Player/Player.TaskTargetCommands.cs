@@ -55,6 +55,7 @@ public sealed partial class Player
         if (!TargetParameter.TryCount(action.ServerParam1, out var id) || id == 0
             || !TargetParameter.TryCount(action.ServerParam2, out var type) || !assets.Tasks.TaskExists(type, id)
             || !TargetParameter.TryCount(action.ServerParam3, out var active) || active > 1) return null;
+        if (active == 1 && assets.Tasks.Definition(type, id)!.Resettable == 0) return FinishTargetQuest(type, id);
         if (!Tasks.IsProcessing(type, id) && Tasks.ProcessingCount >= TaskManager.MaxProcessing) return null;
         var existed = Tasks.IsProcessing(type, id) || Tasks.IsFinished(type, id);
         Tasks.ResetTask(type, id);
@@ -68,6 +69,16 @@ public sealed partial class Player
         });
         if (TaskCollectionChanges([(type, id)]) is { } collections) effects.Notifications.Add(collections);
         return 1;
+    }
+
+    /// <summary>
+    /// With a 1, the command closes a quest that cannot be reset: the case quest an ending branches off from, or the scene
+    /// before it. Restarting those would send the player back to the beginning of the case.
+    /// </summary>
+    private uint? FinishTargetQuest(uint type, uint id)
+    {
+        if (Tasks.FinishTask(type, id) is { } finished) _pendingTimeTargets.Enqueue(finished);
+        return Tasks.IsFinished(type, id) ? 1u : null;
     }
 
     private uint? SetTaskSavepoint(PTaskActionsTyped action) =>

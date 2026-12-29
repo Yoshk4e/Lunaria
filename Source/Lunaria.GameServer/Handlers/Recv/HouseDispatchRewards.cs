@@ -17,7 +17,8 @@ public sealed class HandleHouseDispatchRewards
             Result = result.Code,
             HouseInfo = ctx.Player.Houses.ToHouseInfoList(ctx.Player.UtcNow).FirstOrDefault(house => house.HouseId == req.HouseId),
             HouseSysInfo = ctx.Player.Houses.ToSystemInfo(), DispatchRewards = { Items(result.Rewards) },
-            EffectItemRewards = { Items(result.EffectRewards) }
+            EffectItemRewards = { Items(result.EffectRewards) },
+            FragmentId = result.Fragment.FragmentId, FragmentCount = result.Fragment.Count, UnlockHouseId = result.Fragment.UnlockedHouseId
         };
     }
 
@@ -35,7 +36,8 @@ public sealed class HandleHouseDispatchRewards
 
             reply.ClaimResultList.Add(new BatchClaimDispatchRewardItem {
                 HouseId = house, Result = result.Code,
-                DispatchRewards = { Items(result.Rewards) }, EffectItemRewards = { Items(result.EffectRewards) }
+                DispatchRewards = { Items(result.Rewards) }, EffectItemRewards = { Items(result.EffectRewards) },
+                FragmentId = result.Fragment.FragmentId, FragmentCount = result.Fragment.Count, UnlockHouseId = result.Fragment.UnlockedHouseId
             });
         }
         reply.HouseInfoList.AddRange(ctx.Player.Houses.ToHouseInfoList(ctx.Player.UtcNow).Where(house => eligible.Contains(house.HouseId)));

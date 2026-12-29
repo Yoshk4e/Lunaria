@@ -9,12 +9,12 @@ public sealed class HandleWantedAdventureChangeReq
     [GameHandler(EClientServerCmds.CsWantedAdventureChangeReq)]
     public async Task OnPacket(NetContext ctx, CSWantedAdventureChangeReq req)
     {
-        var (code, completed, step, delivery) = ctx.Player.ResolveWantedAdventure(
+        var outcome = ctx.Player.ResolveWantedAdventure(
             req.AdventureId, req.ContentId, req.DialogId);
 
-        if (code != 0)
+        if (outcome.Result != 0)
         {
-            await ctx.SendAsync(new SCWantedAdventureChangeRes { Result = code }).ConfigureAwait(false);
+            await ctx.SendAsync(new SCWantedAdventureChangeRes { Result = outcome.Result }).ConfigureAwait(false);
             return;
         }
 
@@ -25,16 +25,16 @@ public sealed class HandleWantedAdventureChangeReq
                 AdventureId = req.AdventureId,
                 ContentId = req.ContentId,
                 DialogId = req.DialogId,
-                OptionResult = 0
+                OptionResult = outcome.OptionResult
             }
         }).ConfigureAwait(false);
 
-        if (completed && delivery.HasChanges)
+        if (outcome.Completed && outcome.Delivery.HasChanges)
         {
-            await ctx.NotifyAsync(delivery.Presentation).ConfigureAwait(false);
+            await ctx.NotifyAsync(outcome.Delivery.Presentation).ConfigureAwait(false);
         }
 
-        if (step is not null)
+        if (outcome.Step is { } step)
             await ctx.NotifyAsync(step).ConfigureAwait(false);
     }
 }

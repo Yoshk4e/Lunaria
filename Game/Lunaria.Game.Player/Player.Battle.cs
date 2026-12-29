@@ -50,6 +50,7 @@ public sealed partial class Player
         if (result == 0 && !wasActive)
         {
             _battleTrustMembers = CurrentTeamMembers().ToArray();
+            _battleReportDamage = [];
             _battleParticipants.Clear();
             _battleParticipants.UnionWith(enteringMembers);
             _battleParticipants.UnionWith(_battleTrustMembers);
@@ -81,7 +82,12 @@ public sealed partial class Player
         var result = BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ?
             Battles.Start(request.BattleType, request.BattleFieldId, request.BattleKey) :
             (int)EnmTextCode.EnmTextBattleStateNotMatch;
-        if (result == 0) _battleTrustMembers = CurrentTeamMembers().ToArray();
+        if (result == 0)
+        {
+            _battleTrustMembers = CurrentTeamMembers().ToArray();
+            if (!battle.Started && assets.Unlocks.ArgEvents(GlobalEventSub.StartBattleField, battle.BattleFieldId) is { Count: > 0 } rules)
+                RecordProgress(rules, 1);
+        }
         return result;
     }
 
@@ -269,14 +275,14 @@ public sealed partial class Player
         var wantedBefore = Wanted.ToResource();
         var wantedNpcsBefore = Wanted.Npcs();
 
-        var (stepCompleted, _, stepDrop) = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeWanted
-                                                              && Wanted.MatchesBattle(report.BattleFieldId) ?
-            Wanted.OnBattleEnded(success: true, defeatedEnemies: checked((uint)(report.BattleEndInfo?.Monsters.Count ?? 0))) :
+        var (stepCompleted, _, stepDrop) = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeWanted ?
+            Wanted.OnBattleEnded(success: true, report) :
             (false, null, []);
 
         if (stepCompleted)
         {
             Gameplay.Publish(new WantedResourcesChanged(wantedBefore));
+            RecordWantedRoomClear();
             NotifyWantedNpcs(wantedNpcsBefore);
         }
 

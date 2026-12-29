@@ -90,7 +90,24 @@ public sealed partial class EquipmentAssets
         }
     }
 
-    private IEnumerable<AttributeModifier> EnchantModifiers(IReadOnlyList<EquipmentEnchant> slots)
+    /// <summary>Levels that the enchantments add to each skill type.</summary>
+    public IReadOnlyDictionary<uint, uint> SkillLevels(IEnumerable<EquipmentLoadout> loadouts)
+    {
+        var result = new Dictionary<uint, uint>();
+        foreach (var (enchant, factor) in loadouts.SelectMany(loadout => ActiveEnchants(loadout.Enchants)))
+        {
+            if (enchant.SkillType.Count != enchant.SkillLevel.Count)
+                throw new ResourceException("P_MainEquipmentEnchantTable.json", $"skill type/level lengths differ at {enchant.Id}");
+            foreach (var (type, level) in enchant.SkillType.Zip(enchant.SkillLevel))
+                result[type] = result.GetValueOrDefault(type) + level * factor / BasisPoints;
+        }
+        return result;
+    }
+
+    private IEnumerable<AttributeModifier> EnchantModifiers(IReadOnlyList<EquipmentEnchant> slots) =>
+        ActiveEnchants(slots).SelectMany(row => NamedModifiers(row.Enchant.AttributeType, row.Enchant.AttributeValue, row.Factor));
+
+    private IEnumerable<(PMainEquipmentEnchantTable Enchant, uint Factor)> ActiveEnchants(IReadOnlyList<EquipmentEnchant> slots)
     {
         var seen = new HashSet<uint>();
         for (var index = 0; index < Math.Min(slots.Count, _enchantSlotCount); index++)
@@ -99,10 +116,7 @@ public sealed partial class EquipmentAssets
             if (id == 0 || !seen.Add(id))
                 continue;
             var enchant = Require(_enchants, id, "P_MainEquipmentEnchantTable.json");
-            var level = slots[index].Level;
-            var factor = _enchantFactors.GetValueOrDefault((enchant.UpgradeId, level), BasisPoints);
-            foreach (var modifier in NamedModifiers(enchant.AttributeType, enchant.AttributeValue, factor))
-                yield return modifier;
+            yield return (enchant, _enchantFactors.GetValueOrDefault((enchant.UpgradeId, slots[index].Level), BasisPoints));
         }
     }
 

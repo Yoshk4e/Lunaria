@@ -1,11 +1,18 @@
 namespace Lunaria.Game.Resources.Tables;
 
+public enum WantedModeType : uint
+{
+    BionicPilot = 1,
+    HilbertHotel = 2
+}
+
 [GameTable("P_WantedPosterTable.json", Root = "P_WantedPosterTable")]
 public record PWantedPosterTable : TableRow
 {
     public uint Id { get; init; }
     public uint Group { get; init; }
     public ulong MapId { get; init; }
+    public WantedModeType WantedMode { get; init; }
     public uint OptionalAwardCost { get; init; }
     public uint CurrencyId { get; init; }
     public uint UnlockCondition { get; init; }
@@ -204,10 +211,15 @@ public record PWPAdvContentTable : TableRow
 {
     public uint Id { get; init; }
     public uint AdventureId { get; init; }
-    /// <summary>1 narration, 2 choice.</summary>
-    public uint Type { get; init; }
+    public WantedAdventureContentType Type { get; init; }
     public List<uint> DialogId { get; init; } = [];
     public List<uint> NextDialogId { get; init; } = [];
+}
+
+public enum WantedAdventureContentType : uint
+{
+    Dialog = 1,
+    Choice = 2
 }
 
 [GameTable("P_WPAdvDialogTable.json", Root = "P_WPAdvDialogTable")]
@@ -223,7 +235,15 @@ public record PWPAdvOptionTable : TableRow
 {
     public uint Id { get; init; }
     public uint SuccessNextContentId { get; init; }
-    public uint BattleNpcid { get; init; }
+    public uint FailNextContentId { get; init; }
+    public uint BattleNpcId { get; init; }
+    public List<uint> OptionEffect { get; init; } = [];
+}
+
+public enum WantedAdventureOptionResult
+{
+    Success,
+    Failure
 }
 
 [GameTable("P_WantedPosterConfig.json", Root = "P_WantedPosterConfig")]

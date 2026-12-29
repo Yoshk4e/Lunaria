@@ -83,10 +83,7 @@ public sealed partial class Player
                     delivery = DeliverMonthCardPurchase(card.Card.Id, purchase);
                 } else if (bigMonth is not null)
                 {
-                    BigMonthCards.BuyGrade(bigMonth, offer.Row.SubId);
-                    var grants = offer.Row.SubId == bigMonth.Row.LowChargeId ? [] : assets.BigMonthCards.PrimeRewards(bigMonth.Row.Id);
-                    delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeBigMonthCardPrime);
-                    _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(bigMonth.Row.Id) });
+                    delivery = DeliverBigMonthCardGrade(bigMonth, offer.Row.SubId);
                 } else if (offer.Row.ChargeType == ChargeType.CumulativeSignGift)
                 {
                     delivery = DeliverSignGift(offer.Row.SubId);

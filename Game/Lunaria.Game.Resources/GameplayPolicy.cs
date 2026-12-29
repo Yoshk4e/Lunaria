@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
@@ -11,10 +12,14 @@ public sealed record GameplayPolicy
     public DungeonPolicy Dungeons { get; init; } = new();
     public BattleReportPolicy BattleReports { get; init; } = new();
     public FriendDiscoveryPolicy FriendDiscovery { get; init; } = new();
+    public List<ScheduledAnnouncement> Announcements { get; init; } = [];
     public HashSet<uint> DisabledMonthCards { get; init; } = [];
     public HashSet<SystemFunction> DisabledSystems { get; init; } = [];
     public uint StarterVehicleId { get; init; }
     public AffinityGiftPolicy AffinityGifts { get; init; } = new();
+    // First-open XP for pin-consuming locks with empty native reward rows.
+    public Dictionary<LockDifficulty, uint> LockPickingExperience { get; init; } = [];
+    public bool FundFullLockPickingTree { get; init; }
     // How goods sold for real money are paid for. Free ignores the bind-diamond prices below.
     public ChargeCheckout ChargeCheckout { get; init; } = ChargeCheckout.BindDiamond;
     // Local checkout preserves the previous bind-diamond price; this is not a fiat price tier.
@@ -50,11 +55,27 @@ public sealed record GameplayPolicy
             throw new ResourceException(path, $"cannot load gameplay policy: {ex.Message}");
         }
 
+        if (policy.Announcements is null)
+            throw new ResourceException(path, "announcements must be a list");
+
+        var announcementIds = new HashSet<uint>();
+        foreach (var announcement in policy.Announcements)
+        {
+            if (announcement is null || !announcement.IsValid())
+                throw new ResourceException(path, $"invalid announcement {announcement?.Id}");
+            if (!announcementIds.Add(announcement.Id))
+                throw new ResourceException(path, $"duplicate announcement ID {announcement.Id}");
+        }
+
         if (policy.DisabledSystems is null)
             throw new ResourceException(path, "disabledSystems must be a list");
 
         if (policy.AffinityGifts is null)
             throw new ResourceException(path, "affinityGifts must be an object");
+
+        if (policy.LockPickingExperience is null || policy.LockPickingExperience.Any(pair =>
+                !Enum.IsDefined(pair.Key) || pair.Key == LockDifficulty.Free || pair.Value == 0))
+            throw new ResourceException(path, "invalid lockpicking experience rules");
 
         if (policy.LimitRefreshSchedules is null || policy.LimitRefreshSchedules.Any(pair =>
                 pair.Key == 0 || !Enum.IsDefined(pair.Value)))
@@ -70,6 +91,8 @@ public sealed record GameplayPolicy
 
         if (policy.Dungeons.PendingRewardLifetimeSeconds == 0
             || policy.Wanted.SelectOptions is < 1 or > 16 || policy.Wanted.DefaultCandidateWeight == 0
+            || policy.Wanted.AdventureFailureChancePercent > 100
+            || policy.Wanted.AdventureEffectAwards is null
             || policy.Wanted.Gems.BoostChancePercent > 100 || policy.Wanted.Gems.BoostLevels < 2
             || policy.Wanted.Gems.ReshapeFromStep == 0 || policy.Wanted.Gems.TransformationsPerRoom == 0)
             throw new ResourceException(path, "invalid interval, cap or selection size");
@@ -115,6 +138,9 @@ public sealed record DungeonPolicy
 
 public sealed record WantedPolicy
 {
+    public uint AdventureFailureChancePercent { get; init; }
+    // Maps native adventure effect IDs to local award definitions where the outcome was recovered.
+    public Dictionary<uint, uint> AdventureEffectAwards { get; init; } = [];
     public WantedGemPolicy Gems { get; init; } = new();
     public int SelectOptions { get; init; } = 3;
     public uint DefaultCandidateWeight { get; init; } = 100;

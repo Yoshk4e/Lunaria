@@ -7,12 +7,12 @@ namespace Lunaria.Game.Wanted;
 
 public sealed partial class WantedManager : TrackedObject
 {
-    private IReadOnlyList<WantedStepAward> BuildAwards(RunState run, List<ItemGrant> grants, IEnumerable<uint>? definitions = null)
+    private IReadOnlyList<WantedStepAward> BuildAwards(
+        RunState run, List<ItemGrant> grants, IEnumerable<uint> definitions, bool applyBattleCoinRate = false)
     {
-        var currentEvent = assets.Wanted.Event(run.Current.EventId)!;
         var choices = new List<WantedStepAward>();
 
-        foreach (var definitionId in definitions ?? currentEvent.EventFinishAward)
+        foreach (var definitionId in definitions)
         {
             var definition = assets.Wanted.Award(definitionId)!;
             if (_random.Next(100) >= definition.Probability) continue;
@@ -31,8 +31,7 @@ public sealed partial class WantedManager : TrackedObject
 
                 if (currency == CurrencyId)
                 {
-                    var battle = definitions is null && IsBattleType(currentEvent.WantedEventType);
-                    var rate = battle ? Math.Max(0, RateScale + Modifier(WantedAttribute.CoinRate)) : RateScale;
+                    var rate = applyBattleCoinRate ? Math.Max(0, RateScale + Modifier(WantedAttribute.CoinRate)) : RateScale;
                     CreditCoins(checked((uint)((ulong)rule.Amount * (uint)rate / RateScale)));
                 } else grants.Add(new ItemGrant(currency, rule.Amount));
                 continue;

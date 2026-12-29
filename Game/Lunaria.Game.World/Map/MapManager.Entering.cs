@@ -81,6 +81,7 @@ public sealed partial class MapManager : TrackedObject
         Log.Stage("map entry prepared for map {MapId} teleport {TeleportId} savepoint {Savepoint}, saved position {PositionSynced}, return map {ReturnMapId}",
             target, teleportId, Savepoint, _positionIsSynced, ReturnPoint?.MapId);
         TeleportId = teleportId;
+        _locationSyncWorld = null;
         Phase = MapPhase.Entering;
 
         return new EnterMapResult(Code: 0, SpawnMap);
@@ -168,11 +169,12 @@ public sealed partial class MapManager : TrackedObject
     }
 
     /// <summary>Ignore position syncs during loading because they belong to the previous map.</summary>
-    public bool SyncPosition((int X, int Y, int Z) position)
+    public bool SyncPosition((int X, int Y, int Z) position, ulong? reportedMap = null)
     {
         if (Phase != MapPhase.Loaded)
             return false;
 
+        UpdateLocationSyncWorld(reportedMap);
         if (_position == position && _positionIsSynced)
             return true;
 
@@ -188,7 +190,7 @@ public sealed partial class MapManager : TrackedObject
     /// </summary>
     public bool SyncLocation(ulong mapId, (int X, int Y, int Z) position)
     {
-        if (!SyncPosition(position))
+        if (!SyncPosition(position, mapId))
             return false;
 
         if (mapId == SpawnMap || !_assets.Maps.MapExists(mapId) || !_assets.Maps.ShareLevel(SpawnMap, mapId))
@@ -223,6 +225,7 @@ public sealed partial class MapManager : TrackedObject
 
     public void Respawn()
     {
+        _locationSyncWorld = null;
         Savepoint = SavepointForMap(SpawnMap, Savepoint);
         _position = DefaultSpawnPos(SpawnMap);
         _positionIsSynced = false;

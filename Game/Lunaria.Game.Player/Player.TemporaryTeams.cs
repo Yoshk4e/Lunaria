@@ -143,6 +143,7 @@ public sealed partial class Player : TrackedObject
                 TemporaryLiquid = previous?.Members.FirstOrDefault(old => old.InstId == member.InstId)?.TemporaryLiquid ?? 0,
                 Gems = gems.GetValueOrDefault(member.MemberSlotId) ?? []
             }).ToArray()) { SourceExt = extension, TeamId = data.TeamId };
+        if (kind != EnmTmpTeamType.Wanted) RefreshAchievements();
         return (0, QueryTemporaryTeam(type, source, extension));
     }
 

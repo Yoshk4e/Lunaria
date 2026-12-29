@@ -44,6 +44,9 @@ public sealed partial class WantedManager
         private uint __trackedStep = step;
         [Tracked]
         public partial uint Step { get; set; }
+        private uint __trackedClearedAdventureBattlefield;
+        [Tracked]
+        public partial uint ClearedAdventureBattlefield { get; set; }
         private WantedStepState __trackedCurrent = current;
         [Tracked]
         public partial WantedStepState Current { get; set; }

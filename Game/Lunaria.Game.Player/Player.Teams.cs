@@ -19,6 +19,7 @@ public sealed partial class Player
         if (code == 0)
             code = Teams.SetMembers(proposed.TeamId, proposed.MemberData
                 .Select(m => (m.MemberSlotId, m.InstId, m.CharacterId)).ToList(), Characters, gems);
+        if (code == 0) RefreshAchievements();
 
         return TeamUpdateResult(proposed.TeamId, code);
     }

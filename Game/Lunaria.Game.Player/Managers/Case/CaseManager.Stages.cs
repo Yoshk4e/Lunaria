@@ -40,7 +40,7 @@ public sealed partial class CaseManager
         };
         foreach (var clue in stage.GiveClueIdList) GiveClue(clue, now);
         if (first)
-            foreach (var task in stage.AfterTaskId) _tasks.Enqueue(task);
+            foreach (var task in assets.Cases.QuestsAfter(stageId)) _tasks.Enqueue(task);
         Notify(id);
     }
 

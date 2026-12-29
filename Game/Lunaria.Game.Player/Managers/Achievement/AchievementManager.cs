@@ -26,7 +26,7 @@ public sealed partial class AchievementManager(AchievementAssets assets) : Track
         _groups.Clear();
         foreach (var state in saved?.Achievements ?? [])
             if (assets.Get(state.Id) is { } row)
-                _achievements[state.Id] = state with { Progress = Math.Min(state.Progress, row.NeedCount) };
+                _achievements[state.Id] = state with { Progress = Math.Min(state.Progress, row.ProgressTarget) };
         foreach (var state in saved?.Groups ?? [])
             if (assets.HasGroup(state.Id)) _groups[state.Id] = state;
         AcceptLoadedState();
@@ -41,8 +41,9 @@ public sealed partial class AchievementManager(AchievementAssets assets) : Track
         {
             var previous = _achievements.GetValueOrDefault(row.Id) ?? new AchievementState(row.Id, 0, 0, false);
             if (previous.FinishTime != 0) continue;
-            var value = Math.Min(row.NeedCount, Math.Max(previous.Progress, progress(row.SubType, row.Args)));
-            var state = previous with { Progress = value, FinishTime = value >= row.NeedCount ? timestamp : 0 };
+            var target = row.ProgressTarget;
+            var value = Math.Min(target, Math.Max(previous.Progress, progress(row.SubType, row.Args)));
+            var state = previous with { Progress = value, FinishTime = value >= target ? timestamp : 0 };
             if (state != previous) _achievements[row.Id] = state;
             if (state.FinishTime != 0)
                 completed.Add(new SCAchievementCompleteNotify { AchievementId = row.Id, Progress = value, FinishTime = state.FinishTime });

@@ -1,6 +1,7 @@
 {
   "provenance": "Lunaria server policy for Wanted balance, skill cost overrides, quest startup, and affinity milestones.",
   "dungeons": { "pendingRewardLifetimeSeconds": 300 },
+  "announcements": [],
   "friendDiscovery": { "searchCooldownMilliseconds": 1000, "recommendationCandidateLimit": 500 },
   "chargeCheckout": "BindDiamond",
   "monthCardBindDiamondPrice": 300,
@@ -13,6 +14,8 @@
   "disabledSystems": [],
   "starterVehicleId": 1001,
   "affinityGifts": { "returnGifts": "Repeat", "extraGifts": "Repeat" },
+  "lockPickingExperience": { "Easy": 10, "Normal": 25, "Hard": 40, "Master": 80 },
+  "fundFullLockPickingTree": true,
   "unseededTasks": {
     "1": [
       31010
@@ -23,6 +26,8 @@
     "2": 11730001
   },
   "wanted": {
+    "adventureFailureChancePercent": 50,
+    "adventureEffectAwards": { "404": 106, "454": 202 },
     "awardRefreshCost": 0,
     "gems": {
       "boostChancePercent": 10,

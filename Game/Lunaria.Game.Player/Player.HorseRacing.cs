@@ -61,7 +61,7 @@ public sealed partial class Player
 
         if (result.Settled)
         {
-            RecordTaskEvent(ServerTarget.CompleteHorseRace, id);
+            if (time > 0) RecordTaskEvent(ServerTarget.CompleteHorseRace, id);
             var delivery = GrantRewards(result.Rewards, EnmItemReason.EnmItemChangeHorseRacing);
             foreach (var notification in delivery.Presentation) _changes.Add(notification);
             _changes.Add(new SCHorseTrackInfoNtf { TrackInfo = HorseRaces.Info(id) });

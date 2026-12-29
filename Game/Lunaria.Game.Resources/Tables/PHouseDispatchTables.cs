@@ -31,6 +31,15 @@ public enum HouseEffectTarget
     TimedItemOutput = 7
 }
 
+[GameTable("P_HouseFragment.json", Root = "P_HouseFragment")]
+public sealed record PHouseFragment : TableRow
+{
+    public uint Id { get; init; }
+    public uint LimitNum { get; init; }
+    public uint HouseId { get; init; }
+    public uint ItemId { get; init; }
+}
+
 [GameTable("P_HouseDispatchTable.json", Root = "P_HouseDispatchTable")]
 public record PHouseDispatchTable : TableRow
 {

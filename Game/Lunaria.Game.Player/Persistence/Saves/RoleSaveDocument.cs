@@ -690,6 +690,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("hordes")]
         public IReadOnlyList<HordeSave> Hordes { get; init; } = [];
 
+        [JsonPropertyName("last_horde_settlement")]
+        public Lunaria.Game.Dungeons.HordeSettlementReceipt? LastHordeSettlement { get; init; }
+
         [JsonPropertyName("current")]
         public DungeonCurrentSave? Current { get; init; }
     }
@@ -833,6 +836,9 @@ public sealed record RoleSaveDocument
 
         [JsonPropertyName("adventures")]
         public IReadOnlyList<WantedAdventureSave> Adventures { get; init; } = [];
+
+        [JsonPropertyName("cleared_adventure_battlefield")]
+        public uint ClearedAdventureBattlefield { get; init; }
 
         [JsonPropertyName("shops")]
         public IReadOnlyList<Lunaria.Game.Wanted.WantedShopState> Shops { get; init; } = [];

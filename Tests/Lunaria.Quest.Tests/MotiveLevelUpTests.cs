@@ -50,4 +50,12 @@ public sealed class MotiveLevelUpTests(QuestGameplayFixture fixture)
         Assert.Equal(expected, result.Code);
         Assert.All(feeds, feed => Assert.Equal(expected != 0, player.Motives.Owns(feed)));
     }
+
+    // P_MotiveConstConfig RExp, SRExp and SSRExp in the 1.0.1 client, which previews the same amounts.
+    [Theory]
+    [InlineData(12031001, 1600)]
+    [InlineData(12041001, 12000)]
+    [InlineData(12051001, 30000)]
+    public void AFedMotiveIsWorthTheAmountTheClientPreviews(uint motive, uint expected) =>
+        Assert.Equal(expected, fixture.Data.Motives.RecycleExp(motive, fixture.Data.Motives.MinLevel));
 }

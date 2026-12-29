@@ -34,7 +34,9 @@ public sealed partial class HouseManager
             Level = _system.Level, Exp = _system.Experience, CurTargetGroup = _system.TargetGroup,
             AttrFame = attributes.Fame, AttrPositive = attributes.Positive, AttrPassenger = attributes.Passenger,
             LastClaimTime = _system.LastClaimTime, AccIncome = _system.AccumulatedIncome,
-            CompletedTargetList = { _system.CompletedTargets }
+            CompletedTargetList = { _system.CompletedTargets },
+            FragmentList = { _system.Fragments.OrderBy(pair => pair.Key)
+                .Select(pair => new FragmentEntryInfo { FragId = pair.Key, Count = pair.Value }) }
         };
     }
 

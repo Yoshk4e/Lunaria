@@ -49,7 +49,8 @@ public sealed partial class DungeonManager(GameData assets, GuidManager ids) : T
         DungeonRun? current,
         IEnumerable<DungeonRewardSelection> selections,
         IEnumerable<uint> unlockedGroups,
-        DateTimeOffset now
+        DateTimeOffset now,
+        HordeSettlementReceipt? hordeSettlement = null
     )
     {
         _finishes.Clear();
@@ -63,6 +64,9 @@ public sealed partial class DungeonManager(GameData assets, GuidManager ids) : T
         _lastVictory = false;
         _groupsQueried = false;
         _reportedGroups.Clear();
+        LastHordeSettlement = current is null && hordeSettlement is { } receipt && !receipt.Reply.IsDefaultOrEmpty
+            && HordeOf(receipt.DungeonId) is not null
+            ? receipt : null;
 
         foreach (var (dungeonId, count) in finishes)
         {
@@ -197,6 +201,8 @@ public sealed partial class DungeonManager(GameData assets, GuidManager ids) : T
         var dungeon = assets.Dungeons.Dungeon(dungeonId)!;
         var instance = assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!;
         var cost = instance.RewardMethod == DungeonRewardMethod.Direct ? checked(instance.VitalityCost * times) : 0;
+        // Finish requests have no run ID. A new run ends the previous reply's retry window.
+        LastHordeSettlement = null;
         _current = new DungeonRun(dungeonId, checked((uint)dungeon.BattleId.FirstOrDefault()), ids.Next(), selectDropId, times, cost);
         _selections[dungeonId] = new(dungeonId, selectDropId, times);
 

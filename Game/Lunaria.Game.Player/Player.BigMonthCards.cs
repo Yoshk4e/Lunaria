@@ -18,6 +18,33 @@ public sealed partial class Player
 
     private bool BigMonthCardFeature(uint feature) => feature == 0 || GlobalEvents.FeatureMet(feature, CurrentGlobalProgress);
 
+    private RewardDelivery DeliverBigMonthCardGrade(BigMonthCardPeriod period, uint subId)
+    {
+        BigMonthCards.BuyGrade(period, subId);
+        var grants = subId == period.Row.LowChargeId ? [] : assets.BigMonthCards.PrimeRewards(period.Row.Id);
+        var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeBigMonthCardPrime);
+        _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id) });
+        return delivery;
+    }
+
+    private int RedeemBigMonthCardVoucher(uint itemId, uint expireTime)
+    {
+        if (CurrentBigMonthCard() is not { } period) return (int)EnmTextCode.EnmTextBigMonthCardPeriodNotOpen;
+
+        var subId = assets.BigMonthCards.VoucherSubId(itemId);
+        if (subId == 0 || subId != period.Row.LowChargeId && subId != period.Row.HighChargeId)
+            return (int)EnmTextCode.EnmTextBigMonthCardGoodsInvalid;
+
+        var code = BigMonthCards.CheckGrade(period.Row.Id, subId, UtcNow);
+        if (code != 0) return code;
+        if (Bag.Remove(itemId, 1, expireTime) != 0) return (int)EnmTextCode.EnmTextItemNotEnough;
+
+        foreach (var notification in DeliverBigMonthCardGrade(period, subId).Presentation)
+            _changes.Add(notification);
+
+        return 0;
+    }
+
     internal void RecordBigMonthCardAttendance()
     {
         foreach (var rule in assets.BigMonthCards.Requirements.Where(row => row.SubType == GlobalEventSub.PlayerLoginDays)
