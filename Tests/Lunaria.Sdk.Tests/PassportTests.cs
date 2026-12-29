@@ -89,7 +89,7 @@ public sealed partial class SdkHttpTests
     public async Task PassportRejectsExpiredSessions(string path)
     {
         var login = await SignInAsync();
-        _clock.Advance(TimeSpan.FromHours(2));
+        _clock.Advance(TimeSpan.FromDays(31));
         var response = await SendV3Async(path, new {
             login.HeiToken,
             login.ChannelToken,

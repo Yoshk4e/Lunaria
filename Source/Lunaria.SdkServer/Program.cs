@@ -154,6 +154,9 @@ using (var scope = app.Services.CreateScope())
 
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     logger.LogInformation("SDK database ready ({Provider})", db.Database.ProviderName);
+
+    var restored = await scope.ServiceProvider.GetRequiredService<SessionStore>().LoadAsync();
+    logger.LogInformation("{Count} saved SDK sessions restored", restored);
 }
 
 app.Use(async (context, next) => {

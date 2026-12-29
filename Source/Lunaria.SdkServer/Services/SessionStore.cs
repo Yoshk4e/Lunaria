@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
+using Lunaria.SdkServer.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace Lunaria.SdkServer.Services;
 
 
-public sealed partial class SessionStore(TimeProvider? timeProvider = null)
+public sealed partial class SessionStore(IDbContextFactory<SdkDbContext> factory, TimeProvider? timeProvider = null)
 {
     private readonly TimeProvider _time = timeProvider ?? TimeProvider.System;
     private readonly ConcurrentDictionary<string, SessionEntry> _sessions = [];
@@ -38,10 +40,25 @@ public sealed partial class SessionStore(TimeProvider? timeProvider = null)
             SubChannelName = subChannelName
         };
 
-        _sessions[heiToken] = entry;
-        _channels[channelToken] = entry;
-        _sdkUids[sdkUid] = entry;
+        Save(entry);
+        Index(entry);
         return entry;
+    }
+
+    /// <summary>Extends a session under the same tokens, which the client goes on using.</summary>
+    public SessionEntry Renew(SessionEntry entry, long ttlSeconds)
+    {
+        var renewed = entry with { ExpiresAtUnixSeconds = _time.GetUtcNow().ToUnixTimeSeconds() + ttlSeconds };
+        SaveExpiry(renewed);
+        Index(renewed);
+        return renewed;
+    }
+
+    private void Index(SessionEntry entry)
+    {
+        _sessions[entry.HeiToken] = entry;
+        _channels[entry.ChannelToken] = entry;
+        _sdkUids[entry.SdkUid] = entry;
     }
 
     public SessionEntry? Get(string heiToken) =>
@@ -67,11 +84,13 @@ public sealed partial class SessionStore(TimeProvider? timeProvider = null)
         return null;
     }
 
-    private void Remove(SessionEntry entry)
+    /// <summary>Removes the session as the caller saw it. One renewed in the meantime has the same tokens and stays.</summary>
+    private bool Remove(SessionEntry entry)
     {
-        _sessions.TryRemove(entry.HeiToken, out _);
-        _channels.TryRemove(entry.ChannelToken, out _);
-        _sdkUids.TryRemove(entry.SdkUid, out _);
+        var removed = _sessions.TryRemove(KeyValuePair.Create(entry.HeiToken, entry));
+        _channels.TryRemove(KeyValuePair.Create(entry.ChannelToken, entry));
+        _sdkUids.TryRemove(KeyValuePair.Create(entry.SdkUid, entry));
+        return removed;
     }
 
     public int RemoveExpired()
@@ -79,12 +98,9 @@ public sealed partial class SessionStore(TimeProvider? timeProvider = null)
         var now = _time.GetUtcNow().ToUnixTimeSeconds();
         RemoveExpiredPassportTickets(now);
         var expired = _sessions.Values.Where(entry => entry.ExpiresAtUnixSeconds <= now).ToList();
-
-        foreach (var entry in expired)
-        {
-            Remove(entry);
-        }
-        return expired.Count;
+        // First, so that a failure leaves both copies for the next cleanup.
+        DeleteSaved(now);
+        return expired.Count(Remove);
     }
 
     private static string RandomToken(int byteCount)

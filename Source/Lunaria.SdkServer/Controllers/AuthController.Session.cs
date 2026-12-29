@@ -49,7 +49,8 @@ public sealed partial class AuthController
             return AuthFailure(SdkErrorCodes.InvalidCredentials, "SDK account unavailable");
 
         logger.LogDebug("SDK current token fetched for {ChannelUid}", entry.ChannelUid);
-        return LoginResponse(user, entry);
+        // The client calls this at every start instead of logging in again.
+        return LoginResponse(user, sessions.Renew(entry, options.Value.TokenTtlSeconds));
     }
 
     [HttpPost("/api/v3/risk/bindDevice")]
