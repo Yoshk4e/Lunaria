@@ -13,6 +13,7 @@ public sealed class WarrantObjectiveTests(QuestGameplayFixture fixture)
 {
     private const uint DailyOunces = 20003;
     private const uint WeeklyStocks = 20006;
+    private const uint WeeklyUnmaskings = 20007;
     private const uint WeeklyVitality = 20011;
     private const uint PeriodOunceSpending = 20013;
     private const uint PeriodCoffeeClears = 20016;
@@ -132,6 +133,22 @@ public sealed class WarrantObjectiveTests(QuestGameplayFixture fixture)
             });
             Assert.Equal(0, result.Result);
         }
+    }
+
+    [Fact]
+    public void ObjectivesOfLockedFeaturesAreListedOnceTheyUnlock()
+    {
+        var player = new Player(1, fixture.Data, new SeasonClock());
+        var unmasked = new BattleCompleted(0, EBattleType.EnmBattleTypeExpose, []);
+
+        new ProgressionHooks().Handle(player, unmasked, new PlayerChanges());
+        Assert.DoesNotContain(player.BigMonthCardData().Data.Events, row => row.Cfg.Id == WeeklyUnmaskings);
+        Assert.Contains(player.BigMonthCardData().Data.Events, row => row.Cfg.Id == WeeklyVitality);
+
+        player.Tasks.Load([], [(TaskAssets.QuestMain, EndOfIntoDarkness)]);
+        Assert.Equal(0u, Objective(player, WeeklyUnmaskings));
+        new ProgressionHooks().Handle(player, unmasked, new PlayerChanges());
+        Assert.Equal(1u, Objective(player, WeeklyUnmaskings));
     }
 
     private static uint Objective(Player player, uint id)

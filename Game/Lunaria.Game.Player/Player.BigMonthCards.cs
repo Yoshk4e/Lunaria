@@ -23,7 +23,7 @@ public sealed partial class Player
         BigMonthCards.BuyGrade(period, subId);
         var grants = subId == period.Row.LowChargeId ? [] : assets.BigMonthCards.PrimeRewards(period.Row.Id);
         var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeBigMonthCardPrime);
-        _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id) });
+        _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id, BigMonthCardFeature) });
         return delivery;
     }
 
@@ -71,7 +71,7 @@ public sealed partial class Player
         using var operation = BeginOperation();
 
         return CurrentBigMonthCard() is {} period ?
-            new() { Data = BigMonthCards.Query(period.Row.Id) } :
+            new() { Data = BigMonthCards.Query(period.Row.Id, BigMonthCardFeature) } :
             new() { Result = (int)EnmTextCode.EnmTextBigMonthCardPeriodNotOpen };
     }
 
@@ -94,7 +94,7 @@ public sealed partial class Player
             BigMonthCards.BuyLevels(period.Row.Id, count);
             return 0;
         }, EnmItemReason.EnmItemChangeBigMonthCardLevelBuy);
-        return new() { Result = code, Data = code == 0 ? BigMonthCards.Query(period.Row.Id) : null };
+        return new() { Result = code, Data = code == 0 ? BigMonthCards.Query(period.Row.Id, BigMonthCardFeature) : null };
     }
 
     public SCBigMonthCardClaimAwardRsp ClaimBigMonthCardRewards(uint level, bool all)
@@ -112,7 +112,7 @@ public sealed partial class Player
 
         var delivery = GrantRewards(claim.Items, EnmItemReason.EnmItemChangeBigMonthCardAward);
         foreach (var message in delivery.Presentation) _changes.Add(message);
-        _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id) });
+        _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id, BigMonthCardFeature) });
         return reply;
     }
 
@@ -122,7 +122,7 @@ public sealed partial class Player
         if (CurrentBigMonthCard() is not {} period) return new() { Result = (int)EnmTextCode.EnmTextBigMonthCardPeriodNotOpen };
 
         var reply = BigMonthCards.ClaimEvents(period.Row.Id, id, all, BigMonthCardFeature);
-        if (reply.Result == 0) _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id) });
+        if (reply.Result == 0) _changes.Add(new SCBigMonthCardDataNtf { Data = BigMonthCards.Query(period.Row.Id, BigMonthCardFeature) });
         return reply;
     }
 

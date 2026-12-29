@@ -103,7 +103,7 @@ public sealed partial class BigMonthCardManager
     private static EnmTextCode EventClaimError(BigMonthCardState state, BigMonthCardEventRow row,
         BigMonthCardEventState progress, Func<uint, bool> feature) =>
         progress.Claimed ? EnmTextCode.EnmTextBigMonthCardEventClaimed :
-        !feature(row.PreCondition) || row.IsChargeShow && state.Grade == EnmBigMonthCardGrade.None ?
+        !IsAvailable(state, row, feature) ?
             EnmTextCode.EnmTextBigMonthCardEventLocked :
         progress.Progress < row.NeedCount ? EnmTextCode.EnmTextBigMonthCardEventNotFinish : (EnmTextCode)0;
 
