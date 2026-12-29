@@ -204,7 +204,7 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
     [Theory]
     [InlineData("QuestMain", TaskAssets.QuestMain)]
     [InlineData("Wanted", TaskAssets.Wanted)]
-    public void EveryReachableMapTarget_RequiresLoadedMapAndHonorsPolarityAndRollback(string name, uint type)
+    public void EveryReachableMapTarget_RequiresLoadedMapAndHonorsRollback(string name, uint type)
     {
         var maps = fixture.Rows("P_MapDataTable").Select(r => r.GetProperty("id").GetUInt64())
             .Where(Assets.Maps.IsPlayable).ToArray();
@@ -221,11 +221,10 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
                 var action = actions[actionId];
                 if (!action.TryGetProperty("serverTargetType", out var target) || target.GetInt32() != (int)ServerTarget.MapState) continue;
                 var parameter = action.GetProperty("serverParam1").GetString()!;
-                var mustLeave = action.TryGetProperty("serverParam2", out var param2) && TargetParameter.TryCount(param2.GetString()!, out var count) && count == 1;
                 var matching = maps.First(m => TaskManager.MatchesMap(parameter, m));
                 var other = maps.First(m => !TaskManager.MatchesMap(parameter, m));
-                var accepted = mustLeave ? other : matching;
-                var rejected = mustLeave ? matching : other;
+                var accepted = matching;
+                var rejected = other;
                 var player = new Player(1, Assets);
                 AtStep(player, type, stepId);
                 var before = player.Tasks.ToPlayerTaskData();

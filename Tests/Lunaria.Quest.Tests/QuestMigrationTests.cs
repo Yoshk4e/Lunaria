@@ -330,6 +330,70 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     }
 
     [Theory]
+    [InlineData(267001001001ul, false)]
+    [InlineData(100001001001ul, true)]
+    public void TheStudyAfterTheResearchSocietyOnlyFailsBackInTheOpenWorld(ulong map, bool fails)
+    {
+        const uint quest = 70112;
+        const ulong scene = 70112010, study = 70112009, arrival = 7011200900;
+        var player = AtAction(arrival);
+        player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+        Assert.Equal(0, player.Map.FinishEnter());
+
+        Assert.Equal(fails, player.SettleMapArrival(map).Any(result => result.Progress.TaskFailed));
+        Assert.Equal(fails ? scene : study, player.Tasks.ToPlayerTaskData().ProcessingTasks.Single(task => task.TaskId == quest).CurrentStep.StepId);
+        if (fails) return;
+
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, arrival, 1).Code);
+        Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, quest));
+    }
+
+    /// <summary>A guard that names the map its own step plays on would fail the step on arrival.</summary>
+    [Theory]
+    [InlineData("QuestMain", TaskAssets.QuestMain)]
+    [InlineData("POIQuest", TaskAssets.POIQuest)]
+    public void MapGuardsHoldWhileTheRoleIsWhereTheStepPlays(string name, uint type)
+    {
+        var maps = Rows("P_MapDataTable").Select(row => row.GetProperty("id").GetUInt64()).Where(Assets.Maps.IsPlayable).ToArray();
+        var failures = new List<string>();
+        var tested = 0;
+
+        foreach (var row in Rows("P_TaskSteps_" + name))
+        {
+            var step = row.GetProperty("id").GetUInt64();
+            var guards = Assets.Tasks.FailureActions(type, step).Select(id => Assets.Tasks.Action(type, id)!)
+                .Where(action => action.ServerTargetType == (int)ServerTarget.MapState).ToArray();
+            if (guards.Length == 0 || Assets.Tasks.TaskOfStep(type, step) == 0) continue;
+
+            foreach (var action in Assets.Tasks.Actions(type, step).Select(id => Assets.Tasks.Action(type, id)!))
+            {
+                var map = maps.FirstOrDefault(id => TaskManager.MatchesMap((ulong)action.MapId, id));
+                // Waiting for a subquest names the world the player returns to once it is done.
+                if (map == 0 || guards.Any(guard => TaskManager.MatchesMap(guard.ServerParam1, map))) continue;
+
+                var player = AtAction(action.Id, type);
+                player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+                Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+                Assert.Equal(0, player.Map.FinishEnter());
+                if (player.SettleServerTargets().Any(result => result.Progress.TaskFailed)) failures.Add($"{step} on {map}");
+                tested++;
+            }
+        }
+
+        Assert.True(tested > 0);
+        Assert.True(failures.Count == 0, $"{failures.Count}/{tested}: {string.Join(", ", failures)}");
+    }
+
+    private JsonElement[] Rows(string table)
+    {
+        using var document = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixture.AssetsPath, "tables", table + ".json")));
+        var root = document.RootElement.Clone();
+        if (root.ValueKind == JsonValueKind.Object && root.EnumerateObject().Count() == 1) root = root.EnumerateObject().First().Value;
+        return root.ValueKind == JsonValueKind.Array ? [.. root.EnumerateArray()] : [.. root.EnumerateObject().Select(row => row.Value)];
+    }
+
+    [Theory]
     [InlineData(ServerTarget.ShopPurchase)]
     public void SuccessfulGameplayEventsSatisfyTheirNativeObjectives(ServerTarget target)
     {
