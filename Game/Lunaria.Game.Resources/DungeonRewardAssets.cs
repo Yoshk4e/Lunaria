@@ -6,9 +6,17 @@ public sealed class DungeonRewardAssets
 {
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _fixed = [];
     private readonly DropTableAssets _random;
+    private readonly ImplementDropAssets _implements;
 
-    public DungeonRewardAssets(IEnumerable<PDropTableSystem> system, IReadOnlyDictionary<string, SDungeonDropTable> rows, ItemAssets items)
+    public DungeonRewardAssets(
+        IEnumerable<PDropTableSystem> system,
+        IReadOnlyDictionary<string, SDungeonDropTable> rows,
+        ItemAssets items,
+        ImplementDropAssets implements
+    )
     {
+        _implements = implements;
+
         foreach (var row in rows.Values)
             if (!items.Exists(row.ItemId) || row.ItemCount == 0)
                 throw new ResourceException("S_DungeonDropTable.json", $"Invalid item or amount on dungeon payout row {row.Id}.");
@@ -30,7 +38,7 @@ public sealed class DungeonRewardAssets
     {
         if (id == 0) return [];
         if (_fixed.TryGetValue(id, out var rewards)) return rewards;
-        if (_random.Exists(id)) return _random.Roll(id, random);
+        if (_random.Exists(id)) return [.. _random.Roll(id, random), .. _implements.Roll(id, random)];
 
         throw new ResourceException("S_DungeonDropTable.json", $"Missing dungeon payout {id}.");
     }
