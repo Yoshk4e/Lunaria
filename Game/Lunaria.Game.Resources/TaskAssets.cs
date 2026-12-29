@@ -185,6 +185,12 @@ public sealed class TaskAssets
 
     public IReadOnlyList<uint> StartingTasksOf(uint type) => Of(type)?.Roots ?? [];
 
+    /// <summary>
+    /// Whether the quest panel keeps the task in its list. It shows an open world event only while the player is at it, and
+    /// C_TaskTaskUITable hides some quests.
+    /// </summary>
+    public bool ListedInPanel(uint type, uint task) => type == QuestMain && !_hiddenTasks.Contains((type, task));
+
     public IEnumerable<uint> HiddenRootsOf(uint type) => StartingTasksOf(type)
         .Where(id => _hiddenTasks.Contains((type, id)) && Definition(type, id)?.RewardId == 0);
 
