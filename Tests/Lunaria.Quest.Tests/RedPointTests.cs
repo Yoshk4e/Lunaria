@@ -14,6 +14,24 @@ namespace Lunaria.Quest.Tests;
 public sealed class RedPointTests(QuestGameplayFixture fixture)
 {
     [Fact]
+    public void OnlyTasksListedInTheQuestPanelRaiseTheNewTaskDot()
+    {
+        const uint listed = 70100, hidden = 80717, openWorldEvent = 9002;
+        var player = new Player(1, fixture.Data, new RedPointClock());
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.QuestMain, listed));
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.QuestMain, hidden));
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.POIQuest, openWorldEvent));
+
+        var dot = Assert.Single(player.RedPointData().DynamicRedPointList, row => row.RedPointId == (uint)ServerRedPoint.TaskNew);
+        Assert.Equal(listed, Assert.Single(dot.BussinessIds));
+
+        player.MarkRedPointsRead(new() {
+            MarkDynamicReadList = { new DynamicRedPointData { RedPointId = (uint)ServerRedPoint.TaskNew, BussinessIds = { listed } } }
+        });
+        Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == (uint)ServerRedPoint.TaskNew);
+    }
+
+    [Fact]
     public void NewMailAddsTheDotAndReadingTheLastUnreadLetterRemovesIt()
     {
         var clock = new RedPointClock();
