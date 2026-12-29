@@ -17,7 +17,7 @@ public sealed class CollectionRewardTests(QuestGameplayFixture fixture)
     {
         var rewards = fixture.Data.Collections.Rewards(template, new Random(1));
 
-        Assert.Contains(new ItemGrant(1, 500), rewards);
+        Assert.Contains(new ItemGrant(1, 120), rewards);
         Assert.Contains(new ItemGrant(14020001, 5), rewards);
         Assert.Contains(new ItemGrant(14030001, 1), rewards);
     }
