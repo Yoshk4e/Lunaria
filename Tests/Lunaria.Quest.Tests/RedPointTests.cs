@@ -16,10 +16,11 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
     [Fact]
     public void OnlyTasksListedInTheQuestPanelRaiseTheNewTaskDot()
     {
-        const uint listed = 70100, hidden = 80717, openWorldEvent = 9002;
+        const uint listed = 70100, hidden = 80717, hunt = 1020101, openWorldEvent = 9002;
         var player = new Player(1, fixture.Data, new RedPointClock());
         Assert.NotNull(player.Tasks.StartTask(TaskAssets.QuestMain, listed));
         Assert.NotNull(player.Tasks.StartTask(TaskAssets.QuestMain, hidden));
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.QuestMain, hunt));
         Assert.NotNull(player.Tasks.StartTask(TaskAssets.POIQuest, openWorldEvent));
 
         var dot = Assert.Single(player.RedPointData().DynamicRedPointList, row => row.RedPointId == (uint)ServerRedPoint.TaskNew);

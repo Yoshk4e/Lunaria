@@ -22,7 +22,8 @@ public sealed partial class Player
             .Where(row => Newbies.CheckTaskClaim(row.Id) == 0).Select(row => (ulong)row.Id));
         // Selecting a task in the quest panel marks it read, so a task the panel does not list would keep the dot forever.
         RedPoints.SyncDynamic(ServerRedPoint.TaskNew, Tasks.Processing.Values
-            .Where(task => assets.Tasks.ListedInPanel(task.Type, task.TaskId)).Select(task => (ulong)task.TaskId));
+            .Where(task => assets.Tasks.ListedInPanel(task.Type, task.TaskId) && !assets.Hunts.OwnsTask(task.Type, task.TaskId))
+            .Select(task => (ulong)task.TaskId));
 
         RedPoints.SyncDynamic(ServerRedPoint.CompendiumNew, Memories.Save.UnlockedEntries.Select(id => (ulong)id));
         RedPoints.SyncDynamic(ServerRedPoint.CaseReward, Cases.States.Values
