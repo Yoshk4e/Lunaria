@@ -12,11 +12,13 @@ public sealed class UnlockAssets
 {
     private readonly FrozenDictionary<uint, PUnlockConditionTable> _conditions;
     private readonly FrozenDictionary<uint, GlobalEventFinishRow> _events;
+    private readonly FrozenDictionary<uint, PointRangeEvent> _pointRanges;
     private readonly FrozenDictionary<uint, PUnlockFeatureTable> _features;
     private readonly FrozenDictionary<uint, uint> _defaultUnlock;
     private readonly FrozenSet<GlobalEventSub> _clientEvents;
     private readonly FrozenSet<string> _keys;
     private readonly IReadOnlyList<EventRequirement> _requirements;
+    private readonly IReadOnlyList<WantedRoomClearRule> _wantedRoomClearRules;
 
     public UnlockAssets(IReadOnlyDictionary<string, PUnlockConditionTable> conditions,
         IReadOnlyDictionary<string, PUnlockFeatureTable> features, IReadOnlyDictionary<string, CSystemIDTable> systems,
@@ -34,6 +36,8 @@ public sealed class UnlockAssets
             catalogue[row.Id] = row;
         }
         _events = catalogue.ToFrozenDictionary();
+        _pointRanges = _events.Values.OfType<PGlobalEventFinishUnlock>().Where(row => row.SubType == GlobalEventSub.PointRange)
+            .ToFrozenDictionary(row => row.Id, PointRangeEvent.Read);
         foreach (var condition in _conditions.Values)
         {
             if (condition.UnlockType != (uint)UnlockCombine.And && condition.UnlockType != (uint)UnlockCombine.Or
@@ -51,6 +55,8 @@ public sealed class UnlockAssets
             .Select(BattleDamageRule.Read).ToArray();
         WantedGemKindRules = _requirements.Where(rule => rule.SubType == GlobalEventSub.WantedGemKind)
             .Select(WantedGemKindRule.Read).ToArray();
+        _wantedRoomClearRules = _requirements.Where(rule => rule.SubType == GlobalEventSub.WantedEventFinish)
+            .Select(WantedRoomClearRule.Read).ToArray();
     }
 
     public IReadOnlyList<BattleDamageRule> BattleDamageRules { get; }
@@ -93,6 +99,9 @@ public sealed class UnlockAssets
         && row.Args.Select(Normalize).Contains(arg.ToString(CultureInfo.InvariantCulture))).ToArray();
     public IReadOnlyList<EventRequirement> CountEvents(GlobalEventSub type) => _requirements.Where(row => row.SubType == type
         && (row.Args.Count == 0 || row.Args.Count == 1 && Normalize(row.Args[0]) == "0")).ToArray();
+    public IReadOnlyList<EventRequirement> WantedRoomClearEvents(WantedModeType mode, uint eventId) => _wantedRoomClearRules
+        .Where(rule => rule.Mode == mode && rule.RoomEvents.Contains(eventId)).Select(rule => rule.Event).ToArray();
+
     /// <summary>Rules about casting skills: the characters that count (0 for anyone), then the skill types or skill IDs.</summary>
     public static bool MatchesSkill(EventRequirement rule, ulong character, ulong skill)
     {
@@ -108,4 +117,5 @@ public sealed class UnlockAssets
     public static ulong? FirstNumericArg(EventRequirement rule) => rule.Args.Select(Normalize)
         .Select(value => ulong.TryParse(value, out var number) ? (ulong?)number : null).FirstOrDefault(number => number > 0);
     public GlobalEventFinishRow? Event(uint id) => _events.GetValueOrDefault(id);
+    public PointRangeEvent? PointRange(uint id) => _pointRanges.GetValueOrDefault(id);
 }

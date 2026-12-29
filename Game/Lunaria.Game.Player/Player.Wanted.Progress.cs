@@ -5,6 +5,14 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    private void RecordWantedRoomClear()
+    {
+        var entry = assets.Wanted.Entry(Wanted.CurrentEntryId)!;
+        var poster = assets.Wanted.Poster(entry.WantedPosterId)!;
+        var rules = assets.Unlocks.WantedRoomClearEvents(poster.WantedMode, Wanted.CurrentEventId);
+        if (rules.Count > 0) RecordProgress(rules, 1);
+    }
+
     public SCWantedAwardRefreshRsp RefreshWantedAward(uint wantedId, uint awardId, ulong uid)
     {
         using var operation = BeginOperation();

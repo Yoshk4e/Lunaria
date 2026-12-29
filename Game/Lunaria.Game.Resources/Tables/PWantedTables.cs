@@ -1,11 +1,18 @@
 namespace Lunaria.Game.Resources.Tables;
 
+public enum WantedModeType : uint
+{
+    BionicPilot = 1,
+    HilbertHotel = 2
+}
+
 [GameTable("P_WantedPosterTable.json", Root = "P_WantedPosterTable")]
 public record PWantedPosterTable : TableRow
 {
     public uint Id { get; init; }
     public uint Group { get; init; }
     public ulong MapId { get; init; }
+    public WantedModeType WantedMode { get; init; }
     public uint OptionalAwardCost { get; init; }
     public uint CurrencyId { get; init; }
     public uint UnlockCondition { get; init; }

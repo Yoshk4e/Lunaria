@@ -2,6 +2,8 @@ using System.Globalization;
 using Google.Protobuf;
 using Lunaria.Common.Tracking;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
+using Lunaria.Game.World;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -61,6 +63,12 @@ public sealed partial class Player
         var values = args.Select(arg => arg.ToStringUtf8()).ToArray();
         var response = new SCProgressEventTrigger { Event = eventType, Args = { args } };
 
+        if (type is GlobalEventSub.PointRange or GlobalEventSub.EnterFlyState)
+        {
+            response.Result = TriggerUnlockEvent(type, values);
+            return response;
+        }
+
         if (type == GlobalEventSub.CharacterFollowMinute && assets.Unlocks.ClientCanReport(type))
         {
             response.Result = ReportCompanionTime(values);
@@ -83,6 +91,30 @@ public sealed partial class Player
             RefreshGlobalUnlocks();
         }
         return response;
+    }
+
+    private int TriggerUnlockEvent(GlobalEventSub type, IReadOnlyList<string> args)
+    {
+        if (args is not [var id]
+            || !uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var eventId)
+            || assets.Unlocks.Event(eventId) is not PGlobalEventFinishUnlock row || row.SubType != type)
+            return (int)EnmTextCode.EnmTextAchievementInvalidEvent;
+
+        if (GlobalEvents.Value(type, row.Args) >= row.NeedCount)
+            return 0;
+
+        if (type == GlobalEventSub.PointRange)
+        {
+            var point = assets.Unlocks.PointRange(eventId)!;
+            var report = Map.ReportPointRange(point);
+            if (report == PointRangeReport.OutsideRange)
+                return (int)EnmTextCode.EnmTextAchievementInvalidEvent;
+            if (report == PointRangeReport.AlreadyReported)
+                return 0;
+        }
+
+        RecordProgress([new(type, row.NeedCount, row.Args)], 1);
+        return 0;
     }
 
     private ulong CurrentGlobalProgress(GlobalEventSub type, IReadOnlyList<string> args)

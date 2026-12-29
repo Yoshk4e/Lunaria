@@ -82,7 +82,12 @@ public sealed partial class Player
         var result = BattleContextMatches(request.BattleType, request.BattleFieldId, "start") ?
             Battles.Start(request.BattleType, request.BattleFieldId, request.BattleKey) :
             (int)EnmTextCode.EnmTextBattleStateNotMatch;
-        if (result == 0) _battleTrustMembers = CurrentTeamMembers().ToArray();
+        if (result == 0)
+        {
+            _battleTrustMembers = CurrentTeamMembers().ToArray();
+            if (!battle.Started && assets.Unlocks.ArgEvents(GlobalEventSub.StartBattleField, battle.BattleFieldId) is { Count: > 0 } rules)
+                RecordProgress(rules, 1);
+        }
         return result;
     }
 
@@ -261,6 +266,7 @@ public sealed partial class Player
         if (stepCompleted)
         {
             Gameplay.Publish(new WantedResourcesChanged(wantedBefore));
+            RecordWantedRoomClear();
             NotifyWantedNpcs(wantedNpcsBefore);
         }
 
