@@ -47,8 +47,11 @@ public sealed class UnlockAssets
             .Concat(_features.Values.SelectMany(Requirements)).Concat(additionalRequirements)
             .DistinctBy(rule => Key(rule.SubType, rule.Args)).ToArray();
         _keys = _requirements.Select(rule => Key(rule.SubType, rule.Args)).ToFrozenSet();
+        BattleDamageRules = _requirements.Where(rule => rule.SubType is GlobalEventSub.CharacterDamageTotal or GlobalEventSub.BattleDamageReach)
+            .Select(BattleDamageRule.Read).ToArray();
     }
 
+    public IReadOnlyList<BattleDamageRule> BattleDamageRules { get; }
     public IReadOnlyList<uint> Conditions => _conditions.Keys.Order().ToArray();
     public IReadOnlyList<uint> Features => _features.Keys.Order().ToArray();
     public IEnumerable<uint> RedPointFeatures => _features.Values.Where(row => row.NeedRedDot).Select(row => row.Id);

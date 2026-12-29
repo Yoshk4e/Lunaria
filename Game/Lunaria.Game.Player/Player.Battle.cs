@@ -50,6 +50,7 @@ public sealed partial class Player
         if (result == 0 && !wasActive)
         {
             _battleTrustMembers = CurrentTeamMembers().ToArray();
+            _battleReportDamage = [];
             _battleParticipants.Clear();
             _battleParticipants.UnionWith(enteringMembers);
             _battleParticipants.UnionWith(_battleTrustMembers);

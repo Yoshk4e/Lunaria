@@ -39,7 +39,7 @@ public sealed partial class Player
                 && (first == 0 || assets.Equipment.Level(entry.Tid) == first)
                 && entry.Refinements.Count > 0 && entry.Refinements.All(level => level >= assets.Equipment.RefineMax(entry.Tid))),
             GlobalEventSub.AllSubEquipLevelCharCount => CharactersWithSubEquipment(first),
-            _ => GlobalEvents.Value(type, args)
+            _ => 0
         };
     }
 
