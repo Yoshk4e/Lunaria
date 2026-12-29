@@ -258,9 +258,8 @@ public sealed partial class Player
         var wantedBefore = Wanted.ToResource();
         var wantedNpcsBefore = Wanted.Npcs();
 
-        var (stepCompleted, _, stepDrop) = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeWanted
-                                                              && Wanted.MatchesBattle(report.BattleFieldId) ?
-            Wanted.OnBattleEnded(success: true, defeatedEnemies: checked((uint)(report.BattleEndInfo?.Monsters.Count ?? 0))) :
+        var (stepCompleted, _, stepDrop) = settlement.Victory && report.BattleType == EBattleType.EnmBattleTypeWanted ?
+            Wanted.OnBattleEnded(success: true, report) :
             (false, null, []);
 
         if (stepCompleted)

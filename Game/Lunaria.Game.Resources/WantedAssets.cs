@@ -197,6 +197,9 @@ public sealed class WantedAssets
 
         foreach (var row in adventureOptions.Values)
         {
+            if (row.BattleNpcId != 0 && Npc(row.BattleNpcId) is not { NpcType: (uint)WantedNpcType.NormalBattle, Params: > 0 })
+                throw new ResourceException("P_WPAdvOptionTable.json", $"Adventure option {row.Id} references invalid battle NPC {row.BattleNpcId}.");
+
             _adventureOptions[row.Id] = row;
         }
 
@@ -330,19 +333,19 @@ public sealed class WantedAssets
     public PWPAdvContentTable? AdventureContent(uint id) => _adventureContents.GetValueOrDefault(id);
     public PWPAdvDialogTable? AdventureDialog(uint id) => _adventureDialogs.GetValueOrDefault(id);
 
-    public bool TryAdvanceAdventure(uint adventureId, uint contentId, uint dialogId, out uint next)
+    public bool TryAdvanceAdventure(uint adventureId, uint contentId, uint dialogId, out uint next, int optionResult = 0)
     {
         next = 0;
         if (AdventureContent(contentId) is not {} content || content.AdventureId != adventureId) return false;
 
-        if (content.Type == 2)
+        if (content.Type == WantedAdventureContentType.Choice)
         {
             if (!content.DialogId.Contains(dialogId) || AdventureOption(dialogId) is not {} option) return false;
 
-            next = option.SuccessNextContentId;
+            next = optionResult == (int)WantedAdventureOptionResult.Success ? option.SuccessNextContentId : option.FailNextContentId;
             return true;
         }
-        if (content.Type != 1) return false;
+        if (content.Type != WantedAdventureContentType.Dialog) return false;
 
         var current = content.DialogId.FirstOrDefault();
         var visited = new HashSet<uint>();
@@ -360,6 +363,7 @@ public sealed class WantedAssets
     }
 
     public PWPAdvOptionTable? AdventureOption(uint id) => _adventureOptions.GetValueOrDefault(id);
+    public uint AdventureBattlefield(uint optionId) => Npc(AdventureOption(optionId)?.BattleNpcId ?? 0)?.Params ?? 0;
     public PWantedPosterStepCountTable? StepCount(uint entryId, uint step) => _stepCounts.GetValueOrDefault((entryId, step));
 
     public IReadOnlyList<PWantedPosterEntryTable> EntriesOf(uint posterId) =>

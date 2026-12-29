@@ -198,10 +198,15 @@ public record PWPAdvContentTable : TableRow
 {
     public uint Id { get; init; }
     public uint AdventureId { get; init; }
-    /// <summary>1 narration, 2 choice.</summary>
-    public uint Type { get; init; }
+    public WantedAdventureContentType Type { get; init; }
     public List<uint> DialogId { get; init; } = [];
     public List<uint> NextDialogId { get; init; } = [];
+}
+
+public enum WantedAdventureContentType : uint
+{
+    Dialog = 1,
+    Choice = 2
 }
 
 [GameTable("P_WPAdvDialogTable.json", Root = "P_WPAdvDialogTable")]
@@ -217,6 +222,15 @@ public record PWPAdvOptionTable : TableRow
 {
     public uint Id { get; init; }
     public uint SuccessNextContentId { get; init; }
+    public uint FailNextContentId { get; init; }
+    public uint BattleNpcId { get; init; }
+    public List<uint> OptionEffect { get; init; } = [];
+}
+
+public enum WantedAdventureOptionResult
+{
+    Success,
+    Failure
 }
 
 [GameTable("P_WantedPosterConfig.json", Root = "P_WantedPosterConfig")]

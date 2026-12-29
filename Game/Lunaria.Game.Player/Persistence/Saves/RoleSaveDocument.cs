@@ -837,6 +837,9 @@ public sealed record RoleSaveDocument
         [JsonPropertyName("adventures")]
         public IReadOnlyList<WantedAdventureSave> Adventures { get; init; } = [];
 
+        [JsonPropertyName("cleared_adventure_battlefield")]
+        public uint ClearedAdventureBattlefield { get; init; }
+
         [JsonPropertyName("shops")]
         public IReadOnlyList<Lunaria.Game.Wanted.WantedShopState> Shops { get; init; } = [];
     }

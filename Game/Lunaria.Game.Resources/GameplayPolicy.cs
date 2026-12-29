@@ -78,6 +78,8 @@ public sealed record GameplayPolicy
 
         if (policy.Dungeons.PendingRewardLifetimeSeconds == 0
             || policy.Wanted.SelectOptions is < 1 or > 16 || policy.Wanted.DefaultCandidateWeight == 0
+            || policy.Wanted.AdventureFailureChancePercent > 100
+            || policy.Wanted.AdventureEffectAwards is null
             || policy.Wanted.Gems.BoostChancePercent > 100 || policy.Wanted.Gems.BoostLevels < 2
             || policy.Wanted.Gems.ReshapeFromStep == 0 || policy.Wanted.Gems.TransformationsPerRoom == 0)
             throw new ResourceException(path, "invalid interval, cap or selection size");
@@ -123,6 +125,9 @@ public sealed record DungeonPolicy
 
 public sealed record WantedPolicy
 {
+    public uint AdventureFailureChancePercent { get; init; }
+    // Maps native adventure effect IDs to local award definitions where the outcome was recovered.
+    public Dictionary<uint, uint> AdventureEffectAwards { get; init; } = [];
     public WantedGemPolicy Gems { get; init; } = new();
     public int SelectOptions { get; init; } = 3;
     public uint DefaultCandidateWeight { get; init; } = 100;

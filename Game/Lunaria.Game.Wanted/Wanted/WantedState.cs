@@ -11,7 +11,10 @@ public sealed record WantedGemOffer(uint Id, uint Level, bool Boosted, uint Bonu
 }
 
 public sealed record WantedGemChange(WantedGemOffer Result, bool Transformation);
-public sealed record WantedRunRewards(uint PassId = 0, uint Experience = 0, uint TalentPoints = 0);
+public sealed record WantedRunRewards(uint PassId = 0, uint Experience = 0, uint TalentPoints = 0)
+{
+    public IReadOnlyList<uint> AdventureAwards { get; init; } = [];
+}
 
 public sealed record WantedEffectRun
 {
@@ -83,4 +86,7 @@ public sealed record WantedRunSnapshot(
     uint CoinsCurrent = 0,
     WantedEffectRun? Effects = null,
     WantedRunRewards? Rewards = null
-);
+)
+{
+    public uint ClearedAdventureBattlefield { get; init; }
+}

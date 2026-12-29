@@ -96,7 +96,9 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
                 run.ResetPoint,
                 run.Adventures.ToList(),
                 run.Shops.Values.ToArray(), run.Uid, run.NextEvents.ToArray(), run.RedeemedSteps.Order().ToArray(), _suspended,
-                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards);
+                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards) {
+                ClearedAdventureBattlefield = run.ClearedAdventureBattlefield
+            };
 
     private void AdoptRun(WantedRunSnapshot snapshot)
     {
@@ -143,6 +145,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         _run.Rewards = snapshot.Rewards ?? new();
         _run.UnlimitedNum = snapshot.UnlimitedNum;
         _run.CoinsCurrent = snapshot.CoinsCurrent;
+        _run.ClearedAdventureBattlefield = snapshot.ClearedAdventureBattlefield;
 
         if (snapshot.CoinsCurrent > snapshot.CoinsTotal || snapshot.CoinsCurrent > assets.Items.HoldLimit(CurrencyId))
             throw new InvalidDataException($"Invalid saved Wanted currency for {snapshot.EntryId}.");
@@ -292,7 +295,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public (bool Completed, SCWantedStepNtf? Notification, IReadOnlyList<ItemGrant> StepDrop) OnBattleEnded(
         bool success,
-        uint defeatedEnemies = 0
+        CSLeaveBattle? report = null
     )
     {
         if (_run is not { } run || !success || run.Current.EventDone)
@@ -300,17 +303,39 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
         var @event = assets.Wanted.Event(run.Current.EventId);
 
-        if (@event is null || !IsBattleType(@event.WantedEventType))
+        if (@event is null)
             return (false, null, []);
 
-        return CompleteEvent(run, defeatedEnemies);
+        if (@event.WantedEventType == (uint)WantedEventType.Adventure)
+        {
+            if (report is not null && MatchesAdventureBattle(run, @event, report.BattleFieldId))
+                run.ClearedAdventureBattlefield = report.BattleFieldId;
+            return (false, null, []);
+        }
+
+        if (!IsBattleType(@event.WantedEventType))
+            return (false, null, []);
+
+        if (report is null)
+            return CompleteEvent(run);
+
+        if (BattleNpc(@event, report.BattleFieldId) is not { } npc)
+            return (false, null, []);
+
+        var defeatedEnemies = (uint)(report.BattleEndInfo?.Monsters.Count ?? 0);
+        var tiers = assets.WantedBattleAwards.EarnedTiers(npc, report.HurtCount, defeatedEnemies);
+
+        if (tiers is not null)
+            Log.Stage("wanted battle {BattlefieldId} reached {TierCount} tiers with {HurtCount} hits taken and {DefeatedEnemies} kills",
+                report.BattleFieldId, tiers.Count, report.HurtCount, defeatedEnemies);
+
+        return CompleteEvent(run, defeatedEnemies, tiers);
     }
 
     public (int Result, bool Completed, SCWantedStepNtf? Notification, IReadOnlyList<ItemGrant> StepDrop) OnAdventureResolved(
         uint adventureId,
         uint contentId,
-        uint dialogId,
-        int optionResult
+        uint dialogId
     )
     {
         if (_run is not { } run)
@@ -348,26 +373,20 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
         }
 
+        var option = assets.Wanted.AdventureContent(contentId)?.Type == WantedAdventureContentType.Choice
+            ? assets.Wanted.AdventureOption(dialogId)
+            : null;
         var previous = run.Adventures.LastOrDefault(a => a.AdventureId == adventureId);
-        var expected = adventure.ContentHeadId;
-
-        if (previous is not null)
+        if (previous?.ContentId == contentId && previous.DialogId == dialogId)
         {
-            if (previous.ContentId == contentId && previous.DialogId == dialogId)
-            {
-                Log.Stage("wanted adventure {AdventureId} replay refused for content {ContentId} dialog {DialogId}", adventureId, contentId,
-                    dialogId);
-                return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
-            }
+            if (option is { FailNextContentId: > 0 }) return (0, false, null, []);
 
-            if (!assets.Wanted.TryAdvanceAdventure(adventureId, previous.ContentId, previous.DialogId, out expected))
-            {
-                Log.Flag("wanted adventure {AdventureId} saved transition is invalid for content {ContentId} dialog {DialogId}", adventureId,
-                    previous.ContentId, previous.DialogId);
-                return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
-            }
+            Log.Stage("wanted adventure {AdventureId} replay refused for content {ContentId} dialog {DialogId}", adventureId, contentId,
+                dialogId);
+            return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
         }
 
+        var expected = ExpectedAdventureContent(adventure, previous);
         if (contentId != expected)
         {
             Log.Stage("wanted adventure {AdventureId} content {ContentId} refused, expected content {ExpectedContentId}", adventureId,
@@ -375,8 +394,28 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
         }
 
+        if (option is not null && assets.Wanted.AdventureBattlefield(dialogId) is > 0 and var field
+            && run.ClearedAdventureBattlefield != field)
+            return ((int)EnmTextCode.EnmTextWrongParam, false, null, []);
+
+        var optionResult = WantedAdventureOptionResult.Success;
+        if (option is { FailNextContentId: > 0 } && _random.Next(100) < assets.Policy.Wanted.AdventureFailureChancePercent)
+        {
+            optionResult = WantedAdventureOptionResult.Failure;
+            next = option.FailNextContentId;
+        }
+
+        if (optionResult == WantedAdventureOptionResult.Success && option is not null)
+        {
+            var awards = option.OptionEffect.Where(assets.Policy.Wanted.AdventureEffectAwards.ContainsKey)
+                .Select(effect => assets.Policy.Wanted.AdventureEffectAwards[effect]).ToArray();
+            if (awards.Length > 0)
+                run.Rewards = run.Rewards with { AdventureAwards = run.Rewards.AdventureAwards.Concat(awards).ToArray() };
+        }
+
+        run.ClearedAdventureBattlefield = 0;
         run.Adventures.RemoveAll(a => a.AdventureId == adventureId);
-        run.Adventures.Add(new WantedAdventure(adventureId, contentId, dialogId, optionResult));
+        run.Adventures.Add(new WantedAdventure(adventureId, contentId, dialogId, (int)optionResult));
 
         Log.Stage("wanted adventure {AdventureId} accepted content {ContentId} dialog {DialogId}, next content {NextContentId}", adventureId,
             contentId, dialogId, next);
@@ -455,16 +494,43 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     /// <summary>The current event's active battle NPCs determine the allowed battlefields.</summary>
     public bool MatchesBattle(uint battlefieldId) => _run is { } run && !run.Current.EventDone
-                                                                    && assets.Wanted.Event(run.Current.EventId) is { } row &&
-                                                                    IsBattleType(row.WantedEventType)
-                                                                    && battlefieldId != 0
-                                                                    && Npcs().Select(npc => assets.Wanted.Npc(npc.Id)).Any(npc =>
-                                                                        npc is not null
-                                                                        && npc.NpcType is (uint)WantedNpcType.NormalBattle
-                                                                            or (uint)WantedNpcType.EndlessBattle
-                                                                            or (uint)WantedNpcType.ZombieBattle
-                                                                            or (uint)WantedNpcType.UninjuredBattle
-                                                                        && npc.Params == battlefieldId);
+        && assets.Wanted.Event(run.Current.EventId) is { } row
+        && (row.WantedEventType == (uint)WantedEventType.Adventure
+            ? MatchesAdventureBattle(run, row, battlefieldId)
+            : IsBattleType(row.WantedEventType) && BattleNpc(row, battlefieldId) is not null);
+
+    private uint ExpectedAdventureContent(PWPAdventureTable adventure, WantedAdventure? previous)
+    {
+        if (previous is null) return adventure.ContentHeadId;
+        return assets.Wanted.TryAdvanceAdventure(adventure.Id, previous.ContentId, previous.DialogId, out var next, previous.OptionResult)
+            ? next
+            : 0;
+    }
+
+    private bool MatchesAdventureBattle(RunState run, PWantedPosterEventTable row, uint battlefieldId)
+    {
+        if (battlefieldId == 0) return false;
+
+        foreach (var npcId in row.StepStartAdd)
+        {
+            if (assets.Wanted.Npc(npcId) is not { NpcType: (uint)WantedNpcType.Adventure } npc
+                || assets.Wanted.Adventure(npc.Params) is not { } adventure)
+                continue;
+
+            var previous = run.Adventures.LastOrDefault(progress => progress.AdventureId == adventure.Id);
+            var content = assets.Wanted.AdventureContent(ExpectedAdventureContent(adventure, previous));
+            if (content?.Type == WantedAdventureContentType.Choice
+                && content.DialogId.Any(optionId => assets.Wanted.AdventureBattlefield(optionId) == battlefieldId))
+                return true;
+        }
+
+        return false;
+    }
+
+    private PWantedPosterNPC? BattleNpc(PWantedPosterEventTable row, uint battlefieldId) => battlefieldId == 0 ? null
+        : row.StepStartAdd.Select(assets.Wanted.Npc).FirstOrDefault(npc => npc is not null && npc.Params == battlefieldId
+            && (WantedNpcType)npc.NpcType is WantedNpcType.NormalBattle or WantedNpcType.EndlessBattle
+                or WantedNpcType.ZombieBattle or WantedNpcType.UninjuredBattle);
 
     public void SetResetPoint(uint id, (int X, int Y, int Z) position)
     {

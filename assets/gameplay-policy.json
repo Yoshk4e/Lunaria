@@ -25,6 +25,8 @@
     "2": 11730001
   },
   "wanted": {
+    "adventureFailureChancePercent": 50,
+    "adventureEffectAwards": { "404": 106, "454": 202 },
     "awardRefreshCost": 0,
     "gems": {
       "boostChancePercent": 10,

@@ -913,6 +913,7 @@ internal static class RoleSaveMapper
                 CoinsTotal = run.CoinsTotal,
                 CoinsCurrent = run.CoinsCurrent,
                 ReviveCount = run.ReviveCount,
+                ClearedAdventureBattlefield = run.ClearedAdventureBattlefield,
                 ResetPoint = run.ResetPoint is { } point ?
                     new RoleSaveDocument.WantedResetPointSave {
                         Id = point.Id,
@@ -962,7 +963,9 @@ internal static class RoleSaveMapper
                         adventure.AdventureId, adventure.ContentId, adventure.DialogId, adventure.OptionResult))
                     .ToList(),
                 run.Shops, run.Uid, run.NextEvents, run.RedeemedSteps, run.Suspended,
-                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards);
+                run.Gems, run.UnlimitedNum, run.CoinsCurrent, run.Effects, run.Rewards) {
+                ClearedAdventureBattlefield = run.ClearedAdventureBattlefield
+            };
 
     private static TeamState ToTeamState(RoleSaveDocument.TeamSave team) => new() {
         TeamId = team.TeamId,

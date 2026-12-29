@@ -339,8 +339,10 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PWPAdvDialogTable> PWPAdvDialogTable = [];
     internal readonly Dictionary<string, PWPAdvOptionTable> PWPAdvOptionTable = [];
     internal readonly Dictionary<string, PWPAdventureTable> PWPAdventureTable = [];
+    internal readonly Dictionary<string, PWPAwardGroup> PWPAwardGroup = [];
     internal readonly Dictionary<string, PWPShop> PWPShop = [];
     internal readonly Dictionary<string, PWPSwitch> PWPSwitch = [];
+    internal readonly Dictionary<string, PWPZombieContent> PWPZombieContent = [];
     internal readonly Dictionary<string, PWPTalentTable> PWPTalentTable = [];
     internal readonly Dictionary<string, PWPTalentNodeTable> PWPTalentNodeTable = [];
     internal readonly Dictionary<string, PWPCreditTable> PWPCreditTable = [];
@@ -377,6 +379,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public InsideAttributeAssets Inside { get; private set; } = null!;
     public GlobalConfigAssets GlobalConfig { get; private set; } = null!;
     public RoleNamingAssets RoleNaming { get; private set; } = null!;
+    public WantedBattleAwardAssets WantedBattleAwards { get; private set; } = null!;
     public WantedCreatureAssets WantedCreatures { get; private set; } = null!;
     public WantedEventPoolAssets WantedEventPools { get; private set; } = null!;
     public WantedGemAssets WantedGems { get; private set; } = null!;
@@ -663,6 +666,11 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
             PWantedPosterRevive,
             PWPAdventureTable, PWPAdvContentTable, PWPAdvDialogTable, PWPAdvOptionTable,
             PWantedPosterConfig, PWantedPosterEffect, SWantedPosterAwardTable, PDropTableSystem, Items);
+        foreach (var (effect, award) in Policy.Wanted.AdventureEffectAwards)
+            if (Wanted.Award(award) is null || !PWPAdvOptionTable.Values.Any(option => option.OptionEffect.Contains(effect)))
+                throw new ResourceException("gameplay-policy.json", $"Invalid Wanted adventure effect {effect} or award {award}.");
+
+        WantedBattleAwards = new WantedBattleAwardAssets(PWPAwardGroup.Values, PWPZombieContent.Values, PWantedPosterNPC.Values, Wanted);
         WantedShops = new WantedShopAssets(PWPShop.Values, Wanted, WantedGems, PWPSwitch.Values);
 
         WantedProgress = new WantedProgressAssets(PWPTalentTable.Values, PWPTalentNodeTable.Values,
