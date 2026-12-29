@@ -10,6 +10,7 @@ public sealed class CaseAssets
     private readonly Dictionary<ulong, PCaseClueTable> _clues;
     private readonly Dictionary<ulong, PCaseEvidenceTable> _evidence;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _rewards = [];
+    private readonly IReadOnlyDictionary<ulong, uint[]> _endingQuests;
 
     public CaseAssets(GameData assets)
     {
@@ -18,6 +19,7 @@ public sealed class CaseAssets
         _stages = assets.PCaseStageTable.Values.ToDictionary(row => row.Id);
         _clues = assets.PCaseClueTable.Values.ToDictionary(row => row.Id);
         _evidence = assets.PCaseEvidenceTable.Values.ToDictionary(row => row.Id);
+        _endingQuests = CaseEndingQuests.Link(assets);
         UnsupportedAdvanceStages = _stages.Values.Where(row => !Enum.IsDefined(row.StageAdvanceType)).Select(row => row.Id).Order().ToArray();
         foreach (var row in _cases.Values)
         {
@@ -62,6 +64,9 @@ public sealed class CaseAssets
     public PCaseTable? Get(ulong id) => id <= uint.MaxValue ? _cases.GetValueOrDefault((uint)id) : null;
     public IReadOnlyList<ItemGrant> Rewards(uint id) => _rewards.GetValueOrDefault(id) ?? [];
     public PCaseStageTable? Stage(ulong id) => _stages.GetValueOrDefault(id);
+    public IEnumerable<PCaseStageTable> Stages => _stages.Values;
+    /// <summary>The quests that start when the case reaches the stage.</summary>
+    public IReadOnlyList<uint> QuestsAfter(ulong id) => Stage(id) is { AfterTaskId: { Count: > 0 } named } ? named : _endingQuests.GetValueOrDefault(id) ?? [];
     public PCaseClueTable? Clue(ulong id) => _clues.GetValueOrDefault(id);
     public PCaseEvidenceTable? Evidence(ulong id) => _evidence.GetValueOrDefault(id);
     public IReadOnlyList<PCaseEvidenceTable> Evidence(uint id) => _evidence.Values.Where(row => row.CaseId == id).ToArray();
