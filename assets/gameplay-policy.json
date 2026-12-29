@@ -13,6 +13,8 @@
   "disabledSystems": [],
   "starterVehicleId": 1001,
   "affinityGifts": { "returnGifts": "Repeat", "extraGifts": "Repeat" },
+  "lockPickingExperience": { "Easy": 10, "Normal": 25, "Hard": 40, "Master": 80 },
+  "fundFullLockPickingTree": true,
   "unseededTasks": {
     "1": [
       31010

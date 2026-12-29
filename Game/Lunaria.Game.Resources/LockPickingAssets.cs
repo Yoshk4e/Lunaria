@@ -6,6 +6,7 @@ public sealed class LockPickingAssets
 {
     private readonly Dictionary<uint, PLockInstanceTable> _instances;
     private readonly Dictionary<LockDifficulty, IReadOnlyList<ItemGrant>> _rewards;
+    private readonly uint _supplementalPoints;
     public PLockPinTable InitialPin { get; }
     public IReadOnlyList<PLockPickingLevelTable> Levels { get; }
 
@@ -13,6 +14,11 @@ public sealed class LockPickingAssets
     {
         InitialPin = data.PLockPinTable.Values.Single(row => row.Quality == LockPinQuality.Common);
         Levels = data.PLockPickingLevelTable.Values.OrderBy(row => row.Id).ToArray();
+        if (data.Policy.FundFullLockPickingTree)
+        {
+            var nativePoints = Levels.Sum(row => (long)row.TalentPointReward);
+            _supplementalPoints = checked((uint)Math.Max(0, data.WorldSkills.TotalPointCost(WorldSkillTreeKind.LockPicking) - nativePoints));
+        }
         _instances = data.PLockInstanceTable.Values.ToDictionary(row => row.Id);
 
         _rewards = data.PLockDifficultyTable.Values.ToDictionary(row => row.Difficulty, row => (IReadOnlyList<ItemGrant>)RewardStrings.Parse(
@@ -29,5 +35,14 @@ public sealed class LockPickingAssets
 
     public PLockInstanceTable? Instance(uint id) => _instances.GetValueOrDefault(id);
     public PLockPickingLevelTable Level(uint experience) => Levels.Last(row => row.ExpRequired <= experience);
+    public uint SupplementalPoints(uint experience)
+    {
+        var maximum = Levels[^1].ExpRequired;
+        if (_supplementalPoints == 0 || maximum == 0) return 0;
+
+        // Extra points accrue between native level rewards.
+        return (uint)((ulong)Math.Min(experience, maximum) * _supplementalPoints / maximum);
+    }
+
     public IReadOnlyList<ItemGrant> Rewards(LockDifficulty difficulty) => _rewards.GetValueOrDefault(difficulty) ?? [];
 }

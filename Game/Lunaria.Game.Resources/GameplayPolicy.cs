@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
@@ -15,6 +16,9 @@ public sealed record GameplayPolicy
     public HashSet<SystemFunction> DisabledSystems { get; init; } = [];
     public uint StarterVehicleId { get; init; }
     public AffinityGiftPolicy AffinityGifts { get; init; } = new();
+    // First-open XP for pin-consuming locks with empty native reward rows.
+    public Dictionary<LockDifficulty, uint> LockPickingExperience { get; init; } = [];
+    public bool FundFullLockPickingTree { get; init; }
     // How goods sold for real money are paid for. Free ignores the bind-diamond prices below.
     public ChargeCheckout ChargeCheckout { get; init; } = ChargeCheckout.BindDiamond;
     // Local checkout preserves the previous bind-diamond price; this is not a fiat price tier.
@@ -55,6 +59,10 @@ public sealed record GameplayPolicy
 
         if (policy.AffinityGifts is null)
             throw new ResourceException(path, "affinityGifts must be an object");
+
+        if (policy.LockPickingExperience is null || policy.LockPickingExperience.Any(pair =>
+                !Enum.IsDefined(pair.Key) || pair.Key == LockDifficulty.Free || pair.Value == 0))
+            throw new ResourceException(path, "invalid lockpicking experience rules");
 
         if (policy.LimitRefreshSchedules is null || policy.LimitRefreshSchedules.Any(pair =>
                 pair.Key == 0 || !Enum.IsDefined(pair.Value)))

@@ -47,6 +47,8 @@ public sealed class WorldSkillAssets
     public PWorldSkillTreeNodeTable? Node(uint id) => _nodes.GetValueOrDefault(id);
     public PWorldSkillTreeNodeLevelTable? Level(uint node, uint level) => _levels.GetValueOrDefault((node, level));
     public PWorldSkillTreeNodeLevelTable? LevelRow(uint id) => _levelRows.GetValueOrDefault(id);
+    public long TotalPointCost(WorldSkillTreeKind tree) => _levels.Values
+        .Where(row => _nodes[row.NodeId].TreeType == tree).Sum(row => (long)row.CostPoints);
     public IReadOnlyList<ItemGrant> Items(PWorldSkillTreeNodeLevelTable row) => _items[row.Id];
     public IReadOnlyList<(int MoneyType, long Amount)> Coins(PWorldSkillTreeNodeLevelTable row) => _coins[row.Id];
 

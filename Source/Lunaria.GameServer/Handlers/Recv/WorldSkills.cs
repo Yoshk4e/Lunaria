@@ -7,7 +7,7 @@ public sealed class HandleWorldSkills
 {
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWorldSkillTreeDataReq)]
-    public Task<SCWorldSkillTreeDataRsp> Data(NetContext ctx, CSWorldSkillTreeDataReq req) => Task.FromResult(ctx.Player.WorldSkills.Query());
+    public Task<SCWorldSkillTreeDataRsp> Data(NetContext ctx, CSWorldSkillTreeDataReq req) => Task.FromResult(ctx.Player.WorldSkillData());
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsWorldSkillTreeUpgradeNodeReq)]
