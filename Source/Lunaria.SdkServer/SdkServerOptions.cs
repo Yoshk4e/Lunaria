@@ -6,7 +6,7 @@ public sealed class SdkServerOptions
 
     public string GatewayUrl { get; set; } = "http://127.0.0.1:10020";
 
-    public int TokenTtlSeconds { get; set; } = 3600;
+    public int TokenTtlSeconds { get; set; } = 30 * 24 * 3600;
 
     public string CryptoPrivateKeyPath { get; set; } = "sdk-keys/sdk-private.pem";
 

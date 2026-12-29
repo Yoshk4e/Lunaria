@@ -41,7 +41,10 @@ public sealed partial class SdkHttpTests
         Assert.Same(entry, restarted.GetBySdkUid(login.SdkUid));
         Assert.Equal(_app.Services.GetRequiredService<SessionStore>().Get(login.HeiToken), entry);
 
-        _clock.Advance(TimeSpan.FromHours(2));
+        _clock.Advance(TimeSpan.FromDays(7));
+        Assert.Equal(0, restarted.RemoveExpired());
+        Assert.Same(entry, restarted.GetByChannelToken(login.ChannelToken));
+        _clock.Advance(TimeSpan.FromDays(24));
         Assert.Equal(1, restarted.RemoveExpired());
         await using var database = await factory.CreateDbContextAsync();
         Assert.Empty(database.Sessions);
@@ -107,7 +110,7 @@ public sealed partial class SdkHttpTests
     public async Task LoginContinuationRejectsExpiredSessions(string route)
     {
         var login = await SignInAsync();
-        _clock.Advance(TimeSpan.FromHours(2));
+        _clock.Advance(TimeSpan.FromDays(31));
         var request = route switch {
             "/api/v3/historicalSafeLogin" => Historical(login),
             "/api/v3/fetchCurrentToken" => CurrentToken(login),
