@@ -26,6 +26,7 @@ public sealed record WantedGemRun
 {
     public IReadOnlyDictionary<uint, uint> Inventory { get; init; } = new Dictionary<uint, uint>();
     public IReadOnlyList<uint> Maxed { get; init; } = [];
+    public uint CreditedKindCount { get; init; }
     public IReadOnlyList<uint> Characters { get; init; } = [];
     public bool AutoEquipOff { get; init; }
     public bool BoostUsed { get; init; }

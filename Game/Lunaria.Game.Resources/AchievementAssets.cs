@@ -32,7 +32,7 @@ public sealed class AchievementAssets
 
     public IReadOnlyList<PAchievementTable> All => _rows.Values.OrderBy(row => row.Id).ToArray();
     public IReadOnlyList<uint> Groups => _groups.Keys.Order().ToArray();
-    public IEnumerable<EventRequirement> Requirements => _rows.Values.Select(row => new EventRequirement(row.SubType, row.NeedCount, row.Args));
+    public IEnumerable<EventRequirement> Requirements => _rows.Values.Select(row => new EventRequirement(row.SubType, row.ProgressTarget, row.Args));
     public PAchievementTable? Get(uint id) => _rows.GetValueOrDefault(id);
     public bool HasGroup(uint id) => _groups.ContainsKey(id);
     public IReadOnlyList<uint> Members(uint group) => _members.GetValueOrDefault(group) ?? [];

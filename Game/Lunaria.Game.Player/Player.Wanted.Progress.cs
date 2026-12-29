@@ -42,7 +42,11 @@ public sealed partial class Player
     {
         using var operation = BeginOperation();
         var result = Wanted.ActivateTalent(id);
-        if (result == 0) NotifyWantedTalent(assets.WantedProgress.Node(id)!.TreeId);
+        if (result == 0)
+        {
+            NotifyWantedTalent(assets.WantedProgress.Node(id)!.TreeId);
+            RefreshAchievements();
+        }
         return new() { Result = result, NodeId = id };
     }
 

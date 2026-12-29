@@ -17,6 +17,20 @@ public sealed partial class WantedManager
     public IReadOnlyList<WantedGem> Gems => _run?.Gems.Inventory.OrderBy(pair => pair.Key)
         .Select(pair => new WantedGem { GemId = pair.Key, Level = pair.Value }).ToArray() ?? [];
 
+    public IReadOnlyList<EventRequirement> TakeGemKindProgress()
+    {
+        if (_run is not { } run) return [];
+
+        // Transformations only consume max-level gems, whose IDs remain in Maxed for the rest of the run.
+        var kinds = (uint)run.Gems.Inventory.Keys.Union(run.Gems.Maxed).Count();
+        var credited = run.Gems.CreditedKindCount;
+        if (kinds <= credited) return [];
+
+        var reached = assets.Unlocks.WantedGemKindRules.Where(rule => rule.KindCount > credited && rule.KindCount <= kinds).ToArray();
+        if (reached.Length > 0) run.Gems = run.Gems with { CreditedKindCount = reached.Max(rule => rule.KindCount) };
+        return reached.Select(rule => rule.Event).ToArray();
+    }
+
     public IReadOnlyList<WantedGemChange> DrainGemResults()
     {
         var result = _gemResults.ToArray();

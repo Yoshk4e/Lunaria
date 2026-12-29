@@ -14,6 +14,9 @@ public sealed partial class Player
 
     private void RefreshAchievements()
     {
+        foreach (var rule in Wanted.TakeGemKindProgress())
+            GlobalEvents.Record(rule.SubType, rule.Args, 1);
+
         foreach (var completed in Achievements.Reconcile(
                      (type, args) => GlobalEvents.Progress(type, args, CurrentGlobalProgress), UtcNow))
             _changes.Add(completed);
@@ -22,6 +25,10 @@ public sealed partial class Player
     private ulong CurrentAchievementProgress(GlobalEventSub type, IReadOnlyList<string> args, ulong first)
     {
         return type switch {
+            GlobalEventSub.UnlockSubRegionTeleportPoint => (ulong)UnlockAssets.NumericArgs(args).Count(Map.IsTeleportUnlocked),
+            GlobalEventSub.CollectSubRegionBox => RegionalChestProgress(args),
+            GlobalEventSub.CharacterGemEquipCount when first > 0 => CharactersWithCatalystTypes(first),
+            GlobalEventSub.WantedTalentTreeProgress when first is > 0 and <= uint.MaxValue => (ulong)Wanted.ActiveTalentCount((uint)first),
             GlobalEventSub.CharacterFollowMinute => Affinities.Save.Characters.Select(character => character.Visits.CompanionSeconds)
                 .DefaultIfEmpty().Max(),
             GlobalEventSub.FirstCharacterBreakLevelUp => Characters.All.Select(character => (ulong)character.BreakLevel).DefaultIfEmpty().Max(),
@@ -41,6 +48,30 @@ public sealed partial class Player
             GlobalEventSub.AllSubEquipLevelCharCount => CharactersWithSubEquipment(first),
             _ => 0
         };
+    }
+
+    private ulong RegionalChestProgress(IReadOnlyList<string> args)
+    {
+        if (args is not [var templates, var subRegions])
+            return 0;
+
+        var templateIds = UnlockAssets.NumericArgs([templates]).ToHashSet();
+        var subRegionIds = UnlockAssets.NumericArgs([subRegions]).ToHashSet();
+
+        return (ulong)Collections.CollectedInstances.Count(id =>
+            assets.Collections.WorldObject(id) is { } placement
+            && templateIds.Contains(placement.TemplateId)
+            && subRegionIds.Contains(placement.BlockId));
+    }
+
+    private ulong CharactersWithCatalystTypes(ulong required)
+    {
+        var members = Teams.All.SelectMany(team => team.Members)
+            .Concat(TemporarySelections.Where(team => team.Type != EnmTmpTeamType.Wanted).SelectMany(team => team.Members));
+
+        return (ulong)members.Where(member =>
+                (ulong)member.Gems.Select(assets.Gems.TypeOf).Where(type => type != 0).Distinct().Count() >= required)
+            .Select(member => member.CharacterId).Distinct().Count();
     }
 
     private ulong CharacterCount(IReadOnlyList<string> args, ulong rarity)

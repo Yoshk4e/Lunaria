@@ -36,6 +36,8 @@ public sealed partial class WantedManager
 
     private WantedMembership Membership(uint id) => Progress.Memberships.FirstOrDefault(tree => tree.Id == id) ?? new(id, 0, []);
 
+    public int ActiveTalentCount(uint treeId) => Membership(treeId).Nodes.Count;
+
     private void SetMembership(WantedMembership tree) => Progress = Progress with {
         Memberships = Progress.Memberships.Where(previous => previous.Id != tree.Id).Append(tree).OrderBy(row => row.Id).ToArray()
     };

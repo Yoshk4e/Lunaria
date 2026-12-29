@@ -77,6 +77,8 @@ public sealed partial class Player
                 NewGemIds = { discoveries.Where(id => obtained.Any(result => result.Id == id)) }
             });
 
+        if (results.Count > 0) RefreshAchievements();
+
         if (Wanted.IsRunning)
         {
             if (!Wanted.ToResource().EffectIds.SequenceEqual(before.EffectIds))

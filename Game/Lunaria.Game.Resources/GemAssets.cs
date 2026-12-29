@@ -36,6 +36,7 @@ public sealed class GemAssets
     public int MaxPerCharacter { get; }
 
     public bool Exists(uint gemId) => _gems.ContainsKey(gemId);
+    public uint TypeOf(uint gemId) => _gems.GetValueOrDefault(gemId)?.GemType ?? 0;
 
     public bool MeetsElementRequirements(uint gemId, IReadOnlyDictionary<uint, int> teamElements)
     {
