@@ -36,6 +36,8 @@ public sealed partial class MotiveAssets
     public uint ItemId(uint id) => _itemIds.TryGetValue(id, out var item) ? item
         : throw new ResourceException("P_ItemTable.json", $"Motive {id} has no grant item");
     public bool SkinExists(uint id) => _skins.ContainsKey(id);
+    /// <summary>Artwork that the client applies on its own at this ascension, or 0.</summary>
+    public uint BreakSkin(uint id, uint stage) => stage >= _constants[MotiveConstant.SkinRewardBreakLevel] ? Row(id).BreakSkinId : 0;
     public int CheckSkin(uint id, uint stage, uint skin, IReadOnlyCollection<uint> unlocked)
     {
         if (skin == 0)
