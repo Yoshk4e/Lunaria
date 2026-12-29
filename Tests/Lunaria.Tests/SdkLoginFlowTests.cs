@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Lunaria.SdkServer.Persistence;
+using Lunaria.SdkServer.Services;
 using Lunaria.SdkServer.Wire;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +25,41 @@ public sealed partial class SdkHttpTests
         Assert.Equal(original.ChannelUid, renewed.ChannelUid);
         Assert.Equal(original.PassportId, renewed.PassportId);
         Assert.NotEqual(original.HeiToken, renewed.HeiToken);
+    }
+
+    [Fact]
+    public async Task CachedLoginStillWorksAfterTheServerRestarts()
+    {
+        var login = await SignInAsync();
+        var factory = _app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>();
+
+        var restarted = new SessionStore(factory, _clock);
+        Assert.Null(restarted.GetByChannelToken(login.ChannelToken));
+        Assert.Equal(1, await restarted.LoadAsync());
+        var entry = restarted.GetByChannelToken(login.ChannelToken)!;
+        Assert.Same(entry, restarted.Get(login.HeiToken));
+        Assert.Same(entry, restarted.GetBySdkUid(login.SdkUid));
+        Assert.Equal(_app.Services.GetRequiredService<SessionStore>().Get(login.HeiToken), entry);
+
+        _clock.Advance(TimeSpan.FromHours(2));
+        Assert.Equal(1, restarted.RemoveExpired());
+        await using var database = await factory.CreateDbContextAsync();
+        Assert.Empty(database.Sessions);
+    }
+
+    [Fact]
+    public async Task SessionsAreSavedInADatabaseMadeBeforeTheyWere()
+    {
+        var factory = _app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>();
+        await using (var database = await factory.CreateDbContextAsync())
+            await database.Database.ExecuteSqlRawAsync("DROP TABLE sessions");
+
+        var sessions = _app.Services.GetRequiredService<SessionStore>();
+        Assert.Equal(0, await sessions.LoadAsync());
+        var login = await SignInAsync();
+        Assert.Equal(1, await new SessionStore(factory, _clock).LoadAsync());
+        var reply = await SendV3Async("/api/v3/historicalSafeLogin", Historical(login));
+        Assert.Equal(0, reply.Code);
     }
 
     [Theory]

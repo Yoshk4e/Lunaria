@@ -1,10 +1,12 @@
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
+using Lunaria.SdkServer.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace Lunaria.SdkServer.Services;
 
 
-public sealed partial class SessionStore(TimeProvider? timeProvider = null)
+public sealed partial class SessionStore(IDbContextFactory<SdkDbContext> factory, TimeProvider? timeProvider = null)
 {
     private readonly TimeProvider _time = timeProvider ?? TimeProvider.System;
     private readonly ConcurrentDictionary<string, SessionEntry> _sessions = [];
@@ -38,10 +40,16 @@ public sealed partial class SessionStore(TimeProvider? timeProvider = null)
             SubChannelName = subChannelName
         };
 
-        _sessions[heiToken] = entry;
-        _channels[channelToken] = entry;
-        _sdkUids[sdkUid] = entry;
+        Save(entry);
+        Index(entry);
         return entry;
+    }
+
+    private void Index(SessionEntry entry)
+    {
+        _sessions[entry.HeiToken] = entry;
+        _channels[entry.ChannelToken] = entry;
+        _sdkUids[entry.SdkUid] = entry;
     }
 
     public SessionEntry? Get(string heiToken) =>
@@ -84,6 +92,7 @@ public sealed partial class SessionStore(TimeProvider? timeProvider = null)
         {
             Remove(entry);
         }
+        DeleteSaved(now);
         return expired.Count;
     }
 
