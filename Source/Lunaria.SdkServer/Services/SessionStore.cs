@@ -84,11 +84,13 @@ public sealed partial class SessionStore(IDbContextFactory<SdkDbContext> factory
         return null;
     }
 
-    private void Remove(SessionEntry entry)
+    /// <summary>Removes the session as the caller saw it. One renewed in the meantime has the same tokens and stays.</summary>
+    private bool Remove(SessionEntry entry)
     {
-        _sessions.TryRemove(entry.HeiToken, out _);
-        _channels.TryRemove(entry.ChannelToken, out _);
-        _sdkUids.TryRemove(entry.SdkUid, out _);
+        var removed = _sessions.TryRemove(KeyValuePair.Create(entry.HeiToken, entry));
+        _channels.TryRemove(KeyValuePair.Create(entry.ChannelToken, entry));
+        _sdkUids.TryRemove(KeyValuePair.Create(entry.SdkUid, entry));
+        return removed;
     }
 
     public int RemoveExpired()
@@ -96,13 +98,9 @@ public sealed partial class SessionStore(IDbContextFactory<SdkDbContext> factory
         var now = _time.GetUtcNow().ToUnixTimeSeconds();
         RemoveExpiredPassportTickets(now);
         var expired = _sessions.Values.Where(entry => entry.ExpiresAtUnixSeconds <= now).ToList();
-
-        foreach (var entry in expired)
-        {
-            Remove(entry);
-        }
+        // First, so that a failure leaves both copies for the next cleanup.
         DeleteSaved(now);
-        return expired.Count;
+        return expired.Count(Remove);
     }
 
     private static string RandomToken(int byteCount)

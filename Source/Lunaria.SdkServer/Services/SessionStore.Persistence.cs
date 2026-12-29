@@ -42,8 +42,13 @@ public sealed partial class SessionStore
     private void SaveExpiry(SessionEntry entry)
     {
         using var db = factory.CreateDbContext();
-        db.Sessions.Where(saved => saved.HeiToken == entry.HeiToken)
+        var updated = db.Sessions.Where(saved => saved.HeiToken == entry.HeiToken)
             .ExecuteUpdate(row => row.SetProperty(saved => saved.ExpiresAtUnixSeconds, entry.ExpiresAtUnixSeconds));
+        if (updated != 0) return;
+
+        // The session expired and was cleaned up after the caller looked it up.
+        db.Sessions.Add(entry);
+        db.SaveChanges();
     }
 
     private void DeleteSaved(long now)

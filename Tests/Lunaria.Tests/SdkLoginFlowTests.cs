@@ -1,9 +1,11 @@
 using System.Text.Json;
+using System.Threading.Channels;
 using Lunaria.SdkServer.Persistence;
 using Lunaria.SdkServer.Services;
 using Lunaria.SdkServer.Wire;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Xunit;
 
 namespace Lunaria.Tests;
@@ -48,6 +50,68 @@ public sealed partial class SdkHttpTests
         Assert.Equal(1, restarted.RemoveExpired());
         await using var database = await factory.CreateDbContextAsync();
         Assert.Empty(database.Sessions);
+    }
+
+    [Fact]
+    public async Task CleanupKeepsASessionRenewedWhileItRuns()
+    {
+        var database = new HookedFactory(_app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>());
+        var sessions = new SessionStore(database, _clock);
+        var renewed = sessions.CreateSession(Guid.NewGuid(), "renewed@example.com", 60, "email", "email");
+        var expired = sessions.CreateSession(Guid.NewGuid(), "expired@example.com", 60, "email", "email");
+        _clock.Advance(TimeSpan.FromSeconds(61));
+        // Cleanup has already picked both sessions when it opens the database.
+        database.BeforeCreate = () => sessions.Renew(renewed, 3600);
+
+        Assert.Equal(1, sessions.RemoveExpired());
+
+        Assert.NotNull(sessions.Get(renewed.HeiToken));
+        Assert.NotNull(sessions.GetByChannelToken(renewed.ChannelToken));
+        Assert.NotNull(sessions.GetBySdkUid(renewed.SdkUid));
+        Assert.Null(sessions.Get(expired.HeiToken));
+        var restarted = new SessionStore(database, _clock);
+        Assert.Equal(1, await restarted.LoadAsync());
+        Assert.NotNull(restarted.Get(renewed.HeiToken));
+    }
+
+    [Fact]
+    public async Task ASessionRenewedRightAfterCleanupIsSavedAgain()
+    {
+        var factory = _app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>();
+        var sessions = new SessionStore(factory, _clock);
+        var entry = sessions.CreateSession(Guid.NewGuid(), "renewed@example.com", 60, "email", "email");
+        _clock.Advance(TimeSpan.FromSeconds(61));
+        Assert.Equal(1, sessions.RemoveExpired());
+
+        sessions.Renew(entry, 3600);
+
+        var restarted = new SessionStore(factory, _clock);
+        Assert.Equal(1, await restarted.LoadAsync());
+        Assert.NotNull(restarted.Get(entry.HeiToken));
+    }
+
+    [Fact]
+    public async Task CleanupTriesAgainAfterTheDatabaseFails()
+    {
+        var database = new HookedFactory(_app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>());
+        var sessions = new SessionStore(database, _clock);
+        sessions.CreateSession(Guid.NewGuid(), "expired@example.com", 60, "email", "email");
+        _clock.Advance(TimeSpan.FromSeconds(61));
+        var ticks = new ManualTimer();
+        var log = new CleanupLog();
+        using var cleanup = new SessionCleanupService(sessions, log, ticks);
+        await cleanup.StartAsync(CancellationToken.None);
+        database.BeforeCreate = () => throw new InvalidOperationException("database is locked");
+
+        await ticks.FireAsync();
+        Assert.Equal(LogLevel.Warning, await log.NextAsync());
+        Assert.False(cleanup.ExecuteTask!.IsCompleted);
+        await ticks.FireAsync();
+        Assert.Equal(LogLevel.Debug, await log.NextAsync());
+
+        await using (var saved = database.CreateDbContext()) Assert.Empty(saved.Sessions);
+        await cleanup.StopAsync(CancellationToken.None);
+        Assert.True(cleanup.ExecuteTask!.IsCompletedSuccessfully);
     }
 
     [Fact]
@@ -247,6 +311,52 @@ public sealed partial class SdkHttpTests
         gameHotfixVersion = "1",
         extra = "{}"
     };
+
+    /// <summary>Runs an action once, right before the next database context is created.</summary>
+    private sealed class HookedFactory(IDbContextFactory<SdkDbContext> inner) : IDbContextFactory<SdkDbContext>
+    {
+        public Action? BeforeCreate { get; set; }
+
+        public SdkDbContext CreateDbContext()
+        {
+            var action = BeforeCreate;
+            BeforeCreate = null;
+            action?.Invoke();
+            return inner.CreateDbContext();
+        }
+    }
+
+    private sealed class ManualTimer : TimeProvider
+    {
+        private readonly TaskCompletionSource<Action> _created = new();
+        public async Task FireAsync() => (await _created.Task.WaitAsync(TimeSpan.FromSeconds(10)))();
+
+        public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
+        {
+            _created.SetResult(() => callback(state));
+            return new Handle();
+        }
+
+        private sealed class Handle : ITimer
+        {
+            public bool Change(TimeSpan dueTime, TimeSpan period) => true;
+            public void Dispose() { }
+            public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+        }
+    }
+
+    private sealed class CleanupLog : ILogger<SessionCleanupService>
+    {
+        private readonly Channel<LogLevel> _levels = Channel.CreateUnbounded<LogLevel>();
+        public Task<LogLevel> NextAsync() => _levels.Reader.ReadAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(10));
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (eventId.Id == 0) _levels.Writer.TryWrite(logLevel);
+        }
+    }
 
     private sealed class SdkClock : TimeProvider
     {
