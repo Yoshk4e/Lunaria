@@ -148,10 +148,14 @@ public sealed class NetContext
         if (_pendingMessages is { } pending)
         {
             pending.Add(body);
-            return;
+        }
+        else
+        {
+            await WriteBodyAsync(body).ConfigureAwait(false);
         }
 
-        await WriteBodyAsync(body).ConfigureAwait(false);
+        if (message is SCTaskProgressUpdateNtf update && Player.Tasks.ActivationAfter(update) is { } activation)
+            await WriteMessageAsync(activation).ConfigureAwait(false);
     }
 
     private async ValueTask WriteBodyAsync(byte[] body)
