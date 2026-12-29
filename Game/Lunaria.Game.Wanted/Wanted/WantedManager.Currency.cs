@@ -28,7 +28,7 @@ public sealed partial class WantedManager
         run.CoinsCurrent -= amount;
         run.Effects = run.Effects with { Spent = checked(run.Effects.Spent + amount) };
         TriggerEffects(Lunaria.Game.Resources.WantedEffectTrigger.Spend, ActiveEffectIds);
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
         return 0;
     }
 }

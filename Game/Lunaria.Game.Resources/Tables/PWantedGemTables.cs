@@ -7,11 +7,24 @@ public enum WantedGemForm : uint
     Reformed = 3
 }
 
-public enum WantedGemTeamLimit : uint
+public enum WantedTeamLimit : uint
 {
     None,
     AnyMember,
     MainCharacter
+}
+
+public static class WantedTeamLimits
+{
+    /// <param name="limit">Who has to be in the team.</param>
+    /// <param name="allowed">The characters that satisfy the limit.</param>
+    /// <param name="team">The characters of the run, the main one first.</param>
+    public static bool Allows(this WantedTeamLimit limit, IReadOnlyCollection<uint> allowed, IReadOnlyList<uint> team) => limit switch {
+        WantedTeamLimit.None => true,
+        WantedTeamLimit.AnyMember => team.Any(allowed.Contains),
+        WantedTeamLimit.MainCharacter => team.Count > 0 && allowed.Contains(team[0]),
+        _ => false
+    };
 }
 
 [GameTable("P_WPGem.json", Root = "P_WPGem")]
@@ -24,7 +37,7 @@ public record PWPGem : TableRow
     public uint GemLevelMax { get; init; }
     public List<uint> GemTag { get; init; } = [];
     public List<uint> GemAffixId { get; init; } = [];
-    public WantedGemTeamLimit TeamLimitType { get; init; }
+    public WantedTeamLimit TeamLimitType { get; init; }
     public List<uint> TeamLimitParam { get; init; } = [];
     public uint RecycleToPool { get; init; }
     public uint LockType { get; init; }

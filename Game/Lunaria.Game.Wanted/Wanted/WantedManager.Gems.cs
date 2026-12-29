@@ -50,7 +50,7 @@ public sealed partial class WantedManager
     private bool GemUnlocked(PWPGem gem) => AwardUnlocked(gem.LockType, gem.LockParam);
 
     private bool GemAvailable(RunState run, PWPGem gem) => GemUnlocked(gem)
-                                                           && assets.WantedGems.TeamAllows(gem, run.Gems.Characters)
+                                                           && gem.TeamLimitType.Allows(gem.TeamLimitParam, run.Gems.Characters)
                                                            && (!run.Gems.Inventory.TryGetValue(gem.Id, out var level) ||
                                                                level < gem.GemLevelMax)
                                                            && (gem.RecycleToPool != 0 || !run.Gems.Maxed.Contains(gem.Id));

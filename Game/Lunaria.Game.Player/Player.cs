@@ -297,10 +297,10 @@ public sealed partial class Player : TrackedObject
         yield return StaminaFullTimeAttr();
     }
 
-    /// <summary>Unix seconds at which natural regeneration fills the stamina meter.</summary>
+    /// <summary>Unix milliseconds at which natural regeneration fills the stamina meter.</summary>
     internal PlayerAttr StaminaFullTimeAttr() => new() {
         AttrType = (int)PlayerAttrType.EnmPlayerAttrStaminaFulltime,
-        ValueUint32 = (uint)Math.Clamp(Progress.StaminaFullTime(UtcNow).ToUnixTimeSeconds(), 0, uint.MaxValue)
+        ValueUint64 = (ulong)Progress.StaminaFullTime(UtcNow).ToUnixTimeMilliseconds()
     };
 
     private static PlayerAttr IntAttr(PlayerAttrType attrType, int value) => new() {

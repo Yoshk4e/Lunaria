@@ -182,6 +182,15 @@ internal sealed class SyncHooks :
         var blesses = Added(resource.BlessIds, e.Before.BlessIds);
         var relics = Added(resource.RelicsIds, e.Before.RelicsIds);
 
+        // The client shows the gains in the order received. A Memento comes before the Privilege Cards its effect grants.
+        if (relics.Count > 0)
+            changes.Add(new SCWantedRelicsNtf {
+                Type = (uint)(e.AwardType == EWantedAwardType.AddRelicSelect ?
+                    EWantedAwardType.AddRelicSelect :
+                    EWantedAwardType.AddRelicRandom),
+                RelicsIds = { relics }
+            });
+
         if (blesses.Count > 0)
             changes.Add(new SCWantedBlessNtf {
                 Type = (uint)(e.AwardType == EWantedAwardType.AddBlessSelect ?
@@ -192,14 +201,6 @@ internal sealed class SyncHooks :
 
         if (!resource.Bonds.SequenceEqual(e.Before.Bonds))
             changes.Add(new SCWantedBondNtf { Bonds = { resource.Bonds } });
-
-        if (relics.Count > 0)
-            changes.Add(new SCWantedRelicsNtf {
-                Type = (uint)(e.AwardType == EWantedAwardType.AddRelicSelect ?
-                    EWantedAwardType.AddRelicSelect :
-                    EWantedAwardType.AddRelicRandom),
-                RelicsIds = { relics }
-            });
 
         if (!resource.Bionics.SequenceEqual(e.Before.Bionics))
         {

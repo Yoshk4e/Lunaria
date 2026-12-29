@@ -11,7 +11,7 @@ public sealed partial class WantedManager
     private const int RateScale = 10_000;
     private const uint SeedVentureEffect = 12004;
     [Untracked]
-    private readonly Queue<WantedStepAward> _awardNotifications = new();
+    private ulong _offeredAward;
 
     public IReadOnlyList<uint> ActiveEffectIds => _run is not {} run ?
         [] :
@@ -37,7 +37,7 @@ public sealed partial class WantedManager
         if (_run is null) return;
 
         TriggerEffects(WantedEffectTrigger.BattleStart, ActiveEffectIds);
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
     }
 
     private void AcquireRelic(RunState run, uint id)
@@ -125,24 +125,33 @@ public sealed partial class WantedManager
         }
     }
 
-    private void FlushEffectAwards(bool notify)
+    private void FlushEffectAwards()
     {
         if (_run is not {} run || run.Effects.PendingAwards.Count == 0) return;
 
         var choices = run.Effects.PendingAwards;
         run.Current = run.Current with { Awards = run.Current.Awards.Concat(choices).ToArray() };
         run.Effects = run.Effects with { PendingAwards = [] };
-
-        if (notify)
-            foreach (var award in choices)
-                _awardNotifications.Enqueue(award);
     }
 
-    public bool DrainAwardNotification()
+    /// <summary>
+    /// The choice the player has to make now. Only one is offered at a time: when a message lists several awards of the
+    /// same type, the client shows a single one and the others can no longer be chosen.
+    /// </summary>
+    public CmdWantedStepAward? AwardOffer()
     {
-        var pending = _awardNotifications.Count > 0;
-        _awardNotifications.Clear();
-        return pending;
+        if (_run is not {} run || !run.Current.EventDone) return null;
+
+        var award = run.Current.Awards.FirstOrDefault(row => !row.Chosen);
+        _offeredAward = award?.Uid ?? 0;
+        return award is null ? null : ToAwardData(award);
+    }
+
+    /// <summary>The current choice when the client has not received it yet.</summary>
+    public CmdWantedStepAward? TakeAwardOffer()
+    {
+        var offered = _offeredAward;
+        return AwardOffer() is {} award && award.Uid != offered ? award : null;
     }
 
     private void ApplyEventInterest(RunState run)

@@ -146,6 +146,9 @@ public sealed record WantedPolicy
     public uint DefaultCandidateWeight { get; init; } = 100;
     public bool RedeemOncePerCompletedStep { get; init; } = true;
     public uint AwardRefreshCost { get; init; }
+
+    /// <summary>Rows of P_WantedPosterBlessTable the released client has no effect, card or localized text for.</summary>
+    public HashSet<uint> UnreleasedBlesses { get; init; } = [];
 }
 
 /// <summary>Inferred balance for the unrecovered S_WPGemBonus rules.</summary>

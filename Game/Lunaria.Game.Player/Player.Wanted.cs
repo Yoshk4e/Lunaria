@@ -1,6 +1,7 @@
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
+using Lunaria.Game.World;
 using Msg;
 
 namespace Lunaria.Game.Player;
@@ -72,11 +73,16 @@ public sealed partial class Player
             Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
         }
         Wanted.Suspend(false);
-        ReconcileTemporaryTeam();
+        // Publish before the team of the run is active, or its first catalysts announce that team ahead of the travel.
         if (!resume) Gameplay.Publish(new WantedResourcesChanged(resourcesBefore));
+        ReconcileTemporaryTeam(notify: false);
+        if (!resume) EquipWantedGems(notify: false);
         NotifyWantedCurrency(Wanted.CurrencyId);
         return 0;
     }
+
+    public EnterMapResult EnterMap(ulong mapId, ulong teleportId) =>
+        Map.BeginEnter(mapId, teleportId, Wanted.Arrival(mapId == 0 ? Map.SpawnMap : mapId));
 
     /// <summary>
     /// CS_WANTED_LEAVE is "End for now": the client goes back to the open world and Case Simulation then offers
@@ -91,7 +97,7 @@ public sealed partial class Player
         {
             Log.Event("wanted run on entry {EntryId} left at step {Step}, kept for Continue", Wanted.CurrentEntryId, Wanted.CurrentStep);
             Wanted.Suspend(true);
-            ReconcileTemporaryTeam();
+            ReconcileTemporaryTeam(notify: false);
             return 0;
         }
         var code = Wanted.Leave();
@@ -100,7 +106,7 @@ public sealed partial class Player
         if (code == 0)
         {
             Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
-            ReconcileTemporaryTeam();
+            ReconcileTemporaryTeam(notify: false);
         }
         return code;
     }
@@ -236,12 +242,15 @@ public sealed partial class Player
         return code;
     }
 
-    public bool WantedRecover()
+    public int WantedRecover()
     {
         using var operationTime = BeginOperation();
 
-        if (Battles.Current is not null || !Wanted.CanRecover())
-            return false;
+        if (Battles.Current is not null) return (int)EnmTextCode.EnmTextWrongParam;
+
+        var beforeNpcs = Wanted.Npcs();
+        var code = Wanted.UseRecovery();
+        if (code != 0) return code;
 
         var team = CurrentTeamMembers().ToList();
 
@@ -252,7 +261,8 @@ public sealed partial class Player
         }
 
         Gameplay.Publish(new VitalsChanged(team));
-        return true;
+        NotifyWantedNpcs(beforeNpcs);
+        return 0;
     }
 
     public (int Result, SCWantedOver? Settlement, RewardDelivery? Delivery) WantedOver()
@@ -265,20 +275,30 @@ public sealed partial class Player
             return ((int)EnmTextCode.EnmTextWrongParam, null, null);
         }
         var currencyId = Wanted.CurrencyId;
+        // Settling empties the Catalyst bag and releases the team, so read the lineup first.
+        var team = Wanted.IsRunning ? WantedRunTeam(Wanted.CurrentEntryId) : null;
+
+        // Paid while the run still exists: the settlement reports the experience and points recorded on it.
+        Wanted.Suspend(false);
+        var stepRewards = Wanted.SettlementRewards();
+        var stepDelivery = GrantRewards(stepRewards, EnmItemReason.EnmItemChangeWantedOver);
+
         var (code, settlement, grants) = Wanted.Over();
 
         if (code != 0)
             return (code, null, null);
 
         NotifyWantedCurrency(currencyId);
+        if (Wanted.OutsideUpdate(settlement.WantedId) is { } update) _changes.Add(update);
 
         Tasks.ResetNamespace(TaskAssets.Wanted, assets.Hunts.QuestIds);
 
         ReconcileTemporaryTeam();
 
-        var delivery = GrantRewards(grants, settlement.Victory ? EnmItemReason.EnmItemChangeWantedOver : default);
+        var delivery = RewardDelivery.Combine([stepDelivery, GrantRewards(grants, EnmItemReason.EnmItemChangeWantedOver)]);
         settlement.AwardFirst.Clear();
         settlement.AwardFirst.AddRange(RewardItems(grants));
+        settlement.AwardCommon.AddRange(RewardItems(stepRewards));
         if (settlement.Victory) Gameplay.Publish(new WantedCleared(settlement.WantedId));
 
         if (assets.BattlePasses.Exists(settlement.BattlePassId))
@@ -286,8 +306,24 @@ public sealed partial class Player
             settlement.BattlePassTotalScore = BattlePasses.TotalExperience(settlement.BattlePassId);
         }
 
+        if (team is not null)
+        {
+            settlement.TeamData = team.TeamData;
+            settlement.CurTeam = team;
+        }
+
         return (0, settlement, delivery);
     }
+
+    /// <summary>The team of the run, also when the player ends it from outside while another team is active.</summary>
+    private CurTeamData? WantedRunTeam(uint entryId) =>
+        QueryTemporaryTeam((int)EnmTmpTeamType.Wanted, entryId) is { } members ?
+            new CurTeamData {
+                TeamType = (int)EnmTmpTeamType.Wanted,
+                TeamSrc = new TeamSrc { Src = entryId },
+                TeamData = members
+            } :
+            null;
 
     public (int Result, RewardDelivery Delivery, uint SpentStamina, IReadOnlyList<AwardShowRoundInfo> Rounds) WantedStaminaExchange(
         uint wantedId,
@@ -305,9 +341,10 @@ public sealed partial class Player
         if (!Wanted.CanRedeem)
             return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
 
-        // Native choice previews have zero quantities and no recovered weighted payout rows.
-        if (entry.ChooseDropId != 0)
-            return ((int)EnmTextCode.EnmTextDataNotLoad, RewardDelivery.Empty, 0, []);
+        // The client asks for the choice before the run starts, so a missing one is a bad request.
+        var selected = Wanted.SelectedItems(entry.Id);
+        if (entry.ChooseDropId != 0 && selected.Count == 0)
+            return ((int)EnmTextCode.EnmTextWrongParam, RewardDelivery.Empty, 0, []);
 
         var spent = assets.Wanted.Poster(entry.WantedPosterId)?.OptionalAwardCost ?? 0;
         var totalCost = (ulong)spent * times;
@@ -324,13 +361,19 @@ public sealed partial class Player
         for (uint round = 0; round < times; round++)
         {
             var grants = assets.DropTable.Roll(entry.OptionalAward, RandomSources.Loot);
+            // Every opening adds one of the selected items, each with the same chance.
+            if (selected.Count != 0)
+                grants = [.. grants, new ItemGrant(selected[RandomSources.Loot.Next(selected.Count)], 1)];
+
             var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeWantedExchange);
             deliveries.Add(delivery);
 
             rounds.Add(new AwardShowRoundInfo
                 { Items = { delivery.Presentation.OfType<SCAwardShowNtf>().SelectMany(message => message.Items) } });
         }
+        var beforeNpcs = Wanted.Npcs();
         Wanted.MarkRedeemed();
+        NotifyWantedNpcs(beforeNpcs);
         Gameplay.Publish(new StaminaSpent((uint)totalCost));
         return (0, RewardDelivery.Combine(deliveries), (uint)totalCost, rounds);
     }

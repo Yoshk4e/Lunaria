@@ -1,0 +1,1324 @@
+{
+  "P_WPRoomTable": {
+    "1": {
+      "id": 1,
+      "roomId": 1003,
+      "index": 1,
+      "birthPos": "-750,-20000,51",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "2": {
+      "id": 2,
+      "roomId": 1003,
+      "index": 2,
+      "birthPos": "1616,-20000,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 103,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "3": {
+      "id": 3,
+      "roomId": 1003,
+      "index": 3,
+      "birthPos": "1616,-20500,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 103,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "4": {
+      "id": 4,
+      "roomId": 1003,
+      "index": 4,
+      "birthPos": "1616,-19500,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 103,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "5": {
+      "id": 5,
+      "roomId": 1003,
+      "index": 5,
+      "birthPos": "-850,-20000,51",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "6": {
+      "id": 6,
+      "roomId": 1003,
+      "index": 6,
+      "birthPos": "-350,-20000,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "7": {
+      "id": 7,
+      "roomId": 1002,
+      "index": 1,
+      "birthPos": "-1700,0,64",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "8": {
+      "id": 8,
+      "roomId": 1002,
+      "index": 2,
+      "birthPos": "693,0,108",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-20",
+      "type": 102,
+      "templateId": 104,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "9": {
+      "id": 9,
+      "roomId": 1002,
+      "index": 3,
+      "birthPos": "693,-680,108",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-20",
+      "type": 102,
+      "templateId": 104,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "10": {
+      "id": 10,
+      "roomId": 1002,
+      "index": 4,
+      "birthPos": "693,690,108",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-20",
+      "type": 102,
+      "templateId": 104,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "11": {
+      "id": 11,
+      "roomId": 1002,
+      "index": 5,
+      "birthPos": "-1800,0,64",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "12": {
+      "id": 12,
+      "roomId": 1002,
+      "index": 6,
+      "birthPos": "-1300,0,64",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "13": {
+      "id": 13,
+      "roomId": 1001,
+      "index": 1,
+      "birthPos": "-250,19810,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "14": {
+      "id": 14,
+      "roomId": 1001,
+      "index": 2,
+      "birthPos": "2281,20000,15",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 101,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "15": {
+      "id": 15,
+      "roomId": 1001,
+      "index": 3,
+      "birthPos": "2281,19600,15",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 101,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "16": {
+      "id": 16,
+      "roomId": 1001,
+      "index": 4,
+      "birthPos": "2281,20400,15",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 101,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "17": {
+      "id": 17,
+      "roomId": 1001,
+      "index": 5,
+      "birthPos": "-350,19810,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "18": {
+      "id": 18,
+      "roomId": 1001,
+      "index": 6,
+      "birthPos": "150,19810,2",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "19": {
+      "id": 19,
+      "roomId": 1004,
+      "index": 1,
+      "birthPos": "19600,0,61",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "20": {
+      "id": 20,
+      "roomId": 1004,
+      "index": 2,
+      "birthPos": "22766,-38,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 105,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "21": {
+      "id": 21,
+      "roomId": 1004,
+      "index": 3,
+      "birthPos": "22766,382,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 105,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "22": {
+      "id": 22,
+      "roomId": 1004,
+      "index": 4,
+      "birthPos": "22766,-425,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 105,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "23": {
+      "id": 23,
+      "roomId": 1004,
+      "index": 5,
+      "birthPos": "19500,0,61",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "24": {
+      "id": 24,
+      "roomId": 1004,
+      "index": 6,
+      "birthPos": "20000,0,61",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "25": {
+      "id": 25,
+      "roomId": 1005,
+      "index": 1,
+      "birthPos": "-20350,-20000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "26": {
+      "id": 26,
+      "roomId": 1005,
+      "index": 2,
+      "birthPos": "-19068,-20004,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 102,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "27": {
+      "id": 27,
+      "roomId": 1005,
+      "index": 3,
+      "birthPos": "-19068,-20253,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 102,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "28": {
+      "id": 28,
+      "roomId": 1005,
+      "index": 4,
+      "birthPos": "-19068,-19754,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 102,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "29": {
+      "id": 29,
+      "roomId": 1005,
+      "index": 5,
+      "birthPos": "-20450,-20000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "30": {
+      "id": 30,
+      "roomId": 1005,
+      "index": 6,
+      "birthPos": "-20000,-20000,3",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "31": {
+      "id": 31,
+      "roomId": 1006,
+      "index": 1,
+      "birthPos": "-20350,0,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "32": {
+      "id": 32,
+      "roomId": 1006,
+      "index": 2,
+      "birthPos": "-19068,-4,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 102,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "33": {
+      "id": 33,
+      "roomId": 1006,
+      "index": 3,
+      "birthPos": "-19068,-253,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 102,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "34": {
+      "id": 34,
+      "roomId": 1006,
+      "index": 4,
+      "birthPos": "-19068,246,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 102,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "35": {
+      "id": 35,
+      "roomId": 1006,
+      "index": 5,
+      "birthPos": "-20450,0,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "36": {
+      "id": 36,
+      "roomId": 1006,
+      "index": 6,
+      "birthPos": "-20000,0,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "37": {
+      "id": 37,
+      "roomId": 1007,
+      "index": 1,
+      "birthPos": "-650,40000,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "38": {
+      "id": 38,
+      "roomId": 1007,
+      "index": 2,
+      "birthPos": "2035,39999,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 109,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "39": {
+      "id": 39,
+      "roomId": 1007,
+      "index": 3,
+      "birthPos": "2035,39630,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 109,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "40": {
+      "id": 40,
+      "roomId": 1007,
+      "index": 4,
+      "birthPos": "2035,40388,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 109,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "41": {
+      "id": 41,
+      "roomId": 1007,
+      "index": 5,
+      "birthPos": "-750,40000,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "42": {
+      "id": 42,
+      "roomId": 1007,
+      "index": 6,
+      "birthPos": "-300,40000,2",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "43": {
+      "id": 43,
+      "roomId": 1008,
+      "index": 1,
+      "birthPos": "-19650,20010,4",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "44": {
+      "id": 44,
+      "roomId": 1008,
+      "index": 2,
+      "birthPos": "-17970,20018,21",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 101,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "45": {
+      "id": 45,
+      "roomId": 1008,
+      "index": 3,
+      "birthPos": "-17970,19611,21",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 101,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "46": {
+      "id": 46,
+      "roomId": 1008,
+      "index": 4,
+      "birthPos": "-17970,20424,21",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 101,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "47": {
+      "id": 47,
+      "roomId": 1008,
+      "index": 5,
+      "birthPos": "-19750,20010,4",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "48": {
+      "id": 48,
+      "roomId": 1008,
+      "index": 6,
+      "birthPos": "-19357,19926,18",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "101": {
+      "id": 101,
+      "roomId": 2001,
+      "index": 1,
+      "birthPos": "-250,229810,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "102": {
+      "id": 102,
+      "roomId": 2001,
+      "index": 2,
+      "birthPos": "2281,230000,15",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 110,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "103": {
+      "id": 103,
+      "roomId": 2001,
+      "index": 3,
+      "birthPos": "2281,229600,15",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 110,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "104": {
+      "id": 104,
+      "roomId": 2001,
+      "index": 4,
+      "birthPos": "2281,230400,15",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-50",
+      "type": 102,
+      "templateId": 110,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "105": {
+      "id": 105,
+      "roomId": 2001,
+      "index": 5,
+      "birthPos": "-350,229810,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "106": {
+      "id": 106,
+      "roomId": 2001,
+      "index": 6,
+      "birthPos": "150,229810,2",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "107": {
+      "id": 107,
+      "roomId": 2002,
+      "index": 1,
+      "birthPos": "-1700,210000,64",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "108": {
+      "id": 108,
+      "roomId": 2002,
+      "index": 2,
+      "birthPos": "693,210000,108",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-20",
+      "type": 102,
+      "templateId": 111,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "109": {
+      "id": 109,
+      "roomId": 2002,
+      "index": 3,
+      "birthPos": "693,209320,108",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-20",
+      "type": 102,
+      "templateId": 111,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "110": {
+      "id": 110,
+      "roomId": 2002,
+      "index": 4,
+      "birthPos": "693,210690,108",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "0,0,-20",
+      "type": 102,
+      "templateId": 111,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "111": {
+      "id": 111,
+      "roomId": 2002,
+      "index": 5,
+      "birthPos": "-1800,210000,64",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "112": {
+      "id": 112,
+      "roomId": 2002,
+      "index": 6,
+      "birthPos": "-1300,210000,64",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "113": {
+      "id": 113,
+      "roomId": 2003,
+      "index": 1,
+      "birthPos": "-750,190000,51",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "114": {
+      "id": 114,
+      "roomId": 2003,
+      "index": 2,
+      "birthPos": "1616,190000,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 112,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "115": {
+      "id": 115,
+      "roomId": 2003,
+      "index": 3,
+      "birthPos": "1616,189500,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 112,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "116": {
+      "id": 116,
+      "roomId": 2003,
+      "index": 4,
+      "birthPos": "1616,190500,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 112,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "117": {
+      "id": 117,
+      "roomId": 2003,
+      "index": 5,
+      "birthPos": "-850,190000,51",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "118": {
+      "id": 118,
+      "roomId": 2003,
+      "index": 6,
+      "birthPos": "-350,190000,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "119": {
+      "id": 119,
+      "roomId": 2004,
+      "index": 1,
+      "birthPos": "19600,210000,61",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "120": {
+      "id": 120,
+      "roomId": 2004,
+      "index": 2,
+      "birthPos": "22766,209962,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 113,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "121": {
+      "id": 121,
+      "roomId": 2004,
+      "index": 3,
+      "birthPos": "22766,210382,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 113,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "122": {
+      "id": 122,
+      "roomId": 2004,
+      "index": 4,
+      "birthPos": "22766,209575,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 113,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "123": {
+      "id": 123,
+      "roomId": 2004,
+      "index": 5,
+      "birthPos": "19500,210000,61",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "124": {
+      "id": 124,
+      "roomId": 2004,
+      "index": 6,
+      "birthPos": "20000,210000,61",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "125": {
+      "id": 125,
+      "roomId": 2005,
+      "index": 1,
+      "birthPos": "-20350,190000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "126": {
+      "id": 126,
+      "roomId": 2005,
+      "index": 2,
+      "birthPos": "-19068,189996,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 114,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "127": {
+      "id": 127,
+      "roomId": 2005,
+      "index": 3,
+      "birthPos": "-19068,189747,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 114,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "128": {
+      "id": 128,
+      "roomId": 2005,
+      "index": 4,
+      "birthPos": "-19068,190246,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 114,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "129": {
+      "id": 129,
+      "roomId": 2005,
+      "index": 5,
+      "birthPos": "-20450,190000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "130": {
+      "id": 130,
+      "roomId": 2005,
+      "index": 6,
+      "birthPos": "-20000,190000,3",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "131": {
+      "id": 131,
+      "roomId": 2006,
+      "index": 1,
+      "birthPos": "-20350,210000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "132": {
+      "id": 132,
+      "roomId": 2006,
+      "index": 2,
+      "birthPos": "-19068,209996,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 114,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "133": {
+      "id": 133,
+      "roomId": 2006,
+      "index": 3,
+      "birthPos": "-19068,209747,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 114,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "134": {
+      "id": 134,
+      "roomId": 2006,
+      "index": 4,
+      "birthPos": "-19068,210246,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 114,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "135": {
+      "id": 135,
+      "roomId": 2006,
+      "index": 5,
+      "birthPos": "-20450,210000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "136": {
+      "id": 136,
+      "roomId": 2006,
+      "index": 6,
+      "birthPos": "-20000,210000,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "137": {
+      "id": 137,
+      "roomId": 2007,
+      "index": 1,
+      "birthPos": "-650,250000,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "138": {
+      "id": 138,
+      "roomId": 2007,
+      "index": 2,
+      "birthPos": "2035,249999,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 115,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "139": {
+      "id": 139,
+      "roomId": 2007,
+      "index": 3,
+      "birthPos": "2035,249630,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 115,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "140": {
+      "id": 140,
+      "roomId": 2007,
+      "index": 4,
+      "birthPos": "2035,250388,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 115,
+      "doorTriggerExtent": "50,60,170.00"
+    },
+    "141": {
+      "id": 141,
+      "roomId": 2007,
+      "index": 5,
+      "birthPos": "-750,250000,2",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "142": {
+      "id": 142,
+      "roomId": 2007,
+      "index": 6,
+      "birthPos": "-300,250000,2",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "143": {
+      "id": 143,
+      "roomId": 2008,
+      "index": 1,
+      "birthPos": "-20350,230000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "144": {
+      "id": 144,
+      "roomId": 2008,
+      "index": 2,
+      "birthPos": "-19068,229995,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 108,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "145": {
+      "id": 145,
+      "roomId": 2008,
+      "index": 3,
+      "birthPos": "-19068,229769,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 108,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "146": {
+      "id": 146,
+      "roomId": 2008,
+      "index": 4,
+      "birthPos": "-19068,230218,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 108,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "147": {
+      "id": 147,
+      "roomId": 2008,
+      "index": 5,
+      "birthPos": "-20450,230000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "148": {
+      "id": 148,
+      "roomId": 2008,
+      "index": 6,
+      "birthPos": "-20000,230000,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "201": {
+      "id": 201,
+      "roomId": 3001,
+      "index": 1,
+      "birthPos": "-300,450000,56",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "202": {
+      "id": 202,
+      "roomId": 3001,
+      "index": 2,
+      "birthPos": "2591,450035,74",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 106,
+      "doorTriggerExtent": "60,110,170.00"
+    },
+    "203": {
+      "id": 203,
+      "roomId": 3001,
+      "index": 3,
+      "birthPos": "2591,449318,74",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 106,
+      "doorTriggerExtent": "60,110,170.00"
+    },
+    "204": {
+      "id": 204,
+      "roomId": 3001,
+      "index": 4,
+      "birthPos": "2591,450750,74",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 106,
+      "doorTriggerExtent": "60,110,170.00"
+    },
+    "205": {
+      "id": 205,
+      "roomId": 3001,
+      "index": 5,
+      "birthPos": "-400,450000,56",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "206": {
+      "id": 206,
+      "roomId": 3001,
+      "index": 6,
+      "birthPos": "100,450000,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "207": {
+      "id": 207,
+      "roomId": 3002,
+      "index": 1,
+      "birthPos": "-400,430000,23",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "208": {
+      "id": 208,
+      "roomId": 3002,
+      "index": 2,
+      "birthPos": "2285,430002,20",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "-86,0,-70",
+      "type": 102,
+      "templateId": 107,
+      "doorTriggerExtent": "60,260,170.00"
+    },
+    "209": {
+      "id": 209,
+      "roomId": 3002,
+      "index": 3,
+      "birthPos": "2285,429202,20",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "-86,0,-70",
+      "type": 102,
+      "templateId": 107,
+      "doorTriggerExtent": "60,260,170.00"
+    },
+    "210": {
+      "id": 210,
+      "roomId": 3002,
+      "index": 4,
+      "birthPos": "2285,430795,20",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "-86,0,-70",
+      "type": 102,
+      "templateId": 107,
+      "doorTriggerExtent": "60,260,170.00"
+    },
+    "211": {
+      "id": 211,
+      "roomId": 3002,
+      "index": 5,
+      "birthPos": "-500,430000,23",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "212": {
+      "id": 212,
+      "roomId": 3002,
+      "index": 6,
+      "birthPos": "0,430000,23",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "213": {
+      "id": 213,
+      "roomId": 3003,
+      "index": 1,
+      "birthPos": "-750,410000,51",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "214": {
+      "id": 214,
+      "roomId": 3003,
+      "index": 2,
+      "birthPos": "1616,410000,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 116,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "215": {
+      "id": 215,
+      "roomId": 3003,
+      "index": 3,
+      "birthPos": "1616,409500,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 116,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "216": {
+      "id": 216,
+      "roomId": 3003,
+      "index": 4,
+      "birthPos": "1616,410500,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 116,
+      "doorTriggerExtent": "50,80,170"
+    },
+    "217": {
+      "id": 217,
+      "roomId": 3003,
+      "index": 5,
+      "birthPos": "-850,410000,51",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "218": {
+      "id": 218,
+      "roomId": 3003,
+      "index": 6,
+      "birthPos": "-350,410000,51",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "219": {
+      "id": 219,
+      "roomId": 3004,
+      "index": 1,
+      "birthPos": "19600,430000,61",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "220": {
+      "id": 220,
+      "roomId": 3004,
+      "index": 2,
+      "birthPos": "22766,429962,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 117,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "221": {
+      "id": 221,
+      "roomId": 3004,
+      "index": 3,
+      "birthPos": "22766,430382,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 117,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "222": {
+      "id": 222,
+      "roomId": 3004,
+      "index": 4,
+      "birthPos": "22766,429575,56",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 117,
+      "doorTriggerExtent": "60,80,170.00"
+    },
+    "223": {
+      "id": 223,
+      "roomId": 3004,
+      "index": 5,
+      "birthPos": "19500,430000,61",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "224": {
+      "id": 224,
+      "roomId": 3004,
+      "index": 6,
+      "birthPos": "20000,430000,61",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "225": {
+      "id": 225,
+      "roomId": 3005,
+      "index": 1,
+      "birthPos": "-20350,410000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "226": {
+      "id": 226,
+      "roomId": 3005,
+      "index": 2,
+      "birthPos": "-19068,409996,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 118,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "227": {
+      "id": 227,
+      "roomId": 3005,
+      "index": 3,
+      "birthPos": "-19068,409747,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 118,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "228": {
+      "id": 228,
+      "roomId": 3005,
+      "index": 4,
+      "birthPos": "-19068,410246,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 118,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "229": {
+      "id": 229,
+      "roomId": 3005,
+      "index": 5,
+      "birthPos": "-20450,410000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "230": {
+      "id": 230,
+      "roomId": 3005,
+      "index": 6,
+      "birthPos": "-20000,410000,3",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "231": {
+      "id": 231,
+      "roomId": 3006,
+      "index": 1,
+      "birthPos": "-20350,430000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "232": {
+      "id": 232,
+      "roomId": 3006,
+      "index": 2,
+      "birthPos": "-19068,429996,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 118,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "233": {
+      "id": 233,
+      "roomId": 3006,
+      "index": 3,
+      "birthPos": "-19068,429747,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 118,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "234": {
+      "id": 234,
+      "roomId": 3006,
+      "index": 4,
+      "birthPos": "-19068,430246,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "type": 102,
+      "templateId": 118,
+      "doorTriggerExtent": "50,65,170.00"
+    },
+    "235": {
+      "id": 235,
+      "roomId": 3006,
+      "index": 5,
+      "birthPos": "-20450,430000,0",
+      "birthRotation": "0,0,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    },
+    "236": {
+      "id": 236,
+      "roomId": 3006,
+      "index": 6,
+      "birthPos": "-20000,430000,0",
+      "birthRotation": "0,180,0",
+      "birthPosOffset": "",
+      "doorTriggerExtent": ""
+    }
+  }
+}

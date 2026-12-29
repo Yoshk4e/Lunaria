@@ -289,7 +289,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     }
 
     [Fact]
-    public void WantedDefeat_KeepsFallenCharactersEligibleForPaidRevival()
+    public void WantedDefeat_RestoresTheTeamAndPaidRevivalServesFallenCharacters()
     {
         var player = Fresh();
         Assert.Equal(0, player.EnterWanted(10101));
@@ -327,7 +327,8 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.Equal(0u, player.Wanted.ReviveCount);
         Assert.False(result.WantedStepCompleted);
         output.WriteLine($"Wanted battlefield {battlefield}: defeat reported HP=0 for all members; server HP: {string.Join(", ", members.Select(player.Characters.Hp))}.");
-        Assert.All(members, id => Assert.Equal(0, player.Characters.Hp(id)));
+        Assert.All(members, id => Assert.Equal(player.Characters.MaxHp(id), player.Characters.Hp(id)));
+        foreach (var id in members) player.Characters.SetHp(id, 0);
         Assert.Equal(0, player.Wallet.Credit((int)MoneyType.ThoughtSand, 1000));
         Assert.Equal(0, player.BuyWantedRevive(members));
         Assert.Equal(1u, player.Wanted.ReviveCount);

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Lunaria.Game.Player;
 using Lunaria.Game.Player.Persistence.Saves;
+using Lunaria.Game.Resources;
 using Lunaria.Game.Wanted;
 using Msg;
 using Xunit;
@@ -45,7 +46,19 @@ public sealed class WantedAdventureBattleTests(QuestGameplayFixture fixture)
         var completed = restored.ResolveWantedAdventure(Adventure, choiceContent, option);
         Assert.Equal(0, completed.Result);
         Assert.True(completed.Completed);
+        Assert.False(restored.Wanted.MatchesBattle(field));
         Assert.NotEqual(0, restored.ResolveWantedAdventure(Adventure, choiceContent, option).Result);
+    }
+
+    [Theory]
+    [InlineData(1193u)]
+    [InlineData(1194u)]
+    [InlineData(20903u)]
+    [InlineData(20904u)]
+    public void BattleOptionNamesABattleNpc(uint optionId)
+    {
+        var option = fixture.Data.Wanted.AdventureOption(optionId)!;
+        Assert.Equal((uint)WantedNpcType.NormalBattle, fixture.Data.Wanted.Npc(option.BattleNpcId)!.NpcType);
     }
 
     private Player EnterAdventureRoom()

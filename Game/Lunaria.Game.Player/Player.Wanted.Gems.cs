@@ -1,3 +1,4 @@
+using Google.Protobuf;
 using Lunaria.Game.Characters;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Player.Managers;
@@ -87,14 +88,27 @@ public sealed partial class Player
                     DeleteIds = { before.EffectIds.Except(Wanted.ActiveEffectIds) }
                 });
 
-            if (Wanted.DrainAwardNotification())
-                changes.Add(new SCWantedAwardNtf { AwardList = { Wanted.ToInsideData()!.StepData.AwardList } });
-            changes.Add(new SCWantedGemEvolveNtf { EvolveList = { Wanted.GemEvolutions() } });
-            changes.Add(new SCWantedGemMergeNtf { MergeList = { Wanted.GemMerges() } });
+            // The client opens the choice screen on this message only, the step notification does not open it.
+            if (Wanted.TakeAwardOffer() is {} award)
+                changes.Add(new SCWantedAwardNtf { AwardList = { award } });
+            foreach (var offer in WantedGemOffers()) changes.Add(offer);
         }
     }
 
-    private void EquipWantedGems()
+    /// <summary>
+    /// The client opens a screen for each of these notices, even for an empty list, and that screen only closes on a
+    /// transformation. Send one only when it offers something.
+    /// </summary>
+    public IEnumerable<IMessage> WantedGemOffers()
+    {
+        var evolutions = Wanted.GemEvolutions();
+        if (evolutions.Count > 0) yield return new SCWantedGemEvolveNtf { EvolveList = { evolutions } };
+
+        var merges = Wanted.GemMerges();
+        if (merges.Count > 0) yield return new SCWantedGemMergeNtf { MergeList = { merges } };
+    }
+
+    private void EquipWantedGems(bool notify = true)
     {
         if (ActiveTemporaryTeam is not { Type: EnmTmpTeamType.Wanted } active) return;
 
@@ -106,7 +120,15 @@ public sealed partial class Player
 
         ActiveTemporaryTeam = active with { Members = members };
         SaveActiveSelection(ActiveTemporaryTeam);
-        _changes.Add(new SCCharacterCurTeamRsp { Result = 0, CurTeam = CurrentTeamData() });
+        // The Catalyst screen reads its slots from this notice, a team update leaves them empty.
+        if (notify)
+            _changes.Add(new SCTmpTeamUpdateGemNtf {
+                TeamType = (uint)active.Type,
+                TmpTeamData = new TmpTeamData {
+                    TeamSrc = new TeamSrc { Src = active.Source, SrcExt = active.SourceExt },
+                    TeamData = TemporaryTeamData(ActiveTemporaryTeam)
+                }
+            });
     }
 
     public SCWantedGemAutoEquipRsp SetWantedGemAutoEquip(uint wantedId, bool off)

@@ -49,6 +49,14 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public uint CurrentEventId => _run?.Current.EventId ?? 0;
     public bool MatchesRun(uint wantedId) => _run is { } run && run.EntryId == wantedId;
 
+    /// <summary>Client 1.0.1 leaves the entry out of the requests that only make sense inside the run.</summary>
+    public bool AddressesRun(uint wantedId) => _run is not null && (wantedId == 0 || MatchesRun(wantedId));
+
+    /// <summary>The hotel map default lies outside every room, so a run enters at the room of its current event.</summary>
+    public TaskSpawnPoint? Arrival(ulong mapId) =>
+        _run is { } run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.MapId == mapId
+            ? assets.Wanted.RoomEntrance(mapId, run.Current.EventId) : null;
+
     public uint ReviveCount => _run?.ReviveCount ?? 0;
 
     public IReadOnlyList<WantedAdventure> Adventures => _run?.Adventures ?? [];
@@ -58,7 +66,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ObtainedGems.Clear();
         ObtainedGems.UnionWith(obtainedGems ?? []);
         _gemResults.Clear();
-        _awardNotifications.Clear();
+        _offeredAward = 0;
         _finishes.Clear();
 
         foreach (var (entryId, count) in finishes)
@@ -86,7 +94,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
                 run.Step,
                 new WantedStepSnapshot(
                     run.Current.Status, run.Current.ProcessId, run.Current.EventId,
-                    run.Current.EventDone, run.Current.Awards),
+                    run.Current.EventDone, run.Current.Awards) { Recovered = run.Current.Recovered },
                 run.History.ToList(),
                 run.Blesses.ToList(),
                 run.Bionics.ToList(),
@@ -115,7 +123,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             throw new InvalidDataException($"Invalid saved Wanted step for {snapshot.EntryId}.");
 
         var current = new WantedStepState(step, snapshot.Current.Status, snapshot.Current.ProcessId, snapshot.Current.EventId,
-            snapshot.Current.EventDone, snapshot.Current.Awards);
+            snapshot.Current.EventDone, snapshot.Current.Awards) { Recovered = snapshot.Current.Recovered };
 
         var blesses = snapshot.Blesses.Where(id => assets.Wanted.Bless(id) is not null).ToList();
         var relics = snapshot.Relics.Where(id => assets.Wanted.Relic(id) is not null).ToList();
@@ -170,31 +178,53 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     public SCWantedOutsideData ToOutsideData(uint groupId)
     {
-        var reply = new SCWantedOutsideData { Switches = { DescribeSwitches() } };
+        // The client forgets the selected rewards when its screen reloads and reads them again here.
+        var reply = new SCWantedOutsideData {
+            ChooseDrops = { Progress.ChooseDrops.Select(ToSelection) },
+            Switches = { DescribeSwitches() }
+        };
 
         foreach (var posterId in assets.Wanted.AllPosters)
         {
             if (groupId != 0 && assets.Wanted.Poster(posterId)!.Group != groupId) continue;
 
-            var typeData = new CmdWantedTypeData { TypeId = posterId };
-
-            if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
-            {
-                typeData.CurrentId = run.EntryId;
-                typeData.CurrentStep = run.Step;
-            }
-
-            foreach (var entry in assets.Wanted.EntriesOf(posterId))
-            {
-                typeData.WantedList.Add(new CmdOneWantedBrief {
-                    Id = entry.Id,
-                    FinishCount = _finishes.GetValueOrDefault(entry.Id)
-                });
-            }
-            reply.WantedTypes.Add(typeData);
+            reply.WantedTypes.Add(DescribePoster(posterId));
         }
 
         return reply;
+    }
+
+    /// <summary>
+    /// The Case Simulation screen keeps the run it was opened with and offers Continue or End for it until this notice
+    /// replaces it. Send it whenever a run closes while that screen can be open.
+    /// </summary>
+    public SCWantedOutsideDataNtf? OutsideUpdate(uint entryId) => assets.Wanted.Entry(entryId) is not { } entry ?
+        null :
+        new SCWantedOutsideDataNtf {
+            Data = DescribePoster(entry.WantedPosterId),
+            ChooseDrops = {
+                Progress.ChooseDrops.Where(row => assets.Wanted.Entry(row.Entry)?.WantedPosterId == entry.WantedPosterId).Select(ToSelection)
+            }
+        };
+
+    private CmdWantedTypeData DescribePoster(uint posterId)
+    {
+        var typeData = new CmdWantedTypeData { TypeId = posterId };
+
+        if (_run is { } run && assets.Wanted.Entry(run.EntryId)!.WantedPosterId == posterId)
+        {
+            typeData.CurrentId = run.EntryId;
+            typeData.CurrentStep = run.Step;
+        }
+
+        foreach (var entry in assets.Wanted.EntriesOf(posterId))
+        {
+            typeData.WantedList.Add(new CmdOneWantedBrief {
+                Id = entry.Id,
+                FinishCount = _finishes.GetValueOrDefault(entry.Id)
+            });
+        }
+        return typeData;
     }
 
     public int CheckEnter(uint entryId)
@@ -250,7 +280,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
     public void Enter(uint entryId, IReadOnlyList<uint> characters)
     {
         _gemResults.Clear();
-        _awardNotifications.Clear();
+        _offeredAward = 0;
         var entry = assets.Wanted.Entry(entryId)!;
         var route = _finishes.GetValueOrDefault(entryId) == 0 ? entry.FristRouteId : entry.NormalRouteId;
         var maxStep = assets.Wanted.MaxStep(route);
@@ -308,7 +338,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
         if (@event.WantedEventType == (uint)WantedEventType.Adventure)
         {
-            if (report is not null && MatchesAdventureBattle(run, @event, report.BattleFieldId))
+            if (report is not null && MatchesBattle(report.BattleFieldId))
                 run.ClearedAdventureBattlefield = report.BattleFieldId;
             return (false, null, []);
         }
@@ -319,7 +349,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         if (report is null)
             return CompleteEvent(run);
 
-        if (BattleNpc(@event, report.BattleFieldId) is not { } npc)
+        if (BattleNpc(report.BattleFieldId) is not { } npc)
             return (false, null, []);
 
         var defeatedEnemies = (uint)(report.BattleEndInfo?.Monsters.Count ?? 0);
@@ -433,10 +463,12 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         ulong replacedBionicsUniqId
     )
     {
-        if (_run is not { } run || run.EntryId != wantedId)
+        if (_run is not { } run || !AddressesRun(wantedId))
             return ((int)EnmTextCode.EnmTextWantedNotInWanted, false, null);
 
-        var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId && a.Uid == stepAwardUid);
+        // Client 1.0.1 names the award group only: take the pending group with that ID that offers the option.
+        var offered = run.Current.Awards.FirstOrDefault(a => a.AwardId == stepAwardId
+                                                             && (stepAwardUid == 0 ? !a.Chosen && a.Options.Contains(award) : a.Uid == stepAwardUid));
 
         if (!run.Current.EventDone || offered is null || offered.Chosen || !offered.Options.Contains(award))
         {
@@ -452,22 +484,20 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         if (code != 0)
             return (code, false, null);
 
-        var awards = run.Current.Awards.Select(a => a.Uid == stepAwardUid ? a with { Chosen = true } : a).ToList();
+        var awards = run.Current.Awards.Select(a => a.Uid == offered.Uid ? a with { Chosen = true } : a).ToList();
         var finished = awards.All(a => a.Chosen);
 
         run.Current = run.Current with {
             Awards = awards,
             Status = EnmWantedStepStatus.EnmWssFinished
         };
-        FlushEffectAwards(notify: true);
+        FlushEffectAwards();
         finished = run.Current.Awards.All(award => award.Chosen);
 
         Log.Stage("wanted award group {StepAwardId} option {AwardId} applied to entry {EntryId}, all choices finished {Finished}", stepAwardId,
             award, run.EntryId, finished);
 
-        // The client queues a choice screen for every award_list entry of each finished step it receives
-        // (RequestGetAwardFor3Choose1) and ignores `finish`. While other choices remain, the reply alone updates
-        // it; a step notification would queue the remaining choices again and leave a spent screen open.
+        // The step is announced once every choice is made. Until then the next choice is offered on its own (TakeAwardOffer).
         return (0, finished, finished ? ToStepNotification() : null);
     }
 
@@ -488,16 +518,56 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         return 0;
     }
 
-    public bool CanRecover() => _run is { } run
-                                && assets.Wanted.Event(run.Current.EventId) is { } row
-                                && row.StepStartAdd.Any(id => assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.RecoverHp);
+    /// <summary>A room restores the team once.</summary>
+    public int UseRecovery()
+    {
+        if (_run is not { } run || Suspended)
+            return (int)EnmTextCode.EnmTextWantedNotInWanted;
 
-    /// <summary>The current event's active battle NPCs determine the allowed battlefields.</summary>
-    public bool MatchesBattle(uint battlefieldId) => _run is { } run && !run.Current.EventDone
-        && assets.Wanted.Event(run.Current.EventId) is { } row
-        && (row.WantedEventType == (uint)WantedEventType.Adventure
-            ? MatchesAdventureBattle(run, row, battlefieldId)
-            : IsBattleType(row.WantedEventType) && BattleNpc(row, battlefieldId) is not null);
+        if (assets.Wanted.Event(run.Current.EventId)?.StepStartAdd.Any(IsRecovery) != true)
+            return (int)EnmTextCode.EnmTextWantedRecoverNotExists;
+
+        if (run.Current.Recovered)
+            return (int)EnmTextCode.EnmTextWantedRecoverFinished;
+
+        run.Current = run.Current with { Recovered = true };
+        return 0;
+    }
+
+    private bool IsRecovery(uint npcId) => assets.Wanted.Npc(npcId)?.NpcType == (uint)WantedNpcType.RecoverHp;
+
+    /// <summary>The current event's active battle NPCs, or its adventure options, determine the allowed battlefields.</summary>
+    public bool MatchesBattle(uint battlefieldId)
+    {
+        if (_run is not { } run || run.Current.EventDone || battlefieldId == 0 || assets.Wanted.Event(run.Current.EventId) is not { } row)
+            return false;
+
+        if (row.WantedEventType == (uint)WantedEventType.Adventure)
+            return ActiveNpcs().Any(npc => npc.NpcType == (uint)WantedNpcType.Adventure && OffersBattle(run, npc.Params, battlefieldId));
+
+        return IsBattleType(row.WantedEventType) && BattleNpc(battlefieldId) is not null;
+    }
+
+    private IEnumerable<PWantedPosterNPC> ActiveNpcs() => Npcs().Select(npc => assets.Wanted.Npc(npc.Id)).OfType<PWantedPosterNPC>();
+
+    private PWantedPosterNPC? BattleNpc(uint battlefieldId) => battlefieldId == 0 ? null
+        : ActiveNpcs().FirstOrDefault(npc => IsBattleNpc(npc) && npc.Params == battlefieldId);
+
+    private static bool IsBattleNpc(PWantedPosterNPC npc) => npc.NpcType is (uint)WantedNpcType.NormalBattle
+        or (uint)WantedNpcType.EndlessBattle
+        or (uint)WantedNpcType.ZombieBattle
+        or (uint)WantedNpcType.UninjuredBattle;
+
+    /// <summary>The client fights the battle of an option first and only sends the option once it is won.</summary>
+    private bool OffersBattle(RunState run, uint adventureId, uint battlefieldId)
+    {
+        if (assets.Wanted.Adventure(adventureId) is not { } adventure) return false;
+
+        var previous = run.Adventures.LastOrDefault(a => a.AdventureId == adventureId);
+        var contentId = ExpectedAdventureContent(adventure, previous);
+        return assets.Wanted.AdventureContent(contentId) is { Type: WantedAdventureContentType.Choice } content
+            && content.DialogId.Any(optionId => assets.Wanted.AdventureBattlefield(optionId) == battlefieldId);
+    }
 
     private uint ExpectedAdventureContent(PWPAdventureTable adventure, WantedAdventure? previous)
     {
@@ -506,31 +576,6 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             ? next
             : 0;
     }
-
-    private bool MatchesAdventureBattle(RunState run, PWantedPosterEventTable row, uint battlefieldId)
-    {
-        if (battlefieldId == 0) return false;
-
-        foreach (var npcId in row.StepStartAdd)
-        {
-            if (assets.Wanted.Npc(npcId) is not { NpcType: (uint)WantedNpcType.Adventure } npc
-                || assets.Wanted.Adventure(npc.Params) is not { } adventure)
-                continue;
-
-            var previous = run.Adventures.LastOrDefault(progress => progress.AdventureId == adventure.Id);
-            var content = assets.Wanted.AdventureContent(ExpectedAdventureContent(adventure, previous));
-            if (content?.Type == WantedAdventureContentType.Choice
-                && content.DialogId.Any(optionId => assets.Wanted.AdventureBattlefield(optionId) == battlefieldId))
-                return true;
-        }
-
-        return false;
-    }
-
-    private PWantedPosterNPC? BattleNpc(PWantedPosterEventTable row, uint battlefieldId) => battlefieldId == 0 ? null
-        : row.StepStartAdd.Select(assets.Wanted.Npc).FirstOrDefault(npc => npc is not null && npc.Params == battlefieldId
-            && (WantedNpcType)npc.NpcType is WantedNpcType.NormalBattle or WantedNpcType.EndlessBattle
-                or WantedNpcType.ZombieBattle or WantedNpcType.UninjuredBattle);
 
     public void SetResetPoint(uint id, (int X, int Y, int Z) position)
     {
@@ -647,7 +692,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
         var settlement = new SCWantedOver {
             Result = 0,
             WantedId = run.EntryId,
-            FinishStep = run.Current.EventDone ? run.Step : run.Step - 1,
+            FinishStep = FinishedStep(run),
             Victory = victory,
             FinishCount = _finishes.GetValueOrDefault(run.EntryId),
             Resource = ToResource(),
@@ -699,30 +744,32 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
             UnlimitedNum = _run?.UnlimitedNum ?? 0
         };
 
-        // Chosen awards are left out: the client offers every listed award again (see ChooseAward).
-        foreach (var award in step.Awards.Where(a => !a.Chosen))
-        {
-            var cmd = new CmdWantedStepAward {
-                Id = award.AwardId,
-                Uid = award.Uid,
-                Type = award.Type,
-                Finish = award.Chosen,
-                RefreshMax = RefreshMax(award.Type),
-                RefreshNum = award.RefreshNum,
-                RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
-            };
+        data.AwardList.AddRange(step.Awards.Where(a => !a.Chosen).Select(ToAwardData));
+        return data;
+    }
 
-            if (award.Type == (uint)EWantedAwardType.AddGemSelect)
-                foreach (var gem in award.Gems)
-                {
-                    cmd.AwardId.Add(gem.Id);
-                    cmd.AwardId.Add(gem.Boosted ? 1UL : 0UL);
-                    cmd.AwardId.Add(gem.FinalLevel);
-                }
-            else
-                cmd.AwardId.AddRange(award.Options.Select(option => (ulong)option));
-            data.AwardList.Add(cmd);
-        }
+    private CmdWantedStepAward ToAwardData(WantedStepAward award)
+    {
+        var data = new CmdWantedStepAward {
+            Id = award.AwardId,
+            Uid = award.Uid,
+            Type = award.Type,
+            Finish = award.Chosen,
+            RefreshMax = RefreshMax(award.Type),
+            // Refreshes left: the client hides the button at 0.
+            RefreshNum = RefreshMax(award.Type) - Math.Min(award.RefreshNum, RefreshMax(award.Type)),
+            RefreshCurrency = assets.Policy.Wanted.AwardRefreshCost
+        };
+
+        if (award.Type == (uint)EWantedAwardType.AddGemSelect)
+            foreach (var gem in award.Gems)
+            {
+                data.AwardId.Add(gem.Id);
+                data.AwardId.Add(gem.Boosted ? 1UL : 0UL);
+                data.AwardId.Add(gem.FinalLevel);
+            }
+        else
+            data.AwardId.AddRange(award.Options.Select(option => (ulong)option));
 
         return data;
     }

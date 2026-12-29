@@ -37,6 +37,10 @@
     },
     "selectOptions": 3,
     "redeemOncePerCompletedStep": true,
-    "defaultCandidateWeight": 100
+    "defaultCandidateWeight": 100,
+    "unreleasedBlesses": [
+      10104, 10122, 10202, 10206, 10321, 10420, 13116, 14204, 14219,
+      101101, 101102, 101301, 101302, 101401, 101402, 150701, 150702, 150801, 150802
+    ]
   }
 }

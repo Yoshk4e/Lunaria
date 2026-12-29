@@ -29,10 +29,14 @@ public sealed partial class Player
             : current > end ? StoryTeamState.Expired : StoryTeamState.Active;
     }
 
+    /// <summary>The team of a quest follows the player through the districts of its level; the team of a map does not.</summary>
+    private bool LeftMapOf(ActiveTemporaryTeam team) => team.MapId != Map.MapId
+        && (team.Type != EnmTmpTeamType.World || !assets.Maps.ShareLevel(team.MapId, Map.MapId));
+
     private bool ExpireStoryTeam(bool notify)
     {
         if (ActiveTemporaryTeam is not { Type: EnmTmpTeamType.World or EnmTmpTeamType.Map } active
-            || active.MapId == Map.MapId && (active.Type != EnmTmpTeamType.World
+            || !LeftMapOf(active) && (active.Type != EnmTmpTeamType.World
                 || StoryTeamStateOf(active.Source, active.SourceExt) is not (StoryTeamState.Pending or StoryTeamState.Expired)))
             return false;
 
@@ -41,7 +45,7 @@ public sealed partial class Player
         CaptureBattleTeamChange();
         // Announce the team of the new map directly. The client drops a team change that arrives while it still assembles
         // the previous one, so naming the owned party first left it in place.
-        if (active.MapId != Map.MapId && Battles.Current is null)
+        if (LeftMapOf(active) && Battles.Current is null)
             ActivateInitialMapTeam();
         // PddTempTeam requests the restored party after its UI-state transition; an unsolicited update bypasses that wait.
         if (notify && Battles.Current is null)
