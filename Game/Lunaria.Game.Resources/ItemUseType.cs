@@ -54,6 +54,7 @@ public enum ItemUseType
     AddLockPickingExp = 29,
     ConvertFurniture = 31,
     ConvertMonthCard = 32,
+    ConvertBattlePass = 33,
     AddVehicleSkin = 34,
     AddCharacterSkin = 35
 }
