@@ -52,6 +52,7 @@ public sealed partial class Player
             foreach (var point in Tasks.ResumeFromSavePoints())
                 Map.RestoreSavePointPosition(point.MapId, (point.X, point.Y, point.Z));
         Tasks.EnsureStarted();
+        if (hasSave) ResumeCaseEndings();
         Vehicles.Initialize(Guid);
         InstallQuestGates();
 

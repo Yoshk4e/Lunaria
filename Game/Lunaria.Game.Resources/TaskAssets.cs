@@ -228,6 +228,15 @@ public sealed class TaskAssets
 
     public IReadOnlyList<uint> NextTasks(uint type, uint taskId) => Of(type)?.NextTasks.GetValueOrDefault(taskId) ?? [];
 
+    public IEnumerable<uint> TaskIds(uint type) => Of(type)?.Tasks.Keys ?? Enumerable.Empty<uint>();
+
+    /// <summary>Start more quests when a task completes, for links the client tables leave out.</summary>
+    internal void Chain(uint type, uint taskId, IEnumerable<uint> following)
+    {
+        var links = Of(type)!.NextTasks;
+        links[taskId] = [.. links.GetValueOrDefault(taskId, []).Union(following)];
+    }
+
     public uint RewardDrop(uint type, uint taskId) => Of(type)?.Tasks.GetValueOrDefault(taskId)?.RewardId ?? 0;
 
     /// <summary>Use the UI preview only when RewardDrop is nonzero and its bundle is missing.</summary>

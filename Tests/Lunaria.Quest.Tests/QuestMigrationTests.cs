@@ -218,7 +218,7 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
     public void ScriptResetHonorsItsActivationFlag(bool active)
     {
         var action = Assets.Tasks.ServerTargetActions((int)ServerTarget.ResetTask)
-            .First(row => row.ServerParam3 == (active ? "1" : "0"));
+            .First(row => row.ServerParam3 == (active ? "1" : "0") && (!active || Resettable(row)));
         var player = AtAction(action.Id, action.TaskType);
         Assert.True(TargetParameter.TryCount(action.ServerParam1, out var destination));
         Assert.True(TargetParameter.TryCount(action.ServerParam2, out var type));
@@ -226,6 +226,9 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         Assert.Equal(active, player.Tasks.TaskDataOf(type, destination)!.IsActivated);
         Assert.True(player.Tasks.HasAppliedEffect(action.TaskType, action.Id));
     }
+
+    private bool Resettable(Lunaria.Game.Resources.Tables.PTaskActionsTyped row) =>
+        Assets.Tasks.Definition(uint.Parse(row.ServerParam2), uint.Parse(row.ServerParam1))!.Resettable == 1;
 
     private static string SettingValue(Player player, uint key) => player.Settings.Query().Modules
         .SelectMany(module => module.Settings).Single(setting => setting.Key == key).Value.ToStringUtf8();

@@ -1,4 +1,5 @@
 using Google.Protobuf;
+using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Tasks;
@@ -23,6 +24,16 @@ public sealed partial class Player
             if (Tasks.StartTask(TaskAssets.QuestMain, task) is { } started)
                 _changes.Add(new SCTaskProgressUpdateNtf { UpdatedData = started, UpdateType = EnmTaskActionUpdateType.EtaskActionUpdateTypeNew });
         RefreshGlobalUnlocks();
+    }
+
+    /// <summary>Start the quests of an ending the save already reached. Once they are done the case moves past that ending.</summary>
+    internal void ResumeCaseEndings()
+    {
+        foreach (var state in Cases.States.Values)
+            foreach (var task in assets.Cases.QuestsAfter(state.FinishedPhase))
+                foreach (var quest in Tasks.IsFinished(TaskAssets.QuestMain, task) ? assets.Tasks.NextTasks(TaskAssets.QuestMain, task) : [task])
+                    if (Tasks.StartTask(TaskAssets.QuestMain, quest) is not null)
+                        Log.State("case {CaseId} ending {Stage} resumed with quest {TaskId}", state.CaseId, state.FinishedPhase, quest);
     }
 
     public SCCaseCluePut PutCaseClues(IReadOnlyList<ClueStatus> clues)
