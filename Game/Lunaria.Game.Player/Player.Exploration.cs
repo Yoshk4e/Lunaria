@@ -6,6 +6,8 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    private const uint ObservationRegistrationType = 10;
+
     public IReadOnlyList<ulong> RecalculateRegionProgress()
     {
         var changed = new List<ulong>();
@@ -75,6 +77,10 @@ public sealed partial class Player
 
         if (regist.RegistType == 6)
             return (uint)sequence.ParamId.Where(id => id <= uint.MaxValue).Distinct().Sum(id => SilverCreatures.CountOfGrowth((uint)id));
+
+        if (regist.RegistType == ObservationRegistrationType)
+            return (uint)sequence.ParamId.Distinct().Count(id => id <= uint.MaxValue
+                && Memories.Observed((uint)id) == EnmObserveCollectibleState.EnmOcsFullyObserved);
 
         return 0;
     }

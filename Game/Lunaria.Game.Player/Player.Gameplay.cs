@@ -32,6 +32,7 @@ public sealed partial class Player
             dispatcher.Register<DungeonCleared>(progress);
             dispatcher.Register<WantedCleared>(progress);
             dispatcher.Register<CollectionGathered>(progress);
+            dispatcher.Register<ObservationCompleted>(progress);
             dispatcher.Register<TeleportUnlocked>(progress);
             dispatcher.Register<CharacterLeveled>(progress);
             dispatcher.Register<TeamLevelChanged>(progress);

@@ -1,3 +1,4 @@
+using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Resources.Tables;
@@ -68,6 +69,7 @@ public sealed partial class Player
             }
             var delivery = GrantRewards(assets.Memories.ObservationRewards(id), EnmItemReason.EnmItemChangeUrbanMemoryObserveReward);
             foreach (var notification in delivery.Presentation) _changes.Add(notification);
+            Gameplay.Publish(new ObservationCompleted());
         }
         return reply;
     }

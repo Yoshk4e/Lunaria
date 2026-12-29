@@ -15,6 +15,7 @@ internal sealed class ProgressionHooks :
     IGameplayHook<DungeonCleared>,
     IGameplayHook<WantedCleared>,
     IGameplayHook<CollectionGathered>,
+    IGameplayHook<ObservationCompleted>,
     IGameplayHook<TeleportUnlocked>,
     IGameplayHook<CharacterLeveled>,
     IGameplayHook<CharactersAcquired>,
@@ -59,6 +60,8 @@ internal sealed class ProgressionHooks :
     }
 
     public void Handle(Player p, CreatureAcquired e, PlayerChanges changes) => RefreshExploration(p, changes);
+
+    public void Handle(Player p, ObservationCompleted e, PlayerChanges changes) => RefreshExploration(p, changes);
 
     public void Handle(Player p, DungeonCleared e, PlayerChanges changes)
     {
