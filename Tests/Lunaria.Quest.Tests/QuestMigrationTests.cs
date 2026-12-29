@@ -15,12 +15,12 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
 {
     private GameData Assets => fixture.Data;
 
-    private Player AtAction(ulong id, uint type = TaskAssets.QuestMain)
+    private Player AtAction(ulong id, uint type = TaskAssets.QuestMain, TimeProvider? clock = null)
     {
         var step = Assets.Tasks.StepOfAction(type, id);
         var task = Assets.Tasks.TaskOfStep(type, step);
         Assert.NotEqual(0u, task);
-        var player = new Player(1, Assets);
+        var player = new Player(1, Assets, clock);
         player.Tasks.Load([(type, task, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
         return player;
     }
@@ -150,6 +150,32 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         Assert.DoesNotContain(player.SettleServerTargets(), outcome => outcome.Progress.SettledActions.Any(row => row.ActionId == 2112003000));
         player.RecordTaskEvent(ServerTarget.CompleteHorseRace, 2);
         Assert.Contains(player.SettleServerTargets(), outcome => outcome.Progress.SettledActions.Any(row => row.ActionId == 2112003000));
+    }
+
+    [Fact]
+    public void RaceQuestWaitsForACompletedRetry()
+    {
+        const ulong raceAction = 2112003000;
+        const ulong track = 2;
+        const uint rider = 1502;
+        const uint unfinishedTime = 0;
+        const uint finishTimeMs = 1000;
+        var clock = new RaceClock();
+        var player = AtAction(raceAction, clock: clock);
+
+        Assert.Equal(0, player.UnlockHorseTrack(track).Result);
+        Assert.Equal(0, player.JoinHorseTrack(track, rider).Result);
+        Assert.Equal(0, player.StartHorseRace(track, rider).Result);
+        Assert.Equal(0, player.SubmitHorseRace(track, unfinishedTime).Result);
+        Assert.DoesNotContain(player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions),
+            row => row.ActionId == raceAction);
+
+        Assert.Equal(0, player.StartHorseRace(track, rider).Result);
+        clock.Now += TimeSpan.FromMilliseconds(finishTimeMs);
+        Assert.Equal(0, player.SubmitHorseRace(track, finishTimeMs).Result);
+        Assert.Equal(0, player.SubmitHorseRace(track, finishTimeMs).Result);
+        var actions = player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions);
+        Assert.Equal(1u, Assert.Single(actions, row => row.ActionId == raceAction).Progress);
     }
 
     [Fact]
@@ -344,5 +370,11 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         }
         player.RecordTaskEvent(target, expected == 0 ? 1ul : expected);
         Assert.Contains(player.SettleServerTargets(), result => result.Progress.SettledActions.Any(row => row.ActionId == action.Id));
+    }
+
+    private sealed class RaceClock : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = new(2026, 12, 29, 12, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => Now;
     }
 }
