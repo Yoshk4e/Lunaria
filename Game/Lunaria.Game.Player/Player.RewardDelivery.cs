@@ -64,6 +64,16 @@ public sealed partial class Player
                     undelivered.Add(grant);
                     continue;
 
+                case ItemUseType.AddHouseFragment when assets.Items.Get(grant.ItemId)!.Param is [var fragmentId]
+                                                        && assets.HouseDispatch.Fragment(fragmentId) is not null:
+                    var fragmentReward = AddHouseFragment(fragmentId, grant.Count);
+                    if (fragmentReward.Count > 0)
+                    {
+                        Acquired(grant.ItemId, fragmentReward.Count);
+                        NotifyHouseSystem();
+                    }
+                    continue;
+
                 case ItemUseType.AddLockPickingExp when assets.Items.Get(grant.ItemId)!.Param is [var lockExperience]:
                     var lockExperienceTotal = (ulong)lockExperience * grant.Count;
 

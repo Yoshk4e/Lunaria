@@ -43,6 +43,7 @@ public enum ItemUseType
     AddWantedWeeklyCredit = 18,
     AddRiskValue = 19,
     UnlockBalatroJoker = 22,
+    AddHouseFragment = 23,
     AddHeadIcon = 24,
     AddHeadFrame = 25,
     AddTitle = 26,

@@ -208,6 +208,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PHouseTargetTable> PHouseTargetTable = [];
     internal readonly Dictionary<string, PHouseDispatchTable> PHouseDispatchTable = [];
     internal readonly Dictionary<string, PHouseDispatchEffectTable> PHouseDispatchEffectTable = [];
+    internal readonly Dictionary<string, PHouseFragment> PHouseFragment = [];
     internal readonly Dictionary<string, PHouseCharacterTable> PHouseCharacterTable = [];
     internal readonly Dictionary<string, PHouseGlobalEffectTable> PHouseGlobalEffectTable = [];
     internal readonly Dictionary<string, PIntelCenterConfig> PIntelCenterConfig = [];
