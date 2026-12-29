@@ -13,7 +13,8 @@ public sealed class HandleTaskGet
 
         foreach (var task in req.Task)
         {
-            var data = ctx.Player.Tasks.TaskDataOf(task.TaskType, task.TaskId);
+            var data = ctx.Player.Tasks.TaskDataOf(task.TaskType, task.TaskId)
+                ?? ctx.Player.Tasks.NotStartedTaskDataOf(task.TaskType, task.TaskId);
 
             var result = data is not null ? 0 :
                 ctx.Assets.Tasks.TaskExists(task.TaskType, task.TaskId) ? (int)EnmTextCode.EnmTextTaskNotActivated :

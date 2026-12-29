@@ -158,6 +158,19 @@ public sealed partial class TaskManager(GameData assets) : TrackedObject
         return null;
     }
 
+    /// <summary>
+    /// A task as it stands before it starts. Tracking a quest loads the tasks of its loadTaskList, most of which the story starts
+    /// later; without their data the client stops halfway and stays on a black screen (s_CSM_TS_TaskLoadNet).
+    /// </summary>
+    public TaskData? NotStartedTaskDataOf(uint type, uint taskId)
+    {
+        var first = assets.Tasks.FirstStep(type, taskId);
+        if (first == 0) return null;
+
+        Log.Event("client asked for task {TaskType} {TaskId} before it starts", type, taskId);
+        return ToTaskData(new TaskState(type, taskId, FreshStep(type, first)) { IsActivated = false });
+    }
+
     public PlayerTaskData ToPlayerTaskData()
     {
         var data = new PlayerTaskData();
