@@ -177,6 +177,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     internal readonly Dictionary<string, PDungeonsTypeTable> PDungeonsTypeTable = [];
     internal readonly Dictionary<string, PRepeatableDungeonsGroupTable> PRepeatableDungeonsGroupTable = [];
     internal readonly Dictionary<string, SDungeonDropTable> SDungeonDropTable = [];
+    internal readonly Dictionary<string, SImplementDropTable> SImplementDropTable = [];
     internal readonly Dictionary<string, CFixedAttributeTable> CFixedAttributeTable = [];
     internal readonly Dictionary<string, PBreakLimitTable> PBreakLimitTable = [];
     internal readonly Dictionary<string, PFixedDropTable> PFixedDropTable = [];
@@ -649,7 +650,8 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Store = new StoreAssets(PStoreTableGift.Values.Concat<PStoreTable>(PStoreTableItem.Values), Items);
         Charge = new ChargeAssets(PChargeTable, PNewChargeMoneyTable, PMonthCardTable, Items, Policy.BigMonthCardBindDiamondPrices,
             SignGifts, Policy.SignGiftBindDiamondPrices, Store, Policy.StoreGiftBindDiamondPrices, Policy.ChargeCheckout);
-        DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items);
+        DungeonRewards = new DungeonRewardAssets(PDropTableSystem.Values, SDungeonDropTable, Items,
+            new ImplementDropAssets(PDropTableSystem.Values, SImplementDropTable.Values, PSubEquipmentTable.Values, Items));
 
         Dungeons = new DungeonAssets(PRepeatableDungeonsTable, PDungeonsTypeTable, PHordeTable,
             CRepeatableDungeonsBattleTable, PRepeatableDungeonsGroupTable, DungeonRewards);

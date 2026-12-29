@@ -92,3 +92,18 @@ public sealed record PRepeatableDungeonsGroupTable : TableRow
 
 [GameTable("S_DungeonDropTable.json", Root = "S_DropTable")]
 public sealed record SDungeonDropTable : SDropTable;
+
+/// <summary>
+/// One possible result of a 30 vitality reward in an Implement Overhaul dungeon. The client only lists set icons, so the
+/// rows are results recorded on the official 1.0 server. Difficulties 5 and 6 have no record yet and repeat difficulty 4.
+/// </summary>
+[GameTable("S_ImplementDropTable.json", Root = "S_ImplementDropTable")]
+public sealed record SImplementDropTable : TableRow
+{
+    public uint Id { get; init; }
+    public uint Difficulty { get; init; }
+    public uint EquipmentLevel { get; init; }
+    /// <summary>Number of pieces per rarity, from one star to five stars.</summary>
+    public List<uint> Pieces { get; init; } = [];
+    public uint Weight { get; init; }
+}
