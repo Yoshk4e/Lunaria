@@ -37,7 +37,12 @@ public sealed partial class Player
         var delivery = GrantRewards(grants, EnmItemReason.EnmItemChangeBattlePassLevelAward);
         // Granting pass XP already sent the updated claim state.
         if (!delivery.ChangedBattlePasses.Contains(passId)) Gameplay.Publish(new BattlePassChanged(passId));
-        return (0, highest, grants, delivery);
+
+        // Both pass screens open the obtained items window from the reply. The award notice would queue a second one,
+        // shown when the player leaves the screen.
+        return (0, highest, grants, delivery with {
+            Presentation = [.. delivery.Presentation.Where(message => message is not SCAwardShowNtf)]
+        });
     }
 
     public RewardDelivery ClaimDailyMissionRewards()
