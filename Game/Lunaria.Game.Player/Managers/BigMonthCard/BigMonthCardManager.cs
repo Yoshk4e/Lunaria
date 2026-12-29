@@ -80,8 +80,8 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
 
         var matching = assets.Events(state.Period).Where(row => row.SubType == rule.SubType
                                                                 && UnlockAssets.Key(row.SubType, row.Args) ==
-                                                                UnlockAssets.Key(rule.SubType, rule.Args) && feature(row.PreCondition)
-                                                                && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)).ToArray();
+                                                                UnlockAssets.Key(rule.SubType, rule.Args)
+                                                                && IsAvailable(state, row, feature)).ToArray();
         if (matching.Length == 0) return;
 
         var events = state.Events.ToDictionary(row => row.Id);
@@ -106,7 +106,7 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
         // Repeatable objectives count actions during the season. Only milestones can use existing progress.
         foreach (var row in assets.Events(period).Where(row => row.EventPeriod == BigMonthCardEventPeriod.Period
                      && row.SubType is (GlobalEventSub.Task or GlobalEventSub.AbyssLayerPassCount or GlobalEventSub.AbyssTotalStar)
-                     && feature(row.PreCondition) && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None)))
+                     && IsAvailable(state, row, feature)))
         {
             var previous = events.GetValueOrDefault(row.Id) ?? new(row.Id, 0, false);
             var current = (uint)Math.Min(row.NeedCount, progress(row.SubType, row.Args));
@@ -118,14 +118,21 @@ public sealed partial class BigMonthCardManager(BigMonthCardAssets assets) : Tra
         if (changed) Store(state with { Events = events.Values.OrderBy(row => row.Id).ToArray() });
     }
 
-    public BigMonthCardData Query(uint period)
+    private static bool IsAvailable(BigMonthCardState state, BigMonthCardEventRow row, Func<uint, bool> feature) =>
+        feature(row.PreCondition) && (!row.IsChargeShow || state.Grade != EnmBigMonthCardGrade.None);
+
+    /// <summary>The client lists every event it receives and never marks one as locked, so locked events are left out.</summary>
+    public BigMonthCardData Query(uint period, Func<uint, bool> feature)
     {
         var state = State(period);
 
         return new() {
             Grade = state.Grade, Level = state.Level, Exp = state.Exp, TotalDailyExp = state.DailyExp, TotalWeeklyExp = state.WeeklyExp,
             Rewards = { assets.Levels(period).Select(row => Reward(row, state)) },
-            Events = { assets.Events(period).Select(row => Event(row, state.Events.FirstOrDefault(item => item.Id == row.Id))) }
+            Events = {
+                assets.Events(period).Where(row => IsAvailable(state, row, feature))
+                    .Select(row => Event(row, state.Events.FirstOrDefault(item => item.Id == row.Id)))
+            }
         };
     }
 
