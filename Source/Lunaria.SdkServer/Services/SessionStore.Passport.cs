@@ -23,8 +23,7 @@ public sealed partial class SessionStore
     {
         var now = _time.GetUtcNow().ToUnixTimeSeconds();
         var grant = _passportTickets.FirstOrDefault(pair => pair.Key.Device == device && pair.Value.Value == ticket).Value;
-        return grant is not null && grant.ExpiresAt > now && Get(grant.Session.HeiToken) == grant.Session
-            ? grant.Session : null;
+        return grant is not null && grant.ExpiresAt > now ? Get(grant.Session.HeiToken) : null;
     }
 
     private void RemoveExpiredPassportTickets(long now)

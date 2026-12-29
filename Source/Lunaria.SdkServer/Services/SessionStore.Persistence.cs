@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Lunaria.SdkServer.Services;
 
 /// <summary>
-/// The client keeps its last login and offers it again at the next start (historicalSafeLogin).
+/// The client keeps its last login and offers it again at the next start (fetchCurrentToken).
 /// Sessions are saved so that this still works after the SDK server restarts.
 /// </summary>
 public sealed partial class SessionStore
@@ -37,6 +37,13 @@ public sealed partial class SessionStore
         using var db = factory.CreateDbContext();
         db.Sessions.Add(entry);
         db.SaveChanges();
+    }
+
+    private void SaveExpiry(SessionEntry entry)
+    {
+        using var db = factory.CreateDbContext();
+        db.Sessions.Where(saved => saved.HeiToken == entry.HeiToken)
+            .ExecuteUpdate(row => row.SetProperty(saved => saved.ExpiresAtUnixSeconds, entry.ExpiresAtUnixSeconds));
     }
 
     private void DeleteSaved(long now)

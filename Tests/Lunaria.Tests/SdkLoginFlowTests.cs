@@ -92,6 +92,30 @@ public sealed partial class SdkHttpTests
     }
 
     [Fact]
+    public async Task StartingTheClientKeepsTheLoginFromExpiring()
+    {
+        var login = await SignInAsync();
+        var sessions = _app.Services.GetRequiredService<SessionStore>();
+        var ticket = sessions.AuthorizePassport(sessions.Get(login.HeiToken)!, "local-test-device")!;
+        var expiry = login.ExpireTime;
+        for (var start = 0; start < 3; start++)
+        {
+            _clock.Advance(TimeSpan.FromMinutes(1));
+            var reply = await SendV3Async("/api/v3/fetchCurrentToken", CurrentToken(login));
+            Assert.Equal(0, reply.Code);
+            var current = JsonSerializer.Deserialize<LoginData>(reply.Plaintext!)!;
+            Assert.True(current.ExpireTime > expiry);
+            if (start == 0) Assert.NotNull(sessions.GetByPassportTicket(ticket, "local-test-device"));
+            expiry = current.ExpireTime;
+            _clock.Advance(TimeSpan.FromDays(20));
+        }
+
+        var restarted = new SessionStore(_app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>(), _clock);
+        Assert.Equal(1, await restarted.LoadAsync());
+        Assert.Equal(sessions.Get(login.HeiToken), restarted.Get(login.HeiToken));
+    }
+
+    [Fact]
     public async Task FetchRejectsTokensFromDifferentSessions()
     {
         var first = await SignInAsync();

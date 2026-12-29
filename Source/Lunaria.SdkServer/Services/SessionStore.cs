@@ -45,6 +45,15 @@ public sealed partial class SessionStore(IDbContextFactory<SdkDbContext> factory
         return entry;
     }
 
+    /// <summary>Extends a session under the same tokens, which the client goes on using.</summary>
+    public SessionEntry Renew(SessionEntry entry, long ttlSeconds)
+    {
+        var renewed = entry with { ExpiresAtUnixSeconds = _time.GetUtcNow().ToUnixTimeSeconds() + ttlSeconds };
+        SaveExpiry(renewed);
+        Index(renewed);
+        return renewed;
+    }
+
     private void Index(SessionEntry entry)
     {
         _sessions[entry.HeiToken] = entry;
