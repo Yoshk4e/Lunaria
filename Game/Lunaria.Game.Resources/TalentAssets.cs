@@ -11,12 +11,14 @@ public sealed class TalentAssets
     private readonly Dictionary<(uint Character, uint Node, uint Level), TalentUpgrade> _upgrades = [];
     private readonly Dictionary<(uint Character, uint Node), uint> _maxLevels = [];
     private readonly Dictionary<(uint Character, uint Node), AttributeModifier> _attributes = [];
+    private readonly Dictionary<uint, Dictionary<uint, uint>> _skillTypes;
 
     public TalentAssets(
         IReadOnlyDictionary<string, PTalentTemplateTable> templates,
         IReadOnlyDictionary<string, PTalentNodeTable> nodes,
         IReadOnlyDictionary<string, PTalentSkillContentTable> skills,
         IReadOnlyDictionary<string, PTalentAttributeContentTable> attributes,
+        IReadOnlyDictionary<string, PSkillGrowthTable> growths,
         InsideAttributeAssets inside)
     {
         _templates = templates.Values.ToDictionary(row => row.CharacterId, row => row.TemplateId);
@@ -32,8 +34,15 @@ public sealed class TalentAssets
             var value = checked((int)row.AttributeValue);
             _attributes.Add((row.CharacterId, row.NodeId), inside.Modifier(row.AttributeType, value));
         }
+        var types = growths.Values.ToDictionary(row => row.Id, row => row.Type);
+        _skillTypes = skills.Values.GroupBy(row => row.CharacterId).ToDictionary(group => group.Key,
+            group => group.GroupBy(row => row.NodeId).ToDictionary(node => node.Key, node => types.GetValueOrDefault(node.First().SkillId)));
         ValidateNodes();
     }
+
+    /// <summary>Skill type of each skill node, by node ID.</summary>
+    public IReadOnlyDictionary<uint, uint> SkillNodeTypes(uint characterId) =>
+        _skillTypes.GetValueOrDefault(characterId) ?? [];
 
     public PTalentNodeTable? Node(uint characterId, uint nodeId) =>
         _templates.TryGetValue(characterId, out var template) ? _nodes.GetValueOrDefault((template, nodeId)) : null;

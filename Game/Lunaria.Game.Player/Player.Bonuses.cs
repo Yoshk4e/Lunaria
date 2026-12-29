@@ -1,3 +1,4 @@
+using Lunaria.Game.Characters;
 using Lunaria.Game.Player.Gameplay;
 using Lunaria.Game.Resources;
 
@@ -46,6 +47,10 @@ public sealed partial class Player
             .Select(assets.ItemEffects.Buff)
             .Where(buff => buff is { TargetType: 1 })
             .SelectMany(buff => assets.ItemEffects.TemporaryModifiers(buff!.Id));
+
+    /// <summary>The client reads the bonus levels of owned characters from the talent nodes and does not compute them.</summary>
+    internal IReadOnlyList<TalentNodeState> RefreshExtraSkillLevels(ulong instId) =>
+        Skills.SetExtraLevels(instId, Characters, Equipment.SkillLevels(instId));
 
     public int LevelUpTalent(ulong instanceId, uint nodeId)
     {

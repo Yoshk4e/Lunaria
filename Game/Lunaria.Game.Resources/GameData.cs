@@ -531,7 +531,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Skills = new SkillAssets(PSkillGrowthTable, PSkillGrowthCostTable, Items, Policy.SkillCostItemOverrides);
 
         Talents = new TalentAssets(PTalentTemplateTable, PTalentNodeTable,
-            PTalentSkillContentTable, PTalentAttributeContentTable, Inside);
+            PTalentSkillContentTable, PTalentAttributeContentTable, PSkillGrowthTable, Inside);
         Guides = new GuideAssets(PGraphicGuideTable);
 
         Drops = new DropAssets(PFixedDropTable, PDropTableMono);

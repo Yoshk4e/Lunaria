@@ -8,6 +8,21 @@ public sealed partial class SkillManager : TrackedObject
 {
     public TalentState TalentsOf(ulong instId) => _talents.TryGetValue(instId, out var state) ? state : new TalentState();
 
+    /// <summary>Sets the bonus levels of the skill nodes from the levels per skill type. Returns the changed nodes.</summary>
+    public IReadOnlyList<TalentNodeState> SetExtraLevels(ulong instId, CharacterManager characters, IReadOnlyDictionary<uint, uint> levels)
+    {
+        if (characters.Get(instId) is not { } character)
+            return [];
+
+        var state = TalentsOf(instId);
+        var changed = assets.Talents.SkillNodeTypes(character.CharacterId).OrderBy(pair => pair.Key)
+            .Select(pair => state.Node(pair.Key) with { ExtraLevel = levels.GetValueOrDefault(pair.Value) })
+            .Where(node => node != state.Node(node.NodeId)).ToArray();
+        if (changed.Length > 0)
+            _talents[instId] = changed.Aggregate(state, (current, node) => current.WithNode(node));
+        return changed;
+    }
+
     public int CheckTalentLevelUp(ulong instId, uint nodeId, CharacterManager characters)
     {
         if (characters.Get(instId) is not { } character)

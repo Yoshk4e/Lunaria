@@ -699,6 +699,8 @@ internal static class RoleSaveMapper
             document.Talents.Select(row => (row.InstId, new TalentState(
                 row.Nodes.Select(node => new TalentNodeState(node.NodeId, node.Level, node.ExtraLevel))))),
             player.Characters);
+        foreach (var character in player.Characters.All)
+            player.RefreshExtraSkillLevels(character.InstId);
 
         player.Bag.Load(document.Bag.Select(row => new ItemStack {
             ItemId = row.ItemId,
