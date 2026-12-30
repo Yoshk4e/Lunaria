@@ -14,9 +14,10 @@ public sealed class UdpListenerService(
 {
     private static readonly TimeSpan SweepInterval = TimeSpan.FromSeconds(60);
 
-    public async Task RunListenerAsync(int port, CancellationToken cancellationToken)
+    public async Task RunListenerAsync(IPEndPoint endpoint, CancellationToken cancellationToken)
     {
-        using var socket = new UdpClient(new IPEndPoint(IPAddress.Any, port));
+        var port = endpoint.Port;
+        using var socket = new UdpClient(endpoint);
         logger.LogInformation("SilverNet UDP channel listening on port {Port} (establish channel)", port);
 
         var peers = new PeerTable();
