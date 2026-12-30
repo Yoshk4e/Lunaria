@@ -1,3 +1,4 @@
+using System.Globalization;
 using Lunaria.SdkServer.Services;
 using Lunaria.SdkServer.Wire;
 using Microsoft.AspNetCore.Mvc;
@@ -22,8 +23,17 @@ public sealed partial class AuthController
         if (session is null || await ActiveUserAsync(session).ConfigureAwait(false) is null)
             return AuthFailure(SdkErrorCodes.InvalidCredentials, "Invalid passport session");
 
-        // This SDK has no passport role associations; game roles remain owned by the game server.
-        return PassportResponse(new { list = Array.Empty<SdkRoleInfo>() });
+        // The client opens the server selection on every start until the account has a role on a listed server.
+        // Game roles are owned by the game server, so report the only listed world without role details.
+        return PassportResponse(new {
+            list = new[] {
+                new SdkRoleInfo {
+                    ServerId = options.Value.WorldId.ToString(CultureInfo.InvariantCulture),
+                    ServerName = options.Value.WorldName,
+                    RoleUid = session.ChannelUid
+                }
+            }
+        });
     }
 
     [HttpPost("/api/v3/passport/authorize")]
