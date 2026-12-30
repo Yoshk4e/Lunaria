@@ -14,13 +14,13 @@ public sealed partial class Player
 
     public IReadOnlyList<string> RedeemedCodes => _redeemedCodes.Order(StringComparer.Ordinal).ToArray();
 
-    /// <summary>Each character can redeem a code once. The rewards arrive by mail.</summary>
+    /// <summary>Each character can redeem a code once, unless it is reusable. The rewards arrive by mail.</summary>
     public EnmTextCode RedeemCode(string code)
     {
         using var operationTime = BeginOperation();
         if (string.IsNullOrWhiteSpace(code)) return EnmTextCode.EnmTextRedeemError;
         if (assets.RedeemCodes.Find(code) is not { } entry) return EnmTextCode.EnmTextRedeemNotFound;
-        if (_redeemedCodes.Contains(entry.Code)) return EnmTextCode.EnmTextRedeemAlreadyDone;
+        if (!entry.Reusable && _redeemedCodes.Contains(entry.Code)) return EnmTextCode.EnmTextRedeemAlreadyDone;
         if (entry.ExpiresAt <= UtcNow) return EnmTextCode.EnmTextRedeemIneligible;
 
         ExpireMailBeforeClaim();

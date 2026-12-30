@@ -3,8 +3,14 @@ using Msg;
 
 namespace Lunaria.Game.Resources;
 
-/// <summary>A code without an expiry date stays valid. A code without its own mail uses the client template.</summary>
-public sealed record RedeemCode(string Code, IReadOnlyList<ItemGrant> Rewards, DateTimeOffset? ExpiresAt = null, MailLetter? Mail = null);
+/// <summary>A code without an expiry date stays valid. A code without its own mail uses the client template. A reusable code has no per-character limit.</summary>
+public sealed record RedeemCode(
+    string Code,
+    IReadOnlyList<ItemGrant> Rewards,
+    DateTimeOffset? ExpiresAt = null,
+    MailLetter? Mail = null,
+    bool Reusable = false
+);
 
 public sealed class RedeemCodeAssets
 {

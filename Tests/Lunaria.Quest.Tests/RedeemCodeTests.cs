@@ -56,6 +56,26 @@ public sealed class RedeemCodeTests(QuestGameplayFixture fixture)
         Assert.Equal(EnmTextCode.EnmTextOk, new Player(2, fixture.Data).RedeemCode("SILVERGIFT"));
     }
 
+    [Fact]
+    public void AReusableCodePaysEveryTime()
+    {
+        var original = fixture.Data.RedeemCodes;
+        var property = typeof(GameData).GetProperty(nameof(GameData.RedeemCodes))!;
+        property.SetValue(fixture.Data, Load("""[{ "code": "AGAIN", "rewards": [{ "itemId": 1, "count": 5 }], "reusable": true }]"""));
+        try
+        {
+            var player = new Player(1, fixture.Data);
+
+            Assert.Equal(EnmTextCode.EnmTextOk, player.RedeemCode("AGAIN"));
+            Assert.Equal(EnmTextCode.EnmTextOk, player.RedeemCode("AGAIN"));
+            Assert.Equal(2, player.Mails.Entries.Count);
+        }
+        finally
+        {
+            property.SetValue(fixture.Data, original);
+        }
+    }
+
     [Theory]
     [InlineData("", EnmTextCode.EnmTextRedeemError)]
     [InlineData("NOTACODE", EnmTextCode.EnmTextRedeemNotFound)]
