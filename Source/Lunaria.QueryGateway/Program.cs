@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json.Serialization;
 using Lunaria.QueryGateway;
 using Microsoft.Extensions.Options;
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services
     .AddOptions<QueryGatewayOptions>()
     .BindConfiguration("QueryGateway")
+    .Validate(o => IPAddress.TryParse(o.ListenAddress, out _), "ListenAddress must be an IP address")
     .Validate(o => o.Port is > 0 and <= 65535, "Port must be a valid TCP port")
     .ValidateOnStart();
 
@@ -26,7 +28,8 @@ app.MapControllers();
 
 var options = app.Services.GetRequiredService<IOptions<QueryGatewayOptions>>().Value;
 app.Urls.Clear();
-app.Urls.Add($"http://0.0.0.0:{options.Port}");
+var endpoint = new IPEndPoint(IPAddress.Parse(options.ListenAddress), options.Port);
+app.Urls.Add($"http://{endpoint}");
 
-app.Logger.LogInformation("query gateway listening on 0.0.0.0:{Port}", options.Port);
+app.Logger.LogInformation("query gateway listening on {Endpoint}", endpoint);
 app.Run();

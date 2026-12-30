@@ -1,3 +1,4 @@
+using System.Net;
 using Lunaria.Game.Logging;
 using Lunaria.GameServer.Logging;
 using Lunaria.GameServer.Services;
@@ -38,6 +39,7 @@ builder.Configuration
 builder.Services
     .AddOptions<GameServerOptions>()
     .BindConfiguration("GameServer")
+    .Validate(o => IPAddress.TryParse(o.ListenAddress, out _), "ListenAddress must be an IP address")
     .Validate(o => o.Port is > 0 and <= 65535, "Port must be a valid TCP port")
     .Validate(o => o.ScenePort is > 0 and <= 65535, "ScenePort must be a valid TCP port")
     .Validate(o => o.MaxPlayers > 0, "MaxPlayers must be positive")

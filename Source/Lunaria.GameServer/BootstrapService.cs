@@ -34,20 +34,21 @@ public sealed class BootstrapService(IServiceProvider provider) : BackgroundServ
         var udp = provider.GetRequiredService<UdpListenerService>();
         var runtime = provider.GetRequiredService<GameServerRuntime>();
 
-        _ = Task.Run(() => udp.RunListenerAsync(options.Port, stoppingToken), stoppingToken);
-        _ = Task.Run(() => udp.RunListenerAsync(options.ScenePort, stoppingToken), stoppingToken);
+        var address = IPAddress.Parse(options.ListenAddress);
+        _ = Task.Run(() => udp.RunListenerAsync(new IPEndPoint(address, options.Port), stoppingToken), stoppingToken);
+        _ = Task.Run(() => udp.RunListenerAsync(new IPEndPoint(address, options.ScenePort), stoppingToken), stoppingToken);
 
         var listeners = new List<TcpListener>();
 
         foreach (var port in new[] { options.Port, options.ScenePort })
         {
-            var listener = new TcpListener(IPAddress.Any, port);
+            var listener = new TcpListener(address, port);
             listener.Start(options.ListenBacklog);
             listeners.Add(listener);
 
             logger.LogInformation(
-                "listening on 0.0.0.0:{Port} (backlog {Backlog}, {Loops} accept loops, capacity {Capacity})",
-                port, options.ListenBacklog, options.AcceptLoops, options.MaxPlayers);
+                "listening on {Endpoint} (backlog {Backlog}, {Loops} accept loops, capacity {Capacity})",
+                listener.LocalEndpoint, options.ListenBacklog, options.AcceptLoops, options.MaxPlayers);
 
             for (var i = 0; i < Math.Max(val1: 1, options.AcceptLoops); i++)
                 _ = AcceptLoopAsync(listener, session, gate, logger, stoppingToken);

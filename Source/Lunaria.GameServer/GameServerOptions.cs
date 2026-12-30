@@ -9,6 +9,8 @@ public sealed class GameServerOptions
 
     public string ServerRegion { get; set; } = "local";
 
+    public string ListenAddress { get; set; } = "0.0.0.0";
+
     public int Port { get; set; } = 30000;
 
     public int ScenePort { get; set; } = 30002;
