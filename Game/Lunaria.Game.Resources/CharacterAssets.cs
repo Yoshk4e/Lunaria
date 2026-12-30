@@ -67,6 +67,9 @@ public sealed class CharacterAssets
 
     public bool Exists(uint characterId) => _characters.ContainsKey(characterId);
 
+    /// <summary>The profile icons that come with a character.</summary>
+    public IReadOnlyList<uint> UnlockGainItems(uint characterId) => Character(characterId).UnlockGainItems;
+
     public uint ElementOf(uint characterId) => (uint)(_characters.GetValueOrDefault(characterId)?.ElementType ?? 0);
 
     public CharacterRow? Get(uint characterId)
