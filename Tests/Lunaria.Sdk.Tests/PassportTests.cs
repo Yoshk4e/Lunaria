@@ -13,8 +13,9 @@ public sealed partial class SdkHttpTests
     private const string RoleQueryPath = "/api/v3/passport/role/query";
     private const string AuthorizePath = "/api/v3/passport/authorize";
 
+    /// <summary>ServerSelectionData:IsFirstLogin opens the server selection unless a role is on a listed world.</summary>
     [Fact]
-    public async Task NativeRoleQueryReturnsAnEmptyAssociationList()
+    public async Task NativeRoleQueryReportsARoleOnTheListedWorld()
     {
         var login = await SignInAsync();
         var response = await SendV3Async(RoleQueryPath, new {
@@ -24,8 +25,16 @@ public sealed partial class SdkHttpTests
         });
         Assert.Equal(0, response.Code);
         using var payload = JsonDocument.Parse(response.Plaintext!);
-        Assert.Empty(payload.RootElement.GetProperty("list").EnumerateArray());
         Assert.Single(payload.RootElement.EnumerateObject());
+        var role = Assert.Single(payload.RootElement.GetProperty("list").EnumerateArray());
+        Assert.Equal(login.ChannelUid, role.GetProperty("roleUid").GetString());
+        Assert.False(role.TryGetProperty("level", out _));
+
+        using var catalog = JsonDocument.Parse(await _http.GetStringAsync("/1.0/Release/query_client_url"));
+        var worlds = catalog.RootElement.GetProperty("Data").GetProperty("urls").EnumerateObject()
+            .SelectMany(region => region.Value.GetProperty("worlds").EnumerateArray())
+            .Select(world => world.GetProperty("world").GetInt32().ToString()).Distinct();
+        Assert.Equal(worlds, [role.GetProperty("serverId").GetString()]);
     }
 
     [Fact]
