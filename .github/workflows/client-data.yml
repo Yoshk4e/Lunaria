@@ -1,0 +1,79 @@
+name: Update client data
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      validate_only:
+        description: Build and test without logging in or opening a PR
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: client-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: capture-tools
+    steps:
+      - name: Check out public client data
+        uses: actions/checkout@v4
+        with:
+          path: public-lunaria
+          ref: main
+          persist-credentials: false
+      - name: Check out private capture tools
+        uses: actions/checkout@v4
+        with:
+          repository: Yoshk4e/Lunaria.Capture
+          ref: 274eda11b607692c1485fb7578f0cd44a81aff8e
+          token: ${{ secrets.CAPTURE_REPO_TOKEN }}
+          path: capture-tools
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate capture tools
+        run: |
+          git -C .dependencies/Lunaria apply ../../patches/capture-support.patch
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/Lunaria.Capture/Lunaria.Capture.csproj -c Release -v quiet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./src/Lunaria.Capture/bin/Release/net10.0/Lunaria.Capture.exe --load-version-lua client-lua
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Capture official global updates
+        if: ${{ github.event_name == 'schedule' || !inputs.validate_only }}
+        env:
+          LUNARIA_CAPTURE_EMAIL: ${{ secrets.CAPTURE_EMAIL }}
+          LUNARIA_CAPTURE_PASSWORD: ${{ secrets.CAPTURE_PASSWORD }}
+        run: |
+          if (!$env:LUNARIA_CAPTURE_EMAIL -or !$env:LUNARIA_CAPTURE_PASSWORD) { throw 'Capture account secrets are required.' }
+          ./scripts/capture.ps1 -OutputDirectory "$env:RUNNER_TEMP/client-capture"
+      - name: Prepare sanitized update
+        if: ${{ github.event_name == 'schedule' || !inputs.validate_only }}
+        run: |
+          python scripts/prepare_update.py --repository ../public-lunaria --keys "$env:RUNNER_TEMP/client-capture/capture.keys.json" --manifest "$env:RUNNER_TEMP/client-capture/capture.keys.manifest.json" --summary "$env:RUNNER_TEMP/client-update-summary.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Open or refresh update PR
+        if: ${{ github.event_name == 'schedule' || !inputs.validate_only }}
+        env:
+          GH_TOKEN: ${{ secrets.LUNARIA_UPDATE_TOKEN }}
+        run: |
+          if (!$env:GH_TOKEN) { throw 'A token with public Lunaria contents and pull request write access is required.' }
+          ./scripts/publish_update.ps1 -Repository ../public-lunaria -Summary "$env:RUNNER_TEMP/client-update-summary.json"
