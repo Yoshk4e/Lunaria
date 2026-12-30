@@ -46,6 +46,7 @@ internal sealed class ProgressionHooks :
     public void Handle(Player p, CharactersAcquired e, PlayerChanges changes)
     {
         p.Skills.GrantStarter(p.Characters);
+        foreach (var character in e.Characters) p.UnlockCharacterIcons(character.CharacterId);
         ReconcileCharacters(p, changes);
     }
 
