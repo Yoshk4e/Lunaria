@@ -123,10 +123,16 @@ public sealed partial class BalatroManager(BalatroAssets assets, Func<uint, bool
         if (state.Run is not null)
         {
             var run = state.Run.ToProto();
+            var completed = state.Run.Status is Win or Gateway;
+
+            // Older saves point a won run at the round after the last one won.
+            if (completed && state.LastWonRound != 0 && run.RoundIndex > state.LastWonRound) run.RoundIndex = state.LastWonRound;
 
             if (!ValidRun(run) || state.LastWonRound != 0 &&
-                (assets.Round(run.LevelId, state.LastWonRound) is null || state.LastWonRound >= run.RoundIndex))
+                (assets.Round(run.LevelId, state.LastWonRound) is null ||
+                 (completed ? state.LastWonRound != run.RoundIndex : state.LastWonRound >= run.RoundIndex)))
                 throw new InvalidDataException("Invalid saved Scarlet Gambit run");
+            state = state with { Run = BalatroRunState.FromProto(run) };
         } else if (state.LastWonRound != 0 || state.TotalRefreshes != 0 || state.NormalCleared || state.AppliedBlindGoldDelta != 0 ||
                    state.TotalGoldGained != 0)
             throw new InvalidDataException("Scarlet Gambit metadata exists without a run");

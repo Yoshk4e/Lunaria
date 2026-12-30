@@ -54,26 +54,30 @@ public sealed partial class BalatroManager
         {
             run.RunStatus = (uint)(_state.NormalCleared ? Win : Lose);
             run.BlindStatus = (uint)Ready;
+            if (_state.NormalCleared) run.RoundIndex = _state.LastWonRound;
         } else
         {
             var completedRoundFirstPlay = run.IsFirstPlay;
-            run.RoundIndex++;
+            var nextRound = run.RoundIndex + 1;
             run.ShopRefreshCount = 0;
 
-            if (assets.Round(run.LevelId, run.RoundIndex) is null)
+            // The client reads round_index as the round just won once the run is won or waits at the nightmare gateway,
+            // and looks up the number of repeated rewards with it.
+            if (assets.Round(run.LevelId, nextRound) is null)
             {
                 run.RunStatus = (uint)Win;
                 run.BlindStatus = (uint)Ready;
+            } else if (nextRound == level.HellStartRoundIndex)
+            {
+                _state = _state with { NormalCleared = true, FirstPlayShopPending = completedRoundFirstPlay };
+                run.RunStatus = (uint)Gateway;
+                run.BlindStatus = (uint)Shopping;
             } else
             {
+                run.RoundIndex = nextRound;
                 VisitRound(run);
                 run.BlindStatus = (uint)Shopping;
-
-                if (run.RoundIndex == level.HellStartRoundIndex)
-                {
-                    _state = _state with { NormalCleared = true, FirstPlayShopPending = completedRoundFirstPlay };
-                    run.RunStatus = (uint)Gateway;
-                } else run.ShopItems.Add(assets.RollShop(run, random, jokerUnlocked, completedRoundFirstPlay));
+                run.ShopItems.Add(assets.RollShop(run, random, jokerUnlocked, completedRoundFirstPlay));
             }
         }
         Store(run);
@@ -85,6 +89,8 @@ public sealed partial class BalatroManager
         if (Run is not {} run) return (int)EnmTextCode.EnmTextBalatroRunNotActive;
         if ((EnmBalatroRunStatus)run.RunStatus != Gateway) return (int)EnmTextCode.EnmTextBalatroWrongRunStatus;
 
+        run.RoundIndex = assets.Level(run.LevelId)!.HellStartRoundIndex;
+        VisitRound(run);
         run.RunStatus = (uint)Playing;
         run.BlindStatus = (uint)Shopping;
         run.ShopItems.Clear();
