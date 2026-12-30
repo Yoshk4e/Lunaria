@@ -16,6 +16,9 @@ public sealed class SdkServerOptions
 
     public bool SkipHotupdate { get; set; }
 
+    /// <summary>A hot-update manifest to serve instead of the built-in one.</summary>
+    public string? HotupdateManifestPath { get; set; }
+
     public int WorldId { get; set; } = 1;
 
     public string WorldName { get; set; } = "Lunaria";

@@ -56,4 +56,21 @@ public sealed partial class SdkHttpTests
         Assert.Equal(2550, resource.GetProperty("fileinfo").GetArrayLength());
         Assert.Equal(126, resource.GetProperty("zipinfo").GetArrayLength());
     }
+
+    [Theory]
+    [InlineData("glb_release")]
+    [InlineData("cn_release")]
+    public async Task HotupdateServesTheConfiguredManifest(string region)
+    {
+        const string manifest = """{"ReqResult":"OK","Data":[{"ver":"1.0.1.21"}]}""";
+        var path = Path.Combine(_directory, "manifest.json");
+        await File.WriteAllTextAsync(path, manifest);
+        _app.Services.GetRequiredService<IOptions<SdkServerOptions>>().Value.HotupdateManifestPath = path;
+
+        using var version = await _http.GetAsync($"/1.0/Release/queryversionres?ver=1.0.1.21&region={region}");
+
+        version.EnsureSuccessStatusCode();
+        Assert.Equal("application/json", version.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(manifest, await version.Content.ReadAsStringAsync());
+    }
 }

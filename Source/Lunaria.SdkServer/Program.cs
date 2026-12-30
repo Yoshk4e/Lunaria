@@ -27,6 +27,7 @@ builder.Services
     .BindConfiguration("SdkServer")
     .Validate(o => o.Port is > 0 and <= 65535, "Port must be a valid TCP port")
     .Validate(o => o.WorldId > 0 && !string.IsNullOrWhiteSpace(o.WorldName), "Discovery requires a positive world ID and a world name")
+    .Validate(o => string.IsNullOrEmpty(o.HotupdateManifestPath) || File.Exists(o.HotupdateManifestPath), "HotupdateManifestPath must be an existing file")
     .ValidateOnStart();
 
 var usePostgres = TryConfigurePostgres(

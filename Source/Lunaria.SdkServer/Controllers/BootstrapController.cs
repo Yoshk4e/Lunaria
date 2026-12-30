@@ -45,6 +45,9 @@ public sealed class BootstrapController(IOptions<SdkServerOptions> options, Time
             });
         }
 
+        if (options.Value.HotupdateManifestPath is { Length: > 0 } path)
+            return PhysicalFile(Path.GetFullPath(path), "application/json");
+
         if (!string.IsNullOrEmpty(region) && region.StartsWith("cn", StringComparison.OrdinalIgnoreCase))
         {
             var cnManifest = Path.Combine(AppContext.BaseDirectory, "cn_queryversionres.json");
