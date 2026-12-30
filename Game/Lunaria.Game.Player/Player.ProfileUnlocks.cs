@@ -7,6 +7,12 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    internal void UnlockCharacterIcons(uint characterId)
+    {
+        foreach (var itemId in assets.Characters.UnlockGainItems(characterId))
+            UnlockProfileItem(ItemUseType.AddHeadIcon, itemId);
+    }
+
     private void UnlockProfileItem(ItemUseType useType, uint itemId)
     {
         var item = assets.Items.Get(itemId) ?? throw new InvalidOperationException($"Unknown profile item {itemId}");
