@@ -85,7 +85,7 @@ public sealed partial class AffinityManager
                && social.RewardedDates.All(id =>
                    social.AcceptedDates.Contains(id) && assets.Date(id)!.DateTaskId.All(social.CompletedDateTasks.Contains))
                && social.CompletedDateTasks.All(task =>
-                   assets.Dates.Any(row => row.CharacterId == character && row.DateTaskId.Contains(task)));
+                   assets.DatesForPrimaryTask(task).Any(row => row.CharacterId == character));
     }
 
     private bool ValidLetter(AffinityLetterState state) => assets.Letters.Get(state.Id) is {} rule && state.QueuedAt > 0
