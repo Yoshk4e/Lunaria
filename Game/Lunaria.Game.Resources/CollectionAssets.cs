@@ -3,6 +3,8 @@ using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
 
+public readonly record struct CollectionSpawnEntry(uint CollectionId, uint Weight);
+
 /// <summary>
 /// Drop_ID selects item rewards. A chest's CollectionDropId names weighted groups. Each group draws one collection
 /// whose Drop_ID is granted. World objects are the placed instances the client binds to by id.
@@ -13,9 +15,11 @@ public sealed class CollectionAssets
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _drops = [];
     private readonly DropTableAssets _serverDrops;
     private readonly LimitAssets _limits;
-    private readonly Dictionary<(uint DropId, uint GroupId), (uint CollectionId, uint Weight)[]> _spawnGroups = [];
+    private readonly Dictionary<(uint DropId, uint GroupId), IReadOnlyList<CollectionSpawnEntry>> _spawnGroups = [];
+    private readonly Dictionary<uint, IReadOnlyList<CollectionSpawnEntry>[]> _spawnGroupsByDrop;
     private readonly Dictionary<ulong, PWorldCollectObjTable> _worldObjects = [];
     private readonly Dictionary<ulong, PWorldCollectObjTable[]> _worldObjectsByBlock = [];
+    private readonly Dictionary<(CollectUnlockType Type, ulong Param), IReadOnlyList<PWorldCollectObjTable>> _lockedObjects = [];
     private readonly Dictionary<ulong, TaskCollection> _taskCollections = [];
 
     /// <summary>ETaskObjectSystemType.Normal: the task persistent rows the server places as collectables.</summary>
@@ -54,6 +58,10 @@ public sealed class CollectionAssets
             _worldObjectsByBlock[block.Key] = block.OrderBy(r => r.Id).ToArray();
         }
 
+        foreach (var group in _worldObjects.Values.SelectMany(row => row.UnlockParam.Distinct(), (row, param) => (row, param))
+                     .GroupBy(entry => (entry.row.CollectUnlockType, entry.param)))
+            _lockedObjects[group.Key] = Array.AsReadOnly(group.Select(entry => entry.row).OrderBy(row => row.Id).ToArray());
+
         foreach (var row in taskObjects.Where(r => r.SystemType == TaskCollectionSystemType && r.Id != 0))
         {
             if (!_collections.ContainsKey(row.TemplateId) || _worldObjects.ContainsKey(row.Id)
@@ -69,12 +77,15 @@ public sealed class CollectionAssets
 
         foreach (var group in spawns.Values.GroupBy(r => (r.CollectionDropId, r.GroupId)))
         {
-            _spawnGroups[group.Key] = group
+            _spawnGroups[group.Key] = Array.AsReadOnly(group
                 .Where(r => r.CollectionId != 0 && r.Weight > 0)
                 .OrderBy(r => r.Id)
-                .Select(r => (r.CollectionId, r.Weight))
-                .ToArray();
+                .Select(r => new CollectionSpawnEntry(r.CollectionId, r.Weight))
+                .ToArray());
         }
+
+        _spawnGroupsByDrop = _spawnGroups.GroupBy(entry => entry.Key.DropId).ToDictionary(group => group.Key,
+            group => group.OrderBy(entry => entry.Key.GroupId).Select(entry => entry.Value).ToArray());
 
         if (_collections.Count == 0)
             throw new ResourceException("P_CollectionTable.json", "p_collectiontable has no rows");
@@ -114,9 +125,9 @@ public sealed class CollectionAssets
             return false;
         if (row.CollectionDropId == 0) return true;
 
-        var groups = _spawnGroups.Where(g => g.Key.DropId == row.CollectionDropId).Select(g => g.Value).ToArray();
+        var groups = _spawnGroupsByDrop.GetValueOrDefault(row.CollectionDropId) ?? [];
 
-        return groups.Length > 0 && groups.All(group => group.Length > 0 && group.All(entry =>
+        return groups.Length > 0 && groups.All(group => group.Count > 0 && group.All(entry =>
             _collections.GetValueOrDefault(entry.CollectionId) is { } candidate && candidate.DropId.All(CanResolveDrop)));
     }
 
@@ -131,9 +142,9 @@ public sealed class CollectionAssets
         if (row.CollectionDropId == 0)
             return grants;
 
-        foreach (var group in _spawnGroups.Where(g => g.Key.DropId == row.CollectionDropId).OrderBy(g => g.Key.GroupId))
+        foreach (var group in _spawnGroupsByDrop[row.CollectionDropId])
         {
-            if (Draw(group.Value, rng) is { } drawn && drawn != collectionId)
+            if (Draw(group, rng) is { } drawn && drawn != collectionId)
                 grants.AddRange(_collections[drawn].DropId.SelectMany(id => RollDrop(id, rng)));
         }
 
@@ -146,7 +157,7 @@ public sealed class CollectionAssets
     private IReadOnlyList<ItemGrant> RollDrop(uint id, Random random) =>
         _serverDrops.Exists(id) ? _serverDrops.Roll(id, random) : _drops[id];
 
-    private static uint? Draw((uint CollectionId, uint Weight)[] pool, Random rng)
+    private static uint? Draw(IReadOnlyList<CollectionSpawnEntry> pool, Random rng)
     {
         var total = pool.Sum(entry => (long)entry.Weight);
 
@@ -172,7 +183,7 @@ public sealed class CollectionAssets
 
     /// <summary>Objects sealed until their condition named by UnlockParam is met.</summary>
     public IEnumerable<PWorldCollectObjTable> LockedObjects(CollectUnlockType type, ulong param) =>
-        _worldObjects.Values.Where(row => row.CollectUnlockType == type && row.UnlockParam.Contains(param)).OrderBy(row => row.Id);
+        _lockedObjects.GetValueOrDefault((type, param)) ?? [];
 
     public IReadOnlyList<PWorldCollectObjTable> WorldObjects(ulong blockId) =>
         _worldObjectsByBlock.GetValueOrDefault(blockId) ?? [];
@@ -221,6 +232,6 @@ public sealed class CollectionAssets
     public int Radius(uint collectionId, int fallback) =>
         _collections.GetValueOrDefault(collectionId) is { Radius: > 0 } row ? (int)row.Radius : fallback;
 
-    public IReadOnlyList<(uint CollectionId, uint Weight)> SpawnGroup(uint collectionDropId, uint groupId) =>
+    public IReadOnlyList<CollectionSpawnEntry> SpawnGroup(uint collectionDropId, uint groupId) =>
         _spawnGroups.GetValueOrDefault((collectionDropId, groupId)) ?? [];
 }
