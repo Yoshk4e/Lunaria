@@ -18,7 +18,7 @@ public sealed partial class Player
     {
         if (type != TaskAssets.QuestMain) return;
 
-        foreach (var date in assets.Affinity.Dates.Where(row => row.DateTaskId.Contains(task)))
+        foreach (var date in assets.Affinity.DatesForPrimaryTask(task))
         {
             if (Characters.InstanceOf(date.CharacterId) is not {} character) continue;
 

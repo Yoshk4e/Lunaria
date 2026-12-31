@@ -72,8 +72,7 @@ public sealed partial class Player
         if (character != 0) return character;
 
         if (rule.Event is LetterTrigger.Task or LetterTrigger.TaskReceived && rule.TriggerIntArgs.Count == 2)
-            return assets.Affinity.Dates.FirstOrDefault(row => row.DateTaskId.Contains(checked((uint)rule.TriggerIntArgs[1])))?.CharacterId ??
-                   0;
+            return assets.Affinity.DatesForPrimaryTask(checked((uint)rule.TriggerIntArgs[1])).FirstOrDefault()?.CharacterId ?? 0;
 
         return 0;
     }
