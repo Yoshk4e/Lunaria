@@ -12,26 +12,26 @@ namespace Lunaria.Quest.Tests;
 public sealed class AchievementRuleTests(QuestGameplayFixture fixture)
 {
     [Fact]
-    public void CatalystGoalCountsDifferentTypesOnOneCharacter()
+    public void CatalystGoalCountsDifferentCatalystsOnOneCharacter()
     {
         const uint catalystGoal = 40101;
         const uint characterId = 1501;
-        const uint firstType = 21501018;
-        const uint secondType = 21501019;
-        const uint sameSecondType = 21501021;
-        const uint thirdType = 21501020;
+        // Two of the three share an attribute.
+        const uint omni = 21501037;
+        const uint secondOmni = 21501038;
+        const uint ignis = 21501034;
         var player = new Player(1, fixture.Data);
         var character = player.Characters.Add(player.Guid, characterId).InstId;
         player.Progress.QuestGate = _ => true;
         player.Progress.Load(teamLevel: 30, teamExp: 0, satiety: 0, stamina: 0, staminaTickAt: player.UtcNow);
-        foreach (var item in new[] { firstType, secondType, sameSecondType, thirdType })
+        foreach (var item in new[] { omni, secondOmni, ignis })
             player.Bag.Add(item, 1);
 
-        var team = CatalystTeam(character, characterId, firstType, secondType, sameSecondType);
+        var team = CatalystTeam(character, characterId, omni, ignis);
         Assert.Equal(0, player.UpdateTeam(team).Result);
         Assert.Equal(0ul, Achievement(player, catalystGoal).FinishTime);
 
-        team = CatalystTeam(character, characterId, firstType, secondType, thirdType);
+        team = CatalystTeam(character, characterId, omni, secondOmni, ignis);
         Assert.Equal(0, player.UpdateTeam(team).Result);
 
         Assert.Contains(player.DrainGameplayChanges().OfType<SCAchievementCompleteNotify>(),
