@@ -88,22 +88,10 @@ public sealed partial class Player
     private bool MeetsUnlockCondition(PWorldCollectObjTable row) => row.CollectUnlockType switch {
         CollectUnlockType.BattleWin => row.UnlockParam.Any(cluster => Battles.PatrolCooldownEnds.ContainsKey((long)cluster)),
         // Every sealing step belongs to a POI quest.
-        CollectUnlockType.TaskStepFinish => row.UnlockParam.Any(step => IsStepBehind(TaskAssets.POIQuest, step)),
+        CollectUnlockType.TaskStepFinish => row.UnlockParam.Any(step => Tasks.HasPassedStep(TaskAssets.POIQuest, step)),
         CollectUnlockType.LockPicking => row.UnlockParam.Any(instance => LockPicking.Save.CompletedLocks.Contains((uint)instance)),
         _ => false
     };
-
-    private bool IsStepBehind(uint type, ulong step)
-    {
-        var task = assets.Tasks.TaskOfStep(type, step);
-
-        if (task == 0)
-            return false;
-
-        return Tasks.IsFinished(type, task)
-               || Tasks.Processing.TryGetValue((type, task), out var state)
-               && assets.Tasks.StepIndex(type, task, state.CurrentStep.StepId) > assets.Tasks.StepIndex(type, task, step);
-    }
 
     /// <summary>The client only re-lists a block when it loads it, so respawned objects are pushed.</summary>
     public SCCollectionDataNtf? RespawnedCollections(DateTimeOffset now)

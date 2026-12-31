@@ -110,7 +110,7 @@ public sealed partial class Player
 
         var taskId = assets.Tasks.TaskOfStep(type, source.SrcExt);
         return Tasks.Processing.TryGetValue((type, taskId), out var task) && task.IsActivated
-            && (assets.Tasks.StepIndex(type, taskId, source.SrcExt) <= assets.Tasks.StepIndex(type, taskId, task.CurrentStep.StepId)
+            && (Tasks.HasReachedStep(type, taskId, source.SrcExt)
                 || Tasks.CanReachStep(type, taskId, source.SrcExt));
     }
 
@@ -131,8 +131,7 @@ public sealed partial class Player
             return false;
 
         // Adjacent scopes overlap on the transition step; queued callbacks must not reverse the handoff.
-        return assets.Tasks.StepIndex(current.TaskType, current.TaskId, current.StepIdStart)
-            > assets.Tasks.StepIndex(requested.TaskType, requested.TaskId, requested.StepIdStart);
+        return assets.Tasks.CompareSteps(current.TaskType, current.TaskId, current.StepIdStart, requested.StepIdStart) is > 0;
     }
 
     private void CaptureBattleTeamChange()

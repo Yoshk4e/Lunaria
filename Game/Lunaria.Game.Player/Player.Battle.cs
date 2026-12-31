@@ -137,7 +137,7 @@ public sealed partial class Player
         && assets.Tasks.Types.Any(type =>
             assets.Tasks.Action(type, battle.PlayId) is { } action && (ClientTaskTarget)action.TargetType == ClientTaskTarget.StartBScenarioBattle
             && uint.TryParse(action.ClientParam2, out var field) && field == battle.BattleFieldId
-            && Tasks.IsProcessing(type, assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, action.Id))));
+            && Tasks.IsProcessing(type, assets.Tasks.TaskOfAction(type, action.Id)));
 
     public BattleLeaveOutcome LeaveBattle(CSLeaveBattle report)
     {

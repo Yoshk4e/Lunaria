@@ -232,6 +232,13 @@ public sealed class TaskAssets
     public int StepIndex(uint type, uint taskId, ulong stepId) =>
         TaskOfStep(type, stepId) == taskId ? Of(type)?.StepIndices.GetValueOrDefault(stepId, defaultValue: -1) ?? -1 : -1;
 
+    public int? CompareSteps(uint type, uint taskId, ulong first, ulong second)
+    {
+        var firstIndex = StepIndex(type, taskId, first);
+        var secondIndex = StepIndex(type, taskId, second);
+        return firstIndex >= 0 && secondIndex >= 0 ? firstIndex.CompareTo(secondIndex) : null;
+    }
+
     public IReadOnlyList<uint> NextTasks(uint type, uint taskId) => Of(type)?.NextTasks.GetValueOrDefault(taskId) ?? [];
 
     public IEnumerable<uint> TaskIds(uint type) => Of(type)?.Tasks.Keys ?? Enumerable.Empty<uint>();
@@ -259,6 +266,8 @@ public sealed class TaskAssets
     public bool StepExists(uint type, ulong stepId) => Of(type)?.Steps.ContainsKey(stepId) ?? false;
 
     public uint TaskOfStep(uint type, ulong stepId) => Of(type)?.StepTasks.GetValueOrDefault(stepId) ?? 0;
+
+    public uint TaskOfAction(uint type, ulong actionId) => TaskOfStep(type, StepOfAction(type, actionId));
 
     public IReadOnlyList<ulong> Actions(uint type, ulong stepId) => Of(type)?.Steps.GetValueOrDefault(stepId)?.Actions ?? [];
 

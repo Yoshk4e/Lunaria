@@ -18,13 +18,7 @@ public sealed partial class Player
             var type = checked((uint)row.TaskStepFinish[index]);
             var id = checked((uint)row.TaskStepFinish[index + 1]);
             var step = row.TaskStepFinish[index + 2];
-            if (Tasks.Finished.Any(task => task.Type == type && task.Id == id)) return true;
-
-            if (Tasks.Processing.TryGetValue((type, id), out var active))
-            {
-                var target = assets.Tasks.StepIndex(type, id, step);
-                if (target >= 0 && assets.Tasks.StepIndex(type, id, active.CurrentStep.StepId) > target) return true;
-            }
+            if (Tasks.IsFinished(type, id) || Tasks.HasPassedStep(type, id, step)) return true;
         }
         return false;
     }
