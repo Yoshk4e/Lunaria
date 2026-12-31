@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Yoshk4e/Lunaria.Capture
-          ref: dcbefab8e614c9e49c35dd2ba30b563071448fd3
+          ref: 4605a704d7594f4e0e32f3efb65f1debce3075d5
           token: ${{ secrets.CAPTURE_REPO_TOKEN }}
           path: capture-tools
           submodules: recursive
