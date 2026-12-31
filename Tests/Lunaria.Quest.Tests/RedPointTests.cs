@@ -124,6 +124,48 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void AgendaMarkStopsOnceTheDayIsFullAndReturnsTheNextDay()
+    {
+        const uint hotel = 5, login = 1, gift = 9;
+        var clock = new RedPointClock();
+        var player = new Player(1, fixture.Data, clock);
+        Finish(player, login);
+        Assert.False(AgendaMarked(player));
+        player.GlobalEvents.SetAtLeast(GlobalEventSub.TaskStep, ["11003222"], 1);
+        Assert.True(AgendaMarked(player));
+
+        player.ClaimDailyMissionPoints();
+        player.ClaimDailyMissionRewards();
+        Assert.False(AgendaMarked(player));
+
+        Finish(player, hotel);
+        Assert.True(AgendaMarked(player));
+        Assert.Equal(100u, player.ClaimDailyMissionPoints().ActivePoint);
+        Assert.True(AgendaMarked(player));
+        player.ClaimDailyMissionRewards();
+        Assert.False(AgendaMarked(player));
+
+        Finish(player, gift);
+        Assert.False(AgendaMarked(player));
+
+        clock.Now = clock.Now.AddDays(1);
+        Assert.False(AgendaMarked(player));
+        Finish(player, login);
+        Assert.True(AgendaMarked(player));
+    }
+
+    [Fact]
+    public void AgendaMarkIgnoresUnreadTutorials()
+    {
+        var player = new Player(1, fixture.Data, new RedPointClock());
+        player.GlobalEvents.SetAtLeast(GlobalEventSub.TaskStep, ["11003222"], 1);
+        Assert.True(player.IsSystemUnlocked((uint)SystemFunction.DailyActivity));
+        Assert.Contains(fixture.Data.Guides.All, id => fixture.Data.Guides.BrowseRewardOf(id) != 0
+            && player.Guides.CheckRead([id], player.IsGlobalConditionMet) == 0);
+        Assert.False(AgendaMarked(player));
+    }
+
+    [Fact]
     public void ReadingANewBagItemClearsItsSavedFlagForGood()
     {
         const uint experienceBook = 11201003;
@@ -161,27 +203,47 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         return Assert.IsType<MailEntry>(mail).MailId;
     }
 
-    [Fact]
-    public void HouseStockBadgeFollowsTheClaimCooldownAndReappearsAfterEarningMore()
+    [Theory]
+    [InlineData(59, false)]
+    [InlineData(60, true)]
+    public void HouseStockBadgeShowsOnLoginAnHourAfterTheLastClaim(int minutes, bool shown)
     {
         var clock = new RedPointClock();
-        var player = new Player(1, fixture.Data, clock);
-        var time = clock.Now.ToUnixTimeSeconds();
-        var stock = (uint)ServerRedPoint.HouseStocks;
-        var house = fixture.Data.Houses.All.First();
-        player.Houses.Load([new HouseState(house.Id, EnmHouseState.Open, 1, time, 0) { IncomePerMinute = 60 }],
-            player.Houses.System with { LastClaimTime = time });
+        var player = PlayerWithIncome(clock);
 
-        Assert.DoesNotContain(stock, player.RedPointData().StaticRedPointList);
-        clock.Now += TimeSpan.FromSeconds(fixture.Data.Houses.IncomeClaimCooldown);
-        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntAdd
-            && update.UpdatedStaticRedPointList.Contains(stock));
+        clock.Now += TimeSpan.FromMinutes(minutes);
+
+        Assert.Equal(shown, player.RedPointData().StaticRedPointList.Contains((uint)ServerRedPoint.HouseStocks));
+    }
+
+    [Fact]
+    public void HouseStockBadgeReturnsTwelveHoursAfterAClaimWhileOnline()
+    {
+        const uint stock = (uint)ServerRedPoint.HouseStocks;
+        var clock = new RedPointClock();
+        var player = PlayerWithIncome(clock);
+
+        clock.Now += TimeSpan.FromHours(1);
+        Assert.Contains(stock, player.RedPointData().StaticRedPointList);
+        Assert.DoesNotContain(Updates(player), update => update.UpdatedStaticRedPointList.Contains(stock));
         Assert.Equal(0, player.ClaimHouseIncome().Code);
         Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntRemove
             && update.UpdatedStaticRedPointList.Contains(stock));
 
-        clock.Now += TimeSpan.FromSeconds(fixture.Data.Houses.IncomeClaimCooldown);
-        Assert.Contains(stock, player.RedPointData().StaticRedPointList);
+        clock.Now += TimeSpan.FromHours(12) - TimeSpan.FromSeconds(1);
+        Assert.DoesNotContain(Updates(player), update => update.UpdatedStaticRedPointList.Contains(stock));
+        clock.Now += TimeSpan.FromSeconds(1);
+        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntAdd
+            && update.UpdatedStaticRedPointList.Contains(stock));
+    }
+
+    private Player PlayerWithIncome(RedPointClock clock)
+    {
+        var player = new Player(1, fixture.Data, clock);
+        var time = clock.Now.ToUnixTimeSeconds();
+        player.Houses.Load([new HouseState(fixture.Data.Houses.All.First().Id, EnmHouseState.Open, 1, time, 0) { IncomePerMinute = 60 }],
+            player.Houses.System with { LastClaimTime = time });
+        return player;
     }
 
     [Fact]
@@ -247,6 +309,15 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         });
         Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == shop);
     }
+
+    private void Finish(Player player, uint mission)
+    {
+        var row = fixture.Data.DailyMissions.Mission(mission)!;
+        player.DailyMissions.Record(row.SubType, row.Args, row.NeedCount);
+    }
+
+    private static bool AgendaMarked(Player player) =>
+        player.RedPointData().StaticRedPointList.Contains((uint)ServerRedPoint.Agenda);
 
     private static SCRedPointUpdateNotify[] Updates(Player player) =>
         player.DrainGameplayChanges().OfType<SCRedPointUpdateNotify>().ToArray();

@@ -93,6 +93,19 @@ public sealed partial class DailyMissionManager(DailyMissionAssets assets, TimeP
         return rewards;
     }
 
+    // The client clears the Agenda mark under the same rule: finished missions stop counting once the points are full.
+    public IEnumerable<ulong> UnclaimedRedPointSources()
+    {
+        var points = ActivePoint;
+        var day = (ulong)_dayAnchor.ToUnixTimeSeconds() << 32;
+        var rewards = assets.Rewards.Where(row => row.NeedActivePoint <= points && !_claimedRewards.Contains(row.Id))
+            .Select(row => day | row.Id * 2);
+        if (points >= assets.Rewards[^1].NeedActivePoint) return rewards;
+        return rewards.Concat(_missions.Values
+            .Where(state => !state.Claimed && state.Progress >= assets.Mission(state.MissionId)!.NeedCount)
+            .Select(state => day | (state.MissionId * 2 + 1)));
+    }
+
     public DailyMissionRewardData RewardData() => new() { ClaimedRewardids = { _claimedRewards.Order() } };
     private DailyMissionState State(uint id) => _missions.GetValueOrDefault(id) ?? new DailyMissionState(id, 0, false);
 

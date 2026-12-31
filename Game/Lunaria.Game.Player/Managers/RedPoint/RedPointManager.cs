@@ -21,7 +21,7 @@ public enum ServerRedPoint : uint
     HouseButlerSkillUpgradable = 2207,
     BagItem = 3003,
     NewBagItem = 3004,
-    GuideReward = 4002,
+    Agenda = 4002,
     VehicleSkinNew = 5001,
     DungeonGroup = 6004,
     DungeonNew = 6005,

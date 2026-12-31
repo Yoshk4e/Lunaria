@@ -32,8 +32,10 @@ public sealed partial class HouseManager
         if (_houses.Values.Any(other => other.HouseId != houseId && other.Characters.Intersect(characters).Any()))
             return (int)EnmTextCode.EnmTextCharacterAlreadyDispatched;
 
-        if (state.Characters.Count == 0 &&
-            _houses.Values.Count(other => other.Characters.Count > 0) >= assets.Houses.Grade(_system.Level)!.DispatchLimit)
+        // The client counts only landmarks against the assistance cap.
+        if (house.HouseType == HouseType.Landmark && state.Characters.Count == 0 &&
+            _houses.Values.Count(other => other.Characters.Count > 0 && assets.Houses.Get(other.HouseId)!.HouseType == HouseType.Landmark)
+            >= assets.Houses.Grade(_system.Level)!.DispatchLimit)
             return (int)EnmTextCode.EnmTextHouseDispatchBuildingLimit;
 
         if (!MeetsCharacterRequirements(rule.DispatchIdentity, characters, character => character.Identity))

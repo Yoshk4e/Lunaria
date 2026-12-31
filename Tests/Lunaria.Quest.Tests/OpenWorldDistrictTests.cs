@@ -1,4 +1,7 @@
+using System.Text.Json;
 using Lunaria.Game.Player;
+using Lunaria.Game.Player.Managers;
+using Lunaria.Game.Player.Persistence.Saves;
 using Lunaria.GameServer.Handlers.Recv;
 using Lunaria.GameServer.Net;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -66,6 +69,49 @@ public sealed class OpenWorldDistrictTests(QuestGameplayFixture fixture)
 
         Assert.Equal(Loaded, player.Map.MapId);
     }
+
+    [Fact]
+    public async Task DistrictsOpenOnTheFirstVisitAndStayOpen()
+    {
+        var player = Entered();
+        Assert.Empty(OpenDistricts(player));
+
+        await Sync(player, Loaded);
+        player.DrainGameplayChanges();
+        await Sync(player, Walked);
+
+        var changes = player.DrainGameplayChanges();
+        Assert.Equal(Walked, Assert.Single(changes.OfType<SCUnlockSubRegionNtf>()).SubRegionId);
+        Assert.Equal(Walked, Assert.Single(changes.OfType<SCSubRegionUpdateNtf>()).SubRegionData.SubRegionId);
+        Assert.Equal([Walked, Loaded], OpenDistricts(player));
+
+        await Sync(player, Loaded);
+        Assert.Empty(player.DrainGameplayChanges().OfType<SCUnlockSubRegionNtf>());
+        Assert.Equal([Walked, Loaded], OpenDistricts(Reload(player)));
+    }
+
+    [Fact]
+    public void OwnedHousesKeepTheirDistrictOpenInOlderSaves()
+    {
+        const uint house = 100100201;
+        var player = Entered();
+        player.Houses.Load([new HouseState(house, EnmHouseState.Open, 1, 1, 0)], null);
+
+        var restored = Reload(player);
+
+        Assert.Equal([fixture.Data.Houses.Get(house)!.MapId], OpenDistricts(restored));
+        Assert.Empty(restored.RegionProgress.DrainUnlocked());
+    }
+
+    private Player Reload(Player player)
+    {
+        var restored = new Player(1, fixture.Data);
+        RoleSaveMapper.Apply(restored, JsonSerializer.Deserialize<RoleSaveDocument>(JsonSerializer.Serialize(RoleSaveMapper.Capture(player)))!);
+        return restored;
+    }
+
+    private static ulong[] OpenDistricts(Player player) => player.RegionProgress.ToRegionProgress().RegionProgress
+        .SelectMany(region => region.SubRegionProgress).Select(district => district.SubRegionId).Order().ToArray();
 
     [Fact]
     public async Task AQuestTeamFollowsThePlayerThroughTheDistricts()

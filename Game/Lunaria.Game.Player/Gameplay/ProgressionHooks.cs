@@ -17,6 +17,7 @@ internal sealed class ProgressionHooks :
     IGameplayHook<CollectionGathered>,
     IGameplayHook<ObservationCompleted>,
     IGameplayHook<TeleportUnlocked>,
+    IGameplayHook<SubRegionVisited>,
     IGameplayHook<CharacterLeveled>,
     IGameplayHook<CharactersAcquired>,
     IGameplayHook<TeamLevelChanged>,
@@ -170,6 +171,8 @@ internal sealed class ProgressionHooks :
         RefreshExploration(p, changes);
     }
 
+    public void Handle(Player p, SubRegionVisited e, PlayerChanges changes) => RefreshExploration(p, changes);
+
     public void Handle(Player p, WantedCleared e, PlayerChanges changes)
     {
         p.RecordProgress(p.Assets.Unlocks.CountEvents(GlobalEventSub.WantedPosterFinish), count: 1);
@@ -216,13 +219,14 @@ internal sealed class ProgressionHooks :
     private static void RefreshExploration(Player p, PlayerChanges changes, IReadOnlyList<ulong>? gathered = null)
     {
         var moved = p.RecalculateRegionProgress().Union(gathered ?? []).ToList();
+        var unlocked = p.RegionProgress.DrainUnlocked();
 
-        foreach (var id in p.RegionProgress.DrainUnlocked())
+        foreach (var id in unlocked)
         {
             changes.Add(new SCUnlockSubRegionNtf { SubRegionId = id });
         }
 
-        foreach (var id in moved)
+        foreach (var id in moved.Union(unlocked))
         {
             if (p.RegionProgress.ToSubRegionUpdate(id) is { } update) changes.Add(update);
         }

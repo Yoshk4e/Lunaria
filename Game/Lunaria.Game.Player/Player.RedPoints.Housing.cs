@@ -6,11 +6,17 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    private static readonly TimeSpan StocksDotInterval = TimeSpan.FromHours(12);
+    private static readonly TimeSpan StocksDotLoginInterval = TimeSpan.FromHours(1);
+
     private void RefreshHouseRedPoints(DateTimeOffset now)
     {
         RedPoints.SyncStatic(ServerRedPoint.HouseLevel,
             IsSystemUnlocked((uint)SystemFunction.RealtySystem) && Houses.CheckSystemUpgrade() == 0 ? [Houses.System.Level] : []);
-        RedPoints.SyncStatic(ServerRedPoint.HouseStocks, Houses.CheckClaimIncome(now) == 0
+        // The claim cooldown is only minutes long, so the dot waits longer. The first list after login uses the shorter wait.
+        var stocksWait = RedPoints.HasAdvertised ? StocksDotInterval : StocksDotLoginInterval;
+        var showStocks = RedPoints.Static.Contains((uint)ServerRedPoint.HouseStocks) || Houses.SinceIncomeClaim(now) >= stocksWait;
+        RedPoints.SyncStatic(ServerRedPoint.HouseStocks, showStocks && Houses.CheckClaimIncome(now) == 0
             ? [(ulong)Houses.System.LastClaimTime] : []);
         RedPoints.SyncStatic(ServerRedPoint.HouseDispatch, Houses.Houses.Values
             .Where(house => assets.HouseDispatch.Get(house.HouseId) is not null && Houses.CheckDispatchReward(house.HouseId, now) == 0)
