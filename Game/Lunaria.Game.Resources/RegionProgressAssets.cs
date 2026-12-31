@@ -19,6 +19,9 @@ public sealed class RegionProgressAssets
     private readonly Dictionary<ulong, uint> _subRegionNames = [];
     private readonly PRegionalSecurityLevel[] _securityLevels;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _payouts = [];
+    private readonly Dictionary<ulong, IReadOnlyList<PRegionRewardDataTable>> _orderedRewards = [];
+    private IReadOnlyList<ulong> _trackedSubRegions = [];
+    private IReadOnlyList<uint> _regionIds = [];
 
     public RegionProgressAssets(
         IReadOnlyDictionary<string, PRegionProgressTable> progress,
@@ -172,11 +175,21 @@ public sealed class RegionProgressAssets
                         "P_RegionRewardDataTable.json", $"subregion {subRegionId} references missing reward {reward}");
             }
         }
+        IndexCatalogs();
     }
 
-    public IReadOnlyList<ulong> TrackedSubRegions => [.. _sequences.Keys.OrderBy(id => id)];
+    private void IndexCatalogs()
+    {
+        _trackedSubRegions = Array.AsReadOnly(_sequences.Keys.Order().ToArray());
+        _regionIds = Array.AsReadOnly(_regions.Keys.Order().ToArray());
+        foreach (var (subRegion, row) in _rewards)
+            _orderedRewards[subRegion] = Array.AsReadOnly(row.Reward.Select(id => _rewardData[id])
+                .OrderBy(reward => reward.PrograssValue).ToArray());
+    }
 
-    public IReadOnlyList<uint> Regions => _regions.Keys.OrderBy(id => id).ToList();
+    public IReadOnlyList<ulong> TrackedSubRegions => _trackedSubRegions;
+
+    public IReadOnlyList<uint> Regions => _regionIds;
 
     public bool SubRegionExists(ulong id) => _sequences.ContainsKey(id);
     public IReadOnlyList<uint> Sequences(ulong id) => _sequences.GetValueOrDefault(id) ?? [];
@@ -199,12 +212,7 @@ public sealed class RegionProgressAssets
         SubRegionExists(block) ? [block] : _blockSubRegions.GetValueOrDefault(block) ?? [];
 
     public IReadOnlyList<PRegionRewardDataTable> Rewards(ulong id) =>
-        (_rewards.GetValueOrDefault(id)?.Reward ?? [])
-        .Select(reward => _rewardData.GetValueOrDefault(reward))
-        .Where(row => row is not null)
-        .Select(row => row!)
-        .OrderBy(row => row.PrograssValue)
-        .ToList();
+        _orderedRewards.GetValueOrDefault(id) ?? [];
 
     public uint RegionOf(ulong subRegionId) => _regionOf.GetValueOrDefault(subRegionId);
 
