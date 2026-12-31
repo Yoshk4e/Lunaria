@@ -23,6 +23,18 @@ public record PItemTable : TableRow
     public ItemRefreshType ClearCycle { get; init; }
 
     [JsonIgnore]
+    public uint? CharacterId =>
+        (ItemUseType)UseType == ItemUseType.AddCharacter && Param.Count > 0 ? Param[0] : null;
+
+    [JsonIgnore]
+    public uint? EquipmentId =>
+        (ItemUseType)UseType == ItemUseType.AddEquipment && Param.Count > 0 ? Param[0] : null;
+
+    [JsonIgnore]
+    public uint? MotiveId =>
+        (ItemUseType)UseType == ItemUseType.AddMotive && Param.Count > 0 ? Param[0] : null;
+
+    [JsonIgnore]
     public SelectAwardParameters? SelectAward =>
         (ItemUseType)UseType == ItemUseType.SelectAward ? SelectAwardParameters.Decode(Param) : null;
 }

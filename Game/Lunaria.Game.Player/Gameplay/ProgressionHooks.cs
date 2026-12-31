@@ -106,9 +106,8 @@ internal sealed class ProgressionHooks :
         p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemShowType, (ulong)item.ShowType), e.Count);
         p.RecordProgress(p.Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemCount, e.ItemId), e.Count);
 
-        if ((ItemUseType)item.UseType == ItemUseType.AddEquipment && item.Param.Count > 0)
+        if (item.EquipmentId is {} tid)
         {
-            var tid = item.Param[0];
             p.RecordCompendiumAcquisition([tid]);
             var type = p.Assets.Equipment.IsMain(tid) ? GlobalEventSub.GainMainEquip : GlobalEventSub.GainSubEquip;
             p.RecordProgress(p.Assets.Unlocks.ArgEvents(type, p.Assets.Equipment.Level(tid)), e.Count);

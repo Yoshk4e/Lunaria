@@ -14,8 +14,8 @@ public sealed partial class EquipmentAssets
     {
         _assets = assets;
         _constants = assets.PEquipmentConstConfig.Values.ToDictionary(row => row.Key, row => row.Value);
-        _items = assets.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.AddEquipment && row.Param.Count > 0)
-            .GroupBy(row => row.Param[0]).ToDictionary(group => group.Key, group => group.Min(row => row.Id));
+        _items = assets.PItemTable.Values.Where(row => row.EquipmentId is not null)
+            .GroupBy(row => row.EquipmentId!.Value).ToDictionary(group => group.Key, group => group.Min(row => row.Id));
         InitializeEquipment();
         InitializeEnchantment();
     }

@@ -99,11 +99,11 @@ public sealed class ItemAssets
 
         foreach (var (itemId, row) in itemMap)
         {
-            if ((ItemUseType)row.UseType != ItemUseType.AddCharacter || row.Param.Count == 0)
+            if (row.CharacterId is not {} characterId)
                 continue;
 
-            if (!cards.TryGetValue(row.Param[0], out var first) || itemId < first)
-                cards[row.Param[0]] = itemId;
+            if (!cards.TryGetValue(characterId, out var first) || itemId < first)
+                cards[characterId] = itemId;
         }
 
         _characterCards = cards.ToFrozenDictionary();
@@ -114,6 +114,10 @@ public sealed class ItemAssets
     public bool Exists(uint itemId) => _items.ContainsKey(itemId);
 
     public PItemTable? Get(uint itemId) => _items.GetValueOrDefault(itemId);
+
+    public uint? CharacterOf(uint itemId) => Get(itemId)?.CharacterId;
+    public uint? EquipmentOf(uint itemId) => Get(itemId)?.EquipmentId;
+    public uint? MotiveOf(uint itemId) => Get(itemId)?.MotiveId;
 
     public int? ItemTypeOf(uint itemId) =>
         _items.TryGetValue(itemId, out var item)
