@@ -75,6 +75,7 @@ public sealed class HouseAssets
     public CHouseTable? Client(uint id) => _client.GetValueOrDefault(id);
     public uint MaxLevel(uint group) => _levels.Keys.Where(key => key.Group == group).Select(key => key.Level).DefaultIfEmpty().Max();
     public PHouseLevelTable? Level(uint group, uint level) => _levels.GetValueOrDefault((group, level));
+    public PHouseLevelTable? LevelForHouse(uint id, uint level) => Get(id) is {} house ? Level(house.LevelGroup, level) : null;
     public PHouseGradeTable? Grade(uint level) => _grades.GetValueOrDefault(level);
     public uint FirstTargetGroup => _groups.Keys.Min();
     public uint NextTargetGroup(uint id) => _groups.Keys.Where(key => key > id).Order().FirstOrDefault();
@@ -94,12 +95,12 @@ public sealed class HouseAssets
     public uint IncomePerMinute(uint id, uint level)
     {
         var house = _houses[id];
-        return house.HouseType == HouseType.Surround ? house.BaseIncome : Level(house.LevelGroup, level)?.BaseIncome ?? 0;
+        return house.HouseType == HouseType.Surround ? house.BaseIncome : LevelForHouse(id, level)?.BaseIncome ?? 0;
     }
 
     public IReadOnlyList<uint> Attributes(uint id, uint level)
     {
         var house = _houses[id];
-        return Level(house.LevelGroup, level)?.Attribute ?? house.Attribute;
+        return LevelForHouse(id, level)?.Attribute ?? house.Attribute;
     }
 }
