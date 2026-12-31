@@ -110,6 +110,9 @@ public sealed record RoleSaveDocument
     [JsonPropertyName("bag")]
     public IReadOnlyList<ItemSave> Bag { get; init; } = [];
 
+    [JsonPropertyName("obtained_items")]
+    public IReadOnlyList<uint> ObtainedItems { get; init; } = [];
+
     [JsonPropertyName("item_cds")]
     public IReadOnlyList<ItemCdSave> ItemCds { get; init; } = [];
 

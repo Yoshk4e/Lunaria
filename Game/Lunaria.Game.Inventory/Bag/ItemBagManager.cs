@@ -14,6 +14,13 @@ public sealed partial class ItemBagManager(GameData assets, TimeProvider? timePr
     [Tracked]
     private partial TrackedSortedDictionary<ItemStackKey, ItemStack> _stacks { get; }
 
+    private readonly TrackedSet<uint> __tracked_obtained = [];
+    [Tracked]
+    private partial TrackedSet<uint> _obtained { get; }
+
+    /// <summary>Every item the bag has ever held, including the ones already used up.</summary>
+    public IReadOnlyCollection<uint> Obtained => _obtained;
+
     public int CellCap => assets.Inventory.TotalCapacity;
 
     public int CellsUsed => _stacks.Count;
@@ -39,9 +46,11 @@ public sealed partial class ItemBagManager(GameData assets, TimeProvider? timePr
         return refused;
     }
 
-    public void Load(IEnumerable<ItemStack> persisted)
+    public void Load(IEnumerable<ItemStack> persisted, IEnumerable<uint>? obtained = null)
     {
         _stacks.Clear();
+        _obtained.Clear();
+        _obtained.UnionWith(obtained ?? []);
 
         foreach (var stack in persisted)
         {
@@ -69,6 +78,7 @@ public sealed partial class ItemBagManager(GameData assets, TimeProvider? timePr
             };
         }
 
+        _obtained.UnionWith(_stacks.Values.Select(stack => stack.ItemId));
         _changed.Clear();
         AcceptLoadedState();
     }
