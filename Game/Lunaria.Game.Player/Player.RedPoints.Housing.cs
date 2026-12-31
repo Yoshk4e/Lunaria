@@ -53,7 +53,7 @@ public sealed partial class Player
         if (assets.Butlers.Skill(timer.Group, level) is not { } skill || !ButlerManager.Periodic(skill.SkillEffectType))
             return false;
 
-        var rule = ButlerAssets.Periodic(skill);
+        var rule = assets.Butlers.Periodic(skill);
         return timer.ProducedSeconds + rule.IntervalSeconds > rule.StorageSeconds;
     }
 

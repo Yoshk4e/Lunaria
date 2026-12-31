@@ -8,7 +8,7 @@ public sealed record DefaultFurniturePlacement(uint Slot, uint Item);
 public sealed record ButlerPeriodicRule(uint IntervalSeconds, uint StorageSeconds, uint DropId, uint Amount);
 public sealed record ButlerDungeonRule(IReadOnlyList<uint> DungeonTypes, uint Count);
 
-public sealed class ButlerAssets
+public sealed partial class ButlerAssets
 {
     private readonly Dictionary<uint, PHouseInteriorButlerTable> _houses;
     private readonly Dictionary<uint, PHouseInteriorButlerSkillTable[]> _groups;
@@ -61,6 +61,7 @@ public sealed class ButlerAssets
                 throw new ResourceException("P_HouseInteriorButlerTable.json", $"invalid butler house {house.HouseId}");
         }
         RestoreWeeklyDungeonSkill();
+        IndexHouseCaps();
 
         _costs = _groups.Values.SelectMany(rows => rows).ToDictionary(row => row.Id, row => new ButlerSkillCost(
             RewardStrings.Parse(row.Id, row.Cost),
@@ -76,6 +77,7 @@ public sealed class ButlerAssets
                 !uint.TryParse(row.SkillEffectParam[0], NumberStyles.None, CultureInfo.InvariantCulture, out _))
                 throw new ResourceException("P_HouseInteriorButlerSkillTable.json", $"invalid riding-cost tier at {row.Id}");
 
+        IndexSkillParameters();
         foreach (var row in _groups.Values.SelectMany(rows => rows))
         {
             if (row.SkillEffectType is ButlerSkillEffect.GainItem or ButlerSkillEffect.ButlerAffinity or ButlerSkillEffect.ButlerExp
@@ -128,7 +130,7 @@ public sealed class ButlerAssets
     public bool HasHouse(uint id) => _houses.ContainsKey(id);
 
     public PHouseInteriorButlerSkillTable? Skill(uint group, uint level) =>
-        _groups.GetValueOrDefault(group)?.FirstOrDefault(row => row.SkillLevel == level);
+        _groups.TryGetValue(group, out var rows) && level > 0 && level <= rows.Length ? rows[(int)level - 1] : null;
 
     public ButlerSkillCost Cost(uint group, uint level) => _costs[Skill(group, level)!.Id];
     public bool Supports(uint group) => _groups.ContainsKey(group);
@@ -156,29 +158,29 @@ public sealed class ButlerAssets
     }
 
     private static uint Parse(string value) => uint.Parse(value, CultureInfo.InvariantCulture);
-    public static uint ScalarValue(PHouseInteriorButlerSkillTable row) => Parse(row.SkillEffectParam.Single());
+    public uint ScalarValue(PHouseInteriorButlerSkillTable row) => _scalarRules[row.Id];
 
-    public static ButlerPeriodicRule Periodic(PHouseInteriorButlerSkillTable row) => row.SkillEffectParam switch {
+    public ButlerPeriodicRule Periodic(PHouseInteriorButlerSkillTable row) => _periodicRules[row.Id];
+    public ButlerDungeonRule DungeonRule(PHouseInteriorButlerSkillTable row) => _dungeonRules[row.Id];
+
+    private static ButlerPeriodicRule ParsePeriodic(PHouseInteriorButlerSkillTable row) => row.SkillEffectParam switch {
         [var interval, var storage, var drop, var amount] => new(Parse(interval), Parse(storage), Parse(drop), Parse(amount)),
         [var interval, var storage, var amount] => new(Parse(interval), Parse(storage), 0, Parse(amount)),
         _ => throw new ResourceException("P_HouseInteriorButlerSkillTable.json", $"invalid periodic parameters at {row.Id}")
     };
 
-    public static ButlerDungeonRule DungeonRule(PHouseInteriorButlerSkillTable row) =>
+    private static ButlerDungeonRule ParseDungeonRule(PHouseInteriorButlerSkillTable row) =>
         new(row.SkillEffectParam.SkipLast(1).Select(Parse).ToArray(), Parse(row.SkillEffectParam.Last()));
 
-    public uint HouseCap(uint house, uint group) => Cap(group, id => id == house);
+    public uint HouseCap(uint house, uint group) => _houseCaps.GetValueOrDefault((house, group));
     public IReadOnlyList<DefaultFurniturePlacement> DefaultFurniture(uint house) => _defaultFurniture[house];
 
     public uint Cap(uint group, Func<uint, bool> owned)
     {
         uint cap = 0;
 
-        foreach (var house in _houses.Values.Where(house => owned(house.HouseId)))
-        {
-            var index = house.SkillGroupIdList.IndexOf(group);
-            if (index >= 0) cap = Math.Max(cap, Math.Min(house.SkillGroupLevelCapList[index], (uint)_groups[group].Length));
-        }
+        foreach (var house in _capsByGroup.GetValueOrDefault(group) ?? [])
+            if (owned(house.House)) cap = Math.Max(cap, house.Level);
         return cap;
     }
 

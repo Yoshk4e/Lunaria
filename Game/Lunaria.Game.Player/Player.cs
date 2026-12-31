@@ -122,8 +122,8 @@ public sealed partial class Player : TrackedObject
 
         Dungeons.ExtraWeeklyAttempts = type => Butlers.Effects(Houses.IsOwned)
             .Where(row => row.SkillEffectType == Resources.Tables.ButlerSkillEffect.WeeklyDungeon &&
-                          ButlerAssets.DungeonRule(row).DungeonTypes.Contains(type))
-            .Select(row => ButlerAssets.DungeonRule(row).Count).DefaultIfEmpty().Max();
+                          assets.Butlers.DungeonRule(row).DungeonTypes.Contains(type))
+            .Select(row => assets.Butlers.DungeonRule(row).Count).DefaultIfEmpty().Max();
 
         Butlers.WeeklySpent = (type, now) => {
             var used = Dungeons.UsedAttempts(type, now).UsedWeek;
