@@ -25,12 +25,13 @@ public sealed class BigMonthCardAssets
 
     internal BigMonthCardAssets(GameData data)
     {
-        var constants = data.PBigMonthCardConstConfig.Values.ToDictionary(row => row.Key, row => row.Value);
-        BuyLevelItem = uint.Parse(constants[BigMonthCardConstant.BuyLevelItemID], CultureInfo.InvariantCulture);
-        BuyLevelCost = uint.Parse(constants[BigMonthCardConstant.BuyLevelItemCount], CultureInfo.InvariantCulture);
-        WeeklyExperienceLimit = uint.Parse(constants[BigMonthCardConstant.WeeklyEventExpLimit], CultureInfo.InvariantCulture);
-        PrimeLevels = uint.Parse(constants[BigMonthCardConstant.BugHighGradeLevelAdd], CultureInfo.InvariantCulture);
-        ExpiryMailTemplate = uint.Parse(constants[BigMonthCardConstant.ResendRewardEmail], CultureInfo.InvariantCulture);
+        var constants = new ConstantTable<BigMonthCardConstant>("P_BigMonthCardConstConfig.json",
+            data.PBigMonthCardConstConfig.Values.ToDictionary(row => row.Key, row => row.Value));
+        BuyLevelItem = constants.Number<uint>(BigMonthCardConstant.BuyLevelItemID);
+        BuyLevelCost = constants.Number<uint>(BigMonthCardConstant.BuyLevelItemCount);
+        WeeklyExperienceLimit = constants.Number<uint>(BigMonthCardConstant.WeeklyEventExpLimit);
+        PrimeLevels = constants.Number<uint>(BigMonthCardConstant.BugHighGradeLevelAdd);
+        ExpiryMailTemplate = constants.Number<uint>(BigMonthCardConstant.ResendRewardEmail);
 
         if (!data.PTemplateMailTable.Values.Any(row => row.Id == ExpiryMailTemplate))
             throw new ResourceException("Big month card", $"Missing expiry mail template {ExpiryMailTemplate}");

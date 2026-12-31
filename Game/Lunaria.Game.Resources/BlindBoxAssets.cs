@@ -10,7 +10,9 @@ public sealed class BlindBoxAssets
 
     internal BlindBoxAssets(GameData data)
     {
-        Token = uint.Parse(data.PBlindBoxConstTable.Values.Single(row => row.Key == BlindBoxConstant.BlindBoxMoneyId).Value);
+        var constants = new ConstantTable<BlindBoxConstant>("P_BlindBoxConstTable.json",
+            data.PBlindBoxConstTable.Values.ToDictionary(row => row.Key, row => row.Value));
+        Token = constants.Number<uint>(BlindBoxConstant.BlindBoxMoneyId);
         _activities = data.PBlindBoxTable.Values.ToDictionary(row => row.ActivityId);
 
         _pools = data.PBlindBoxDropTable.Values.GroupBy(row => row.BlindBoxId)
