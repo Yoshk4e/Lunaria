@@ -35,12 +35,9 @@ public sealed partial class MemoryManager(MemoryAssets assets) : TrackedObject
 
     public IReadOnlyList<uint> RecordAcquired(IEnumerable<uint> ids)
     {
-        var acquired = _state.AcquiredContent.Concat(ids.Where(id => assets.Entries.Any(row =>
-                row.ContentType is CompendiumKind.Book or CompendiumKind.Equipment && row.ContentParam.Contains(id)))).Distinct().Order()
-            .ToArray();
+        var acquired = _state.AcquiredContent.Concat(ids.Where(assets.CanAcquireContent)).Distinct().Order().ToArray();
 
-        var unlocked = assets.Entries.Where(row => row.ContentType is CompendiumKind.Book or CompendiumKind.Equipment
-                                                   && row.ContentParam.Any(acquired.Contains)).Select(row => row.Id)
+        var unlocked = acquired.SelectMany(assets.EntriesForAcquiredContent)
             .Except(_state.UnlockedEntries).Order().ToArray();
         if (acquired.Length == _state.AcquiredContent.Count && unlocked.Length == 0) return [];
 
@@ -53,7 +50,7 @@ public sealed partial class MemoryManager(MemoryAssets assets) : TrackedObject
         EnmCompendiumUnlockState.EnmCusLocked;
 
     public uint Collected(CompendiumKind type) =>
-        checked((uint)assets.Entries.Count(row => assets.Kind(row) == type && _state.UnlockedEntries.Contains(row.Id)));
+        checked((uint)assets.EntriesOfKind(type).Count(_state.UnlockedEntries.Contains));
 
     public void ClaimAwards(IReadOnlyList<uint> ids) =>
         _state = _state with { ClaimedAwards = _state.ClaimedAwards.Concat(ids).Distinct().Order().ToArray() };
@@ -121,9 +118,7 @@ public sealed partial class MemoryManager(MemoryAssets assets) : TrackedObject
                                                  .Except(state.UnlockedEntries).Any())
             || !UniqueKnown(state.ReadBooks, assets.IsBook)
             || state.ReadBooks.Except(state.AcquiredContent).Any()
-            || !UniqueKnown(state.AcquiredContent,
-                id => assets.Entries.Any(row =>
-                    row.ContentType is CompendiumKind.Book or CompendiumKind.Equipment && row.ContentParam.Contains(id)))
+            || !UniqueKnown(state.AcquiredContent, assets.CanAcquireContent)
             || !UniqueKnown(state.UnlockedEntries, id => assets.Entry(id) is not null)
             || !UniqueKnown(state.ClaimedAwards, id => assets.Award(id) is not null)
             || state.ClaimedAwards.Count > (int)EnmSizeLimit.MaxCompendiumAwardClaimedLen
