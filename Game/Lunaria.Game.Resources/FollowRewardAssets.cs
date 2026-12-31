@@ -8,7 +8,7 @@ public sealed class FollowRewardAssets
     internal FollowRewardAssets(GameData data)
     {
         _channels = data.PFollowChannelTable.Values.Where(row => row.BEnable).Select(row => row.Id).ToHashSet();
-        _rewards = data.PFollowAwardTable.Values.ToDictionary(row => row.Id, row => data.FixedSystemRewards(row.DropId));
+        _rewards = data.PFollowAwardTable.Values.ToDictionary(row => row.Id, row => data.SystemDrops.RequireFixedRewards(row.DropId));
     }
 
     public bool HasChannel(uint id) => _channels.Contains(id);

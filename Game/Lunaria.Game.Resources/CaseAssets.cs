@@ -39,11 +39,8 @@ public sealed class CaseAssets
 
     private IReadOnlyList<ItemGrant> ReadRewards(PCaseTable row)
     {
-        var drop = _assets.PDropTableSystem.Values.FirstOrDefault(drop => drop.Id == row.Reward)
-            ?? throw new ResourceException("P_DropTable_System.json", $"case {row.Id} references missing reward {row.Reward}");
-        if (drop.SubDrops.Count != 0 || drop.DropGroupId.Count != 0)
-            throw new ResourceException("P_DropTable_System.json", $"case reward {row.Reward} needs conditional or random drop resolution");
-        var rewards = RewardStrings.Parse(row.Reward, drop.FixedDrop);
+        var rewards = _assets.SystemDrops.FixedRewards(row.Reward)
+            ?? throw new ResourceException("P_DropTable_System.json", $"case {row.Id} references missing or non-fixed reward {row.Reward}");
         if (rewards.Count == 0 || rewards.Any(reward => !_assets.Items.Exists(reward.ItemId)))
             throw new ResourceException("P_DropTable_System.json", $"case reward {row.Reward} has no valid fixed items");
         return rewards;

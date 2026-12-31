@@ -33,12 +33,8 @@ public sealed class MemoryAssets
                 throw new ResourceException("P_NPCInteractDispatchTable.json", $"NPC {row.Id} references unknown gossip");
 
             if (row.DropId == 0) _interactionRewards[row.Id] = [];
-            else if (data.PDropTableSystem.Values.SingleOrDefault(drop => drop.Id == row.DropId) is
-                     { SubDrops.Count: 0, DropGroupId.Count: 0 } drop)
-            {
-                var rewards = RewardStrings.Parse(drop.Id, drop.FixedDrop);
-                if (rewards.All(item => data.Items.Exists(item.ItemId))) _interactionRewards[row.Id] = rewards;
-            }
+            else if (data.SystemDrops.FixedRewards(row.DropId) is {} rewards && rewards.All(item => data.Items.Exists(item.ItemId)))
+                _interactionRewards[row.Id] = rewards;
         }
         _awards = data.PCompendiumAwardTable.Values.ToDictionary(row => row.Id);
         _districts = data.PUrbanMemoryTable.Values.ToDictionary(row => row.Id);
