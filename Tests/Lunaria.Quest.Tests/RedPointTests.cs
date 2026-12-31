@@ -153,27 +153,47 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         return Assert.IsType<MailEntry>(mail).MailId;
     }
 
-    [Fact]
-    public void HouseStockBadgeFollowsTheClaimCooldownAndReappearsAfterEarningMore()
+    [Theory]
+    [InlineData(59, false)]
+    [InlineData(60, true)]
+    public void HouseStockBadgeShowsOnLoginAnHourAfterTheLastClaim(int minutes, bool shown)
     {
         var clock = new RedPointClock();
-        var player = new Player(1, fixture.Data, clock);
-        var time = clock.Now.ToUnixTimeSeconds();
-        var stock = (uint)ServerRedPoint.HouseStocks;
-        var house = fixture.Data.Houses.All.First();
-        player.Houses.Load([new HouseState(house.Id, EnmHouseState.Open, 1, time, 0) { IncomePerMinute = 60 }],
-            player.Houses.System with { LastClaimTime = time });
+        var player = PlayerWithIncome(clock);
 
-        Assert.DoesNotContain(stock, player.RedPointData().StaticRedPointList);
-        clock.Now += TimeSpan.FromSeconds(fixture.Data.Houses.IncomeClaimCooldown);
-        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntAdd
-            && update.UpdatedStaticRedPointList.Contains(stock));
+        clock.Now += TimeSpan.FromMinutes(minutes);
+
+        Assert.Equal(shown, player.RedPointData().StaticRedPointList.Contains((uint)ServerRedPoint.HouseStocks));
+    }
+
+    [Fact]
+    public void HouseStockBadgeReturnsTwelveHoursAfterAClaimWhileOnline()
+    {
+        const uint stock = (uint)ServerRedPoint.HouseStocks;
+        var clock = new RedPointClock();
+        var player = PlayerWithIncome(clock);
+
+        clock.Now += TimeSpan.FromHours(1);
+        Assert.Contains(stock, player.RedPointData().StaticRedPointList);
+        Assert.DoesNotContain(Updates(player), update => update.UpdatedStaticRedPointList.Contains(stock));
         Assert.Equal(0, player.ClaimHouseIncome().Code);
         Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntRemove
             && update.UpdatedStaticRedPointList.Contains(stock));
 
-        clock.Now += TimeSpan.FromSeconds(fixture.Data.Houses.IncomeClaimCooldown);
-        Assert.Contains(stock, player.RedPointData().StaticRedPointList);
+        clock.Now += TimeSpan.FromHours(12) - TimeSpan.FromSeconds(1);
+        Assert.DoesNotContain(Updates(player), update => update.UpdatedStaticRedPointList.Contains(stock));
+        clock.Now += TimeSpan.FromSeconds(1);
+        Assert.Contains(Updates(player), update => update.NotifyType == EnmRedPointChangeNotifyType.EnmRpCntAdd
+            && update.UpdatedStaticRedPointList.Contains(stock));
+    }
+
+    private Player PlayerWithIncome(RedPointClock clock)
+    {
+        var player = new Player(1, fixture.Data, clock);
+        var time = clock.Now.ToUnixTimeSeconds();
+        player.Houses.Load([new HouseState(fixture.Data.Houses.All.First().Id, EnmHouseState.Open, 1, time, 0) { IncomePerMinute = 60 }],
+            player.Houses.System with { LastClaimTime = time });
+        return player;
     }
 
     [Fact]
