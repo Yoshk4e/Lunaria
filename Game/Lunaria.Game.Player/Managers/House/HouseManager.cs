@@ -127,14 +127,14 @@ public sealed partial class HouseManager(GameData assets) : TrackedObject
         var house = assets.Houses.Get(id)!;
         if (house.LevelGroup == 0) return (int)EnmTextCode.EnmTextHouseSurroundCannotUpgrade;
 
-        var next = assets.Houses.Level(house.LevelGroup, state.Level + 1);
+        var next = assets.Houses.LevelForHouse(id, state.Level + 1);
         if (next is null) return (int)EnmTextCode.EnmTextHouseLevelMax;
         if (_system.Level < next.RequiredLevel) return (int)EnmTextCode.EnmTextHouseSysLevelNotEnough;
 
         return Attributes().Meets(next.NeedAttribute) ? 0 : (int)EnmTextCode.EnmTextHouseAttrNotEnough;
     }
 
-    public uint UpgradeCost(uint id) => assets.Houses.Level(assets.Houses.Get(id)!.LevelGroup, _houses[id].Level)!.UpgradeCost;
+    public uint UpgradeCost(uint id) => assets.Houses.LevelForHouse(id, _houses[id].Level)!.UpgradeCost;
 
     public HouseInfo MarkUpgraded(uint id, DateTimeOffset now)
     {
