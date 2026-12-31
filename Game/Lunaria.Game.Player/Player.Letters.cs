@@ -35,7 +35,7 @@ public sealed partial class Player
                 Affinities.PutLetter(state);
                 _changes.Add(new SCLetterRecvNtf { LetterData = ToLetterData(state) });
 
-                if (Characters.All.FirstOrDefault(row => row.CharacterId == LetterCharacter(rule)) is {} character)
+                if (Characters.InstanceOf(LetterCharacter(rule)) is {} character)
                     RecordAffinityMemory(character.InstId, AffinityEventType.LetterReceived);
             }
         }
@@ -57,7 +57,7 @@ public sealed partial class Player
             LetterTrigger.TaskReceived => args.Count == 2 && (Tasks.IsProcessing(first, second) || Tasks.IsFinished(first, second)),
             LetterTrigger.Achievement => Achievements.Save.Achievements.Any(row => row.Id == first && row.FinishTime > 0),
             LetterTrigger.Affinity => args.Count == 2 &&
-                                      Characters.All.Any(row => row.CharacterId == first && Affinities.Level(row.InstId) >= second),
+                                      Characters.InstanceOf(first) is {} character && Affinities.Level(character.InstId) >= second,
             LetterTrigger.WorldLevel => Progress.EarnedWorldLevel >= first,
             LetterTrigger.PreviousLetter => Affinities.Letter(first)?.DeliveredAt > 0,
             LetterTrigger.ReplyOption => args.Count == 2 && Affinities.Letter(first) is { ReplyAt: > 0 } previous &&

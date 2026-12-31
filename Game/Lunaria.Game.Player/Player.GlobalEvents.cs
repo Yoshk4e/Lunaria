@@ -215,7 +215,7 @@ public sealed partial class Player
             GlobalEventSub.DailyMissionActivePoint => DailyMissions.ActivePoint,
             GlobalEventSub.CaseEnding or GlobalEventSub.CaseStageFinish or GlobalEventSub.CaseUnlockType
                 or GlobalEventSub.CaseTypeAnyEnding or GlobalEventSub.CaseTypeMultiAnyEnding => Cases.Progress(type, args),
-            GlobalEventSub.HasCharacter => first <= uint.MaxValue && Characters.All.Any(character => character.CharacterId == (uint)first) ?
+            GlobalEventSub.HasCharacter => first <= uint.MaxValue && Characters.InstanceOf((uint)first) is not null ?
                 1u :
                 0u,
             _ => CurrentAchievementProgress(type, args, first)
