@@ -28,8 +28,8 @@ public sealed partial class HouseManager
         return _houses.Keys.Any(id => AccruedIncome(id, now) > 0) ? 0 : (int)EnmTextCode.EnmTextHouseNoIncome;
     }
 
-    public bool IsIncomeFull(DateTimeOffset now) =>
-        now.ToUnixTimeSeconds() - _system.LastClaimTime >= assets.Houses.IncomeLimitSeconds;
+    public TimeSpan SinceIncomeClaim(DateTimeOffset now) =>
+        TimeSpan.FromSeconds(now.ToUnixTimeSeconds() - _system.LastClaimTime);
 
     public IReadOnlyList<ItemGrant> IncomeRewards(DateTimeOffset now)
     {
