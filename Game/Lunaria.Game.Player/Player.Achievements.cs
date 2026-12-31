@@ -27,7 +27,7 @@ public sealed partial class Player
         return type switch {
             GlobalEventSub.UnlockSubRegionTeleportPoint => (ulong)UnlockAssets.NumericArgs(args).Count(Map.IsTeleportUnlocked),
             GlobalEventSub.CollectSubRegionBox => RegionalChestProgress(args),
-            GlobalEventSub.CharacterGemEquipCount when first > 0 => CharactersWithCatalystTypes(first),
+            GlobalEventSub.CharacterGemEquipCount when first > 0 => CharactersWithCatalysts(first),
             GlobalEventSub.WantedTalentTreeProgress when first is > 0 and <= uint.MaxValue => (ulong)Wanted.ActiveTalentCount((uint)first),
             GlobalEventSub.CharacterFollowMinute => Affinities.Save.Characters.Select(character => character.Visits.CompanionSeconds)
                 .DefaultIfEmpty().Max(),
@@ -64,13 +64,12 @@ public sealed partial class Player
             && subRegionIds.Contains(placement.BlockId));
     }
 
-    private ulong CharactersWithCatalystTypes(ulong required)
+    private ulong CharactersWithCatalysts(ulong required)
     {
         var members = Teams.All.SelectMany(team => team.Members)
             .Concat(TemporarySelections.Where(team => team.Type != EnmTmpTeamType.Wanted).SelectMany(team => team.Members));
 
-        return (ulong)members.Where(member =>
-                (ulong)member.Gems.Select(assets.Gems.TypeOf).Where(type => type != 0).Distinct().Count() >= required)
+        return (ulong)members.Where(member => (ulong)member.Gems.Where(assets.Gems.Exists).Distinct().Count() >= required)
             .Select(member => member.CharacterId).Distinct().Count();
     }
 
