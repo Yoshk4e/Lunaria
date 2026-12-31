@@ -11,6 +11,10 @@ public sealed class AbyssAssets
     private readonly Dictionary<uint, PAbyssTargetTaskTable> _targets;
     private readonly Dictionary<uint, ActivityWindow> _windows;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _rewards;
+    private readonly Dictionary<uint, PAbyssLayerTable> _layersByRoom = [];
+    private readonly Dictionary<(uint Abyss, uint Id), PAbyssLayerTable> _layersById = [];
+    private readonly Dictionary<uint, IReadOnlyList<PAbyssLayerTable>> _layersByAbyss;
+    private readonly PAbyssLayerTable[] _layersDescending;
     public IReadOnlyList<PAbyssRewardTable> Rewards { get; }
     public IEnumerable<PAbyssTable> All => _abysses.Values.OrderBy(row => row.Id);
 
@@ -32,21 +36,32 @@ public sealed class AbyssAssets
             || _targets.Values.Any(row => row.TaskType != AbyssTargetType.TimeLimit || row.CostTime == 0)
             || _rooms.Values.Any(row => row.Hp > TeamRatioMax || row.Energy > TeamRatioMax || row.SwitchSkill > TeamRatioMax))
             throw new ResourceException("Abyss", "Invalid native layer, room, map or target definition");
+
+        _layersByAbyss = _layers.Values.GroupBy(row => row.AbyssId).ToDictionary(group => group.Key,
+            group => (IReadOnlyList<PAbyssLayerTable>)Array.AsReadOnly(group.OrderBy(row => row.LayerIndex).ToArray()));
+        _layersDescending = _layers.Values.OrderByDescending(row => row.Id).ToArray();
+
+        foreach (var layer in _layers.Values)
+            foreach (var room in layer.RoomId)
+                _layersByRoom.TryAdd(room, layer);
+        foreach (var layer in _layers.Values.OrderBy(row => row.LayerIndex))
+            _layersById.TryAdd((layer.AbyssId, layer.Id), layer);
     }
 
     private const uint TeamRatioMax = 10_000;
 
     public PAbyssTable? Get(uint id) => _abysses.GetValueOrDefault(id);
     public PAbyssRoomTable? RoomById(uint id) => _rooms.GetValueOrDefault(id);
-    public PAbyssLayerTable? LayerForRoom(uint room) => _layers.Values.FirstOrDefault(row => row.RoomId.Contains(room));
+    public PAbyssLayerTable? LayerForRoom(uint room) => _layersByRoom.GetValueOrDefault(room);
+    public PAbyssLayerTable? LayerById(uint abyss, uint id) => _layersById.GetValueOrDefault((abyss, id));
 
     public IEnumerable<IReadOnlyList<uint>> RoomsBefore(PAbyssLayerTable layer) =>
-        _layers.Values.Where(row => row.Id < layer.Id).OrderByDescending(row => row.Id).Select(row => row.RoomId);
+        _layersDescending.SkipWhile(row => row.Id >= layer.Id).Select(row => row.RoomId);
 
     public ActivityWindow Window(uint id) => _windows[id];
 
     public IReadOnlyList<PAbyssLayerTable> Layers(uint abyss) =>
-        _layers.Values.Where(row => row.AbyssId == abyss).OrderBy(row => row.LayerIndex).ToArray();
+        _layersByAbyss.GetValueOrDefault(abyss) ?? [];
 
     public PAbyssLayerTable? Layer(uint abyss, uint layer) => _layers.GetValueOrDefault((abyss, layer));
 
