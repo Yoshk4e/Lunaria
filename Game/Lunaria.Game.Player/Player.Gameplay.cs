@@ -34,6 +34,7 @@ public sealed partial class Player
             dispatcher.Register<CollectionGathered>(progress);
             dispatcher.Register<ObservationCompleted>(progress);
             dispatcher.Register<TeleportUnlocked>(progress);
+            dispatcher.Register<SubRegionVisited>(progress);
             dispatcher.Register<CharacterLeveled>(progress);
             dispatcher.Register<TeamLevelChanged>(progress);
             dispatcher.Register<RoleLoggedIn>(progress);
@@ -111,6 +112,14 @@ public sealed partial class Player
         var code = Map.UnlockTeleport(pointId);
         if (code == 0 && !known) Gameplay.Publish(new TeleportUnlocked(pointId));
         return code;
+    }
+
+    public bool SyncLocation(ulong mapId, (int X, int Y, int Z) position)
+    {
+        using var operationTime = BeginOperation();
+        if (!Map.SyncLocation(mapId, position)) return false;
+        if (RegionProgress.Visit(Map.MapId)) Gameplay.Publish(new SubRegionVisited(Map.MapId));
+        return true;
     }
 
     public int UnlockSavepoint(ulong pointId)

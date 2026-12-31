@@ -64,6 +64,19 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
         return drained;
     }
 
+    /// <summary>Opens a subregion on the first visit. Returns false when it is already open or has no exploration data.</summary>
+    public bool Visit(ulong subRegionId)
+    {
+        if (!assets.RegionProgress.SubRegionExists(subRegionId) || _subregions.ContainsKey(subRegionId))
+            return false;
+
+        EnsureState(subRegionId);
+        return true;
+    }
+
+    /// <summary>
+    /// The client treats every listed subregion as visited: it lights it on the map and opens its real estate zones.
+    /// </summary>
     public SCResRegionProgress ToRegionProgress()
     {
         var reply = new SCResRegionProgress { Result = 0 };
@@ -72,7 +85,7 @@ public sealed partial class RegionProgressManager(GameData assets) : TrackedObje
         {
             var region = new RegionProgress { RegionId = regionId };
 
-            foreach (var subRegionId in assets.RegionProgress.SubRegions(regionId))
+            foreach (var subRegionId in assets.RegionProgress.SubRegions(regionId).Where(_subregions.ContainsKey))
             {
                 region.SubRegionProgress.Add(ToSubRegionProgress(subRegionId));
             }
