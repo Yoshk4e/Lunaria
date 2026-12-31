@@ -42,14 +42,8 @@ public sealed partial class Player
         var coin = (ulong)recipe.MoneyCostCount * request.ComposeTimes;
         if (coin > long.MaxValue) return new((int)EnmTextCode.EnmTextComposeTimesInvalid, [], []);
 
-        var prices = new Dictionary<int, long> { [(int)MoneyType.Coins] = (long)coin };
-        var items = new List<ItemGrant>();
-
-        foreach (var (id, count) in totals)
-        {
-            if (assets.Items.MoneyTypeOf(id) is {} money) prices[money] = checked(prices.GetValueOrDefault(money) + count);
-            else items.Add(new(id, count));
-        }
-        return new(0, items, prices.Where(pair => pair.Value > 0).Select(pair => (pair.Key, pair.Value)).ToArray());
+        var payment = assets.Items.SplitCosts(totals.Select(pair => new ItemGrant(pair.Key, pair.Value)),
+            coin == 0 ? [] : [((int)MoneyType.Coins, (long)coin)]);
+        return new(0, payment.Items, payment.Prices);
     }
 }

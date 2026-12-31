@@ -35,10 +35,9 @@ public sealed partial class Player
         if (OwnedItemCount(token) < cost) return new() { Result = (int)EnmTextCode.EnmTextBlindboxCoinNotEnough };
 
         var prize = assets.BlindBoxes.Roll(activity, drawn, RandomSources.Loot)!;
-        IReadOnlyList<ItemGrant> items = cost == 0 || assets.Items.MoneyTypeOf(token) is not null ? [] : [new(token, cost)];
-        IReadOnlyList<(int MoneyType, long Amount)> prices = cost > 0 && assets.Items.MoneyTypeOf(token) is {} money ? [(money, cost)] : [];
+        var payment = assets.Items.SplitCosts(cost == 0 ? [] : [new(token, cost)]);
 
-        reply.Result = Purchase(items, prices, () => {
+        reply.Result = Purchase(payment.Items, payment.Prices, () => {
             reply.DrawRecord = BlindBoxes.Add(activity, prize.Id, UtcNow);
             return 0;
         }, EnmItemReason.EnmItemChangeBlindboxDrawCost);

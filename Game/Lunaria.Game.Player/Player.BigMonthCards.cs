@@ -87,10 +87,9 @@ public sealed partial class Player
         var cost = (ulong)assets.BigMonthCards.BuyLevelCost * count;
         if (cost > uint.MaxValue) return new() { Result = (int)EnmTextCode.EnmTextBigMonthCardLevelInvalid };
 
-        IReadOnlyList<ItemGrant> items = assets.Items.MoneyTypeOf(item) is null ? [new(item, (uint)cost)] : [];
-        IReadOnlyList<(int MoneyType, long Amount)> prices = assets.Items.MoneyTypeOf(item) is {} money ? [(money, (long)cost)] : [];
+        var payment = assets.Items.SplitCosts([new(item, (uint)cost)]);
 
-        code = Purchase(items, prices, () => {
+        code = Purchase(payment.Items, payment.Prices, () => {
             BigMonthCards.BuyLevels(period.Row.Id, count);
             return 0;
         }, EnmItemReason.EnmItemChangeBigMonthCardLevelBuy);

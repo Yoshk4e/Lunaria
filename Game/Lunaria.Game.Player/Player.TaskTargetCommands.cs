@@ -34,10 +34,8 @@ public sealed partial class Player
     {
         if (!TargetParameter.TryItems(action.ServerParam1, out var costs) || costs.Any(item => !assets.Items.Exists(item.ItemId)))
             return null;
-        var items = costs.Where(item => assets.Items.MoneyTypeOf(item.ItemId) is null).ToArray();
-        var prices = costs.Where(item => assets.Items.MoneyTypeOf(item.ItemId) is not null)
-            .Select(item => (assets.Items.MoneyTypeOf(item.ItemId)!.Value, (long)item.Count)).ToArray();
-        return Purchase(items, prices, () => 0, EnmItemReason.EnmItemChangeTaskActionCost) == 0 ? 1u : null;
+        var payment = assets.Items.SplitCosts(costs);
+        return Purchase(payment.Items, payment.Prices, () => 0, EnmItemReason.EnmItemChangeTaskActionCost) == 0 ? 1u : null;
     }
 
     private uint? StartTargetQuest(PTaskActionsTyped action, TargetEffects effects)

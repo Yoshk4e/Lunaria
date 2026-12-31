@@ -126,6 +126,25 @@ public sealed class ItemAssets
     public int? MoneyTypeOf(uint itemId) =>
         _currencyItems.TryGetValue(itemId, out var moneyType) ? moneyType : null;
 
+    public PurchaseCost SplitCosts(IEnumerable<ItemGrant> costs, IReadOnlyList<(int MoneyType, long Amount)>? prices = null)
+    {
+        var items = new List<ItemGrant>();
+        var currencies = new Dictionary<int, long>();
+
+        foreach (var (moneyType, amount) in prices ?? [])
+            currencies[moneyType] = checked(currencies.GetValueOrDefault(moneyType) + amount);
+
+        foreach (var cost in costs)
+        {
+            if (MoneyTypeOf(cost.ItemId) is {} moneyType)
+                currencies[moneyType] = checked(currencies.GetValueOrDefault(moneyType) + cost.Count);
+            else
+                items.Add(cost);
+        }
+
+        return new(items, currencies.Select(pair => (pair.Key, pair.Value)).ToArray());
+    }
+
     public int? StaminaOf(uint itemId)
     {
         var item = _items.GetValueOrDefault(itemId);
