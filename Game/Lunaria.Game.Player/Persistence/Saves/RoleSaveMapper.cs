@@ -821,6 +821,11 @@ internal static class RoleSaveMapper
         if (document.RegionProgress?.GatherCounts != true)
             player.RebuildGatherCounts();
 
+        // Older saves did not record visits. Keep the regions of owned houses open, without announcing them.
+        foreach (var house in player.Houses.Houses.Keys.Where(player.Houses.IsOwned))
+            player.RegionProgress.Visit(player.Assets.Houses.Get(house)!.MapId);
+        player.RegionProgress.DrainUnlocked();
+
         player.SilverCreatures.Load(
             document.SilverCreatures?.Creatures.Select(row =>
                 new Managers.SilverCreatureState(row.UniqId, row.GrowthId, row.ItemId, row.Level)) ?? [],
