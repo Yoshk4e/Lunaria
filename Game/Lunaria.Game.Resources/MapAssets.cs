@@ -19,6 +19,11 @@ public sealed class MapAssets
     private readonly FrozenDictionary<ulong, PMapDataTable> _maps;
     private readonly FrozenDictionary<ulong, PSavePointTemplateTable> _savepointTemplates;
     private readonly FrozenDictionary<ulong, (int X, int Y, int Z)> _spawns;
+    private readonly FrozenDictionary<ulong, ulong[]> _npcIdsByMap;
+    private readonly FrozenDictionary<ulong, NpcCoordinates> _npcCoordinates;
+    private readonly FrozenDictionary<ulong, (int X, int Y, int Z)> _savepointPositions;
+
+    private readonly record struct NpcCoordinates((int X, int Y, int Z) Position, (int X, int Y, int Z) Rotation);
 
     public MapAssets(
         IReadOnlyDictionary<string, PMapDataTable> maps,
@@ -81,6 +86,14 @@ public sealed class MapAssets
         if (DefaultSavepoint == 0)
             throw new ResourceException("P_FunctionalNPCTable.json",
                 "no savepoint NPC on any map references a bDefault template");
+
+        _npcIdsByMap = _functionalNpcs.Values.GroupBy(npc => npc.MapId)
+            .ToFrozenDictionary(group => group.Key, group => group.Select(npc => npc.Id).ToArray());
+        _npcCoordinates = _functionalNpcs.Values.ToFrozenDictionary(npc => npc.Id, npc => new NpcCoordinates(
+            FVectorText.Parse(npc.Position, "P_FunctionalNPCTable.json", NpcCoordinateScale),
+            FVectorText.Parse(npc.Rotation, "P_FunctionalNPCTable.json", NpcCoordinateScale)));
+        _savepointPositions = _functionalNpcs.Values.Where(npc => npc.Type == SavepointNpcType)
+            .ToFrozenDictionary(npc => npc.Id, ReadSavepointPosition);
     }
 
     public ulong DefaultSavepoint { get; }
@@ -98,20 +111,19 @@ public sealed class MapAssets
     {
         var requested = mapIds.ToHashSet();
 
-        return _functionalNpcs.Values.Where(npc => requested.Contains(npc.MapId))
-            .OrderBy(npc => npc.Id).Select(ToNpcPosition);
+        return requested.SelectMany(map => _npcIdsByMap.GetValueOrDefault(map) ?? [])
+            .Order().Select(ToNpcPosition);
     }
 
     public IEnumerable<NpcPos> NpcPositionsById(IEnumerable<ulong> npcIds) => npcIds.Distinct().Order()
-        .Where(_functionalNpcs.ContainsKey).Select(id => ToNpcPosition(_functionalNpcs[id]));
+        .Where(_npcCoordinates.ContainsKey).Select(ToNpcPosition);
 
-    private static NpcPos ToNpcPosition(PFunctionalNPCTable npc)
+    private NpcPos ToNpcPosition(ulong id)
     {
-        var pos = FVectorText.Parse(npc.Position, "P_FunctionalNPCTable.json", NpcCoordinateScale);
-        var rot = FVectorText.Parse(npc.Rotation, "P_FunctionalNPCTable.json", NpcCoordinateScale);
+        var (pos, rot) = _npcCoordinates[id];
 
         return new NpcPos {
-            Id = npc.Id,
+            Id = id,
             Pos = new Vector3Int { X = pos.X, Y = pos.Y, Z = pos.Z },
             Rot = new Vector3Int { X = rot.X, Y = rot.Y, Z = rot.Z }
         };
@@ -171,13 +183,11 @@ public sealed class MapAssets
     public PFunctionalNPCTable? Teleport(ulong id) =>
         _functionalNpcs.TryGetValue(id, out var npc) && npc.Type == TeleportNpcType ? npc : null;
 
-    public (int X, int Y, int Z)? SavepointPos(ulong id)
+    public (int X, int Y, int Z)? SavepointPos(ulong id) =>
+        _savepointPositions.TryGetValue(id, out var pos) ? pos : null;
+
+    private (int X, int Y, int Z) ReadSavepointPosition(PFunctionalNPCTable npc)
     {
-        var npc = Savepoint(id);
-
-        if (npc is null)
-            return null;
-
         var offset = FVectorText.Parse(
             _savepointTemplates.GetValueOrDefault(npc.TemplateId)?.LocationOffset ?? "",
             "P_SavePointTemplateTable.json");
