@@ -124,7 +124,7 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
-    public void ReadingANewBagItemClearsItsSavedFlagAndLaterAcquisitionRaisesItAgain()
+    public void ReadingANewBagItemClearsItsSavedFlagForGood()
     {
         const uint experienceBook = 11201003;
         var player = new Player(1, fixture.Data, new RedPointClock());
@@ -143,7 +143,15 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == bagDot);
 
         player.GrantRewards([new ItemGrant(experienceBook, 1)], EnmItemReason.EnmItemChangeNormal);
-        Assert.Equal(bagDot, Assert.Single(Assert.Single(Updates(player)).UpdatedDynamicRedPointList).RedPointId);
+        Assert.False(player.Bag.IsNew(experienceBook));
+
+        // Used up, saved and loaded: still not new.
+        Assert.Equal(0, player.Bag.Remove(experienceBook, player.Bag.CountOf(experienceBook)));
+        var saved = RoleSaveMapper.Capture(player);
+        var restored = new Player(1, fixture.Data, new RedPointClock());
+        restored.Bag.Load([], saved.ObtainedItems);
+        restored.GrantRewards([new ItemGrant(experienceBook, 1)], EnmItemReason.EnmItemChangeNormal);
+        Assert.False(restored.Bag.IsNew(experienceBook));
     }
 
     private static uint SendMail(Player player)

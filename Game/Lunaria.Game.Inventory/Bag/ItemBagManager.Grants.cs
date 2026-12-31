@@ -52,12 +52,12 @@ public sealed partial class ItemBagManager : TrackedObject
 
         if (existing is null)
         {
-            existing = new ItemStack { ItemId = itemId, ExpireTime = expiry, Count = 0, IsNew = true };
+            existing = new ItemStack { ItemId = itemId, ExpireTime = expiry, Count = 0 };
             _stacks[key] = existing;
         }
 
         existing.Count += stored;
-        existing.IsNew = true;
+        if (_obtained.Add(itemId)) existing.IsNew = true;
 
         MarkChanged(key);
 

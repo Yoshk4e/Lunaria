@@ -39,6 +39,7 @@ internal static class RoleSaveMapper
         Talents = CaptureTalents(player),
         Constellations = player.Skills.Constellations.ToDictionary(pair => pair.Key, pair => pair.Value),
         Bag = CaptureBag(player),
+        ObtainedItems = player.Bag.Obtained.ToArray(),
         ItemCds = CaptureItemCds(player),
         Wallet = CaptureWallet(player),
         Limits = CaptureLimits(player),
@@ -232,6 +233,8 @@ internal static class RoleSaveMapper
         new("constellations", player => System.Text.Json.JsonSerializer.Serialize(player.Skills.Constellations, SaveJson.Options),
             player => player.Changes.IsChanged("Skills")),
         new("bag", player => System.Text.Json.JsonSerializer.Serialize(CaptureBag(player), SaveJson.Options),
+            player => player.Changes.IsChanged("Bag")),
+        new("obtained_items", player => System.Text.Json.JsonSerializer.Serialize(player.Bag.Obtained, SaveJson.Options),
             player => player.Changes.IsChanged("Bag")),
         new("item_cds", player => System.Text.Json.JsonSerializer.Serialize(CaptureItemCds(player), SaveJson.Options),
             player => player.Changes.IsChanged("Cooldowns")),
@@ -708,7 +711,7 @@ internal static class RoleSaveMapper
             Count = row.Count,
             IsNew = row.IsNew,
             ExpireTime = row.ExpireTime
-        }));
+        }), document.ObtainedItems);
 
         player.Cooldowns.Load(document.ItemCds.Select(row => (row.CdType, row.ReadyUnix)));
 
