@@ -81,7 +81,9 @@ public sealed partial class GachaManager(GachaAssets assets) : TrackedObject
         var rules = banner.Rules;
 
         return new GachaPoolInfo {
-            Ret = locked ? 1u : banner.Open(now) ? 0u : (uint)EnmTextCode.EnmTextGachaTimeErr,
+            // The client lists a pool only while this is 0 (open) or 1 (locked).
+            Ret = rules.MaxDrawCount != 0 && state.Total >= rules.MaxDrawCount ? (uint)EnmTextCode.EnmTextGachaNewbieClosed :
+                locked ? 1u : banner.Open(now) ? 0u : (uint)EnmTextCode.EnmTextGachaTimeErr,
             PoolId = id, ActivityId = banner.Row.JumpActivityId, CurrencyId = { rules.CurrencyIds },
             SingleCost = rules.SingleCost, MultCost = rules.MultiCost,
             StartTime = banner.Availability.Start is {} start ? checked((ulong)start.ToUnixTimeSeconds()) : 0,
