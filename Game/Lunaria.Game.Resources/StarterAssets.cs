@@ -37,8 +37,10 @@ public sealed class StarterAssets
         GameTime = ParseTod(_row.Tod);
         _maps = maps;
         _globalConfig = globalConfig;
-        _femaleMainCharacter = constants.Values.Single(row => row.Key == CharacterConstant.FemaleMainCharacterID).Value;
-        _maleMainCharacter = constants.Values.Single(row => row.Key == CharacterConstant.MaleMainCharacterID).Value;
+        var characterConstants = new ConstantTable<CharacterConstant, uint>("P_CharacterConstConfig.json",
+            constants.Values.ToDictionary(row => row.Key, row => row.Value));
+        _femaleMainCharacter = characterConstants[CharacterConstant.FemaleMainCharacterID];
+        _maleMainCharacter = characterConstants[CharacterConstant.MaleMainCharacterID];
         if (_femaleMainCharacter == _maleMainCharacter || characters.Get(_femaleMainCharacter) is null
             || characters.Get(_maleMainCharacter) is null)
             throw new ResourceException("P_CharacterConstConfig.json", "both protagonists need character and skill-group rows");

@@ -32,9 +32,10 @@ public sealed class HuntAssets
 
         _tasks = _nodes.Values.Select(row => (row.TaskType, row.TaskId)).ToHashSet();
 
-        EntryCapacity = Math.Min((uint)EnmSizeLimit.MaxHuntEntryLen,
-            data.PHuntConstConfigTable.Values.Single(row => row.Key == HuntConstant.MaxHuntEntryCount).Value);
-        FirstReplacement = data.PHuntConstConfigTable.Values.Single(row => row.Key == HuntConstant.NextRefreshHuntId).Value;
+        var constants = new ConstantTable<HuntConstant, uint>("P_HuntConstConfigTable.json",
+            data.PHuntConstConfigTable.Values.ToDictionary(row => row.Key, row => row.Value));
+        EntryCapacity = Math.Min((uint)EnmSizeLimit.MaxHuntEntryLen, constants[HuntConstant.MaxHuntEntryCount]);
+        FirstReplacement = constants[HuntConstant.NextRefreshHuntId];
 
         if (_hunts.Values.Any(row => row.StageIdList.Count == 0 || !_weights.ContainsKey(row.Difficulty)
                                                                 || row.StageIdList.Any(id =>
