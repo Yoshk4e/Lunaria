@@ -10,7 +10,7 @@ public sealed class HouseDispatchAssets
     private readonly Dictionary<uint, PHouseDispatchTable> _dispatch;
     private readonly Dictionary<uint, PHouseDispatchEffectTable> _effects;
     private readonly Dictionary<uint, PHouseCharacterTable[]> _characters;
-    private readonly Dictionary<uint, PHouseGlobalEffectTable[]> _global;
+    private readonly HouseTimedOutputAssets _timedOutputs;
     private readonly Dictionary<IntelConstant, uint> _constants;
     private readonly Dictionary<uint, PIntelLevel> _levels;
     private readonly Dictionary<uint, PHouseFragment> _fragments;
@@ -24,7 +24,6 @@ public sealed class HouseDispatchAssets
 
         _characters = data.PHouseCharacterTable.Values.GroupBy(row => row.CharacterId)
             .ToDictionary(group => group.Key, group => group.OrderByDescending(row => row.Level).ToArray());
-        _global = data.PHouseGlobalEffectTable.Values.GroupBy(row => row.CharaId).ToDictionary(group => group.Key, group => group.ToArray());
         _constants = data.PIntelCenterConfig.Values.ToDictionary(row => row.Key, row => uint.Parse(row.Value));
         _levels = data.PIntelLevel.Values.ToDictionary(row => row.IntelLevel);
         _fragments = data.PHouseFragment.Values.ToDictionary(row => row.Id);
@@ -51,27 +50,7 @@ public sealed class HouseDispatchAssets
 
             ValidateRewards(row.Id, DispatchRewards(row.Id), data.Items);
         }
-        var intervals = new HashSet<uint>();
-
-        foreach (var row in data.PHouseGlobalEffectTable.Values)
-        {
-            if (row.EffectTargetType != HouseEffectTarget.TimedItemOutput || row.EffectType != HouseEffectCondition.BuildingCategory)
-                throw new ResourceException("P_HouseGlobalEffectTable.json", $"unsupported effect {row.Id}");
-
-            foreach (var values in new[] { row.EffectValue1, row.EffectValue2, row.EffectValue3, row.EffectValue4, row.EffectValue5 })
-            {
-                var output = ParseOutput(row.Id, values);
-                intervals.Add(output.IntervalSeconds);
-
-                if (!data.Items.Exists(output.ItemId) || output.IntervalSeconds == 0
-                                                      || output.Cost > 0 && !data.Items.IsMoneyType(output.MoneyType))
-                    throw new ResourceException("P_HouseGlobalEffectTable.json", $"invalid timed output {row.Id}");
-            }
-        }
-
-        // Settlement batches complete cycles in chronological order. Native effects share one period.
-        if (intervals.Count != 1)
-            throw new ResourceException("P_HouseGlobalEffectTable.json", "timed outputs must share a settlement period");
+        _timedOutputs = new(data.PHouseGlobalEffectTable.Values, data.Items);
 
         foreach (var level in _levels.Values) ValidateRewards(level.Id, UpgradeRewards(level.IntelLevel), data.Items);
     }
@@ -122,23 +101,8 @@ public sealed class HouseDispatchAssets
         return skills.Where(id => _effects[id].Condition.Contains(house)).Select(id => _effects[id]).ToArray();
     }
 
-    public IReadOnlyList<HouseTimedOutput> TimedOutputs(PHouseTable house, uint character, uint level)
-    {
-        if (house.HouseType != HouseType.Intel) return [];
-
-        return (_global.GetValueOrDefault(character) ?? []).Where(row => row.Condition.Contains(house.IntelBuildType.ToString()))
-            .Select(row => ParseOutput(row.Id, level >= 80 ? row.EffectValue5
-                : level >= 60 ? row.EffectValue4
-                : level >= 40 ? row.EffectValue3
-                : level >= 20 ? row.EffectValue2 : row.EffectValue1)).ToArray();
-    }
-
-    private static HouseTimedOutput ParseOutput(uint id, IReadOnlyList<string> values)
-    {
-        if (values.Count != 5) throw new ResourceException("P_HouseGlobalEffectTable.json", $"effect {id} needs five output parameters");
-
-        return new(id, uint.Parse(values[0]), uint.Parse(values[1]), int.Parse(values[2]), uint.Parse(values[3]), uint.Parse(values[4]));
-    }
+    public IReadOnlyList<HouseTimedOutput> TimedOutputs(PHouseTable house, uint character, uint level) =>
+        _timedOutputs.For(house, character, level);
 
     private static IReadOnlyList<ItemGrant> ParseRewards(IEnumerable<string> values) => values.Where(value => value != "0").Select(value => {
         var parts = value.Split('=');
