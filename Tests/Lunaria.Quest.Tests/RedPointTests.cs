@@ -14,6 +14,19 @@ namespace Lunaria.Quest.Tests;
 public sealed class RedPointTests(QuestGameplayFixture fixture)
 {
     [Fact]
+    public void DungeonGroupsTheAgendaDoesNotListHaveNoNewMark()
+    {
+        var player = new Player(1, fixture.Data, new RedPointClock());
+        player.Dungeons.IsConditionMet = _ => true;
+
+        var marked = player.RedPointData().DynamicRedPointList
+            .Where(row => row.RedPointId == (uint)ServerRedPoint.DungeonGroup).SelectMany(row => row.BussinessIds).ToArray();
+
+        Assert.NotEmpty(marked);
+        Assert.All(marked, id => Assert.NotEqual(0u, fixture.Data.Dungeons.Group((uint)id)!.UnlockCondition));
+    }
+
+    [Fact]
     public void OnlyTasksListedInTheQuestPanelRaiseTheNewTaskDot()
     {
         const uint listed = 70100, hidden = 80717, hunt = 1020101, openWorldEvent = 9002;
