@@ -21,9 +21,9 @@ public sealed partial class Player
         if ((ItemUseType)item.UseType == ItemUseType.AddMotive)
             return Motives.Count >= Motives.Capacity;
 
-        if ((ItemUseType)item.UseType == ItemUseType.AddEquipment && item.Param.Count > 0 && assets.Equipment.Exists(item.Param[0]))
+        if (item.EquipmentId is {} equipment && assets.Equipment.Exists(equipment))
         {
-            var main = assets.Equipment.IsMain(item.Param[0]);
+            var main = assets.Equipment.IsMain(equipment);
             return Equipment.All.Count(entry => assets.Equipment.IsMain(entry.Tid) == main) >= assets.Inventory.Capacity(itemId);
         }
         return Bag.IsFullFor(itemId);

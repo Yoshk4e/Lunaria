@@ -40,11 +40,10 @@ public sealed partial class Player
     private void RetryStoredEquipment()
     {
         var changed = false;
-        foreach (var stack in Bag.All().Where(stack => assets.Items.Get(stack.ItemId)
-                     is { AutoUse: true, UseType: (int)ItemUseType.AddEquipment, Param.Count: > 0 }).ToArray())
+        foreach (var stack in Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is { AutoUse: true }).ToArray())
         {
+            if (assets.Items.EquipmentOf(stack.ItemId) is not {} tid) continue;
             uint added = 0;
-            var tid = assets.Items.Get(stack.ItemId)!.Param[0];
             while (added < stack.Count && Equipment.Add(Guid, tid)) added++;
             if (added == 0) continue;
             Bag.Remove(stack.ItemId, added);

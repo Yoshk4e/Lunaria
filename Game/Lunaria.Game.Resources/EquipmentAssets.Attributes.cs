@@ -30,8 +30,8 @@ public sealed partial class EquipmentAssets
         _enchantFactors = _assets.PMainEquipmentEnchantLvTable.Values
             .ToDictionary(row => (row.UpgradeId, row.Level), row => row.Factor);
         _suits = _assets.PSubEquipmentSuitTable.Values.ToDictionary(row => row.Id);
-        _rarities = _assets.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.AddEquipment && row.Param.Count > 0)
-            .GroupBy(row => row.Param[0]).ToDictionary(group => group.Key, group => checked((uint)group.First().Rare));
+        _rarities = _assets.PItemTable.Values.Where(row => row.EquipmentId is not null)
+            .GroupBy(row => row.EquipmentId!.Value).ToDictionary(group => group.Key, group => checked((uint)group.First().Rare));
         _mainAttributeCount = checked((int)_constants[EquipmentConstant.MainAttributeCountMax]);
         _subAttributeCount = checked((int)_constants[EquipmentConstant.SubAttributeCountMax]);
         _enchantSlotCount = checked((int)_constants[EquipmentConstant.MainEquipmentEnchantSlotCountMax]);

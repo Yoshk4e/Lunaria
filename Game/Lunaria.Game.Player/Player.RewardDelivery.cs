@@ -39,7 +39,8 @@ public sealed partial class Player
             if (ConvertExpiredGrant(grant, now))
                 continue;
 
-            var useType = assets.Items.Get(grant.ItemId) is { AutoUse: true } row ? (ItemUseType)row.UseType : ItemUseType.None;
+            var item = assets.Items.Get(grant.ItemId);
+            var useType = item is { AutoUse: true } ? (ItemUseType)item.UseType : ItemUseType.None;
 
             switch (useType)
             {
@@ -64,7 +65,7 @@ public sealed partial class Player
                     undelivered.Add(grant);
                     continue;
 
-                case ItemUseType.AddHouseFragment when assets.Items.Get(grant.ItemId)!.Param is [var fragmentId]
+                case ItemUseType.AddHouseFragment when item!.Param is [var fragmentId]
                                                         && assets.HouseDispatch.Fragment(fragmentId) is not null:
                     var fragmentReward = AddHouseFragment(fragmentId, grant.Count);
                     if (fragmentReward.Count > 0)
@@ -74,7 +75,7 @@ public sealed partial class Player
                     }
                     continue;
 
-                case ItemUseType.AddLockPickingExp when assets.Items.Get(grant.ItemId)!.Param is [var lockExperience]:
+                case ItemUseType.AddLockPickingExp when item!.Param is [var lockExperience]:
                     var lockExperienceTotal = (ulong)lockExperience * grant.Count;
 
                     if (lockExperienceTotal > uint.MaxValue) undelivered.Add(grant);
@@ -113,8 +114,8 @@ public sealed partial class Player
                     }
                     continue;
 
-                case ItemUseType.AddWantedTalentPoints when assets.Items.Get(grant.ItemId)!.Param.Count == 1:
-                    GrantWantedTalentPoints(assets.Items.Get(grant.ItemId)!.Param[0], grant.Count);
+                case ItemUseType.AddWantedTalentPoints when item!.Param.Count == 1:
+                    GrantWantedTalentPoints(item.Param[0], grant.Count);
                     Acquired(grant.ItemId, grant.Count);
                     continue;
 
@@ -136,9 +137,8 @@ public sealed partial class Player
                     continue;
 
                 // The client announces that duplicates become the trait item of the character until its traits are filled.
-                case ItemUseType.AddCharacter when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
+                case ItemUseType.AddCharacter when item?.CharacterId is {} characterId:
                     {
-                        var characterId = assets.Items.Get(grant.ItemId)!.Param[0];
                         var character = Characters.Add(Guid, characterId);
 
                         if (character.Ok)
@@ -161,7 +161,7 @@ public sealed partial class Player
 
                             if (grant.Count > traits)
                             {
-                                var perCopy = (ulong)bonuses.ExcessShards((Rarity)assets.Items.Get(grant.ItemId)!.Rare);
+                                var perCopy = (ulong)bonuses.ExcessShards((Rarity)item.Rare);
                                 var shards = new ItemGrant(bonuses.MindShardItem, (uint)Math.Min(uint.MaxValue, perCopy * (grant.Count - traits)));
 
                                 if (Wallet.Credit(assets.Items.MoneyTypeOf(shards.ItemId)!.Value, shards.Count) != 0) undelivered.Add(shards);
@@ -178,10 +178,9 @@ public sealed partial class Player
                         break;
                     }
 
-                case ItemUseType.AddEquipment when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
+                case ItemUseType.AddEquipment when item?.EquipmentId is {} tid:
                     {
                         uint added = 0;
-                        var tid = assets.Items.Get(grant.ItemId)!.Param[0];
                         while (added < grant.Count && Equipment.Add(Guid, tid)) added++;
 
                         if (added > 0)
@@ -195,10 +194,9 @@ public sealed partial class Player
                         continue;
                     }
 
-                case ItemUseType.AddMotive when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
+                case ItemUseType.AddMotive when item?.MotiveId is {} motiveId:
                     {
                         uint added = 0;
-                        var motiveId = assets.Items.Get(grant.ItemId)!.Param[0];
 
                         while (added < grant.Count)
                         {
@@ -234,9 +232,9 @@ public sealed partial class Player
                         undelivered.Add(grant);
                     continue;
 
-                case ItemUseType.AddRiskValue when assets.Items.Get(grant.ItemId)!.Param.Count == 1:
+                case ItemUseType.AddRiskValue when item!.Param.Count == 1:
                     IntelRiskData();
-                    var riskAmount = (ulong)assets.Items.Get(grant.ItemId)!.Param[0] * grant.Count;
+                    var riskAmount = (ulong)item.Param[0] * grant.Count;
 
                     if (IntelRisk.CheckAdd(riskAmount) == 0)
                     {
@@ -251,8 +249,8 @@ public sealed partial class Player
                     Acquired(grant.ItemId, grant.Count);
                     continue;
 
-                case ItemUseType.AddHouseSystemExp when assets.Items.Get(grant.ItemId)!.Param.Count == 1:
-                    Houses.AddExperience((ulong)assets.Items.Get(grant.ItemId)!.Param[0] * grant.Count);
+                case ItemUseType.AddHouseSystemExp when item!.Param.Count == 1:
+                    Houses.AddExperience((ulong)item.Param[0] * grant.Count);
                     NotifyHouseSystem();
                     Acquired(grant.ItemId, grant.Count);
                     continue;

@@ -29,8 +29,8 @@ public sealed partial class MotiveAssets
             row => (IReadOnlyList<ItemGrant>)row.Items.Select(ParseGrant).ToArray());
         MaxDecomposeCount = (uint)decimal.Parse(data.PDecomposeConstTable.Values
             .Single(row => row.Key == DecomposeConstant.MaxDecomposeCount).Value, CultureInfo.InvariantCulture);
-        _itemIds = data.PItemTable.Values.Where(row => row.UseType == (int)ItemUseType.AddMotive && row.Param.Count > 0)
-            .GroupBy(row => row.Param[0]).ToDictionary(group => group.Key, group => group.Min(row => row.Id));
+        _itemIds = data.PItemTable.Values.Where(row => row.MotiveId is not null)
+            .GroupBy(row => row.MotiveId!.Value).ToDictionary(group => group.Key, group => group.Min(row => row.Id));
     }
 
     public uint ItemId(uint id) => _itemIds.TryGetValue(id, out var item) ? item

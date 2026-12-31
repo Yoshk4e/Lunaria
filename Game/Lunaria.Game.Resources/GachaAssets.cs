@@ -59,16 +59,13 @@ public sealed class GachaAssets
     public IReadOnlyList<GachaRebate> Rebates(uint id) =>
         Get(id) is {} banner ? _rebates.GetValueOrDefault(banner.Row.RebateGroupId) ?? [] : [];
 
-    public uint CharacterOf(uint itemId) =>
-        _items.Get(itemId) is { UseType: (int)ItemUseType.AddCharacter, Param.Count: > 0 } row ? row.Param[0] : 0;
-
     public Rarity RarityOf(uint itemId) => (Rarity)(_items.Get(itemId)?.Rare ?? 0);
 
     public bool Featured(GachaBanner banner, uint itemId, Rarity rarity)
     {
         var characters = rarity == Rarity.FiveStar ? banner.Row.SsrCharacters : banner.Row.SrCharacters;
         var motives = rarity == Rarity.FiveStar ? banner.Row.SsrMotives : banner.Row.SrMotives;
-        return CharacterOf(itemId) is not 0 and var character ? characters.Contains(character) : motives.Contains(itemId);
+        return _items.CharacterOf(itemId) is {} character && character != 0 ? characters.Contains(character) : motives.Contains(itemId);
     }
 
     private GachaRebate Rebate(CGachaRebateTable row)

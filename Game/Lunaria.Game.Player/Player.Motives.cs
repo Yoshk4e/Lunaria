@@ -11,15 +11,14 @@ public sealed partial class Player
     {
         if (Motives.Count >= Motives.Capacity) return;
 
-        var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is
-                { AutoUse: true, UseType: (int)ItemUseType.AddMotive, Param.Count: > 0 })
+        var stored = Bag.All().Where(stack => assets.Items.Get(stack.ItemId) is { AutoUse: true })
             .Select(stack => new ItemGrant(stack.ItemId, stack.Count)).ToArray();
         var changed = false;
 
         foreach (var grant in stored)
         {
+            if (assets.Items.MotiveOf(grant.ItemId) is not {} motiveId) continue;
             uint added = 0;
-            var motiveId = assets.Items.Get(grant.ItemId)!.Param[0];
 
             while (added < grant.Count && Motives.Add(Guid, motiveId, checked((ulong)now.ToUnixTimeMilliseconds())).Ok)
                 added++;

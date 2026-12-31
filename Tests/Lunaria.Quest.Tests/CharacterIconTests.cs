@@ -17,7 +17,7 @@ public sealed class CharacterIconTests(QuestGameplayFixture fixture)
     public void EveryCharacterCardUnlocksItsIcons()
     {
         foreach (var characterId in fixture.Data.Gacha.Banners.SelectMany(banner => banner.FiveStarItems.Concat(banner.FourStarItems))
-                     .Select(fixture.Data.Gacha.CharacterOf).Where(id => id != 0).Distinct())
+                     .Select(item => fixture.Data.Items.CharacterOf(item) ?? 0).Where(id => id != 0).Distinct())
         {
             var player = new Player(1, fixture.Data);
             var card = fixture.Data.Items.CharacterCardFor(characterId)!.Value;

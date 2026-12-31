@@ -18,7 +18,7 @@ public sealed partial class Player
         {
             var shown = new PreciousAward { ItemId = outcome.ItemId };
 
-            if (assets.Gacha.CharacterOf(outcome.ItemId) is not 0 and var character)
+            if (assets.Items.CharacterOf(outcome.ItemId) is {} character && character != 0)
                 GrantGachaCharacter(character, outcome, shown, grants, newcomers);
             else
             {
