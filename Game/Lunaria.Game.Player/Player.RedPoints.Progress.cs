@@ -11,9 +11,10 @@ public sealed partial class Player
     {
         RedPoints.SyncDynamic(ServerRedPoint.Letter, Affinities.Save.Letters
             .Where(letter => letter.DeliveredAt > 0 && letter.ReadAt == 0).Select(letter => (ulong)letter.Id));
-        RedPoints.SyncStatic(ServerRedPoint.GuideReward, assets.Guides.All
-            .Where(id => assets.Guides.BrowseRewardOf(id) != 0 && !Guides.IsRead(id) && Guides.CheckRead([id], IsGlobalConditionMet) == 0)
-            .Select(id => (ulong)id));
+        ResetDailyMissionsIfDue();
+        RedPoints.SyncStatic(ServerRedPoint.Agenda, IsSystemUnlocked((uint)SystemFunction.DailyActivity)
+            ? DailyMissions.UnclaimedRedPointSources()
+            : []);
         RedPoints.SyncStatic(ServerRedPoint.FollowReward, Enumerable.Range(1, FollowRewards.Save.Followed.Count)
             .Where(id => FollowRewards.CheckClaim([(uint)id]) == 0).Select(id => (ulong)id));
         RedPoints.SyncDynamic(ServerRedPoint.NewbieStageReward, assets.Newbies.Stages

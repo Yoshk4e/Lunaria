@@ -124,6 +124,48 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void AgendaMarkStopsOnceTheDayIsFullAndReturnsTheNextDay()
+    {
+        const uint hotel = 5, login = 1, gift = 9;
+        var clock = new RedPointClock();
+        var player = new Player(1, fixture.Data, clock);
+        Finish(player, login);
+        Assert.False(AgendaMarked(player));
+        player.GlobalEvents.SetAtLeast(GlobalEventSub.TaskStep, ["11003222"], 1);
+        Assert.True(AgendaMarked(player));
+
+        player.ClaimDailyMissionPoints();
+        player.ClaimDailyMissionRewards();
+        Assert.False(AgendaMarked(player));
+
+        Finish(player, hotel);
+        Assert.True(AgendaMarked(player));
+        Assert.Equal(100u, player.ClaimDailyMissionPoints().ActivePoint);
+        Assert.True(AgendaMarked(player));
+        player.ClaimDailyMissionRewards();
+        Assert.False(AgendaMarked(player));
+
+        Finish(player, gift);
+        Assert.False(AgendaMarked(player));
+
+        clock.Now = clock.Now.AddDays(1);
+        Assert.False(AgendaMarked(player));
+        Finish(player, login);
+        Assert.True(AgendaMarked(player));
+    }
+
+    [Fact]
+    public void AgendaMarkIgnoresUnreadTutorials()
+    {
+        var player = new Player(1, fixture.Data, new RedPointClock());
+        player.GlobalEvents.SetAtLeast(GlobalEventSub.TaskStep, ["11003222"], 1);
+        Assert.True(player.IsSystemUnlocked((uint)SystemFunction.DailyActivity));
+        Assert.Contains(fixture.Data.Guides.All, id => fixture.Data.Guides.BrowseRewardOf(id) != 0
+            && player.Guides.CheckRead([id], player.IsGlobalConditionMet) == 0);
+        Assert.False(AgendaMarked(player));
+    }
+
+    [Fact]
     public void ReadingANewBagItemClearsItsSavedFlagAndLaterAcquisitionRaisesItAgain()
     {
         const uint experienceBook = 11201003;
@@ -239,6 +281,15 @@ public sealed class RedPointTests(QuestGameplayFixture fixture)
         });
         Assert.DoesNotContain(player.RedPointData().DynamicRedPointList, row => row.RedPointId == shop);
     }
+
+    private void Finish(Player player, uint mission)
+    {
+        var row = fixture.Data.DailyMissions.Mission(mission)!;
+        player.DailyMissions.Record(row.SubType, row.Args, row.NeedCount);
+    }
+
+    private static bool AgendaMarked(Player player) =>
+        player.RedPointData().StaticRedPointList.Contains((uint)ServerRedPoint.Agenda);
 
     private static SCRedPointUpdateNotify[] Updates(Player player) =>
         player.DrainGameplayChanges().OfType<SCRedPointUpdateNotify>().ToArray();
