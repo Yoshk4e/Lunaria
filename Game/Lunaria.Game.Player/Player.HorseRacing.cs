@@ -12,7 +12,7 @@ public sealed partial class Player
     public SCResJoinHorseTrack JoinHorseTrack(ulong id, uint character)
     {
         using var operation = BeginOperation();
-        var owned = Characters.All.Any(row => row.CharacterId == character) || assets.HorseRacing.IsTaskRider(id, character);
+        var owned = Characters.InstanceOf(character) is not null || assets.HorseRacing.IsTaskRider(id, character);
 
         var code = InWantedRun || Battles.Current is not null || Dungeons.Current is not null ?
             (int)EnmTextCode.EnmTextHorseRacingFailed :

@@ -11,7 +11,7 @@ public sealed partial class Player
         if (!assets.Butlers.HasHouse(house)) return new() { Result = (int)EnmTextCode.EnmTextHouseNotInterior };
         if (!Houses.IsOwned(house)) return new() { Result = (int)EnmTextCode.EnmTextHouseNotBuy };
 
-        var character = Characters.All.FirstOrDefault(row => row.CharacterId == characterId);
+        var character = Characters.InstanceOf(characterId);
 
         if (character is null || furniture == 0 || !Furniture.IsPlaced(house, furniture) ||
             !assets.Furniture.CanInteract(furniture, characterId))

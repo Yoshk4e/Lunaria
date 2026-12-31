@@ -37,7 +37,7 @@ public sealed partial class Player
 
         ApplyLetterEffect(option, items);
 
-        if (Characters.All.FirstOrDefault(row => row.CharacterId == LetterCharacter(assets.Affinity.Letters.Get(id)!)) is {} character)
+        if (Characters.InstanceOf(LetterCharacter(assets.Affinity.Letters.Get(id)!)) is {} character)
             ApplyAffinityVisitorEvent(character.InstId, AffinityEventType.ReplyLetter);
         RefreshLetters();
         RefreshGlobalUnlocks();
@@ -69,7 +69,7 @@ public sealed partial class Player
 
         var character = option.TriggerIntArgs.FirstOrDefault();
 
-        if (option.Event != LetterReplyEffect.Affinity || Characters.All.FirstOrDefault(row => row.CharacterId == character) is not {} actor
+        if (option.Event != LetterReplyEffect.Affinity || Characters.InstanceOf(character) is not {} actor
                                                        || CheckAffinityCharacter(actor.InstId) != 0)
             return (int)EnmTextCode.EnmTextAffinityInvalidCharuid;
 
@@ -92,7 +92,7 @@ public sealed partial class Player
         } else if (option.Event == LetterReplyEffect.Affinity)
         {
             var character = option.TriggerIntArgs[0];
-            var actor = Characters.All.Single(row => row.CharacterId == character);
+            var actor = Characters.InstanceOf(character)!;
 
             var amount = items.Aggregate(0UL, (sum, item) => {
                 var gift = assets.Affinity.Gift(item.ItemId)!;
