@@ -5,7 +5,8 @@ namespace Lunaria.Game.Resources;
 
 public sealed class ShopAssets
 {
-    private readonly Dictionary<uint, ShopGood[]> _goodsByGroup = [];
+    private readonly Dictionary<uint, IReadOnlyList<ShopGood>> _goodsByShop = [];
+    private readonly Dictionary<(uint Shop, uint Good), ShopGood> _goodsInShop = [];
     private readonly Dictionary<uint, ShopGood> _goodsById = [];
     private readonly Dictionary<uint, PShopTable> _shops = [];
     private readonly Dictionary<uint, PShopGoodsPreconditionTable> _preconditions;
@@ -32,15 +33,16 @@ public sealed class ShopAssets
             _shops[row.Id] = row;
         }
 
+        var goodsByGroup = new Dictionary<uint, ShopGood[]>();
         foreach (var group in all.GroupBy(good => good.Group))
         {
-            _goodsByGroup[group.Key] = group
+            goodsByGroup[group.Key] = group
                 .OrderBy(good => good.Priority)
                 .ThenBy(good => good.Id)
                 .ToArray();
         }
 
-        foreach (var good in _goodsByGroup.Values.SelectMany(g => g))
+        foreach (var good in goodsByGroup.Values.SelectMany(g => g))
         {
             _goodsById[good.Id] = good;
         }
@@ -50,6 +52,14 @@ public sealed class ShopAssets
 
         if (_goodsById.Count == 0)
             throw new ResourceException("P_ShopGoodsTable.json", "p_shopgoodstable has no rows");
+
+        foreach (var shop in _shops.Values)
+        {
+            var catalog = shop.GoodsGroupArray.SelectMany(group => goodsByGroup.GetValueOrDefault(group) ?? []).ToArray();
+            _goodsByShop[shop.Id] = Array.AsReadOnly(catalog);
+            foreach (var good in catalog)
+                _goodsInShop.TryAdd((shop.Id, good.Id), good);
+        }
     }
 
     public int ShopCount => _shops.Count;
@@ -67,18 +77,11 @@ public sealed class ShopAssets
 
     public PShopGoodsPreconditionTable? Precondition(uint goodId) => _preconditions.GetValueOrDefault(goodId);
 
-    public IReadOnlyList<ShopGood> Goods(uint shopId)
-    {
-        if (_shops.GetValueOrDefault(shopId) is not { } shop)
-            return [];
-
-        return shop.GoodsGroupArray.SelectMany(group => _goodsByGroup.GetValueOrDefault(group) ?? [])
-            .ToList();
-    }
+    public IReadOnlyList<ShopGood> Goods(uint shopId) => _goodsByShop.GetValueOrDefault(shopId) ?? [];
 
     // The item and cafe tables reuse six IDs for different items and prices.
     public ShopGood? GoodInShop(uint shopId, uint goodId) =>
-        Goods(shopId).FirstOrDefault(good => good.Id == goodId);
+        _goodsInShop.GetValueOrDefault((shopId, goodId));
 
     private static ShopGood ToGood(PShopGoodsTable row) => new(
         row.Id,
