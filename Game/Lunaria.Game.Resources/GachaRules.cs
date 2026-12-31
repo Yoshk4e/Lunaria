@@ -70,14 +70,22 @@ public sealed record GachaBonuses(
         _ => throw new ArgumentOutOfRangeException(nameof(rarity))
     };
 
+    /// <summary>Mind Shards for a duplicate of a character whose traits are all filled.</summary>
+    public uint ExcessShards(Rarity rarity) => rarity switch {
+        Rarity.FiveStar => ExcessFiveStar,
+        Rarity.FourStar => ExcessFourStar,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity))
+    };
+
     public IReadOnlyList<ItemGrant> CharacterRewards(Rarity rarity, uint copyNumber, uint traitItem)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(copyNumber, 1u);
         var excess = copyNumber > DuplicateTraitLimit + 1;
 
         var shards = rarity switch {
-            Rarity.FiveStar => excess ? ExcessFiveStar : FiveStar,
-            Rarity.FourStar => excess ? ExcessFourStar : FourStar,
+            _ when excess => ExcessShards(rarity),
+            Rarity.FiveStar => FiveStar,
+            Rarity.FourStar => FourStar,
             _ => throw new ArgumentOutOfRangeException(nameof(rarity))
         };
         var bonus = new ItemGrant(MindShardItem, shards);

@@ -135,7 +135,7 @@ public sealed partial class Player
                     Acquired(grant.ItemId, grant.Count);
                     continue;
 
-                // The client announces that duplicates become the trait item of the character.
+                // The client announces that duplicates become the trait item of the character until its traits are filled.
                 case ItemUseType.AddCharacter when assets.Items.Get(grant.ItemId)!.Param.Count > 0:
                     {
                         var characterId = assets.Items.Get(grant.ItemId)!.Param[0];
@@ -153,8 +153,28 @@ public sealed partial class Player
                             grant = grant with { Count = grant.Count - 1 };
                         }
 
-                        if (Characters.InstanceOf(characterId) is not null && assets.Constellations.CostItem(characterId) is not 0 and var traitItem)
-                            grant = grant with { ItemId = traitItem };
+                        if (Characters.InstanceOf(characterId) is { } owned && assets.Constellations.CostItem(characterId) is not 0 and var traitItem)
+                        {
+                            var bonuses = assets.Gacha.Bonuses;
+                            var held = Bag.CountOf(traitItem) + (ulong)Skills.ConstellationLevel(owned.InstId);
+                            var traits = held >= bonuses.DuplicateTraitLimit ? 0u : Math.Min(grant.Count, bonuses.DuplicateTraitLimit - (uint)held);
+
+                            if (grant.Count > traits)
+                            {
+                                var perCopy = (ulong)bonuses.ExcessShards((Rarity)assets.Items.Get(grant.ItemId)!.Rare);
+                                var shards = new ItemGrant(bonuses.MindShardItem, (uint)Math.Min(uint.MaxValue, perCopy * (grant.Count - traits)));
+
+                                if (Wallet.Credit(assets.Items.MoneyTypeOf(shards.ItemId)!.Value, shards.Count) != 0) undelivered.Add(shards);
+                                else
+                                {
+                                    credited.Add(shards);
+                                    Acquired(shards.ItemId, shards.Count);
+                                }
+                            }
+                            if (traits == 0) continue;
+
+                            grant = new ItemGrant(traitItem, traits);
+                        }
                         break;
                     }
 
