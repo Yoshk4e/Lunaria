@@ -315,6 +315,7 @@ public sealed class WantedAssets
     }
 
     public PWantedPosterTable? Poster(uint id) => _posters.GetValueOrDefault(id);
+    public PWantedPosterTable? PosterForEntry(uint entryId) => Entry(entryId) is {} entry ? Poster(entry.WantedPosterId) : null;
     public SWantedPosterAwardTable? Award(uint id) => _awards.GetValueOrDefault(id);
     public IReadOnlyCollection<SWantedPosterAwardTable> Awards => _awards.Values;
     public IReadOnlyList<PWantedPosterBlessTable> AllBlesses => _blesses.Values.OrderBy(b => b.Id).ToArray();

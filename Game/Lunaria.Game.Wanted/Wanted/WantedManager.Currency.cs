@@ -4,7 +4,7 @@ namespace Lunaria.Game.Wanted;
 
 public sealed partial class WantedManager
 {
-    public uint CurrencyId => _run is not {} run ? 0 : assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.CurrencyId;
+    public uint CurrencyId => _run is not {} run ? 0 : assets.Wanted.PosterForEntry(run.EntryId)!.CurrencyId;
     public uint CoinsCurrent => _run?.CoinsCurrent ?? 0;
 
     public void CreditCoins(uint amount)

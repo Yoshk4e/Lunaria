@@ -22,7 +22,7 @@ public sealed partial class Player
         if (code != 0) return new(code, dungeonId, 0);
         if (!PrepareDungeonTeam(dungeonId)) return new((int)EnmTextCode.EnmTextWrongParam, dungeonId, 0);
 
-        var instance = assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(dungeonId)!.DungeonTypeId)!;
+        var instance = assets.Dungeons.TypeForDungeon(dungeonId)!;
         var cost = instance.RewardMethod == DungeonRewardMethod.Direct ? (ulong)instance.VitalityCost * times : 0;
 
         if (cost > int.MaxValue || cost > 0 && SpendDungeonStamina((uint)cost, UtcNow) != 0)

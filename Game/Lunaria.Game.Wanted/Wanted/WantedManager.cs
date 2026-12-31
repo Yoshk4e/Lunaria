@@ -54,7 +54,7 @@ public sealed partial class WantedManager(GameData assets, GuidManager ids, Rand
 
     /// <summary>The hotel map default lies outside every room, so a run enters at the room of its current event.</summary>
     public TaskSpawnPoint? Arrival(ulong mapId) =>
-        _run is { } run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.MapId == mapId
+        _run is { } run && assets.Wanted.PosterForEntry(run.EntryId)!.MapId == mapId
             ? assets.Wanted.RoomEntrance(mapId, run.Current.EventId) : null;
 
     public uint ReviveCount => _run?.ReviveCount ?? 0;

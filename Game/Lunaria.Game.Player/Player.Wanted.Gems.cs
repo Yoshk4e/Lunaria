@@ -10,7 +10,7 @@ namespace Lunaria.Game.Player;
 public sealed partial class Player
 {
     private WantedGemEquipment WantedEquipment(uint entryId) => new(assets.WantedGems,
-        assets.Wanted.Poster(assets.Wanted.Entry(entryId)!.WantedPosterId)!.GemLimit);
+        assets.Wanted.PosterForEntry(entryId)!.GemLimit);
 
     private TeamData TemporaryTeamData(TemporaryTeamSelection selection)
     {
@@ -35,7 +35,7 @@ public sealed partial class Player
         var result = new Dictionary<uint, IReadOnlyList<uint>>();
         if (!Wanted.MatchesRun(entryId)) return ((int)EnmTextCode.EnmTextWantedNotInWanted, result);
 
-        var limits = assets.Wanted.Poster(assets.Wanted.Entry(entryId)!.WantedPosterId)!.GemLimit;
+        var limits = assets.Wanted.PosterForEntry(entryId)!.GemLimit;
 
         foreach (var member in data.MemberData)
         {

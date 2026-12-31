@@ -37,15 +37,11 @@ public sealed partial class Player
         var cost = banner.Cost(multi, GachaCurrencyBalance);
         if (cost is null) return ((int)EnmTextCode.EnmTextGachaCostErr, null);
 
-        var items = cost.Where(item => assets.Items.MoneyTypeOf(item.ItemId) is null).ToArray();
-
-        var prices = cost.Where(item => assets.Items.MoneyTypeOf(item.ItemId) is not null)
-            .GroupBy(item => assets.Items.MoneyTypeOf(item.ItemId)!.Value)
-            .Select(group => (group.Key, group.Sum(item => (long)item.Count))).ToArray();
+        var payment = assets.Items.SplitCosts(cost);
         uint? tutorialItem = InGachaTutorial ? assets.Gacha.Tutorial.ItemId : null;
         IReadOnlyList<PullOutcome> outcomes = [];
 
-        code = Purchase(items, prices, () => {
+        code = Purchase(payment.Items, payment.Prices, () => {
             outcomes = Gacha.Pull(id, multi, now, random, tutorialItem);
             return 0;
         }, EnmItemReason.EnmItemChangeGachaCost);

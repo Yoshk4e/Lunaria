@@ -64,7 +64,7 @@ public sealed partial class WantedManager
         var tree = Membership(id);
         SetMembership(tree with { Points = checked(tree.Points + points) });
 
-        if (_run is { } run && assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.TreeId == id)
+        if (_run is { } run && assets.Wanted.PosterForEntry(run.EntryId)!.TreeId == id)
             run.Rewards = run.Rewards with { TalentPoints = checked(run.Rewards.TalentPoints + points) };
     }
 
