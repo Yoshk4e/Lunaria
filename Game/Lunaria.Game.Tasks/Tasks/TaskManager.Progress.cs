@@ -270,11 +270,8 @@ public sealed partial class TaskManager : TrackedObject
         return true;
     }
 
-    private bool IsStepAhead(uint type, uint taskId, ulong fromStep, ulong stepId)
-    {
-        var from = assets.Tasks.StepIndex(type, taskId, fromStep);
-        return from >= 0 && assets.Tasks.StepIndex(type, taskId, stepId) > from;
-    }
+    private bool IsStepAhead(uint type, uint taskId, ulong fromStep, ulong stepId) =>
+        assets.Tasks.CompareSteps(type, taskId, stepId, fromStep) is > 0;
 
     private static TaskProgressResult Acknowledge(uint type, uint taskId, uint progress, uint max) =>
         new(type, taskId, Recorded: false, progress, max, StepAdvanced: false, TaskCompleted: false, [], []);

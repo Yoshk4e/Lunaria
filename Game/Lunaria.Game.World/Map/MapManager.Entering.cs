@@ -134,7 +134,7 @@ public sealed partial class MapManager : TrackedObject
     public void ClearQuestSpawn(uint type, uint task)
     {
         if (PreparedSpawn is not { } point || point.TaskType != type) return;
-        var owner = _assets.Tasks.TaskOfStep(type, _assets.Tasks.StepOfAction(type, point.ActionId));
+        var owner = _assets.Tasks.TaskOfAction(type, point.ActionId);
         if (owner == task) PreparedSpawn = null;
     }
 

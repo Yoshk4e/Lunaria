@@ -79,7 +79,7 @@ public sealed partial class TaskManager : TrackedObject
     public void ResetNamespace(uint type, IReadOnlySet<uint>? preservedTasks = null)
     {
         bool Preserved(uint id) => preservedTasks?.Contains(id) == true;
-        bool PreservedAction(ulong id) => Preserved(assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, id)));
+        bool PreservedAction(ulong id) => Preserved(assets.Tasks.TaskOfAction(type, id));
 
         foreach (var key in _acceptance.Keys.Where(key => key.Type == type && !Preserved(key.Id)).ToArray())
             _acceptance.Remove(key);
@@ -108,7 +108,7 @@ public sealed partial class TaskManager : TrackedObject
         CancelTask(type, id);
         ClearVariables(type, id);
         _finished.Remove((type, id));
-        bool BelongsToTask(ulong action) => assets.Tasks.TaskOfStep(type, assets.Tasks.StepOfAction(type, action)) == id;
+        bool BelongsToTask(ulong action) => assets.Tasks.TaskOfAction(type, action) == id;
         _appliedEffects.RemoveWhere(key => key.Type == type && BelongsToTask(key.Action));
         _reportedTargets.RemoveWhere(key => key.Type == type && BelongsToTask(key.Action));
     }

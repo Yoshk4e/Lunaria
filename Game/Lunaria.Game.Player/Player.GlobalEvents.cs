@@ -233,9 +233,8 @@ public sealed partial class Player
             var steps = assets.Tasks.Steps(pair.Key.Type, pair.Key.Id);
             if (!steps.Contains(step)) continue;
 
-            var target = assets.Tasks.StepIndex(pair.Key.Type, pair.Key.Id, step);
-            var current = assets.Tasks.StepIndex(pair.Key.Type, pair.Key.Id, pair.Value.CurrentStep.StepId);
-            return completed ? current > target : current >= target;
+            return completed ? Tasks.HasPassedStep(pair.Key.Type, pair.Key.Id, step)
+                : Tasks.HasReachedStep(pair.Key.Type, pair.Key.Id, step);
         }
         return false;
     }

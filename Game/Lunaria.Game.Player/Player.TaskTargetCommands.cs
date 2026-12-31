@@ -85,8 +85,7 @@ public sealed partial class Player
     private uint? ApplyQuestSettings(PTaskActionsTyped action, TargetEffects effects)
     {
         if (!TargetParameter.TryIds(action.ServerParam1, out var ids) || ids.Any(id => id > uint.MaxValue)) return null;
-        var step = assets.Tasks.StepOfAction(action.TaskType, action.Id);
-        var task = assets.Tasks.TaskOfStep(action.TaskType, step);
+        var task = assets.Tasks.TaskOfAction(action.TaskType, action.Id);
         if (task == 0) return null;
         if ((ServerTarget)action.ServerTargetType == ServerTarget.DisableSettings)
         {

@@ -8,7 +8,7 @@ public sealed partial class TaskManager
     public bool CanReachStep(uint type, uint taskId, ulong target)
     {
         if (!_processing.TryGetValue((type, taskId), out var task) || !task.IsActivated
-            || assets.Tasks.StepIndex(type, taskId, target) < assets.Tasks.StepIndex(type, taskId, task.CurrentStep.StepId))
+            || assets.Tasks.CompareSteps(type, taskId, target, task.CurrentStep.StepId) is null or < 0)
             return false;
 
         var step = task.CurrentStep.StepId;
