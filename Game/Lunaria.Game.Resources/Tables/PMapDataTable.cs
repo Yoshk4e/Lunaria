@@ -10,7 +10,7 @@ public record PMapDataTable : TableRow
     public uint RegionId { get; init; }
     public uint SubRegionId { get; init; }
     public string LevelPath { get; init; } = "";
-    public int ModuleType { get; init; }
+    public GameLuaModuleType ModuleType { get; init; }
     public uint BClientOnly { get; init; }
     public uint BManipulateRole { get; init; }
     public uint Bsubregion { get; init; }

@@ -1,0 +1,40 @@
+namespace Lunaria.Game.Resources;
+
+// DataEnumTypeConfig.GameLuaModuleType in the 1.0 client.
+public enum GameLuaModuleType : int
+{
+    None = 1,
+    BigWorld = 2,
+    HotUpdate = 3,
+    UnitTest = 4,
+    Login = 5,
+    BattleTest = 6,
+    SingleBattle = 7,
+    BossWarTest = 8,
+    Splash = 9,
+    LoginV1 = 10,
+    HotUpdateV1 = 11,
+    WP_FightTest = 12,
+    Home = 13,
+    DialoguePreview = 14,
+    BattleArea = 15,
+    MonsterTraining = 16,
+    Sequence = 17,
+    InteractingObjectTest = 18,
+    PlotActorUnitTest = 19,
+    PuzzleTest = 20,
+    VersionUpdate = 21,
+    RoamingMode = 22,
+    Dungeon = 23,
+    MindPalace = 28,
+    WantedPoster = 31,
+    Story = 33,
+    HorseRace = 37,
+    CreateRole = 38,
+    CoffeeMake = 41,
+    CasinoBalatro = 42,
+    DungeonTest = 46,
+    PortalTest = 50,
+    TrackableTest = 51,
+    HomeDecorate = 52
+}

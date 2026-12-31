@@ -51,6 +51,17 @@ public sealed partial class Player
             Wanted.Suspend(true);
     }
 
+    /// <summary>
+    /// The client cannot log in to a house interior: its SubModuleList_HomeDecoration lists GameSettingCenter twice,
+    /// so on the first map after login the wait for the settings is registered twice, never ends, and loading stays
+    /// at 90%. Entering from the open world works, so the role goes back to the door.
+    /// </summary>
+    internal void LeaveHouseInteriorOnLogin()
+    {
+        if (Assets.Maps.IsHouseInteriorMap(Map.MapId))
+            ReturnToOpenWorld("house interior");
+    }
+
     /// <summary>The wanted run was left in progress and the role is outside its map.</summary>
     internal bool WantedSuspended => Wanted.Suspended;
 
