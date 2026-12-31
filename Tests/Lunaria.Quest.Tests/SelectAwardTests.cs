@@ -31,6 +31,28 @@ public sealed class SelectAwardTests(QuestGameplayFixture fixture)
         Assert.Equal(0u, player.Bag.CountOf(AssistantFolder));
     }
 
+    [Theory]
+    [InlineData(MorganeCard, 40u)]
+    [InlineData(11051008u, 8u)]
+    public void ACharacterCardGivesMindShardsOnceTheTraitsAreFilled(uint card, uint shards)
+    {
+        var bonuses = fixture.Data.Gacha.Bonuses;
+        var player = PlayerWith(card, 1 + 5);
+        var character = Assert.Single(player.Characters.All, row => row.CharacterId == card % 10000);
+        var traitItem = fixture.Data.Constellations.CostItem(character.CharacterId);
+        player.ActivateConstellation(character.InstId, 1);
+        Assert.Equal(4u, player.Bag.CountOf(traitItem));
+
+        // One trait is still missing, so two of these three are surplus.
+        var before = player.Wallet.Balance(fixture.Data.Items.MoneyTypeOf(bonuses.MindShardItem)!.Value);
+        var delivery = player.GrantRewards([new ItemGrant(card, 3)], EnmItemReason.EnmItemChangeMail);
+
+        Assert.Equal(5u, player.Bag.CountOf(traitItem));
+        Assert.Equal(before + 2 * shards, player.Wallet.Balance(fixture.Data.Items.MoneyTypeOf(bonuses.MindShardItem)!.Value));
+        Assert.Contains(new ItemGrant(bonuses.MindShardItem, 2 * shards), delivery.Credited);
+        Assert.Empty(delivery.Undelivered);
+    }
+
     [Fact]
     public void AMotiveBoxGivesTheChosenMotive()
     {
