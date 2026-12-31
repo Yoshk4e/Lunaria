@@ -10,14 +10,13 @@ public sealed partial class Player
     {
         RecordCompendiumAcquisition([item]);
 
-        if (assets.Memories.Districts.Any(row => row.SubmitItemGroup.Contains(item)))
+        if (assets.Memories.IsSubmissionItem(item))
             _changes.Add(new SCUrbanMemoryObtainItemNtf { ItemId = item, Count = count });
     }
 
     private void ReconcileCompendium()
     {
-        var owned = assets.Memories.Entries.Where(row => row.ContentType == CompendiumKind.Book)
-            .SelectMany(row => row.ContentParam).Where(item => OwnedItemCount(item) > 0)
+        var owned = assets.Memories.BookItems.Where(item => OwnedItemCount(item) > 0)
             .Concat(Equipment.All.Select(row => row.Tid));
         RecordCompendiumAcquisition(owned);
     }
