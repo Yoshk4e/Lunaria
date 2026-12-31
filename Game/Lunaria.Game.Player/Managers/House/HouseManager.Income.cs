@@ -28,6 +28,9 @@ public sealed partial class HouseManager
         return _houses.Keys.Any(id => AccruedIncome(id, now) > 0) ? 0 : (int)EnmTextCode.EnmTextHouseNoIncome;
     }
 
+    public bool IsIncomeFull(DateTimeOffset now) =>
+        now.ToUnixTimeSeconds() - _system.LastClaimTime >= assets.Houses.IncomeLimitSeconds;
+
     public IReadOnlyList<ItemGrant> IncomeRewards(DateTimeOffset now)
     {
         var total = _houses.Keys.Aggregate(0ul, (sum, id) => checked(sum + AccruedIncome(id, now)));

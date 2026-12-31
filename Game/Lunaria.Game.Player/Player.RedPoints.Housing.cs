@@ -10,7 +10,9 @@ public sealed partial class Player
     {
         RedPoints.SyncStatic(ServerRedPoint.HouseLevel,
             IsSystemUnlocked((uint)SystemFunction.RealtySystem) && Houses.CheckSystemUpgrade() == 0 ? [Houses.System.Level] : []);
-        RedPoints.SyncStatic(ServerRedPoint.HouseStocks, Houses.CheckClaimIncome(now) == 0
+        // Shown on login when income is waiting, then only once it stops growing.
+        var showStocks = !RedPoints.HasAdvertised || RedPoints.Static.Contains((uint)ServerRedPoint.HouseStocks) || Houses.IsIncomeFull(now);
+        RedPoints.SyncStatic(ServerRedPoint.HouseStocks, showStocks && Houses.CheckClaimIncome(now) == 0
             ? [(ulong)Houses.System.LastClaimTime] : []);
         RedPoints.SyncStatic(ServerRedPoint.HouseDispatch, Houses.Houses.Values
             .Where(house => assets.HouseDispatch.Get(house.HouseId) is not null && Houses.CheckDispatchReward(house.HouseId, now) == 0)
