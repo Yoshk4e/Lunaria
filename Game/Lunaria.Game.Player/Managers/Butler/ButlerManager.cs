@@ -33,7 +33,7 @@ public sealed partial class ButlerManager(ButlerAssets assets) : TrackedObject
 
             if (assets.Skill(group, level) is { SkillEffectType: ButlerSkillEffect.WeeklyDungeon or ButlerSkillEffect.DungeonSweep } skill)
             {
-                var total = ButlerAssets.DungeonRule(skill).Count;
+                var total = assets.DungeonRule(skill).Count;
                 var remain = Remaining(skill, now);
 
                 if (skill.SkillEffectType == ButlerSkillEffect.WeeklyDungeon)

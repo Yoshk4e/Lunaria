@@ -21,7 +21,7 @@ public sealed partial class ButlerManager
             var level = Math.Min(Level(group, owned), assets.HouseCap(house, group));
             if (assets.Skill(group, level) is not {} row || !Periodic(row.SkillEffectType)) continue;
 
-            var rule = ButlerAssets.Periodic(row);
+            var rule = assets.Periodic(row);
             var interval = rule.IntervalSeconds;
             var limit = rule.StorageSeconds;
 
@@ -75,7 +75,7 @@ public sealed partial class ButlerManager
             var level = Math.Min(Level(timer.Group, owned), assets.HouseCap(house, timer.Group));
             if (assets.Skill(timer.Group, level) is not {} row) continue;
 
-            var rule = ButlerAssets.Periodic(row);
+            var rule = assets.Periodic(row);
             var end = checked(timer.Started + rule.StorageSeconds);
             var next = checked(timer.LastTick + rule.IntervalSeconds);
             if (timer.ProducedSeconds + rule.IntervalSeconds > rule.StorageSeconds || !Active(house)) next = 0;

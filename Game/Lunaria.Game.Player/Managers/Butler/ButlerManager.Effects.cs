@@ -43,7 +43,7 @@ public sealed partial class ButlerManager
         .OfType<PHouseInteriorButlerSkillTable>();
 
     public uint Scalar(ButlerSkillEffect type, Func<uint, bool> owned) => Effects(owned)
-        .Where(row => row.SkillEffectType == type).Select(ButlerAssets.ScalarValue).DefaultIfEmpty().Max();
+        .Where(row => row.SkillEffectType == type).Select(assets.ScalarValue).DefaultIfEmpty().Max();
 
     public IEnumerable<AttributeModifier> Modifiers(Func<uint, bool> owned) => Effects(owned)
         .Where(row => row.SkillEffectType == ButlerSkillEffect.AddAttribute).Select(row => assets.Modifier(row.Id));
@@ -64,7 +64,7 @@ public sealed partial class ButlerManager
 
     public uint Remaining(PHouseInteriorButlerSkillTable row, DateTimeOffset now)
     {
-        var rule = ButlerAssets.DungeonRule(row);
+        var rule = assets.DungeonRule(row);
         var total = rule.Count;
 
         var used = row.SkillEffectType == ButlerSkillEffect.WeeklyDungeon ?
@@ -112,7 +112,7 @@ public sealed partial class ButlerManager
 
             if (rule is null || !Periodic(rule.SkillEffectType) || assets.HouseCap(timer.House, timer.Group) == 0
                 || timer.Started < 0 || timer.LastTick < timer.Started || timer.ProducedSeconds < 0 ||
-                timer.ProducedSeconds > ButlerAssets.Periodic(rule).StorageSeconds
+                timer.ProducedSeconds > assets.Periodic(rule).StorageSeconds
                 || timer.Items.Count > (int)EnmSizeLimit.MaxHouseButlerPendingItemNum
                 || timer.Items.Any(item => item.Count == 0 || !itemExists(item.ItemId))
                 || timer.Items.Select(item => item.ItemId).Distinct().Count() != timer.Items.Count

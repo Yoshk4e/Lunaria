@@ -16,7 +16,7 @@ public sealed partial class Player
 
         var skill = Butlers.Effects(Houses.IsOwned).FirstOrDefault(row => row.SkillEffectType == ButlerSkillEffect.DungeonSweep
                                                                           && type is {} dungeonType &&
-                                                                          ButlerAssets.DungeonRule(row).DungeonTypes.Contains(dungeonType));
+                                                                          assets.Butlers.DungeonRule(row).DungeonTypes.Contains(dungeonType));
 
         if (count == 0 || skill is null || count > Butlers.Remaining(skill, UtcNow))
             reply.Result = (int)EnmTextCode.EnmTextDungeonsSweepCountNotEnough;
