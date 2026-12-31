@@ -28,7 +28,7 @@ public sealed partial class Player
 
         var config = assets.BlindBoxes.Activity(activity)!;
         var drawn = BlindBoxes.Draws(activity).Select(row => row.DropId).ToHashSet();
-        if (drawn.Count >= config.PullCount) return new() { Result = (int)EnmTextCode.EnmTextBlindboxPoolEmpty };
+        if (BlindBoxes.IsComplete(activity)) return new() { Result = (int)EnmTextCode.EnmTextBlindboxPoolEmpty };
 
         var cost = config.CoinCosts[drawn.Count];
         var token = assets.BlindBoxes.Token;
@@ -47,6 +47,7 @@ public sealed partial class Player
         foreach (var message in delivery.Presentation) _changes.Add(message);
         if (cost > 0) reply.Cost.Add(new ItemIdCount { ItemId = token, Count = cost });
         reply.Info = BlindBoxes.Query(activity);
+        RefreshActivitySnapshot();
         return reply;
     }
 }

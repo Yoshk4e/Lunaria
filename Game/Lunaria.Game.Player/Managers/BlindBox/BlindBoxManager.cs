@@ -21,6 +21,8 @@ public sealed partial class BlindBoxManager(BlindBoxAssets assets) : TrackedObje
     public IReadOnlyList<BlindBoxDraw> Draws(uint activity) =>
         _state.Activities.FirstOrDefault(row => row.ActivityId == activity)?.Draws ?? [];
 
+    public bool IsComplete(uint activity) => assets.Activity(activity) is { } config && Draws(activity).Count >= config.PullCount;
+
     public BlindboxActivityInfo Query(uint activity) => new() { ActivityId = activity, DrawRecords = { Draws(activity).Select(ToProto) } };
 
     public BlindboxDrawRecord Add(uint activity, uint drop, DateTimeOffset now)

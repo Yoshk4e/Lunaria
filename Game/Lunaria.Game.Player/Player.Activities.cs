@@ -18,7 +18,7 @@ public sealed partial class Player
     private ActivityContext ActivityContext() => new(Progress.TeamLevel,
         id => Tasks.IsFinished(TaskAssets.QuestMain, id), id => GlobalEvents.FeatureMet(id, CurrentGlobalProgress), UtcNow);
 
-    private bool ActivityCompleted(uint id) => SignIn.IsComplete(id) || TaskActivities.IsComplete(id);
+    private bool ActivityCompleted(uint id) => SignIn.IsComplete(id) || TaskActivities.IsComplete(id) || BlindBoxes.IsComplete(id);
 
     private void ClearActivitySession()
     {
