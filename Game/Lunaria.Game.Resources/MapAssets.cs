@@ -15,6 +15,7 @@ public sealed class MapAssets
 
     private const int OpenWorldType = 1;
     private const int WantedPosterModuleType = 31;
+    private const int HomeDecorateModuleType = 52;
     private readonly FrozenDictionary<ulong, PFunctionalNPCTable> _functionalNpcs;
 
     private readonly FrozenDictionary<ulong, PMapDataTable> _maps;
@@ -138,6 +139,9 @@ public sealed class MapAssets
 
     /// <summary>ModuleType 31 is GameLuaModuleType.WantedPoster in the client's DataEnumTypeConfig.</summary>
     public bool IsWantedPosterMap(ulong mapId) => Map(mapId)?.ModuleType == WantedPosterModuleType;
+
+    /// <summary>ModuleType 52 is GameLuaModuleType.HomeDecorate in the client's DataEnumTypeConfig.</summary>
+    public bool IsHouseInteriorMap(ulong mapId) => Map(mapId)?.ModuleType == HomeDecorateModuleType;
 
     public ulong? SoleMapOfWorld(ulong worldId)
     {

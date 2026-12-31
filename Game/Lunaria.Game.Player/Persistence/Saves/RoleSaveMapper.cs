@@ -858,6 +858,7 @@ internal static class RoleSaveMapper
         player.Dungeons.LoadPendingRewards(document.Dungeons?.PendingRewards ?? [], player.UtcNow);
         player.DropOpenWorldRunOnLogin();
         player.LeaveStrandedDungeonMap();
+        player.LeaveHouseInteriorOnLogin();
 
         player.Wanted.Load(
             document.Wanted.Select(row => (row.EntryId, row.Count)),
