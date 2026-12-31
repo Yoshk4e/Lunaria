@@ -172,7 +172,7 @@ public sealed partial class Player
             GlobalEventSub.AppointmentUnlock => UnlockedAppointmentCount(),
             GlobalEventSub.AffinityLevelCharCount => (ulong)Characters.All.Count(character =>
                 assets.Affinity.Level(character.CharacterId, 1) is not null && Affinities.Level(character.InstId) >= first),
-            GlobalEventSub.AffinityGiftCharCount => (ulong)Affinities.Save.Characters.Count(character => character.TotalGifts > 0),
+            GlobalEventSub.AffinityGiftCharCount => (ulong)Affinities.Save.Characters.Count(character => character.TotalGifts >= Math.Max(first, 1)),
             GlobalEventSub.AffinityAssistantPosCount => (ulong)Affinities.Save.VisitedAssistantPositions.Count,
             GlobalEventSub.AffinityAssistantStreakDay => Affinities.Save.BestOfficeInviteStreak,
             GlobalEventSub.AffinityMemoirCount => first == 0 ?

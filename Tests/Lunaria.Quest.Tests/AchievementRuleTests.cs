@@ -39,6 +39,29 @@ public sealed class AchievementRuleTests(QuestGameplayFixture fixture)
     }
 
     [Fact]
+    public void GiftGoalNeedsAllGiftsOnOneCharacter()
+    {
+        const uint giftGoal = 50405;
+        const uint gift = 21900003;
+        const uint goal = 100;
+        var player = new Player(1, fixture.Data);
+        player.Progress.QuestGate = _ => true;
+        var first = player.Characters.Add(player.Guid, 1003).InstId;
+        var second = player.Characters.Add(player.Guid, 1004).InstId;
+        player.Affinities.Load(new() {
+            Characters = [new(first) { TotalGifts = goal - 2 }, new(second) { TotalGifts = goal - 2 }]
+        }, uid => player.Characters.Get(uid)?.CharacterId);
+        player.Bag.Add(gift, 3);
+
+        Assert.Equal(0, player.GiveAffinityGifts(first, [new(gift, 1)], isInvite: false).Result);
+        Assert.Equal(0, player.GiveAffinityGifts(second, [new(gift, 1)], isInvite: false).Result);
+        Assert.Equal(0ul, Achievement(player, giftGoal).FinishTime);
+
+        Assert.Equal(0, player.GiveAffinityGifts(first, [new(gift, 1)], isInvite: false).Result);
+        Assert.NotEqual(0ul, Achievement(player, giftGoal).FinishTime);
+    }
+
+    [Fact]
     public void CompanionGoalTracksEachCharacterInSeconds()
     {
         const uint companionGoal = 50408;
