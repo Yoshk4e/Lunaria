@@ -52,5 +52,8 @@ public sealed class HandleFinEnterMap(ILogger<HandleFinEnterMap> logger)
 
         foreach (var outcome in outcomes)
             await ctx.NotifyAsync(outcome.AllNotifications).ConfigureAwait(false);
+
+        // The demo team of a finished dungeon stays on the field until the client has left its map.
+        ctx.Player.ReleaseExpiredTrials();
     }
 }
