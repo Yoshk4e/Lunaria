@@ -60,7 +60,9 @@ public sealed partial class Player
 
         var groups = assets.Dungeons.Groups.Where(row => Dungeons.GroupState(row.Id) != EnmDungeonsGroupState.EdgsDefault)
             .Select(row => row.Id).ToHashSet();
-        RedPoints.SyncDynamic(ServerRedPoint.DungeonGroup, groups.Select(id => (ulong)id));
+        // The Agenda never lists groups without an unlock condition, so their mark could not be cleared.
+        RedPoints.SyncDynamic(ServerRedPoint.DungeonGroup, assets.Dungeons.Groups
+            .Where(row => row.UnlockCondition != 0 && groups.Contains(row.Id)).Select(row => (ulong)row.Id));
         RedPoints.SyncDynamic(ServerRedPoint.DungeonNew, assets.Dungeons.Dungeons.Where(row =>
                 groups.Contains(row.DungeonGroupId) && Dungeons.GroupState(row.DungeonGroupId) == EnmDungeonsGroupState.EdgsUnlock
                 && IsGlobalConditionMet(row.UnlockCondition)
