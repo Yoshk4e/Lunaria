@@ -38,11 +38,9 @@ public sealed partial class Player
                 || !ItemEconomyAssets.AddAmount(rewards, entry.DesItemId, entry.DesItemCount))
                 return new((int)EnmTextCode.EnmTextWrongParam, index, [], [], []);
 
-            var balance = assets.Items.MoneyTypeOf(entry.SrcItemId) is {} money ?
-                (ulong)Math.Max(0, Wallet.Balance(money)) :
-                Bag.CountOf(entry.SrcItemId);
             // The Lua planner reserves original holdings; outputs cannot fund later entries in this batch.
-            if (balance < costs[entry.SrcItemId]) return new((int)EnmTextCode.EnmTextItemNotEnough, index, [], [], []);
+            if (SpendableItemCount(entry.SrcItemId) < costs[entry.SrcItemId])
+                return new((int)EnmTextCode.EnmTextItemNotEnough, index, [], [], []);
 
             results.Add(new()
                 { SrcItemId = entry.SrcItemId, SrcItemCount = (uint)cost, DesItemId = entry.DesItemId, DesItemCount = entry.DesItemCount });

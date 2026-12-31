@@ -35,7 +35,7 @@ public sealed partial class Player
         if (Characters.Count + Math.Min(multi ? GachaAssets.MultiDrawCount : 1, possibleNewCharacters) > CharacterManager.MaxCharacters)
             return ((int)EnmTextCode.EnmTextCountGroupLimit, null);
 
-        var cost = banner.Cost(multi, GachaCurrencyBalance);
+        var cost = banner.Cost(multi, SpendableItemCount);
         if (cost is null) return ((int)EnmTextCode.EnmTextGachaCostErr, null);
 
         var payment = assets.Items.SplitCosts(cost);
@@ -56,9 +56,6 @@ public sealed partial class Player
             assets.Gacha.Banners.Where(other => other.Family == banner.Family)
                 .Select(other => Gacha.PoolInfo(other.Id, now, GachaLocked(other.Id))).ToArray(), rewards));
     }
-
-    private ulong GachaCurrencyBalance(uint id) =>
-        assets.Items.MoneyTypeOf(id) is {} type ? (ulong)Math.Max(0, Wallet.Balance(type)) : Bag.CountOf(id);
 
     public SCGetPoolInfo GetPoolInfo(IEnumerable<uint> ids, DateTimeOffset now)
     {

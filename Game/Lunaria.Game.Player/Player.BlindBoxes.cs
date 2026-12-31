@@ -32,7 +32,7 @@ public sealed partial class Player
 
         var cost = config.CoinCosts[drawn.Count];
         var token = assets.BlindBoxes.Token;
-        if (OwnedItemCount(token) < cost) return new() { Result = (int)EnmTextCode.EnmTextBlindboxCoinNotEnough };
+        if (SpendableItemCount(token) < cost) return new() { Result = (int)EnmTextCode.EnmTextBlindboxCoinNotEnough };
 
         var prize = assets.BlindBoxes.Roll(activity, drawn, RandomSources.Loot)!;
         var payment = assets.Items.SplitCosts(cost == 0 ? [] : [new(token, cost)]);
