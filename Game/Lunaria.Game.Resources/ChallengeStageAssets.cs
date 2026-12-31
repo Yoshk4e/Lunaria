@@ -18,7 +18,7 @@ public sealed class ChallengeStageAssets
         _configs = data.PChallengeStageActivityConfig.Values.ToDictionary(row => row.ActivityId);
         _levels = data.PChallengeStageActivityLevel.Values.ToDictionary(row => row.Id);
         Rewards = data.PChallengeStageActivityReward.Values.OrderBy(row => row.Id).ToArray();
-        _rewards = Rewards.ToDictionary(row => row.Id, row => data.FixedSystemRewards(row.Drop));
+        _rewards = Rewards.ToDictionary(row => row.Id, row => data.SystemDrops.RequireFixedRewards(row.Drop));
 
         if (_levels.Values.Any(row => !_configs.ContainsKey(row.ActivityId) || row.PreLevelId != 0
                                                                             && (!_levels.TryGetValue(row.PreLevelId, out var previous) ||

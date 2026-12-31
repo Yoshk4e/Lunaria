@@ -25,7 +25,7 @@ public sealed class NewspaperAssets
 
         StartTime = DateTimeOffset.ParseExact(constants[NewspaperConstant.StartDate], "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
             DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal).ToUnixTimeSeconds();
-        Reward = data.FixedSystemRewards(uint.Parse(constants[NewspaperConstant.RewardId], CultureInfo.InvariantCulture));
+        Reward = data.SystemDrops.RequireFixedRewards(uint.Parse(constants[NewspaperConstant.RewardId], CultureInfo.InvariantCulture));
 
         if (RefreshDays == 0 || StartTime < 0 || StartTime > uint.MaxValue || SlotCount != (uint)EnmSizeLimit.NewspaperSlotCount
             || _messages.Count > (int)EnmSizeLimit.MaxNewspaperMessageNum

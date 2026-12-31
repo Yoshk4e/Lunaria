@@ -27,7 +27,7 @@ public sealed class HuntAssets
         _boards = data.PHuntRefreshBoardTable.Values.ToDictionary(row => row.Id);
         _speedCosts = data.PHuntRefreshCostConfigTable.Values.ToDictionary(row => row.Id);
         _weights = data.PHuntRefreshWeightConfigTable.Values.ToDictionary(row => row.Id, row => row.Weight);
-        _rewards = _hunts.Values.ToDictionary(row => row.Id, row => data.FixedSystemRewards(row.DropId));
+        _rewards = _hunts.Values.ToDictionary(row => row.Id, row => data.SystemDrops.RequireFixedRewards(row.DropId));
         QuestIds = _nodes.Values.Where(row => row.TaskType == TaskAssets.Wanted).Select(row => row.TaskId).ToHashSet();
 
         _tasks = _nodes.Values.Select(row => (row.TaskType, row.TaskId)).ToHashSet();

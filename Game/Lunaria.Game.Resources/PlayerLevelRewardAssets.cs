@@ -19,7 +19,7 @@ public sealed class PlayerLevelRewardAssets
             .GroupBy(row => row.RequireTeamLevel).ToDictionary(group => group.Key, group => group.OrderBy(row => row.Id).First());
 
         _levels = data.PTeamLevelTable.Values.ToDictionary(row => row.Id, row => new PlayerLevelReward(row.Id,
-            milestones.GetValueOrDefault(row.Id)?.RequestTaskId ?? 0, data.FixedSystemRewards(row.LevelRewardDrop)));
+            milestones.GetValueOrDefault(row.Id)?.RequestTaskId ?? 0, data.SystemDrops.RequireFixedRewards(row.LevelRewardDrop)));
 
         if (_levels.Count > (int)EnmSizeLimit.MaxPlayerLevelRewardClaimedLen || milestones.Keys.Any(level => !_levels.ContainsKey(level))
                                                                              || milestones.Values.Any(row =>

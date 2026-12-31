@@ -401,6 +401,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
     public TalentAssets Talents { get; private set; } = null!;
     public GuideAssets Guides { get; private set; } = null!;
     public DropAssets Drops { get; private set; } = null!;
+    public SystemDropAssets SystemDrops { get; private set; } = null!;
     public MailAssets Mail { get; private set; } = null!;
     public LimitAssets Limits { get; private set; } = null!;
     public StaminaExchangeAssets StaminaExchanges { get; private set; } = null!;
@@ -504,6 +505,7 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Progression = new ProgressionAssets(PLevelUpExpTable, PTeamLevelTable, PWorldLevelTable);
         TeamExpAwards = new TeamExpAssets(PTeamExpAwardTable);
         Items = new ItemAssets(PItemTable, PItemTypeTable, PMoneyTable, PCharacterConstConfig);
+        SystemDrops = new SystemDropAssets(PDropTableSystem.Values, Items);
         CharacterSkins = new CharacterSkinAssets(this);
         ItemEconomy = new ItemEconomyAssets(this);
         Inventory = new InventoryAssets(PBagTable, PItemTypeTable, PItemTable);
@@ -683,26 +685,6 @@ public sealed class GameData(string assetsDir, ILogger<GameData>? logger = null)
         Starter = new StarterAssets(SPlayerIniTable, Maps, Items, Characters, GlobalConfig, Tasks, PCharacterConstConfig);
 
         return Task.CompletedTask;
-    }
-
-    internal IReadOnlyList<ItemGrant> FixedSystemRewards(uint id)
-    {
-        var row = PDropTableSystem.Values.SingleOrDefault(row => row.Id == id);
-
-        if (row is null || row.SubDrops.Count != 0 || row.DropGroupId.Count != 0)
-            throw new ResourceException("P_DropTable_System.json", $"Drop {id} is missing or requires unresolved random groups");
-
-        var rewards = RewardStrings.Parse(id, row.FixedDrop).Select(item => Items.Exists(item.ItemId) ?
-            item :
-            item with {
-                ItemId = Items.CurrencyItemFor(checked((int)item.ItemId))
-                         ?? throw new ResourceException("P_DropTable_System.json", $"Unknown item or currency alias {item.ItemId}")
-            }).ToArray();
-
-        if (rewards.Length == 0)
-            throw new ResourceException("P_DropTable_System.json", $"Drop {id} has no usable fixed rewards");
-
-        return rewards;
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;

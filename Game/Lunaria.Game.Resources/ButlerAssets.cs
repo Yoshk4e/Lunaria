@@ -88,16 +88,16 @@ public sealed class ButlerAssets
             if (row.SkillEffectType != ButlerSkillEffect.GainItem) continue;
 
             var dropId = Periodic(row).DropId;
-            var drop = data.PDropTableSystem.Values.SingleOrDefault(drop => drop.Id == dropId);
+            var rewards = data.SystemDrops.FixedRewards(dropId);
 
-            if (drop is null || drop.FixedDrop.Count == 0 || drop.SubDrops.Count != 0 || drop.DropGroupId.Count != 0)
+            if (rewards is not { Count: > 0 })
             {
                 if (!_rewardPools.Exists(dropId))
                     throw new ResourceException("butler-rewards.json", $"missing periodic payout {dropId}");
 
                 continue;
             }
-            _drops[row.Id] = RewardStrings.Parse(dropId, drop.FixedDrop);
+            _drops[row.Id] = rewards;
 
             if (_drops[row.Id].Any(item => !data.Items.Exists(item.ItemId)))
                 throw new ResourceException("P_DropTable_System.json", $"invalid periodic payout {dropId}");

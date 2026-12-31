@@ -21,7 +21,7 @@ public sealed class AbyssAssets
         _rooms = data.PAbyssRoomTable.Values.ToDictionary(row => row.Id);
         _targets = data.PAbyssTargetTaskTable.Values.ToDictionary(row => row.Id);
         Rewards = data.PAbyssRewardTable.Values.OrderBy(row => row.Star).ThenBy(row => row.Id).ToArray();
-        _rewards = Rewards.ToDictionary(row => row.Id, row => data.FixedSystemRewards(row.Drop));
+        _rewards = Rewards.ToDictionary(row => row.Id, row => data.SystemDrops.RequireFixedRewards(row.Drop));
 
         _windows = All.ToDictionary(row => row.Id, row => new ActivityWindow(ParseTime(row.StartTime, row.StartTimeType),
             ParseTime(row.EndTime, row.EndTimeType)?.AddSeconds(1)));
