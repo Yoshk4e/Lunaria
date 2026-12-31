@@ -2,6 +2,7 @@ using System.Text.Json;
 using Lunaria.Game.Player;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Msg;
 using Xunit;
 
@@ -78,6 +79,20 @@ public sealed class HouseUnlockTests(QuestGameplayFixture fixture)
         Assert.Contains(restored.DrainGameplayChanges().OfType<SCUpdateHouseInfoNtf>(),
             update => update.HouseList.Any(house => house.HouseId == OldTower && house.State == EnmHouseState.Unlocked));
         Assert.Equal(0, restored.BuyHouse(OldTower).Code);
+    }
+
+    [Fact]
+    public void OnlyLandmarksUseTheAssistanceCap()
+    {
+        var player = WithPizzeria(level: 1);
+        var now = player.UtcNow.ToUnixTimeSeconds();
+        var houses = fixture.Data.Houses.All.Where(house => fixture.Data.HouseDispatch.Get(house.Id) is not null)
+            .OrderByDescending(house => house.HouseType == HouseType.Landmark).ToArray();
+        player.Houses.Load(houses.Select(house => new HouseState(house.Id, EnmHouseState.Open, 1, now, 0) { IntelAnchor = now }).ToArray(), null);
+        player.Houses.Character = uid => new HouseCharacter((uint)uid, 1, 1, 1);
+        Assert.True(houses.Length > fixture.Data.Houses.Grade(1)!.DispatchLimit);
+
+        for (var i = 0; i < houses.Length; i++) Assert.Equal(0, player.DispatchHouse(houses[i].Id, [(ulong)i + 1]).Code);
     }
 
     [Fact]
