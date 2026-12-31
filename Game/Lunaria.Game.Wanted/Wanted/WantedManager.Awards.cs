@@ -23,7 +23,7 @@ public sealed partial class WantedManager : TrackedObject
             if (type is EWantedAwardType.AddCoinTypeA or EWantedAwardType.AddCoinTypeB)
             {
                 var currency = rule.Currency == WantedCurrencySource.Run ?
-                    assets.Wanted.Poster(assets.Wanted.Entry(run.EntryId)!.WantedPosterId)!.CurrencyId :
+                    assets.Wanted.PosterForEntry(run.EntryId)!.CurrencyId :
                     rule.CurrencyItemId;
 
                 if (rule.Amount == 0 || !assets.Items.Exists(currency))

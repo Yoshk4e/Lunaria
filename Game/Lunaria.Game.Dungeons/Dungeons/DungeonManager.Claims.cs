@@ -36,7 +36,7 @@ public sealed partial class DungeonManager
 
     public uint RemainingClaims(ulong id, DateTimeOffset now)
     {
-        var type = assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(id)!.DungeonTypeId)!;
+        var type = assets.Dungeons.TypeForDungeon(id)!;
         var (day, week) = RemainingAttempts(type.Id, now);
         return type.LimitType switch { DungeonLimit.Day => day, DungeonLimit.Week => week, _ => 0 };
     }
@@ -62,12 +62,12 @@ public sealed partial class DungeonManager
     }
 
     private uint ClaimMultiplier(ulong id, EnmRewardGetMethod method) => method == EnmRewardGetMethod.EnmRewardGetMulti ?
-        assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(id)!.DungeonTypeId)!.MultiReward :
+        assets.Dungeons.TypeForDungeon(id)!.MultiReward :
         1;
 
     public ulong ClaimCost(ulong id, EnmRewardGetMethod method) => method == EnmRewardGetMethod.EnmRewardGetGiveup ?
         0 :
-        (ulong)assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(id)!.DungeonTypeId)!.VitalityCost
+        (ulong)assets.Dungeons.TypeForDungeon(id)!.VitalityCost
         * _pending[id].ContinuousTimes * ClaimMultiplier(id, method);
 
     public (IReadOnlyList<ItemGrant> Base, IReadOnlyList<ItemGrant> Extra) Claim(

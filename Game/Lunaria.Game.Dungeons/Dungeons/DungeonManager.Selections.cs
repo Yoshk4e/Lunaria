@@ -37,7 +37,7 @@ public sealed partial class DungeonManager
 
     public uint MaxContinuousTimes(ulong id, DateTimeOffset now)
     {
-        var instance = assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(id)!.DungeonTypeId)!;
+        var instance = assets.Dungeons.TypeForDungeon(id)!;
         if (instance.Type == DungeonKind.Week) return 1;
 
         var (day, week) = RemainingAttempts(instance.Id, now);
@@ -118,7 +118,7 @@ public sealed partial class DungeonManager
         if (_current is {} current) return current.DungeonId == id ? 0 : (int)EnmTextCode.EnmTextDungeonsIn;
         if (_lastRun?.DungeonId != id) return (int)EnmTextCode.EnmTextDungeonsNotIn;
 
-        var instance = assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(id)!.DungeonTypeId)!;
+        var instance = assets.Dungeons.TypeForDungeon(id)!;
         return _lastVictory && !instance.BRepeatSupport ? (int)EnmTextCode.EnmTextDungeonsFail : 0;
     }
 

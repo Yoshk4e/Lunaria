@@ -30,7 +30,7 @@ public sealed partial class Player
         var (items, extra) = Dungeons.Claim(id, method, RandomSources.Loot, UtcNow);
 
         var multiplier = method == EnmRewardGetMethod.EnmRewardGetMulti ?
-            assets.Dungeons.TypeInstance(assets.Dungeons.Dungeon(id)!.DungeonTypeId)!.MultiReward :
+            assets.Dungeons.TypeForDungeon(id)!.MultiReward :
             1u;
 
         var activity = method == EnmRewardGetMethod.EnmRewardGetGiveup ?

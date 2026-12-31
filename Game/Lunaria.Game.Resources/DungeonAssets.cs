@@ -48,8 +48,9 @@ public sealed class DungeonAssets
     public IEnumerable<PRepeatableDungeonsGroupTable> Groups => _groups.Values.OrderBy(row => row.Id);
     public PRepeatableDungeonsTable? Dungeon(ulong id) => _dungeons.GetValueOrDefault(id);
     public PDungeonsTypeTable? TypeInstance(uint id) => _types.GetValueOrDefault(id);
+    public PDungeonsTypeTable? TypeForDungeon(ulong id) => Dungeon(id) is {} row ? TypeInstance(row.DungeonTypeId) : null;
     public PRepeatableDungeonsGroupTable? Group(uint id) => _groups.GetValueOrDefault(id);
-    public DungeonKind? KindOf(ulong id) => Dungeon(id) is {} row ? TypeInstance(row.DungeonTypeId)?.Type : null;
+    public DungeonKind? KindOf(ulong id) => TypeForDungeon(id)?.Type;
     public bool IsDungeonMap(ulong mapId) => _dungeons.Values.Any(row => row.MapId == mapId);
     public PHordeTable? Horde(ulong id) => KindOf(id) == DungeonKind.ZombieWave ? _hordes.GetValueOrDefault(id) : null;
 
