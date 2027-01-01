@@ -55,21 +55,20 @@ public sealed partial class AffinityAssets
 
     public AffinityScenarioPool? Scenarios(uint character, uint location) => _scenarios.GetValueOrDefault((character, location));
 
-    public bool LocationUnlocked(uint character, uint level, uint location) => _levels.Values
-        .Any(row => row.CharacterId == character && row.Level <= level && row.UnlockLocationId.Contains(location));
+    public bool LocationUnlocked(uint character, uint level, uint location) =>
+        _progressions.GetValueOrDefault(character)?.LocationUnlocked(level, location) ?? false;
 
     public PAffinityInteractionReward? Date(uint id) => _dates.GetValueOrDefault(id);
     public IReadOnlyList<PAffinityInteractionReward> DatesForPrimaryTask(uint task) => _datesByPrimaryTask.GetValueOrDefault(task) ?? [];
     public IReadOnlyList<ItemGrant> DateRewards(uint id) => _dateRewards[id];
 
-    public bool DateUnlocked(uint character, uint level, uint id) => _levels.Values
-        .Any(row => row.CharacterId == character && row.Level <= level && row.UnlockAppointment.Contains(id));
+    public bool DateUnlocked(uint character, uint level, uint id) =>
+        _progressions.GetValueOrDefault(character)?.DateUnlocked(level, id) ?? false;
 
     public bool IsDateTask(uint task) => _dateTasks.Contains(task);
 
     public uint CharacterTask(uint character) => _characterTasks.GetValueOrDefault(character);
 
-    public IReadOnlyList<uint> Readable(uint character, uint level, AffinityReadKind kind) => _levels.Values
-        .Where(row => row.CharacterId == character && row.Level <= level)
-        .SelectMany(row => kind == AffinityReadKind.Intel ? row.UnlockIntel : row.UnlockVoices).Distinct().Order().ToArray();
+    public IReadOnlyList<uint> Readable(uint character, uint level, AffinityReadKind kind) =>
+        _progressions.GetValueOrDefault(character)?.Readable(level, kind) ?? [];
 }
