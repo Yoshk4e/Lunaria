@@ -66,10 +66,11 @@ public sealed class SignGiftTests(QuestGameplayFixture fixture)
         Assert.Equal(2, second.GotItems.Count);
 
         clock.Now = Start.AddDays(6);
+        Assert.Equal(3u, Assert.Single(player.SignGiftData().Gifts).TotalDays);
         Assert.Equal(3u, player.ClaimSignGift(Gift).Gift.TotalDays);
         clock.Now = Start.AddDays(7);
         Assert.Equal((int)EnmTextCode.EnmTextSignGiftNoClaimable, player.ClaimSignGift(Gift).Result);
-        Assert.Equal(3u, Assert.Single(player.SignGiftData().Gifts).TotalDays);
+        Assert.Empty(player.SignGiftData().Gifts);
     }
 
     [Fact]

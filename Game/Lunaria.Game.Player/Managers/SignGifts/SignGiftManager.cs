@@ -17,7 +17,8 @@ public sealed partial class SignGiftManager(SignGiftAssets assets) : TrackedObje
     [Tracked] private partial SignGiftSave _state { get; set; }
     public SignGiftSave Save => _state;
 
-    public SCSignGiftListRsp Query() => new() { Gifts = { assets.Ids.Select(Info) } };
+    /// <summary>The client shows every listed gift, so a fully claimed one is left out.</summary>
+    public SCSignGiftListRsp Query() => new() { Gifts = { assets.Ids.Where(id => !IsFinished(id)).Select(Info) } };
 
     public int CheckPurchase(uint id) => !assets.Contains(id) ? (int)EnmTextCode.EnmTextSignGiftIdInvalid
         : State(id) is not null ? (int)EnmTextCode.EnmTextSignGiftAlreadyPurchased : 0;
@@ -83,6 +84,8 @@ public sealed partial class SignGiftManager(SignGiftAssets assets) : TrackedObje
         _state = state;
         AcceptLoadedState();
     }
+
+    private bool IsFinished(uint id) => State(id) is {} state && state.ClaimedThrough >= assets.LastDay(id);
 
     private SignGiftState? State(uint id) => _state.Purchased.FirstOrDefault(row => row.GiftId == id);
 
