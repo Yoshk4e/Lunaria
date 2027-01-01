@@ -51,6 +51,7 @@ public sealed class WantedAssets
     private readonly Dictionary<uint, PWantedPosterCreatureTable> _creatures = [];
     private readonly Dictionary<uint, PWantedPosterEffect> _effects = [];
     private readonly Dictionary<uint, PWantedPosterEntryTable> _entries = [];
+    private readonly Dictionary<uint, IReadOnlyList<PWantedPosterEntryTable>> _entriesByPoster;
     private readonly Dictionary<uint, PWantedPosterEventTable> _events = [];
     private readonly Dictionary<uint, PWPRoomTable> _roomEntrances = [];
     private readonly Dictionary<uint, PWantedPosterNPC> _npcs = [];
@@ -250,15 +251,21 @@ public sealed class WantedAssets
                         "P_WantedPosterProcessTable.json", $"entry {entry.Id} references empty route {route}");
             }
         }
+
+        _entriesByPoster = _entries.Values.GroupBy(row => row.WantedPosterId)
+            .ToDictionary(group => group.Key,
+                group => (IReadOnlyList<PWantedPosterEntryTable>)Array.AsReadOnly(group.OrderBy(row => row.Difficulty).ToArray()));
+        AllPosters = Array.AsReadOnly(_entriesByPoster.Keys.Order().ToArray());
+        AllRelics = Array.AsReadOnly(_relics.Values.OrderBy(row => row.Id).ToArray());
+        AllCreatures = Array.AsReadOnly(_creatures.Values.OrderBy(row => row.Id).ToArray());
+        AllBlesses = Array.AsReadOnly(_blesses.Values.OrderBy(row => row.Id).ToArray());
     }
 
-    public IReadOnlyList<uint> AllPosters =>
-        _entries.Values.Select(row => row.WantedPosterId).Distinct().Order().ToList();
+    public IReadOnlyList<uint> AllPosters { get; }
 
-    public IReadOnlyList<PWantedPosterRelicTable> AllRelics => _relics.Values.OrderBy(row => row.Id).ToList();
+    public IReadOnlyList<PWantedPosterRelicTable> AllRelics { get; }
 
-    public IReadOnlyList<PWantedPosterCreatureTable> AllCreatures =>
-        _creatures.Values.OrderBy(row => row.Id).ToList();
+    public IReadOnlyList<PWantedPosterCreatureTable> AllCreatures { get; }
 
     public uint CreatureMaxCount => _config[WantedConstant.CreatureMaxCount];
     public uint GemEvolutionListLength => _config[WantedConstant.GemEvolutionListLength];
@@ -318,7 +325,7 @@ public sealed class WantedAssets
     public PWantedPosterTable? PosterForEntry(uint entryId) => Entry(entryId) is {} entry ? Poster(entry.WantedPosterId) : null;
     public SWantedPosterAwardTable? Award(uint id) => _awards.GetValueOrDefault(id);
     public IReadOnlyCollection<SWantedPosterAwardTable> Awards => _awards.Values;
-    public IReadOnlyList<PWantedPosterBlessTable> AllBlesses => _blesses.Values.OrderBy(b => b.Id).ToArray();
+    public IReadOnlyList<PWantedPosterBlessTable> AllBlesses { get; }
     public PWantedPosterEntryTable? Entry(uint id) => _entries.GetValueOrDefault(id);
     public IReadOnlyList<ItemGrant> FirstClearRewards(uint entryId) => _firstClearRewards[entryId];
     public PWantedPosterEventTable? Event(uint id) => _events.GetValueOrDefault(id);
@@ -387,7 +394,7 @@ public sealed class WantedAssets
     public PWantedPosterStepCountTable? StepCount(uint entryId, uint step) => _stepCounts.GetValueOrDefault((entryId, step));
 
     public IReadOnlyList<PWantedPosterEntryTable> EntriesOf(uint posterId) =>
-        _entries.Values.Where(row => row.WantedPosterId == posterId).OrderBy(row => row.Difficulty).ToList();
+        _entriesByPoster.GetValueOrDefault(posterId) ?? [];
 
     public IReadOnlyList<PWantedPosterProcessTable> StepsOf(uint routeId, uint step) =>
         _steps.GetValueOrDefault((routeId, step)) ?? [];
