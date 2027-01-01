@@ -23,11 +23,11 @@ public sealed partial class TaskManager
         if (assets.TaskAcceptance.Condition(id) is null) return (int)EnmTextCode.EnmTextTaskAcceptCondNotFound;
         if (!assets.TaskAcceptance.ClientReport(id)) return (int)EnmTextCode.EnmTextTaskAcceptCondNotClientType;
 
-        var related = assets.TaskAcceptance.All.Where(row => row.AcceptConditionIdList.Contains(id)).ToArray();
+        var related = assets.TaskAcceptance.TasksForCondition(id);
         var pending = related.Where(row => _acceptance.ContainsKey((row.TaskType, row.TaskId))).ToArray();
 
         if (pending.Length == 0)
-            return (int)(related.Length > 0 &&
+            return (int)(related.Count > 0 &&
                          related.All(row => IsProcessing(row.TaskType, row.TaskId) || IsFinished(row.TaskType, row.TaskId)) ?
                 EnmTextCode.EnmTextTaskAcceptCondAllTasksAccepted :
                 EnmTextCode.EnmTextTaskAcceptCondNotInUnlockedTask);
