@@ -12,6 +12,7 @@ public sealed class SettingAssets
     // s_CSM_GSC_GameSettingCenter.lua: LocalCacheInfo.GAME_SETTING_VERSION.
     public const uint CurrentVersion = 1;
     private readonly Dictionary<uint, CSettingConfig> _settings;
+    private readonly Dictionary<SettingModule, IReadOnlyList<CSettingConfig>> _settingsByModule;
     private readonly Dictionary<uint, CSettingTypeDiscreteDisplay> _discrete;
     private readonly Dictionary<uint, CSettingTypeInputKeyDisplay> _keys;
 
@@ -27,10 +28,12 @@ public sealed class SettingAssets
             if (!Enum.IsDefined(row.SubType) || !Enum.IsDefined(row.Type) || !ValidValue(row, row.Default))
                 throw new ResourceException("C_SettingConfig.json", $"invalid server setting {row.Id}");
         }
+        _settingsByModule = _settings.Values.GroupBy(row => row.SubType)
+            .ToDictionary(group => group.Key,
+                group => (IReadOnlyList<CSettingConfig>)Array.AsReadOnly(group.OrderBy(row => row.Id).ToArray()));
     }
 
-    public IEnumerable<CSettingConfig> OfModule(SettingModule module) =>
-        _settings.Values.Where(row => row.SubType == module).OrderBy(row => row.Id);
+    public IReadOnlyList<CSettingConfig> OfModule(SettingModule module) => _settingsByModule.GetValueOrDefault(module) ?? [];
 
     public bool Valid(SettingModule module, uint key, string value) => _settings.TryGetValue(key, out var row)
                                                                        && row.SubType == module && (value.Length == 0 || value == row.Default
