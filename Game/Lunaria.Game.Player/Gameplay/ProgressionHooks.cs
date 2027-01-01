@@ -29,6 +29,7 @@ internal sealed class ProgressionHooks :
 {
     public void Handle(Player p, AttendanceChanged e, PlayerChanges changes)
     {
+        p.RecordDailyLogin();
         p.RecordBigMonthCardAttendance();
         ReconcileAttendance(p, changes);
     }

@@ -31,8 +31,8 @@ public sealed partial class Player
         RetryStoredCreatures();
         RetryStoredMotives(now);
 
-        if (DailyMissions.AdvanceTime(now))
-            messages.Add(new SCDailyMissionNtf { Data = DailyMissions.ToDailyMissionData(now) });
+        // Queued, because the returned messages are sent last and would undo the login recorded below.
+        ResetDailyMissionsIfDue();
 
         if (Limits.Refresh(now) > 0)
             messages.Add(new SCLimitGroupNtf { Groups = { Limits.Groups(now) } });
