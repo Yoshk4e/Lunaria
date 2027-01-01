@@ -6,6 +6,7 @@ namespace Lunaria.Game.Resources;
 public sealed class TaskAcceptanceAssets
 {
     private readonly Dictionary<(uint Type, uint Task), PTaskAcceptTable> _tasks;
+    private readonly Dictionary<uint, IReadOnlyList<PTaskAcceptTable>> _tasksByCondition;
     private readonly Dictionary<uint, PTaskAcceptCond> _conditions;
     private readonly Dictionary<TaskAcceptConditionType, PTaskAcceptCondType> _types;
     private readonly Dictionary<uint, DateTimeOffset> _times = [];
@@ -30,9 +31,15 @@ public sealed class TaskAcceptanceAssets
                                                                  || row.AcceptConditionIdList.Any(id => !_conditions.ContainsKey(id)))
                 throw new ResourceException("P_TaskAcceptTable.json", $"invalid acceptance rule {row.Id}");
         }
+
+        All = Array.AsReadOnly(_tasks.Values.OrderBy(row => row.TaskType).ThenBy(row => row.TaskId).ToArray());
+        _tasksByCondition = All.SelectMany(rule => rule.AcceptConditionIdList.Select(id => new { Condition = id, Rule = rule }))
+            .GroupBy(entry => entry.Condition)
+            .ToDictionary(group => group.Key, group => (IReadOnlyList<PTaskAcceptTable>)Array.AsReadOnly(group.Select(entry => entry.Rule).ToArray()));
     }
 
-    public IEnumerable<PTaskAcceptTable> All => _tasks.Values.OrderBy(row => row.TaskType).ThenBy(row => row.TaskId);
+    public IReadOnlyList<PTaskAcceptTable> All { get; }
+    public IReadOnlyList<PTaskAcceptTable> TasksForCondition(uint condition) => _tasksByCondition.GetValueOrDefault(condition) ?? [];
     public PTaskAcceptTable? Get(uint type, uint task) => _tasks.GetValueOrDefault((type, task));
     public PTaskAcceptCond? Condition(uint id) => _conditions.GetValueOrDefault(id);
     public bool ClientReport(uint id) => _types[_conditions[id].ConditionType].ClientReport == 1;
