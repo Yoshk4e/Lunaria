@@ -35,8 +35,8 @@ public sealed partial class AffinityAssets
 
     public PAffinityEvent Event(AffinityEventType type) => _events[type];
 
-    public bool AnimationUnlocked(uint character, uint level, uint action) => action != 0 && _levels.Values
-        .Any(row => row.CharacterId == character && row.Level <= level && row.UnlockAnimation.Contains(action));
+    public bool AnimationUnlocked(uint character, uint level, uint action) => action != 0 &&
+        (_progressions.GetValueOrDefault(character)?.AnimationUnlocked(level, action) ?? false);
 
     public uint CouplePhoto(uint character, uint action) => _couplePhotos.GetValueOrDefault((character, action));
     public bool IsFollowAction(uint action) => _followActions.Contains(action);

@@ -17,6 +17,7 @@ public sealed record AffinityGiftPolicy
 public sealed partial class AffinityAssets
 {
     private readonly Dictionary<(uint Character, uint Level), PAffinityLevel> _levels;
+    private readonly Dictionary<uint, AffinityProgression> _progressions;
     private readonly Dictionary<uint, PAffinityGift> _gifts;
     private readonly Dictionary<AffinityConstant, uint> _constants;
     private readonly Dictionary<(uint Character, uint Level), IReadOnlyList<ItemGrant>> _rewards;
@@ -58,6 +59,9 @@ public sealed partial class AffinityAssets
                 character.OrderBy(row => row.Level).Where((row, index) => row.Level != index + 1).Any())
                 throw new ResourceException("P_AffinityLevel.json", $"invalid affinity ladder for {character.Key}");
 
+        _progressions = _levels.Values.GroupBy(row => row.CharacterId)
+            .ToDictionary(group => group.Key, group => new AffinityProgression(group));
+
         if (!Enum.IsDefined(_policy.ReturnGifts) || !Enum.IsDefined(_policy.ExtraGifts)
                                                  || Setting(AffinityConstant.ReturnGiftAffinityThreshold) == 0 ||
                                                  Setting(AffinityConstant.EfficiencyUpAffinityThreshold) == 0
@@ -82,11 +86,11 @@ public sealed partial class AffinityAssets
 
     public bool Unlocked(uint character, Func<uint, bool> condition) => _revealConditions.TryGetValue(character, out var id) && condition(id);
 
-    public ulong TotalExp(uint character, uint level, uint exp) => checked(_levels.Values
-        .Where(row => row.CharacterId == character && row.Level < level)
-        .Aggregate(0UL, (sum, row) => checked(sum + row.Exp)) + exp);
+    public ulong TotalExp(uint character, uint level, uint exp) =>
+        checked((_progressions.GetValueOrDefault(character)?.TotalExp(level) ?? 0UL) + exp);
 
-    public IReadOnlyList<ItemGrant> Rewards(uint character, uint after, uint through) => _levels.Values
-        .Where(row => row.CharacterId == character && row.Level > after && row.Level <= through).OrderBy(row => row.Level)
+    public IReadOnlyList<ItemGrant> Rewards(uint character, uint after, uint through) =>
+        (_progressions.GetValueOrDefault(character)?.Levels ?? [])
+        .Where(row => row.Level > after && row.Level <= through)
         .SelectMany(row => _rewards[(character, row.Level)]).ToArray();
 }
