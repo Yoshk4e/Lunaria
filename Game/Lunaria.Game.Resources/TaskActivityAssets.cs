@@ -7,9 +7,11 @@ public sealed class TaskActivityAssets
 {
     private readonly Dictionary<uint, PActivityTaskTable> _tasks;
     private readonly Dictionary<uint, PActivityTaskGroupTable> _groups;
+    private readonly Dictionary<uint, IReadOnlyList<PActivityTaskTable>> _tasksByGroup;
+    private readonly Dictionary<uint, IReadOnlyList<PActivityTaskGroupTable>> _groupsByActivity;
     private readonly Dictionary<uint, IReadOnlyList<ItemGrant>> _rewards;
     private readonly ActivityAssets _activities;
-    public IEnumerable<PActivityTaskGroupTable> Groups => _groups.Values.OrderBy(row => row.Id);
+    public IReadOnlyList<PActivityTaskGroupTable> Groups { get; }
     public IEnumerable<EventRequirement> Requirements =>
         _tasks.Values.Select(row => new EventRequirement(row.SubType, row.NeedCount, row.Args));
 
@@ -19,6 +21,12 @@ public sealed class TaskActivityAssets
         _tasks = data.PActivityTaskTable.Values.ToDictionary(row => row.Id);
         _groups = data.PActivityTaskGroupTable.Values.ToDictionary(row => row.Id);
         _rewards = _tasks.Values.ToDictionary(row => row.Id, row => RewardStrings.ParseItems(row.Id, row.Reward, data.Items));
+        Groups = Array.AsReadOnly(_groups.Values.OrderBy(row => row.Id).ToArray());
+        _groupsByActivity = Groups.GroupBy(row => row.ActivityId)
+            .ToDictionary(group => group.Key, group => (IReadOnlyList<PActivityTaskGroupTable>)Array.AsReadOnly(group.ToArray()));
+        _tasksByGroup = _tasks.Values.GroupBy(row => row.GroupId)
+            .ToDictionary(group => group.Key,
+                group => (IReadOnlyList<PActivityTaskTable>)Array.AsReadOnly(group.OrderBy(row => row.Id).ToArray()));
 
         if (_tasks.Values.Any(row => row.NeedCount == 0 || row.NeedCount > uint.MaxValue || !_groups.ContainsKey(row.GroupId))
             || Groups.Any(row => _activities.Get(row.ActivityId)?.Type != ActivityType.Task
@@ -30,10 +38,12 @@ public sealed class TaskActivityAssets
 
     public PActivityTaskTable? Task(uint id) => _tasks.GetValueOrDefault(id);
     public PActivityTaskGroupTable? Group(uint id) => _groups.GetValueOrDefault(id);
-    public bool HasActivity(uint id) => Groups.Any(row => row.ActivityId == id);
+    public bool HasActivity(uint id) => _groupsByActivity.ContainsKey(id);
+
+    public IReadOnlyList<PActivityTaskGroupTable> GroupsForActivity(uint activity) => _groupsByActivity.GetValueOrDefault(activity) ?? [];
 
     public IReadOnlyList<PActivityTaskTable> Tasks(uint group) =>
-        _tasks.Values.Where(row => row.GroupId == group).OrderBy(row => row.Id).ToArray();
+        _tasksByGroup.GetValueOrDefault(group) ?? [];
 
     public IReadOnlyList<ItemGrant> Rewards(uint id) => _tasks[id].RewardAbandon == ActivityTaskRewardMode.DisplayOnly ? [] : _rewards[id];
 

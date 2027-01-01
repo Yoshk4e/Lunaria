@@ -44,8 +44,8 @@ public sealed partial class TaskActivityManager(TaskActivityAssets assets) : Tra
         IsFinished = State(id).Progress >= assets.Task(id)!.NeedCount, HasClaimed = State(id).Claimed
     };
 
-    public IReadOnlyList<TaskActivityData> Query(uint activity, DateTimeOffset now) => assets.Groups
-        .Where(group => group.ActivityId == activity && assets.GroupOpen(group, now)).SelectMany(group => assets.Tasks(group.Id))
+    public IReadOnlyList<TaskActivityData> Query(uint activity, DateTimeOffset now) => assets.GroupsForActivity(activity)
+        .Where(group => assets.GroupOpen(group, now)).SelectMany(group => assets.Tasks(group.Id))
         .Select(row => TaskData(row.Id)).ToArray();
 
     public IReadOnlyList<uint> Claimable(uint activity, DateTimeOffset now) => Query(activity, now)
@@ -53,7 +53,7 @@ public sealed partial class TaskActivityManager(TaskActivityAssets assets) : Tra
         .Select(row => row.ActivityTaskId).ToArray();
 
     public bool IsComplete(uint activity) => assets.HasActivity(activity)
-                                             && assets.Groups.Where(group => group.ActivityId == activity).All(group =>
+                                             && assets.GroupsForActivity(activity).All(group =>
                                                  group.ResetDuration == 0
                                                  && assets.Tasks(group.Id).All(task => State(task.Id).Claimed
                                                                                        || task.RewardAbandon ==
