@@ -25,6 +25,8 @@ public sealed record RewardDelivery
     public IReadOnlyList<CmdMotiveData> NewMotives { get; init; } = [];
     /// <summary>Character card and motive items added to the roster rather than the bag, for the reward screens.</summary>
     public IReadOnlyList<ItemGrant> Enrolled { get; init; } = [];
+    /// <summary>Motive items obtained before this delivery, for the "new" mark on the reward screens.</summary>
+    public IReadOnlySet<uint> KnownMotives { get; init; } = new HashSet<uint>();
     public IReadOnlyList<uint> ChangedBattlePasses { get; init; } = [];
     public int? Stamina { get; init; }
 

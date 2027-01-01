@@ -11,7 +11,7 @@ public sealed partial class Player
     {
         var grants = new List<ItemGrant>();
         var newcomers = new List<CharacterData>();
-        var seenMotives = Motives.All.Select(motive => motive.ItemId).ToHashSet();
+        var seenMotives = ObtainedMotives();
         var results = new SCPreciousAwardShowNtf { Source = reason };
 
         foreach (var outcome in outcomes)

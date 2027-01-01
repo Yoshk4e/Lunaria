@@ -7,6 +7,10 @@ namespace Lunaria.Game.Player;
 
 public sealed partial class Player
 {
+    /// <summary>Motive items ever obtained, including those since consumed or still waiting in the bag.</summary>
+    private HashSet<uint> ObtainedMotives() => Profiles.State.MotiveTypes.Concat(Motives.All.Select(motive => motive.ItemId))
+        .Concat(Bag.Obtained.Where(item => assets.Items.ItemTypeOf(item) == ItemAssets.MotiveItemType)).ToHashSet();
+
     private void RetryStoredMotives(DateTimeOffset now)
     {
         if (Motives.Count >= Motives.Capacity) return;
