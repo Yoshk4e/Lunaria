@@ -51,7 +51,7 @@ public sealed partial class Player
         EnsureLevelBaseline();
         var outcomes = Tasks.OnMapEntered(mapId, settleMarkers).Select(Settle).ToList();
         // Resolve dependent quests before FinEnterMap. Lua uses its TaskData snapshot to resume the story.
-        outcomes.AddRange(SettleServerTargets());
+        outcomes.AddRange(SettleServerTargets(arrived: settleMarkers));
         SynchronizeLevelData();
         ReconcileTemporaryTeam(initializeMapTeam: true);
         return outcomes;

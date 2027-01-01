@@ -378,6 +378,41 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, quest));
     }
 
+    /// <summary>The client reports the trip into a nightmare as done seconds before it starts loading the map.</summary>
+    [Theory]
+    [InlineData(25200101u, 277001001001ul)]
+    [InlineData(25200201u, 278001001001ul)]
+    [InlineData(25200301u, 279001001001ul)]
+    [InlineData(25200401u, 280001001001ul)]
+    [InlineData(25200501u, 281001001001ul)]
+    [InlineData(25200601u, 282001001001ul)]
+    public void ANightmareOnlyFailsOnReturningToTheOpenWorld(uint quest, ulong nightmare)
+    {
+        const ulong openWorld = 100001004001;
+        ulong entrance = quest * 100ul + 4, inside = quest * 100ul + 7, travel = (quest * 100ul + 6) * 100 + 2;
+        var player = AtAction(travel, TaskAssets.POIQuest);
+        ulong Step() => player.Tasks.ToPlayerTaskData().ProcessingTasks.Single(task => task.TaskId == quest).CurrentStep.StepId;
+        void Enter(ulong map)
+        {
+            Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+            Assert.Equal(0, player.Map.FinishEnter());
+            player.SettleMapArrival(map);
+        }
+
+        player.Map.Load(openWorld, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        Enter(openWorld);
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.POIQuest, travel, 1).Code);
+        player.SettleMapArrival(openWorld, settleMarkers: false);
+        player.SettleServerTargets();
+        Assert.Equal(inside, Step());
+
+        Enter(nightmare);
+        Assert.Equal(inside, Step());
+
+        Enter(openWorld);
+        Assert.Equal(entrance, Step());
+    }
+
     /// <summary>A guard that names the map its own step plays on would fail the step on arrival.</summary>
     [Theory]
     [InlineData("QuestMain", TaskAssets.QuestMain)]

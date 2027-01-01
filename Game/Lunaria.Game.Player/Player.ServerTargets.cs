@@ -59,7 +59,7 @@ public sealed partial class Player : TrackedObject
         }
     }
 
-    public IReadOnlyList<TaskActionOutcome> SettleServerTargets()
+    public IReadOnlyList<TaskActionOutcome> SettleServerTargets(bool arrived = false)
     {
         using var operationTime = BeginOperation();
         EnsureLevelBaseline();
@@ -73,7 +73,7 @@ public sealed partial class Player : TrackedObject
 
         var effects = new TargetEffects();
 
-        foreach (var progress in Tasks.EvaluateServerTargets(action => EvaluateTaskTarget(action, effects)))
+        foreach (var progress in Tasks.EvaluateServerTargets(action => EvaluateTaskTarget(action, effects, arrived)))
         {
             outcomes.Add(WithEffects(Settle(progress), effects));
 
@@ -98,7 +98,7 @@ public sealed partial class Player : TrackedObject
         ServerNotifications = outcome.ServerNotifications.Concat(effects.Notifications).ToArray()
     };
 
-    private uint? EvaluateTaskTarget(PTaskActionsTyped action, TargetEffects effects)
+    private uint? EvaluateTaskTarget(PTaskActionsTyped action, TargetEffects effects, bool arrived = true)
     {
         var target = (ServerTarget)action.ServerTargetType;
         var command = TaskManager.IsCommand(action.ServerTargetType);
@@ -143,8 +143,9 @@ public sealed partial class Player : TrackedObject
                 break;
             case ServerTarget.MapState:
                 // server_param2 does not negate the condition: every step whose guard names world 100 with a 1 plays in
-                // another world, so the negation failed those steps as soon as the player got there.
-                if (hasId && id > 0 && Map.Phase == MapPhase.Loaded
+                // another world, so the negation failed those steps as soon as the player got there. It limits the guard to
+                // arrivals: the step before can end while the client still waits in world 100 to travel, as in nightmares.
+                if (hasId && id > 0 && Map.Phase == MapPhase.Loaded && (arrived || !hasCount || count != 1)
                     && TaskManager.MatchesMap(action.ServerParam1, Map.MapId)) result = 1;
                 break;
             // Some purchase objectives name an item supplied by a collectible spawned for that step.
