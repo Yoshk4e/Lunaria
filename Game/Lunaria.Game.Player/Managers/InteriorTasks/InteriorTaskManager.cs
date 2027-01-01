@@ -30,7 +30,7 @@ public sealed partial class InteriorTaskManager(InteriorTaskAssets assets) : Tra
 
     public CommonTaskData ChapterData(uint id)
     {
-        var count = checked((uint)assets.Tasks.Count(row => row.ChapterId == id && State(row.Id).Claimed));
+        var count = checked((uint)assets.TasksForChapter(id).Count(row => State(row.Id).Claimed));
 
         return new() {
             TaskId = id, Progress = count, IsFinished = count >= assets.Chapter(id)!.FinishTaskCount,
