@@ -14,10 +14,14 @@ public sealed class UnlockAssets
     private readonly FrozenDictionary<uint, GlobalEventFinishRow> _events;
     private readonly FrozenDictionary<uint, PointRangeEvent> _pointRanges;
     private readonly FrozenDictionary<uint, PUnlockFeatureTable> _features;
+    private readonly FrozenDictionary<uint, IReadOnlyList<uint>> _featuresBySystem;
     private readonly FrozenDictionary<uint, uint> _defaultUnlock;
     private readonly FrozenSet<GlobalEventSub> _clientEvents;
     private readonly FrozenSet<string> _keys;
     private readonly IReadOnlyList<EventRequirement> _requirements;
+    private readonly FrozenDictionary<GlobalEventSub, IReadOnlyList<EventRequirement>> _requirementsByType;
+    private readonly FrozenDictionary<(GlobalEventSub Type, string Argument), IReadOnlyList<EventRequirement>> _requirementsByArgument;
+    private readonly FrozenDictionary<GlobalEventSub, IReadOnlyList<EventRequirement>> _countEvents;
     private readonly IReadOnlyList<WantedRoomClearRule> _wantedRoomClearRules;
 
     public UnlockAssets(IReadOnlyDictionary<string, PUnlockConditionTable> conditions,
@@ -27,6 +31,8 @@ public sealed class UnlockAssets
     {
         _conditions = conditions.Values.ToFrozenDictionary(row => row.Id);
         _features = features.Values.ToFrozenDictionary(row => row.Id);
+        _featuresBySystem = _features.Values.GroupBy(row => row.ClientSystemType)
+            .ToFrozenDictionary(group => group.Key, group => (IReadOnlyList<uint>)Array.AsReadOnly(group.Select(row => row.Id).ToArray()));
         var catalogue = new Dictionary<uint, GlobalEventFinishRow>();
         foreach (var row in events)
         {
@@ -51,6 +57,12 @@ public sealed class UnlockAssets
             .Concat(_features.Values.SelectMany(Requirements)).Concat(additionalRequirements)
             .DistinctBy(rule => Key(rule.SubType, rule.Args)).ToArray();
         _keys = _requirements.Select(rule => Key(rule.SubType, rule.Args)).ToFrozenSet();
+        _requirementsByType = _requirements.GroupBy(rule => rule.SubType)
+            .ToFrozenDictionary(group => group.Key, group => (IReadOnlyList<EventRequirement>)Array.AsReadOnly(group.ToArray()));
+        _requirementsByArgument = IndexArguments(_requirements);
+        _countEvents = _requirements.Where(rule => rule.Args.Count == 0 || rule.Args.Count == 1 && Normalize(rule.Args[0]) == "0")
+            .GroupBy(rule => rule.SubType)
+            .ToFrozenDictionary(group => group.Key, group => (IReadOnlyList<EventRequirement>)Array.AsReadOnly(group.ToArray()));
         BattleDamageRules = _requirements.Where(rule => rule.SubType is GlobalEventSub.CharacterDamageTotal or GlobalEventSub.BattleDamageReach)
             .Select(BattleDamageRule.Read).ToArray();
         WantedGemKindRules = _requirements.Where(rule => rule.SubType == GlobalEventSub.WantedGemKind)
@@ -77,9 +89,16 @@ public sealed class UnlockAssets
         _features.TryGetValue(id, out var row) && Requirements(row).All(rule => progress(rule.SubType, rule.Args) >= rule.Count);
     public bool IsUnlocked(uint system, Func<uint, bool> featureMet)
     {
-        var features = _features.Values.Where(row => row.ClientSystemType == system).ToArray();
-        return features.Length == 0 ? _defaultUnlock.GetValueOrDefault(system) == 1 : features.All(row => featureMet(row.Id));
+        return _featuresBySystem.TryGetValue(system, out var features) ?
+            features.All(featureMet) : _defaultUnlock.GetValueOrDefault(system) == 1;
     }
+
+    private static FrozenDictionary<(GlobalEventSub Type, string Argument), IReadOnlyList<EventRequirement>> IndexArguments(
+        IEnumerable<EventRequirement> requirements) => requirements
+        .SelectMany(rule => rule.Args.Select(Normalize).Distinct().Select(argument => new { Key = (rule.SubType, argument), Rule = rule }))
+        .GroupBy(entry => entry.Key)
+        .ToFrozenDictionary(group => group.Key,
+            group => (IReadOnlyList<EventRequirement>)Array.AsReadOnly(group.Select(entry => entry.Rule).ToArray()));
 
     private static IEnumerable<EventRequirement> Requirements(PUnlockFeatureTable row)
     {
@@ -94,11 +113,10 @@ public sealed class UnlockAssets
         JsonSerializer.Serialize(new { Type = type, Args = args.Select(Normalize) });
     public static IReadOnlyList<ulong> NumericArgs(IEnumerable<string> args) => args.SelectMany(value => value.Split(','))
         .Select(Normalize).Select(value => ulong.Parse(value, CultureInfo.InvariantCulture)).Distinct().ToArray();
-    public IReadOnlyList<EventRequirement> EventsOfSubType(GlobalEventSub type) => _requirements.Where(row => row.SubType == type).ToArray();
-    public IReadOnlyList<EventRequirement> ArgEvents(GlobalEventSub type, ulong arg) => _requirements.Where(row => row.SubType == type
-        && row.Args.Select(Normalize).Contains(arg.ToString(CultureInfo.InvariantCulture))).ToArray();
-    public IReadOnlyList<EventRequirement> CountEvents(GlobalEventSub type) => _requirements.Where(row => row.SubType == type
-        && (row.Args.Count == 0 || row.Args.Count == 1 && Normalize(row.Args[0]) == "0")).ToArray();
+    public IReadOnlyList<EventRequirement> EventsOfSubType(GlobalEventSub type) => _requirementsByType.GetValueOrDefault(type) ?? [];
+    public IReadOnlyList<EventRequirement> ArgEvents(GlobalEventSub type, ulong arg) =>
+        _requirementsByArgument.GetValueOrDefault((type, arg.ToString(CultureInfo.InvariantCulture))) ?? [];
+    public IReadOnlyList<EventRequirement> CountEvents(GlobalEventSub type) => _countEvents.GetValueOrDefault(type) ?? [];
     public IReadOnlyList<EventRequirement> WantedRoomClearEvents(WantedModeType mode, uint eventId) => _wantedRoomClearRules
         .Where(rule => rule.Mode == mode && rule.RoomEvents.Contains(eventId)).Select(rule => rule.Event).ToArray();
 
