@@ -30,16 +30,19 @@ public sealed class StoreAssets
     private const uint TraitCopies = 3;
 
     private readonly Dictionary<uint, StoreGood> _goods;
+    private readonly Dictionary<ChargeType, IReadOnlyList<StoreGood>> _goodsByTab;
 
     public StoreAssets(IEnumerable<PStoreTable> rows, ItemAssets items)
     {
         _goods = rows.Select(row => ToGood(row, items)).ToDictionary(good => good.Id);
+        _goodsByTab = _goods.Values.GroupBy(good => good.Row.ChargeType)
+            .ToDictionary(group => group.Key,
+                group => (IReadOnlyList<StoreGood>)Array.AsReadOnly(group.OrderBy(good => good.Id).ToArray()));
     }
 
     public static bool IsStoreTab(uint chargeType) => (ChargeType)chargeType is ChargeType.StoreGift or ChargeType.StoreItem;
 
-    public IEnumerable<StoreGood> Goods(uint chargeType) =>
-        _goods.Values.Where(good => (uint)good.Row.ChargeType == chargeType).OrderBy(good => good.Id);
+    public IReadOnlyList<StoreGood> Goods(uint chargeType) => _goodsByTab.GetValueOrDefault((ChargeType)chargeType) ?? [];
 
     public StoreGood? Good(uint chargeType, uint id) =>
         _goods.GetValueOrDefault(id) is {} good && (uint)good.Row.ChargeType == chargeType ? good : null;
