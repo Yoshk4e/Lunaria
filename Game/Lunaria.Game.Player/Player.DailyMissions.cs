@@ -42,6 +42,13 @@ public sealed partial class Player
         return response;
     }
 
+    /// <summary>A player who stays online over the day change has logged in on the new day too.</summary>
+    internal void RecordDailyLogin()
+    {
+        if (DailyMissions.Record(GlobalEventSub.PlayerLogin, [], 1))
+            _changes.Add(new SCDailyMissionNtf { Data = DailyMissions.ToDailyMissionData() });
+    }
+
     private void ResetDailyMissionsIfDue()
     {
         if (DailyMissions.AdvanceTime(UtcNow))

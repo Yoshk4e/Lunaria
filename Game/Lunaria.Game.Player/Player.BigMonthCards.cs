@@ -47,7 +47,7 @@ public sealed partial class Player
 
     internal void RecordBigMonthCardAttendance()
     {
-        foreach (var rule in assets.BigMonthCards.Requirements.Where(row => row.SubType == GlobalEventSub.PlayerLoginDays)
+        foreach (var rule in assets.BigMonthCards.Requirements.Where(row => row.SubType is GlobalEventSub.PlayerLogin or GlobalEventSub.PlayerLoginDays)
                      .DistinctBy(row => UnlockAssets.Key(row.SubType, row.Args)))
             BigMonthCards.Record(rule, 1, UtcNow, BigMonthCardFeature);
     }
