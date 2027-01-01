@@ -9,6 +9,7 @@ public sealed class DungeonAssets
     private readonly Dictionary<uint, PDungeonsTypeTable> _types;
     private readonly Dictionary<uint, PRepeatableDungeonsGroupTable> _groups;
     private readonly Dictionary<ulong, ulong> _battleFields;
+    private readonly HashSet<ulong> _dungeonMaps;
 
     public DungeonAssets(
         IReadOnlyDictionary<string, PRepeatableDungeonsTable> dungeons,
@@ -41,17 +42,22 @@ public sealed class DungeonAssets
                 if (!rewards.Exists(drop))
                     throw new ResourceException("S_DungeonDropTable.json", $"Dungeon {dungeon.Id} references missing payout {drop}.");
         }
+
+        Dungeons = Array.AsReadOnly(_dungeons.Values.OrderBy(row => row.Id).ToArray());
+        TypeInstances = Array.AsReadOnly(_types.Values.OrderBy(row => row.Id).ToArray());
+        Groups = Array.AsReadOnly(_groups.Values.OrderBy(row => row.Id).ToArray());
+        _dungeonMaps = _dungeons.Values.Select(row => row.MapId).ToHashSet();
     }
 
-    public IEnumerable<PRepeatableDungeonsTable> Dungeons => _dungeons.Values.OrderBy(row => row.Id);
-    public IEnumerable<PDungeonsTypeTable> TypeInstances => _types.Values.OrderBy(row => row.Id);
-    public IEnumerable<PRepeatableDungeonsGroupTable> Groups => _groups.Values.OrderBy(row => row.Id);
+    public IReadOnlyList<PRepeatableDungeonsTable> Dungeons { get; }
+    public IReadOnlyList<PDungeonsTypeTable> TypeInstances { get; }
+    public IReadOnlyList<PRepeatableDungeonsGroupTable> Groups { get; }
     public PRepeatableDungeonsTable? Dungeon(ulong id) => _dungeons.GetValueOrDefault(id);
     public PDungeonsTypeTable? TypeInstance(uint id) => _types.GetValueOrDefault(id);
     public PDungeonsTypeTable? TypeForDungeon(ulong id) => Dungeon(id) is {} row ? TypeInstance(row.DungeonTypeId) : null;
     public PRepeatableDungeonsGroupTable? Group(uint id) => _groups.GetValueOrDefault(id);
     public DungeonKind? KindOf(ulong id) => TypeForDungeon(id)?.Type;
-    public bool IsDungeonMap(ulong mapId) => _dungeons.Values.Any(row => row.MapId == mapId);
+    public bool IsDungeonMap(ulong mapId) => _dungeonMaps.Contains(mapId);
     public PHordeTable? Horde(ulong id) => KindOf(id) == DungeonKind.ZombieWave ? _hordes.GetValueOrDefault(id) : null;
 
     public bool FightsOn(ulong dungeonId, uint fieldId) => Dungeon(dungeonId)?.BattleId.Any(battle =>
