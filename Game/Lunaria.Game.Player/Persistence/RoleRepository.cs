@@ -56,9 +56,9 @@ public sealed class RoleRepository(
         {
             await db.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException ex)
+        catch (DbUpdateException ex) when (IsSlotTaken(ex))
         {
-            throw ClassifyUnique(ex);
+            throw new RoleRepositoryException(RoleRepositoryError.CapReached);
         }
 
         logger.LogInformation("role {RoleId} created for account {AccountId} in slot {Slot}", role.Id, accountId, slot);
@@ -88,14 +88,7 @@ public sealed class RoleRepository(
         row.LastLoginAt = role.LastLoginAt;
         row.UpdatedAt = DateTime.UtcNow;
 
-        try
-        {
-            await db.SaveChangesAsync(cancellationToken);
-        }
-        catch (DbUpdateException ex)
-        {
-            throw ClassifyUnique(ex);
-        }
+        await db.SaveChangesAsync(cancellationToken);
     }
 
     public async Task<RoleRow> InitializeNamingAsync(
@@ -106,7 +99,6 @@ public sealed class RoleRepository(
     )
     {
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        // SQLite serializes writers so two accounts cannot reserve the same name and code.
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var row = await db.Roles.SingleAsync(r => r.Id == namedRole.Id && r.AccountId == accountId, cancellationToken);
 
@@ -165,6 +157,11 @@ public sealed class RoleRepository(
 
     private static async Task<int> AllocateNameCodeAsync(GameDbContext db, string name, CancellationToken cancellationToken)
     {
+        // SQLite already serializes writers. PostgreSQL must serialize allocation for the same citext name.
+        if (db.Database.IsNpgsql())
+            await db.Database.ExecuteSqlAsync(
+                $"SELECT pg_advisory_xact_lock(hashtextextended(lower({name}), 0))", cancellationToken);
+
         var lastCode = await db.Roles.Where(r => r.Initialized && r.Name == name)
             .MaxAsync(r => (int?)r.NameCode, cancellationToken) ?? 0;
         if (lastCode == int.MaxValue)
@@ -177,14 +174,11 @@ public sealed class RoleRepository(
         role.Name, role.SecondName, role.Gender, role.Initialized, role.NameCode,
         role.NextRenameTime, role.NextSecondRenameTime, role.LastLoginAt);
 
-    private static RoleRepositoryException ClassifyUnique(DbUpdateException ex)
-    {
-        var message = ex.InnerException?.Message ?? ex.Message;
-
-        if (message.Contains("roles.slot") || message.Contains("IX_roles_account_id_slot")
-                                           || message.Contains("roles.AccountId"))
-            throw new RoleRepositoryException(RoleRepositoryError.CapReached);
-
-        throw ex;
-    }
+    private static bool IsSlotTaken(DbUpdateException error) => error.InnerException switch {
+        Npgsql.PostgresException pg => pg.SqlState == Npgsql.PostgresErrorCodes.UniqueViolation
+                                       && pg.ConstraintName == "IX_roles_account_id_slot",
+        Microsoft.Data.Sqlite.SqliteException sqlite => sqlite.SqliteExtendedErrorCode == 2067
+            && sqlite.Message.Contains("roles.account_id, roles.slot", StringComparison.Ordinal),
+        _ => false
+    };
 }

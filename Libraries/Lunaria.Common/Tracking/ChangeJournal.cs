@@ -1,5 +1,7 @@
+using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Lunaria.Common.Tracking;
 
@@ -15,13 +17,22 @@ public sealed class ChangeJournal
     internal bool LoadsAreMutations => PreserveLoadedChanges?.Invoke() ?? _parents.Any(p => p.LoadsAreMutations);
     public event Action? Changing;
 
-    public bool HasChanges => _entries.Values.Any(e => !e.Original.Equals(e.Read()))
-                              || _pendingChildren.Any(c => c.HasChanges);
+    public bool HasChanges
+    {
+        get
+        {
+            foreach (var entry in _entries.Values)
+                if (entry.Changed) return true;
+            foreach (var child in _pendingChildren)
+                if (child.HasChanges) return true;
+            return false;
+        }
+    }
 
-    public IReadOnlyList<object> ChangedKeys => _entries.Where(p => !p.Value.Original.Equals(p.Value.Read()))
+    public IReadOnlyList<object> ChangedKeys => _entries.Where(p => p.Value.Changed)
         .Select(p => p.Key).ToArray();
 
-    public bool IsChanged(string name) => (_entries.TryGetValue(name, out var entry) && !entry.Original.Equals(entry.Read()))
+    public bool IsChanged(string name) => (_entries.TryGetValue(name, out var entry) && entry.Changed)
         || (_namedChildren.TryGetValue(name, out var child) && child.HasChanges);
 
     public void AcceptKey(object key) => _entries.Remove(key);
@@ -37,7 +48,10 @@ public sealed class ChangeJournal
     {
         // Notify parents before the value changes so they can capture the original nested state.
         Changing?.Invoke();
-        if (!_entries.ContainsKey(key)) _entries.Add(key, new Entry(read(), read, captureRelated));
+        if (_entries.TryGetValue(key, out var entry))
+            entry.InvalidateSnapshot();
+        else
+            _entries.Add(key, new Entry(read(), read, captureRelated));
     }
 
     public void Observe(ChangeJournal child, string? name = null)
@@ -62,7 +76,7 @@ public sealed class ChangeJournal
     /// <summary>Capture the state being saved. Accept the batch after commit to preserve later changes.</summary>
     public ChangeBatch Capture()
     {
-        var entries = _entries.Select(p => (p.Key, p.Value, Current: p.Value.Read(), Related: p.Value.CaptureRelated?.Invoke())).ToArray();
+        var entries = _entries.Select(p => (p.Key, p.Value, p.Value.Current, Related: p.Value.CaptureRelated?.Invoke())).ToArray();
         var children = _pendingChildren.Select(c => c.Capture()).ToArray();
         return new ChangeBatch(() => {
             foreach (var (key, entry, current, related) in entries)
@@ -70,7 +84,7 @@ public sealed class ChangeJournal
                 related?.Accept();
                 if (!_entries.TryGetValue(key, out var live) || !ReferenceEquals(live, entry)) continue;
                 entry.Original = current;
-                if (current.Equals(entry.Read())) _entries.Remove(key);
+                if (!entry.Changed) _entries.Remove(key);
             }
             foreach (var child in children) child.Accept();
             _pendingChildren.RemoveWhere(c => !c.HasChanges);
@@ -83,7 +97,10 @@ public sealed class ChangeJournal
     private sealed class Entry(StateValue original, Func<StateValue> read, Func<ChangeBatch?>? captureRelated = null)
     {
         public StateValue Original = original;
-        public Func<StateValue> Read { get; } = read;
+        private StateValue? _snapshot;
+        public StateValue Current => _snapshot ??= read();
+        public bool Changed => !Original.Equals(Current);
+        public void InvalidateSnapshot() => _snapshot = null;
         public Func<ChangeBatch?>? CaptureRelated { get; } = captureRelated;
     }
 }
@@ -94,14 +111,53 @@ public sealed class ChangeBatch(Action accept)
     public void Accept() => Interlocked.Exchange(ref _accept, null)?.Invoke();
 }
 
-internal sealed class StateValue(byte[] bytes) : IEquatable<StateValue>
+internal abstract class StateValue
 {
-    private static readonly JsonSerializerOptions Options = new() { IncludeFields = true };
-    public static StateValue Capture<T>(T value) => new(JsonSerializer.SerializeToUtf8Bytes(value, Options));
-    public bool Equals(StateValue? other) => other is not null && bytes.AsSpan().SequenceEqual(other.Bytes);
-    private byte[] Bytes => bytes;
-    public override bool Equals(object? obj) => obj is StateValue other && Equals(other);
-    public override int GetHashCode() { var hash = new HashCode(); hash.AddBytes(bytes); return hash.ToHashCode(); }
+    private static readonly JsonSerializerOptions Options = new() {
+        IncludeFields = true,
+        TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { IncludePrivateState } }
+    };
+
+    public static StateValue Capture<T>(T value)
+    {
+        if (typeof(T).IsPrimitive || typeof(T).IsEnum || typeof(T) == typeof(string) || typeof(T) == typeof(decimal))
+            return new Scalar<T>(value);
+        return new Snapshot(JsonSerializer.SerializeToUtf8Bytes(value, Options));
+    }
+
+    public abstract bool Equals(StateValue other);
+
+    // Collection entries can hide persistent state behind private generated properties.
+    private static void IncludePrivateState(JsonTypeInfo info)
+    {
+        if (info.Kind != JsonTypeInfoKind.Object || !typeof(TrackedObject).IsAssignableFrom(info.Type))
+            return;
+
+        for (var type = info.Type; type != typeof(TrackedObject); type = type.BaseType!)
+        {
+            foreach (var property in type.GetProperties(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+            {
+                if (!property.IsDefined(typeof(TrackedAttribute))) continue;
+                var member = info.CreateJsonPropertyInfo(property.PropertyType, $"{type.FullName}.{property.Name}");
+                member.Get = property.GetValue;
+                info.Properties.Add(member);
+            }
+        }
+    }
+
+    private sealed class Scalar<T>(T value) : StateValue
+    {
+        private readonly T _value = value;
+        public override bool Equals(StateValue other) =>
+            other is Scalar<T> scalar && EqualityComparer<T>.Default.Equals(_value, scalar._value);
+    }
+
+    private sealed class Snapshot(byte[] bytes) : StateValue
+    {
+        private readonly byte[] _bytes = bytes;
+        public override bool Equals(StateValue other) =>
+            other is Snapshot snapshot && _bytes.AsSpan().SequenceEqual(snapshot._bytes);
+    }
 }
 
 public interface ITrackedState

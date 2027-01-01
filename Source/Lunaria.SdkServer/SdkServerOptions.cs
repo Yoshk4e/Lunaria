@@ -25,23 +25,12 @@ public sealed class SdkServerOptions
 
     public QueueOptions Queue { get; set; } = new();
 
-    public DatabaseOptions Database { get; set; } = new();
+    public Database.DatabaseOptions Database { get; set; } = new() { SqlitePath = "sdk_server.db" };
 
     public sealed class QueueOptions
     {
         public int MaxPlayers { get; set; } = 10000;
 
         public int TimeIntervalSeconds { get; set; } = 5;
-    }
-
-    public sealed class DatabaseOptions
-    {
-        public string PostgresUrl { get; set; } = "postgres://lunaria:1337@localhost:5432/lunaria";
-
-        public int MaxConnections { get; set; } = 20;
-
-        public int ConnectTimeoutSeconds { get; set; } = 3;
-
-        public string SqlitePath { get; set; } = "sdk_server.db";
     }
 }

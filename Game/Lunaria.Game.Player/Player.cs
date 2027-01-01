@@ -35,6 +35,15 @@ public sealed partial class Player : TrackedObject
     private readonly OperationTimeProvider _time;
     internal Persistence.Saves.RoleSaveBaseline SaveBaseline { get; } = new();
 
+    internal static class TrackingKeys
+    {
+        public const string RedeemedCodes = nameof(_redeemedCodes);
+        public const string ReceivedSystemMails = nameof(_receivedSystemMails);
+        public const string PendingRewardMail = nameof(_pendingRewardMail);
+        public const string TemporarySelections = nameof(_temporarySelections);
+        public const string BoughtMoneyPacks = nameof(_boughtMoneyPacks);
+    }
+
     public Player(ulong sessionId, GameData assets, TimeProvider? timeProvider = null, GameplayRandom? random = null)
     {
         this.assets = assets;

@@ -78,6 +78,9 @@ public sealed class RoleStateStore(
         {
             var row = await db.Roles.SingleOrDefaultAsync(r => r.Id == active.Id && r.AccountId == player.Account.Id, cancellationToken)
                 ?? throw new InvalidOperationException("Cannot save a role outside its account.");
+            if (row.SaveRevision != player.SaveBaseline.Revision)
+                throw new DbUpdateConcurrencyException("Another session saved this role. Reload it before continuing.");
+            row.SaveRevision = checked(row.SaveRevision + 1);
             if (counterChanged) row.LastMintedInstId = (long)counter;
             if (characterIds.Count > 0) await characters.SaveAsync(db, active.Id, roster, counter, cancellationToken, characterIds);
             if (motiveIds.Count > 0) await motives.SaveAsync(db, active.Id, motiveRows, cancellationToken, motiveIds);
@@ -87,7 +90,11 @@ public sealed class RoleStateStore(
             await db.SaveChangesAsync(cancellationToken);
         }
         await transaction.CommitAsync(cancellationToken);
-        if (active is not null) player.SaveBaseline.Accept(sections);
+        if (active is not null)
+        {
+            player.SaveBaseline.Revision++;
+            player.SaveBaseline.Accept(sections);
+        }
         batch.Accept();
         Log.Event("role changes committed: {Roles} roles, {Characters} characters, {Motives} motives, {Mails} mails, {Sections} sections",
             changedRoles.Count, characterIds.Count, motiveIds.Count, mailIds.Count, sections.Count);
@@ -100,9 +107,12 @@ public sealed class RoleStateStore(
         var next = session.CreateRoleSession();
         if (!next.Roles.SetActive(roleId)) throw new InvalidOperationException("Unknown role.");
         await using var db = await factory.CreateDbContextAsync(cancellationToken);
-        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        if (!await db.Roles.AnyAsync(r => r.Id == roleId && r.AccountId == session.Account.Id, cancellationToken))
-            throw new InvalidOperationException("Role does not belong to this account.");
+        var isolation = db.Database.IsNpgsql() ? System.Data.IsolationLevel.RepeatableRead : System.Data.IsolationLevel.Serializable;
+        await using var transaction = await db.Database.BeginTransactionAsync(isolation, cancellationToken);
+        next.SaveBaseline.Revision = await db.Roles
+            .Where(r => r.Id == roleId && r.AccountId == session.Account.Id)
+            .Select(r => (long?)r.SaveRevision).SingleOrDefaultAsync(cancellationToken)
+            ?? throw new InvalidOperationException("Role does not belong to this account.");
         var (roster, lastMinted) = await characters.LoadAsync(db, roleId, cancellationToken);
         next.Characters.Load(roster);
         next.Guid.Adopt(Math.Max(lastMinted, roster.Select(c => c.InstId).DefaultIfEmpty().Max()));

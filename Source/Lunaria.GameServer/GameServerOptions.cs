@@ -27,5 +27,11 @@ public sealed class GameServerOptions
 
     public string AssetsDir { get; set; } = "assets";
 
-    public string DatabasePath { get; set; } = "game_server.db";
+    public Database.DatabaseOptions Database { get; set; } = new() { SqlitePath = "game_server.db" };
+
+    public string DatabasePath
+    {
+        get => Database.SqlitePath;
+        set => Database.SqlitePath = value;
+    }
 }

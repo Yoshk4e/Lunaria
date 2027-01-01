@@ -1,16 +1,17 @@
 using System.Text.Json;
 using System.Threading.RateLimiting;
+using Lunaria.Database;
 using Lunaria.Game.Resources;
 using Lunaria.SdkServer;
 using Lunaria.SdkServer.Persistence;
 using Lunaria.SdkServer.Services;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
 var exportSdkKey = args.Contains("--export-sdk-key", StringComparer.Ordinal);
 var builder = WebApplication.CreateBuilder(args.Where(arg => arg != "--export-sdk-key").ToArray());
+builder.Configuration.AddEnvironmentVariables("LUNARIA_");
 var identitySettings = builder.Configuration.GetSection("SdkServer").Get<SdkServerOptions>() ?? new();
 var identityPath = Path.GetFullPath(identitySettings.CryptoPrivateKeyPath, builder.Environment.ContentRootPath);
 var sdkIdentity = new SdkServerIdentity(identityPath);
@@ -30,30 +31,9 @@ builder.Services
     .Validate(o => string.IsNullOrEmpty(o.HotupdateManifestPath) || File.Exists(o.HotupdateManifestPath), "HotupdateManifestPath must be an existing file")
     .ValidateOnStart();
 
-var usePostgres = TryConfigurePostgres(
-    new DbContextOptionsBuilder<SdkDbContext>(),
-    builder.Configuration.GetSection("SdkServer:Database").Get<SdkServerOptions.DatabaseOptions>()
-    ?? new SdkServerOptions.DatabaseOptions(),
-    LoggerFactory.Create(b => b.AddConsole()));
-
-builder.Services.AddDbContextFactory<SdkDbContext>((sp, dbOptions) => {
-    var settings = sp.GetRequiredService<IOptions<SdkServerOptions>>().Value.Database;
-    var loggerFactory = sp.GetRequiredService<ILoggerFactory>();
-
-    if (usePostgres)
-    {
-        dbOptions.UseNpgsql(settings.PostgresUrl).UseLoggerFactory(loggerFactory);
-        return;
-    }
-
-    var sqlite = new SqliteConnectionStringBuilder {
-        DataSource = Path.GetFullPath(settings.SqlitePath, builder.Environment.ContentRootPath),
-        Mode = SqliteOpenMode.ReadWriteCreate
-    }.ToString();
-
-    dbOptions
-        .UseSqlite(sqlite)
-        .UseLoggerFactory(loggerFactory);
+builder.Services.AddDbContextFactory<SdkDbContext>((sp, options) => {
+    var database = sp.GetRequiredService<IOptions<SdkServerOptions>>().Value.Database;
+    database.Configure(options, builder.Environment.ContentRootPath);
 });
 
 builder.Services.AddSingleton(sdkIdentity);
@@ -125,33 +105,15 @@ static string ClientIp(HttpContext context)
     return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 }
 
-static bool TryConfigurePostgres(
-    DbContextOptionsBuilder<SdkDbContext> probe,
-    SdkServerOptions.DatabaseOptions settings,
-    ILoggerFactory loggerFactory
-)
-{
-    try
-    {
-        probe.UseNpgsql(settings.PostgresUrl).UseLoggerFactory(loggerFactory);
-        using var connection = new SdkDbContext(probe.Options);
-        connection.Database.OpenConnection();
-        connection.Database.EnsureCreated();
-        return true;
-    }
-    catch (Exception)
-    {
-        return false;
-    }
-}
-
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
     var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<SdkDbContext>>();
     await using var db = await factory.CreateDbContextAsync();
-    await db.Database.EnsureCreatedAsync();
+    await db.InitializeDatabaseAsync();
+    // Validate the complete legacy users mapping before accepting requests.
+    await db.Users.AsNoTracking().Take(0).ToListAsync();
 
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
     logger.LogInformation("SDK database ready ({Provider})", db.Database.ProviderName);

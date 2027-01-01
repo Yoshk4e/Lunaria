@@ -1,4 +1,5 @@
 using System.Net;
+using Lunaria.Database;
 using Lunaria.Game.Logging;
 using Lunaria.GameServer.Logging;
 using Lunaria.GameServer.Services;
@@ -9,7 +10,6 @@ using Lunaria.Game.Resources;
 using Lunaria.GameServer;
 using Lunaria.GameServer.Gateway;
 using Lunaria.GameServer.Net;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -58,14 +58,7 @@ builder.Services.AddHostedService(sp => sp.GetRequiredService<GameData>());
 builder.Services.AddDbContextFactory<GameDbContext>((sp, dbOptions) => {
     var settings = sp.GetRequiredService<IOptions<GameServerOptions>>().Value;
 
-    var connectionString = new SqliteConnectionStringBuilder {
-        DataSource = settings.DatabasePath,
-        Mode = SqliteOpenMode.ReadWriteCreate
-    }.ToString();
-
-    dbOptions
-        .UseSqlite(connectionString)
-        .UseLoggerFactory(sp.GetRequiredService<ILoggerFactory>());
+    settings.Database.Configure(dbOptions, Environment.CurrentDirectory, typeof(GameServerOptions).Assembly.GetName().Name);
 });
 
 builder.Services.AddSingleton(sp => sp.GetRequiredService<IOptions<GameServerOptions>>().Value);
@@ -106,5 +99,12 @@ builder.Services.AddHostedService<GatewayRegistrationService>();
 
 var host = builder.Build();
 GameLog.Configure(host.Services.GetRequiredService<ILoggerFactory>());
+
+await using (var db = await host.Services.GetRequiredService<IDbContextFactory<GameDbContext>>().CreateDbContextAsync())
+{
+    await db.InitializeDatabaseAsync();
+    host.Services.GetRequiredService<ILogger<GameServerOptions>>()
+        .LogInformation("game database ready ({Provider})", db.Database.ProviderName);
+}
 
 await host.RunAsync().ConfigureAwait(false);
