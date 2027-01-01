@@ -32,14 +32,14 @@ public sealed partial class Player
             };
     }
 
-    public SCResStartHorseRace StartHorseRace(ulong id, uint character)
+    public SCResStartHorseRace StartHorseRace(ulong id)
     {
         using var operation = BeginOperation();
 
         var code = InWantedRun || Battles.Current is not null || Dungeons.Current is not null ?
             (int)EnmTextCode.EnmTextHorseRacingFailed :
-            HorseRaces.Start(id, character, UtcNow);
-        return new SCResStartHorseRace { Result = code, TrackId = id, CharacterId = character };
+            HorseRaces.Start(id, UtcNow);
+        return new SCResStartHorseRace { Result = code, TrackId = id, CharacterId = HorseRaces.Session?.Character ?? 0 };
     }
 
     public int PauseHorseRace(ulong id, bool pause)

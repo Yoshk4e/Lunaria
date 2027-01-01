@@ -165,17 +165,49 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
 
         Assert.Equal(0, player.UnlockHorseTrack(track).Result);
         Assert.Equal(0, player.JoinHorseTrack(track, rider).Result);
-        Assert.Equal(0, player.StartHorseRace(track, rider).Result);
+        Assert.Equal(0, player.StartHorseRace(track).Result);
         Assert.Equal(0, player.SubmitHorseRace(track, unfinishedTime).Result);
         Assert.DoesNotContain(player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions),
             row => row.ActionId == raceAction);
 
-        Assert.Equal(0, player.StartHorseRace(track, rider).Result);
+        Assert.Equal(0, player.StartHorseRace(track).Result);
         clock.Now += TimeSpan.FromMilliseconds(finishTimeMs);
         Assert.Equal(0, player.SubmitHorseRace(track, finishTimeMs).Result);
         Assert.Equal(0, player.SubmitHorseRace(track, finishTimeMs).Result);
         var actions = player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions);
         Assert.Equal(1u, Assert.Single(actions, row => row.ActionId == raceAction).Progress);
+    }
+
+    [Fact]
+    public void RestartedRacePaysPlacementAndReplayRewards()
+    {
+        const ulong track = 7;
+        const uint npc = 501;
+        const uint firstRunMs = 30_000;
+        const uint finishTimeMs = 60_000;
+        var clock = new RaceClock();
+        var player = new Player(1, Assets, clock);
+
+        Assert.Equal(0, player.UnlockHorseTrack(track).Result);
+        Assert.Equal(0, player.HorseRaces.Join(track, 1502, true));
+        Assert.Equal(0, player.StartHorseRace(track).Result);
+        clock.Now += TimeSpan.FromMilliseconds(firstRunMs);
+        Assert.Equal(0, player.HorseRaceNpcFinish(track, npc, firstRunMs).Result);
+
+        Assert.Equal(0, player.StartHorseRace(track).Result);
+        Assert.True(player.SubmitHorseRace(track, firstRunMs).IsCheat);
+        // The client clock is a few frames ahead of the server.
+        clock.Now += TimeSpan.FromMilliseconds(finishTimeMs - 50);
+        var result = player.SubmitHorseRace(track, finishTimeMs);
+        Assert.Equal(0, result.Result);
+        Assert.Equal(Enum.GetValues<EnmTrackRewardType>().Where(tier => tier != EnmTrackRewardType.Invalid)
+                .SelectMany(tier => Assets.HorseRacing.Rewards(track, tier)).Select(item => (item.ItemId, item.Count)),
+            result.Items.Select(item => (item.ItemId, item.Count)));
+
+        var replay = player.ClaimHorseReplay(track, 1);
+        Assert.Equal(0, replay.Result);
+        Assert.NotEmpty(replay.ReplayRewards);
+        Assert.NotEqual(0, player.ClaimHorseReplay(track, 1).Result);
     }
 
     [Fact]
