@@ -1,4 +1,3 @@
-using System.Globalization;
 using Msg;
 
 namespace Lunaria.Game.Resources;
@@ -27,8 +26,7 @@ public sealed partial class MotiveAssets
         _skins = data.PMotiveSkinTable.Values.ToDictionary(row => row.Id, row => row.MotiveId);
         _decomposition = data.PDecomposeMotiveTable.Values.ToDictionary(row => row.Id,
             row => (IReadOnlyList<ItemGrant>)row.Items.Select(ParseGrant).ToArray());
-        MaxDecomposeCount = (uint)decimal.Parse(data.PDecomposeConstTable.Values
-            .Single(row => row.Key == DecomposeConstant.MaxDecomposeCount).Value, CultureInfo.InvariantCulture);
+        MaxDecomposeCount = data.ItemEconomy.MaxDecomposeEntries;
         _itemIds = data.PItemTable.Values.Where(row => row.MotiveId is not null)
             .GroupBy(row => row.MotiveId!.Value).ToDictionary(group => group.Key, group => group.Min(row => row.Id));
     }

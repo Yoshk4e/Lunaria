@@ -1,4 +1,3 @@
-using System.Globalization;
 using Lunaria.Game.Resources.Tables;
 
 namespace Lunaria.Game.Resources;
@@ -31,8 +30,7 @@ public sealed partial class EquipmentAssets
     public uint Rare(uint id) => _rarities[id];
     public uint Suit(uint id) => _sub.TryGetValue(id, out var row) ? row.SuitId : 0;
     public int EnchantSlots => _enchantSlotCount;
-    public uint MaxDecomposeCount => (uint)decimal.Parse(_assets.PDecomposeConstTable.Values
-        .Single(row => row.Key == DecomposeConstant.MaxDecomposeCount).Value, CultureInfo.InvariantCulture);
+    public uint MaxDecomposeCount => _assets.ItemEconomy.MaxDecomposeEntries;
 
     public EquipmentAttributeRow Attributes(uint id) => IsMain(id) ? _main[id]
         : Require(_groups, Require(_sub, id, "P_SubEquipmentTable.json").AttributeGroupId, "P_SubEquipmentAttrGroupTable.json");
