@@ -32,7 +32,7 @@ public sealed class HandleFinEnterMap(ILogger<HandleFinEnterMap> logger)
         var mapId = ctx.Player.Map.MapId;
         logger.LogInformation("world entered: map {MapId}, role {RoleId}", mapId, role.Id);
 
-        var outcomes = ctx.Player.SettleMapArrival(mapId);
+        var outcomes = ctx.Player.SettleMapArrival(mapId, arrived: true);
 
         await ctx.SendSnapshotAsync(new SCFinEnterMap {
             Result = 0,

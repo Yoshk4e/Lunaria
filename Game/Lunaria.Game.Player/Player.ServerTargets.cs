@@ -98,7 +98,7 @@ public sealed partial class Player : TrackedObject
         ServerNotifications = outcome.ServerNotifications.Concat(effects.Notifications).ToArray()
     };
 
-    private uint? EvaluateTaskTarget(PTaskActionsTyped action, TargetEffects effects, bool arrived = true)
+    private uint? EvaluateTaskTarget(PTaskActionsTyped action, TargetEffects effects, bool arrived)
     {
         var target = (ServerTarget)action.ServerTargetType;
         var command = TaskManager.IsCommand(action.ServerTargetType);
