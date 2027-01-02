@@ -53,13 +53,14 @@ public sealed partial class RoleSessionTests : IDisposable
             new SessionClock(NullLogger<SessionClock>.Instance));
     }
 
-    private NetContext Context(Channel<byte[]>? outbound = null)
+    private NetContext Context(Channel<byte[]>? outbound = null, GameData? data = null)
     {
-        var player = new Player(1, _assets);
+        data ??= _assets;
+        var player = new Player(1, data);
         player.Account.Bind(1, "role-test", "role-test", DateTimeOffset.UtcNow);
         player.Roles.Load([new RoleRow(1, 1, 0, "", "", 0, false, 0, 0, 0, null), new RoleRow(2, 1, 1, "", "", 0, false, 0, 0, 0, null)]);
         return new NetContext(player, null!, new SessionCodec(new AesSession(new byte[16])),
-            (outbound ?? Channel.CreateUnbounded<byte[]>()).Writer, _assets, _metrics);
+            (outbound ?? Channel.CreateUnbounded<byte[]>()).Writer, data, _metrics);
     }
 
     [Fact]

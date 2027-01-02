@@ -69,11 +69,14 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
     [InlineData(true, false, 1)]
     public void DungeonClearCredit_FollowsAcceptedSettlement(bool victory, bool leave, uint expectedClears)
     {
-        var player = Fresh();
+        var player = new Player(1, fixture.DungeonScenarios);
+        player.Characters.GrantStarter(player.Guid);
+        player.Teams.GrantStarter(player.Characters);
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
         const uint dungeonId = 201001;
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
-        var requirement = fixture.Data.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, dungeonId).First();
+        var requirement = fixture.DungeonScenarios.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, dungeonId).First();
+        if (victory) player.Dungeons.OnBattleEnded(203002001, victory: true);
         var result = player.FinishDungeon(dungeonId, victory, leave, 0, replay: false);
         Assert.Equal(0, result.Code);
         Assert.Equal(expectedClears, player.Dungeons.Finishes.GetValueOrDefault(dungeonId));

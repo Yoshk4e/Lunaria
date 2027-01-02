@@ -28,6 +28,9 @@ public sealed class BundledGameplayFixture
             .Select(row => Data.Collections.WorldObject(row.GetProperty("id").GetUInt64())!).ToArray();
     }
 
+    private GameData? _dungeonScenarios;
+    public GameData DungeonScenarios => _dungeonScenarios ??= Support.AssetCopy.LoadDungeonScenarios(Root);
+
     public IReadOnlyList<PWorldCollectObjTable> Placements { get; }
     public GameData Data { get; }
     public string Root { get; }
@@ -659,10 +662,13 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerDungeonTarget_RejectsClientCompletionAndAcceptsAClear()
     {
         var player = Fresh();
-        AtAction(player, actionId: 310380401);
-        Assert.Equal(expected: 0u, player.ReportTaskAction(taskType: 1, actionId: 310380401, progress: 1).Outcome!.Progress.Progress);
-        Assert.Equal(expected: 0, player.EnterDungeon(207001, 0, 1).Code);
-        Assert.Equal(expected: 0, player.FinishDungeon(dungeonId: 207001, victory: true, leave: false, hordeKills: 0, replay: false).Code);
+        AtAction(player, actionId: 3110000700);
+        Assert.Equal(expected: 0u, player.ReportTaskAction(taskType: 1, actionId: 3110000700, progress: 1).Outcome!.Progress.Progress);
+        Assert.Equal(0, player.EnterDungeon(207004, 606001, 1).Code);
+        Assert.NotEqual(0, player.FinishDungeon(207004, true, false, 0, replay: false).Code);
+        Assert.Empty(player.SettleServerTargets());
+        player.Dungeons.OnBattleEnded(240111351, victory: true);
+        Assert.Equal(expected: 0, player.FinishDungeon(dungeonId: 207004, victory: true, leave: false, hordeKills: 0, replay: false).Code);
         Assert.NotEmpty(player.SettleServerTargets());
     }
 

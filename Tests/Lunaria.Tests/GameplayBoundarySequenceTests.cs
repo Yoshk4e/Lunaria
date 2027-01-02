@@ -77,13 +77,13 @@ public sealed partial class RoleSessionTests
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var handler = new HandleEnterBattle();
-        var req = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 203002001, BattleInstId = 12 };
+        var req = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001, BattleInstId = 12 };
         Assert.NotEqual(0, (await handler.OnPacket(ctx, req)).Ret);
-        ctx.Player.Dungeons.Load([], [], [], new(201001, 203002001, 0, 0, 1, 0), [], [], ctx.Player.UtcNow);
+        Assert.Equal(0, ctx.Player.EnterDungeon(200008, 0, 1).Code);
         req.BattleFieldId = uint.MaxValue;
         Assert.NotEqual(0, (await handler.OnPacket(ctx, req)).Ret);
         Assert.Null(ctx.Player.CurrentBattle);
-        req.BattleFieldId = 203002001;
+        req.BattleFieldId = 200008001;
         Assert.Equal(0, (await handler.OnPacket(ctx, req)).Ret);
     }
 

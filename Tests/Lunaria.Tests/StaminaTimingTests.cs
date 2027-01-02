@@ -104,15 +104,19 @@ public sealed class StaminaTimingTests(BundledGameplayFixture fixture)
     [InlineData(true, true)]
     public void DungeonEntry_SettlesStaminaForEntryAndReconnect(bool adopt, bool sufficient)
     {
-        var player = new Player(1, Assets);
+        var player = new Player(1, fixture.DungeonScenarios);
         player.Characters.GrantStarter(player.Guid);
         player.Teams.GrantStarter(player.Characters);
         const ulong dungeonId = 201001;
-        var cost = (int)Assets.Dungeons.TypeInstance(Assets.Dungeons.Dungeon(dungeonId)!.DungeonTypeId)!.VitalityCost;
+        var cost = (int)fixture.DungeonScenarios.Dungeons.TypeForDungeon(dungeonId)!.VitalityCost;
         var now = DateTimeOffset.UtcNow;
         player.Progress.Load(1, 0, 0, sufficient ? cost - 1 : 0, now.AddSeconds(-Interval * 1.5));
-        var result = adopt ? player.AdoptDungeonCurrent(new() { DungeonsId = (uint)dungeonId, BattleId = (uint)Assets.Dungeons.Dungeon(dungeonId)!.BattleId[0] })
-            : player.EnterDungeon(dungeonId, 0, 1).Code;
+        var result = player.EnterDungeon(dungeonId, 0, 1).Code;
+        if (adopt)
+        {
+            var resume = player.AdoptDungeonCurrent(new() { DungeonsId = (uint)dungeonId, BattleId = 203002001 });
+            Assert.Equal(sufficient ? 0 : (int)EnmTextCode.EnmTextDungeonsNotIn, resume);
+        }
         Assert.Equal(sufficient, result == 0);
         Assert.Equal(sufficient ? 0 : 1, player.Progress.Stamina);
         Assert.Equal(sufficient, player.Dungeons.Current is not null);

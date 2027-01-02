@@ -29,7 +29,14 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         // Nothing finished yet: the client starts from the first battle instead of reading the run as over.
         Assert.Equal(0u, player.Dungeons.CompletedBattle());
         Assert.Equal(0, player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001, BattleInstId = 0, MonsterFromType = default }));
-        player.Battles.Leave(EBattleType.EnmBattleTypeRepeatDungeon, 200008001, true);
+        var uid = player.CurrentBattle!.Uid;
+        Assert.Equal(0, player.StartBattle(new() {
+            BattleUid = uid, BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001
+        }));
+        Assert.Equal(0, player.LeaveBattle(new() {
+            BattleUid = uid, BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001,
+            BattleResult = EBattleResultType.EnmBattleResultTypeSuccess
+        }).Result);
 
         // The client reports the first battle as finished; the run moves on and the second battle is accepted.
         Assert.Equal(0, player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)200008001 }));
@@ -41,7 +48,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     public void HordeBattle_IsEnteredOnTheBattlefieldOfItsBattleRow()
     {
         const uint dungeonId = 11120201; // battle row 11120201 fights on battlefield 100100705
-        var player = Fresh();
+        var player = Fresh(data: fixture.DungeonScenarios);
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
 
@@ -115,12 +122,13 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [InlineData(true, false)]
     public void DungeonStamina_IsKeptOnlyWhenTheRunIsWon(bool victory, bool leave)
     {
-        const uint dungeonId = 205001; // Superintendence I, 30 stamina
-        var player = Fresh();
+        const uint dungeonId = 201001; // direct settlement, 30 stamina
+        var player = Fresh(data: fixture.DungeonScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
         var before = player.Progress.Stamina;
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
         Assert.Equal(before - 30, player.Progress.Stamina);
+        if (victory) player.Dungeons.OnBattleEnded(203002001, victory: true);
 
         Assert.Equal(0, player.FinishDungeon(dungeonId, victory, leave, 0, replay: false).Code);
 
@@ -130,10 +138,11 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [Fact]
     public void AbyssStageWithAHordeRow_NeverSendsHordeData()
     {
-        const uint dungeonId = 203001; // Deep Cognito T1, an Abyss stage that also has a P_HordeTable row
-        var player = Fresh();
+        const uint dungeonId = 203001; // Overlaps a P_HordeTable row.
+        var player = Fresh(data: fixture.DungeonScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
         Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0, replay: false).Code);
         Assert.Empty(player.Dungeons.ToFullData(DateTimeOffset.UtcNow).HordeData.HordeList);
 
@@ -142,7 +151,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         var old = saved with { Dungeons = saved.Dungeons! with {
             Hordes = [new RoleSaveDocument.HordeSave { HordeId = dungeonId, KillCount = 0, StarAward = 0 }]
         } };
-        var restored = Fresh();
+        var restored = Fresh(data: fixture.DungeonScenarios);
         RoleSaveMapper.Apply(restored, old);
         Assert.Empty(restored.Dungeons.ToFullData(DateTimeOffset.UtcNow).HordeData.HordeList);
     }
@@ -150,39 +159,42 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [Fact]
     public void AbyssStage_GrantsItsFirstClearRewardOnlyOnce()
     {
-        const uint dungeonId = 203001; // Deep Cognito T1: firstPassRewardDrop 333201, no rewardDrop
-        var player = Fresh();
+        const uint dungeonId = 203001; // Only a first-clear payout.
+        var player = Fresh(data: fixture.DungeonScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
 
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
         var first = player.FinishDungeon(dungeonId, true, false, 0, replay: false);
         Assert.Equal(0, first.Code);
-        Assert.Equal(4u, player.OwnedItemCount(11406001));
+        Assert.Equal(4u, player.OwnedItemCount(11201004));
 
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
         Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0, replay: false).Code);
-        Assert.Equal(4u, player.OwnedItemCount(11406001));
+        Assert.Equal(4u, player.OwnedItemCount(11201004));
     }
 
     [Fact]
     public void DailyLimitedDungeon_SendsTheAttemptsUsedToday()
     {
-        const uint dungeonId = 202001; // Inside the Incinerator: I, type 2, one reward chance per day
-        var player = Fresh();
+        const uint dungeonId = 202001; // Type 2 has one reward chance per day.
+        var player = Fresh(data: fixture.DungeonScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
         CSDungeonsTypeInstanceData TypeData() => player.Dungeons.ToFullData(DateTimeOffset.UtcNow).CommonData.TypeInstanceData.Single(t => t.TypeInstance == 2);
 
         Assert.Equal(0u, TypeData().CountDay);
         Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
         Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0, replay: false).Code);
 
         Assert.Equal(1u, TypeData().CountDay);
         Assert.Equal(1u, player.Dungeons.ToDataNotification(DateTimeOffset.UtcNow).Info.Single(t => t.TypeInstance == 2).CountDay);
     }
 
-    private Player Fresh(bool extraMember = false)
+    private Player Fresh(bool extraMember = false, GameData? data = null)
     {
-        var player = new Player(1, Assets);
+        var player = new Player(1, data ?? Assets);
         player.Characters.GrantStarter(player.Guid);
         player.Teams.GrantStarter(player.Characters);
         if (extraMember)
@@ -340,7 +352,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [Fact]
     public void DungeonEntry_UsesConfiguredZeroPermanentLiquid()
     {
-        const uint dungeonId = 201001;
+        const uint dungeonId = 207001;
         var player = Fresh();
         var dungeon = Assets.Dungeons.Dungeon(dungeonId)!;
         var type = Assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!;
@@ -367,7 +379,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [InlineData(true)]
     public void DungeonEntry_RunsOnSeparateVitals_AndLeavesTheOwnedCharactersUntouched(bool adopt)
     {
-        const uint dungeonId = 201001;
+        const uint dungeonId = 207001;
         var player = Fresh(extraMember: true);
         var members = player.CurrentTeamMembers();
         Assert.True(members.Count > 1);
@@ -382,10 +394,11 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
         var battleId = Assets.Dungeons.Dungeon(dungeonId)!.BattleId.First();
 
-        var entry = adopt ? player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)battleId }) : player.EnterDungeon(dungeonId, 0, 1).Code;
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        if (adopt)
+            Assert.Equal(0, player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)battleId }));
 
         // The run uses the dungeon type's ratios, the characters keep what they entered with.
-        Assert.Equal(0, entry);
         Assert.Equal(Lunaria.Game.Characters.Teams.TempTeamManager.Ratio(player.Characters.MaxHp(selected.InstId), type.CharacterHpRatio),
             player.TeamCharacterHp(selected.InstId));
         Assert.Equal(Lunaria.Game.Characters.Teams.TempTeamManager.Ratio(player.Characters.PermanentLiquidMax(selected.InstId), type.CharacterPermanentLiquidRatio),
@@ -416,15 +429,15 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     public void UnaffordableDungeonEntry_PreservesVitalsAndTeam(bool adopt)
     {
         const uint dungeonId = 201001;
-        var player = Fresh();
+        var player = Fresh(data: fixture.DungeonScenarios);
         var members = player.CurrentTeamMembers();
         foreach (var id in members) player.SetTeamCharacterVitals(id, hp: 23, liquid: 77);
         player.Progress.Load(1, 0, 0, 0, DateTimeOffset.UtcNow);
 
-        var entry = adopt ? player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)Assets.Dungeons.Dungeon(dungeonId)!.BattleId.First() })
+        var entry = adopt ? player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)fixture.DungeonScenarios.Dungeons.Dungeon(dungeonId)!.BattleId.First() })
             : player.EnterDungeon(dungeonId, 0, 1).Code;
 
-        Assert.Equal((int)EnmTextCode.EnmTextStaminaNotEnough, entry);
+        Assert.Equal((int)(adopt ? EnmTextCode.EnmTextDungeonsNotIn : EnmTextCode.EnmTextStaminaNotEnough), entry);
         Assert.Null(player.Dungeons.Current);
         Assert.Null(player.ActiveTemporaryTeam);
         Assert.All(members, id => Assert.Equal(77, player.Characters.PermanentLiquid(id)));

@@ -140,12 +140,13 @@ public sealed partial class RoleSessionTests
     public async Task DungeonRewards_IncludeInventoryMarkersAndRewardQuantities()
     {
         var outbound = Channel.CreateUnbounded<byte[]>();
-        var ctx = Context(outbound);
+        var ctx = Context(outbound, _fixture.DungeonScenarios);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
-        Assert.Equal(0, ctx.Player.EnterDungeon(201001, 0, 1).Code);
+        Assert.Equal(0, ctx.Player.EnterDungeon(203001, 0, 1).Code);
+        ctx.Player.Dungeons.OnBattleEnded(203002001, victory: true);
         ReadReplyPackets(outbound);
-        await new HandleDungeonsFinish().OnPacket(ctx, new() { DungeonsId = 201001, Victory = true });
+        await new HandleDungeonsFinish().OnPacket(ctx, new() { DungeonsId = 203001, Victory = true });
         var reply = DungeonFinishReply(ReadReplyPackets(outbound));
         Assert.Equal(0, reply.Result);
         Assert.NotEmpty(reply.RewardList);
@@ -171,6 +172,7 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
         Assert.Equal(0, ctx.Player.EnterDungeon(11120201, 0, 1).Code);
+        ctx.Player.Dungeons.OnBattleEnded(11120201, victory: true);
         ReadReplyPackets(outbound);
 
         await new HandleDungeonsFinish().OnPacket(ctx,
@@ -195,6 +197,7 @@ public sealed partial class RoleSessionTests
         foreach (var (kills, shown) in new[] { (40u, 40u), (12u, 12u) })
         {
             Assert.Equal(0, ctx.Player.EnterDungeon(11120201, 0, 1).Code);
+            ctx.Player.Dungeons.OnBattleEnded(11120201, victory: true);
             ReadReplyPackets(outbound);
             await new HandleDungeonsFinish().OnPacket(ctx,
                 new() { DungeonsId = 11120201, Victory = true, HordeData = new HordeFinishDataReq { KillCount = kills } });
