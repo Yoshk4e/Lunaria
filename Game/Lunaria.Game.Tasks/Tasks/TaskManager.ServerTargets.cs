@@ -118,11 +118,9 @@ public sealed partial class TaskManager : TrackedObject
         var action = assets.Tasks.Action(type, actionId);
         if (action is null) return 1;
 
+        // server_param2 is not a count: it is 2 for objectives that list one clue and for those that list nine.
         if (action.ServerTargetType == (int)ServerTarget.OwnClue)
-        {
-            if (TargetParameter.TryCount(action.ServerParam2, out var required) && required > 0) return required;
             return TargetParameter.TryIds(action.ServerParam1, out var clues) ? (uint)clues.Count : 1;
-        }
 
         var parameter = (ServerTarget)action.ServerTargetType switch {
             ServerTarget.OwnHouse => action.ServerParam1,
