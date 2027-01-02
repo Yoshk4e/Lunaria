@@ -1,10 +1,16 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Threading.Channels;
 using Lunaria.Game.Player;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Player.Persistence.Saves;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Tasks;
+using Lunaria.GameServer;
+using Lunaria.GameServer.Handlers.Recv;
+using Lunaria.GameServer.Net;
+using Lunaria.Silver;
+using Microsoft.Extensions.Logging.Abstractions;
 using Msg;
 using Xunit;
 
@@ -370,12 +376,58 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
         Assert.Equal(0, player.Map.FinishEnter());
 
-        Assert.Equal(fails, player.SettleMapArrival(map).Any(result => result.Progress.TaskFailed));
+        Assert.Equal(fails, player.SettleMapArrival(map, arrived: true).Any(result => result.Progress.TaskFailed));
         Assert.Equal(fails ? scene : study, player.Tasks.ToPlayerTaskData().ProcessingTasks.Single(task => task.TaskId == quest).CurrentStep.StepId);
         if (fails) return;
 
         Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, arrival, 1).Code);
         Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, quest));
+    }
+
+    /// <summary>The client reports the trip into a nightmare as done seconds before it starts loading the map.</summary>
+    [Theory]
+    [InlineData(25200101u, 277001001001ul)]
+    [InlineData(25200201u, 278001001001ul)]
+    [InlineData(25200301u, 279001001001ul)]
+    [InlineData(25200401u, 280001001001ul)]
+    [InlineData(25200501u, 281001001001ul)]
+    [InlineData(25200601u, 282001001001ul)]
+    public async Task ANightmareOnlyFailsOnReturningToTheOpenWorld(uint quest, ulong nightmare)
+    {
+        const ulong openWorld = 100001004001;
+        ulong entrance = quest * 100ul + 4, inside = quest * 100ul + 7, travel = (quest * 100ul + 6) * 100 + 2, guard = inside * 100 + 2;
+        var player = AtAction(travel, TaskAssets.POIQuest);
+        ulong Step() => player.Tasks.ToPlayerTaskData().ProcessingTasks.Single(task => task.TaskId == quest).CurrentStep.StepId;
+        void Enter(ulong map)
+        {
+            Assert.Equal(0, player.Map.BeginEnter(map, 0).Code);
+            Assert.Equal(0, player.Map.FinishEnter());
+            player.SettleMapArrival(map, arrived: true);
+        }
+
+        player.Map.Load(openWorld, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        Enter(openWorld);
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.POIQuest, travel, 1).Code);
+        player.SettleMapArrival(openWorld, settleMarkers: false);
+        player.SettleServerTargets();
+        Assert.Equal(inside, Step());
+
+        // Until the map loads, neither asking for the tasks again nor reporting the guard is an arrival.
+        using var metrics = new GameServerMetrics(new ConnectionGate(new GameServerOptions(), NullLogger<ConnectionGate>.Instance),
+            new SessionClock(NullLogger<SessionClock>.Instance));
+        var context = new NetContext(player, null!, new SessionCodec(new AesSession(new byte[16])), Channel.CreateUnbounded<byte[]>().Writer,
+            Assets, metrics);
+        player.TasksBootstrapped = true;
+        await context.RunCommittedAsync(() => new HandleTaskList().OnPacket(context, new CSTaskList()), _ => Task.CompletedTask);
+        Assert.Equal(inside, Step());
+        player.ReportTaskAction(TaskAssets.POIQuest, guard, 1);
+        Assert.Equal(inside, Step());
+
+        Enter(nightmare);
+        Assert.Equal(inside, Step());
+
+        Enter(openWorld);
+        Assert.Equal(entrance, Step());
     }
 
     /// <summary>A guard that names the map its own step plays on would fail the step on arrival.</summary>

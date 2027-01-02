@@ -33,7 +33,7 @@ public sealed partial class Player
 
         var (code, result) = Tasks.ReportAction(taskType, actionId, progress,
             Map.Phase == MapPhase.Loaded ? Map.MapId : null,
-            action => EvaluateTaskTarget(action, effects));
+            action => EvaluateTaskTarget(action, effects, arrived: false));
 
         if (code != 0 || result is null)
             return (code, null);
@@ -45,13 +45,14 @@ public sealed partial class Player
     /// False after a client action report: the EmptyAction delay of the step that just became current is the client's
     /// to run, and completing it here moved the player before the scenario covered the screen.
     /// </param>
-    public IReadOnlyList<TaskActionOutcome> SettleMapArrival(ulong mapId, bool settleMarkers = true)
+    /// <param name="arrived">True only when the client finished entering the map, not when it asks for its tasks again.</param>
+    public IReadOnlyList<TaskActionOutcome> SettleMapArrival(ulong mapId, bool settleMarkers = true, bool arrived = false)
     {
         using var operationTime = BeginOperation();
         EnsureLevelBaseline();
         var outcomes = Tasks.OnMapEntered(mapId, settleMarkers).Select(Settle).ToList();
         // Resolve dependent quests before FinEnterMap. Lua uses its TaskData snapshot to resume the story.
-        outcomes.AddRange(SettleServerTargets());
+        outcomes.AddRange(SettleServerTargets(arrived));
         SynchronizeLevelData();
         ReconcileTemporaryTeam(initializeMapTeam: true);
         return outcomes;
