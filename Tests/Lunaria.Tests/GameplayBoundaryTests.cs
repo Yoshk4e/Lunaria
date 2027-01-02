@@ -325,25 +325,14 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void WantedEliteEvent_AcceptsTheBattleOfItsWantedNpc()
     {
         var player = Fresh();
-        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
-        Assert.Equal(0, player.EnterWanted(10101));
-        var run = player.Wanted.CaptureRun()!;
-
-        // Entry 10102, route 1013: step 5 (process 105) draws CBT1 event 24 (Elite), which has no NPC row; its level
-        // object starts wanted NPC 5, battlefield 2060000004.
-        var route = run with { EntryId = 10102, RouteId = 1013, MaxStep = 13 };
-        player.Wanted.Load([], route with { Step = 5, Current = run.Current with {
-            Status = EnmWantedStepStatus.EnmWssStart, ProcessId = 105, EventId = 24, EventDone = false, Awards = [] } });
-        Assert.Equal(24u, player.Wanted.CaptureRun()!.Current.EventId);
-        Assert.True(player.Wanted.MatchesBattle(2060000004));
+        player.Wanted.Enter(10102, []);
+        WantedScenario.AtRoom(Assets, player.Wanted, 5, 1139);
+        Assert.True(player.Wanted.MatchesBattle(232008095));
         Assert.False(player.Wanted.MatchesBattle(123));
 
-        // An event with its own battle NPC still requires that battlefield (step 2, process 102, event 51).
-        player.Wanted.Load([], route with { Step = 2, Current = run.Current with {
-            Status = EnmWantedStepStatus.EnmWssStart, ProcessId = 102, EventId = 51, EventDone = false, Awards = [] } });
-        Assert.Equal(51u, player.Wanted.CaptureRun()!.Current.EventId);
-        Assert.True(player.Wanted.MatchesBattle(2060103001));
-        Assert.False(player.Wanted.MatchesBattle(2060000004));
+        WantedScenario.AtRoom(Assets, player.Wanted, 1, 1101);
+        Assert.True(player.Wanted.MatchesBattle(232008010));
+        Assert.False(player.Wanted.MatchesBattle(232008095));
     }
 
     [Fact]
@@ -354,19 +343,20 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
         Assert.Equal(0, player.EnterWanted(10101));
         var run = player.Wanted.CaptureRun()!;
         // Wanted creature 8100201: silver creature 81002 (Stinging Buzzer), quality 1.
-        player.Wanted.Load([], run with { Bionics = [new Lunaria.Game.Wanted.WantedBionics(8100201, 7)] });
+        var runWithCreature = run with { Bionics = [new Lunaria.Game.Wanted.WantedBionics(8100201, 7)] };
+        player.Wanted.Load([], runWithCreature);
         var attr = player.Assets.Inside.Attr;
 
-        // Crisis level 3: level 20 + (3 - 1) * 5 = 30, row 8100200130 (ATK 137, MAXHP 1000, crit 1500).
-        // Flat stats go on the wire times 10000; permyriad rates as they are.
+        // Entry 10101 scales this quality 1 creature to level 20.
         var data = Assert.Single(player.Wanted.BionicsAttribData([]));
         Assert.Equal(7ul, data.InstId);
-        Assert.Equal(137 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Atk).FinalValue());
-        Assert.Equal(1000 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Maxhp).FinalValue());
-        Assert.Equal(1500, Assert.Single(data.AttribData, a => a.AttribType == attr.AtkCriticalChance).FinalValue());
+        Assert.Equal(247 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Atk).FinalValue());
+        Assert.Equal(704 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Maxhp).FinalValue());
+        Assert.Equal(1000, Assert.Single(data.AttribData, a => a.AttribType == attr.AtkCriticalChance).FinalValue());
 
-        // Crisis level 1: level 20, row 8100200120 (ATK 55).
-        Assert.Equal(55 * 10000, Assert.Single(player.Wanted.BionicsAttribData([])[0].AttribData, a => a.AttribType == attr.Atk).FinalValue());
+        player.Wanted.Enter(10103, []);
+        player.Wanted.Load([], player.Wanted.CaptureRun()! with { Bionics = runWithCreature.Bionics });
+        Assert.Equal(422 * 10000, Assert.Single(player.Wanted.BionicsAttribData([])[0].AttribData, a => a.AttribType == attr.Atk).FinalValue());
     }
 
     [Fact]
@@ -395,7 +385,8 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
             var expected = player.Wanted.ToResource();
             var changes = player.DrainGameplayChanges();
             Assert.Equal(new[] { newBless }, Assert.Single(changes.OfType<SCWantedBlessNtf>()).BlessIds);
-            Assert.Equal(expected.Bonds, Assert.Single(changes.OfType<SCWantedBondNtf>()).Bonds);
+            Assert.Empty(expected.Bonds);
+            Assert.Empty(changes.OfType<SCWantedBondNtf>());
             Assert.Empty(changes.OfType<SCWantedRelicsNtf>());
             Assert.Empty(changes.OfType<SCWantedBionicsNtf>());
             Assert.NotEqual(0, player.ChooseWantedAward(run.EntryId, award.AwardId, award.Uid, award.Options.First(), 0).Result);

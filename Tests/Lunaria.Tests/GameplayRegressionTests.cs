@@ -520,12 +520,13 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         {
             for (var attempt = 0; attempt < 2; attempt++)
             {
-                player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
-                Assert.Equal(expected: 0, player.EnterWanted(entry.Id));
+                player.Wanted.Enter(entry.Id, player.Characters.All.Select(c => c.CharacterId).ToArray());
                 FinishWanted(player);
                 var result = player.Wanted.Over();
                 Assert.Equal(expected: 0, result.Result);
 
+                Assert.True(result.Settlement.Victory);
+                Assert.Equal((uint)attempt + 1, result.Settlement.FinishCount);
                 if (attempt == 0) Assert.NotEmpty(result.Settlement.AwardFirst);
                 else Assert.Empty(result.Grants);
             }
@@ -546,7 +547,6 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
             if (!run.Current.EventDone)
             {
                 var completed = row.WantedEventType switch {
-                    (uint)WantedEventType.Shop => player.Wanted.InteractNpc(row.Id).Result == 0,
                     (uint)WantedEventType.Adventure => FinishAdventure(player, row.Id),
                     _ => player.Wanted.OnBattleEnded(true).Completed
                 };
@@ -558,13 +558,18 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
                 var replacement = player.Wanted.CaptureRun()!.Bionics.FirstOrDefault()?.UniqId ?? 0;
                 Assert.Equal(expected: 0, player.Wanted.ChooseAward(player.Wanted.CurrentEntryId, award.AwardId, award.Uid, award.Options.First(), replacement).Result);
             }
+            if (run.Step == run.MaxStep) return;
+            var door = player.Wanted.Npcs().First(n => n.EventTo != 0);
+            Assert.Equal(0, player.Wanted.InteractNpc(door.Id).Result);
+            Assert.Equal(run.Step + 1, player.Wanted.CurrentStep);
         }
         Assert.Fail("Wanted route did not finish within 100 transitions");
     }
 
     private bool FinishAdventure(Player player, uint eventId)
     {
-        var adventureId = Assets.Wanted.Npc(eventId)!.Params;
+        var adventureId = Assets.Wanted.Event(eventId)!.StepStartAdd.Select(id => Assets.Wanted.Npc(id)!)
+            .Single(n => n.NpcType == (uint)WantedNpcType.Adventure).Params;
         var contentId = Assets.Wanted.Adventure(adventureId)!.ContentHeadId;
 
         for (var guard = 0; guard < 50; guard++)
@@ -577,8 +582,14 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
                 while (Assets.Wanted.AdventureDialog(dialogId)!.NextId is > 0 and var nextDialog)
                     dialogId = nextDialog;
             }
-            Assert.True(Assets.Wanted.TryAdvanceAdventure(adventureId, contentId, dialogId, out var next));
+            if (content.Type == WantedAdventureContentType.Choice && Assets.Wanted.AdventureBattlefield(dialogId) is > 0 and var field)
+            {
+                Assert.True(player.Wanted.MatchesBattle(field));
+                player.Wanted.OnBattleEnded(true, new CSLeaveBattle { BattleFieldId = field });
+            }
             var result = player.Wanted.OnAdventureResolved(adventureId, contentId, dialogId);
+            var branch = player.Wanted.Adventures.Last(a => a.AdventureId == adventureId).OptionResult;
+            Assert.True(Assets.Wanted.TryAdvanceAdventure(adventureId, contentId, dialogId, out var next, branch));
             Assert.Equal(0, result.Result);
             Assert.Equal(next == 0, result.Completed);
             if (next == 0) return result.Completed;
@@ -603,7 +614,9 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         {
             Assert.Equal(expected: 0, player.Wanted.ChooseAward(player.Wanted.CurrentEntryId, award.AwardId, award.Uid, award.Options.First(), replacedBionicsUniqId: 0).Result);
         }
-        Assert.True(player.Wanted.CurrentStep > 1);
+        var door = Assert.Single(player.Wanted.Npcs(), n => n.EventTo != 0);
+        Assert.Equal(0, player.Wanted.InteractNpc(door.Id).Result);
+        Assert.Equal(2u, player.Wanted.CurrentStep);
         Assert.True(player.Wanted.IsEventComplete(eventId));
     }
 
@@ -910,23 +923,24 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void Wanted_ResumesPreviouslyBrokenSteps_AndRejectsRevivingLivingCharacters()
+    public void Wanted_RejectsInvalidEventsRestoresConfiguredStepCount_AndRejectsRevivingLivingCharacters()
     {
         var player = Fresh();
         Assert.NotEqual(expected: 0, player.WantedStaminaExchange(10101, 1).Result);
         player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(expected: 0, player.EnterWanted(10101));
         var run = player.Wanted.CaptureRun()!;
-        player.Wanted.Load([], run with { Current = run.Current with { EventId = 0 }, MaxStep = uint.MaxValue });
+        Assert.Throws<InvalidDataException>(() => player.Wanted.Load([], run with { Current = run.Current with { EventId = 0 } }));
+        player.Wanted.Load([], run with { MaxStep = uint.MaxValue });
         Assert.NotEqual(expected: 0u, player.Wanted.CurrentEventId);
         Assert.Equal(Assets.Wanted.MaxStep(run.RouteId), player.Wanted.CaptureRun()!.MaxStep);
-        player.Wallet.Credit((int)MoneyType.ThoughtSand, amount: 1000);
-        Assert.NotEqual(expected: 0, player.BuyWantedRevive(player.Teams.CurrentMemberInstIds()));
-        Assert.Equal(expected: 1000, player.Wallet.Balance((int)MoneyType.ThoughtSand));
+        player.Wanted.CreditCoins(1000);
+        Assert.NotEqual(expected: 0, player.BuyWantedRevive(player.CurrentTeamMembers()));
+        Assert.Equal(1000u, player.Wanted.CoinsCurrent);
     }
 
     [Fact]
-    public void Wanted_EventTasksStartAtEachStepAndShopCompletionAdvancesTheRun()
+    public void Wanted_EnteringShopCompletesTheEventAndOffersTheNextRoom()
     {
         var player = Fresh();
         player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
@@ -935,13 +949,16 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         player.SettleServerTargets().ToArray();
         Assert.Equal(first.Id, player.Wanted.CurrentEventId);
         Assert.False(player.Wanted.OnAdventureResolved(adventureId: 0, contentId: 0, dialogId: 0).Completed);
-        var run = player.Wanted.CaptureRun()!;
-        player.Wanted.Load([], run with { Step = 6, Current = run.Current with { ProcessId = 7, EventId = 8 } });
-        AtAction(player, actionId: 80201, TaskAssets.Wanted);
-        var result = player.ReportTaskAction(TaskAssets.Wanted, actionId: 80201, progress: 1);
-        Assert.Equal(expected: 0, result.Code);
-        Assert.True(player.Wanted.IsEventComplete(8));
-        Assert.Contains(result.Outcome!.ServerNotifications, notification => notification is SCWantedStepNtf);
+        WantedScenario.AtRoom(Assets, player.Wanted, 3, 13);
+        Assert.True(player.Wanted.OnBattleEnded(true).Completed);
+        foreach (var award in player.Wanted.CaptureRun()!.Current.Awards)
+            Assert.Equal(0, player.Wanted.ChooseAward(10101, award.AwardId, award.Uid, award.Options.First(), 0).Result);
+        var door = Assert.Single(player.Wanted.Npcs(), n => n.EventTo == 15);
+        var result = player.InteractWantedNpc(door.Id);
+        Assert.Equal(0, result.Result);
+        Assert.NotNull(result.Step);
+        Assert.True(player.Wanted.IsEventComplete(15));
+        Assert.Contains(player.Wanted.Npcs(), n => n.EventTo == 16);
     }
 
     [Fact]

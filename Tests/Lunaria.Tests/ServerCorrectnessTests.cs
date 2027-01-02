@@ -240,22 +240,22 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
     public void WantedRedemption_UsesFixedTableCost_AndPreservesUnspentStamina()
     {
         var player = Fresh();
-        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
-        Assert.Equal(0, player.EnterWanted(10101));
-        var entry = fixture.Data.Wanted.Entry(10101)!;
+        player.Wanted.Enter(10102, []);
+        var entry = fixture.Data.Wanted.Entry(10102)!;
         var price = fixture.Data.Wanted.Poster(entry.WantedPosterId)!.OptionalAwardCost;
         Assert.Equal(60u, price);
         player.Progress.Load(1, 0, 0, (int)price + 17, DateTimeOffset.UtcNow);
-        Assert.NotEqual(0, player.WantedStaminaExchange(10101, 1).Result);
+        Assert.NotEqual(0, player.WantedStaminaExchange(10102, 1).Result);
+        WantedScenario.AtRoom(fixture.Data, player.Wanted, 5, 1139);
         Assert.True(player.Wanted.OnBattleEnded(true).Completed);
-        var bought = player.WantedStaminaExchange(10101, 1);
+        var bought = player.WantedStaminaExchange(10102, 1);
         Assert.Equal(0, bought.Result);
         Assert.Equal(price, bought.SpentStamina);
         Assert.Equal(17, player.Progress.Stamina);
         Assert.True(bought.Delivery.HasChanges);
         Assert.DoesNotContain(bought.Delivery.Credited, grant => grant.ItemId == fixture.Data.Items.CurrencyItemFor(13));
         player.DrainGameplayChanges();
-        Assert.NotEqual(0, player.WantedStaminaExchange(10101, 1).Result);
+        Assert.NotEqual(0, player.WantedStaminaExchange(10102, 1).Result);
         Assert.Equal(17, player.Progress.Stamina);
         Assert.Empty(player.DrainGameplayChanges());
     }

@@ -2,6 +2,7 @@ using System.Threading.Channels;
 using Lunaria.Game.Mail;
 using Lunaria.Game.Player.Persistence;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Wanted;
 using Lunaria.GameServer.Handlers.Recv;
 using Lunaria.Proto;
 using Microsoft.Data.Sqlite;
@@ -105,11 +106,8 @@ public sealed partial class RoleSessionTests
         ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
         Assert.NotEqual(0, ctx.Player.ResolveWantedAdventure(request.AdventureId, request.ContentId, request.DialogId).Result);
-        var run = ctx.Player.Wanted.CaptureRun()!;
-        // The bundled adventure examples use sample route 1015, outside the currently published entries.
-        ctx.Player.Wanted.Load([], run with { RouteId = 1015, Step = 1,
-            Current = run.Current with { ProcessId = 201, EventId = 3 } });
-        Assert.Equal(3u, ctx.Player.Wanted.CurrentEventId);
+        WantedScenario.AtRoom(_assets, ctx.Player.Wanted, 7, 18);
+        Assert.Equal(18u, ctx.Player.Wanted.CurrentEventId);
         var contentId = _assets.Wanted.Adventure(100)!.ContentHeadId;
         var progressed = false;
         var completed = false;
@@ -269,10 +267,12 @@ public sealed partial class RoleSessionTests
         ctx.Player.BattlePasses.Load([(1001u, 1u, 25u, 0u)]);
         ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
+        var run = ctx.Player.Wanted.CaptureRun()!;
+        ctx.Player.Wanted.Load([], run with { Rewards = new WantedRunRewards(PassId: 1001) });
         var result = ctx.Player.WantedOver();
         Assert.Equal(0, result.Result);
         Assert.False(result.Settlement!.Victory);
         Assert.Equal(0u, result.Settlement.BattlePassAddScore);
-        Assert.Equal(25u, result.Settlement.BattlePassTotalScore);
+        Assert.Equal(125u, result.Settlement.BattlePassTotalScore);
     }
 }

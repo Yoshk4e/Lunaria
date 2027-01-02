@@ -307,27 +307,16 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         var player = Fresh();
         player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
-        // Select a real first-step battle deterministically from the configured pool.
-        var run = player.Wanted.CaptureRun()!;
-        var process = Assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = process.Pool.SelectMany(Assets.WantedEventPools.Entries).Select(row => row.EventId)
-            .First(id => Assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
         var members = player.CurrentTeamMembers();
         Assert.NotEmpty(members);
         Assert.True(Assets.Wanted.ReviveCost(0, 1) > 0);
-        var npc = Assets.Wanted.Npc(eventId);
-        Assert.NotNull(npc);
-        var battlefield = npc.Params;
+        var battlefield = WantedScenario.FirstBattle(player).Params;
         Assert.NotEqual(0u, battlefield);
-        Assert.Equal(0, player.Battles.Enter(new(EBattleType.EnmBattleTypeWanted, battlefield, 123, default, false, false)));
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeWanted, battlefield, 0));
+        WantedScenario.StartBattle(player, battlefield);
         var report = new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted,
             BattleFieldId = battlefield,
-            BattleInstId = 123,
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = battlefield,
             BattleResult = EBattleResultType.EnmBattleResultTypeDeadFail,
             CharacterData = { members.Select(id => new CharacterAttribInfo {
                 InstId = id, CurrentHp = 0, PermanentLiquid = 0
@@ -343,9 +332,9 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         output.WriteLine($"Wanted battlefield {battlefield}: defeat reported HP=0 for all members; server HP: {string.Join(", ", members.Select(player.Characters.Hp))}.");
         Assert.All(members, id => Assert.Equal(player.Characters.MaxHp(id), player.Characters.Hp(id)));
         foreach (var id in members) player.Characters.SetHp(id, 0);
-        Assert.Equal(0, player.Wallet.Credit((int)MoneyType.ThoughtSand, 1000));
+        player.Wanted.CreditCoins(Assets.Wanted.ReviveCost(0, (uint)members.Count)!.Value);
         Assert.Equal(0, player.BuyWantedRevive(members));
-        Assert.Equal(1u, player.Wanted.ReviveCount);
+        Assert.Equal((uint)members.Count, player.Wanted.ReviveCount);
         Assert.All(members, id => Assert.True(player.Characters.Hp(id) > 0));
     }
 

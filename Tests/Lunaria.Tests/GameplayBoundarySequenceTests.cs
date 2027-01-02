@@ -22,21 +22,16 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
-        var run = ctx.Player.Wanted.CaptureRun()!;
-        var process = _assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = process.Pool.SelectMany(_assets.WantedEventPools.Entries).Select(row => row.EventId)
-            .First(id => _assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        ctx.Player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
-        var field = _assets.Wanted.Npc(eventId)!.Params;
+        var eventId = ctx.Player.Wanted.CurrentEventId;
+        var field = WantedScenario.FirstBattle(ctx.Player).Params;
         var enter = new HandleEnterBattle();
         var request = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = uint.MaxValue, BattleInstId = 12 };
         Assert.NotEqual(0, (await enter.OnPacket(ctx, request)).Ret);
         Assert.Null(ctx.Player.CurrentBattle);
         request.BattleFieldId = field;
+        request.BattlePlayId = field;
         Assert.Equal(0, (await enter.OnPacket(ctx, request)).Ret);
-        var start = new CSStartBattle { BattleType = request.BattleType, BattleFieldId = field };
+        var start = new CSStartBattle { BattleUid = ctx.Player.CurrentBattle!.Uid, BattleType = request.BattleType, BattleFieldId = field };
         Assert.Equal(0, (await new HandleStartBattle().OnPacket(ctx, start)).Ret);
         Assert.Equal(0, (await enter.OnPacket(ctx, request)).Ret);
         Assert.True(ctx.Player.CurrentBattle!.Started);
@@ -54,15 +49,8 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
-        var run = ctx.Player.Wanted.CaptureRun()!;
-        var process = _assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = process.Pool.SelectMany(_assets.WantedEventPools.Entries).Select(row => row.EventId)
-            .First(id => _assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        ctx.Player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
-        var field = _assets.Wanted.Npc(eventId)!.Params;
-        var enter = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = field, BattleInstId = 0 };
+        var field = WantedScenario.FirstBattle(ctx.Player).Params;
+        var enter = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = field, BattlePlayId = field };
         Assert.Equal(0, (await new HandleEnterBattle().OnPacket(ctx, enter)).Ret);
 
         var start = await new HandleStartBattle().OnPacket(ctx, new() { BattleType = enter.BattleType, BattleFieldId = field, BattleUid = ctx.Player.CurrentBattle!.Uid });
