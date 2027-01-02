@@ -2,6 +2,7 @@ using Google.Protobuf;
 using Lunaria.Game.Logging;
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Resources.Tables;
 using Lunaria.Game.Tasks;
 using Msg;
 
@@ -26,11 +27,15 @@ public sealed partial class Player
         RefreshGlobalUnlocks();
     }
 
-    /// <summary>Start the quests of an ending the save already reached. Once they are done the case moves past that ending.</summary>
+    /// <summary>
+    /// Start the quests of an ending the save already reached. Once they are done the case moves past that ending. Stages without
+    /// an ending can pass before their quests are done, so all of them count.
+    /// </summary>
     internal void ResumeCaseEndings()
     {
         foreach (var state in Cases.States.Values)
-            foreach (var task in assets.Cases.QuestsAfter(state.FinishedPhase))
+            foreach (var task in state.Path.Where(stage => stage == state.FinishedPhase
+                         || assets.Cases.Stage(stage)?.StageAdvanceType != CaseStageAdvanceType.Publish).SelectMany(stage => assets.Cases.QuestsAfter(stage)))
                 foreach (var quest in Tasks.IsFinished(TaskAssets.QuestMain, task) ? assets.Tasks.NextTasks(TaskAssets.QuestMain, task) : [task])
                     if (Tasks.StartTask(TaskAssets.QuestMain, quest) is not null)
                         Log.State("case {CaseId} ending {Stage} resumed with quest {TaskId}", state.CaseId, state.FinishedPhase, quest);

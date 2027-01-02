@@ -3,11 +3,14 @@ using Lunaria.Game.Resources.Tables;
 namespace Lunaria.Game.Resources;
 
 /// <summary>
-/// The quests that follow a published case ending. P_CaseStageTable names them in afterTaskId, but the client table comes
+/// The quests that follow a case stage. P_CaseStageTable names them in afterTaskId, but the client table comes
 /// without that column. The quest of an ending is the one that advances the case past it, and every ending has exactly one.
+/// A region case has no endings: its stages start the quests that the next stage needs.
 /// </summary>
 internal static class CaseEndingQuests
 {
+    private const int GiveClueTarget = 8;
+    private const int CompleteCaseStageTarget = 18;
     private const int CompleteTaskTarget = 20;
     private const int AdvanceCaseStageTarget = 34;
     private const int ResetTaskTarget = 54;
@@ -45,7 +48,24 @@ internal static class CaseEndingQuests
             foreach (var scene in scenes) tasks.Chain(type, scene, quests);
             if (quests.Length > 0) result[stage.Id] = scenes.Length > 0 ? scenes : quests;
         }
+
+        var waiting = Owners(CompleteCaseStageTarget);
+        var giving = Owners(GiveClueTarget);
+        var regions = data.PCaseTable.Values.Where(row => row.CaseType == CaseType.Region).Select(row => row.Id).ToHashSet();
+        var stages = data.PCaseStageTable.Values.Where(row => regions.Contains(row.CaseId)).ToDictionary(row => row.Id);
+
+        foreach (var stage in stages.Values.Where(row => row.AfterTaskId.Count == 0))
+        {
+            // The quest that waits for the next stage, and those that give its clues unless a started quest already does.
+            var quests = stage.NextStageList.SelectMany(next => waiting[next].Concat(stages[next].ClueIdList
+                    .Where(clue => !giving[clue].Any(sourced.Contains)).SelectMany(clue => giving[clue])))
+                .Where(id => !sourced.Contains(id)).Distinct().ToArray();
+            if (quests.Length > 0) result[stage.Id] = quests;
+        }
         return result;
+
+        ILookup<ulong, uint> Owners(int target) => actions.SelectMany(pair => pair.Value.Where(row => row.ServerTargetType == target)
+            .Select(row => (Target: Id(row.ServerParam1), Task: pair.Key))).ToLookup(row => row.Target, row => row.Task);
     }
 
     private static IEnumerable<uint> Targets(IEnumerable<PTaskActionsTyped> rows, int target) => rows
