@@ -37,7 +37,7 @@ public sealed class TrackedStateAnalyzer : DiagnosticAnalyzer
                 if (Unsupported(property.Type, ImmutableHashSet<ITypeSymbol>.Empty.WithComparer(SymbolEqualityComparer.Default)) is {} bad)
                     context.ReportDiagnostic(Diagnostic.Create(Mutable, member.Locations[0], member.Name, bad.ToDisplayString()));
             }
-            else if (property.SetMethod is { IsInitOnly: false })
+            else if (property.SetMethod is { IsInitOnly: false } || MutableCollection(property.Type))
                 context.ReportDiagnostic(Diagnostic.Create(Missing, member.Locations[0], member.Name));
         }
         else if (member is IFieldSymbol field && (!field.IsReadOnly || MutableCollection(field.Type)))

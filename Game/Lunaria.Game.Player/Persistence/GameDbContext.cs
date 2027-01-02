@@ -21,6 +21,10 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        var postgres = Database.IsNpgsql();
+        if (postgres)
+            modelBuilder.HasPostgresExtension("citext");
+
         modelBuilder.Entity<ChatMute>(entity => {
             entity.ToTable("chat_mutes");
             entity.HasKey(row => row.RoleId);
@@ -87,7 +91,8 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.Property(r => r.Id).HasColumnName("id").ValueGeneratedOnAdd();
             entity.Property(r => r.AccountId).HasColumnName("account_id");
             entity.Property(r => r.Slot).HasColumnName("slot");
-            entity.Property(r => r.Name).HasColumnName("name").HasColumnType("TEXT COLLATE NOCASE");
+            entity.Property(r => r.Name).HasColumnName("name").HasColumnType(postgres ? "citext" : "TEXT COLLATE NOCASE");
+            entity.Property(r => r.SaveRevision).HasColumnName("save_revision").IsConcurrencyToken();
             entity.Property(r => r.SecondName).HasColumnName("second_name");
             entity.Property(r => r.Gender).HasColumnName("gender");
             entity.Property(r => r.Initialized).HasColumnName("initialized");
@@ -101,7 +106,8 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> options) : DbC
             entity.HasIndex(r => r.AccountId);
             entity.HasIndex(r => new { r.AccountId, r.Slot }).IsUnique();
             // The partial index allows duplicate placeholder names until naming is complete.
-            entity.HasIndex(r => new { r.Name, r.NameCode }).IsUnique().HasFilter("initialized = 1");
+            entity.HasIndex(r => new { r.Name, r.NameCode }).IsUnique()
+                .HasFilter(postgres ? "initialized" : "initialized = 1");
 
             entity.HasOne(r => r.Account)
                 .WithMany(a => a.Roles)

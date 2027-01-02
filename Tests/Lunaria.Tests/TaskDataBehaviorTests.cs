@@ -40,7 +40,7 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
         }
 
         Assert.Empty(player.SettleServerTargets());
-        foreach (var id in new ulong[] { 110037003, 110037004, 110037005, 110037006, 110037007 })
+        foreach (var id in Assets.Tasks.Actions(TaskAssets.QuestMain, 1100370))
         {
             var report = player.ReportTaskAction(TaskAssets.QuestMain, id, uint.MaxValue);
             Assert.Equal(0, report.Code);
@@ -53,9 +53,9 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
         ? value.EnumerateArray().Select(v => v.GetUInt64()).ToArray() : [];
 
     [Theory]
-    [InlineData("QuestMain", TaskAssets.QuestMain, 46)]
-    [InlineData("POIQuest", TaskAssets.POIQuest, 16)]
-    [InlineData("Wanted", TaskAssets.Wanted, 96)]
+    [InlineData("QuestMain", TaskAssets.QuestMain, 236)]
+    [InlineData("POIQuest", TaskAssets.POIQuest, 291)]
+    [InlineData("Wanted", TaskAssets.Wanted, 6)]
     public void EveryClientFailure_RollsBackWithoutCompletingOrRewarding(string name, uint type, int expected)
     {
         var tested = 0;
@@ -88,7 +88,8 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
     }
 
     private static ulong ExpectedPuzzleRollback(uint type, ulong step) => (type, step) switch {
-        (TaskAssets.QuestMain, 1100303) => 1100301,
+        (TaskAssets.QuestMain, 1100301 or 1100303) => 1100353,
+        (TaskAssets.QuestMain, 1100304) => 1100302,
         (TaskAssets.QuestMain, 9998102) => 9998101,
         (TaskAssets.QuestMain, 9998202) => 9998201,
         (TaskAssets.QuestMain, 9998302) => 9998301,
@@ -131,22 +132,22 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
     public async Task MapArrival_MetEmptyMarkersDoNotLoopWhileTheStepWaitsOnAnArrival()
     {
         var player = new Player(1, Assets);
-        AtStep(player, TaskAssets.QuestMain, 1100510);
-        Assert.True(player.Map.BeginEnter(209001001001, 0).Ok);
+        AtStep(player, TaskAssets.QuestMain, 11002002);
+        Assert.True(player.Map.BeginEnter(100001001001, 0).Ok);
         Assert.Equal(0, player.Map.FinishEnter());
 
-        var settle = Task.Run(() => player.SettleMapArrival(209001001001));
+        var settle = Task.Run(() => player.SettleMapArrival(100001001001));
         Assert.Same(settle, await Task.WhenAny(settle, Task.Delay(TimeSpan.FromSeconds(10))));
-        Assert.Equal(2, (await settle).Count(o => o.Progress.Recorded));
-        Assert.Equal(1100510ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 91004)!.CurrentStep.StepId);
-        Assert.DoesNotContain(player.SettleMapArrival(209001001001), o => o.Progress.Recorded);
+        Assert.Single(await settle, o => o.Progress.Recorded);
+        Assert.Equal(11002002ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 11002)!.CurrentStep.StepId);
+        Assert.DoesNotContain(player.SettleMapArrival(100001001001), o => o.Progress.Recorded);
     }
 
     [Fact]
     public void Polling_HandlesMapFailureWithoutPassingOrRewardingTheFailedStep()
     {
         var player = new Player(1, Assets);
-        AtStep(player, TaskAssets.QuestMain, 11009007);
+        AtStep(player, TaskAssets.QuestMain, 1100723);
         Assert.Equal(0, player.Map.BeginEnter(100001001001, 0).Code);
         Assert.Equal(0, player.Map.FinishEnter());
         var results = player.SettleServerTargets();
@@ -157,23 +158,23 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
             Assert.False(r.Delivery.HasChanges);
         });
         Assert.Single(results);
-        Assert.Equal(11009001ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 11009)!.CurrentStep.StepId);
+        Assert.Equal(1100775ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 11008)!.CurrentStep.StepId);
         Assert.Empty(player.SettleServerTargets());
     }
 
     [Fact]
     public void ScenarioReport_LeavesTheNextEmptyActionDelayToTheClient()
     {
-        // 21005: 2100517 plays scenario 31145, 2100519 waits (EmptyAction), 2100520 moves the player.
+        // The scenario is followed by a ten-second delay before the next scene.
         var player = new Player(1, Assets);
-        AtStep(player, TaskAssets.QuestMain, 2100517);
+        AtStep(player, TaskAssets.QuestMain, 11023011);
 
-        Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, 210051701, 1).Code);
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, 1102301100, 1).Code);
         player.SettleMapArrival(100001001001, settleMarkers: false);
-        Assert.Equal(2100519ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 21005)!.CurrentStep.StepId);
+        Assert.Equal(11023012ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 11023)!.CurrentStep.StepId);
 
-        Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, 210051901, 1).Code);
-        Assert.Equal(2100520ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 21005)!.CurrentStep.StepId);
+        Assert.Equal(0, player.ReportTaskAction(TaskAssets.QuestMain, 1102301200, 1).Code);
+        Assert.Equal(11023014ul, player.Tasks.TaskDataOf(TaskAssets.QuestMain, 11023)!.CurrentStep.StepId);
     }
 
     [Fact]
@@ -190,20 +191,20 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
     {
         var player = new Player(1, Assets);
         player.Tasks.EnsureStarted();
-        Assert.False(player.Tasks.IsProcessing(TaskAssets.QuestMain, 99970));
+        Assert.False(player.Tasks.IsProcessing(TaskAssets.QuestMain, 70127));
         Assert.Contains(player.Tasks.Processing.Keys, t => t.Type == TaskAssets.QuestMain);
-        AtStep(player, TaskAssets.QuestMain, 11003221);
-        var started = player.ReportTaskAction(TaskAssets.QuestMain, 1100322101, 1);
+        AtStep(player, TaskAssets.QuestMain, 70100052);
+        var started = player.ReportTaskAction(TaskAssets.QuestMain, 7010005200, 1);
         Assert.Equal(0, started.Code);
-        Assert.True(player.Tasks.IsProcessing(TaskAssets.QuestMain, 99970));
+        Assert.True(player.Tasks.IsProcessing(TaskAssets.QuestMain, 70127));
         Assert.Single(started.Outcome!.AllNotifications.OfType<SCTaskProgressUpdateNtf>(),
-            n => n.UpdateType == EnmTaskActionUpdateType.EtaskActionUpdateTypeNew && n.UpdatedData.TaskId == 99970);
-        Assert.Empty(player.ReportTaskAction(TaskAssets.QuestMain, 1100322101, 1).Outcome!.AllNotifications);
+            n => n.UpdateType == EnmTaskActionUpdateType.EtaskActionUpdateTypeNew && n.UpdatedData.TaskId == 70127);
+        Assert.Empty(player.ReportTaskAction(TaskAssets.QuestMain, 7010005200, 1).Outcome!.AllNotifications);
     }
 
     [Theory]
     [InlineData("QuestMain", TaskAssets.QuestMain)]
-    [InlineData("Wanted", TaskAssets.Wanted)]
+    [InlineData("POIQuest", TaskAssets.POIQuest)]
     public void EveryReachableMapTarget_RequiresLoadedMapAndHonorsRollback(string name, uint type)
     {
         var maps = fixture.Rows("P_MapDataTable").Select(r => r.GetProperty("id").GetUInt64())
@@ -253,14 +254,14 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
                 tested++;
             }
         }
-        Assert.Equal(type == TaskAssets.QuestMain ? 133 : 96, tested);
+        Assert.Equal(type == TaskAssets.QuestMain ? 176 : 31, tested);
     }
 
     [Theory]
-    [InlineData("QuestMain", TaskAssets.QuestMain, 113)]
-    [InlineData("POIQuest", TaskAssets.POIQuest, 44)]
-    [InlineData("Wanted", TaskAssets.Wanted, 118)]
-    [InlineData("DailyTask", TaskAssets.DailyTask, 28)]
+    [InlineData("QuestMain", TaskAssets.QuestMain, 472)]
+    [InlineData("POIQuest", TaskAssets.POIQuest, 438)]
+    [InlineData("Wanted", TaskAssets.Wanted, 12)]
+    [InlineData("DailyTask", TaskAssets.DailyTask, 1)]
     public void EveryConfiguredTask_WalksInClientOrderWithOneCompletion(string name, uint type, int count)
     {
         var tasks = fixture.Rows("P_TasksList_" + name);
@@ -271,6 +272,7 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
             var manager = new TaskManager(Assets);
             var id = task.GetProperty("id").GetUInt32();
             Assert.NotNull(manager.StartTask(type, id));
+            Assert.Equal(0, manager.SetActivation(type, id, true));
             var chain = Ids(task, "steps");
             var transitions = new List<TaskProgressResult>();
             foreach (var step in chain)
@@ -292,7 +294,9 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
             Assert.Single(transitions, r => r.TaskCompleted);
             Assert.Equal(chain, transitions.SelectMany(r => r.PassedSteps));
             Assert.Equal(chain.Skip(1), transitions.Where(r => !r.TaskCompleted).Select(r => r.UpdatedData!.CurrentStep.StepId));
-            var followups = Ids(task, "nextTasks").Where(t => Assets.Tasks.TaskExists(type, (uint)t)).Select(t => (uint)t);
+            // The server also chains tasks missing from the client list.
+            var followups = Assets.Tasks.NextTasks(type, id)
+                .Where(next => Assets.TaskAcceptance.Get(type, next) is null).Distinct();
             Assert.Equal(followups, transitions[^1].StartedTasks);
             manager.ClearDirty();
             var replay = manager.ReportAction(type, Ids(steps[chain[^1]], "actions")[0], uint.MaxValue);
@@ -315,6 +319,7 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
             var id = task.GetProperty("id").GetUInt32();
             var manager = new TaskManager(Assets);
             manager.StartTask(type, id);
+            Assert.Equal(0, manager.SetActivation(type, id, true));
             manager.ClearDirty();
             var before = manager.ToPlayerTaskData();
             foreach (var step in Ids(task, "steps"))
@@ -328,6 +333,8 @@ public sealed class TaskDataBehaviorTests(BundledGameplayFixture fixture)
             foreach (var step in Ids(task, "steps"))
             {
                 manager.Load([(type, id, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+                Assert.Equal(0, manager.SetActivation(type, id, true));
+                manager.ClearDirty();
                 before = manager.ToPlayerTaskData();
                 foreach (var action in Ids(steps[step], "postId").Concat(Ids(steps[step], "postFailaction")))
                 {

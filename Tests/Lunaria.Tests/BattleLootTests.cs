@@ -10,9 +10,9 @@ namespace Lunaria.Tests;
 [Collection("bundled-gameplay")]
 public sealed class BattleLootTests(BundledGameplayFixture fixture)
 {
-    // Patrol battlefield 109101201 (harpy) belongs to reward group 2: packs 320041, 320042 and 320043.
+    // Group 39 gives fixed patrol loot. Group 37 has a distinct pack per world level.
     private const uint HarpyField = 109101201;
-    private const uint HarpyCluster = 11210799;
+    private const uint HarpyCluster = 11210501;
     private static readonly DateTimeOffset Start = new(2026, 10, 3, 12, 0, 0, TimeSpan.Zero);
 
     private sealed class ManualClock(DateTimeOffset now) : TimeProvider
@@ -34,22 +34,22 @@ public sealed class BattleLootTests(BundledGameplayFixture fixture)
         Player player, EBattleResultType result, EnmMonsterFromType from = EnmMonsterFromType.EmonsterFromTable,
         EBattleType type = EBattleType.EnmBattleTypePatrol, uint field = HarpyField, uint cluster = HarpyCluster)
     {
-        // CBT1 patrol entries carry no identifiers; the leave report names the cluster.
-        Assert.Equal(0, player.EnterBattle(type, field, 0, default));
-        Assert.Equal(0, player.StartBattle(type, field));
+        // The leave report identifies the patrol cluster.
+        Assert.Equal(0, player.EnterBattle(new() { BattleType = type, BattleFieldId = field, BattlePlayId = field }));
+        Assert.Equal(0, player.StartBattle(new() { BattleUid = player.CurrentBattle!.Uid, BattleType = type, BattleFieldId = field }));
         return player.LeaveBattle(new CSLeaveBattle {
-            BattleType = type, BattleFieldId = field, BattleResult = result,
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = field, BattleType = type, BattleFieldId = field, BattleResult = result,
             BattleInstId = cluster, MonsterFromType = from
         });
     }
 
     [Theory]
-    [InlineData(1u, 320041u)]
-    [InlineData(2u, 320042u)]
-    [InlineData(3u, 320043u)]
-    [InlineData(9u, 320043u)]
+    [InlineData(1u, 320401u)]
+    [InlineData(2u, 320402u)]
+    [InlineData(3u, 320403u)]
+    [InlineData(9u, 320407u)]
     public void RewardTier_IsTheHighestLowerLimitNotAboveTheWorldLevel(uint worldLevel, uint drop) =>
-        Assert.Equal(drop, fixture.Data.BattleRewards.DropFor(HarpyField, worldLevel));
+        Assert.Equal(drop, fixture.Data.BattleRewards.DropFor(109100101, worldLevel));
 
     [Fact]
     public void RewardTier_UnknownBattlefieldHasNoLoot()
@@ -64,17 +64,16 @@ public sealed class BattleLootTests(BundledGameplayFixture fixture)
         var (player, _) = Fresh();
         Assert.Equal(1u, player.Progress.WorldLevel);
         var gold = player.OwnedItemCount(1);
-        var material = player.OwnedItemCount(14020002);
+        Assert.Equal(320601u, fixture.Data.BattleRewards.DropFor(HarpyField, 1));
 
         var outcome = Fight(player, EBattleResultType.EnmBattleResultTypeSuccess);
 
         Assert.Equal(0, outcome.Result);
         Assert.Equal(EnmItemReason.EnmItemChangeBattleEnd, outcome.BattleReward.Reason);
-        Assert.Equal(gold + 200, player.OwnedItemCount(1));
-        Assert.Equal(material + 2, player.OwnedItemCount(14020002));
+        Assert.Equal(gold + 10000, player.OwnedItemCount(1));
         var show = Assert.Single(outcome.BattleReward.Presentation.OfType<SCAwardShowNtf>());
         Assert.Equal(EnmItemReason.EnmItemChangeBattleEnd, show.Source);
-        Assert.Equal([(1u, 200u), (14020002u, 2u)],
+        Assert.Equal([(1u, 10000u)],
             show.Items.Select(item => (item.ItemId, (uint)item.ItemCount)).OrderBy(pair => pair.ItemId));
     }
 
@@ -83,25 +82,26 @@ public sealed class BattleLootTests(BundledGameplayFixture fixture)
     {
         var (player, clock) = Fresh();
 
-        var outcome = Fight(player, EBattleResultType.EnmBattleResultTypeSuccess);
+        const uint dailyCluster = 1120119;
+        var outcome = Fight(player, EBattleResultType.EnmBattleResultTypeSuccess, field: 2060501001, cluster: dailyCluster);
 
         var down = Assert.Single(outcome.Notifications.OfType<SCPatrolMonsterNtf>());
-        Assert.Equal((HarpyCluster, false), (down.MonsterId, down.CdIsOk));
-        Assert.Equal([(long)HarpyCluster], player.PatrolCooldowns);
+        Assert.Equal((dailyCluster, false), (down.MonsterId, down.CdIsOk));
+        Assert.Equal([(long)dailyCluster], player.PatrolCooldowns);
         Assert.True(player.SaveDirty);
 
         var json = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
         var restored = new Player(2, fixture.Data, clock);
         RoleSaveMapper.Apply(restored, JsonSerializer.Deserialize<RoleSaveDocument>(json, SaveJson.Options)!);
-        Assert.Equal([(long)HarpyCluster], restored.PatrolCooldowns);
+        Assert.Equal([(long)dailyCluster], restored.PatrolCooldowns);
 
-        clock.Now = Start + BattleManager.PatrolRespawnDelay - TimeSpan.FromSeconds(1);
+        clock.Now = fixture.Data.Patrols.CooldownUntil(dailyCluster, Start) - TimeSpan.FromSeconds(1);
         Assert.Empty(restored.AdvanceTime(clock.Now).OfType<SCPatrolMonsterNtf>());
-        Assert.Equal([(long)HarpyCluster], restored.PatrolCooldowns);
+        Assert.Equal([(long)dailyCluster], restored.PatrolCooldowns);
 
-        clock.Now = Start + BattleManager.PatrolRespawnDelay;
+        clock.Now = fixture.Data.Patrols.CooldownUntil(dailyCluster, Start);
         var up = Assert.Single(restored.AdvanceTime(clock.Now).OfType<SCPatrolMonsterNtf>());
-        Assert.Equal((HarpyCluster, true), (up.MonsterId, up.CdIsOk));
+        Assert.Equal((dailyCluster, true), (up.MonsterId, up.CdIsOk));
         Assert.Empty(restored.PatrolCooldowns);
         Assert.Empty(restored.AdvanceTime(clock.Now + TimeSpan.FromMinutes(1)).OfType<SCPatrolMonsterNtf>());
     }

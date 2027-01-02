@@ -1,8 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
-using Lunaria.Game.Player.Persistence;
 using Lunaria.GameServer.Net;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -16,19 +14,6 @@ public sealed class BootstrapService(IServiceProvider provider) : BackgroundServ
     {
         var options = provider.GetRequiredService<IOptions<GameServerOptions>>().Value;
         var logger = provider.GetRequiredService<ILogger<BootstrapService>>();
-        var factory = provider.GetRequiredService<IDbContextFactory<GameDbContext>>();
-
-        await using (var db = await factory.CreateDbContextAsync(stoppingToken).ConfigureAwait(false))
-        {
-            await db.Database.MigrateAsync(stoppingToken).ConfigureAwait(false);
-            var connection = db.Database.GetDbConnection();
-            await connection.OpenAsync(stoppingToken).ConfigureAwait(false);
-            using var command = connection.CreateCommand();
-            command.CommandText = "PRAGMA journal_mode = WAL;";
-            await command.ExecuteScalarAsync(stoppingToken).ConfigureAwait(false);
-            logger.LogInformation("game database ready at {Path}", options.DatabasePath);
-        }
-
         var session = provider.GetRequiredService<ClientSession>();
         var gate = provider.GetRequiredService<ConnectionGate>();
         var udp = provider.GetRequiredService<UdpListenerService>();

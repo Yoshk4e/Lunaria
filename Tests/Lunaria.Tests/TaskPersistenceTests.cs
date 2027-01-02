@@ -20,16 +20,17 @@ public sealed partial class RoleSessionTests
     [Fact]
     public async Task TaskGrant_AppliedMarkerAndRewardsSurviveRoleSwitchAndRewind()
     {
-        const ulong action = 110020101;
+        const ulong action = 1100200100;
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         LoadTaskAction(ctx.Player, action);
-        var before = ctx.Player.Wallet.Balance(1);
+        var books = ctx.Player.OwnedItemCount(11201003);
+        var materials = ctx.Player.OwnedItemCount(11401001);
         var grant = ctx.Player.ReportTaskAction(TaskAssets.QuestMain, action, 1);
         Assert.True(grant.Outcome!.ActionDelivery.HasChanges);
-        Assert.Equal(before + 2000, ctx.Player.Wallet.Balance(1));
+        Assert.Equal(materials + 3, ctx.Player.OwnedItemCount(11401001));
         var held = ctx.Player.OwnedItemCount(11201003);
-        Assert.True(held > 0);
+        Assert.Equal(books + 1, held);
         var effects = ctx.Player.Tasks.AppliedEffects.ToArray();
         LoadTaskAction(ctx.Player, action);
         ctx.Player.Tasks.LoadAppliedEffects(effects);
@@ -40,14 +41,14 @@ public sealed partial class RoleSessionTests
         var replay = ctx.Player.ReportTaskAction(TaskAssets.QuestMain, action, 1);
         Assert.True(replay.Outcome!.Progress.StepAdvanced);
         Assert.False(replay.Outcome.ActionDelivery.HasChanges);
-        Assert.Equal(before + 2000, ctx.Player.Wallet.Balance(1));
+        Assert.Equal(materials + 3, ctx.Player.OwnedItemCount(11401001));
         Assert.Equal(held, ctx.Player.OwnedItemCount(11201003));
     }
 
     [Fact]
     public async Task TaskCost_PendingClientReportSurvivesReloadAndRetriesOnlyOnce()
     {
-        const ulong action = 310152001;
+        const ulong action = 310152000;
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         LoadTaskAction(ctx.Player, action);
@@ -74,49 +75,44 @@ public sealed partial class RoleSessionTests
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        LoadTaskAction(ctx.Player, 1000100100201);
-        var failure = _assets.Tasks.Action(TaskAssets.QuestMain, 1000100200102)!;
+        LoadTaskAction(ctx.Player, 3101703500);
+        var failure = _assets.Tasks.Action(TaskAssets.QuestMain, 3101703550)!;
         var result = ctx.Player.ReportTaskAction(TaskAssets.QuestMain, failure.Id, 1);
         Assert.True(result.Outcome!.Progress.TaskFailed);
-        Assert.Equal(10001001001ul, result.Outcome.Progress.UpdatedData!.CurrentStep.StepId);
+        Assert.Equal(31017031ul, result.Outcome.Progress.UpdatedData!.CurrentStep.StepId);
         Assert.Empty(result.Outcome.Progress.PassedSteps);
         Assert.False(result.Outcome.Delivery.HasChanges);
         Assert.Contains(result.Outcome.AllNotifications.OfType<SCTaskProgressUpdateNtf>(),
             n => n.UpdateType == EnmTaskActionUpdateType.EtaskActionUpdateTypeFail);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.Equal(10001001001ul, ctx.Player.Tasks.TaskDataOf(TaskAssets.QuestMain, 10001004)!.CurrentStep.StepId);
+        Assert.Equal(31017031ul, ctx.Player.Tasks.TaskDataOf(TaskAssets.QuestMain, 31017)!.CurrentStep.StepId);
         Assert.Empty(ctx.Player.Tasks.ReportedTargets);
     }
 
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task SignIn_ClaimAndAttendanceSurviveSQLiteIncludingLegacySave(bool legacy)
+    public async Task SignIn_ClaimAndAttendanceSurviveSQLiteWithAndWithoutPriorClaim(bool priorClaim)
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        var now = DateTimeOffset.FromUnixTimeSeconds((long)_assets.SignIn.Activity(3)!.TimeOffsetStart).AddHours(1);
-        if (legacy)
+        var now = ctx.Player.UtcNow;
+        var signIn = ctx.Player.SignIn;
+        if (priorClaim)
         {
-            var document = RoleSaveMapper.Capture(ctx.Player) with {
-                SignIn = new RoleSaveDocument.SignInSave {
-                    SignedDays = [1], ClaimedDays = [1], LastSignInDay = now.ToUnixTimeSeconds() / 86400
-                }
-            };
-            RoleSaveMapper.Apply(ctx.Player, document);
-            Assert.NotEqual(0, ctx.Player.SignIn.Claim(3, 1).Result);
-            now = now.AddDays(1);
+            signIn.Load(new([new(1001, 1, 1, 0)], 1, 0));
+            Assert.NotEqual(0, signIn.Claim(1001).Response.Result);
         }
-        ctx.Player.SignIn.Query(3, now);
-        var day = legacy ? 2u : 1u;
-        Assert.Equal(0, ctx.Player.ClaimSignInReward(3, day).Code);
-        var calendar = ctx.Player.SignIn.Query(3, now).Data!;
+        signIn.Attend(id => id == 1001, now);
+        var claim = signIn.Claim(1001);
+        Assert.Equal(0, claim.Response.Result);
+        Assert.Equal(priorClaim ? 2u : 1u, claim.Response.Day);
+        var calendar = signIn.Data(1001);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
-        Assert.False(ctx.Player.SignIn.HasClaimableDay(3));
-        Assert.Empty(ctx.Player.SignIn.ClaimedDays);
+        Assert.DoesNotContain(ctx.Player.SignIn.Data(1001).SigninDatas, day => day.HasClaimed);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.Equal(calendar, ctx.Player.SignIn.Query(3, now).Data);
-        Assert.NotEqual(0, ctx.Player.ClaimSignInReward(3, day).Code);
+        Assert.Equal(calendar, ctx.Player.SignIn.Data(1001));
+        Assert.NotEqual(0, ctx.Player.SignIn.Claim(1001).Response.Result);
         Assert.False(ctx.Player.SignIn.IsDirty);
     }
 }

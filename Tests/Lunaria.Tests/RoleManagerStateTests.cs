@@ -38,12 +38,15 @@ public sealed partial class RoleSessionTests
     }
 
     [Fact]
-    public void MonthCard_ExactLimitAndUnknownCardAreRefusedWithoutMutation()
+    public void MonthCard_ExactLimitAllowedButExcessAndUnknownCardRefusedWithoutMutation()
     {
         var player = new Player(1, _assets);
         var now = DateTimeOffset.FromUnixTimeSeconds(1700000000);
         var card = _assets.Charge.MonthCardOf(2001)!;
-        player.MonthCards.Load([(card.Id, now.AddDays(card.DaysUplimit - card.ChargeDays).ToUnixTimeSeconds(), now.ToUnixTimeSeconds())]);
+        var limit = GameDay.Start(now).AddDays(1 + card.DaysUplimit - card.ChargeDays);
+        player.MonthCards.Load([(card.Id, limit.ToUnixTimeSeconds(), now.ToUnixTimeSeconds())]);
+        Assert.Equal(0, player.MonthCards.CanBuy(card.Id, now));
+        player.MonthCards.Load([(card.Id, limit.AddSeconds(1).ToUnixTimeSeconds(), now.ToUnixTimeSeconds())]);
         var before = player.MonthCards.Cards[card.Id];
         Assert.Equal((int)EnmTextCode.EnmTextMonthCardDayUplimit, player.MonthCards.Buy(card.Id, now).Result);
         Assert.Equal((int)EnmTextCode.EnmTextMonthCardIdInvalid, player.MonthCards.Buy(uint.MaxValue, now).Result);
@@ -57,18 +60,18 @@ public sealed partial class RoleSessionTests
         var player = new Player(1, _assets);
         var now = DateTimeOffset.UtcNow;
         var card = _assets.Charge.MonthCardOf(2001)!;
-        var goods = _assets.Charge.Offered.Single(g => g.ChargeType == ChargeAssets.MonthCard && g.SubId == card.Id);
-        player.MonthCards.Load([(card.Id, now.AddDays(-2).ToUnixTimeSeconds(), now.AddDays(-4).ToUnixTimeSeconds())]);
+        var goods = _assets.Charge.Offered.Single(g => g.ChargeType == Game.Resources.Tables.ChargeType.MonthCard && g.SubId == card.Id);
+        player.MonthCards.Load([(card.Id, now.AddDays(5).ToUnixTimeSeconds(), now.AddDays(-4).ToUnixTimeSeconds())]);
         var before = player.MonthCards.Cards[card.Id];
-        Assert.NotEqual(0, player.BuyChargeGoods(goods.Id).Code);
+        Assert.NotEqual(0, player.BuyChargeGoods(goods.Id, 1).Code);
         Assert.Equal(before, player.MonthCards.Cards[card.Id]);
         Assert.False(player.MonthCards.IsDirty);
         Assert.Empty(player.DrainGameplayChanges());
-        Assert.Equal(2 * card.DayNum, Assert.Single(player.SettleMonthCards(now).OfType<SCMonthCardRewardNtf>()).ItemNum);
+        Assert.Equal(Assert.Single(_assets.Charge.DailyRewards(card.Id)).Count, Assert.Single(player.SettleMonthCards(now).OfType<SCMonthCardDailyRewardNtf>()).Rewards.Single().Count);
     }
 
     [Fact]
-    public void MonthCard_ActiveRenewalExtendsExistingExpiryAndSettlesAccruedDays()
+    public void MonthCard_ActiveRenewalExtendsExistingExpiryAndPaysOnlyToday()
     {
         var player = new Player(1, _assets);
         var now = DateTimeOffset.FromUnixTimeSeconds(1700000000);
@@ -77,9 +80,9 @@ public sealed partial class RoleSessionTests
         var purchase = player.MonthCards.Buy(card.Id, now);
         Assert.Equal(0, purchase.Result);
         Assert.Equal(now.AddDays(5 + card.ChargeDays), purchase.State!.OverdueAt);
-        Assert.Equal(3 * card.DayNum, Assert.Single(purchase.Accrued).Count);
+        Assert.Equal(Assert.Single(_assets.Charge.DailyRewards(card.Id)).Count, Assert.Single(purchase.Daily).Count);
         Assert.Empty(player.MonthCards.DueDailyGrants(now));
-        Assert.Equal(card.DayNum, Assert.Single(Assert.Single(player.MonthCards.DueDailyGrants(now.AddDays(1))).Grant).Count);
+        Assert.Equal(Assert.Single(_assets.Charge.DailyRewards(card.Id)).Count, Assert.Single(Assert.Single(player.MonthCards.DueDailyGrants(now.AddDays(1))).Grant).Count);
     }
 
     [Theory]
@@ -120,29 +123,38 @@ public sealed partial class RoleSessionTests
     }
 
     [Fact]
-    public async Task MonthCard_RenewalPaysOldEntitlementOnceAndPersistsTheNewWindow()
+    public async Task MonthCard_RenewalAfterExpiryPaysOnlyTodayAndPersistsTheNewWindow()
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var player = ctx.Player;
         var now = DateTimeOffset.UtcNow;
         var card = _assets.Charge.MonthCardOf(2001)!;
-        var goods = _assets.Charge.Offered.Single(g => g.ChargeType == ChargeAssets.MonthCard && g.SubId == card.Id);
-        var rewardCurrency = _assets.Items.MoneyTypeOf(card.DayItemId)!.Value;
+        var goods = _assets.Charge.Offered.Single(g => g.ChargeType == Game.Resources.Tables.ChargeType.MonthCard && g.SubId == card.Id);
+        var rewardCurrency = _assets.Items.MoneyTypeOf(Assert.Single(_assets.Charge.DailyRewards(card.Id)).ItemId)!.Value;
         var before = player.Wallet.Balance(rewardCurrency);
-        player.Wallet.Credit((int)MoneyType.BindDiamond, card.NowNum);
+        var immediate = Assert.Single(_assets.Charge.ImmediateRewards(card.Id));
+        var premium = _assets.Items.MoneyTypeOf(immediate.ItemId)!.Value;
+        var premiumBefore = player.Wallet.Balance(premium);
+        var daily = Assert.Single(_assets.Charge.DailyRewards(card.Id)).Count;
+        player.Wallet.Credit((int)MoneyType.BindDiamond, _assets.Policy.MonthCardBindDiamondPrice);
         player.MonthCards.Load([(card.Id, now.AddDays(-10).ToUnixTimeSeconds(), now.AddDays(-12).ToUnixTimeSeconds())]);
         player.DrainGameplayChanges();
 
-        Assert.Equal(0, player.BuyChargeGoods(goods.Id).Code);
-        Assert.Equal(before + card.NowNum + 2 * card.DayNum, player.Wallet.Balance(rewardCurrency));
-        var paid = Assert.Single(player.DrainGameplayChanges().OfType<SCMonthCardRewardNtf>());
-        Assert.Equal(2 * card.DayNum, paid.ItemNum);
-        Assert.Empty(player.SettleMonthCards(DateTimeOffset.UtcNow).OfType<SCMonthCardRewardNtf>());
+        Assert.Equal(0, player.BuyChargeGoods(goods.Id, 1).Code);
+        Assert.Equal(before + daily, player.Wallet.Balance(rewardCurrency));
+        Assert.Equal(premiumBefore + immediate.Count, player.Wallet.Balance(premium));
+        var expiry = player.MonthCards.Cards[card.Id].OverdueAt;
+        Assert.Equal(GameDay.Start(now).AddDays(card.ChargeDays), expiry);
+        var paid = Assert.Single(player.DrainGameplayChanges().OfType<SCMonthCardDailyRewardNtf>());
+        Assert.Equal(daily, Assert.Single(paid.Rewards).Count);
+        Assert.Empty(player.SettleMonthCards(DateTimeOffset.UtcNow).OfType<SCMonthCardDailyRewardNtf>());
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.Equal(before + card.NowNum + 2 * card.DayNum, ctx.Player.Wallet.Balance(rewardCurrency));
-        Assert.Empty(ctx.Player.SettleMonthCards(DateTimeOffset.UtcNow).OfType<SCMonthCardRewardNtf>());
+        Assert.Equal(before + daily, ctx.Player.Wallet.Balance(rewardCurrency));
+        Assert.Equal(premiumBefore + immediate.Count, ctx.Player.Wallet.Balance(premium));
+        Assert.Equal(expiry, ctx.Player.MonthCards.Cards[card.Id].OverdueAt);
+        Assert.Empty(ctx.Player.SettleMonthCards(DateTimeOffset.UtcNow).OfType<SCMonthCardDailyRewardNtf>());
     }
 
     [Fact]
@@ -151,14 +163,14 @@ public sealed partial class RoleSessionTests
         var player = new Player(1, _assets);
         var now = DateTimeOffset.UtcNow;
         var card = _assets.Charge.MonthCardOf(2001)!;
-        var goods = _assets.Charge.Offered.Single(g => g.ChargeType == ChargeAssets.MonthCard && g.SubId == card.Id);
+        var goods = _assets.Charge.Offered.Single(g => g.ChargeType == Game.Resources.Tables.ChargeType.MonthCard && g.SubId == card.Id);
         player.MonthCards.Load([(card.Id, now.AddDays(card.DaysUplimit - 1).ToUnixTimeSeconds(), now.ToUnixTimeSeconds())]);
         var before = player.MonthCards.Cards[card.Id];
-        player.Wallet.Credit((int)MoneyType.BindDiamond, card.NowNum);
+        player.Wallet.Credit((int)MoneyType.BindDiamond, Assert.Single(_assets.Charge.ImmediateRewards(card.Id)).Count);
         player.Wallet.DrainChanged();
 
-        Assert.Equal((int)EnmTextCode.EnmTextMonthCardDayUplimit, player.BuyChargeGoods(goods.Id).Code);
-        Assert.Equal(card.NowNum, player.Wallet.Balance((int)MoneyType.BindDiamond));
+        Assert.Equal((int)EnmTextCode.EnmTextMonthCardDayUplimit, player.BuyChargeGoods(goods.Id, 1).Code);
+        Assert.Equal(Assert.Single(_assets.Charge.ImmediateRewards(card.Id)).Count, player.Wallet.Balance((int)MoneyType.BindDiamond));
         Assert.Equal(before, player.MonthCards.Cards[card.Id]);
         Assert.Empty(player.DrainGameplayChanges());
     }

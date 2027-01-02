@@ -26,7 +26,6 @@ public sealed class SdkDbContext(DbContextOptions<SdkDbContext> options) : DbCon
             entity.Property(u => u.UpdatedAt).HasColumnName("updated_at");
         });
 
-        // SessionStore.LoadAsync creates the same table in databases that already have the users table.
         modelBuilder.Entity<SessionStore.SessionEntry>(entity => {
             entity.ToTable("sessions");
             entity.HasKey(s => s.HeiToken);
@@ -39,6 +38,7 @@ public sealed class SdkDbContext(DbContextOptions<SdkDbContext> options) : DbCon
             entity.Property(s => s.ChannelName).HasColumnName("channel_name");
             entity.Property(s => s.SubChannelName).HasColumnName("sub_channel_name");
             entity.Property(s => s.ExpiresAtUnixSeconds).HasColumnName("expires_at");
+            entity.HasIndex(s => s.ExpiresAtUnixSeconds);
         });
     }
 }

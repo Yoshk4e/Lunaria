@@ -11,13 +11,13 @@ public sealed class AuditQuestTests(BundledGameplayFixture fixture)
     [Fact]
     public void MapArrival_WithEmptyMarkersAndPendingDialogue_TerminatesWithoutCompletingDialogue()
     {
-        const ulong stepId = 1100510;
+        const ulong stepId = 11002002;
         var assets = fixture.Data;
         var taskId = assets.Tasks.TaskOfStep(TaskAssets.QuestMain, stepId);
         Assert.NotEqual(0u, taskId);
         var actions = assets.Tasks.Actions(TaskAssets.QuestMain, stepId).Select(id => assets.Tasks.Action(TaskAssets.QuestMain, id)!).ToArray();
         var markers = actions.Where(a => a.TargetType == TaskManager.EmptyActionTarget).ToArray();
-        Assert.Equal(2, markers.Length);
+        Assert.Single(markers);
         var dialogue = Assert.Single(actions, a => a.TargetType != TaskManager.EmptyActionTarget);
         Assert.True(dialogue.Necessary);
         var map = fixture.Rows("P_MapDataTable").Select(r => r.GetProperty("id").GetUInt64())
@@ -27,7 +27,7 @@ public sealed class AuditQuestTests(BundledGameplayFixture fixture)
 
         var settled = manager.OnMapEntered(map);
 
-        Assert.Equal(2, settled.Count);
+        Assert.Single(settled);
         Assert.All(settled, result => Assert.True(result.Recorded));
         Assert.Equal(stepId, manager.TaskDataOf(TaskAssets.QuestMain, taskId)!.CurrentStep.StepId);
         Assert.False(manager.IsFinished(TaskAssets.QuestMain, taskId));

@@ -225,6 +225,11 @@ namespace Lunaria.Game.Player.Persistence.Migrations
                         .HasColumnType("INTEGER")
                         .HasColumnName("next_second_rename_time");
 
+                    b.Property<long>("SaveRevision")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("save_revision");
+
                     b.Property<string>("SecondName")
                         .IsRequired()
                         .HasColumnType("TEXT")

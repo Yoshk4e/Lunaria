@@ -17,9 +17,9 @@ public sealed class OperationClockTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void RewardEnumerationCrossingMidnight_UsesOneTimestampForAllDeliveryAndHooks()
+    public void RewardEnumerationCrossingDailyReset_UsesOneTimestampForAllDeliveryAndHooks()
     {
-        var before = new DateTimeOffset(2026, 10, 1, 23, 59, 59, TimeSpan.Zero);
+        var before = new DateTimeOffset(2026, 10, 1, 3, 59, 59, TimeSpan.Zero);
         var clock = new ManualClock(before);
         var player = new Player(1, fixture.Data, clock);
         player.DailyMissions.ToDailyMissionData();
@@ -31,11 +31,11 @@ public sealed class OperationClockTests(BundledGameplayFixture fixture)
         }
         player.GrantRewards(Rewards(), EnmItemReason.EnmItemChangeNormal);
         Assert.Equal(2, player.Motives.Count);
-        Assert.All(player.Motives.All, m => Assert.Equal((ulong)before.ToUnixTimeSeconds(), m.ClaimTime));
-        Assert.Equal(before.Date, player.DailyMissions.DayAnchor.Date);
+        Assert.All(player.Motives.All, m => Assert.Equal((ulong)before.ToUnixTimeMilliseconds(), m.ClaimTime));
+        Assert.Equal(GameDay.Start(before), player.DailyMissions.DayAnchor);
         Assert.Equal(clock.Now, player.UtcNow);
         player.AdvanceTime(clock.Now);
-        Assert.Equal(clock.Now.Date, player.DailyMissions.DayAnchor.Date);
+        Assert.Equal(GameDay.Start(clock.Now), player.DailyMissions.DayAnchor);
     }
 
     [Fact]
@@ -45,8 +45,8 @@ public sealed class OperationClockTests(BundledGameplayFixture fixture)
         var clock = new ManualClock(before);
         var player = new Player(1, fixture.Data, clock);
         player.Mails.Load([
-            new MailEntry { MailId = 1, Items = [new(1, 3)], ExpireTime = (uint)before.AddSeconds(1).ToUnixTimeSeconds() },
-            new MailEntry { MailId = 2, Items = [new(1, 4)], ExpireTime = (uint)before.AddSeconds(1).ToUnixTimeSeconds() }
+            new MailEntry { MailId = 1, Open = true, Items = [new(1, 3)], ExpireTime = (uint)before.AddSeconds(1).ToUnixTimeSeconds() },
+            new MailEntry { MailId = 2, Open = true, Items = [new(1, 4)], ExpireTime = (uint)before.AddSeconds(1).ToUnixTimeSeconds() }
         ]);
         using (player.BeginOperation())
         {
@@ -66,8 +66,10 @@ public sealed class OperationClockTests(BundledGameplayFixture fixture)
         var second = Fresh();
         first.GrantStarterState();
         second.GrantStarterState();
-        for (var i = 0; i < 10; i++) first.SetupGameTime(60, 0);
+        for (var i = 0; i < 10; i++) first.SetupGameTime(new() { SlipToTime = 60 });
+        first.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, first.EnterWanted(10101));
+        second.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, second.EnterWanted(10101));
         Assert.Equal(first.Wanted.CurrentEventId, second.Wanted.CurrentEventId);
         Assert.Equal(first.Wanted.CaptureRun()!.RouteId, second.Wanted.CaptureRun()!.RouteId);

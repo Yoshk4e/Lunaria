@@ -46,10 +46,12 @@ public sealed class TrackedPropertyGenerator : IIncrementalGenerator
                 var syntax = (PropertyDeclarationSyntax)property.DeclaringSyntaxReferences[0].GetSyntax();
                 var name = property.Name;
                 var field = "__tracked" + name;
+                var typeName = property.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+                    SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
+                if (type.GetMembers(field).Length == 0 && property.SetMethod is not null)
+                    text.Append("private ").Append(typeName).Append(' ').Append(field).Append(";\n");
                 text.Append(string.Join(" ", syntax.Modifiers.Select(m => m.Text))).Append(' ')
-                    .Append(property.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
-                        SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier)))
-                    .Append(' ').Append(name).Append(" {\n");
+                    .Append(typeName).Append(' ').Append(name).Append(" {\n");
                 foreach (var accessor in syntax.AccessorList!.Accessors)
                 {
                     text.Append(string.Join(" ", accessor.Modifiers.Select(m => m.Text))).Append(' ').Append(accessor.Keyword.Text);

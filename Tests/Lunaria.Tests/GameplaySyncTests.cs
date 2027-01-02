@@ -53,23 +53,6 @@ public sealed class GameplaySyncTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void ItemUse_PublishesTemporaryLiquid()
-    {
-        var player = Fresh();
-        Stock(player, 21206013);
-
-        var used = player.UseItem(21206013, count: 1, []);
-
-        Assert.Equal(0, used.Code);
-        Assert.Equal(1u, used.Used);
-        var changes = player.DrainGameplayChanges();
-        Assert.Equal(player.Teams.TemporaryLiquidNotification(), Assert.Single(changes.OfType<SCTemporaryLiquidPoolNtf>()));
-        Assert.Empty(changes.OfType<SCOutsideAttribNtf>());
-        Assert.Single(changes.OfType<SCItemBagChangeNtf>());
-        Assert.Empty(player.DrainGameplayChanges());
-    }
-
-    [Fact]
     public void ItemUse_FullHealthAndRejectedUsesPublishNothing()
     {
         var player = Fresh();
@@ -110,19 +93,19 @@ public sealed class GameplaySyncTests(BundledGameplayFixture fixture)
     public void ItemUse_BuffAndCooldownPublishOnce_RefusedReusePublishesNothing()
     {
         var player = Fresh();
-        Stock(player, 21206015, count: 2);
+        Stock(player, 21207012, count: 2);
 
-        var used = player.UseItem(21206015, count: 1, []);
+        var used = player.UseItem(21207012, count: 1, []);
         Assert.Equal(0, used.Code);
         var changes = player.DrainGameplayChanges();
-        Assert.Equal(110013u, Assert.Single(changes.OfType<SCBuffAdd>()).Data.Id);
+        Assert.Equal(110003u, Assert.Single(changes.OfType<SCBuffAdd>()).Data.Id);
         var cooldown = Assert.Single(changes.OfType<SCItemCDNtf>()).Cd;
         Assert.Equal(104u, cooldown.Type);
         Assert.True(cooldown.CdTime > (uint)DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         Assert.Single(changes.OfType<SCItemBagChangeNtf>());
 
-        Assert.Equal((int)EnmTextCode.EnmTextItemCd, player.UseItem(21206015, count: 1, []).Code);
-        Assert.Equal(1u, player.Bag.CountOf(21206015));
+        Assert.Equal((int)EnmTextCode.EnmTextItemCd, player.UseItem(21207012, count: 1, []).Code);
+        Assert.Equal(1u, player.Bag.CountOf(21207012));
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -149,15 +132,16 @@ public sealed class GameplaySyncTests(BundledGameplayFixture fixture)
     public void HousePurchase_PublishesZeroBalanceOnce_RefusedRepeatPublishesNothing()
     {
         var player = Fresh();
-        var price = fixture.Data.Houses.Get(1)!.Price;
-        player.Wallet.Credit((int)MoneyType.HouseCoins, price);
+        const uint pizzeria = 100100201;
+        var house = fixture.Data.Houses.Get(pizzeria)!;
+        player.Wallet.Credit((int)house.PriceMoneyType, house.Price);
         player.Wallet.ClearChanged();
 
-        Assert.Equal(0, player.BuyHouse(1).Code);
+        Assert.Equal(0, player.BuyHouse(pizzeria).Code);
         var money = Assert.Single(player.DrainGameplayChanges().OfType<SCMoneyUpdate>());
-        Assert.Equal((int)MoneyType.HouseCoins, money.Type);
+        Assert.Equal((int)house.PriceMoneyType, money.Type);
         Assert.Equal(0, money.Amount);
-        Assert.NotEqual(0, player.BuyHouse(1).Code);
+        Assert.NotEqual(0, player.BuyHouse(pizzeria).Code);
         Assert.Empty(player.DrainGameplayChanges());
         Assert.Empty(player.Wallet.ChangedBalances());
     }

@@ -15,15 +15,15 @@ public sealed class OutsideBuffAttributeTests(BundledGameplayFixture fixture)
         player.Characters.GrantStarter(player.Guid);
         player.Teams.GrantStarter(player.Characters);
         var instId = player.Characters.All.First().InstId;
-        int Final(int id) => player.Characters.AttribData(instId).AttribData.SingleOrDefault(a => a.AttribType == id)?.FinalValue ?? 0;
-        var crit = Final(104);
+        int Final(int id) => player.Characters.AttribData(instId).AttribData.SingleOrDefault(a => a.AttribType == id)?.FinalValue() ?? 0;
+        var crit = Final(fixture.Data.Inside.Attr.AtkCriticalChance);
         var damage = Final(301);
 
-        // Buff 110003: TempAttribute1 [104, 600, 0] (CRIT Rate +6%), TempAttribute2 [301, 700, 0] (DMG Bonus +7%).
+        // Buff 110003 raises critical chance by 20% and leaves damage unchanged.
         var (code, _, _, _) = player.Buffs.Apply(110003, DateTimeOffset.UtcNow);
         Assert.Equal(0, code);
 
-        Assert.Equal(crit + 600, Final(104));
-        Assert.Equal(damage + 700, Final(301));
+        Assert.Equal(crit + 2000, Final(fixture.Data.Inside.Attr.AtkCriticalChance));
+        Assert.Equal(damage, Final(301));
     }
 }

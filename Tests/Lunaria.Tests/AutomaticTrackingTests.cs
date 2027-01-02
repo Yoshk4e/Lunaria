@@ -7,8 +7,35 @@ public sealed partial class AutomaticTrackingTests
 {
     public sealed partial class Counter : TrackedObject
     {
-        private int __trackedValue;
         [Tracked] public partial int Value { get; set; }
+    }
+
+    public sealed partial class PrivateCounter : TrackedObject
+    {
+        [Tracked] private partial int Count { get; set; }
+        public void Set(int value) => Count = value;
+    }
+
+    [Fact]
+    public void DictionaryTracksPrivateChildAcrossCommit()
+    {
+        var child = new PrivateCounter();
+        var entries = new TrackedDictionary<int, PrivateCounter> { [1] = child };
+        entries.Changes.AcceptAll();
+        child.Set(1);
+        Assert.Equal(1, Assert.Single(entries.Changes.ChangedKeys));
+        var batch = entries.Changes.Capture();
+        child.Set(0);
+        Assert.False(entries.Changes.HasChanges);
+        batch.Accept();
+        Assert.True(entries.Changes.HasChanges);
+        child.Set(1);
+        Assert.False(entries.Changes.HasChanges);
+        entries[1] = new PrivateCounter();
+        Assert.True(entries.Changes.HasChanges);
+        entries.Changes.AcceptAll();
+        child.Set(2);
+        Assert.False(entries.Changes.HasChanges);
     }
 
     [Fact]

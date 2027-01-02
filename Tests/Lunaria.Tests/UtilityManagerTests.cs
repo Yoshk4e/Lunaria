@@ -58,6 +58,7 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     public void Map_TeleportMustBelongToTheDestinationMap()
     {
         var map = new MapManager(fixture.Data);
+        map.Load(TestAssets.StarterMap, TestAssets.DefaultSavepoint, [TestAssets.DefaultSavepoint], [], (1, 2, 3));
         Assert.Equal(0, map.UnlockTeleport(TestAssets.Teleport));
         map.ClearDirty();
         Assert.NotEqual(0, map.BeginEnter(TestAssets.SecondMap, TestAssets.Teleport).Code);
@@ -70,6 +71,7 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     public void Map_RespawnClearsThePreviousTeleportDestination()
     {
         var map = new MapManager(fixture.Data);
+        map.Load(TestAssets.StarterMap, TestAssets.DefaultSavepoint, [TestAssets.DefaultSavepoint], [], (1, 2, 3));
         map.UnlockTeleport(TestAssets.Teleport);
         Assert.Equal(0, map.BeginEnter(TestAssets.StarterMap, TestAssets.Teleport).Code);
         Assert.Equal(0, map.FinishEnter());
@@ -80,25 +82,29 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     }
 
     [Fact]
-    public void Map_RebornPointStaysOnTheCurrentMapWithoutRebinding()
+    public void Map_RebornPointUsesOnlyLocalSavepointsWithoutRebinding()
     {
         var map = new MapManager(fixture.Data);
+        map.Load(TestAssets.StarterMap, TestAssets.DefaultSavepoint, [TestAssets.DefaultSavepoint], [], (1, 2, 3));
         Assert.Equal((TestAssets.StarterMap, TestAssets.DefaultSavepoint), map.RebornPoint());
 
-        // Bound point on another map and nothing unlocked here: the old pair is kept.
+        // The second map has no default savepoint.
         Assert.Equal(0, map.BeginEnter(TestAssets.SecondMap, 0).Code);
-        Assert.Equal((TestAssets.SecondMap, TestAssets.DefaultSavepoint), map.RebornPoint());
+        Assert.Equal((TestAssets.SecondMap, 0ul), map.RebornPoint());
 
-        // An unlocked point on the current map wins, and the bound one is left alone.
+        // Unlocking a point makes it available for respawn without binding it.
         Assert.Equal(0, map.UnlockSavepoint(11));
         Assert.Equal((TestAssets.SecondMap, 11ul), map.RebornPoint());
-        Assert.Equal(TestAssets.DefaultSavepoint, map.Savepoint);
+        Assert.Equal(0ul, map.Savepoint);
+        Assert.Equal(0, map.BeginEnter(TestAssets.StarterMap, 0).Code);
+        Assert.Equal((TestAssets.StarterMap, TestAssets.DefaultSavepoint), map.RebornPoint());
     }
 
     [Fact]
     public void Map_FirstPositionSyncAtArrivalChangesSpawnModeWithoutRewritingCoordinates()
     {
         var map = new MapManager(fixture.Data);
+        map.Load(TestAssets.StarterMap, TestAssets.DefaultSavepoint, [TestAssets.DefaultSavepoint], [], (1, 2, 3));
         Assert.Equal(0, map.BeginEnter(TestAssets.StarterMap, 0).Code);
         Assert.False(map.SyncPosition((99, 99, 99)));
         Assert.Equal(0, map.FinishEnter());
@@ -115,6 +121,7 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     public void Map_UnlockDoesNotRebindAndTrackedPinsRemainDistinctAcrossReload()
     {
         var map = new MapManager(fixture.Data);
+        map.Load(TestAssets.StarterMap, TestAssets.DefaultSavepoint, [TestAssets.DefaultSavepoint], [], (1, 2, 3));
         Assert.Equal(0, map.UnlockSavepoint(TestAssets.OtherSavepoint));
         Assert.Equal(TestAssets.DefaultSavepoint, map.Savepoint);
         Assert.Equal(0, map.BindSavepoint(TestAssets.OtherSavepoint));
@@ -140,17 +147,19 @@ public sealed class UtilityManagerTests(TestAssets fixture)
         var initial = player.Skills.GroupLevel(group);
         Assert.NotEqual(0, player.RaiseSkillGroup(group));
         Assert.Equal(initial, player.Skills.GroupLevel(group));
-        player.Wallet.Credit(TestAssets.CoinMoneyType, 300);
-        player.Bag.Add(TestAssets.MaterialItem, 3);
-        Assert.Equal(0, player.RaiseSkillGroup(group));
-        Assert.Equal(200, player.Wallet.Balance(TestAssets.CoinMoneyType));
-        Assert.Equal(2u, player.Bag.CountOf(TestAssets.MaterialItem));
-        Assert.Equal(0, player.RaiseSkillGroup(group));
-        Assert.Equal(0, player.Wallet.Balance(TestAssets.CoinMoneyType));
-        Assert.Equal(0u, player.Bag.CountOf(TestAssets.MaterialItem));
+        var max = fixture.Data.Skills.MaxLevel(group);
+        for (var level = initial!.Value + 1; level <= max; level++)
+        {
+            var cost = fixture.Data.Skills.CostOf(group, level)!;
+            player.Wallet.Credit(TestAssets.CoinMoneyType, cost.Coin);
+            foreach (var item in cost.Items) player.Bag.Add(item.ItemId, item.Count);
+            Assert.Equal(0, player.RaiseSkillGroup(group));
+            Assert.Equal(0, player.Wallet.Balance(TestAssets.CoinMoneyType));
+            Assert.All(cost.Items, item => Assert.Equal(0u, player.Bag.CountOf(item.ItemId)));
+        }
         Assert.NotEqual(0, player.RaiseSkillGroup(group));
         Assert.NotEqual(0, player.RaiseSkillGroup(TestAssets.LockedGroup));
-        Assert.Equal(3u, player.Skills.GroupLevel(group));
+        Assert.Equal(max, player.Skills.GroupLevel(group));
     }
 
     [Fact]
@@ -158,21 +167,19 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     {
         var player = Fresh();
         var owned = Assert.Single(player.Characters.All);
-        Assert.NotEqual(0, player.UnlockTalent(ulong.MaxValue, 0));
-        Assert.NotEqual(0, player.UnlockTalent(owned.InstId, 1));
+        Assert.NotEqual(0, player.LevelUpTalent(ulong.MaxValue, 1));
+        Assert.NotEqual(0, player.LevelUpTalent(owned.InstId, 1));
+        Assert.NotEqual(0, player.LevelUpTalent(owned.InstId, 11));
         Assert.Empty(player.DrainGameplayChanges());
-        player.Characters.Load([owned with { Level = 3 }]);
-        Assert.NotEqual(0, player.UnlockTalent(owned.InstId, 1));
-        Assert.NotEqual(0, player.UnlockTalent(owned.InstId, 0));
+        player.Characters.Load([owned with { Level = 50, BreakLevel = 4 }]);
+        Assert.Equal((int)EnmTextCode.EnmTextTalentParentLocked, player.LevelUpTalent(owned.InstId, 11));
         Assert.Empty(player.DrainGameplayChanges());
-        player.Wallet.Credit(TestAssets.CoinMoneyType, 50);
-        player.Bag.Add(TestAssets.MaterialItem, 1);
-        Assert.Equal(0, player.UnlockTalent(owned.InstId, 0));
+        player.Wallet.Credit(TestAssets.CoinMoneyType, 4500);
+        player.Bag.Add(11401001, 2);
+        Assert.Equal(0, player.LevelUpTalent(owned.InstId, 6));
         Assert.NotEmpty(player.DrainGameplayChanges());
-        Assert.Equal(0, player.UnlockTalent(owned.InstId, 1));
-        Assert.NotEmpty(player.DrainGameplayChanges());
-        Assert.NotEqual(0, player.UnlockTalent(owned.InstId, 1));
-        Assert.NotEqual(0, player.UnlockTalent(owned.InstId, 128));
+        Assert.NotEqual(0, player.LevelUpTalent(owned.InstId, 6));
+        Assert.NotEqual(0, player.LevelUpTalent(owned.InstId, 128));
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -181,27 +188,22 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     {
         var player = Fresh();
         var owned = Assert.Single(player.Characters.All);
-        var maxHp = fixture.Data.Inside.Attr.Maxhp;
-        int MaxHpFinal() => player.Characters.AttribData(owned.InstId).AttribData.Single(a => a.AttribType == maxHp).FinalValue;
-        player.Characters.Load([owned with { Level = 3 }]);
-        var before = MaxHpFinal();
-        player.Wallet.Credit(TestAssets.CoinMoneyType, 80);
-        player.Bag.Add(TestAssets.MaterialItem, 2);
-
-        Assert.Equal(0, player.UnlockTalent(owned.InstId, 0));
-        Assert.Equal(30, player.Wallet.Balance(TestAssets.CoinMoneyType));
-        Assert.Equal(1u, player.Bag.CountOf(TestAssets.MaterialItem));
-        Assert.Equal(3u, player.Skills.GroupLevel(TestAssets.PricedGroup));
-        var update = Assert.Single(player.DrainGameplayChanges().OfType<SCSkillUpdate>());
-        Assert.Equal((owned.InstId, TestAssets.PricedGroup, 3u), (update.InstId, update.Groupid, update.Level));
-
-        Assert.Equal(0, player.UnlockTalent(owned.InstId, 2));
-        Assert.Equal(1u, player.Skills.GroupLevel(TestAssets.LockedGroup));
-
-        Assert.Equal(0, player.UnlockTalent(owned.InstId, 1));
-        Assert.Equal(before + 50 * 10_000, MaxHpFinal());
+        var attack = fixture.Data.Inside.Attr.Atk;
+        int AttackMultiplier() => player.Characters.AttribData(owned.InstId).AttribData.Single(a => a.AttribType == attack).TotalMulti;
+        player.Characters.Load([owned with { Level = 30, BreakLevel = 2 }]);
+        var before = AttackMultiplier();
+        player.Wallet.Credit(TestAssets.CoinMoneyType, 8250);
+        player.Bag.Add(11401001, 5);
+        Assert.Equal(0, player.LevelUpTalent(owned.InstId, 1));
+        Assert.Equal(4500, player.Wallet.Balance(TestAssets.CoinMoneyType));
+        Assert.Equal(2u, player.Bag.CountOf(11401001));
+        Assert.Equal(1u, player.Skills.TalentsOf(owned.InstId).Node(1).Level);
+        Assert.Equal(0, player.LevelUpTalent(owned.InstId, 6));
+        Assert.Equal(0, player.Wallet.Balance(TestAssets.CoinMoneyType));
+        Assert.Equal(0u, player.Bag.CountOf(11401001));
+        Assert.Equal(before + 160, AttackMultiplier());
         Assert.Contains(player.DrainGameplayChanges().OfType<SCOutsideAttribNtf>(),
-            n => n.Data.AttribData.Any(a => a.AttribType == maxHp && a.FinalValue == before + 50 * 10_000));
+            n => n.Data.AttribData.Any(a => a.AttribType == attack && a.TotalMulti == before + 160));
     }
 
     [Fact]
@@ -209,15 +211,13 @@ public sealed class UtilityManagerTests(TestAssets fixture)
     {
         var player = Fresh();
         var owned = Assert.Single(player.Characters.All);
-        player.Skills.Load([(TestAssets.PricedGroup, 1u), (TestAssets.LockedGroup, 1u)],
-            [(owned.InstId, new TalentMasks().WithUnlock(0).WithUnlock(2))], player.Characters);
-        Assert.Equal(0u, player.Skills.GroupLevel(TestAssets.LockedGroup));
-        Assert.Equal(1u, player.Skills.GroupLevel(TestAssets.PricedGroup));
-
-        player.InitializeRoleState(Now, hasSave: true);
-
-        Assert.Equal(1u, player.Skills.GroupLevel(TestAssets.LockedGroup));
-        Assert.Equal(3u, player.Skills.GroupLevel(TestAssets.PricedGroup));
+        player.Skills.Load([(TestAssets.PricedGroup, uint.MaxValue), (TestAssets.LockedGroup, 1u)],
+            [(owned.InstId, new TalentState().WithNode(new(1, 2, 0)).WithNode(new(6, 1, 0)))], player.Characters);
+        Assert.Null(player.Skills.GroupLevel(TestAssets.LockedGroup));
+        Assert.Equal(fixture.Data.Skills.MaxLevel(TestAssets.PricedGroup), player.Skills.GroupLevel(TestAssets.PricedGroup));
+        player.Skills.ReconcileRoster(player.Characters);
+        Assert.Equal(2u, player.Skills.TalentsOf(owned.InstId).Node(1).Level);
+        Assert.Equal(1u, player.Skills.TalentsOf(owned.InstId).Node(6).Level);
     }
 
     [Fact]
@@ -233,18 +233,25 @@ public sealed class UtilityManagerTests(TestAssets fixture)
         var motive = player.Motives.Add(player.Guid, 12051001, 1).UniqId;
 
         Assert.Equal(0, player.EquipMotive(motive, owned.InstId));
-        // Level 1 row 2001: MAXHP +100 and ATK +10. Flat Motive bonuses count in the base, as in the client.
-        Assert.Equal(hpBefore.BaseValue + 100 * 10_000, Attr(maxHp).BaseValue);
-        Assert.Equal(hpBefore.FinalValue + 100 * 10_000, Attr(maxHp).FinalValue);
-        Assert.Equal(atkBefore.FinalValue + 10 * 10_000, Attr(atk).FinalValue);
+        // Flat motive bonuses contribute to the base before multipliers.
+        Assert.Equal(hpBefore.TotalBase + 228 * 10_000, Attr(maxHp).TotalBase);
+        Assert.Equal(hpBefore.FinalValue() + 228 * 10_000, Attr(maxHp).FinalValue());
+        // Level one scales the 441 attack by 10%, then applies the 16% sub-attribute.
+        var baseAttack = atkBefore.TotalBase + 441 * 1_000;
+        Assert.Equal(baseAttack, Attr(atk).TotalBase);
+        Assert.Equal(atkBefore.TotalMulti + 1600, Attr(atk).TotalMulti);
+        Assert.Equal(baseAttack * 116L / 100, Attr(atk).FinalValue());
         Assert.Single(player.DrainGameplayChanges().OfType<SCOutsideAttribNtf>());
-        // A full character stays full: current HP may fill the raised MAXHP.
-        Assert.Equal(Attr(maxHp).FinalValue, Attr(fixture.Data.Inside.Attr.Hp).FinalValue);
+        // Current HP is stored in whole points even when MAXHP has a fractional part.
+        var fullHp = Attr(maxHp).FinalValue() / 10_000;
+        Assert.Equal(fullHp, player.Characters.Hp(owned.InstId));
+        Assert.Equal(fullHp * 10_000, Attr(fixture.Data.Inside.Attr.Hp).FinalValue());
         Assert.Equal(0, player.Characters.SetHp(owned.InstId, int.MaxValue));
-        Assert.Equal(Attr(maxHp).FinalValue, Attr(fixture.Data.Inside.Attr.Hp).FinalValue);
+        Assert.Equal(fullHp * 10_000, Attr(fixture.Data.Inside.Attr.Hp).FinalValue());
 
         Assert.Equal(0, player.UnequipMotive(motive, owned.InstId));
-        Assert.Equal(hpBefore.FinalValue, Attr(maxHp).FinalValue);
+        Assert.Equal(hpBefore.FinalValue(), Attr(maxHp).FinalValue());
+        Assert.Equal(atkBefore.FinalValue(), Attr(atk).FinalValue());
         Assert.Single(player.DrainGameplayChanges().OfType<SCOutsideAttribNtf>());
     }
 
@@ -254,10 +261,31 @@ public sealed class UtilityManagerTests(TestAssets fixture)
         var player = Fresh();
         Assert.Empty(player.ReadGuides([TestAssets.Guide, TestAssets.UnknownGuide]).Changed);
         Assert.Empty(player.DrainGameplayChanges());
-        Assert.True(player.Guides.Unlock(TestAssets.Guide, Now.ToUnixTimeSeconds()));
-        Assert.Equal(TestAssets.Guide, Assert.Single(player.ReadGuides([TestAssets.Guide, TestAssets.Guide, TestAssets.UnknownGuide]).Changed));
-        Assert.Single(player.DrainGameplayChanges().OfType<SCUnlockGuideNtf>());
+        Assert.False(player.Guides.IsRead(TestAssets.Guide));
+        Assert.Equal(TestAssets.Guide, Assert.Single(player.ReadGuides([TestAssets.Guide]).Changed));
+        Assert.True(player.Guides.IsRead(TestAssets.Guide));
+        player.DrainGameplayChanges();
         Assert.Empty(player.ReadGuides([TestAssets.Guide]).Changed);
+        Assert.Empty(player.DrainGameplayChanges());
+    }
+
+    [Fact]
+    public void ItemUse_PublishesTemporaryLiquid()
+    {
+        var player = Fresh();
+        player.Bag.Add(TestAssets.LiquidItem, 1);
+        player.Bag.DrainChanged();
+
+        var initial = player.Teams.TemporaryLiquidNotification();
+        var used = player.UseItem(TestAssets.LiquidItem, count: 1, []);
+        Assert.NotEqual(initial, player.Teams.TemporaryLiquidNotification());
+
+        Assert.Equal(0, used.Code);
+        Assert.Equal(1u, used.Used);
+        var changes = player.DrainGameplayChanges();
+        Assert.Equal(player.Teams.TemporaryLiquidNotification(), Assert.Single(changes.OfType<SCTemporaryLiquidPoolNtf>()));
+        Assert.Empty(changes.OfType<SCOutsideAttribNtf>());
+        Assert.Single(changes.OfType<SCItemBagChangeNtf>());
         Assert.Empty(player.DrainGameplayChanges());
     }
 

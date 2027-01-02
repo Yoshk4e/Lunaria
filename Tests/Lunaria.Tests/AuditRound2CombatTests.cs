@@ -24,18 +24,9 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
 
     private PWantedPosterNPC EnterWantedBattle(Player player)
     {
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
-        // Pick a real first-step event in the current route. Some inferred pool
-        // entries lack NPC rows, so the random initial event is not a stable fixture.
-        var run = player.Wanted.CaptureRun()!;
-        var process = Assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = Assets.Policy.Wanted.EventPools[process.Pool]
-            .First(id => Assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
-        Assert.Equal(eventId, player.Wanted.CurrentEventId);
-        return Assets.Wanted.Npc(eventId)!;
+        return WantedScenario.FirstBattle(player);
     }
 
     [Fact]
@@ -47,18 +38,19 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         var config = Assets.Collections.Get(collectionId)!;
         Assert.True(config.AutoDestroy);
         Assert.False(Assets.Collections.Respawn(collectionId).ResetsEver);
-        // Chest 202 draws collection 13010 in its first group, including the original regression rewards.
+        // Chest 202 draws collection 13010 in its first group.
         var expected = Assets.Collections.Rewards(13010, new Random(1));
-        Assert.Equal(new[] { new ItemGrant(770004, 100), new ItemGrant(770002, 150) }, expected);
+        Assert.Equal(new[] { new ItemGrant(770002, 20), new ItemGrant(11201003, 2), new ItemGrant(12240001, 2),
+            new ItemGrant(1, 4000), new ItemGrant(770004, 40) }, expected);
         var before = expected.ToDictionary(g => g.ItemId, g => player.OwnedItemCount(g.ItemId));
         var experienceBefore = player.Progress.TeamExp;
-        var placed = Assets.Collections.WorldObjects(0).First(row => row.TemplateId == collectionId && row.CollectUnlockType == 0);
+        var placed = fixture.Placements.First(row => row.TemplateId == collectionId && row.CollectUnlockType == 0);
         Assert.Equal(0, player.Map.BeginEnter(placed.BlockId, 0).Code);
         Assert.Equal(0, player.Map.FinishEnter());
-        var node = Assert.Single(player.GetCollections(placed.BlockId, now), n => n.UniqId == placed.Id);
+        var node = player.CollectionData(Assert.Single(player.GetCollections([placed.BlockId], false, now), n => n.UniqId == placed.Id).UniqId)!;
         Assert.True(player.Map.SyncPosition((node.Location.X, node.Location.Y, node.Location.Z)));
 
-        var result = player.Collect(node.UniqId, EnmCollectionOp.EnCollectionOpCollect, now);
+        var result = player.Collect(node.UniqId, ENU_COLLECTION_OP.EnCollectionOpCollect, now);
 
         Assert.Equal(0, result.Code);
         Assert.NotNull(result.Outcome);
@@ -89,16 +81,15 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         var npc = EnterWantedBattle(player);
         var eventId = player.Wanted.CurrentEventId;
         Assert.Equal((uint)WantedNpcType.NormalBattle, npc.NpcType);
-        Assert.True(player.Wanted.NextReviveCost() > 0);
-        Assert.Equal(0, player.Wallet.Balance((int)MoneyType.ThoughtSand));
+        Assert.True(Assets.Wanted.ReviveCost(0, 1) > 0);
+        Assert.Equal(0u, player.Wanted.CoinsCurrent);
         var members = player.CurrentTeamMembers();
         Assert.NotEmpty(members);
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypeWanted, npc.Params, 123, default));
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeWanted, npc.Params));
+        WantedScenario.StartBattle(player, npc.Params);
         var report = new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted,
             BattleFieldId = npc.Params,
-            BattleInstId = 123,
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = npc.Params,
             BattleResult = EBattleResultType.EnmBattleResultTypeDeadFail,
             CharacterData = { members.Select(id => new CharacterAttribInfo {
                 InstId = id, CurrentHp = 0, PermanentLiquid = 0
@@ -110,7 +101,7 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
 
         var recovered = player.WantedRecover() == 0;
 
-        output.WriteLine($"Defeated wanted event {eventId} (battle NPC): paid revival unaffordable, free recovery accepted={recovered}, revive count={player.Wanted.ReviveCount}, ThoughtSand={player.Wallet.Balance((int)MoneyType.ThoughtSand)}.");
+        output.WriteLine($"Defeated wanted event {eventId} (battle NPC): paid revival unaffordable, free recovery accepted={recovered}, revive count={player.Wanted.ReviveCount}, vouchers={player.Wanted.CoinsCurrent}.");
         output.WriteLine($"HP after free recovery: {string.Join(", ", members.Select(player.TeamCharacterHp))}.");
         Assert.False(recovered);
         Assert.All(members, id => Assert.Equal(0, player.TeamCharacterHp(id)));
@@ -126,9 +117,9 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         const uint invalidField = uint.MaxValue;
         Assert.NotEqual(invalidField, npc.Params);
         // The production EnterBattle handler delegates directly to this manager.
-        var entry = player.Battles.Enter(EBattleType.EnmBattleTypeWanted, invalidField, 123, default);
+        var entry = player.Battles.Enter(new(EBattleType.EnmBattleTypeWanted, invalidField, 123, default, false, false));
         if (entry != 0) return; // Rejecting the foreign field at entry also prevents the bug.
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeWanted, invalidField));
+        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeWanted, invalidField, 0));
 
         var result = player.LeaveBattle(new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted,
@@ -148,13 +139,12 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         var player = Fresh();
         var npc = EnterWantedBattle(player);
         var eventId = player.Wanted.CurrentEventId;
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypeWanted, npc.Params, 123, default));
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeWanted, npc.Params));
+        WantedScenario.StartBattle(player, npc.Params);
 
         var result = player.LeaveBattle(new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted,
             BattleFieldId = npc.Params,
-            BattleInstId = 123,
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = npc.Params,
             BattleResult = EBattleResultType.EnmBattleResultTypeSuccess
         });
 
@@ -164,20 +154,20 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
     }
 
     [Fact]
-    public void WantedPaidRevival_ConsumesSandAndAReviveAttempt()
+    public void WantedPaidRevival_ConsumesVouchersAndAReviveAttempt()
     {
         var player = Fresh();
         EnterWantedBattle(player);
         var members = player.CurrentTeamMembers();
         foreach (var member in members) player.SetTeamCharacterVitals(member, hp: 0, liquid: 0);
-        var cost = player.Wanted.NextReviveCost()!.Value;
+        var cost = Assets.Wanted.ReviveCost(0, (uint)members.Count)!.Value;
         Assert.True(cost > 0);
-        Assert.Equal(0, player.Wallet.Credit((int)MoneyType.ThoughtSand, cost));
+        player.Wanted.CreditCoins(cost);
 
         Assert.Equal(0, player.BuyWantedRevive(members));
 
-        Assert.Equal(0, player.Wallet.Balance((int)MoneyType.ThoughtSand));
-        Assert.Equal(1u, player.Wanted.ReviveCount);
+        Assert.Equal(0u, player.Wanted.CoinsCurrent);
+        Assert.Equal((uint)members.Count, player.Wanted.ReviveCount);
         Assert.All(members, member => Assert.True(player.TeamCharacterHp(member) > 0));
     }
 
@@ -186,30 +176,22 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
     {
         var player = Fresh();
         var battle = EnterWantedBattle(player);
-        var run = player.Wanted.CaptureRun()!;
-        var recoveryProcess = Enumerable.Range(1, (int)run.MaxStep)
-            .SelectMany(step => Assets.Wanted.StepsOf(run.RouteId, (uint)step))
-            .First(process => Assets.Policy.Wanted.EventPools[process.Pool].Contains(8u));
-        run = run with { Step = recoveryProcess.StepCount,
-            Current = run.Current with { ProcessId = recoveryProcess.Id, EventId = 8, EventDone = false } };
-        player.Wanted.Load([], run with {
-            Current = run.Current with { EventDone = false }
-        });
-        Assert.Equal((uint)WantedNpcType.RecoverHp, Assets.Wanted.Npc(11)!.NpcType);
+        WantedScenario.StartBattle(player, battle.Params);
+        WantedScenario.AtRoom(Assets, player.Wanted, 4, 15);
+        Assert.Contains(player.Wanted.Npcs(), n => Assets.Wanted.Npc(n.Id)!.NpcType == (uint)WantedNpcType.RecoverHp);
         var member = player.CurrentTeamMembers().First();
         player.SetTeamCharacterVitals(member, hp: 1);
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypeWanted, battle.Params, 123, default));
         Assert.NotEqual(0, player.WantedRecover());
         Assert.Equal(1, player.TeamCharacterHp(member));
         Assert.Equal(0, player.LeaveBattle(new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = battle.Params,
-            BattleInstId = 123, BattleResult = EBattleResultType.EnmBattleResultTypeDeadFail
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = battle.Params, BattleResult = EBattleResultType.EnmBattleResultTypeDeadFail
         }).Result);
         Assert.Equal(0, player.WantedRecover());
         Assert.Equal(player.TeamCharacterMaxHp(member), player.TeamCharacterHp(member));
-        player.Wanted.Load([], run with {
-            Current = run.Current with { EventDone = true }
-        });
+        var recovered = player.Wanted.CaptureRun()!;
+        Assert.True(recovered.Current.Recovered);
+        player.Wanted.Load([], recovered);
         Assert.NotEqual(0, player.WantedRecover());
     }
 }

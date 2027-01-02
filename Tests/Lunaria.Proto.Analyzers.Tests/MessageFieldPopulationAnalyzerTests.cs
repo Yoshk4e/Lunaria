@@ -28,6 +28,7 @@ public sealed class MessageFieldPopulationAnalyzerTests
             references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
+        Assert.Empty(compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error));
         var analyzer = new MessageFieldPopulationAnalyzer();
         var withAnalyzers = compilation.WithAnalyzers(
             ImmutableArray.Create<DiagnosticAnalyzer>(analyzer));
@@ -53,7 +54,7 @@ public sealed class MessageFieldPopulationAnalyzerTests
         Assert.Single(diagnostics);
         var message = diagnostics[0].GetMessage();
         Assert.Contains("SCCaseCluePut", message);
-        Assert.Contains("ClueId", message);
+        Assert.Contains("Clues", message);
         Assert.Contains("CaseId", message);
         Assert.Contains("FinishedPhase", message);
     }
@@ -68,7 +69,7 @@ public sealed class MessageFieldPopulationAnalyzerTests
                 object M() => new SCCaseCluePut
                 {
                     Result = 0,
-                    ClueId = 1,
+                    Clues = { },
                     CaseId = 2,
                     FinishedPhase = 3,
                 };
@@ -90,7 +91,7 @@ public sealed class MessageFieldPopulationAnalyzerTests
                 object M()
                 {
                     var m = new SCCaseCluePut { Result = 0 };
-                    m.ClueId = 1;
+                    m.Clues.Clear();
                     m.CaseId = 2;
                     m.FinishedPhase = 3;
                     return m;
@@ -110,10 +111,10 @@ public sealed class MessageFieldPopulationAnalyzerTests
             using Msg;
             class C
             {
-                object M() => new SCCaseReceiveNtf
+                object M(ClueStatus clue) => new SCCaseReceiveNtf
                 {
                     CaseId = 1,
-                    ClueIds = { 2UL },
+                    ClueStatus = { clue },
                     EvidenceIds = { 3UL },
                 };
             }
@@ -138,7 +139,7 @@ public sealed class MessageFieldPopulationAnalyzerTests
         var diagnostics = await AnalyzeAsync(source);
 
         Assert.Single(diagnostics);
-        Assert.Contains("ClueIds", diagnostics[0].GetMessage());
+        Assert.Contains("ClueStatus", diagnostics[0].GetMessage());
         Assert.Contains("EvidenceIds", diagnostics[0].GetMessage());
     }
 

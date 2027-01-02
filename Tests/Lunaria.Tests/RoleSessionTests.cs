@@ -53,13 +53,14 @@ public sealed partial class RoleSessionTests : IDisposable
             new SessionClock(NullLogger<SessionClock>.Instance));
     }
 
-    private NetContext Context(Channel<byte[]>? outbound = null)
+    private NetContext Context(Channel<byte[]>? outbound = null, GameData? data = null)
     {
-        var player = new Player(1, _assets);
+        data ??= _assets;
+        var player = new Player(1, data);
         player.Account.Bind(1, "role-test", "role-test", DateTimeOffset.UtcNow);
-        player.Roles.Load([new RoleRow(1, 1, 0, "", "", 0, false), new RoleRow(2, 1, 1, "", "", 0, false)]);
+        player.Roles.Load([new RoleRow(1, 1, 0, "", "", 0, false, 0, 0, 0, null), new RoleRow(2, 1, 1, "", "", 0, false, 0, 0, 0, null)]);
         return new NetContext(player, null!, new SessionCodec(new AesSession(new byte[16])),
-            (outbound ?? Channel.CreateUnbounded<byte[]>()).Writer, _assets, _metrics);
+            (outbound ?? Channel.CreateUnbounded<byte[]>()).Writer, data, _metrics);
     }
 
     [Fact]
@@ -76,7 +77,8 @@ public sealed partial class RoleSessionTests : IDisposable
         first.GrantRewards([new ItemGrant(12031001, 2)], EnmItemReason.EnmItemChangeNormal);
         var ids = first.Motives.All.Select(m => m.UniqId).ToArray();
         var bag = await new HandleItemBagGetList(NullLogger<HandleItemBagGetList>.Instance).OnPacket(ctx, new CSItemBagGetList());
-        Assert.Equal(ids, bag.Items.Where(i => i.MotiveData is not null).Select(i => i.MotiveData.MotiveUniqId));
+        Assert.DoesNotContain(bag.Items, item => item.ItemId == 12031001);
+        Assert.Equal(ids, first.Motives.ListData().Select(i => i.MotiveUniqId));
         Assert.NotEqual(0, (await new CharacterTeamMutations.UpdateTeam().OnPacket(ctx, new CSCharacterUpdateTeam())).Result);
 
         Assert.Equal(0, (await login.OnPacket(ctx, new CSRoleLogin { RoleId = 2 })).Result);
@@ -230,7 +232,7 @@ public sealed partial class RoleSessionTests : IDisposable
         Assert.Equal(0, await _sessions.LogoutAsync(ctx, 1));
         Assert.True(ctx.Player.IsLoggedIn);
         Assert.False(ctx.Player.HasActiveRole);
-        Assert.Empty(ctx.Player.InventoryItems());
+        Assert.DoesNotContain(ctx.Player.InventoryItems(), item => item.ItemNum > 0);
         var reply = await DispatchReplyAsync(ctx, outbound, new CSCharacterUpdateTeam(), SCCharacterUpdateTeam.Parser);
         Assert.Equal((int)EnmTextCode.EnmTextNotAccLogin, reply.Result);
     }

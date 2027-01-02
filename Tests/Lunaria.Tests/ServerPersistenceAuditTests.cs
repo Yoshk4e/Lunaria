@@ -46,10 +46,10 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var table = _assets.TmpTeams.GetBySrc(1)!;
         Assert.NotNull(table);
-        var request = new CSCharacterUpdateTmpTeam { TeamType = (int)table.TaskType, TeamSrc = table.Id };
+        var request = new CSCharacterUpdateTmpTeam { TeamType = (int)EnmTmpTeamType.World, TmpTeamData = { new TmpTeamData { TeamSrc = new TeamSrc { Src = table.Id } } } };
         var response = await new HandleCharacterUpdateTmpTeam().OnPacket(ctx, request);
         Assert.NotEqual(0, response.Result);
-        Assert.Empty(ctx.Player.TempTeams.Teams);
+        Assert.Empty(ctx.Player.TemporarySelections);
         await router.DispatchAsync(ctx, RequestPacket((uint)EClientServerCmds.CsCharacterUpdateTmpTeam, request));
         Assert.False(ctx.PersistenceFaulted);
     }

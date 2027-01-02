@@ -12,7 +12,7 @@ public sealed class SessionRegistryTests
     {
         var registry = new SessionRegistry();
         var channels = Enumerable.Range(0, 3).Select(_ => Channel.CreateUnbounded<PlayerNotification>()).ToArray();
-        var handles = channels.Select(c => new PlayerHandle(c)).ToArray();
+        var handles = channels.Select(c => new PlayerHandle(c, Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance)).ToArray();
         await registry.RegisterAsync("same-account", handles[0]);
         var first = registry.RegisterAsync("same-account", handles[1]);
         var second = registry.RegisterAsync("same-account", handles[2]);

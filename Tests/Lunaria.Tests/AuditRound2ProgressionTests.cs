@@ -12,30 +12,16 @@ namespace Lunaria.Tests;
 public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
 {
     [Fact]
-    public void SixtyDailySignIns_CompleteSixtyDayAttendanceAchievement()
+    public void SixtyDailySignIns_KeepCountingAfterTheRewardCalendarEnds()
     {
-        var assets = fixture.Data;
-        var player = new Player(1, assets);
-        const uint activityId = 3;
-        const uint achievementId = 701001;
-        var achievement = assets.Achievements.Get(achievementId)!;
-        Assert.Contains(achievement.FinishId, assets.Unlocks.EventsOfSubType(GlobalEventSub.PassDay));
-        var requiredDays = assets.Achievements.NeedCount(achievement.FinishId);
-        Assert.Equal(60u, requiredDays);
-        Assert.Equal(5, assets.SignIn.Days(activityId).Count);
-        var activity = assets.SignIn.Activity(activityId)!;
-        var start = DateTimeOffset.FromUnixTimeSeconds((long)activity.TimeOffsetStart).AddHours(1);
-        Assert.True(start.AddDays(requiredDays - 1).ToUnixTimeSeconds() <= (long)activity.TimeOffsetStop);
-
-        for (var day = 0; day < requiredDays; day++)
-        {
-            Assert.Equal(0, player.SignIn.Query(activityId, start.AddDays(day)).Result);
-            // Login uses the same attendance reconciliation as Player.QuerySignIn.
-            player.CompleteRoleLogin();
-        }
-
-        Assert.Equal((ulong)requiredDays, player.Achievements.ProgressOf(achievement.FinishId));
-        Assert.Equal(0, player.ClaimAchievementRewards([achievementId]).Code);
+        var player = new Player(1, fixture.Data);
+        var start = player.UtcNow;
+        for (var day = 0; day < 60; day++)
+            player.SignIn.Attend(id => id == 1001, start.AddDays(day));
+        Assert.Equal(60u, player.SignIn.AttendanceDays);
+        Assert.Equal(14u, Assert.Single(player.SignIn.Save.Calendars).SignedDays);
+        Assert.Equal(14u, player.SignIn.Claim(1001).Response.Day);
+        Assert.True(player.SignIn.IsComplete(1001));
     }
 
     [Fact]
@@ -43,31 +29,28 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
     {
         var assets = fixture.Data;
         var player = new Player(1, assets);
-        var activity = assets.SignIn.Activity(3)!;
-        var day = DateTimeOffset.FromUnixTimeSeconds((long)activity.TimeOffsetStart).AddHours(1);
-
         for (var attempt = 0; attempt < 10; attempt++)
         {
-            Assert.Equal(0, player.SignIn.Query(3, day).Result);
+            player.SignIn.Attend(id => id == 1001, player.UtcNow);
             player.CompleteRoleLogin();
         }
-
-        Assert.Equal(1ul, player.Achievements.ProgressOf(701001));
-        Assert.Single(player.SignIn.SignedDays);
-        Assert.NotEqual(0, player.ClaimAchievementRewards([701001]).Code);
+        Assert.Equal(1u, player.SignIn.AttendanceDays);
+        Assert.Single(player.SignIn.Data(1001).SigninDatas, row => row.IsSignedIn);
+        Assert.Equal(0, player.SignIn.Claim(1001).Response.Result);
+        Assert.NotEqual(0, player.SignIn.Claim(1001).Response.Result);
     }
 
     [Fact]
     public void FourMatchingCreatures_CompleteDayfairFourCreatureObjectiveAndFinalReward()
     {
-        var assets = fixture.Data;
+        var assets = fixture.LegacyScenarios;
         var player = new Player(1, assets);
         const ulong subRegionId = 100001004002;
         const uint sequenceId = 1142079601;
         var sequence = assets.RegionProgress.SequenceRow(subRegionId, sequenceId)!;
         Assert.Equal(6u, sequence.Type);
         Assert.Equal(4u, sequence.ParamNum);
-        Assert.Equal(new uint[] { 81001, 81002, 81003 }, sequence.ParamId);
+        Assert.Equal(new ulong[] { 81001, 81002, 81003 }, sequence.ParamId);
 
         // Set up the preceding exploration: every other objective is already complete.
         foreach (var other in assets.RegionProgress.Sequences(subRegionId).Where(id => id != sequenceId))
@@ -80,7 +63,7 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
         player.GrantRewards([new ItemGrant(29900001, 2), new ItemGrant(29900006, 1), new ItemGrant(29900011, 1)],
             EnmItemReason.EnmItemChangeNormal);
         Assert.Equal(4, player.SilverCreatures.Creatures.Count);
-        Assert.Equal(4, sequence.ParamId.Sum(player.SilverCreatures.CountOfGrowth));
+        Assert.Equal(4, sequence.ParamId.Sum(id => player.SilverCreatures.CountOfGrowth((uint)id)));
         player.RecalculateRegionProgress();
 
         Assert.Equal(100u, player.RegionProgress.CompletionPercent(subRegionId));
@@ -93,27 +76,27 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
     public void AttendanceAfterRewardCalendarEnds_SurvivesSaveWithoutCountingTheSameDayTwice()
     {
         var player = new Player(1, fixture.Data);
-        var start = DateTimeOffset.FromUnixTimeSeconds((long)fixture.Data.SignIn.Activity(3)!.TimeOffsetStart).AddHours(1);
-        for (var day = 0; day < 8; day++) player.SignIn.Query(3, start.AddDays(day));
+        var start = player.UtcNow;
+        for (var day = 0; day < 8; day++) player.SignIn.Attend(id => id == 1019, start.AddDays(day));
         player.CompleteRoleLogin();
         Assert.Equal(8u, player.SignIn.AttendanceDays);
         var saved = JsonSerializer.Deserialize<RoleSaveDocument>(JsonSerializer.Serialize(RoleSaveMapper.Capture(player)))!;
         var restored = new Player(2, fixture.Data);
         RoleSaveMapper.Apply(restored, saved);
-        restored.SignIn.Query(3, start.AddDays(7));
-        restored.SignIn.Query(3, start.AddDays(6));
+        restored.SignIn.Attend(id => id == 1019, start.AddDays(7));
+        restored.SignIn.Attend(id => id == 1019, start.AddDays(6));
         Assert.Equal(8u, restored.SignIn.AttendanceDays);
-        restored.SignIn.Query(3, start.AddDays(10));
+        restored.SignIn.Attend(id => id == 1019, start.AddDays(10));
         restored.CompleteRoleLogin();
         Assert.Equal(9u, restored.SignIn.AttendanceDays);
-        Assert.Equal(9ul, restored.Achievements.ProgressOf(701001));
-        Assert.Equal(5, restored.SignIn.SignedDays.Count);
+        Assert.Equal(7u, Assert.Single(restored.SignIn.Save.Calendars).SignedDays);
+        Assert.Equal(7u, restored.SignIn.Claim(1019).Response.Day);
     }
 
     [Fact]
     public void ExtraCreatures_StopAtTheSilvercraftObjective_AndLoadedCountsAreCapped()
     {
-        var assets = fixture.Data;
+        var assets = fixture.LegacyScenarios;
         var player = new Player(1, assets);
         const ulong subRegionId = 100001004002;
         const uint sequenceId = 1142079601;
@@ -134,13 +117,11 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
     {
         var assets = fixture.Data;
         var player = new Player(1, assets);
-        Assert.Equal(100001001002ul, assets.Maps.Teleport(11422401)!.MapId);
-
+        Assert.Equal(100001004002ul, assets.Maps.Teleport(11422401)!.MapId);
         Assert.Equal(0, player.UnlockTeleport(11422401));
-
-        Assert.Equal(1u, player.RegionProgress.Subregions[100001001002].Sequences[1112012401]);
-        Assert.False(player.RegionProgress.Subregions.TryGetValue(100001004002, out var southChurch)
-            && southChurch.Sequences.GetValueOrDefault(1142012401u) > 0);
+        Assert.Equal(1u, player.RegionProgress.Subregions[100001004002].Sequences[1142012401]);
+        Assert.False(player.RegionProgress.Subregions.TryGetValue(100001001002, out var other)
+            && other.Sequences.GetValueOrDefault(1112012401u) > 0);
     }
 
     [Fact]

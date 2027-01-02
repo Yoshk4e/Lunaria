@@ -119,7 +119,10 @@ public sealed partial class SdkHttpTests
     {
         var factory = _app.Services.GetRequiredService<IDbContextFactory<SdkDbContext>>();
         await using (var database = await factory.CreateDbContextAsync())
+        {
             await database.Database.ExecuteSqlRawAsync("DROP TABLE sessions");
+            await database.Database.MigrateAsync();
+        }
 
         var sessions = _app.Services.GetRequiredService<SessionStore>();
         Assert.Equal(0, await sessions.LoadAsync());

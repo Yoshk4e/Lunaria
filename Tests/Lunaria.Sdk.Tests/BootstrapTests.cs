@@ -50,11 +50,11 @@ public sealed partial class SdkHttpTests
         using var versionJson = JsonDocument.Parse(await version.Content.ReadAsStringAsync());
         Assert.Equal("OK", versionJson.RootElement.GetProperty("ReqResult").GetString());
         var resource = Assert.Single(versionJson.RootElement.GetProperty("Data").EnumerateArray());
-        Assert.Equal("1.0.1.16", resource.GetProperty("ver").GetString());
+        Assert.Equal("1.0.1.26", resource.GetProperty("ver").GetString());
         Assert.True(resource.GetProperty("hot_update").GetBoolean());
         Assert.False(resource.GetProperty("audit").GetBoolean());
-        Assert.Equal(2550, resource.GetProperty("fileinfo").GetArrayLength());
-        Assert.Equal(126, resource.GetProperty("zipinfo").GetArrayLength());
+        Assert.Equal(3189, resource.GetProperty("fileinfo").GetArrayLength());
+        Assert.Equal(169, resource.GetProperty("zipinfo").GetArrayLength());
     }
 
     [Theory]

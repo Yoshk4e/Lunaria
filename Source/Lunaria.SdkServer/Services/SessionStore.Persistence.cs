@@ -8,23 +8,10 @@ namespace Lunaria.SdkServer.Services;
 /// </summary>
 public sealed partial class SessionStore
 {
-    /// <summary>Creates the table in databases made before sessions were saved, then loads the sessions still valid.</summary>
+    /// <summary>Restore sessions that have not expired.</summary>
     public async Task<int> LoadAsync(CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct).ConfigureAwait(false);
-        await db.Database.ExecuteSqlRawAsync("""
-            CREATE TABLE IF NOT EXISTS sessions (
-                hei_token TEXT NOT NULL PRIMARY KEY,
-                channel_token TEXT NOT NULL,
-                sdk_uid TEXT NOT NULL,
-                user_id TEXT NOT NULL,
-                email TEXT NOT NULL,
-                channel_uid TEXT NOT NULL,
-                channel_name TEXT NOT NULL,
-                sub_channel_name TEXT NOT NULL,
-                expires_at BIGINT NOT NULL
-            )
-            """, ct).ConfigureAwait(false);
         var now = _time.GetUtcNow().ToUnixTimeSeconds();
         var active = await db.Sessions.AsNoTracking().Where(entry => entry.ExpiresAtUnixSeconds > now)
             .ToListAsync(ct).ConfigureAwait(false);

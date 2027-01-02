@@ -1,8 +1,8 @@
 using System.Threading.Channels;
 using Lunaria.Game.Mail;
 using Lunaria.Game.Player.Persistence;
-using Lunaria.Game.Player.Persistence.Entities;
 using Lunaria.Game.Resources;
+using Lunaria.Game.Wanted;
 using Lunaria.GameServer.Handlers.Recv;
 using Lunaria.Proto;
 using Microsoft.Data.Sqlite;
@@ -17,27 +17,32 @@ namespace Lunaria.Tests;
 public sealed partial class RoleSessionTests
 {
     [Theory]
-    [InlineData(EnmTmpTeamType.Dungeon, 1u)] // dungeon type of 201001
+    [InlineData(EnmTmpTeamType.Dungeon, 1u)]
     [InlineData(EnmTmpTeamType.Wanted, 10101u)]
-    [InlineData(EnmTmpTeamType.Task, 5u)]
     public async Task TemporaryGems_SurviveSelectionActivationAndRoleReload(EnmTmpTeamType type, uint source)
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var player = ctx.Player;
-        player.Tasks.Load([], []);
+        player.Tasks.Load([], [(TaskAssets.QuestMain, 31100u)]);
         player.ReconcileTemporaryTeam();
-        player.Bag.Add(21501001, 1);
-        player.Bag.Add(21501002, 1);
+        player.Progress.Load(20, 0, 0, 240, player.UtcNow);
+        player.Bag.Add(21501018, 1);
+        player.Bag.Add(21501019, 1);
         var permanent = player.Teams.CurTeamData(player.Characters);
         var proposed = player.QueryTemporaryTeam((int)type, source)!;
-        proposed.MemberData[0].GemSlots.Add(new GemSlotData { GemSlotId = 1, GemItemid = 21501001, GemState = EnmGemStatus.Invalid });
-        proposed.MemberData[0].GemSlots.Add(new GemSlotData { GemSlotId = 3, GemItemid = 21501002, GemState = EnmGemStatus.Invalid });
+        proposed.MemberData[0].GemSlots.Add(new GemSlotData { GemSlotId = 1, GemItemid = 21501018, GemState = EnmGemStatus.Invalid });
+        proposed.MemberData[0].GemSlots.Add(new GemSlotData { GemSlotId = 3, GemItemid = 21501019, GemState = EnmGemStatus.Invalid });
         var result = player.UpdateTemporaryTeam((int)type, source, proposed);
         Assert.Equal(0, result.Result);
         var expected = result.Team!.MemberData[0].GemSlots.Clone();
-        Assert.Equal(new[] { (1u, 21501001u), (3u, 21501002u) }, expected.Select(g => (g.GemSlotId, g.GemItemid)));
-        Assert.All(expected, g => Assert.Equal(EnmGemStatus.Valid, g.GemState));
+        if (type == EnmTmpTeamType.Wanted)
+            Assert.Empty(expected); // Catalysts come from the run, never the permanent bag.
+        else
+        {
+            Assert.Equal(new[] { (1u, 21501018u), (3u, 21501019u) }, expected.Select(g => (g.GemSlotId, g.GemItemid)));
+            Assert.All(expected, g => Assert.Equal(EnmGemStatus.Valid, g.GemState));
+        }
         Assert.Equal(permanent, player.Teams.CurTeamData(player.Characters));
 
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
@@ -47,27 +52,45 @@ public sealed partial class RoleSessionTests
         switch (type)
         {
             case EnmTmpTeamType.Wanted:
-                // The entry packet carries only instance IDs, so keep the saved gems.
-                Assert.Equal(0, player.EnterWanted(source, proposed.MemberData.Select(m => (uint)m.InstId).ToArray()));
+                // The entry packet carries only character IDs, so keep the saved gems.
+                player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
+                Assert.Equal(0, player.EnterWanted(source, proposed.MemberData.Select(m => m.CharacterId).ToArray()));
                 break;
             case EnmTmpTeamType.Dungeon:
-                player.Progress.Load(1, 0, 0, 240, player.UtcNow);
-                Assert.Equal(0, player.EnterDungeon(201001).Code); // a stage of dungeon type 1
-                break;
-            default:
-                EnterStoryTeam(player, source);
+                Assert.Equal(0, player.EnterDungeon(50000101, 0, 1).Code);
                 break;
         }
         Assert.Equal(expected, player.CurrentTeamData()!.TeamData.MemberData[0].GemSlots);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.Equal(expected, ctx.Player.CurrentTeamData()!.TeamData.MemberData[0].GemSlots);
+        Assert.Equal(expected, ctx.Player.QueryTemporaryTeam((int)type, source)!.MemberData[0].GemSlots);
+        Assert.Equal(permanent, ctx.Player.Teams.CurTeamData(ctx.Player.Characters));
+    }
+
+    [Fact]
+    public async Task FixedStoryTeam_RejectsGemEditsAndRetainsConfiguredLoadoutOnReload()
+    {
+        var ctx = Context();
+        Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+        var player = ctx.Player;
+        const int type = (int)EnmTmpTeamType.World;
+        var extension = _assets.TmpTeams.GetBySrc(5)!.TaskType;
+        var original = player.QueryTemporaryTeam(type, 5, extension)!;
+        var proposed = original.Clone();
+        player.Bag.Add(21501018, 1);
+        proposed.MemberData[0].GemSlots.Add(new GemSlotData { GemSlotId = 1, GemItemid = 21501018 });
+        Assert.NotEqual(0, player.UpdateTemporaryTeam(type, 5, proposed, extension).Result);
+        EnterStoryTeam(player);
+        Assert.Equal(original.MemberData, player.CurrentTeamData()!.TeamData.MemberData);
+        Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
+        Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+        Assert.Equal(original.MemberData, ctx.Player.QueryTemporaryTeam(type, 5, extension)!.MemberData);
     }
 
     [Theory]
-    [InlineData(EnmTmpTeamType.Dungeon, 1u)] // dungeon type of 201001
+    [InlineData(EnmTmpTeamType.Dungeon, 1u)]
     [InlineData(EnmTmpTeamType.Wanted, 10101u)]
-    [InlineData(EnmTmpTeamType.Task, 5u)]
+    [InlineData(EnmTmpTeamType.World, 5u)]
     public async Task TemporaryGems_RejectInvalidSelectionsWithoutMutation(EnmTmpTeamType type, uint source)
     {
         var ctx = Context();
@@ -75,22 +98,23 @@ public sealed partial class RoleSessionTests
         var player = ctx.Player;
         player.Tasks.Load([], []);
         player.ReconcileTemporaryTeam();
-        foreach (var id in new uint[] { 21501001, 21501002, 21501003 }) player.Bag.Add(id, 1);
-        var original = player.QueryTemporaryTeam((int)type, source)!;
+        foreach (var id in new uint[] { 21501018, 21501019, 21501020 }) player.Bag.Add(id, 1);
+        var extension = type == EnmTmpTeamType.World ? _assets.TmpTeams.GetBySrc(source)!.TaskType : 0u;
+        var original = player.QueryTemporaryTeam((int)type, source, extension)!;
         foreach (var fault in new[] { "unknown", "unowned", "slot", "duplicate", "budget" })
         {
             var proposed = original.Clone();
             var slots = proposed.MemberData[0].GemSlots;
             slots.Add(new GemSlotData { GemSlotId = fault == "slot" ? 4u : 1u,
-                GemItemid = fault == "unknown" ? uint.MaxValue : fault == "unowned" ? 21501004u : 21501001u });
+                GemItemid = fault == "unknown" ? uint.MaxValue : fault == "unowned" ? 21501021u : 21501018u });
             if (fault == "duplicate") slots.Add(slots[0].Clone());
             if (fault == "budget")
             {
-                slots.Add(new GemSlotData { GemSlotId = 2, GemItemid = 21501002 });
-                slots.Add(new GemSlotData { GemSlotId = 3, GemItemid = 21501003 });
+                slots.Add(new GemSlotData { GemSlotId = 2, GemItemid = 21501019 });
+                slots.Add(new GemSlotData { GemSlotId = 3, GemItemid = 21501020 });
             }
-            Assert.NotEqual(0, player.UpdateTemporaryTeam((int)type, source, proposed).Result);
-            Assert.Equal(original, player.QueryTemporaryTeam((int)type, source));
+            Assert.NotEqual(0, player.UpdateTemporaryTeam((int)type, source, proposed, extension).Result);
+            Assert.Equal(original, player.QueryTemporaryTeam((int)type, source, extension));
         }
     }
 
@@ -98,18 +122,15 @@ public sealed partial class RoleSessionTests
     public async Task AdventureReplies_DistinguishRejectionProgressAndCompletion()
     {
         var ctx = Context();
-        var handler = new HandleWantedAdventureChangeReq();
         var request = new CSWantedAdventureChangeReq { AdventureId = 100, ContentId = 10001, DialogId = 0 };
-        Assert.NotEqual(0, (await handler.OnPacket(ctx, request)).Result);
+        Assert.NotEqual(0, ctx.Player.ResolveWantedAdventure(request.AdventureId, request.ContentId, request.DialogId).Result);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.NotEqual(0, (await handler.OnPacket(ctx, request)).Result);
+        Assert.NotEqual(0, ctx.Player.ResolveWantedAdventure(request.AdventureId, request.ContentId, request.DialogId).Result);
+        ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
-        Assert.NotEqual(0, (await handler.OnPacket(ctx, request)).Result);
-        var run = ctx.Player.Wanted.CaptureRun()!;
-        // The bundled adventure examples use sample route 1015, outside the currently published entries.
-        ctx.Player.Wanted.Load([], run with { RouteId = 1015, Step = 1,
-            Current = run.Current with { ProcessId = 201, EventId = 3 } });
-        Assert.Equal(3u, ctx.Player.Wanted.CurrentEventId);
+        Assert.NotEqual(0, ctx.Player.ResolveWantedAdventure(request.AdventureId, request.ContentId, request.DialogId).Result);
+        WantedScenario.AtRoom(_assets, ctx.Player.Wanted, 7, 18);
+        Assert.Equal(18u, ctx.Player.Wanted.CurrentEventId);
         var contentId = _assets.Wanted.Adventure(100)!.ContentHeadId;
         var progressed = false;
         var completed = false;
@@ -117,17 +138,17 @@ public sealed partial class RoleSessionTests
         {
             var content = _assets.Wanted.AdventureContent(contentId)!;
             var dialogId = content.DialogId.First();
-            if (content.Type == 1)
+            if (content.Type == Lunaria.Game.Resources.Tables.WantedAdventureContentType.Dialog)
                 while (_assets.Wanted.AdventureDialog(dialogId)!.NextId is > 0 and var nextDialog) dialogId = nextDialog;
             Assert.True(_assets.Wanted.TryAdvanceAdventure(100, contentId, dialogId, out var next));
             var before = ctx.Player.Wanted.Adventures.ToArray();
-            Assert.NotEqual(0, (await handler.OnPacket(ctx, new() { AdventureId = 100, ContentId = uint.MaxValue, DialogId = dialogId })).Result);
+            Assert.NotEqual(0, ctx.Player.ResolveWantedAdventure(100, uint.MaxValue, dialogId).Result);
             Assert.Equal(before, ctx.Player.Wanted.Adventures);
             var valid = new CSWantedAdventureChangeReq { AdventureId = 100, ContentId = contentId, DialogId = dialogId };
-            var reply = await handler.OnPacket(ctx, valid);
+            var reply = ctx.Player.ResolveWantedAdventure(valid.AdventureId, valid.ContentId, valid.DialogId);
             Assert.Equal(0, reply.Result);
-            Assert.Equal(contentId, reply.Adventure.ContentId);
-            Assert.NotEqual(0, (await handler.OnPacket(ctx, valid)).Result);
+            Assert.Equal(next == 0, reply.Completed);
+            Assert.NotEqual(0, (ctx.Player.ResolveWantedAdventure(valid.AdventureId, valid.ContentId, valid.DialogId)).Result);
             if (next == 0) { completed = true; break; }
             progressed = true;
             contentId = next;
@@ -140,12 +161,13 @@ public sealed partial class RoleSessionTests
     public async Task DungeonRewards_IncludeInventoryMarkersAndRewardQuantities()
     {
         var outbound = Channel.CreateUnbounded<byte[]>();
-        var ctx = Context(outbound);
+        var ctx = Context(outbound, _fixture.LegacyScenarios);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
-        Assert.Equal(0, ctx.Player.EnterDungeon(201001).Code);
+        Assert.Equal(0, ctx.Player.EnterDungeon(203001, 0, 1).Code);
+        ctx.Player.Dungeons.OnBattleEnded(203002001, victory: true);
         ReadReplyPackets(outbound);
-        await new HandleDungeonsFinish().OnPacket(ctx, new() { DungeonsId = 201001, Victory = true });
+        await new HandleDungeonsFinish().OnPacket(ctx, new() { DungeonsId = 203001, Victory = true });
         var reply = DungeonFinishReply(ReadReplyPackets(outbound));
         Assert.Equal(0, reply.Result);
         Assert.NotEmpty(reply.RewardList);
@@ -153,7 +175,7 @@ public sealed partial class RoleSessionTests
         Assert.NotEmpty(stored);
         Assert.All(stored, item => {
             Assert.True(item.IsNew);
-            Assert.Equal((ulong)item.ItemId, item.BindId);
+            Assert.True(ctx.Player.Bag.CountOf(item.ItemId) >= item.ItemNum);
             Assert.True(item.ItemNum > 0);
         });
         ctx.Player.Bag.ClearNewFlags(stored.Select(g => g.ItemId));
@@ -170,7 +192,8 @@ public sealed partial class RoleSessionTests
         var ctx = Context(outbound);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
-        Assert.Equal(0, ctx.Player.EnterDungeon(11120201).Code);
+        Assert.Equal(0, ctx.Player.EnterDungeon(11120201, 0, 1).Code);
+        ctx.Player.Dungeons.OnBattleEnded(11120201, victory: true);
         ReadReplyPackets(outbound);
 
         await new HandleDungeonsFinish().OnPacket(ctx,
@@ -194,7 +217,8 @@ public sealed partial class RoleSessionTests
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
         foreach (var (kills, shown) in new[] { (40u, 40u), (12u, 12u) })
         {
-            Assert.Equal(0, ctx.Player.EnterDungeon(11120201).Code);
+            Assert.Equal(0, ctx.Player.EnterDungeon(11120201, 0, 1).Code);
+            ctx.Player.Dungeons.OnBattleEnded(11120201, victory: true);
             ReadReplyPackets(outbound);
             await new HandleDungeonsFinish().OnPacket(ctx,
                 new() { DungeonsId = 11120201, Victory = true, HordeData = new HordeFinishDataReq { KillCount = kills } });
@@ -239,9 +263,13 @@ public sealed partial class RoleSessionTests
         await connection.OpenAsync();
         await using var db = new GameDbContext(new DbContextOptionsBuilder<GameDbContext>().UseSqlite(connection).Options);
         await db.GetService<IMigrator>().MigrateAsync("20260907000000_AddRoleMotives");
-        db.Accounts.Add(new Account { Id = 1, AccountKey = "mail-upgrade", Userid = "mail-upgrade" });
-        db.Roles.Add(new Role { Id = 1, AccountId = 1, Slot = 0 });
-        await db.SaveChangesAsync();
+        // Seed the original schema before later migrations add login and revision columns.
+        await db.Database.ExecuteSqlRawAsync("""
+            INSERT INTO accounts (id, account_key, userid, channel_name, channel_uid, udid, created_at, last_login_at)
+            VALUES (1, 'mail-upgrade', 'mail-upgrade', '', '', '', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+            INSERT INTO roles (id, account_id, slot, name, second_name, gender, initialized, last_minted_inst_id, created_at, updated_at)
+            VALUES (1, 1, 0, '', '', 0, 0, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+            """);
         await db.Database.ExecuteSqlRawAsync("""
             INSERT INTO role_mails (role_id, mail_id, template_id, type, important, open, has_attach, items, time, expire_time)
             VALUES (1, 7, 1, 2, 0, 0, 1, {0}, 1, 0)
@@ -260,11 +288,14 @@ public sealed partial class RoleSessionTests
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.BattlePasses.Load([(1001u, 1u, 25u, 0u)]);
+        ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
+        var run = ctx.Player.Wanted.CaptureRun()!;
+        ctx.Player.Wanted.Load([], run with { Rewards = new WantedRunRewards(PassId: 1001) });
         var result = ctx.Player.WantedOver();
         Assert.Equal(0, result.Result);
         Assert.False(result.Settlement!.Victory);
         Assert.Equal(0u, result.Settlement.BattlePassAddScore);
-        Assert.Equal(25u, result.Settlement.BattlePassTotalScore);
+        Assert.Equal(125u, result.Settlement.BattlePassTotalScore);
     }
 }

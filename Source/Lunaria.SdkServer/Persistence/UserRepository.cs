@@ -13,16 +13,9 @@ public sealed class UserRepository(IDbContextFactory<SdkDbContext> factory)
     public async Task IncrementAndLockIfOverAsync(string email, int threshold, CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
-        var user = await db.Users.SingleOrDefaultAsync(u => u.Email == email, ct);
-
-        if (user is null)
-            return;
-
-        user.FailedLoginAttempts += 1;
-
-        if (user.FailedLoginAttempts >= threshold)
-            user.Locked = true;
-        await db.SaveChangesAsync(ct);
+        await db.Users.Where(u => u.Email == email).ExecuteUpdateAsync(update => update
+            .SetProperty(u => u.FailedLoginAttempts, u => u.FailedLoginAttempts + 1)
+            .SetProperty(u => u.Locked, u => u.Locked || u.FailedLoginAttempts + 1 >= threshold), ct);
     }
 
     public async Task ResetFailedAttemptsAsync(string email, CancellationToken ct = default)

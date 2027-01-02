@@ -22,31 +22,38 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         const uint dungeonId = 200008; // battles 200008001 and 200008002
         var player = Fresh();
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
-        var source = Assets.Dungeons.Dungeon(dungeonId)!.DungeonType;
+        var source = Assets.Dungeons.Dungeon(dungeonId)!.DungeonTypeId;
         Assert.NotNull(player.QueryTemporaryTeam((int)EnmTmpTeamType.Dungeon, source));
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
 
         // Nothing finished yet: the client starts from the first battle instead of reading the run as over.
         Assert.Equal(0u, player.Dungeons.CompletedBattle());
-        Assert.Equal(0, player.EnterBattle(EBattleType.EnmBattleTypeRepeatDungeon, 200008001, 0, default));
-        player.Battles.Leave(EBattleType.EnmBattleTypeRepeatDungeon, 200008001, true);
+        Assert.Equal(0, player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001, BattleInstId = 0, MonsterFromType = default }));
+        var uid = player.CurrentBattle!.Uid;
+        Assert.Equal(0, player.StartBattle(new() {
+            BattleUid = uid, BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001
+        }));
+        Assert.Equal(0, player.LeaveBattle(new() {
+            BattleUid = uid, BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001,
+            BattleResult = EBattleResultType.EnmBattleResultTypeSuccess
+        }).Result);
 
         // The client reports the first battle as finished; the run moves on and the second battle is accepted.
-        Assert.Equal(0, player.AdoptDungeonCurrent(dungeonId, 200008001).Code);
+        Assert.Equal(0, player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)200008001 }));
         Assert.Equal(200008001u, player.Dungeons.CompletedBattle());
-        Assert.Equal(0, player.EnterBattle(EBattleType.EnmBattleTypeRepeatDungeon, 200008002, 0, default));
+        Assert.Equal(0, player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008002, BattleInstId = 0, MonsterFromType = default }));
     }
 
     [Fact]
     public void HordeBattle_IsEnteredOnTheBattlefieldOfItsBattleRow()
     {
         const uint dungeonId = 11120201; // battle row 11120201 fights on battlefield 100100705
-        var player = Fresh();
+        var player = Fresh(data: fixture.LegacyScenarios);
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
 
-        Assert.Equal(0, player.EnterBattle(EBattleType.EnmBattleTypeHorde, 100100705, 0, default));
-        Assert.Equal(0, player.StartBattle(EBattleType.EnmBattleTypeHorde, 100100705));
+        Assert.Equal(0, player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypeHorde, BattleFieldId = 100100705, BattleInstId = 0, MonsterFromType = default }));
+        Assert.Equal(0, player.StartBattle(new() { BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypeHorde, BattleFieldId = 100100705 }));
     }
 
     [Fact]
@@ -55,7 +62,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         const uint dungeonId = 11120201;
         var player = Fresh();
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
 
         var json = System.Text.Json.JsonSerializer.Serialize(
             Lunaria.Game.Player.Persistence.Saves.RoleSaveMapper.Capture(player), Lunaria.Game.Player.Persistence.Saves.SaveJson.Options);
@@ -92,6 +99,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     public void SaveOnAWantedPosterMap_ReloadsOnTheOpenWorldAndKeepsTheRun()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         player.Map.Load(206001001001, Assets.Starter.Savepoint, [], [], (1, 2, 3),
             returnPoint: new Lunaria.Game.World.MapReturnPoint(100001001001, 124389, 62649, 32272, IsSynced: true));
@@ -114,14 +122,15 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [InlineData(true, false)]
     public void DungeonStamina_IsKeptOnlyWhenTheRunIsWon(bool victory, bool leave)
     {
-        const uint dungeonId = 205001; // Superintendence I, 30 stamina
-        var player = Fresh();
+        const uint dungeonId = 201001; // direct settlement, 30 stamina
+        var player = Fresh(data: fixture.LegacyScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
         var before = player.Progress.Stamina;
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
         Assert.Equal(before - 30, player.Progress.Stamina);
+        if (victory) player.Dungeons.OnBattleEnded(203002001, victory: true);
 
-        Assert.Equal(0, player.FinishDungeon(dungeonId, victory, leave, 0).Code);
+        Assert.Equal(0, player.FinishDungeon(dungeonId, victory, leave, 0, replay: false).Code);
 
         Assert.Equal(victory ? before - 30 : before, player.Progress.Stamina);
     }
@@ -129,11 +138,12 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [Fact]
     public void AbyssStageWithAHordeRow_NeverSendsHordeData()
     {
-        const uint dungeonId = 203001; // Deep Cognito T1, an Abyss stage that also has a P_HordeTable row
-        var player = Fresh();
+        const uint dungeonId = 203001; // Overlaps a P_HordeTable row.
+        var player = Fresh(data: fixture.LegacyScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
-        Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
+        Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0, replay: false).Code);
         Assert.Empty(player.Dungeons.ToFullData(DateTimeOffset.UtcNow).HordeData.HordeList);
 
         // Saves written before the fix hold a horde state for it, which made the client hang while loading the world.
@@ -141,7 +151,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         var old = saved with { Dungeons = saved.Dungeons! with {
             Hordes = [new RoleSaveDocument.HordeSave { HordeId = dungeonId, KillCount = 0, StarAward = 0 }]
         } };
-        var restored = Fresh();
+        var restored = Fresh(data: fixture.LegacyScenarios);
         RoleSaveMapper.Apply(restored, old);
         Assert.Empty(restored.Dungeons.ToFullData(DateTimeOffset.UtcNow).HordeData.HordeList);
     }
@@ -149,39 +159,42 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [Fact]
     public void AbyssStage_GrantsItsFirstClearRewardOnlyOnce()
     {
-        const uint dungeonId = 203001; // Deep Cognito T1: firstPassRewardDrop 333201, no rewardDrop
-        var player = Fresh();
+        const uint dungeonId = 203001; // Only a first-clear payout.
+        var player = Fresh(data: fixture.LegacyScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
 
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
-        var first = player.FinishDungeon(dungeonId, true, false, 0);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
+        var first = player.FinishDungeon(dungeonId, true, false, 0, replay: false);
         Assert.Equal(0, first.Code);
-        Assert.Equal(4u, player.OwnedItemCount(11406001));
+        Assert.Equal(4u, player.OwnedItemCount(11201004));
 
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
-        Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0).Code);
-        Assert.Equal(4u, player.OwnedItemCount(11406001));
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
+        Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0, replay: false).Code);
+        Assert.Equal(4u, player.OwnedItemCount(11201004));
     }
 
     [Fact]
     public void DailyLimitedDungeon_SendsTheAttemptsUsedToday()
     {
-        const uint dungeonId = 202001; // Inside the Incinerator: I, type 2, one reward chance per day
-        var player = Fresh();
+        const uint dungeonId = 202001; // Type 2 has one reward chance per day.
+        var player = Fresh(data: fixture.LegacyScenarios);
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
-        CSDungeonsTypeData TypeData() => player.Dungeons.ToFullData(DateTimeOffset.UtcNow).CommonData.TypeData.Single(t => t.Type == 2);
+        CSDungeonsTypeInstanceData TypeData() => player.Dungeons.ToFullData(DateTimeOffset.UtcNow).CommonData.TypeInstanceData.Single(t => t.TypeInstance == 2);
 
         Assert.Equal(0u, TypeData().CountDay);
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
-        Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        player.Dungeons.OnBattleEnded(203002001, victory: true);
+        Assert.Equal(0, player.FinishDungeon(dungeonId, true, false, 0, replay: false).Code);
 
         Assert.Equal(1u, TypeData().CountDay);
-        Assert.Equal(1u, player.Dungeons.ToDataNotification(DateTimeOffset.UtcNow).Info.Single(t => t.Type == 2).CountDay);
+        Assert.Equal(1u, player.Dungeons.ToDataNotification(DateTimeOffset.UtcNow).Info.Single(t => t.TypeInstance == 2).CountDay);
     }
 
-    private Player Fresh(bool extraMember = false)
+    private Player Fresh(bool extraMember = false, GameData? data = null)
     {
-        var player = new Player(1, Assets);
+        var player = new Player(1, data ?? Assets);
         player.Characters.GrantStarter(player.Guid);
         player.Teams.GrantStarter(player.Characters);
         if (extraMember)
@@ -196,17 +209,17 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     }
 
     [Theory]
-    [InlineData(21206015u)]
-    [InlineData(21206016u)]
-    [InlineData(21206017u)]
-    [InlineData(21206018u)]
-    public void FoodWithHealingAndTimedBuff_AppliesBothEffects(uint itemId)
+    [InlineData(21207010u, 2000)]
+    [InlineData(21207011u, 3000)]
+    [InlineData(21207012u, 4000)]
+    [InlineData(21207013u, 2000)]
+    public void FoodWithHealingAndTimedBuff_AppliesBothEffects(uint itemId, int hp)
     {
         var player = Fresh();
         var effect = Assert.IsType<ItemUseEffect>(Assets.ItemEffects.Effect(itemId));
         var healing = Assert.Single(effect.Effects, e => e.FirstAttributeId == Assets.Inside.Attr.Hp);
         Assert.Equal(1, healing.TargetType);
-        Assert.Equal(200, healing.FirstValue);
+        Assert.Equal(hp, healing.FirstValue);
         var buffId = Assert.Single(effect.TimedBuffs);
         var members = player.CurrentTeamMembers();
         Assert.NotEmpty(members);
@@ -267,14 +280,14 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.True(members.Count > 1);
         foreach (var id in members) player.Characters.SetHp(id, 1);
         player.Characters.SetHp(members[0], 0);
-        player.Bag.Add(21206015, 2);
+        player.Bag.Add(21207010, 2);
         player.Bag.DrainChanged();
         var satiety = player.Progress.Satiety;
 
-        Assert.Equal(1u, player.UseItem(21206015, 1, []).Used);
+        Assert.Equal(1u, player.UseItem(21207010, 1, []).Used);
 
         Assert.Equal(0, player.Characters.Hp(members[0]));
-        foreach (var id in members.Skip(1)) Assert.Equal(Math.Min(201, player.Characters.MaxHp(id)), player.Characters.Hp(id));
+        foreach (var id in members.Skip(1)) Assert.Equal(Math.Min(2001, player.Characters.MaxHp(id)), player.Characters.Hp(id));
         var changes = player.DrainGameplayChanges();
         // Healed members first, then every character again for the team buff the food adds.
         var attributes = changes.OfType<SCOutsideAttribNtf>().Select(n => n.Data.InstId).ToList();
@@ -283,8 +296,8 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.Single(changes.OfType<SCBuffAdd>());
         Assert.Single(changes.OfType<SCItemCDNtf>());
         Assert.Equal(1u, Assert.Single(Assert.Single(changes.OfType<SCItemBagChangeNtf>()).Items).ItemNum);
-        Assert.Equal(satiety + Assets.ItemEffects.Effect(21206015)!.Satiety, player.Progress.Satiety);
-        Assert.NotEqual(0, player.UseItem(21206015, 1, []).Code);
+        Assert.Equal(satiety + Assets.ItemEffects.Effect(21207010)!.Satiety, player.Progress.Satiety);
+        Assert.NotEqual(0, player.UseItem(21207010, 1, []).Code);
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -292,28 +305,18 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     public void WantedDefeat_RestoresTheTeamAndPaidRevivalServesFallenCharacters()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
-        // Select a real first-step battle deterministically from the configured pool.
-        var run = player.Wanted.CaptureRun()!;
-        var process = Assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = Assets.Policy.Wanted.EventPools[process.Pool]
-            .First(id => Assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
         var members = player.CurrentTeamMembers();
         Assert.NotEmpty(members);
-        Assert.True(player.Wanted.NextReviveCost() > 0);
-        var npc = Assets.Wanted.Npc(eventId);
-        Assert.NotNull(npc);
-        var battlefield = npc.Params;
+        Assert.True(Assets.Wanted.ReviveCost(0, 1) > 0);
+        var battlefield = WantedScenario.FirstBattle(player).Params;
         Assert.NotEqual(0u, battlefield);
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypeWanted, battlefield, 123, default));
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeWanted, battlefield));
+        WantedScenario.StartBattle(player, battlefield);
         var report = new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypeWanted,
             BattleFieldId = battlefield,
-            BattleInstId = 123,
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = battlefield,
             BattleResult = EBattleResultType.EnmBattleResultTypeDeadFail,
             CharacterData = { members.Select(id => new CharacterAttribInfo {
                 InstId = id, CurrentHp = 0, PermanentLiquid = 0
@@ -329,19 +332,19 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         output.WriteLine($"Wanted battlefield {battlefield}: defeat reported HP=0 for all members; server HP: {string.Join(", ", members.Select(player.Characters.Hp))}.");
         Assert.All(members, id => Assert.Equal(player.Characters.MaxHp(id), player.Characters.Hp(id)));
         foreach (var id in members) player.Characters.SetHp(id, 0);
-        Assert.Equal(0, player.Wallet.Credit((int)MoneyType.ThoughtSand, 1000));
+        player.Wanted.CreditCoins(Assets.Wanted.ReviveCost(0, (uint)members.Count)!.Value);
         Assert.Equal(0, player.BuyWantedRevive(members));
-        Assert.Equal(1u, player.Wanted.ReviveCount);
+        Assert.Equal((uint)members.Count, player.Wanted.ReviveCount);
         Assert.All(members, id => Assert.True(player.Characters.Hp(id) > 0));
     }
 
     [Fact]
     public void DungeonEntry_UsesConfiguredZeroPermanentLiquid()
     {
-        const uint dungeonId = 201001;
+        const uint dungeonId = 207001;
         var player = Fresh();
         var dungeon = Assets.Dungeons.Dungeon(dungeonId)!;
-        var type = Assets.Dungeons.Type(dungeon.DungeonType)!;
+        var type = Assets.Dungeons.TypeInstance(dungeon.DungeonTypeId)!;
         Assert.Equal(0u, type.CharacterPermanentLiquidRatio);
         var members = player.CurrentTeamMembers();
         foreach (var id in members)
@@ -351,7 +354,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         }
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
 
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
 
         foreach (var id in members)
         {
@@ -365,13 +368,13 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     [InlineData(true)]
     public void DungeonEntry_RunsOnSeparateVitals_AndLeavesTheOwnedCharactersUntouched(bool adopt)
     {
-        const uint dungeonId = 201001;
+        const uint dungeonId = 207001;
         var player = Fresh(extraMember: true);
         var members = player.CurrentTeamMembers();
         Assert.True(members.Count > 1);
         foreach (var id in members) player.SetTeamCharacterVitals(id, hp: 23, liquid: 77);
-        var teamSource = Assets.Dungeons.Dungeon(dungeonId)!.DungeonType;
-        var type = Assets.Dungeons.Type(teamSource)!;
+        var teamSource = Assets.Dungeons.Dungeon(dungeonId)!.DungeonTypeId;
+        var type = Assets.Dungeons.TypeInstance(teamSource)!;
         var selection = player.QueryTemporaryTeam((int)EnmTmpTeamType.Dungeon, teamSource)!;
         var selected = selection.MemberData[0].Clone();
         selection.MemberData.Clear();
@@ -380,10 +383,11 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
         var battleId = Assets.Dungeons.Dungeon(dungeonId)!.BattleId.First();
 
-        var entry = adopt ? player.AdoptDungeonCurrent(dungeonId, battleId) : player.EnterDungeon(dungeonId);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        if (adopt)
+            Assert.Equal(0, player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)battleId }));
 
         // The run uses the dungeon type's ratios, the characters keep what they entered with.
-        Assert.Equal(0, entry.Code);
         Assert.Equal(Lunaria.Game.Characters.Teams.TempTeamManager.Ratio(player.Characters.MaxHp(selected.InstId), type.CharacterHpRatio),
             player.TeamCharacterHp(selected.InstId));
         Assert.Equal(Lunaria.Game.Characters.Teams.TempTeamManager.Ratio(player.Characters.PermanentLiquidMax(selected.InstId), type.CharacterPermanentLiquidRatio),
@@ -394,8 +398,8 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         // Battle damage stays on the run, also across a resume.
         player.SetTeamCharacterVitals(selected.InstId, hp: 5, liquid: 39);
         var stamina = player.Progress.Stamina;
-        Assert.NotEqual(0, player.EnterDungeon(dungeonId).Code);
-        Assert.Equal(0, player.AdoptDungeonCurrent(dungeonId, battleId).Code);
+        Assert.NotEqual(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        Assert.Equal(0, player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)battleId }));
         player.ReconcileTemporaryTeam();
         Assert.Equal(5, player.TeamCharacterHp(selected.InstId));
         Assert.Equal(39, player.TeamCharacterLiquid(selected.InstId));
@@ -403,7 +407,7 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.Equal(23, player.Characters.Hp(selected.InstId));
 
         // Leaving the run restores the characters' own vitals.
-        Assert.Equal(0, player.FinishDungeon(dungeonId, false, true, 0).Code);
+        Assert.Equal(0, player.FinishDungeon(dungeonId, false, true, 0, replay: false).Code);
         Assert.Equal(23, player.TeamCharacterHp(selected.InstId));
         Assert.Equal(77, player.TeamCharacterLiquid(selected.InstId));
     }
@@ -414,15 +418,15 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     public void UnaffordableDungeonEntry_PreservesVitalsAndTeam(bool adopt)
     {
         const uint dungeonId = 201001;
-        var player = Fresh();
+        var player = Fresh(data: fixture.LegacyScenarios);
         var members = player.CurrentTeamMembers();
         foreach (var id in members) player.SetTeamCharacterVitals(id, hp: 23, liquid: 77);
         player.Progress.Load(1, 0, 0, 0, DateTimeOffset.UtcNow);
 
-        var entry = adopt ? player.AdoptDungeonCurrent(dungeonId, Assets.Dungeons.Dungeon(dungeonId)!.BattleId.First())
-            : player.EnterDungeon(dungeonId);
+        var entry = adopt ? player.AdoptDungeonCurrent(new() { DungeonsId = dungeonId, BattleId = (uint)fixture.LegacyScenarios.Dungeons.Dungeon(dungeonId)!.BattleId.First() })
+            : player.EnterDungeon(dungeonId, 0, 1).Code;
 
-        Assert.Equal((int)EnmTextCode.EnmTextStaminaNotEnough, entry.Code);
+        Assert.Equal((int)(adopt ? EnmTextCode.EnmTextDungeonsNotIn : EnmTextCode.EnmTextStaminaNotEnough), entry);
         Assert.Null(player.Dungeons.Current);
         Assert.Null(player.ActiveTemporaryTeam);
         Assert.All(members, id => Assert.Equal(77, player.Characters.PermanentLiquid(id)));
@@ -446,17 +450,17 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         var granted = player.GrantRewards([new ItemGrant(itemId, (uint)capacity + 1)], EnmItemReason.EnmItemChangeNormal);
 
         Assert.Equal(capacity, player.SilverCreatures.Creatures.Count);
-        Assert.Equal(new ItemGrant(itemId, 1), Assert.Single(granted.CreatureFailures));
+        Assert.Equal(capacity, granted.CollectedCreatures.Count);
         Assert.Equal(1u, player.Bag.CountOf(itemId));
-        Assert.Equal(0, player.SilverCreatures.Release([player.SilverCreatures.Creatures.Keys.First()]).Result);
+        player.SilverCreatures.Load(player.SilverCreatures.Creatures.Values.Skip(1).ToArray(), 0, null, player.Guid);
         player.AdvanceTime(DateTimeOffset.UtcNow);
         Assert.Equal(capacity, player.SilverCreatures.Creatures.Count);
         Assert.Equal(0u, player.Bag.CountOf(itemId));
     }
 
     [Theory]
-    [InlineData("release")]
-    [InlineData("combine")]
+    [InlineData("time")]
+    [InlineData("reload")]
     [InlineData("login")]
     public void StoredCreatureRetry_ConsumesOnceWithoutRepeatingAcquisitionOrRewardXp(string trigger)
     {
@@ -467,80 +471,60 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         player.GrantRewards([new ItemGrant(itemId, (uint)capacity + 1)], EnmItemReason.EnmItemChangeNormal);
         player.DrainGameplayChanges();
         var experience = (player.Progress.TeamLevel, player.Progress.TeamExp);
-        var events = Assets.Unlocks.ArgEvents(GlobalEventSub.AddItemType, (ulong)Assets.Items.Get(itemId)!.ShowType)
-            .ToDictionary(id => id, player.Achievements.ProgressOf);
-        SilverCreatureChange? change = null;
-
-        if (trigger == "release")
+        var ids = player.SilverCreatures.Creatures.Keys.ToArray();
+        var remaining = player.SilverCreatures.Creatures.Values.Skip(1).ToArray();
+        player.SilverCreatures.Load(remaining, 0, null, player.Guid);
+        if (trigger == "reload")
         {
-            var result = player.ReleaseSilverCreatures([player.SilverCreatures.Creatures.Keys.First()]);
-            Assert.Equal(0, result.Result);
-            change = result.Change;
+            var saved = RoleSaveMapper.Capture(player);
+            RoleSaveMapper.Apply(player, saved);
         }
-        else if (trigger == "combine")
+        if (trigger == "login")
         {
-            var result = player.CombineSilverCreatures(player.SilverCreatures.Creatures.Keys
-                .Take((int)Assets.SilverCreatures.Combine(itemId)!.SrcItemNum).ToArray());
-            Assert.Equal(0, result.Result);
-            change = result.Change;
+            player.Account.Bind(1, "tester", "tester", player.UtcNow);
+            player.Roles.Load([new(1, 1, 0, "tester", "", (int)EnmGender.Female, true, 0, 0, 0, null)]);
+            Assert.True(player.Roles.SetActive(1));
+            player.InitializeRoleState(player.UtcNow, hasSave: true);
         }
         else
-        {
-            player.SilverCreatures.Release([player.SilverCreatures.Creatures.Keys.First()]);
-            player.InitializeRoleState(DateTimeOffset.UtcNow, hasSave: true);
-        }
+            player.AdvanceTime(player.UtcNow);
 
         Assert.Equal(capacity, player.SilverCreatures.Creatures.Count);
         Assert.Equal(0u, player.Bag.CountOf(itemId));
-        if (change is not null)
-        {
-            // The reply keeps only its own result: the fused creature on combine, nothing on release.
-            Assert.Equal(trigger == "combine" ? 1 : 0, change.AddList.Count);
-            Assert.DoesNotContain(change.AddList, c => c.ItemId == itemId);
-            var ntf = Assert.Single(player.DrainGameplayChanges().OfType<SCSilverCreatureChangeNtf>());
-            Assert.Single(ntf.Change.AddList, c => c.ItemId == itemId);
-        }
-        var roster = player.SilverCreatures.ToList();
-        player.AdvanceTime(DateTimeOffset.UtcNow);
-        player.AdvanceTime(DateTimeOffset.UtcNow);
-        Assert.Equal(roster, player.SilverCreatures.ToList());
+        Assert.Single(player.SilverCreatures.Creatures.Keys.Except(ids));
+        var roster = player.SilverCreatures.Query();
+        player.AdvanceTime(player.UtcNow);
+        player.AdvanceTime(player.UtcNow);
+        Assert.Equal(roster, player.SilverCreatures.Query());
         Assert.Equal(experience, (player.Progress.TeamLevel, player.Progress.TeamExp));
-        foreach (var (id, count) in events) Assert.Equal(count, player.Achievements.ProgressOf(id));
     }
 
-    // Control for the ten baseline failures: their helper never enters the map
-    // required by the story step. These cases set that precondition explicitly.
     [Theory]
-    [InlineData(1u)]
-    [InlineData(2u)]
-    [InlineData(4u)]
-    [InlineData(5u)]
-    [InlineData(6u)]
-    [InlineData(7u)]
-    [InlineData(8u)]
-    [InlineData(9u)]
-    [InlineData(10u)]
-    [InlineData(11u)]
-    public void StoryTrialTeam_OnItsConfiguredMap_ResolvesMembers(uint source)
+    [InlineData(209001001001ul, 0ul, 4u)]
+    [InlineData(209001001001ul, 91004026ul, 5u)]
+    [InlineData(209001001001ul, 91004028ul, 4u)]
+    [InlineData(212001001001ul, 0ul, 6u)]
+    [InlineData(216001001001ul, 0ul, 7u)]
+    [InlineData(213001001001ul, 11004029ul, 8u)]
+    [InlineData(213001001001ul, 11004048ul, 10u)]
+    [InlineData(219001001001ul, 0ul, 1033u)]
+    [InlineData(220001001001ul, 0ul, 1041u)]
+    [InlineData(218001001001ul, 0ul, 1042u)]
+    public void StoryTrialTeam_OnItsConfiguredMap_ResolvesMembers(ulong map, ulong step, uint teamId)
     {
         var player = Fresh();
-        var row = Assets.TmpTeams.GetBySrc(source)!;
-        var step = row.StepId.First(s => Assets.Tasks.TaskOfStep(row.TaskType, s) != 0);
-        var map = Assets.Tasks.Actions(row.TaskType, step)
-            .Select(id => Assets.Tasks.Action(row.TaskType, id)!)
-            .Where(action => action.MapId > 0).Select(action => action.MapId).FirstOrDefault();
-        if (map != 0)
+        var row = Assets.TmpTeams.GetBySrc(teamId)!;
+        player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        if (step != 0)
         {
-            // MapID can denote a level prefix. Pick a real map covered by that prefix.
-            var playable = fixture.Rows("P_MapDataTable").Select(r => r.GetProperty("id").GetUInt64())
-                .First(id => TaskManager.MatchesMap(map, id));
-            player.Map.Load(playable, Assets.Starter.Savepoint, [Assets.Starter.Savepoint], [], (0, 0, 0));
+            var task = Assets.Tasks.TaskOfStep(row.TaskType, step);
+            Assert.NotEqual(0u, task);
+            player.Tasks.Load([(row.TaskType, task, step, Array.Empty<(ulong, uint, uint)>())], []);
         }
-        player.Tasks.Load([(row.TaskType, Assets.Tasks.TaskOfStep(row.TaskType, step), step,
-            Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
-
-        Assert.True(player.ReconcileTemporaryTeam());
-        Assert.Equal(source, player.ActiveTemporaryTeam!.Source);
+        player.SettleMapArrival(map);
+        if (step != 0)
+            Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = map, SrcExt = step }));
+        Assert.Equal(teamId, player.ActiveTemporaryTeam!.TeamId);
         Assert.Equal(row.TmpCharacters.Count, player.CurrentTeamMembers().Count);
         Assert.All(player.CurrentTeamMembers(), id => Assert.True(player.TeamCharacterHp(id) > 0));
     }

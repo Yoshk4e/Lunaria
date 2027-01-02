@@ -16,6 +16,7 @@ public sealed class Role
 
     /// <summary>Highest allocated character ID, or 0. Restore it at login to prevent ID reuse.</summary>
     public long LastMintedInstId { get; set; }
+    public long SaveRevision { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 

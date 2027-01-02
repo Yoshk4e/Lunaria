@@ -7,6 +7,7 @@ using Lunaria.Game.Player.Auth;
 using Lunaria.Game.Player.Persistence;
 using Lunaria.GameServer;
 using Lunaria.GameServer.Net;
+using Lunaria.GameServer.Services;
 using Lunaria.Silver;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +26,16 @@ public sealed partial class RoleSessionTests
         .AddSingleton<IDbContextFactory<GameDbContext>>(new TestFactory(_options))
         .AddSingleton<AccountRepository>()
         .AddSingleton<RoleRepository>()
+        .AddSingleton<BattleLogRepository>()
+        .AddSingleton<CharacterRepository>()
+        .AddSingleton<MotiveRepository>()
+        .AddSingleton<ProfileRepository>()
+        .AddSingleton<ChatRepository>()
+        .AddSingleton<SocialRepository>()
+        .AddSingleton<ChatService>()
+        .AddSingleton<SocialViews>()
+        .AddSingleton<FriendDiscoveryRepository>()
+        .AddSingleton<FriendDiscoveryService>()
         .AddSingleton(new GameServerOptions())
         .AddSingleton<IAuthenticator, TrustAllAuthenticator>()
         .AddSingleton<GameServerRuntime>()
@@ -55,6 +66,7 @@ public sealed partial class RoleSessionTests
                 continue;
             var ctx = Context();
             if (activeRole) Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+            var initialInventory = ctx.Player.InventoryItems().Select(item => item.Clone()).ToArray();
             var request = (IMessage)Activator.CreateInstance(method.GetParameters()[1].ParameterType)!;
             if (extremes)
                 foreach (var field in request.Descriptor.Fields.InFieldNumberOrder().Where(f => !f.IsRepeated && !f.IsMap))
@@ -76,7 +88,7 @@ public sealed partial class RoleSessionTests
                 {
                     Assert.False(ctx.Player.HasActiveRole);
                     Assert.False(ctx.Player.IsDirty);
-                    Assert.Empty(ctx.Player.InventoryItems());
+                    Assert.Equal(initialInventory, ctx.Player.InventoryItems());
                 }
             }
             catch (Exception ex) { failures.Add($"{request.Descriptor.Name}: {ex}"); }

@@ -32,6 +32,6 @@ public sealed partial class RoleSessionTests
         var update = SCSubRegionUpdateNtf.Parser.ParseFrom(Assert.Single(packets,
             packet => packet.Head.Cmd == MessageCmdRegistry.CmdIdOf(new SCSubRegionUpdateNtf())).Body);
         Assert.Equal(subRegionId, update.SubRegionData.SubRegionId);
-        Assert.Equal(reply.ProgressValues, update.SubRegionData.ProgressValue);
+        Assert.Equal(reply.ProgressValues, update.SubRegionData.ClaimedProgressValue);
     }
 }

@@ -8,6 +8,7 @@ internal sealed record SaveSection(string Name, Func<Player, string> Capture, Fu
 internal sealed class RoleSaveBaseline
 {
     public long? RoleId { get; set; }
+    public long Revision { get; set; }
     public bool HasSections { get; set; }
     public Dictionary<string, string> Sections { get; } = [];
     public HashSet<string> Repairs { get; } = [];

@@ -29,6 +29,13 @@ public sealed class TrackedStateAnalyzerTests
     }
 
     [Fact]
+    public async Task GetterOnlyListRequiresTracking()
+    {
+        var diagnostics = await Analyze("class State : TrackedObject { public List<int> Items { get; } = new(); }");
+        Assert.Equal(TrackedStateAnalyzer.MissingTrackingId, Assert.Single(diagnostics).Id);
+    }
+
+    [Fact]
     public async Task SessionOnlyMutableStateIsExplicitlyAllowed()
     {
         var diagnostics = await Analyze("class State : TrackedObject { [Untracked] public int Count { get; set; } }");

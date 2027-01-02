@@ -33,9 +33,18 @@ public sealed class ServerAuditTests(BundledGameplayFixture fixture)
     [InlineData(7)]
     public void LargeLiquidGrant_FillsTheGaugeInsteadOfEmptyingIt(int element)
     {
-        var initial = TeamLiquid.Empty.Add(element, 1);
-        Assert.Equal(TeamLiquid.Empty.Add(element, TeamLiquid.MaxBasisPoints), initial.Add(element, int.MaxValue));
-        Assert.Equal(TeamLiquid.Empty, initial.Add(element, int.MinValue));
+        var player = new Player(1, fixture.Data);
+        player.Characters.GrantStarter(player.Guid);
+        player.Teams.GrantStarter(player.Characters);
+        var team = player.Teams.Current;
+        var id = player.Teams.CharacterLiquid(team).First().CharaUid;
+        uint Value() => player.Teams.CharacterLiquid(team).Single(row => row.CharaUid == id).Value;
+        Assert.True(player.Teams.ApplyCharacterLiquid([new() { CharaUid = id, Value = (uint)element }]));
+        Assert.Equal((uint)element, Value());
+        Assert.True(player.Teams.ApplyCharacterLiquid([new() { CharaUid = id, Value = uint.MaxValue }]));
+        Assert.Equal((uint)TeamLiquid.MaxBasisPoints, Value());
+        Assert.True(player.Teams.ApplyCharacterLiquid([new() { CharaUid = id, Value = 0 }]));
+        Assert.Equal(0u, Value());
     }
 
     [Fact]
@@ -43,12 +52,12 @@ public sealed class ServerAuditTests(BundledGameplayFixture fixture)
     {
         var player = new Player(1, fixture.Data);
         var achievement = fixture.Data.Achievements.All.First();
-        var threshold = fixture.Data.Achievements.NeedCount(achievement.FinishId);
-        Assert.Equal(0, player.Achievements.AddProgress(achievement.FinishId, 1).Result);
-        Assert.Equal(0, player.Achievements.AddProgress(achievement.FinishId, uint.MaxValue).Result);
-        Assert.Equal((ulong)threshold, player.Achievements.ProgressOf(achievement.FinishId));
-        Assert.True(player.Achievements.IsEventFinished(achievement.FinishId));
-        Assert.False(player.Achievements.AddProgress(achievement.FinishId, uint.MaxValue).Changed);
+        player.Achievements.Reconcile((_, _) => 1, player.UtcNow);
+        player.Achievements.Reconcile((_, _) => ulong.MaxValue, player.UtcNow);
+        var state = player.Achievements.Save.Achievements.Single(row => row.Id == achievement.Id);
+        Assert.Equal(achievement.ProgressTarget, state.Progress);
+        Assert.NotEqual(0ul, state.FinishTime);
+        Assert.Empty(player.Achievements.Reconcile((_, _) => ulong.MaxValue, player.UtcNow));
     }
 
     [Theory]
@@ -80,13 +89,13 @@ public sealed class ServerAuditTests(BundledGameplayFixture fixture)
     {
         var battles = new BattleManager();
         var type = EBattleType.EnmBattleTypeExpose;
-        Assert.Equal(0, battles.Enter(type, 123, 10, default));
-        Assert.Equal(0, battles.Start(type, 123));
+        Assert.Equal(0, battles.Enter(new(type, 123, 10, default, false, false)));
+        Assert.Equal(0, battles.Start(type, 123, 0));
         var before = battles.Current;
-        Assert.Equal(0, battles.Enter(type, 123, 10, default));
-        Assert.NotEqual(0, battles.Enter(type, 123, 11, default));
+        Assert.Equal(0, battles.Enter(new(type, 123, 10, default, false, false)));
+        Assert.NotEqual(0, battles.Enter(new(type, 123, 11, default, false, false)));
         Assert.Equal(before, battles.Current);
-        Assert.NotEqual(0, battles.Enter(type, 123, 10, (EnmMonsterFromType)int.MaxValue));
+        Assert.NotEqual(0, battles.Enter(new(type, 123, 10, (EnmMonsterFromType)int.MaxValue, false, false)));
         Assert.Equal(before, battles.Current);
     }
 }

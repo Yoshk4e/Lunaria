@@ -26,6 +26,7 @@
     <Project Path="Game/Lunaria.Game.Wanted/Lunaria.Game.Wanted.csproj" />
   </Folder>
   <Folder Name="/Libraries/">
+    <Project Path="Libraries/Lunaria.Database/Lunaria.Database.csproj" />
     <Project Path="Libraries/Lunaria.Common/Lunaria.Common.csproj" />
     <Project Path="Libraries/Lunaria.Silver/Lunaria.Silver.csproj" />
   </Folder>
@@ -34,6 +35,7 @@
     <Project Path="Protocol/Lunaria.Proto/Lunaria.Proto.csproj" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="Tests/Lunaria.DurabilityProbe/Lunaria.DurabilityProbe.csproj" />
     <Project Path="Tests/Lunaria.Sdk.Tests/Lunaria.Sdk.Tests.csproj" />
     <Project Path="Tests/Lunaria.Quest.Tests/Lunaria.Quest.Tests.csproj" />
     <Project Path="Tests/Lunaria.Proto.Analyzers.Tests/Lunaria.Proto.Analyzers.Tests.csproj" />

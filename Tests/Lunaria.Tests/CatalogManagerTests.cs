@@ -5,13 +5,14 @@ using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Player.Persistence;
 using Lunaria.Game.Resources;
 using Lunaria.Game.World;
+using Lunaria.Tests.Support;
 using Msg;
 using Xunit;
 
 namespace Lunaria.Tests;
 
-[Collection("bundled-gameplay")]
-public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
+[Collection(AssetsCollection.Name)]
+public sealed class GachaCatalogTests(TestAssets fixture)
 {
     private GameData Assets => fixture.Data;
     private static readonly DateTimeOffset Now = new(2026, 9, 26, 12, 0, 0, TimeSpan.Zero);
@@ -24,10 +25,10 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
     [Fact]
     public void Gacha_NewCharactersHaveTheirSkillGroupsImmediately()
     {
-        var player = new Player(1, Assets);
-        var banner = Assets.Gacha.Banners.First(b => b.Kind == "character");
-        player.Wallet.Credit(Assets.Gacha.CostMoneyType(banner.PoolId), Assets.Gacha.PullCost(banner.PoolId));
-        var result = player.DoGacha(banner.BannerId, false, Now, new LowestRoll());
+        var player = UnlockedPlayer();
+        var banner = Assets.Gacha.Banners.First(b => b.Family == GachaFamily.StandardCharacter);
+        player.Bag.Add(Assert.Single(banner.Rules.CurrencyIds), banner.Rules.SingleCost);
+        var result = player.DoGacha(banner.Id, false, Now, new LowestRoll());
         Assert.Equal(0, result.Code);
         var character = Assert.Single(player.Characters.All);
         var expected = Assets.Characters.StartingSkillGroups(character.CharacterId).ToArray();
@@ -40,7 +41,7 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
     [Fact]
     public void RewardedCharacterAndMotives_AreShownAsPreciousAwards()
     {
-        var player = new Player(1, Assets);
+        var player = UnlockedPlayer();
         const uint card = 11041001, motive = 12031001;
 
         var delivery = player.GrantRewards([new ItemGrant(card, 1), new ItemGrant(motive, 2)], EnmItemReason.EnmItemChangeNormal);
@@ -48,7 +49,7 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
         var shown = Assert.Single(delivery.Presentation.OfType<SCPreciousAwardShowNtf>());
         Assert.Equal(EnmItemReason.EnmItemChangeNormal, shown.Source);
         Assert.Equal([card, motive, motive], shown.Items.Select(i => i.ItemId));
-        Assert.All(shown.Items, i => Assert.True(i.IsNew));
+        Assert.Equal([true, true, false], shown.Items.Select(i => i.IsNew));
 
         var popup = Assert.Single(delivery.Presentation.OfType<SCAwardShowNtf>());
         Assert.Equal([(card, 1u), (motive, 2u)], popup.Items.Select(i => (i.ItemId, i.ItemCount)));
@@ -57,13 +58,12 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
     [Fact]
     public void Gacha_ResultScreenListsEachPullByItem()
     {
-        var player = new Player(1, Assets);
-        var banner = Assets.Gacha.Banners.First(b => b.Kind == "character");
-        player.Wallet.Credit(Assets.Gacha.CostMoneyType(banner.PoolId), 2L * Assets.Gacha.PullCost(banner.PoolId));
-        var card = Assets.Items.CharacterCardFor(banner.FeaturedFiveStar);
-        Assert.NotNull(card);
+        var player = UnlockedPlayer();
+        var banner = Assets.Gacha.Banners.First(b => b.Family == GachaFamily.StandardCharacter);
+        player.Bag.Add(Assert.Single(banner.Rules.CurrencyIds), 2 * banner.Rules.SingleCost);
+        var card = banner.FiveStarItems.First();
 
-        var first = Assert.Single(player.DoGacha(banner.BannerId, false, Now, new LowestRoll()).Delivery!.Delivery.Presentation
+        var first = Assert.Single(player.DoGacha(banner.Id, false, Now, new LowestRoll()).Delivery!.Rewards.Presentation
             .OfType<SCPreciousAwardShowNtf>());
         Assert.Equal(EnmItemReason.EnmItemChangeGachaReward, first.Source);
         var drawn = Assert.Single(first.Items);
@@ -71,59 +71,77 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
         Assert.True(drawn.IsNew);
         Assert.Empty(drawn.RepeatConvert);
 
-        var again = Assert.Single(Assert.Single(player.DoGacha(banner.BannerId, false, Now, new LowestRoll()).Delivery!.Delivery
+        var again = Assert.Single(Assert.Single(player.DoGacha(banner.Id, false, Now, new LowestRoll()).Delivery!.Rewards
             .Presentation.OfType<SCPreciousAwardShowNtf>()).Items);
         Assert.Equal(card, again.ItemId);
         Assert.False(again.IsNew);
-        Assert.Single(again.RepeatConvert);
+        var bonus = Assets.Gacha.Bonuses;
+        var trait = Assets.Constellations.CostItem(Assert.Single(player.Characters.All).CharacterId);
+        Assert.Equal([(bonus.MindShardItem, bonus.FiveStar), (trait, 1u)],
+            again.RepeatConvert.Select(reward => (reward.ItemId, reward.Count)));
     }
 
     [Fact]
     public void Gacha_InsufficientFundsAndDailyLimitDoNotChargeOrRoll()
     {
-        var player = new Player(1, Assets);
-        var banner = Assets.Gacha.Banners.First();
-        var cap = Assets.Gacha.DailyLimit(banner.PoolId);
-        var currency = Assets.Gacha.CostMoneyType(banner.PoolId);
-        var price = Assets.Gacha.PullCost(banner.PoolId);
+        var player = UnlockedPlayer();
+        var banner = Assets.Gacha.Banners.First(row => row.Family == GachaFamily.StandardCharacter);
+        var cap = banner.Rules.DailyDrawLimit;
+        var currency = Assert.Single(banner.Rules.CurrencyIds);
+        var price = banner.Rules.SingleCost;
         Assert.True(cap > 0);
-        Assert.NotEqual(0, player.DoGacha(banner.BannerId, false, Now, new LowestRoll()).Code);
-        Assert.Empty(player.Gacha.Entries);
-        player.Wallet.Credit(currency, 20L * price);
-        player.Gacha.Load([(banner.BannerId, cap - 1, 0u, 0u, 0u, false, 0u, cap - 1, Now)]);
-        var before = player.Gacha.Entries[banner.BannerId];
-        Assert.NotEqual(0, player.DoGacha(banner.BannerId, true, Now, new LowestRoll()).Code);
-        Assert.Equal(before, player.Gacha.Entries[banner.BannerId]);
-        Assert.Equal(20L * price, player.Wallet.Balance(currency));
-        Assert.Equal(0, player.DoGacha(banner.BannerId, false, Now, new LowestRoll()).Code);
-        var balance = player.Wallet.Balance(currency);
-        Assert.NotEqual(0, player.DoGacha(banner.BannerId, false, Now, new LowestRoll()).Code);
-        Assert.Equal(balance, player.Wallet.Balance(currency));
-        Assert.Equal(0, player.DoGacha(banner.BannerId, false, Now.AddDays(1), new LowestRoll()).Code);
-        Assert.Equal(1u, player.Gacha.DailyCountOf(banner.BannerId, Now.AddDays(1)));
-        // The client reads daily_count as the pulls left today.
-        Assert.Equal(cap - 1, player.Gacha.PoolInfo(banner.BannerId, Now.AddDays(1)).DailyCount);
-        Assert.Equal(cap, new Player(2, Assets).Gacha.PoolInfo(banner.BannerId, Now).DailyCount);
+        Assert.NotEqual(0, player.DoGacha(banner.Id, false, Now, new LowestRoll()).Code);
+        Assert.Empty(player.Gacha.Save.Pools);
+        player.Bag.Add(currency, 20 * price);
+        player.Gacha.Load(player.Gacha.Save with {
+            Pools = [new(banner.Id, cap - 1, 0, false, cap - 1, Now.ToUnixTimeSeconds())]
+        });
+        var before = player.Gacha.State(banner.Id);
+        Assert.NotEqual(0, player.DoGacha(banner.Id, true, Now, new LowestRoll()).Code);
+        Assert.Equal(before, player.Gacha.State(banner.Id));
+        Assert.Equal(20 * price, player.Bag.CountOf(currency));
+        Assert.Equal(0, player.DoGacha(banner.Id, false, Now, new LowestRoll()).Code);
+        var balance = player.Bag.CountOf(currency);
+        Assert.NotEqual(0, player.DoGacha(banner.Id, false, Now, new LowestRoll()).Code);
+        Assert.Equal(balance, player.Bag.CountOf(currency));
+        Assert.Equal(0, player.DoGacha(banner.Id, false, Now.AddDays(1), new LowestRoll()).Code);
+        Assert.Equal(1u, player.Gacha.State(banner.Id).DailyCount);
+        // The limit is fixed. The mutable counter belongs to the pool state.
+        Assert.Equal(cap, player.Gacha.PoolInfo(banner.Id, Now.AddDays(1)).DailyDrawLimit);
+        Assert.Equal(cap, new Player(2, Assets).Gacha.PoolInfo(banner.Id, Now).DailyDrawLimit);
     }
 
     [Fact]
-    public void Gacha_ClaimedRebateMaskSurvivesReload()
+    public void Gacha_ClaimedRebateThresholdSurvivesReload()
     {
-        var manager = new GachaManager(Assets);
-        var banner = Assets.Gacha.Banners.First();
-        var milestones = Assets.Gacha.Rebates(banner.PoolId);
-        Assert.NotEmpty(milestones);
+        var manager = new GachaManager(Assets.Gacha);
+        var banner = Assets.Gacha.Banners.First(row => Assets.Gacha.Rebates(row.Id).Count > 0);
+        var milestones = Assets.Gacha.Rebates(banner.Id);
         var first = milestones.Min(m => m.DrawCount);
-        manager.Load([(banner.BannerId, first, 0u, 0u, 0u, false, 0u, 0u, Now)]);
-        Assert.Equal(milestones.Where(m => m.DrawCount == first).Select(m => m.Reward), manager.ClaimRebates(banner.BannerId));
-        Assert.Empty(manager.ClaimRebates(banner.BannerId));
-        var state = manager.Entries[banner.BannerId];
-        var restored = new GachaManager(Assets);
-        restored.Load([(banner.BannerId, state.Total, state.SinceFive, state.SinceFour, state.FeaturedSince,
-            state.Guaranteed, state.ClaimedMask, state.DailyCount, state.DailyAnchor)]);
-        Assert.Empty(restored.ClaimRebates(banner.BannerId));
-        Assert.Equal(manager.ClaimedMaskOf(banner.BannerId), restored.ClaimedMaskOf(banner.BannerId));
+        manager.Load(manager.Save with { Pools = [manager.State(banner.Id) with { Total = first }] });
+        var claim = manager.ClaimRebates(banner.Id, first);
+        Assert.Equal(0, claim.Result);
+        Assert.Equal(milestones.Where(m => m.DrawCount == first).SelectMany(m => m.Items), claim.Items);
+        Assert.Empty(manager.ClaimRebates(banner.Id, first).Items);
+        var restored = new GachaManager(Assets.Gacha);
+        restored.Load(manager.Save);
+        Assert.Empty(restored.ClaimRebates(banner.Id, first).Items);
+        Assert.Equal(first, restored.State(banner.Id).ClaimedRebateThrough);
     }
+
+    private Player UnlockedPlayer()
+    {
+        var player = new Player(1, Assets);
+        player.Tasks.Load([], [(TaskAssets.QuestMain, 11002u)]);
+        return player;
+    }
+}
+
+[Collection("bundled-gameplay")]
+public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
+{
+    private GameData Assets => fixture.Data;
+    private static readonly DateTimeOffset Now = new(2026, 9, 26, 12, 0, 0, TimeSpan.Zero);
 
     [Fact]
     public void Skills_LoadCannotGrantGroupsForCharactersOutsideTheRoster()
@@ -147,7 +165,9 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
             var groups = row.GetProperty("npcGroupIdList").EnumerateArray().Select(v => v.GetUInt64()).ToArray();
             var response = manager.MonsterList(region);
             Assert.Equal(region, response.Subregion);
-            Assert.Equal(groups, response.NpcgroupData.Select(g => g.NpcGroupId));
+            Assert.Equal(groups.Where(battles.ContainsKey), response.NpcgroupData.Select(g => g.NpcGroupId));
+            Assert.Equal(groups.Where(id => !battles.ContainsKey(id)),
+                Assets.Expose.MissingGroups.Where(g => g.SubregionId == region).Select(g => g.NpcGroupId));
             foreach (var group in response.NpcgroupData)
             {
                 var expected = battles[group.NpcGroupId].GetProperty("enterBattleList").EnumerateArray()
@@ -167,15 +187,15 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
         var evidence = row.GetProperty("id").GetUInt64();
         Assert.NotEqual(0, manager.DecryptEvidence(evidence));
         // Opening the case grants its evidence.
-        manager.OpenCase(caseId);
+        manager.OpenCase(caseId, Now);
         Assert.True(manager.GiveEvidence(evidence));
         Assert.Equal(0, manager.DecryptEvidence(evidence));
         manager.ClearDirty();
         Assert.Equal(0, manager.DecryptEvidence(evidence));
         Assert.False(manager.IsDirty);
         var restored = new CaseManager(Assets);
-        restored.Load([(caseId, 0u, Array.Empty<ulong>().AsEnumerable(), new[] { evidence, ulong.MaxValue }.AsEnumerable())], []);
-        var status = Assert.Single(Assert.Single(restored.ToCaseData().ProcessingCase).EvidenceStatus);
+        restored.Load(manager.States.Values);
+        var status = Assert.Single(Assert.Single(restored.ToCaseData().ProcessingCase).EvidenceStatus, item => item.EvidenceId == evidence);
         Assert.Equal(evidence, status.EvidenceId);
         Assert.True(status.Decrypted);
     }
@@ -184,17 +204,16 @@ public sealed class CatalogManagerTests(BundledGameplayFixture fixture)
     public void RoleNaming_IsAtomicAndCannotBeReplayedAsARename()
     {
         var roles = new RoleManager();
-        roles.Load([new RoleRow(1, 1, 0, "", "", 0, false)]);
+        roles.Load([new RoleRow(1, 1, 0, "", "", 0, false, 0, 0, 0, null)]);
         roles.SetActive(1);
         var before = roles.Active();
-        roles.ApplyNaming((int)EnmGender.Male, "Alice"u8, "Smith"u8, name => name == "Smith");
+        Assert.False(roles.CheckNaming(EnmGender.Male, "Alice"u8, ""u8, Assets.RoleNaming).AllOk);
         Assert.Equal(before, roles.Active());
         Assert.False(roles.IsDirty);
-        roles.ApplyNaming((int)EnmGender.Male, "Alice"u8, "Smith"u8, _ => false);
+        Assert.True(roles.CheckNaming(EnmGender.Male, "Alice"u8, "Smith"u8, Assets.RoleNaming).AllOk);
+        roles.Refresh(new RoleRow(1, 1, 0, "Alice", "Smith", (int)EnmGender.Male, true, 1, 0, 0, null));
         Assert.True(roles.Active()!.Initialized);
-        Assert.Equal("Alice", roles.Active()!.Name);
-        roles.MarkPersisted(1);
-        roles.ApplyNaming((int)EnmGender.Female, "Other"u8, "Name"u8, _ => false);
+        Assert.False(roles.CheckNaming(EnmGender.Female, "Other"u8, "Name"u8, Assets.RoleNaming).AllOk);
         Assert.Equal("Alice", roles.Active()!.Name);
         Assert.False(roles.IsDirty);
     }

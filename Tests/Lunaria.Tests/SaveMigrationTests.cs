@@ -6,37 +6,37 @@ namespace Lunaria.Tests;
 
 public sealed class SaveMigrationTests
 {
-    [Fact]
-    public void UnversionedFixture_MigratesAttendanceAndRetainsRewards_Idempotently()
+    [Theory]
+    [InlineData("role-save-v0.json")]
+    [InlineData("role-save-v0-calendars.json")]
+    public void UnversionedFixtures_AreRejectedBeforeLosingAttendance(string file)
     {
-        var now = new DateTimeOffset(2026, 10, 1, 12, 0, 0, TimeSpan.Zero);
-        var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "role-save-v0.json"));
-        var saved = RoleSaveMigrations.Read(json, now);
-        Assert.Equal(RoleSaveMigrations.CurrentVersion, saved.SchemaVersion);
-        var calendar = Assert.Single(saved.SignIn!.Activities!);
-        Assert.Equal(3u, calendar.ActivityId);
-        Assert.Equal(3u, calendar.AttendanceDays);
-        Assert.Equal(now.ToUnixTimeSeconds() / 86400, calendar.LastSignInDay);
-        Assert.Equal(new uint[] { 1 }, calendar.ClaimedDays);
-        Assert.Equal(2u, Assert.Single(Assert.Single(saved.PendingRewardMail)).Count);
-        var migrated = JsonSerializer.Serialize(saved, SaveJson.Options);
-        Assert.Equal(migrated, JsonSerializer.Serialize(RoleSaveMigrations.Read(migrated, now.AddDays(1)), SaveJson.Options));
+        var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", file));
+        Assert.Throws<InvalidDataException>(() => RoleSaveMigrations.Read(json));
     }
 
     [Fact]
-    public void ExistingCalendarFixture_PreservesKnownLifetimeAttendanceAndDate()
+    public void PreviousVersion_PreservesAttendanceAndPendingRewards_Idempotently()
     {
-        var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "role-save-v0-calendars.json"));
-        var saved = RoleSaveMigrations.Read(json, DateTimeOffset.UnixEpoch);
-        var calendar = Assert.Single(saved.SignIn!.Activities!);
-        Assert.Equal(42u, calendar.AttendanceDays);
-        Assert.Equal(20000, calendar.LastSignInDay);
+        var document = new RoleSaveDocument {
+            SchemaVersion = 32,
+            SignIn = new([new(1001, 3, 1, 20000)], 42, 20000),
+            PendingRewardMail = [[new(21206001, 2)]]
+        };
+        var saved = RoleSaveMigrations.Read(JsonSerializer.Serialize(document, SaveJson.Options));
+        Assert.Equal(RoleSaveMigrations.CurrentVersion, saved.SchemaVersion);
+        Assert.Equal(42u, saved.SignIn!.AttendanceDays);
+        Assert.Equal(20000, saved.SignIn.LastAttendanceDay);
+        Assert.Equal(Assert.Single(document.SignIn.Calendars), Assert.Single(saved.SignIn.Calendars));
+        Assert.Equal(2u, Assert.Single(Assert.Single(saved.PendingRewardMail)).Count);
+        var migrated = JsonSerializer.Serialize(saved, SaveJson.Options);
+        Assert.Equal(migrated, JsonSerializer.Serialize(RoleSaveMigrations.Read(migrated), SaveJson.Options));
     }
 
     [Fact]
     public void FutureVersion_IsRejectedBeforeParsingChangedFieldShapes()
     {
         Assert.Throws<InvalidDataException>(() => RoleSaveMigrations.Read(
-            "{\"schema_version\":999,\"wallet\":\"new format\"}", DateTimeOffset.UnixEpoch));
+            "{\"schema_version\":999,\"wallet\":\"new format\"}"));
     }
 }

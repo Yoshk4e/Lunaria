@@ -18,7 +18,7 @@ public sealed class RewardResolutionTests
 
     private static DropAssets Drops(params (uint Drop, uint Item, uint Count)[] rows) => new(rows
         .Select((r, i) => new PFixedDropTable { Id = (uint)i + 1, DropId = r.Drop, ItemId = r.Item, ItemCount = r.Count })
-        .ToDictionary(r => r.Id.ToString()));
+        .ToDictionary(r => r.Id.ToString()), new Dictionary<string, PDropTableMono>());
 
     [Fact]
     public void NestedPacks_MultiplyQuantities_AndKeepIndependentGrants()

@@ -19,8 +19,8 @@ public sealed class StoryReturnTests(BundledGameplayFixture fixture)
     {
         var player = new Player(1, fixture.Data);
         player.Tasks.Load([
-            (1u, 11002u, 1100206ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable()),
-            (1u, 91001u, 1100299ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())
+            (1u, 11002u, 11002009ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable()),
+            (1u, 91001u, 91001001ul, Array.Empty<(ulong, uint, uint)>().AsEnumerable())
         ], []);
         Enter(player, CafeMap);
         Assert.True(player.Map.SyncPosition(CafePosition));
@@ -40,15 +40,14 @@ public sealed class StoryReturnTests(BundledGameplayFixture fixture)
     {
         var player = AtCafe();
         Assert.True(player.Map.BeginEnter(PalaceMap, 0).Ok);
-        Assert.False(player.ReportTaskAction(1, 110020601, 1).Outcome!.Progress.Recorded);
+        Assert.False(player.ReportTaskAction(1, 9100100100, 1).Outcome!.Progress.Recorded);
         Assert.Equal(0, player.Map.FinishEnter());
         Assert.DoesNotContain(player.SettleMapArrival(PalaceMap), o => o.Progress.TaskFailed);
-        Assert.Equal(11002061ul, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.StepId);
+        Assert.Equal(91001002ul, player.Tasks.TaskDataOf(1, 91001)!.CurrentStep.StepId);
         Assert.True(player.Map.SyncPosition((567, -2093, 7)));
 
-        // Observed client reports, preserving their order.
-        foreach (var id in new ulong[] { 110020701, 1100207201, 110020801, 1100208301,
-                     1100208102, 1100208101, 1100208103, 1100208201, 110020901, 110020902 })
+        foreach (var id in new ulong[] { 9100100200, 9100100300, 9100100400, 9100100500,
+                     9100100600, 9100100601, 9100100602, 9100100700, 9100101100, 9100100800 })
         {
             Assert.Equal(0, player.ReportTaskAction(1, id, 1).Code);
             Assert.DoesNotContain(player.SettleServerTargets(), o => o.Progress.TaskFailed);
@@ -63,24 +62,27 @@ public sealed class StoryReturnTests(BundledGameplayFixture fixture)
         }
 
         Assert.True(player.Map.BeginEnter(CafeMap, 0).Ok);
-        Assert.Equal(CafePosition, player.Map.Position);
+        Assert.Equal((150193, 50491, 32118), player.Map.Position);
         Assert.Equal(EnmBornPosType.EnmBornPosition, player.Map.BornPosType);
-        Assert.False(player.ReportTaskAction(1, 110021002, 1).Outcome!.Progress.Recorded);
+        Assert.False(player.ReportTaskAction(1, 9100101001, 1).Outcome!.Progress.Recorded);
         Assert.Equal(0, player.Map.FinishEnter());
         var outcomes = player.SettleMapArrival(CafeMap);
         Assert.DoesNotContain(outcomes, o => o.Progress.TaskFailed);
         Assert.All(outcomes, o => Assert.False(o.Delivery.HasChanges));
         Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, 91001));
-        Assert.Equal(1100211ul, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.StepId);
-        Assert.Equal(1100211ul, player.Tasks.ToPlayerTaskData().ProcessingTasks
+        Assert.Equal(11002027ul, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.StepId);
+        Assert.Equal(11002027ul, player.Tasks.ToPlayerTaskData().ProcessingTasks
             .Single(t => t.TaskId == 11002).CurrentStep.StepId);
-        var scene = fixture.Data.Tasks.Action(1, 110021101)!;
+        Assert.Empty(player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.Actions);
+        Assert.Equal(0, player.ReportTaskAction(1, 1100202700, 1).Code);
+        Assert.Equal(11002010ul, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.StepId);
+        var scene = fixture.Data.Tasks.Action(1, 1100201000)!;
         Assert.Equal(11, scene.TargetType);
-        Assert.Equal("30011.0", scene.ClientParam1);
-        Assert.Equal(0u, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.Actions.Single().Progress);
+        Assert.Equal("30011", scene.ClientParam1);
+        Assert.Empty(player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.Actions);
         Assert.Null(player.Map.ReturnPoint);
         Assert.Empty(player.SettleServerTargets());
-        Assert.Empty(player.ReportTaskAction(1, 110021002, 1).Outcome!.AllNotifications);
+        Assert.Empty(player.ReportTaskAction(1, 9100101001, 1).Outcome!.AllNotifications);
     }
 
     [Fact]
@@ -94,7 +96,7 @@ public sealed class StoryReturnTests(BundledGameplayFixture fixture)
         Assert.Contains(outcomes, o => o.Progress.TaskId == 11002 && o.Progress.TaskFailed);
         Assert.All(outcomes, o => Assert.False(o.Delivery.HasChanges));
         Assert.False(player.Tasks.IsFinished(1, 91001));
-        Assert.Equal(1100203ul, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.StepId);
+        Assert.Equal(11002006ul, player.Tasks.TaskDataOf(1, 11002)!.CurrentStep.StepId);
         Assert.Equal(CafePosition, player.Map.Position);
     }
 
@@ -111,10 +113,10 @@ public sealed class StoryReturnTests(BundledGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(true, 1100211ul, true)]
-    [InlineData(false, 1100211ul, false)]
-    [InlineData(true, 11002061ul, false)]
-    [InlineData(true, 1100280ul, false)]
+    [InlineData(true, 11002027ul, true)]
+    [InlineData(false, 11002027ul, false)]
+    [InlineData(true, 11002008ul, false)]
+    [InlineData(true, 11002010ul, false)]
     public void LegacySave_OnlyRecoversTheCompletedStrandedContinuation(bool finished, ulong step, bool recovered)
     {
         var player = new Player(1, fixture.Data);
@@ -132,7 +134,7 @@ public sealed class StoryReturnTests(BundledGameplayFixture fixture)
         Assert.Equal(MapPhase.Idle, player.Map.Phase);
         if (recovered)
         {
-            Assert.Equal((149498, 49874, 32099), player.Map.Position);
+            Assert.Equal((150193, 50491, 32118), player.Map.Position);
             Assert.Equal(EnmBornPosType.EnmBornPosition, player.Map.BornPosType);
             Assert.True(player.Map.IsDirty);
             var repaired = RoleSaveMapper.Capture(player);

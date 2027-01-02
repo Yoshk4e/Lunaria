@@ -58,6 +58,12 @@ public sealed class PakKeyCatalog
             yield return new SCPakKeyNtf { Result = 0, IsFinished = true };
             yield break;
         }
+        if (_identity is null || !_identity.Version.Equals(request.Version))
+        {
+            yield return new SCPakKeyNtf { Result = (int)EnmTextCode.EnmTextAccLoginVersionNotMatch, IsFinished = true };
+            yield break;
+        }
+
         var sent = 0;
         foreach (var batch in _keys.Chunk(KeysPerNotification))
         {

@@ -20,22 +20,18 @@ public sealed partial class RoleSessionTests
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+        ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
-        var run = ctx.Player.Wanted.CaptureRun()!;
-        var process = _assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = _assets.Policy.Wanted.EventPools[process.Pool]
-            .First(id => _assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        ctx.Player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
-        var field = _assets.Wanted.Npc(eventId)!.Params;
+        var eventId = ctx.Player.Wanted.CurrentEventId;
+        var field = WantedScenario.FirstBattle(ctx.Player).Params;
         var enter = new HandleEnterBattle();
         var request = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = uint.MaxValue, BattleInstId = 12 };
         Assert.NotEqual(0, (await enter.OnPacket(ctx, request)).Ret);
         Assert.Null(ctx.Player.CurrentBattle);
         request.BattleFieldId = field;
+        request.BattlePlayId = field;
         Assert.Equal(0, (await enter.OnPacket(ctx, request)).Ret);
-        var start = new CSStartBattle { BattleType = request.BattleType, BattleFieldId = field };
+        var start = new CSStartBattle { BattleUid = ctx.Player.CurrentBattle!.Uid, BattleType = request.BattleType, BattleFieldId = field };
         Assert.Equal(0, (await new HandleStartBattle().OnPacket(ctx, start)).Ret);
         Assert.Equal(0, (await enter.OnPacket(ctx, request)).Ret);
         Assert.True(ctx.Player.CurrentBattle!.Started);
@@ -47,24 +43,18 @@ public sealed partial class RoleSessionTests
     }
 
     [Fact]
-    public async Task WantedBattle_StartsFromTheMisroutedClientStart_AndAcceptsTheVictory()
+    public async Task WantedBattle_StartsFromTheEnteredField()
     {
-        // The CBT1 Wanted module sends its battle start with the SC_START_BATTLE id (20907).
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+        ctx.Player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, ctx.Player.EnterWanted(10101));
-        var run = ctx.Player.Wanted.CaptureRun()!;
-        var process = _assets.Wanted.StepsOf(run.RouteId, 1).First();
-        var eventId = _assets.Policy.Wanted.EventPools[process.Pool]
-            .First(id => _assets.Wanted.Npc(id)?.NpcType == (uint)WantedNpcType.NormalBattle);
-        ctx.Player.Wanted.Load([], run with {
-            Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])
-        });
-        var field = _assets.Wanted.Npc(eventId)!.Params;
-        var enter = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = field, BattleInstId = 0 };
+        var field = WantedScenario.FirstBattle(ctx.Player).Params;
+        var enter = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeWanted, BattleFieldId = field, BattlePlayId = field };
         Assert.Equal(0, (await new HandleEnterBattle().OnPacket(ctx, enter)).Ret);
 
-        await new HandleStartBattle().OnMisroutedStart(ctx, new SCStartBattle { BattleType = enter.BattleType, BattleFieldId = field });
+        var start = await new HandleStartBattle().OnPacket(ctx, new() { BattleType = enter.BattleType, BattleFieldId = field, BattleUid = ctx.Player.CurrentBattle!.Uid });
+        Assert.Equal(0, start.Ret);
 
         Assert.True(ctx.Player.CurrentBattle!.Started);
     }
@@ -75,13 +65,13 @@ public sealed partial class RoleSessionTests
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var handler = new HandleEnterBattle();
-        var req = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 203002001, BattleInstId = 12 };
+        var req = new CSEnterBattle { BattleType = EBattleType.EnmBattleTypeRepeatDungeon, BattleFieldId = 200008001, BattleInstId = 12 };
         Assert.NotEqual(0, (await handler.OnPacket(ctx, req)).Ret);
-        ctx.Player.Dungeons.Load([], [], [], (201001, 203002001), ctx.Player.UtcNow);
+        Assert.Equal(0, ctx.Player.EnterDungeon(200008, 0, 1).Code);
         req.BattleFieldId = uint.MaxValue;
         Assert.NotEqual(0, (await handler.OnPacket(ctx, req)).Ret);
         Assert.Null(ctx.Player.CurrentBattle);
-        req.BattleFieldId = 203002001;
+        req.BattleFieldId = 200008001;
         Assert.Equal(0, (await handler.OnPacket(ctx, req)).Ret);
     }
 
@@ -91,41 +81,53 @@ public sealed partial class RoleSessionTests
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         const uint itemId = 12051001;
-        ctx.Player.GrantRewards([new(12031001, MotiveManager.MaxMotives - 1)], EnmItemReason.EnmItemChangeNormal);
+        ctx.Player.GrantRewards([new(12031001, (uint)ctx.Player.Motives.Capacity - 1)], EnmItemReason.EnmItemChangeNormal);
         ctx.Player.GrantRewards([new(itemId, 3)], EnmItemReason.EnmItemChangeNormal);
         var expectedExperience = ctx.Player.LevelData();
-        Assert.Equal(2u, ctx.Player.InventoryCount(itemId));
+        var mail = Assert.Single(ctx.Player.Mails.Entries, m => m.Items.Any(i => i.ItemId == itemId));
+        Assert.Equal(2u, Assert.Single(mail.Items).Count);
+        Assert.Equal(0, ctx.Player.ReadMail(mail.MailId));
         await _store.SaveAsync(ctx.Player);
         var loaded = await _store.LoadAsync(ctx.Player, 1, ctx.Player.UtcNow);
-        Assert.Equal(3UL, loaded.OwnedItemCount(itemId));
+        ulong Total() => loaded.OwnedItemCount(itemId) + Assert.Single(loaded.Mails.Entries.Single(m => m.MailId == mail.MailId).Items).Count;
+        Assert.Equal(3ul, Total());
         var removed = loaded.Motives.All.First(m => m.ItemId == 12031001).UniqId;
         Assert.Equal(0, loaded.DecomposeMotives([removed]).Code);
-        Assert.Equal(MotiveManager.MaxMotives, loaded.Motives.Count);
-        Assert.Equal(1u, loaded.InventoryCount(itemId));
-        var acquisition = loaded.Achievements.Events.Values.Where(e => _assets.Unlocks.MotiveRareEvents(_assets.Motives.Rarity(itemId)).Contains(e.EventId)).ToArray();
-        Assert.NotEmpty(acquisition);
-        Assert.Equal(2UL, loaded.Achievements.Events[203001].Progress);
+        Assert.Equal((int)EnmTextCode.EnmTextMailPartialClaimed, loaded.ClaimMailAttachments(mail.MailId).Code);
+        Assert.Equal(ctx.Player.Motives.Capacity, loaded.Motives.Count);
+        Assert.Equal(expectedExperience, loaded.LevelData());
+        var acquisition = loaded.GlobalEvents.Save;
+        Assert.Equal(3ul, Total());
+        Assert.NotEmpty(acquisition.Counters);
         await _store.SaveAsync(loaded);
         loaded = await _store.LoadAsync(loaded, 1, loaded.UtcNow);
         Assert.NotEqual(0, loaded.DecomposeMotives([removed]).Code);
         loaded.AdvanceTime(loaded.UtcNow.AddSeconds(1));
-        Assert.Equal((ulong)MotiveManager.MaxMotives + 1, (ulong)loaded.Motives.Count + loaded.InventoryCount(itemId));
-        Assert.Equal(3UL, loaded.OwnedItemCount(itemId));
-        Assert.Equal(expectedExperience, loaded.LevelData());
-        foreach (var state in acquisition) Assert.Equal(state, loaded.Achievements.Events[state.EventId]);
+        Assert.NotEqual(0, loaded.ClaimMailAttachments(mail.MailId).Code);
+        Assert.Equal(ctx.Player.Motives.Capacity, loaded.Motives.Count);
+        Assert.Equal(3ul, Total());
+        Assert.Equal(
+            JsonSerializer.Serialize(acquisition.Counters.Where(c => c.SubType != GlobalEventSub.PlayerLogin)),
+            JsonSerializer.Serialize(loaded.GlobalEvents.Save.Counters.Where(c => c.SubType != GlobalEventSub.PlayerLogin)));
     }
 
     [Fact]
-    public async Task LegacyFixture_LoadMutateSaveAndReload_WritesCurrentVersionWithoutRepeatingAttendance()
+    public async Task PreviousVersion_LoadMutateSaveAndReload_WritesCurrentVersionWithoutRepeatingAttendance()
     {
         var ctx = Context();
-        var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "role-save-v0.json"));
+        var now = new DateTimeOffset(2026, 10, 1, 12, 0, 0, TimeSpan.Zero);
+        var today = GameDay.Start(now).ToUnixTimeSeconds();
+        var json = JsonSerializer.Serialize(new RoleSaveDocument {
+            SchemaVersion = 32,
+            Wallet = [new() { MoneyType = 1, Amount = 123 }],
+            SignIn = new([new(1001, 3, 1, today)], 3, today),
+            PendingRewardMail = [[new(21206001, 2)]]
+        }, SaveJson.Options);
         using (var db = new GameDbContext(_options))
         {
             db.RoleSaves.Add(new RoleSave { RoleId = 1, State = json });
             await db.SaveChangesAsync();
         }
-        var now = new DateTimeOffset(2026, 10, 1, 12, 0, 0, TimeSpan.Zero);
         var loaded = await _store.LoadAsync(ctx.Player, 1, now);
         Assert.Equal(123UL, loaded.OwnedItemCount(1));
         Assert.Equal(3u, loaded.SignIn.AttendanceDays);

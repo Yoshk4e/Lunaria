@@ -12,8 +12,8 @@ public sealed class GameDataTests(TestAssets assets)
     [Fact]
     public void Starter_ReadsTheTableRatherThanConstants()
     {
-        Assert.Equal(TestAssets.StarterMap, Data.Starter.MapId);
-        Assert.Equal((1, 2, 3), Data.Starter.SpawnPos);
+        Assert.Equal(900001001001ul, Data.Starter.MapId);
+        Assert.Equal((0, 0, 0), Data.Starter.SpawnPos);
         Assert.Equal([TestAssets.CharacterId], Data.Starter.Characters);
         Assert.Equal([TestAssets.CharacterId], Data.Starter.Team);
         Assert.Equal(expected: 110, Data.Starter.Satiety);
@@ -68,34 +68,33 @@ public sealed class GameDataTests(TestAssets assets)
         Assert.Equal(TestAssets.CapAtBreakZero, Data.Characters.LevelCap(TestAssets.CharacterId, breakLevel: 0));
         Assert.Equal(TestAssets.CapAtBreakOne, Data.Characters.LevelCap(TestAssets.CharacterId, breakLevel: 1));
 
-        Assert.Equal(TestAssets.CapAtBreakOne, Data.Characters.LevelCap(TestAssets.CharacterId, breakLevel: 99));
-        Assert.Equal(TestAssets.CapAtBreakOne, Data.Characters.MaxLevel(TestAssets.CharacterId));
+        Assert.Equal(80u, Data.Characters.LevelCap(TestAssets.CharacterId, breakLevel: 99));
+        Assert.Equal(80u, Data.Characters.MaxLevel(TestAssets.CharacterId));
 
         var step = Data.Characters.NextBreak(TestAssets.CharacterId, breakLevel: 0);
         Assert.NotNull(step);
         Assert.Equal(expected: 1u, step.BreakLevel);
         Assert.Equal(TestAssets.BreakWorldLevel, step.NeedWorldLevel);
-        Assert.Equal(expected: 500u, step.CostCurrency);
-        Assert.Equal([new ItemGrant(TestAssets.BreakItem, Count: 2)], step.CostItems);
-
-        Assert.Null(Data.Characters.NextBreak(TestAssets.CharacterId, breakLevel: 1));
-        Assert.True(Data.Characters.IsFullyBroken(TestAssets.CharacterId, breakLevel: 1));
+        Assert.Equal(6000u, step.CostCurrency);
+        Assert.Equal([new ItemGrant(11740004, 1), new ItemGrant(41030001, 3), new ItemGrant(14020001, 3)], step.CostItems);
+        Assert.Null(Data.Characters.NextBreak(TestAssets.CharacterId, breakLevel: 6));
+        Assert.True(Data.Characters.IsFullyBroken(TestAssets.CharacterId, breakLevel: 6));
     }
 
     [Fact]
     public void DevelopAttributeId_ComesFromTheTable_NotADerivedKey()
     {
-        Assert.Equal(expected: 100103u, Data.Characters.DevelopAttributeId(TestAssets.CharacterId, level: 3));
+        Assert.Equal(expected: 1001u, Data.Characters.AttributeProfile(TestAssets.CharacterId, level: 3).DevelopAttributeId);
 
-        Assert.Equal(expected: 100109u, Data.Characters.DevelopAttributeId(TestAssets.CharacterId, level: 9));
-        Assert.NotEmpty(Data.Attribs.ForCharacter(TestAssets.CharacterId, developAttributeId: 100101));
+        Assert.Equal(expected: 1001u, Data.Characters.AttributeProfile(TestAssets.CharacterId, level: 9).DevelopAttributeId);
+        Assert.NotEmpty(Data.Attribs.ForCharacter(Data.Characters.AttributeProfile(TestAssets.CharacterId, 1)));
     }
 
     [Fact]
     public void Skills_CeilingIsWhateverTheCostTablePrices()
     {
         Assert.Equal(expected: 1u, Data.Skills.InitLevel(TestAssets.PricedGroup));
-        Assert.Equal(expected: 3u, Data.Skills.MaxLevel(TestAssets.PricedGroup));
+        Assert.Equal(expected: 10u, Data.Skills.MaxLevel(TestAssets.PricedGroup));
 
         Assert.Equal(expected: 0u, Data.Skills.InitLevel(TestAssets.LockedGroup));
         Assert.Equal(expected: 0u, Data.Skills.MaxLevel(TestAssets.LockedGroup));
@@ -104,22 +103,22 @@ public sealed class GameDataTests(TestAssets assets)
         var cost = Data.Skills.CostOf(TestAssets.PricedGroup, level: 2);
         Assert.NotNull(cost);
         Assert.Equal(expected: 100u, cost.Coin);
-        Assert.Equal([new ItemGrant(TestAssets.MaterialItem, Count: 1)], cost.Items);
+        Assert.Equal([new ItemGrant(11720001, Count: 1)], cost.Items);
     }
 
     [Fact]
     public void Progression_ExposesBothLaddersWithOneConvention()
     {
-        Assert.Equal(expected: 10u, Data.Characters.LevelCost(TestAssets.CharacterId, 1).MaxExp);
-        Assert.Equal(expected: 40u, Data.Characters.LevelCost(TestAssets.CharacterId, 4).MaxExp);
+        Assert.Equal(expected: 1000u, Data.Characters.LevelCost(TestAssets.CharacterId, 1).MaxExp);
+        Assert.Equal(expected: 2200u, Data.Characters.LevelCost(TestAssets.CharacterId, 4).MaxExp);
 
-        Assert.Equal(expected: 100u, Data.Progression.TeamExpToAdvance(1));
-        Assert.Null(Data.Progression.TeamExpToAdvance(3));
+        Assert.Equal(expected: 250u, Data.Progression.TeamExpToAdvance(1));
+        Assert.Null(Data.Progression.TeamExpToAdvance(81));
 
         Assert.Equal(expected: 1u, Data.Progression.WorldLevelFor(1));
-        Assert.Equal(expected: 2u, Data.Progression.WorldLevelFor(2));
-        Assert.Equal(expected: 2u, Data.Progression.TeamLevelCeiling(1));
-        Assert.Equal(expected: 3u, Data.Progression.TeamLevelCeiling(2));
+        Assert.Equal(expected: 2u, Data.Progression.WorldLevelFor(20));
+        Assert.Equal(expected: 20u, Data.Progression.TeamLevelCeiling(1));
+        Assert.Equal(expected: 30u, Data.Progression.TeamLevelCeiling(2));
     }
 
     [Fact]
@@ -129,10 +128,11 @@ public sealed class GameDataTests(TestAssets assets)
         Assert.False(Data.Guides.Exists(TestAssets.UnknownGuide));
         Assert.Equal(expected: 2, Data.Guides.Count);
 
-        Assert.True(Data.Talents.NodeExists(0));
-        Assert.False(Data.Talents.NodeExists(3));
-        Assert.Equal([0u], Data.Talents.Prerequisites(1));
-        Assert.Equal(expected: 3u, Data.Talents.UnlockLevel(1));
+        var node = Data.Talents.Node(TestAssets.CharacterId, 1);
+        Assert.NotNull(node);
+        Assert.Null(Data.Talents.Node(TestAssets.UnknownCharacterId, 1));
+        Assert.Empty(node.ParentIdList);
+        Assert.Equal(1u, node.UnlockLevel);
     }
 
     [Fact]

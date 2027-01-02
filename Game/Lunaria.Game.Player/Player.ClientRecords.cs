@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Lunaria.Common.Tracking;
 using Msg;
 
@@ -12,6 +13,8 @@ public sealed partial class Player
 
     public void LoadClientRecords(IReadOnlyList<uint> favorites, IReadOnlyList<uint> masks)
     {
+        favorites = favorites.ToImmutableArray();
+        masks = masks.ToImmutableArray();
         if (favorites.Count > (int)EnmSizeLimit.MaxIntelFavoriteNum || favorites.Distinct().Count() != favorites.Count
                                                                     || favorites.Any(id => !assets.ClientRecords.HasGameplay(id)) ||
                                                                     masks.Count > (int)EnmSizeLimit.MaxTextMaskIdNum
@@ -33,7 +36,8 @@ public sealed partial class Player
             reply.Result = (int)EnmTextCode.EnmTextIntelFavoriteFull;
         else
             FavoriteGameplayIds =
-                add ? FavoriteGameplayIds.Append(id).Distinct().Order().ToArray() : FavoriteGameplayIds.Where(value => value != id).ToArray();
+                add ? FavoriteGameplayIds.Append(id).Distinct().Order().ToImmutableArray()
+                    : FavoriteGameplayIds.Where(value => value != id).ToImmutableArray();
         return reply;
     }
 
@@ -51,7 +55,7 @@ public sealed partial class Player
         var combined = RevealedTextMaskIds.Concat(ids.SelectMany(assets.ClientRecords.MaskGroup)).Distinct().Order().ToArray();
         if (combined.Length > (int)EnmSizeLimit.MaxTextMaskIdNum) return new() { Result = (int)EnmTextCode.EnmTextTextMaskInsertFailed };
 
-        RevealedTextMaskIds = combined;
+        RevealedTextMaskIds = combined.ToImmutableArray();
         return new();
     }
 }

@@ -10,6 +10,9 @@ namespace Lunaria.Tests;
 [Collection(AssetsCollection.Name)]
 public sealed class CharacterManagerTests(TestAssets assets)
 {
+    private uint Experience(uint from, uint to) => (uint)Enumerable.Range((int)from, (int)(to - from))
+        .Sum(level => (long)assets.Data.Characters.LevelCost(TestAssets.CharacterId, (uint)level).MaxExp);
+
     private CharacterManager Manager() => new(assets.Data);
 
     private static (CharacterManager Manager, GuidManager Guid, ulong InstId) WithStarter(TestAssets assets)
@@ -77,9 +80,9 @@ public sealed class CharacterManagerTests(TestAssets assets)
     {
         var (manager, _, instId) = WithStarter(assets);
 
-        var result = manager.GrantExp(instId, exp: 35);
+        var result = manager.GrantExp(instId, exp: Experience(1, TestAssets.CapAtBreakZero) + 5);
 
-        Assert.Equal(expected: 2u, result.LevelsGained);
+        Assert.Equal(expected: TestAssets.CapAtBreakZero - 1, result.LevelsGained);
         Assert.Equal(TestAssets.CapAtBreakZero, result.Level);
         Assert.Equal(expected: 0u, result.Exp);
 
@@ -92,7 +95,7 @@ public sealed class CharacterManagerTests(TestAssets assets)
     {
         var (manager, _, instId) = WithStarter(assets);
 
-        var result = manager.GrantExp(instId, exp: 15);
+        var result = manager.GrantExp(instId, exp: Experience(1, 2) + 5);
 
         Assert.True(result.Ok);
         Assert.Equal(expected: 1u, result.LevelsGained);
@@ -105,7 +108,7 @@ public sealed class CharacterManagerTests(TestAssets assets)
     public void GrantExp_AtTheCap_RefusesWithoutBanking()
     {
         var (manager, _, instId) = WithStarter(assets);
-        manager.GrantExp(instId, exp: 30);
+        manager.GrantExp(instId, exp: Experience(1, TestAssets.CapAtBreakZero));
         Assert.Equal(TestAssets.CapAtBreakZero, manager.Get(instId)!.Level);
 
         var result = manager.GrantExp(instId, exp: 100);
@@ -129,7 +132,7 @@ public sealed class CharacterManagerTests(TestAssets assets)
 
         Assert.Equal((int)EnmTextCode.EnmTextCharacterLevelLimit, manager.CheckBreak(instId, worldLevel: 9));
 
-        manager.GrantExp(instId, exp: 30);
+        manager.GrantExp(instId, exp: Experience(1, TestAssets.CapAtBreakZero));
 
         Assert.Equal(
             (int)EnmTextCode.EnmTextWorldLevelNotEnough,
@@ -141,16 +144,18 @@ public sealed class CharacterManagerTests(TestAssets assets)
     public void ApplyBreak_RaisesTheCeiling_ThenRefusesWhenFullyBroken()
     {
         var (manager, _, instId) = WithStarter(assets);
-        manager.GrantExp(instId, exp: 30);
+        manager.GrantExp(instId, exp: Experience(1, TestAssets.CapAtBreakZero));
 
         Assert.Equal(expected: 0, manager.ApplyBreak(instId, TestAssets.BreakWorldLevel));
         Assert.Equal(expected: 1u, manager.Get(instId)!.BreakLevel);
         Assert.Equal(TestAssets.CapAtBreakOne, manager.LevelCap(instId));
 
-        var result = manager.GrantExp(instId, exp: 70);
-        Assert.Equal(expected: 2u, result.LevelsGained);
+        var result = manager.GrantExp(instId, exp: Experience(TestAssets.CapAtBreakZero, TestAssets.CapAtBreakOne));
+        Assert.Equal(expected: TestAssets.CapAtBreakOne - TestAssets.CapAtBreakZero, result.LevelsGained);
         Assert.Equal(TestAssets.CapAtBreakOne, result.Level);
 
+        Assert.False(manager.IsFullyBroken(instId));
+        manager.Load([manager.Get(instId)! with { Level = 80, BreakLevel = 6 }]);
         Assert.True(manager.IsFullyBroken(instId));
         Assert.Equal((int)EnmTextCode.EnmTextCharacterStarFull, manager.CheckBreak(instId, worldLevel: 99));
     }
@@ -161,10 +166,10 @@ public sealed class CharacterManagerTests(TestAssets assets)
         var (manager, _, instId) = WithStarter(assets);
         var atLevelOne = manager.AttribData(instId).AttribData.ToList();
 
-        manager.GrantExp(instId, exp: 10);
+        manager.GrantExp(instId, exp: Experience(1, 2));
         var atLevelTwo = manager.AttribData(instId).AttribData.ToList();
 
         Assert.NotEmpty(atLevelOne);
-        Assert.NotEqual(atLevelOne[0].FinalValue, atLevelTwo[0].FinalValue);
+        Assert.NotEqual(atLevelOne[0].FinalValue(), atLevelTwo[0].FinalValue());
     }
 }

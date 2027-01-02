@@ -29,7 +29,7 @@ Player Session(int id)
 {
     var session = new Player((ulong)id, assets);
     session.Account.Bind(id, $"probe-{id}", $"probe-{id}", DateTimeOffset.UtcNow);
-    session.Roles.Load([new RoleRow(id, id, 0, "", "", 0, false)]);
+    session.Roles.Load([new RoleRow(id, id, 0, "", "", 0, false, 0, 0, 0, null)]);
     return session;
 }
 
