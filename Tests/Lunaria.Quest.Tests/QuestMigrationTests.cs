@@ -129,17 +129,17 @@ public sealed class QuestMigrationTests(QuestGameplayFixture fixture)
         Assert.All(new ulong[] { 1004203, 1004201, 1004204 }, id => Assert.Contains(id, player.Cases.States[1004].Clues.Keys));
     }
 
-    [Fact]
-    public void ClueThresholdAcceptsTwoOfFive()
+    [Theory]
+    [InlineData(8070101805, new ulong[] { 2008201, 2008202, 2008203, 2008204, 2008207 })]
+    [InlineData(8043100801, new ulong[] { 2013204, 2013205, 2013206 })]
+    public void ClueObjectiveCountsEveryListedClue(ulong objective, ulong[] clues)
     {
-        var player = AtAction(8070101805);
-        player.Cases.OpenCase(2008, player.UtcNow);
-        player.Cases.GiveClue(2008201, player.UtcNow);
-        player.Cases.GiveClue(2008202, player.UtcNow);
-        Assert.Equal(2u, player.Tasks.Maximum(1, 8070101805));
-        Assert.Contains(player.SettleServerTargets(), outcome => outcome.Progress.SettledActions
-            .Any(action => action.ActionId == 8070101805 && action.Progress == 2 && action.MaxProgress == 2));
-        Assert.Equal(80701018ul, player.Tasks.TaskDataOf(1, 80701)!.CurrentStep.StepId);
+        var player = AtAction(objective);
+        player.Cases.OpenCase((uint)(clues[0] / 1000), player.UtcNow);
+        foreach (var clue in clues[..^1]) player.Cases.GiveClue(clue, player.UtcNow);
+        var partial = Assert.Single(player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions),
+            action => action.ActionId == objective);
+        Assert.Equal(((uint)clues.Length - 1, (uint)clues.Length), (partial.Progress, partial.MaxProgress));
     }
 
     [Fact]
