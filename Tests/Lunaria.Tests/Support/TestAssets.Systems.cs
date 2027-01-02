@@ -34,6 +34,28 @@ public sealed partial class TestAssets
 
     private static void WriteSystemTables(DirectoryInfo tables)
     {
+        // The current tables no longer use OwnHouse or WantedEvent. Keep both handlers covered.
+        Write(tables, "P_TasksList_QuestMain.json", """
+            {"P_TasksList_QuestMain":{"990101":{"id":990101,"taskType":1,"activeState":1,"steps":[9901010]}}}
+            """);
+        Write(tables, "P_TaskSteps_QuestMain.json", """
+            {"P_TaskSteps_QuestMain":{"9901010":{"id":9901010,"taskType":1,"originTaskId":990101,"actions":[99010100]}}}
+            """);
+        Write(tables, "P_TaskActions_QuestMain.json", """
+            {"P_TaskActions_QuestMain":{"99010100":{"id":99010100,"taskType":1,"originStep":9901010,
+                "necessary":true,"serverTargetType":14,"serverParam1":"1"}}}
+            """);
+        Write(tables, "P_TasksList_Wanted.json", """
+            {"P_TasksList_Wanted":{"990102":{"id":990102,"taskType":3,"activeState":1,"steps":[9901020]}}}
+            """);
+        Write(tables, "P_TaskSteps_Wanted.json", """
+            {"P_TaskSteps_Wanted":{"9901020":{"id":9901020,"taskType":3,"originTaskId":990102,"actions":[99010200]}}}
+            """);
+        Write(tables, "P_TaskActions_Wanted.json", """
+            {"P_TaskActions_Wanted":{"99010200":{"id":99010200,"taskType":3,"originStep":9901020,
+                "necessary":true,"serverTargetType":21,"serverParam1":"8"}}}
+            """);
+
         // Use a timed buff here because bundled food buffs count battles.
         Write(tables, "P_OutsideBuffTable.json",
             json: """

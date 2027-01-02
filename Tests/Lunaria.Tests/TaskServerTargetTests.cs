@@ -2,6 +2,7 @@ using Lunaria.Game.Player;
 using Lunaria.Game.Resources;
 using Lunaria.Game.Resources.Tables;
 using Lunaria.Game.Tasks;
+using Lunaria.Tests.Support;
 using Msg;
 using Xunit;
 
@@ -40,13 +41,12 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(ServerTarget.ArriveMap, 14)]
-    [InlineData(ServerTarget.TeamLevel, 3)]
-    [InlineData(ServerTarget.OwnHouse, 1)]
-    [InlineData(ServerTarget.CompleteCaseStage, 5)]
-    [InlineData(ServerTarget.CompleteTask, 41)]
-    [InlineData(ServerTarget.OwnItem, 2)]
-    [InlineData(ServerTarget.CompleteDungeon, 3)]
+    [InlineData(ServerTarget.ArriveMap, 13)]
+    [InlineData(ServerTarget.TeamLevel, 7)]
+    [InlineData(ServerTarget.CompleteCaseStage, 31)]
+    [InlineData(ServerTarget.CompleteTask, 219)]
+    [InlineData(ServerTarget.OwnItem, 3)]
+    [InlineData(ServerTarget.CompleteDungeon, 6)]
     public void EveryWorldFactTarget_RejectsClientClaimsUntilNamedConditionHolds(ServerTarget target, int expected)
     {
         var actions = Actions(target).ToArray();
@@ -73,28 +73,42 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
                     Assert.Equal(before, player.Tasks.ToPlayerTaskData());
                     player.Progress.Load((uint)id, 0, 0, 0, DateTimeOffset.UtcNow);
                     break;
-                case ServerTarget.OwnHouse:
-                    player.Houses.MarkBought(1, DateTimeOffset.UtcNow);
-                    break;
                 case ServerTarget.CompleteCaseStage:
+                    var stage = Assets.Cases.Stage(id)!;
                     var clues = Assets.Cases.StageClues(id);
-                    Assert.NotEmpty(clues);
-                    player.Cases.OpenCase(Assets.Cases.Clue(clues[0])!.CaseId, player.UtcNow);
-                    foreach (var clue in clues) Assert.True(player.Cases.GiveClue(clue, player.UtcNow));
-                    player.ReportTaskAction(action.TaskType, action.Id, 1);
-                    Assert.Equal(before, player.Tasks.ToPlayerTaskData());
-                    foreach (var clue in clues) Assert.Equal(0, player.Cases.PutClues([new() { ClueId = clue }], player.UtcNow).Result);
+                    if (clues.Count != 0)
+                    {
+                        player.Cases.OpenCase(stage.CaseId, player.UtcNow);
+                        foreach (var clue in clues) Assert.True(player.Cases.GiveClue(clue, player.UtcNow));
+                        player.ReportTaskAction(action.TaskType, action.Id, 1);
+                        Assert.Equal(before, player.Tasks.ToPlayerTaskData());
+                    }
+                    player.Cases.Load([new() { CaseId = stage.CaseId, Path = [checked((uint)stage.Id)] }]);
                     break;
                 case ServerTarget.CompleteTask:
                     var type = TargetParameter.TryCount(action.ServerParam2, out var configured) && configured != 0
                         ? configured : TaskAssets.QuestMain;
                     player.Tasks.StartTask(type, (uint)id);
                     Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
+                    if (!Assets.Tasks.TaskExists(type, (uint)id) ||
+                        type == action.TaskType && id == Assets.Tasks.TaskOfAction(action.TaskType, action.Id))
+                    {
+                        // An unknown task or the active task itself cannot be in the finished set.
+                        AtAction(player, action, (type, (uint)id));
+                        Assert.False(player.Tasks.IsFinished(type, (uint)id));
+                        Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
+                        continue;
+                    }
                     AtAction(player, action, (type, (uint)id));
                     break;
                 case ServerTarget.OwnItem:
                     player.GrantRewards([new ItemGrant((uint)id, 1)], EnmItemReason.EnmItemChangeNormal);
                     Assert.Equal(1ul, player.OwnedItemCount((uint)id));
+                    if (TargetParameter.TryCount(action.ServerParam2, out var template))
+                    {
+                        Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
+                        player.Collections.LoadGathered([template]);
+                    }
                     break;
                 case ServerTarget.CompleteDungeon:
                     player.Dungeons.Load([(id, 1u)], [], [], null, [], [], DateTimeOffset.UtcNow);
@@ -105,12 +119,12 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(ServerTarget.GiveItems, 19)]
-    [InlineData(ServerTarget.OpenCase, 4)]
-    [InlineData(ServerTarget.GiveClue, 18)]
-    [InlineData(ServerTarget.StartTask, 2)]
+    [InlineData(ServerTarget.GiveItems, 37)]
+    [InlineData(ServerTarget.OpenCase, 25)]
+    [InlineData(ServerTarget.GiveClue, 179)]
+    [InlineData(ServerTarget.StartTask, 191)]
     [InlineData(ServerTarget.SetSavepoint, 5)]
-    public void EveryStoryCommand_WaitsForReportAndDoesNotReplayAfterRewind(ServerTarget target, int expected)
+    public void StoryCommands_RunOnceAndRespectClientActivation(ServerTarget target, int expected)
     {
         var actions = Actions(target).ToArray();
         Assert.Equal(expected, actions.Length);
@@ -118,8 +132,15 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
         {
             var player = new Player(1, Assets);
             AtAction(player, action);
-            Assert.Empty(player.SettleServerTargets());
-            Completed(player, action);
+            var settled = player.SettleServerTargets().SelectMany(outcome => outcome.Progress.SettledActions);
+            if (action.TargetType == 0)
+                Assert.Contains(settled, row => row.ActionId == action.Id);
+            else
+            {
+                Assert.DoesNotContain(settled, row => row.ActionId == action.Id);
+                Assert.False(player.Tasks.HasAppliedEffect(action.TaskType, action.Id));
+                Completed(player, action);
+            }
             Assert.True(player.Tasks.HasAppliedEffect(action.TaskType, action.Id));
             if (target == ServerTarget.OpenCase)
             {
@@ -128,8 +149,9 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             }
             if (target == ServerTarget.GiveClue)
             {
-                TargetParameter.TryId(action.ServerParam1, out var clue);
-                Assert.Contains(clue, player.Cases.States[Assets.Cases.Clue(clue)!.CaseId].Clues.Keys);
+                Assert.True(TargetParameter.TryIds(action.ServerParam1, out var clues));
+                foreach (var clue in clues)
+                    Assert.Contains(clue, player.Cases.States[Assets.Cases.Clue(clue)!.CaseId].Clues.Keys);
             }
             if (target == ServerTarget.SetSavepoint)
                 Assert.Equal(ulong.Parse(action.ServerParam2), player.Map.Savepoint);
@@ -138,12 +160,18 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             var wallet = player.Wallet.All().ToArray();
             var characters = player.Characters.All.ToArray();
             var cases = player.Cases.ToCaseData();
-            var effects = player.Tasks.AppliedEffects.ToArray();
-            AtAction(player, action);
-            player.Tasks.LoadAppliedEffects(effects);
+            var finished = player.Tasks.IsFinished(action.TaskType, Assets.Tasks.TaskOfAction(action.TaskType, action.Id));
+            // Rewind an active step. A completed task keeps its completion record on replay.
+            if (!finished)
+            {
+                var effects = player.Tasks.AppliedEffects.ToArray();
+                AtAction(player, action);
+                player.Tasks.LoadAppliedEffects(effects);
+            }
             var replay = player.ReportTaskAction(action.TaskType, action.Id, 1);
             Assert.Equal(0, replay.Code);
-            Assert.True(replay.Outcome!.Progress.Recorded);
+            Assert.Equal(!finished, replay.Outcome!.Progress.Recorded);
+            Assert.False(replay.Outcome.Delivery.HasChanges);
             Assert.False(replay.Outcome.ActionDelivery.HasChanges);
             Assert.Empty(replay.Outcome.ServerNotifications);
             Assert.Equal(inventory, player.InventoryItems());
@@ -180,7 +208,7 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(ServerTarget.BuyItem, 2)]
+    [InlineData(ServerTarget.BuyItem, 7)]
     [InlineData(ServerTarget.CompleteBattle, 1)]
     public void EveryEventTarget_OnlyCountsMatchingEventsWhileActive(ServerTarget target, int expected)
     {
@@ -209,7 +237,7 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
     public void EveryClockTarget_SettlesAtItsMinuteOrWhenCrossedIncludingMidnight()
     {
         var actions = Actions(ServerTarget.ReachGameTime).ToArray();
-        Assert.Equal(4, actions.Length);
+        Assert.Equal(19, actions.Length);
         foreach (var action in actions)
         {
             Assert.True(TargetParameter.TryCount(action.ServerParam1, out var minute));
@@ -222,38 +250,49 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             Assert.Empty(player.SettleServerTargets());
             player.AdvanceGameTime(2);
             Assert.Contains(player.SettleServerTargets(), o => o.Progress.SettledActions.Any(a => a.ActionId == action.Id));
-            // Step 3102908 also sets the clock to 17:00 after its objective completes.
-            Assert.Equal(action.Id == 310290801 ? 1020u : (minute + 1) % 1440, player.GameTimeMinutes);
+            // Step 11020054 sets the clock to 20:00 when its objective completes.
+            Assert.Equal(action.Id == 1102005400 ? 1200u : (minute + 1) % 1440, player.GameTimeMinutes);
             Assert.Empty(player.SettleServerTargets());
             AtAction(player, action);
             player.LoadGameTime(minute);
             Completed(player, action);
         }
     }
+}
+
+[Collection(AssetsCollection.Name)]
+public sealed class AdditionalTaskTargetTests(TestAssets fixture)
+{
+    [Fact]
+    public void HouseTarget_RequiresOwnership()
+    {
+        var player = new Player(1, fixture.Data);
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.QuestMain, 990101));
+        Assert.False(player.ReportTaskAction(TaskAssets.QuestMain, 99010100, 1).Outcome!.Progress.Recorded);
+        player.Houses.MarkBought(100100201, player.UtcNow);
+        Assert.True(player.ReportTaskAction(TaskAssets.QuestMain, 99010100, 1).Outcome!.Progress.TaskCompleted);
+    }
 
     [Fact]
-    public void EveryWantedEventTarget_RequiresThatEventInTheCurrentRun()
+    public void WantedEventTarget_RequiresThatEventInTheCurrentRun()
     {
-        var actions = Actions(ServerTarget.WantedEvent, "Wanted", TaskAssets.Wanted).ToArray();
-        Assert.Equal(53, actions.Length);
-        foreach (var action in actions)
-        {
-            var player = new Player(1, Assets);
-            AtAction(player, action);
-            Assert.True(TargetParameter.TryCount(action.ServerParam1, out var eventId));
-            Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
-            player.Wanted.Enter(10101, []);
-            var run = player.Wanted.CaptureRun()!;
-            player.Wanted.Load([], run with { History = [uint.MaxValue] });
-            Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
-            var completed = run.Current.EventId == eventId
-                ? run with { Current = run.Current with { EventDone = true } }
-                : run with { History = [eventId] };
-            player.Wanted.Load([], completed);
-            Completed(player, action);
-            player.Wanted.Leave();
-            AtAction(player, action);
-            Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
-        }
+        var player = new Player(1, fixture.Data);
+        const uint task = 990102;
+        bool Report() => player.ReportTaskAction(TaskAssets.Wanted, 99010200, 1).Outcome!.Progress.Recorded;
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.Wanted, task));
+        Assert.False(Report());
+        player.Wanted.Enter(10101, [TestAssets.CharacterId]);
+        var run = player.Wanted.CaptureRun()!;
+        player.Wanted.Load([], run with { History = [uint.MaxValue] });
+        Assert.False(Report());
+        var completed = run.Current.EventId == 8
+            ? run with { Current = run.Current with { EventDone = true } }
+            : run with { History = [8] };
+        player.Wanted.Load([], completed);
+        Assert.True(Report());
+        player.Wanted.Leave();
+        player.Tasks.ResetTask(TaskAssets.Wanted, task);
+        Assert.NotNull(player.Tasks.StartTask(TaskAssets.Wanted, task));
+        Assert.False(Report());
     }
 }
