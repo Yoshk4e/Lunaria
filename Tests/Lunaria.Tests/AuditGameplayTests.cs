@@ -197,17 +197,17 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
     }
 
     [Theory]
-    [InlineData(21206015u)]
-    [InlineData(21206016u)]
-    [InlineData(21206017u)]
-    [InlineData(21206018u)]
-    public void FoodWithHealingAndTimedBuff_AppliesBothEffects(uint itemId)
+    [InlineData(21207010u, 2000)]
+    [InlineData(21207011u, 3000)]
+    [InlineData(21207012u, 4000)]
+    [InlineData(21207013u, 2000)]
+    public void FoodWithHealingAndTimedBuff_AppliesBothEffects(uint itemId, int hp)
     {
         var player = Fresh();
         var effect = Assert.IsType<ItemUseEffect>(Assets.ItemEffects.Effect(itemId));
         var healing = Assert.Single(effect.Effects, e => e.FirstAttributeId == Assets.Inside.Attr.Hp);
         Assert.Equal(1, healing.TargetType);
-        Assert.Equal(200, healing.FirstValue);
+        Assert.Equal(hp, healing.FirstValue);
         var buffId = Assert.Single(effect.TimedBuffs);
         var members = player.CurrentTeamMembers();
         Assert.NotEmpty(members);
@@ -268,14 +268,14 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.True(members.Count > 1);
         foreach (var id in members) player.Characters.SetHp(id, 1);
         player.Characters.SetHp(members[0], 0);
-        player.Bag.Add(21206015, 2);
+        player.Bag.Add(21207010, 2);
         player.Bag.DrainChanged();
         var satiety = player.Progress.Satiety;
 
-        Assert.Equal(1u, player.UseItem(21206015, 1, []).Used);
+        Assert.Equal(1u, player.UseItem(21207010, 1, []).Used);
 
         Assert.Equal(0, player.Characters.Hp(members[0]));
-        foreach (var id in members.Skip(1)) Assert.Equal(Math.Min(201, player.Characters.MaxHp(id)), player.Characters.Hp(id));
+        foreach (var id in members.Skip(1)) Assert.Equal(Math.Min(2001, player.Characters.MaxHp(id)), player.Characters.Hp(id));
         var changes = player.DrainGameplayChanges();
         // Healed members first, then every character again for the team buff the food adds.
         var attributes = changes.OfType<SCOutsideAttribNtf>().Select(n => n.Data.InstId).ToList();
@@ -284,8 +284,8 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.Single(changes.OfType<SCBuffAdd>());
         Assert.Single(changes.OfType<SCItemCDNtf>());
         Assert.Equal(1u, Assert.Single(Assert.Single(changes.OfType<SCItemBagChangeNtf>()).Items).ItemNum);
-        Assert.Equal(satiety + Assets.ItemEffects.Effect(21206015)!.Satiety, player.Progress.Satiety);
-        Assert.NotEqual(0, player.UseItem(21206015, 1, []).Code);
+        Assert.Equal(satiety + Assets.ItemEffects.Effect(21207010)!.Satiety, player.Progress.Satiety);
+        Assert.NotEqual(0, player.UseItem(21207010, 1, []).Code);
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -478,7 +478,12 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
             RoleSaveMapper.Apply(player, saved);
         }
         if (trigger == "login")
+        {
+            player.Account.Bind(1, "tester", "tester", player.UtcNow);
+            player.Roles.Load([new(1, 1, 0, "tester", "", (int)EnmGender.Female, true, 0, 0, 0, null)]);
+            Assert.True(player.Roles.SetActive(1));
             player.InitializeRoleState(player.UtcNow, hasSave: true);
+        }
         else
             player.AdvanceTime(player.UtcNow);
 
@@ -492,39 +497,32 @@ public sealed class AuditGameplayTests(BundledGameplayFixture fixture, ITestOutp
         Assert.Equal(experience, (player.Progress.TeamLevel, player.Progress.TeamExp));
     }
 
-    // Control for the ten baseline failures: their helper never enters the map
-    // required by the story step. These cases set that precondition explicitly.
     [Theory]
-    [InlineData(1u)]
-    [InlineData(2u)]
-    [InlineData(4u)]
-    [InlineData(5u)]
-    [InlineData(6u)]
-    [InlineData(7u)]
-    [InlineData(8u)]
-    [InlineData(9u)]
-    [InlineData(10u)]
-    [InlineData(11u)]
-    public void StoryTrialTeam_OnItsConfiguredMap_ResolvesMembers(uint source)
+    [InlineData(209001001001ul, 0ul, 4u)]
+    [InlineData(209001001001ul, 91004026ul, 5u)]
+    [InlineData(209001001001ul, 91004028ul, 4u)]
+    [InlineData(212001001001ul, 0ul, 6u)]
+    [InlineData(216001001001ul, 0ul, 7u)]
+    [InlineData(213001001001ul, 11004029ul, 8u)]
+    [InlineData(213001001001ul, 11004048ul, 10u)]
+    [InlineData(219001001001ul, 0ul, 1033u)]
+    [InlineData(220001001001ul, 0ul, 1041u)]
+    [InlineData(218001001001ul, 0ul, 1042u)]
+    public void StoryTrialTeam_OnItsConfiguredMap_ResolvesMembers(ulong map, ulong step, uint teamId)
     {
         var player = Fresh();
-        var row = Assets.TmpTeams.GetBySrc(source)!;
-        var step = row.StepId.First(s => Assets.Tasks.TaskOfStep(row.TaskType, s) != 0);
-        var map = Assets.Tasks.Actions(row.TaskType, step)
-            .Select(id => Assets.Tasks.Action(row.TaskType, id)!)
-            .Where(action => action.MapId > 0).Select(action => action.MapId).FirstOrDefault();
-        if (map != 0)
+        var row = Assets.TmpTeams.GetBySrc(teamId)!;
+        player.Map.Load(map, Assets.Starter.Savepoint, [], [], (0, 0, 0));
+        if (step != 0)
         {
-            // MapID can denote a level prefix. Pick a real map covered by that prefix.
-            var playable = fixture.Rows("P_MapDataTable").Select(r => r.GetProperty("id").GetUInt64())
-                .First(id => TaskManager.MatchesMap(map, id));
-            player.Map.Load(playable, Assets.Starter.Savepoint, [Assets.Starter.Savepoint], [], (0, 0, 0));
+            var task = Assets.Tasks.TaskOfStep(row.TaskType, step);
+            Assert.NotEqual(0u, task);
+            player.Tasks.Load([(row.TaskType, task, step, Array.Empty<(ulong, uint, uint)>())], []);
         }
-        player.Tasks.Load([(row.TaskType, Assets.Tasks.TaskOfStep(row.TaskType, step), step,
-            Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
-
-        Assert.True(player.ReconcileTemporaryTeam());
-        Assert.Equal(source, player.ActiveTemporaryTeam!.Source);
+        player.SettleMapArrival(map);
+        if (step != 0)
+            Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, new TeamSrc { Src = map, SrcExt = step }));
+        Assert.Equal(teamId, player.ActiveTemporaryTeam!.TeamId);
         Assert.Equal(row.TmpCharacters.Count, player.CurrentTeamMembers().Count);
         Assert.All(player.CurrentTeamMembers(), id => Assert.True(player.TeamCharacterHp(id) > 0));
     }

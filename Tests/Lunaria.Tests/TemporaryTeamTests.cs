@@ -38,43 +38,45 @@ public sealed partial class RoleSessionTests
             Assert.True(Assert.Single(character.AttribData, a => a.AttribType == _assets.Inside.Attr.Maxhp).FinalValue() > 0);
             Assert.True(Assert.Single(character.AttribData, a => a.AttribType == _assets.Inside.Attr.Hp).FinalValue() > 0);
         });
+        var expected = _assets.TmpTeams.MembersOf(table)
+            .Select(member => _assets.TmpTeams.CharacterId(member, EnmGender.Female));
+        Assert.Equal(expected, current.TeamData.MemberData.Select(member => member.CharacterId));
         if (source == 10)
         {
-            Assert.Equal(1101u, Assert.Single(current.TeamData.MemberData).CharacterId);
-            Assert.Equal(_assets.Characters.AttributeProfile(1001, 15).DevelopAttributeId, _assets.Characters.AttributeProfile(1101, 15).DevelopAttributeId);
+            Assert.Equal(1001u, Assert.Single(current.TeamData.MemberData).CharacterId);
+            var member = Assert.Single(_assets.TmpTeams.MembersOf(table));
+            Assert.Equal(1002u, _assets.TmpTeams.CharacterId(member, EnmGender.Male));
+            Assert.Equal(1001u, _assets.Characters.AttributeProfile(1001, 15).DevelopAttributeId);
+            Assert.Equal(1002u, _assets.Characters.AttributeProfile(1002, 15).DevelopAttributeId);
         }
     }
 
     [Fact]
-    public void AcceptedTaskStep_ActivatesTheNextTrialTeamThroughItsHook_WithoutReplay()
+    public void AcceptedTaskStep_AllowsTheNextMapTeamWithoutRecreatingItOnReplay()
     {
+        const ulong map = 209001001001;
         var player = new Player(1, _assets);
-        player.Tasks.Load([(1u, 10001004u, 10001001002UL, Array.Empty<(ulong, uint, uint)>())], []);
-        player.ReconcileTemporaryTeam();
-        Assert.Equal(1u, player.ActiveTemporaryTeam!.Source);
-        player.DrainGameplayChanges();
-        Assert.Equal(0, player.ReportTaskAction(1, 1000100100201, 1).Code);
-        Assert.Equal(2u, player.ActiveTemporaryTeam!.Source);
-        Assert.NotNull(player.ActiveTemporaryTeam);
-        player.ReportTaskAction(1, 1000100100201, 1);
-        Assert.NotNull(player.ActiveTemporaryTeam);
+        player.Map.Load(map, _assets.Starter.Savepoint, [], [], (0, 0, 0));
+        player.Tasks.Load([(1u, 91004u, 91004025ul, Array.Empty<(ulong, uint, uint)>())], []);
+        player.SettleMapArrival(map);
+        Assert.Equal(4u, player.ActiveTemporaryTeam!.TeamId);
+        Assert.Equal(0, player.ReportTaskAction(1, 9100402500, 1).Code);
+        Assert.Equal(0, player.ReportTaskAction(1, 9100402501, 1).Code);
+        Assert.Equal(91004026ul, player.Tasks.TaskDataOf(1, 91004)!.CurrentStep.StepId);
+        var source = new TeamSrc { Src = map, SrcExt = 91004026 };
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, source));
+        var team = player.ActiveTemporaryTeam!;
+        Assert.Equal(5u, team.TeamId);
+        Assert.False(player.ReportTaskAction(1, 9100402501, 1).Outcome!.Progress.Recorded);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.Map, source));
+        Assert.Same(team, player.ActiveTemporaryTeam);
     }
 
     private void EnterStoryTeam(Player player, uint source = 5)
     {
         var row = _assets.TmpTeams.GetBySrc(source)!;
-        var step = row.StepId.First(s => _assets.Tasks.TaskOfStep(row.TaskType, s) != 0);
-        var map = _assets.Tasks.Actions(row.TaskType, step).Select(id => _assets.Tasks.Action(row.TaskType, id)!)
-            .Where(action => action.MapId > 0).Select(action => action.MapId).FirstOrDefault();
-        if (map != 0)
-        {
-            var playable = _fixture.Rows("P_MapDataTable").Select(r => r.GetProperty("id").GetUInt64())
-                .First(id => _assets.Maps.MapExists(id) && TaskManager.MatchesMap(map, id));
-            player.Map.Load(playable, _assets.Starter.Savepoint, [_assets.Starter.Savepoint], [], (0, 0, 0));
-        }
-        player.Tasks.Load([(row.TaskType, _assets.Tasks.TaskOfStep(row.TaskType, step), step, Array.Empty<(ulong, uint, uint)>())], []);
-        Assert.True(player.ReconcileTemporaryTeam());
-        Assert.Equal(source, player.ActiveTemporaryTeam!.Source);
+        Assert.Equal(0, player.SetTemporaryTeam(EnmTmpTeamType.World, new TeamSrc { Src = source, SrcExt = row.TaskType }));
+        Assert.Equal(source, player.ActiveTemporaryTeam!.TeamId);
     }
 
     [Theory]
@@ -176,7 +178,10 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var player = ctx.Player;
         var main = player.CurrentTeamMembers().Select(id => (uint)id).ToArray();
-        var picked = player.Characters.All.Last(c => !main.Contains((uint)c.InstId));
+        var extra = _fixture.Rows("P_CharacterTable").Select(row => row.GetProperty("id").GetUInt32())
+            .First(id => _assets.Characters.Exists(id) && player.Characters.InstanceOf(id) is null);
+        Assert.True(player.Characters.Add(player.Guid, extra).Ok);
+        var picked = player.Characters.InstanceOf(extra)!;
         var selection = new TeamData { TeamId = 10101 };
         selection.MemberData.Add(new TeamMemberData { MemberSlotId = 1, InstId = picked.InstId, CharacterId = picked.CharacterId });
         Assert.Equal(0, player.UpdateTemporaryTeam((int)EnmTmpTeamType.Wanted, 10101, selection).Result);
@@ -208,7 +213,7 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field, BattleInstId = 0, MonsterFromType = EnmMonsterFromType.EmonsterFromInvalid }));
         Assert.Equal(0, player.StartBattle(new() { BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field }));
         Assert.Equal(0, player.LeaveBattle(new CSLeaveBattle {
-            BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field,
+            BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field,
             BattleResult = EBattleResultType.EnmBattleResultTypeSuccess
         }).Result);
 
@@ -237,7 +242,7 @@ public sealed partial class RoleSessionTests
         Assert.NotEqual(EnmTmpTeamType.Wanted, ctx.Player.ActiveTemporaryTeam?.Type ?? EnmTmpTeamType.None);
         Assert.Equal(0, ctx.Player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field, BattleInstId = 0, MonsterFromType = EnmMonsterFromType.EmonsterFromInvalid }));
         Assert.Equal(0, ctx.Player.LeaveBattle(new CSLeaveBattle {
-            BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field,
+            BattleUid = ctx.Player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field,
             BattleResult = EBattleResultType.EnmBattleResultTypeSuccess
         }).Result);
 
@@ -255,6 +260,7 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var player = ctx.Player;
         var original = player.Teams.CurTeamData(player.Characters);
+        EnterStoryTeam(player);
         var member = player.Characters.All.Last();
         Assert.NotEqual(0, player.EnterWanted(10101, [uint.MaxValue]));
         Assert.NotEqual(0, player.EnterWanted(10101, [0, 0]));
@@ -273,10 +279,9 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, ctx.Player.LeaveWanted());
         Assert.Equal(original, ctx.Player.Teams.CurTeamData(ctx.Player.Characters));
         Assert.Equal(EnmTmpTeamType.World, ctx.Player.ActiveTemporaryTeam!.Type);
-        ctx.Player.Tasks.Load([], []);
-        ctx.Player.ReconcileTemporaryTeam();
+        Assert.Equal(0, ctx.Player.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
         Assert.Null(ctx.Player.ActiveTemporaryTeam);
-        Assert.Null(ctx.Player.ActiveTemporaryTeam);
+        Assert.Equal(original, ctx.Player.CurrentTeamData());
     }
 
     [Fact]
@@ -286,17 +291,25 @@ public sealed partial class RoleSessionTests
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var player = ctx.Player;
         var permanent = player.Teams.CurTeamData(player.Characters);
+        player.Map.Load(100001001001, 0, [], [], (152669, 38242, 32211));
         EnterStoryTeam(player);
         var active = player.CurrentTeamData()!;
-        Assert.Equal(4, active.TeamData.MemberData.Count);
+        Assert.Equal(3, active.TeamData.MemberData.Count);
         Assert.All(active.TeamData.MemberData, m => Assert.False(player.Characters.Owns(m.InstId)));
         Assert.All(player.ActiveTemporaryTeam!.Trials, t => Assert.Equal(0, t.Liquid));
         var trial = active.TeamData.MemberData[0];
-        Assert.Equal(0, player.SetCurrentTeamSlot(4));
-        Assert.Equal(0, player.Battles.Enter(new(EBattleType.EnmBattleTypeExpose, 1, 2, default, false, false)));
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypeExpose, 1, 0));
-        var report = new CSLeaveBattle { BattleType = EBattleType.EnmBattleTypeExpose, BattleFieldId = 1,
-            BattleInstId = 2, BattleResult = EBattleResultType.EnmBattleResultTypeSuccess,
+        Assert.Equal(0, player.SetCurrentTeamSlot(active.TeamData.MemberData.Last().MemberSlotId));
+        const uint field = 100100201;
+        Assert.Equal(0, player.EnterBattle(new CSEnterBattle {
+            BattleType = EBattleType.EnmBattleTypeExpose, BattleFieldId = field, BattlePlayId = field
+        }));
+        var uid = player.CurrentBattle!.Uid;
+        Assert.Equal(0, player.StartBattle(new CSStartBattle {
+            BattleUid = uid, BattleType = EBattleType.EnmBattleTypeExpose, BattleFieldId = field
+        }));
+        var report = new CSLeaveBattle { BattleType = EBattleType.EnmBattleTypeExpose, BattleFieldId = field,
+            BattleUid = uid, BattlePlayId = field, BattleResult = EBattleResultType.EnmBattleResultTypeSuccess,
+            BattleEndInfo = new BattleEndInfo { BlockId = 100001001002 },
             CharacterTemporaryLiquid = { new CharacterTemporaryLiquid { CharaUid = trial.InstId, Value = 1234 } },
             CharacterData = {
                 new CharacterAttribInfo { InstId = trial.InstId, CurrentHp = 1, PermanentLiquid = 12 },
@@ -314,10 +327,9 @@ public sealed partial class RoleSessionTests
         var reply = await new HandleCharacterTeams(NullLogger<HandleCharacterTeams>.Instance).OnPacket(ctx, new());
         Assert.Equal(expected, reply.CurTeam);
         var attributes = await new HandleOutsideAttribQuery(NullLogger<HandleOutsideAttribQuery>.Instance).OnPacket(ctx, new());
-        Assert.Equal(reply.CurTeam.AttribData, attributes.Data);
+        Assert.Equal(permanent!.AttribData.Concat(reply.CurTeam.AttribData), attributes.Data);
         Assert.True(ctx.Player.Guid.Next() > reply.CurTeam.TeamData.MemberData.Max(m => m.InstId));
-        ctx.Player.Tasks.Load([], []);
-        Assert.True(ctx.Player.ReconcileTemporaryTeam());
+        Assert.Equal(0, ctx.Player.SetTemporaryTeam(EnmTmpTeamType.None, new TeamSrc()));
         Assert.Equal(permanent, ctx.Player.CurrentTeamData());
     }
 
