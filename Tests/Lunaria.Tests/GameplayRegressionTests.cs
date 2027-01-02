@@ -45,15 +45,15 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void Break_ChargesTheRowOfTheCurrentBreakLevel_AsTheClientShowsIt()
     {
-        // Munin at break 0 (cap 20): the client asks 5 x 11730001 and 7500 coins, and the next cap is 30.
+        // The cost comes from the current break row and the level cap comes from the next.
         var character = fixture.Data.Characters.NextBreak(1001, 0)!;
-        Assert.Equal((1u, 30u, 2u, 7500u), (character.BreakLevel, character.MaxLevel, character.NeedWorldLevel, character.CostCurrency));
-        Assert.Equal([new ItemGrant(11730001, 5)], character.CostItems);
+        Assert.Equal((1u, 30u, 1u, 6000u), (character.BreakLevel, character.MaxLevel, character.NeedWorldLevel, character.CostCurrency));
+        Assert.Equal([new ItemGrant(11740004, 1), new ItemGrant(41030001, 3), new ItemGrant(14020001, 3)], character.CostItems);
         Assert.Null(fixture.Data.Characters.NextBreak(1001, breakLevel: 6));
 
         var motive = fixture.Data.Motives.NextBreak(12051001, 0)!;
-        Assert.Equal((1u, 30u, 2u, 1500u), (motive.BreakLevel, motive.MaxLevel, motive.NeedWorldLevel, motive.CostCurrency));
-        Assert.Equal([new ItemGrant(12330001, 5)], motive.CostItems);
+        Assert.Equal((1u, 30u, 1u, 4000u), (motive.BreakLevel, motive.MaxLevel, motive.NeedWorldLevel, motive.CostCurrency));
+        Assert.Equal([new ItemGrant(11401001, 8)], motive.CostItems);
     }
 
     [Fact]
@@ -132,16 +132,21 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var id = player.Characters.All.First().InstId;
+        player.Wallet.Credit(player.Wallet.CoinMoneyType, 10_000_000);
         player.Bag.Add(itemId: 11201001, count: 1000);
         var result = player.LevelUpCharacter(id, [new ItemGrant(ItemId: 11201001, Count: 1000)]);
         Assert.Equal(expected: 0, result.Code);
         Assert.Equal(player.Characters.LevelCap(id), player.Characters.Get(id)!.Level);
-        Assert.Equal(expected: 0u, player.Bag.CountOf(11201001));
+        Assert.NotEmpty(result.Recycle);
+        Assert.All(result.Recycle, grant => Assert.Equal(grant.Count, player.Bag.CountOf(grant.ItemId)));
+        var refunded = player.Bag.CountOf(11201001);
+        var balance = player.Wallet.Coin;
         var update = Assert.Single(player.DrainGameplayChanges().OfType<SCCharacterUpdateNtf>());
         Assert.Equal(player.Characters.ToCharacterData(player.Characters.Get(id)!), Assert.Single(update.Characters));
         player.Bag.Add(itemId: 11201001, count: 1);
         Assert.NotEqual(expected: 0, player.LevelUpCharacter(id, [new ItemGrant(ItemId: 11201001, Count: 1)]).Code);
-        Assert.Equal(expected: 1u, player.Bag.CountOf(11201001));
+        Assert.Equal(refunded + 1, player.Bag.CountOf(11201001));
+        Assert.Equal(balance, player.Wallet.Coin);
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -179,7 +184,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         Assert.Equal(stamina, player.Progress.Stamina);
         Assert.Equal(expected: 3u, player.Bag.CountOf(21308001));
         Assert.Equal(expected: 3, player.Motives.Count);
-        Assert.Equal(expected: 450000, player.Wallet.Balance(1));
+        Assert.Equal(3 * 10_000, player.Wallet.Balance(1));
+        Assert.Equal(3u * 10, player.Bag.CountOf(21100002));
     }
 
     [Fact]
@@ -830,7 +836,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void BattlePass_CanLeaveFirstLevel_AndRetainsRemainder()
     {
         var player = Fresh();
-        var result = player.BattlePasses.AddExp(passId: 1001, exp: 150);
+        using var operation = player.BeginOperation(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
+        var result = player.BattlePasses.AddExp(passId: 1001, exp: 250);
         Assert.Equal(expected: 2u, result.Data.Level);
         Assert.Equal(expected: 50u, result.Data.Exp);
         var saved = player.BattlePasses.Passes[1001];
@@ -843,8 +850,10 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void GameplayState_RoundTripsWithoutDatabaseAccess()
     {
         var player = Fresh();
+        player.LoadGameTime(540);
         player.ClearSaveDirty();
         player.AdvanceGameTime(1140);
+        Assert.Equal(240u, player.GameTimeMinutes);
         Assert.True(player.SaveDirty);
         player.Cases.OpenCase(1002, player.UtcNow);
         player.Cases.GiveClue(1002201, player.UtcNow);
@@ -867,14 +876,16 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void AchievementRewards_ResolveTheRandomDropTable_AndRejectDuplicateClaims()
+    public void AchievementRewards_DeduplicateIdsAndRejectReplay()
     {
         var player = Fresh();
         var achievement = Assets.Achievements.All.First();
         player.Achievements.Reconcile((_, _) => ulong.MaxValue, player.UtcNow);
         var claim = player.Achievements.PrepareClaim([achievement.Id], []);
         Assert.Equal(0, claim.Response.Result);
-        Assert.NotEqual(0, player.Achievements.PrepareClaim([achievement.Id, achievement.Id], []).Response.Result);
+        var duplicate = player.Achievements.PrepareClaim([achievement.Id, achievement.Id], []);
+        Assert.Equal(claim.Response, duplicate.Response);
+        Assert.Equal(claim.Rewards, duplicate.Rewards);
         Assert.NotEmpty(claim.Rewards);
         player.Achievements.MarkClaimed(claim.Response);
         Assert.NotEqual(0, player.Achievements.PrepareClaim([achievement.Id], []).Response.Result);

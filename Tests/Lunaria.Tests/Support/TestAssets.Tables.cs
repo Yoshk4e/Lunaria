@@ -2,6 +2,8 @@ namespace Lunaria.Tests.Support;
 
 public sealed partial class TestAssets
 {
+    public const uint LiquidItem = 904;
+
     private static void WriteTables(DirectoryInfo tables)
     {
         Write(tables, "P_ItemTable.json",
@@ -11,7 +13,14 @@ public sealed partial class TestAssets
                     "900": {"Id": 900, "ShowType": 2, "UseType": 8, "Param": [900], "Rare": 1, "HoldLimit": 10},
                     "901": {"Id": 901, "ShowType": 2, "UseType": 8, "Param": [901], "Rare": 2, "HoldLimit": 5},
                     "902": {"Id": 902, "ShowType": 2, "UseType": 8, "Param": [902], "Rare": 2, "HoldLimit": 3},
-                    "903": {"Id": 903, "ShowType": 2, "UseType": 8, "Param": [903], "Rare": 2, "HoldLimit": 4}}}
+                    "903": {"Id": 903, "ShowType": 2, "UseType": 8, "Param": [903], "Rare": 2, "HoldLimit": 4},
+                    "904": {"Id": 904, "ShowType": 9, "UseType": 1, "Param": [990004], "HoldLimit": 99}}}
+                  """);
+
+        // The starter character uses element 4. Bundled liquid buffs have no consumable.
+        Write(tables, "P_ItemEffectTable.json",
+            json: """
+                  {"P_ItemEffectTable": {"990004": {"Id": 990004, "TypeId": 103, "BuffList": [990004]}}}
                   """);
 
         Write(tables, "P_MapDataTable.json",

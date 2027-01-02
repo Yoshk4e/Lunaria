@@ -38,6 +38,8 @@ public sealed partial class TestAssets
         Write(tables, "P_OutsideBuffTable.json",
             json: """
                   {"P_OutsideBuffTable": {
+                    "990004": {"Id": 990004, "DurationTime": -1, "DurationBattle": 1,
+                               "TargetType": 1, "EffectType": 3, "TemporaryLiquid": [4, 8000]},
                     "990001": {"Id": 990001, "DurationTime": 60, "DurationBattle": -1,
                                "RefreshOnReuse": false, "TempAttribute1": [1, 10, 0]}}}
                   """);

@@ -269,6 +269,26 @@ public sealed class UtilityManagerTests(TestAssets fixture)
         Assert.Empty(player.DrainGameplayChanges());
     }
 
+    [Fact]
+    public void ItemUse_PublishesTemporaryLiquid()
+    {
+        var player = Fresh();
+        player.Bag.Add(TestAssets.LiquidItem, 1);
+        player.Bag.DrainChanged();
+
+        var initial = player.Teams.TemporaryLiquidNotification();
+        var used = player.UseItem(TestAssets.LiquidItem, count: 1, []);
+        Assert.NotEqual(initial, player.Teams.TemporaryLiquidNotification());
+
+        Assert.Equal(0, used.Code);
+        Assert.Equal(1u, used.Used);
+        var changes = player.DrainGameplayChanges();
+        Assert.Equal(player.Teams.TemporaryLiquidNotification(), Assert.Single(changes.OfType<SCTemporaryLiquidPoolNtf>()));
+        Assert.Empty(changes.OfType<SCOutsideAttribNtf>());
+        Assert.Single(changes.OfType<SCItemBagChangeNtf>());
+        Assert.Empty(player.DrainGameplayChanges());
+    }
+
     private Player Fresh()
     {
         var player = new Player(1, fixture.Data);

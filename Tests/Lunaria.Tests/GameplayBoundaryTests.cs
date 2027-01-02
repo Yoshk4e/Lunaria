@@ -21,15 +21,16 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void AchievementClaim_ValidatesWholeSet_ThenPaysOnlyOnce()
+    public void AchievementClaim_PaysOnlyOnceForDuplicateIdsAndRejectsReplay()
     {
         var player = Fresh();
         var row = Assets.Achievements.All.First();
         player.Achievements.Reconcile((_, _) => ulong.MaxValue, player.UtcNow);
-        Assert.NotEqual(0, player.ClaimAchievementRewards([row.Id, row.Id], []).Response.Result);
+        Assert.NotEqual(0, player.ClaimAchievementRewards([uint.MaxValue], []).Response.Result);
         Assert.Empty(player.DrainGameplayChanges());
 
-        var result = player.ClaimAchievementRewards([row.Id], []);
+        var result = player.ClaimAchievementRewards([row.Id, row.Id], []);
+        Assert.Equal(row.Id, Assert.Single(result.Response.AllAchievementIds));
         Assert.Equal(0, result.Response.Result);
         Assert.True(result.Delivery.HasChanges);
         Assert.NotEmpty(result.Delivery.Presentation);
@@ -115,7 +116,10 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void MotiveDecompose_PaysRecycleBeforeReturning_AndRejectsReplay()
     {
         var player = Fresh();
-        player.Motives.Load([new MotiveState { UniqId = 1, MotiveId = 12031001, ItemId = 12031001, Exp = 10_000 }]);
+        player.Motives.Load([new MotiveState { UniqId = 1, MotiveId = 12031001, ItemId = 12031001, Exp = 1 }]);
+        Assert.Equal((int)EnmTextCode.EnmTextMotiveDecomposeDeveloped, player.DecomposeMotives([1]).Code);
+        Assert.Equal(1u, player.Motives.Get(1)!.Exp);
+        player.Motives.Load([player.Motives.Get(1)! with { Exp = 0 }]);
         var outcome = player.DecomposeMotives([1]);
         Assert.Equal(0, outcome.Code);
         Assert.NotEmpty(outcome.Recycle);
@@ -135,6 +139,7 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
         Assert.True(added.Ok);
         var item = fixture.Rows("P_ItemTable").Select(r => r.GetProperty("id").GetUInt32())
             .First(id => player.Motives.ItemExpValue(id) > 0);
+        player.Wallet.Credit(Assets.Motives.LevelCurrency, 10_000_000);
         player.Bag.Add(item, 1000);
         player.Bag.DrainChanged();
 
