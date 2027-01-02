@@ -96,6 +96,18 @@ public sealed class ProgressionManagerTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
+    public void BattlePass_ReadingInitialProgressDoesNotCreateSaveState()
+    {
+        var manager = new BattlePassManager(Assets);
+        var response = manager.ToBattlePassData([1001, 1001]);
+        Assert.Equal(0, response.Result);
+        Assert.Equal(1001u, Assert.Single(response.Datas).Id);
+        Assert.Equal(0u, manager.TotalExperience(1001));
+        Assert.Empty(manager.Passes);
+        Assert.False(manager.IsDirty);
+    }
+
+    [Fact]
     public void BattlePass_ZeroExperienceDoesNotCreateStateOrReportAChange()
     {
         var manager = new BattlePassManager(Assets);

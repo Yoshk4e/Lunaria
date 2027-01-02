@@ -44,11 +44,12 @@ public sealed partial class BattlePassManager(GameData assets, TimeProvider? tim
         if (passIds.Count > (int)EnmSizeLimit.MaxBattlePassLen)
             return new() { Result = (int)EnmTextCode.EnmTextInvalidArgs };
 
+        if (passIds.Any(id => !Exists(id)))
+            return new() { Result = (int)EnmTextCode.EnmTextBattlePassNotExist };
+
         foreach (var passId in passIds.Distinct())
-        {
-            if (!Exists(passId)) data.Result = (int)EnmTextCode.EnmTextBattlePassNotExist;
-            else data.Datas.Add(ToCmdOne(passId, StateOf(passId)));
-        }
+            data.Datas.Add(ToCmdOne(passId, StateOf(passId)));
+
         return data;
     }
 
@@ -110,7 +111,7 @@ public sealed partial class BattlePassManager(GameData assets, TimeProvider? tim
     {
         if (!Exists(passId)) return;
 
-        var state = _passes.GetValueOrDefault(passId) ?? new BattlePassState(0, 0, 0);
+        var state = StateOf(passId);
 
         if (awardLevel <= state.AwardLevel || awardLevel > state.Level)
             return;
@@ -147,10 +148,7 @@ public sealed partial class BattlePassManager(GameData assets, TimeProvider? tim
 
         uint level = 0;
         while (level < assets.BattlePasses.MaxLevel(passId) && assets.BattlePasses.ExpNeed(passId, level + 1) == 0) level++;
-        state = new BattlePassState(Level: level, Exp: 0, AwardLevel: 0);
-
-        _passes[passId] = state;
-        return state;
+        return new BattlePassState(Level: level, Exp: 0, AwardLevel: 0);
     }
 
     private static CmdOneBattelPassData ToCmdOne(uint passId, BattlePassState state) => new() {
