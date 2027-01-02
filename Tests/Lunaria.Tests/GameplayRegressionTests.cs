@@ -28,8 +28,8 @@ public sealed class BundledGameplayFixture
             .Select(row => Data.Collections.WorldObject(row.GetProperty("id").GetUInt64())!).ToArray();
     }
 
-    private GameData? _dungeonScenarios;
-    public GameData DungeonScenarios => _dungeonScenarios ??= Support.AssetCopy.LoadDungeonScenarios(Root);
+    private GameData? _legacyScenarios;
+    public GameData LegacyScenarios => _legacyScenarios ??= Support.AssetCopy.LoadLegacyScenarios(Root);
 
     public IReadOnlyList<PWorldCollectObjTable> Placements { get; }
     public GameData Data { get; }
@@ -62,7 +62,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void Attributes_StackLevelBreakTalentsAndMotive_LikeTheClientFormula()
     {
-        // Munin level 30 break 1, talent nodes 1 and 3 (MAXHP +578 each), Motive 12031001 level 10 (ATK +49, +10.92%).
+        // Level 30 at break 1, two ATK nodes and a level 10 motive.
         var player = new Player(1, fixture.Data);
         player.Characters.GrantStarter(player.Guid);
         player.Skills.GrantStarter(player.Characters);
@@ -71,29 +71,29 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var motive = player.Motives.Add(player.Guid, 12031001, 1).UniqId;
         player.Motives.Load([player.Motives.Get(motive)! with { Level = 10 }]);
         player.Skills.Load(player.Skills.SkillGroups(),
-            [(munin.InstId, new TalentState().WithNode(new(0, 1, 0)).WithNode(new(1, 1, 0)).WithNode(new(2, 1, 0)).WithNode(new(3, 1, 0)))], player.Characters);
+            [(munin.InstId, new TalentState().WithNode(new(0, 1, 0)).WithNode(new(1, 1, 0)).WithNode(new(2, 1, 0)).WithNode(new(3, 1, 0))
+                .WithNode(new(6, 1, 0)).WithNode(new(7, 1, 0)))], player.Characters);
         Assert.Equal(0, player.EquipMotive(motive, munin.InstId));
         var attr = fixture.Data.Inside.Attr;
         PBAttribDataElem Attr(int id) => player.Characters.AttribData(munin.InstId).AttribData.Single(a => a.AttribType == id);
 
-        // p_developattributetable 100130 (4095, 240, 585, 25%, 80%) plus the break 1 row 1001201 (420, 25, 60).
-        Assert.Equal((4095 + 420 + 2 * 578) * 10_000, Attr(attr.Maxhp).FinalValue());
-        Assert.Equal((585 + 60) * 10_000, Attr(attr.Def).FinalValue());
-        Assert.Equal(2500, Attr(attr.AtkCriticalChance).FinalValue());
-        Assert.Equal(8000, Attr(attr.AtkCriticalDamage).FinalValue());
-        Assert.Equal(Attr(attr.Maxhp).FinalValue(), Attr(attr.Hp).FinalValue());
-        Assert.Contains(player.Characters.AttribData(munin.InstId).AttribData, a => a.AttribType == 1149 && a.FinalValue() > 0);
+        // Level template 31 and motive template 10 use basis points for growth.
+        Assert.Equal(7056 * 2833 + 1320 * 1746, Attr(attr.Maxhp).FinalValue());
+        Assert.Equal(347 * 6550, Attr(attr.Def).FinalValue());
+        Assert.Equal(500, Attr(attr.AtkCriticalChance).FinalValue());
+        Assert.Equal(5000, Attr(attr.AtkCriticalDamage).FinalValue());
+        Assert.Equal(Attr(attr.Maxhp).FinalValue() / 10000 * 10000, Attr(attr.Hp).FinalValue());
 
-        // OutsideAttributeData formula 1: base = 240 + 25 + 49, extra = floor(base * 10.92%).
-        Assert.Equal(314 * 10_000, Attr(attr.Atk).TotalBase);
-        Assert.Equal(314 * 10_000 + 314 * 1092, Attr(attr.Atk).FinalValue());
+        const int attack = 428 * 4354 + 231 * 1771;
+        Assert.Equal(attack, Attr(attr.Atk).TotalBase);
+        Assert.Equal(attack + attack * 1120L / 10000, Attr(attr.Atk).FinalValue());
     }
 
     private GameData Assets => fixture.Data;
 
-    private Player Fresh()
+    private Player Fresh(GameData? data = null)
     {
-        var player = new Player(sessionId: 1, Assets);
+        var player = new Player(sessionId: 1, data ?? Assets);
         player.Characters.GrantStarter(player.Guid);
         player.Teams.GrantStarter(player.Characters);
         return player;
@@ -123,7 +123,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
 
         Assert.True(player.Tasks.IsFinished(TaskAssets.QuestMain, TaskAssets.LoginMarkerTaskId));
         Assert.Equal((WeatherType)3, player.CurrentWeather);
-        Assert.Equal(540u, player.GameTimeMinutes);
+        Assert.Equal(1020u, player.GameTimeMinutes);
 
         Assert.DoesNotContain(
             player.SettleMapArrival(211001001001).SelectMany(o => o.AllNotifications),
@@ -267,9 +267,9 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         Assert.Equal(expected: 0, player.Collections.ApplyDestroyed(nodes[0].UniqId, now).Code);
         Assert.Empty(player.Collections.Gathered);
         Assert.Equal(expected: 0, player.Collections.ApplyCollected(nodes[1].UniqId, now).Code);
-        Assert.Contains(nodes[1].CfgId, player.Collections.Gathered);
+        Assert.Contains(Assets.Collections.WorldObject(nodes[1].UniqId)!.TemplateId, player.Collections.Gathered);
         player.GetCollections([block], false, now.AddDays(30));
-        Assert.Contains(nodes[1].CfgId, player.Collections.Gathered);
+        Assert.Contains(Assets.Collections.WorldObject(nodes[1].UniqId)!.TemplateId, player.Collections.Gathered);
     }
 
     [Fact]
@@ -281,11 +281,14 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
 
         Assert.Equal(Assets.Collections.WorldObjects(placed.BlockId).Count, listed.Count);
         Assert.All(listed, item => {
-            Assert.Equal(item.UniqId, item.FromId);
-            Assert.Equal(EnmCollectionFromType.EcollectFromTable, item.FromType);
-            Assert.Equal(placed.BlockId, item.BlockId);
+            Assert.Null(item.Location);
+            Assert.Equal(0u, item.CfgId);
+            var details = player.CollectionData(item.UniqId)!;
+            Assert.Equal(item.UniqId, details.FromId);
+            Assert.Equal(EnmCollectionFromType.EcollectFromTable, details.FromType);
+            Assert.Equal(placed.BlockId, details.BlockId);
         });
-        var first = listed.Single(item => item.UniqId == placed.Id);
+        var first = player.CollectionData(listed.Single(item => item.UniqId == placed.Id).UniqId)!;
         Assert.Equal(placed.TemplateId, first.CfgId);
         Assert.Equal((int)MathF.Round(placed.PosX), first.Location.X);
         Assert.Equal(first.Location, first.FromLocation);
@@ -297,10 +300,10 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var player = Fresh();
         var now = DateTimeOffset.UtcNow;
         var chest = fixture.Placements
-            .First(row => Assets.Collections.Get(row.TemplateId)!.CollectionType == 1
+            .First(row => row.CollectUnlockType == 0 && Assets.Collections.Get(row.TemplateId)!.CollectionType == 1
                           && !Assets.Collections.Respawn(row.TemplateId).ResetsEver);
         var daily = fixture.Placements
-            .First(row => Assets.Collections.Respawn(row.TemplateId).Kind == RefreshPeriod.Daily);
+            .First(row => row.CollectUnlockType == 0 && Assets.Collections.Respawn(row.TemplateId).Kind == RefreshPeriod.Daily);
 
         Assert.Equal(expected: 0, player.Collections.ApplyCollected(chest.Id, now).Code);
         Assert.Equal(expected: 0, player.Collections.ApplyCollected(daily.Id, now).Code);
@@ -371,11 +374,12 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Gems_EquipAndRoundTripThroughTheTeamAndTheSave()
     {
         var player = Fresh();
+        player.Progress.Load(20, 0, 0, 240, player.UtcNow);
         player.Bag.Add(itemId: 21501018, count: 1);
         player.Bag.Add(itemId: 21501019, count: 1);
         var team = player.Teams.ToTeamData(player.Teams.CurrentTeam()!);
 
-        // World level 1 allows a cost of 3: two gems on one character cost 1 + 2.
+        // Two gems cost 1 + 2, the entire world level 2 budget.
         var update = player.UpdateTeam(WithGems(team, (0, 1, 21501018), (0, 3, 21501019)));
         Assert.Equal(0, update.Result);
         var slots = update.TeamData.MemberData[0].GemSlots;
@@ -418,9 +422,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var player = Fresh();
         player.Bag.Add(itemId: 21501018, count: 1);
         player.Bag.Add(itemId: 21501019, count: 1);
-        player.Bag.Add(itemId: 21501021, count: 1);
         var proposed = WithGems(player.Teams.ToTeamData(player.Teams.CurrentTeam()!),
-            (0, 1, 21501018), (0, 2, 21501019), (0, 3, 21501021));
+            (0, 1, 21501018), (0, 2, 21501019));
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemCostNotEnough, player.UpdateTeam(proposed).Result);
 
         player.Progress.QuestGate = _ => true;
@@ -448,7 +451,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemDuplicate,
             player.UpdateTeam(WithGems(team, (0, 1, 21501018), (0, 2, 21501018))).Result);
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemSizeNotMatch, player.UpdateTeam(WithGems(team, (0, 4, 21501018))).Result);
-        // Three gems on one character cost 1 + 2 + 4 = 7, over world level 1's budget of 3.
+        // Three gems cost 7 and the starting budget is 1.
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemCostNotEnough,
             player.UpdateTeam(WithGems(team, (0, 1, 21501018), (0, 2, 21501019), (0, 3, 21501020))).Result);
 
@@ -461,7 +464,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [InlineData(21501009u, 3)]
     public void Gems_ElementStatusFollowsTeamCompositionAndSaveReload(uint gemId, int requiredFireMembers)
     {
-        var player = Fresh();
+        var player = Fresh(fixture.LegacyScenarios);
         player.Bag.Add(gemId, 1);
         var team = player.Teams.ToTeamData(player.Teams.CurrentTeam()!);
         Assert.Equal(1001u, Assert.Single(team.MemberData).CharacterId); // Gravitas, not Ignis.
@@ -469,7 +472,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         Assert.Equal(0, update.Result);
         Assert.Equal(EnmGemStatus.Invalid, Assert.Single(update.TeamData.MemberData[0].GemSlots).GemState);
 
-        uint[] fireCharacters = [1004, 1501, 1505];
+        uint[] fireCharacters = [1004, 1501, 1504];
         for (var i = 0; i < requiredFireMembers; i++)
         {
             var granted = player.Characters.Add(player.Guid, fireCharacters[i]);
@@ -485,7 +488,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         }
 
         var json = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
-        var restored = Fresh();
+        var restored = Fresh(fixture.LegacyScenarios);
         restored.Characters.Load(player.Characters.All);
         RoleSaveMapper.Apply(restored, JsonSerializer.Deserialize<RoleSaveDocument>(json, SaveJson.Options)!);
         team = restored.Teams.ToTeamData(restored.Teams.CurrentTeam()!);
@@ -623,18 +626,18 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void ServerLevelHouseAndInventoryTargets_RequireTheirWorldFacts()
     {
-        var player = Fresh();
-        AtAction(player, actionId: 999870101);
+        var player = Fresh(fixture.LegacyScenarios);
+        AtAction(player, actionId: 999870100);
         Assert.Empty(player.SettleServerTargets());
-        player.Progress.Load(teamLevel: 15, teamExp: 0, satiety: 0, stamina: 0, DateTimeOffset.UtcNow);
+        player.Progress.Load(teamLevel: 30, teamExp: 0, satiety: 0, stamina: 0, DateTimeOffset.UtcNow);
         Assert.NotEmpty(player.SettleServerTargets());
-        AtAction(player, actionId: 310350105);
+        AtAction(player, actionId: 999890100);
         Assert.Empty(player.SettleServerTargets());
         player.Houses.MarkBought(100100201, DateTimeOffset.UtcNow);
         Assert.NotEmpty(player.SettleServerTargets());
-        AtAction(player, actionId: 410010108);
+        AtAction(player, actionId: 4100400700);
         Assert.Empty(player.SettleServerTargets());
-        player.Bag.Add(itemId: 29900041, count: 1);
+        player.Bag.Add(itemId: 21800001, count: 1);
         Assert.NotEmpty(player.SettleServerTargets());
     }
 
@@ -786,18 +789,18 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void ServerCaseTargets_OnlyGrantNamedClues_AndRequireOwnership()
     {
-        var player = Fresh();
-        AtAction(player, actionId: 110037004);
-        player.ReportTaskAction(taskType: 1, actionId: 110037004, progress: 1);
+        var player = Fresh(fixture.LegacyScenarios);
+        AtAction(player, actionId: 110037002);
+        player.ReportTaskAction(taskType: 1, actionId: 110037002, progress: 1);
         Assert.Empty(player.Cases.ToCaseData().ProcessingCase.Single(c => c.CaseId == 1002).ClueStatus);
         Assert.NotEqual(expected: 0, player.Cases.PutClues([new() { ClueId = 1002201 }], player.UtcNow).Result);
-        AtAction(player, actionId: 110037005);
-        Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 110037005, progress: 1).Code);
+        AtAction(player, actionId: 110037003);
+        Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 110037003, progress: 1).Code);
 
         Assert.Equal(expected: 1002201UL,
             Assert.Single(player.Cases.ToCaseData().ProcessingCase.Single(c => c.CaseId == 1002).ClueStatus).ClueId);
         Assert.Equal(expected: 0, player.Cases.PutClues([new() { ClueId = 1002201 }], player.UtcNow).Result);
-        AtAction(player, actionId: 1100320001);
+        AtAction(player, actionId: 8030101000);
         Assert.Empty(player.SettleServerTargets());
 
         foreach (var clue in new ulong[] { 1002202, 1002203 })
@@ -836,9 +839,9 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void PurchaseStep_CountsTheShopPurchase_NotEatingTheItem()
     {
-        // Step 3100117 "Purchase Joyous Soda Bread": the bread is handed to Alf at the next step.
+        // Step 31001028 "Purchase Joyous Soda Bread": the bread is handed to Alf at the next step.
         var player = Fresh();
-        AtAction(player, actionId: 310010117);
+        AtAction(player, actionId: 3100102800);
         var now = DateTimeOffset.UtcNow;
         player.Wallet.Credit(1, 10_000);
         player.Bag.Add(21206013, 1);

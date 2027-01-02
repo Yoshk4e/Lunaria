@@ -38,15 +38,16 @@ public sealed class AuditRound2CombatTests(BundledGameplayFixture fixture, ITest
         var config = Assets.Collections.Get(collectionId)!;
         Assert.True(config.AutoDestroy);
         Assert.False(Assets.Collections.Respawn(collectionId).ResetsEver);
-        // Chest 202 draws collection 13010 in its first group, including the original regression rewards.
+        // Chest 202 draws collection 13010 in its first group.
         var expected = Assets.Collections.Rewards(13010, new Random(1));
-        Assert.Equal(new[] { new ItemGrant(770004, 100), new ItemGrant(770002, 150) }, expected);
+        Assert.Equal(new[] { new ItemGrant(770002, 20), new ItemGrant(11201003, 2), new ItemGrant(12240001, 2),
+            new ItemGrant(1, 4000), new ItemGrant(770004, 40) }, expected);
         var before = expected.ToDictionary(g => g.ItemId, g => player.OwnedItemCount(g.ItemId));
         var experienceBefore = player.Progress.TeamExp;
-        var placed = Assets.Collections.WorldObjects(0).First(row => row.TemplateId == collectionId && row.CollectUnlockType == 0);
+        var placed = fixture.Placements.First(row => row.TemplateId == collectionId && row.CollectUnlockType == 0);
         Assert.Equal(0, player.Map.BeginEnter(placed.BlockId, 0).Code);
         Assert.Equal(0, player.Map.FinishEnter());
-        var node = Assert.Single(player.GetCollections([placed.BlockId], false, now), n => n.UniqId == placed.Id);
+        var node = player.CollectionData(Assert.Single(player.GetCollections([placed.BlockId], false, now), n => n.UniqId == placed.Id).UniqId)!;
         Assert.True(player.Map.SyncPosition((node.Location.X, node.Location.Y, node.Location.Z)));
 
         var result = player.Collect(node.UniqId, ENU_COLLECTION_OP.EnCollectionOpCollect, now);

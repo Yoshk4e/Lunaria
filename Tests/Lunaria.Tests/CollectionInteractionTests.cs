@@ -16,7 +16,7 @@ namespace Lunaria.Tests;
 public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
 {
     private static readonly DateTimeOffset Now = new(2026, 10, 2, 12, 0, 0, TimeSpan.Zero);
-    private GameData Assets => fixture.Data;
+    private GameData Assets => fixture.LegacyScenarios;
 
     private PWorldCollectObjTable Herb => fixture.Placements
         .First(row => row.TemplateId == 1010101 && row.CollectUnlockType == 0);
@@ -32,11 +32,9 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void QuestCreature_IsSentAsTaskCollectable_AndAbsorbingItAdvancesTheQuest()
+    public void QuestObject_IsSentAsTaskCollectable_AndGatheringItAdvancesTheQuest()
     {
-        // Silvercrafts (41001) step 4100108 "Capture the creature on the loose": task persistent row 41001004 places
-        // collection 30000, whose drop 410001 grants 29900041, the item the step waits for (OwnItem).
-        const ulong uniq = 41001004;
+        const ulong uniq = 410040002;
         const ulong block = 100001001001;
         var task = Assets.Collections.TaskCollection(uniq)!;
         var player = new Player(1, Assets);
@@ -44,24 +42,24 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
         player.Teams.GrantStarter(player.Characters);
         player.Map.Load(block, Assets.Starter.Savepoint, [], [], (task.X, task.Y, task.Z));
         void AtStep(ulong step) =>
-            player.Tasks.Load([(TaskAssets.QuestMain, 41001u, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
+            player.Tasks.Load([(TaskAssets.QuestMain, 41004u, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
 
-        AtStep(4100107);
+        AtStep(41004006);
         Assert.DoesNotContain(player.GetCollections([block], false, Now), item => item.UniqId == uniq);
         Assert.Equal((int)EnmTextCode.EnmTextCollectionCondUnmeet, player.Collect(uniq, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
 
-        AtStep(4100108);
+        AtStep(41004007);
         var sent = Assert.Single(player.GetCollections([block], false, Now), item => item.UniqId == uniq);
         Assert.Equal(EnmCollectionFromType.EcollectFromTask, sent.FromType);
-        Assert.Equal((30000u, EnmCollectionStatus.EcsCanCollect), (sent.CfgId, sent.Status));
-        Assert.Equal((129459, 29502, 32317), (sent.Location.X, sent.Location.Y, sent.Location.Z));
-        Assert.Equal((0, -28, 0), (sent.Rotation.Pitch, sent.Rotation.Yaw, sent.Rotation.Roll));
+        Assert.Equal((3002u, EnmCollectionStatus.EcsCanCollect), (sent.CfgId, sent.Status));
+        Assert.Equal((152626, 44604, 32497), (sent.Location.X, sent.Location.Y, sent.Location.Z));
+        Assert.Equal((0, 0, 0), (sent.Rotation.Pitch, sent.Rotation.Yaw, sent.Rotation.Roll));
         Assert.NotNull(sent.FromLocation);
-        Assert.Single(player.TaskCollectionChanges([(TaskAssets.QuestMain, 41001u)])!.NtfList);
+        Assert.Single(player.TaskCollectionChanges([(TaskAssets.QuestMain, 41004u)])!.NtfList);
 
         Assert.Equal(0, player.Collect(uniq, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
         player.SettleServerTargets();
-        Assert.NotEqual(4100108ul, player.Tasks.Processing[(TaskAssets.QuestMain, 41001u)].CurrentStep.StepId);
+        Assert.NotEqual(41004007ul, player.Tasks.Processing[(TaskAssets.QuestMain, 41004u)].CurrentStep.StepId);
     }
 
     [Theory]

@@ -43,7 +43,7 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void FourMatchingCreatures_CompleteDayfairFourCreatureObjectiveAndFinalReward()
     {
-        var assets = fixture.Data;
+        var assets = fixture.LegacyScenarios;
         var player = new Player(1, assets);
         const ulong subRegionId = 100001004002;
         const uint sequenceId = 1142079601;
@@ -96,7 +96,7 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
     [Fact]
     public void ExtraCreatures_StopAtTheSilvercraftObjective_AndLoadedCountsAreCapped()
     {
-        var assets = fixture.Data;
+        var assets = fixture.LegacyScenarios;
         var player = new Player(1, assets);
         const ulong subRegionId = 100001004002;
         const uint sequenceId = 1142079601;
@@ -117,13 +117,11 @@ public sealed class AuditRound2ProgressionTests(BundledGameplayFixture fixture)
     {
         var assets = fixture.Data;
         var player = new Player(1, assets);
-        Assert.Equal(100001001002ul, assets.Maps.Teleport(11422401)!.MapId);
-
+        Assert.Equal(100001004002ul, assets.Maps.Teleport(11422401)!.MapId);
         Assert.Equal(0, player.UnlockTeleport(11422401));
-
-        Assert.Equal(1u, player.RegionProgress.Subregions[100001001002].Sequences[1112012401]);
-        Assert.False(player.RegionProgress.Subregions.TryGetValue(100001004002, out var southChurch)
-            && southChurch.Sequences.GetValueOrDefault(1142012401u) > 0);
+        Assert.Equal(1u, player.RegionProgress.Subregions[100001004002].Sequences[1142012401]);
+        Assert.False(player.RegionProgress.Subregions.TryGetValue(100001001002, out var other)
+            && other.Sequences.GetValueOrDefault(1112012401u) > 0);
     }
 
     [Fact]
