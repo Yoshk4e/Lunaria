@@ -17,8 +17,8 @@ public sealed class WantedDefinitionTests(BundledGameplayFixture fixture)
         var definition = fixture.Data.Wanted.Award(201)!;
         Assert.Equal(50u, definition.Probability);
         Assert.Equal(EWantedAwardType.AddBlessSelect, definition.Behavior);
-        Assert.Equal(new uint[] { 2, 4 }, fixture.Data.Wanted.Award(105)!.Param1);
-        Assert.Equal(new uint[] { 1000001, 1000002, 1000003 }, fixture.Data.Wanted.Award(100002)!.Param4);
+        Assert.Equal(new uint[] { 2, 4 }, fixture.Data.Wanted.Award(105)!.Rule.Qualities);
+        Assert.Equal(new uint[] { 1000001, 1000002, 1000003 }, fixture.Data.Wanted.Award(100002)!.Rule.Candidates);
     }
 
     [Fact]
@@ -67,13 +67,13 @@ public sealed class WantedDefinitionTests(BundledGameplayFixture fixture)
         Assert.True(manager.OnBattleEnded(true).Completed);
         player.Wanted.Load([], manager.CaptureRun());
         player.Progress.Load(1, 0, 0, 200, DateTimeOffset.UtcNow);
-        Assert.Equal(0, player.WantedStaminaExchange().Result);
+        Assert.Equal(0, player.WantedStaminaExchange(10101, 1).Result);
         var stamina = player.Progress.Stamina;
         var snapshot = RoleSaveMapper.Capture(player);
         var reloaded = new Player(2, fixture.Data);
         RoleSaveMapper.Apply(reloaded, snapshot);
         Assert.Equal(player.Wanted.ToStepNotification(), reloaded.Wanted.ToStepNotification());
-        Assert.NotEqual(0, reloaded.WantedStaminaExchange().Result);
+        Assert.NotEqual(0, reloaded.WantedStaminaExchange(10101, 1).Result);
         Assert.Equal(stamina, reloaded.Progress.Stamina);
     }
 
@@ -83,6 +83,7 @@ public sealed class WantedDefinitionTests(BundledGameplayFixture fixture)
         var player = new Player(1, fixture.Data);
         player.Characters.GrantStarter(player.Guid);
         player.Teams.GrantStarter(player.Characters);
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         // CBT1 prices every creature at 0: selling pays the table price, once.
         var creature = fixture.Data.Wanted.AllCreatures.MaxBy(c => c.Price)!;
@@ -98,10 +99,10 @@ public sealed class WantedDefinitionTests(BundledGameplayFixture fixture)
     {
         var entry = fixture.Data.Wanted.AllPosters.SelectMany(fixture.Data.Wanted.EntriesOf)
             .First(e => e.FristRouteId == route || e.NormalRouteId == route);
-        var manager = new WantedManager(fixture.Data, random);
-        manager.Enter(entry.Id);
+        var manager = new WantedManager(fixture.Data, new(), random);
+        manager.Enter(entry.Id, []);
         var process = fixture.Data.Wanted.StepsOf(route, step).First();
-        var eventId = fixture.Data.Policy.Wanted.EventPools[process.Pool][0];
+        var eventId = fixture.Data.WantedEventPools.Entries(process.Pool[0])[0].EventId;
         manager.Load([], manager.CaptureRun()! with {
             RouteId = route, Step = step,
             Current = new WantedStepSnapshot(EnmWantedStepStatus.EnmWssStart, process.Id, eventId, false, [])

@@ -25,16 +25,16 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var row = Assets.Achievements.All.First();
-        player.Achievements.AddProgress(row.FinishId, uint.MaxValue);
-        Assert.NotEqual(0, player.ClaimAchievementRewards([row.Id, row.Id]).Code);
+        player.Achievements.Reconcile((_, _) => ulong.MaxValue, player.UtcNow);
+        Assert.NotEqual(0, player.ClaimAchievementRewards([row.Id, row.Id], []).Response.Result);
         Assert.Empty(player.DrainGameplayChanges());
 
-        var result = player.ClaimAchievementRewards([row.Id]);
-        Assert.Equal(0, result.Code);
+        var result = player.ClaimAchievementRewards([row.Id], []);
+        Assert.Equal(0, result.Response.Result);
         Assert.True(result.Delivery.HasChanges);
         Assert.NotEmpty(result.Delivery.Presentation);
         Assert.NotEmpty(player.DrainGameplayChanges());
-        Assert.NotEqual(0, player.ClaimAchievementRewards([row.Id]).Code);
+        Assert.NotEqual(0, player.ClaimAchievementRewards([row.Id], []).Response.Result);
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -42,8 +42,9 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void DailyClaims_PreserveExperiencePerReward_AndDoNotReplay()
     {
         var player = Fresh();
-        player.DailyMissions.Load(DateTimeOffset.UtcNow.ToUnixTimeSeconds(), [], uint.MaxValue, []);
-        var eligible = player.DailyMissions.EligibleRewards();
+        player.DailyMissions.Load(player.UtcNow.ToUnixTimeSeconds(),
+            Assets.DailyMissions.Missions.Select(mission => new Game.Player.Managers.DailyMissionState(mission.Id, uint.MaxValue, true)), []);
+        var eligible = Assets.DailyMissions.Rewards.Where(row => row.NeedActivePoint <= player.DailyMissions.ActivePoint).ToList();
         Assert.True(eligible.Count > 1);
         var expected = (uint)eligible.Count * player.TeamExpFor(EnmItemReason.EnmItemChangeDailyMissionReward);
         var before = player.LevelData();
@@ -80,14 +81,13 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void SignInClaim_PaysWithoutASecondGrantCall()
     {
         var player = Fresh();
-        var start = Assets.SignIn.Activity(3)!.TimeOffsetStart;
-        player.SignIn.Query(3, DateTimeOffset.FromUnixTimeSeconds((long)start).AddHours(1));
-        var result = player.ClaimSignInReward(3, 1);
-        Assert.Equal(0, result.Code);
-        Assert.NotEmpty(result.Items);
+        player.SignIn.Attend(id => id == 1001, player.UtcNow);
+        var result = player.ClaimSignInReward(1001);
+        Assert.Equal(0, result.Response.Result);
+        Assert.NotEmpty(result.Response.RewardItems);
         Assert.True(result.Delivery.HasChanges);
         Assert.NotEmpty(player.DrainGameplayChanges());
-        Assert.NotEqual(0, player.ClaimSignInReward(3, 1).Code);
+        Assert.NotEqual(0, player.ClaimSignInReward(1001).Response.Result);
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -149,20 +149,22 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void MonthCards_PayAndExpireOnceBeforePresentationIsSent()
+    public void MonthCards_PayOnceAndNeverPayAfterExpiry()
     {
         var player = Fresh();
         var now = DateTimeOffset.FromUnixTimeSeconds(1700000000);
-        player.MonthCards.Load([(2001u, now.ToUnixTimeSeconds(), now.AddDays(-2).ToUnixTimeSeconds())]);
+        player.MonthCards.Load([(2001u, now.AddDays(2).ToUnixTimeSeconds(), now.AddDays(-2).ToUnixTimeSeconds())]);
         var messages = player.SettleMonthCards(now);
-        var reward = Assert.Single(messages.OfType<SCMonthCardRewardNtf>());
-        Assert.Equal(180u, reward.ItemNum);
+        var reward = Assert.Single(Assert.Single(messages.OfType<SCMonthCardDailyRewardNtf>()).Rewards);
+        Assert.Equal(90u, reward.Count);
         var moneyType = Assets.Items.MoneyTypeOf(reward.ItemId)!.Value;
-        Assert.Equal(180, player.Wallet.Balance(moneyType));
-        Assert.Single(messages.OfType<SCMonthCardOverdueNtf>());
+        Assert.Equal(90, player.Wallet.Balance(moneyType));
         Assert.Single(player.DrainGameplayChanges().OfType<SCMoneyUpdate>());
         Assert.Empty(player.SettleMonthCards(now));
         Assert.Empty(player.DrainGameplayChanges());
+        Assert.Empty(player.SettleMonthCards(now.AddDays(2)));
+        Assert.Equal(90, player.Wallet.Balance(moneyType));
+        Assert.Single(player.Mails.Entries, mail => mail.TemplateId == Assets.Charge.MonthCardOf(2001)!.ExpiredEmail);
     }
 
     [Fact]
@@ -238,36 +240,21 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
         Assert.Empty(player.DrainGameplayChanges());
     }
 
-    private ulong GuideStep() => fixture.Rows("P_GraphicGuideTable")
-        .Select(row => row.TryGetProperty("stepId", out var step) ? step.GetUInt64() : 0UL)
-        .First(id => id != 0);
+    private uint OpenGuide() => Assets.Guides.All.First(id => Assets.Guides.ConditionOf(id) == 0);
 
     [Fact]
-    public void GuideUnlockAndRead_KeepSeparateSnapshots_AndDoNotReplay()
+    public void GuideRead_KeepsSeparateSnapshots_AndDoesNotReplay()
     {
         var player = Fresh();
-        var stepId = GuideStep();
-        var guideIds = Assets.Guides.GuidesForStep(stepId);
-        Assert.NotEmpty(guideIds);
-
-        player.Tasks.Load([(TaskAssets.QuestMain, Assets.Tasks.TaskOfStep(TaskAssets.QuestMain, stepId), stepId,
-            Array.Empty<(ulong, uint, uint)>())], []);
-        var outcome = player.ReportTaskAction(TaskAssets.QuestMain, Assets.Tasks.Actions(TaskAssets.QuestMain, stepId)[0], 1);
-        Assert.Equal(0, outcome.Code);
-        Assert.True(outcome.Outcome!.Progress.StepAdvanced);
-
-        var delivery = outcome.Outcome.Delivery;
-        Assert.Equal(guideIds, delivery.UnlockedGuides);
-        var unlocked = player.Guides.InfosOf(delivery.UnlockedGuides).ToArray();
-        Assert.Equal(delivery.UnlockedGuides, player.ReadGuides(delivery.UnlockedGuides).Changed);
-        var read = player.Guides.InfosOf(delivery.UnlockedGuides).ToArray();
-
-        var changes = player.DrainGameplayChanges().OfType<SCUnlockGuideNtf>().ToArray();
-        Assert.Equal(2, changes.Length);
-        Assert.Equal(unlocked, changes[0].GuideInfo);
-        Assert.Equal(read, changes[1].GuideInfo);
-        Assert.DoesNotContain(delivery.Presentation, message => message is SCUnlockGuideNtf);
-        Assert.Empty(player.ReadGuides(delivery.UnlockedGuides).Changed);
+        var guide = OpenGuide();
+        Assert.False(player.Guides.IsRead(guide));
+        var change = player.ReadGuides([guide]);
+        Assert.Equal(0, change.Code);
+        Assert.Equal([guide], change.Changed);
+        var read = Assert.Single(player.Guides.InfosOf([guide]));
+        Assert.Equal(EnmGuideState.Readed, read.State);
+        player.DrainGameplayChanges();
+        Assert.Empty(player.ReadGuides([guide]).Changed);
         Assert.Empty(player.DrainGameplayChanges());
     }
 
@@ -275,14 +262,14 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void GuideRead_PaysTheBrowseReward_OnlyOnTheTransition()
     {
         var player = Fresh();
-        var guide = Assets.Guides.All.First();
+        var guide = Assets.Guides.All.First(id => Assets.Guides.ConditionOf(id) == 0 && Assets.Guides.BrowseRewardOf(id) != 0);
         var dropId = Assets.Guides.BrowseRewardOf(guide);
         Assert.NotEqual(expected: 0u, dropId);
         var reward = Assets.DropTable.Roll(dropId, new Random(1));
         Assert.NotEmpty(reward);
 
-        Assert.True(player.Guides.Unlock(guide, 0));
-        var (changed, delivery) = player.ReadGuides([guide]);
+        var (code, changed, delivery) = player.ReadGuides([guide]);
+        Assert.Equal(0, code);
         Assert.Equal([guide], changed);
         Assert.Equal(EnmItemReason.EnmItemChangeGuide, delivery.Reason);
         var coins = reward.Where(grant => Assets.Items.MoneyTypeOf(grant.ItemId) is not null).ToArray();
@@ -298,34 +285,30 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void GuideUnlockAtLogin_OpensOnlyThePagesBehindTheWalk()
+    public void GuideLogin_OnlyRestoresReadPages()
     {
         var player = Fresh();
-        var stepId = GuideStep();
-        var taskId = Assets.Tasks.TaskOfStep(TaskAssets.QuestMain, stepId);
-        var chain = Assets.Tasks.Steps(TaskAssets.QuestMain, taskId);
-        var current = chain[^1];
-        var behind = chain.Take(chain.Count - 1).SelectMany(Assets.Guides.GuidesForStep).ToArray();
-        Assert.NotEmpty(behind);
-
-        player.Tasks.Load([(TaskAssets.QuestMain, taskId, current, Array.Empty<(ulong, uint, uint)>())], []);
-        player.UnlockWalkedGuides();
-        var unlocked = Assert.Single(player.DrainGameplayChanges().OfType<SCUnlockGuideNtf>());
-        Assert.Equal(behind.Order(), unlocked.GuideInfo.Select(info => info.GuideId).Order());
-
-        player.UnlockWalkedGuides();
-        Assert.Empty(player.DrainGameplayChanges());
+        var guide = OpenGuide();
+        Assert.Single(player.ReadGuides([guide]).Changed);
+        var restored = Fresh();
+        restored.Guides.Load(player.Guides.Entries);
+        Assert.Equal(guide, Assert.Single(restored.Guides.Entries).Key);
+        restored.CompleteRoleLogin();
+        Assert.Equal(guide, Assert.Single(restored.Guides.Entries).Key);
+        Assert.Empty(restored.ReadGuides([guide]).Changed);
     }
 
     [Fact]
     public void EnterWanted_ResumesTheRunLeftOnTheSameEntry()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         var relic = player.Assets.Wanted.AllRelics[0].Id;
         var run = player.Wanted.CaptureRun()!;
         player.Wanted.Load([], run with { Relics = [relic] });
 
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         Assert.Equal([relic], player.Wanted.CaptureRun()!.Relics);
 
@@ -337,6 +320,7 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void WantedEliteEvent_AcceptsTheBattleOfItsWantedNpc()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         var run = player.Wanted.CaptureRun()!;
 
@@ -361,6 +345,7 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void WantedBionics_CarryTheFightAttributesOfTheirSilverCreature()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         var run = player.Wanted.CaptureRun()!;
         // Wanted creature 8100201: silver creature 81002 (Stinging Buzzer), quality 1.
@@ -369,20 +354,21 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
 
         // Crisis level 3: level 20 + (3 - 1) * 5 = 30, row 8100200130 (ATK 137, MAXHP 1000, crit 1500).
         // Flat stats go on the wire times 10000; permyriad rates as they are.
-        var data = Assert.Single(player.Wanted.BionicsAttribData([], 3));
+        var data = Assert.Single(player.Wanted.BionicsAttribData([]));
         Assert.Equal(7ul, data.InstId);
-        Assert.Equal(137 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Atk).FinalValue);
-        Assert.Equal(1000 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Maxhp).FinalValue);
-        Assert.Equal(1500, Assert.Single(data.AttribData, a => a.AttribType == attr.AtkCriticalChance).FinalValue);
+        Assert.Equal(137 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Atk).FinalValue());
+        Assert.Equal(1000 * 10000, Assert.Single(data.AttribData, a => a.AttribType == attr.Maxhp).FinalValue());
+        Assert.Equal(1500, Assert.Single(data.AttribData, a => a.AttribType == attr.AtkCriticalChance).FinalValue());
 
         // Crisis level 1: level 20, row 8100200120 (ATK 55).
-        Assert.Equal(55 * 10000, Assert.Single(player.Wanted.BionicsAttribData([], 1)[0].AttribData, a => a.AttribType == attr.Atk).FinalValue);
+        Assert.Equal(55 * 10000, Assert.Single(player.Wanted.BionicsAttribData([])[0].AttribData, a => a.AttribType == attr.Atk).FinalValue());
     }
 
     [Fact]
     public void WantedAward_QueuesOnlyAddedResources_AndRejectsReplay()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         var oldBless = player.Assets.Wanted.AllBlesses[0].Id;
         var newBless = player.Assets.Wanted.AllBlesses[1].Id;
@@ -390,8 +376,8 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
         player.Wanted.Load([], run with {
             Blesses = [oldBless],
             Current = run.Current with {
-                EventDone = true, Status = EnmWantedStepStatus.EnmWssTaskFinished,
-                Awards = [new Lunaria.Game.Wanted.WantedStepAward(1, (uint)EWantedAwardType.AddBlessSelect, [newBless], false)]
+                EventDone = true, Status = EnmWantedStepStatus.EnmWssStart,
+                Awards = [new Lunaria.Game.Wanted.WantedStepAward(1, 11, (uint)EWantedAwardType.AddBlessSelect, [newBless], false)]
             }
         });
         player.DrainGameplayChanges();
@@ -400,14 +386,14 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
 
         foreach (var award in awards)
         {
-            Assert.Equal(0, player.ChooseWantedAward(award.AwardId, award.Options.First(), 0).Result);
+            Assert.Equal(0, player.ChooseWantedAward(run.EntryId, award.AwardId, award.Uid, award.Options.First(), 0).Result);
             var expected = player.Wanted.ToResource();
             var changes = player.DrainGameplayChanges();
             Assert.Equal(new[] { newBless }, Assert.Single(changes.OfType<SCWantedBlessNtf>()).BlessIds);
             Assert.Equal(expected.Bonds, Assert.Single(changes.OfType<SCWantedBondNtf>()).Bonds);
             Assert.Empty(changes.OfType<SCWantedRelicsNtf>());
             Assert.Empty(changes.OfType<SCWantedBionicsNtf>());
-            Assert.NotEqual(0, player.ChooseWantedAward(award.AwardId, award.Options.First(), 0).Result);
+            Assert.NotEqual(0, player.ChooseWantedAward(run.EntryId, award.AwardId, award.Uid, award.Options.First(), 0).Result);
             Assert.Empty(player.DrainGameplayChanges());
         }
     }
@@ -416,27 +402,28 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
     public void WantedAward_PartialChoiceSendsNoStepAndListsOnlyOpenAwards()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         var bless = player.Assets.Wanted.AllBlesses[0].Id;
         var relic = player.Assets.Wanted.AllRelics[0].Id;
         var run = player.Wanted.CaptureRun()!;
         player.Wanted.Load([], run with {
             Current = run.Current with {
-                EventDone = true, Status = EnmWantedStepStatus.EnmWssTaskFinished,
+                EventDone = true, Status = EnmWantedStepStatus.EnmWssStart,
                 Awards = [
-                    new Lunaria.Game.Wanted.WantedStepAward(1, (uint)EWantedAwardType.AddBlessSelect, [bless], false),
-                    new Lunaria.Game.Wanted.WantedStepAward(2, (uint)EWantedAwardType.AddRelicSelect, [relic], false)
+                    new Lunaria.Game.Wanted.WantedStepAward(1, 11, (uint)EWantedAwardType.AddBlessSelect, [bless], false),
+                    new Lunaria.Game.Wanted.WantedStepAward(2, 12, (uint)EWantedAwardType.AddRelicSelect, [relic], false)
                 ]
             }
         });
 
-        var first = player.ChooseWantedAward(1, bless, 0);
+        var first = player.ChooseWantedAward(run.EntryId, 1, 11, bless, 0);
         Assert.Equal(0, first.Result);
         Assert.False(first.Finished);
         Assert.Null(first.Notification);
         Assert.Equal([2u], player.Wanted.ToStepNotification()!.StepData.AwardList.Select(a => a.Id));
 
-        var last = player.ChooseWantedAward(2, relic, 0);
+        var last = player.ChooseWantedAward(run.EntryId, 2, 12, relic, 0);
         Assert.Equal(0, last.Result);
         Assert.True(last.Finished);
         Assert.NotNull(last.Notification);

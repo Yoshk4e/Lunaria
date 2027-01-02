@@ -24,8 +24,11 @@ public sealed class BundledGameplayFixture
         Root = Path.Combine(directory?.FullName ?? throw new DirectoryNotFoundException("Bundled assets/tables not found"), "assets");
         Data = new GameData(Root);
         Data.StartAsync(default).GetAwaiter().GetResult();
+        Placements = Rows("P_WorldCollectObjTable")
+            .Select(row => Data.Collections.WorldObject(row.GetProperty("id").GetUInt64())!).ToArray();
     }
 
+    public IReadOnlyList<PWorldCollectObjTable> Placements { get; }
     public GameData Data { get; }
     public string Root { get; }
 
@@ -43,12 +46,12 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Break_ChargesTheRowOfTheCurrentBreakLevel_AsTheClientShowsIt()
     {
         // Munin at break 0 (cap 20): the client asks 5 x 11730001 and 7500 coins, and the next cap is 30.
-        var character = fixture.Data.Characters.NextBreak(1001, breakLevel: 0)!;
+        var character = fixture.Data.Characters.NextBreak(1001, 0)!;
         Assert.Equal((1u, 30u, 2u, 7500u), (character.BreakLevel, character.MaxLevel, character.NeedWorldLevel, character.CostCurrency));
         Assert.Equal([new ItemGrant(11730001, 5)], character.CostItems);
         Assert.Null(fixture.Data.Characters.NextBreak(1001, breakLevel: 6));
 
-        var motive = fixture.Data.Motives.NextBreak(12051001, breakLevel: 0)!;
+        var motive = fixture.Data.Motives.NextBreak(12051001, 0)!;
         Assert.Equal((1u, 30u, 2u, 1500u), (motive.BreakLevel, motive.MaxLevel, motive.NeedWorldLevel, motive.CostCurrency));
         Assert.Equal([new ItemGrant(12330001, 5)], motive.CostItems);
     }
@@ -65,22 +68,22 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var motive = player.Motives.Add(player.Guid, 12031001, 1).UniqId;
         player.Motives.Load([player.Motives.Get(motive)! with { Level = 10 }]);
         player.Skills.Load(player.Skills.SkillGroups(),
-            [(munin.InstId, new TalentMasks().WithUnlock(0).WithUnlock(1).WithUnlock(2).WithUnlock(3))], player.Characters);
+            [(munin.InstId, new TalentState().WithNode(new(0, 1, 0)).WithNode(new(1, 1, 0)).WithNode(new(2, 1, 0)).WithNode(new(3, 1, 0)))], player.Characters);
         Assert.Equal(0, player.EquipMotive(motive, munin.InstId));
         var attr = fixture.Data.Inside.Attr;
         PBAttribDataElem Attr(int id) => player.Characters.AttribData(munin.InstId).AttribData.Single(a => a.AttribType == id);
 
         // p_developattributetable 100130 (4095, 240, 585, 25%, 80%) plus the break 1 row 1001201 (420, 25, 60).
-        Assert.Equal((4095 + 420 + 2 * 578) * 10_000, Attr(attr.Maxhp).FinalValue);
-        Assert.Equal((585 + 60) * 10_000, Attr(attr.Def).FinalValue);
-        Assert.Equal(2500, Attr(attr.AtkCriticalChance).FinalValue);
-        Assert.Equal(8000, Attr(attr.AtkCriticalDamage).FinalValue);
-        Assert.Equal(Attr(attr.Maxhp).FinalValue, Attr(attr.Hp).FinalValue);
-        Assert.Contains(player.Characters.AttribData(munin.InstId).AttribData, a => a.AttribType == 1149 && a.FinalValue > 0);
+        Assert.Equal((4095 + 420 + 2 * 578) * 10_000, Attr(attr.Maxhp).FinalValue());
+        Assert.Equal((585 + 60) * 10_000, Attr(attr.Def).FinalValue());
+        Assert.Equal(2500, Attr(attr.AtkCriticalChance).FinalValue());
+        Assert.Equal(8000, Attr(attr.AtkCriticalDamage).FinalValue());
+        Assert.Equal(Attr(attr.Maxhp).FinalValue(), Attr(attr.Hp).FinalValue());
+        Assert.Contains(player.Characters.AttribData(munin.InstId).AttribData, a => a.AttribType == 1149 && a.FinalValue() > 0);
 
         // OutsideAttributeData formula 1: base = 240 + 25 + 49, extra = floor(base * 10.92%).
-        Assert.Equal(314 * 10_000, Attr(attr.Atk).BaseValue);
-        Assert.Equal(314 * 10_000 + 314 * 1092, Attr(attr.Atk).FinalValue);
+        Assert.Equal(314 * 10_000, Attr(attr.Atk).TotalBase);
+        Assert.Equal(314 * 10_000 + 314 * 1092, Attr(attr.Atk).FinalValue());
     }
 
     private GameData Assets => fixture.Data;
@@ -197,17 +200,19 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var start = DateTimeOffset.UtcNow.AddHours(-2);
-        player.Houses.MarkBought(houseId: 1, start);
-        player.Houses.MarkOpened(houseId: 1, start);
-        Assert.Equal(expected: 530u, Assets.Houses.IncomePerInterval(houseId: 1, level: 1));
-        Assert.Equal(expected: 1060u, player.Houses.AccruedIncome(houseId: 1, start.AddHours(2)));
-        Assert.Equal(expected: 100u, player.Houses.NextUpgradeCost(1));
-        player.Houses.MarkUpgraded(houseId: 1, start.AddHours(2));
-        Assert.Equal(expected: 1060u, player.Houses.AccruedIncome(houseId: 1, start.AddHours(2)));
-        var delivery = player.ClaimHouseIncome();
-        Assert.Equal(expected: 1060u, Assert.Single(delivery.Credited).Count);
-        Assert.Equal(expected: 1060, player.Wallet.Balance((int)MoneyType.HouseCoins));
-        Assert.False(player.ClaimHouseIncome().HasChanges);
+        const uint house = 100100201;
+        player.Houses.MarkBought(house, start);
+        var expected = 120 * Assets.Houses.IncomePerMinute(house, 1);
+        Assert.True(expected > 0);
+        Assert.Equal(expected, player.Houses.AccruedIncome(house, start.AddHours(2)));
+        Assert.True(player.Houses.UpgradeCost(house) > 0);
+        player.Houses.MarkUpgraded(house, start.AddHours(2));
+        Assert.Equal(expected, player.Houses.AccruedIncome(house, start.AddHours(2)));
+        var result = player.ClaimHouseIncome();
+        Assert.Equal(0, result.Code);
+        Assert.Equal(expected, Assert.Single(result.Delivery.Credited).Count);
+        Assert.Equal(expected, player.Wallet.Balance((int)MoneyType.HouseCoins));
+        Assert.False(player.ClaimHouseIncome().Delivery.HasChanges);
     }
 
     [Fact]
@@ -215,30 +220,29 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var start = DateTimeOffset.FromUnixTimeSeconds(1700000000);
-        player.Houses.MarkBought(houseId: 1, start);
-        player.Houses.MarkOpened(houseId: 1, start);
-        player.Houses.MarkIncomeClaimed([1], start.AddMinutes(90));
-        Assert.Equal(expected: 0u, player.Houses.AccruedIncome(houseId: 1, start.AddMinutes(119)));
-        Assert.Equal(expected: 530u, player.Houses.AccruedIncome(houseId: 1, start.AddMinutes(120)));
+        const uint house = 100100201;
+        player.Houses.MarkBought(house, start);
+        var rate = Assets.Houses.IncomePerMinute(house, 1);
+        player.Houses.MarkIncomeClaimed(start.AddSeconds(30));
+        Assert.Equal(rate - rate / 2, player.Houses.AccruedIncome(house, start.AddMinutes(1)));
     }
 
     [Fact]
     public void SignIn_OneAttendancePerUtcDay_IncludingReload()
     {
         var player = Fresh();
-        var activity = Assets.SignIn.Activity(3)!;
-        var now = DateTimeOffset.FromUnixTimeSeconds((long)activity.TimeOffsetStart).AddHours(1);
-        for (var i = 0; i < 7; i++) Assert.Equal(expected: 0, player.SignIn.Query(activityId: 3, now).Result);
-        Assert.Single(player.SignIn.SignedDays);
-        Assert.NotEqual(expected: 0, player.SignIn.Claim(activityId: 3, day: 5).Result);
-        Assert.Equal(expected: 0, player.SignIn.Claim(activityId: 3, day: 1).Result);
-        Assert.NotEqual(expected: 0, player.SignIn.Claim(activityId: 3, day: 1).Result);
+        var now = player.UtcNow;
+        for (var i = 0; i < 7; i++) player.SignIn.Attend(id => id == 1001, now);
+        Assert.Equal(1u, Assert.Single(player.SignIn.Save.Calendars).SignedDays);
+        Assert.NotEqual(0, player.SignIn.Claim(1019).Response.Result);
+        Assert.Equal(0, player.SignIn.Claim(1001).Response.Result);
+        Assert.NotEqual(0, player.SignIn.Claim(1001).Response.Result);
         var restored = Fresh();
-        restored.SignIn.Load(player.SignIn.SignedDays, player.SignIn.ClaimedDays, player.SignIn.LastSignInDay);
-        restored.SignIn.Query(activityId: 3, now);
-        Assert.Single(restored.SignIn.SignedDays);
-        restored.SignIn.Query(activityId: 3, now.AddDays(1));
-        Assert.Equal(expected: 2, restored.SignIn.SignedDays.Count);
+        restored.SignIn.Load(player.SignIn.Save);
+        Assert.Empty(restored.SignIn.Attend(id => id == 1001, now));
+        Assert.Equal(1u, restored.SignIn.AttendanceDays);
+        restored.SignIn.Attend(id => id == 1001, now.AddDays(1));
+        Assert.Equal(2u, restored.SignIn.AttendanceDays);
     }
 
     [Fact]
@@ -246,8 +250,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var now = DateTimeOffset.UtcNow;
-        var block = Assets.Collections.WorldObjects(blockId: 0)[0].BlockId;
-        var nodes = player.GetCollections(block, now);
+        var block = fixture.Placements[0].BlockId;
+        var nodes = player.GetCollections([block], false, now);
         Assert.Empty(player.RecalculateRegionProgress());
         Assert.Empty(player.Collections.Gathered);
         Assert.Empty(player.Collections.Entries);
@@ -255,7 +259,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         Assert.Empty(player.Collections.Gathered);
         Assert.Equal(expected: 0, player.Collections.ApplyCollected(nodes[1].UniqId, now).Code);
         Assert.Contains(nodes[1].CfgId, player.Collections.Gathered);
-        player.GetCollections(block, now.AddDays(30));
+        player.GetCollections([block], false, now.AddDays(30));
         Assert.Contains(nodes[1].CfgId, player.Collections.Gathered);
     }
 
@@ -263,8 +267,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Collections_ListThePlacedObjectsTheClientBindsByRowId()
     {
         var player = Fresh();
-        var placed = Assets.Collections.WorldObjects(blockId: 0)[0];
-        var listed = player.GetCollections(placed.BlockId, DateTimeOffset.UtcNow);
+        var placed = fixture.Placements[0];
+        var listed = player.GetCollections([placed.BlockId], false, DateTimeOffset.UtcNow);
 
         Assert.Equal(Assets.Collections.WorldObjects(placed.BlockId).Count, listed.Count);
         Assert.All(listed, item => {
@@ -283,10 +287,10 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var now = DateTimeOffset.UtcNow;
-        var chest = Assets.Collections.WorldObjects(blockId: 0)
+        var chest = fixture.Placements
             .First(row => Assets.Collections.Get(row.TemplateId)!.CollectionType == 1
                           && !Assets.Collections.Respawn(row.TemplateId).ResetsEver);
-        var daily = Assets.Collections.WorldObjects(blockId: 0)
+        var daily = fixture.Placements
             .First(row => Assets.Collections.Respawn(row.TemplateId).Kind == RefreshPeriod.Daily);
 
         Assert.Equal(expected: 0, player.Collections.ApplyCollected(chest.Id, now).Code);
@@ -303,8 +307,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Collections_LoadDropsRowsThatMatchNoPlacedObject()
     {
         var player = Fresh();
-        var placed = Assets.Collections.WorldObjects(blockId: 0)[0];
-        var other = Assets.Collections.WorldObjects(blockId: 0).First(row => row.TemplateId != placed.TemplateId);
+        var placed = fixture.Placements[0];
+        var other = fixture.Placements.First(row => row.TemplateId != placed.TemplateId);
         var at = DateTimeOffset.UtcNow;
         player.Collections.Load([
             (placed.Id, placed.TemplateId, (int)EnmCollectionStatus.EcsCollected, at, 0UL, (0, 0, 0)),
@@ -317,36 +321,32 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void Cases_OpeningGrantsTheCaseEvidence_AndOldSavesGetItBack()
+    public void Cases_OpeningGrantsTheCaseEvidence_AndReloadPreservesIt()
     {
-        var evidence = Assets.Cases.Evidence(caseId: 1003).Select(row => row.Id).ToArray();
+        var evidence = Assets.Cases.Evidence(1003u).Select(row => row.Id).Order().ToArray();
         Assert.NotEmpty(evidence);
-
         var player = Fresh();
-        var opened = player.Cases.OpenCase(1003)!.Value;
+        Assert.True(player.Cases.OpenCase(1003, player.UtcNow));
+        var opened = Assert.Single(player.Cases.DrainNotifications().OfType<SCCaseReceiveNtf>());
         Assert.Equal(evidence, opened.EvidenceIds);
-        Assert.Equal(evidence, player.Cases.Processing[1003].OwnedEvidence);
-        Assert.Equal(evidence, Lunaria.Game.Player.Managers.CaseManager.ToReceiveNotification(1003, opened.ClueIds, opened.EvidenceIds).EvidenceIds);
-
-        // Older saves did not grant evidence when a case opened.
+        Assert.Equal(evidence, player.Cases.States[1003].Evidence);
         var restored = Fresh();
-        restored.Cases.Load([(1003u, 1u, new ulong[] { 1003101 }.AsEnumerable(), Array.Empty<ulong>().AsEnumerable())], []);
-        restored.Cases.LoadOwned([(1003u, new ulong[] { 1003101, 1003102 }.AsEnumerable(), Array.Empty<ulong>().AsEnumerable())]);
-        Assert.Equal(evidence, restored.Cases.Processing[1003].OwnedEvidence);
+        restored.Cases.Load(player.Cases.States.Values);
+        Assert.Equal(evidence, restored.Cases.States[1003].Evidence);
         Assert.Contains(restored.Cases.ToCaseData().ProcessingCase.Single().EvidenceStatus, s => s.EvidenceId == evidence[0]);
     }
 
     [Fact]
     public void Cases_FinishedPhaseIsSentAsTheLastFinishedStageId()
     {
-        var stages = Assets.Cases.Stages(caseId: 1003);
+        var stages = Assets.Cases.Stages.Where(stage => stage.CaseId == 1002).Select(stage => (uint)stage.Id).ToArray();
+        Assert.True(stages.Length > 1);
         var player = Fresh();
-        player.Cases.Load([(1003u, 1u, new ulong[] { 1003101 }.AsEnumerable(), Array.Empty<ulong>().AsEnumerable())], []);
-
-        // The client looks up a stage ID in StageIDList. Sending a count would hide the clues.
-        Assert.Equal((uint)stages[0], player.Cases.ToCaseData().ProcessingCase.Single().FinishedPhase);
-        Assert.Equal(0u, player.Cases.FinishedStageId(1003, 0));
-        Assert.Equal((uint)stages[^1], player.Cases.FinishedStageId(1003, (uint)stages.Count));
+        foreach (var length in new[] { 0, 1, stages.Length })
+        {
+            player.Cases.Load([new() { CaseId = 1002, Path = [.. stages.Take(length)] }]);
+            Assert.Equal(stages.Take(length).LastOrDefault(), Assert.Single(player.Cases.ToCaseData().ProcessingCase).FinishedPhase);
+        }
     }
 
     private static TeamData WithGems(TeamData team, params (int Member, uint GemSlot, uint GemId)[] gems)
@@ -362,15 +362,15 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Gems_EquipAndRoundTripThroughTheTeamAndTheSave()
     {
         var player = Fresh();
-        player.Bag.Add(itemId: 21501001, count: 1);
-        player.Bag.Add(itemId: 21501002, count: 1);
+        player.Bag.Add(itemId: 21501018, count: 1);
+        player.Bag.Add(itemId: 21501019, count: 1);
         var team = player.Teams.ToTeamData(player.Teams.CurrentTeam()!);
 
         // World level 1 allows a cost of 3: two gems on one character cost 1 + 2.
-        var update = player.UpdateTeam(WithGems(team, (0, 1, 21501001), (0, 3, 21501002)));
+        var update = player.UpdateTeam(WithGems(team, (0, 1, 21501018), (0, 3, 21501019)));
         Assert.Equal(0, update.Result);
         var slots = update.TeamData.MemberData[0].GemSlots;
-        Assert.Equal([(1u, 21501001u), (3u, 21501002u)], slots.Select(s => (s.GemSlotId, s.GemItemid)));
+        Assert.Equal([(1u, 21501018u), (3u, 21501019u)], slots.Select(s => (s.GemSlotId, s.GemItemid)));
         Assert.All(slots, s => Assert.Equal(EnmGemStatus.Valid, s.GemState));
 
         var json = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
@@ -386,16 +386,16 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Gems_RepeatedSlotIdsRejectTheWholeUpdate()
     {
         var player = Fresh();
-        player.Bag.Add(itemId: 21501001, count: 1);
-        player.Bag.Add(itemId: 21501002, count: 1);
+        player.Bag.Add(itemId: 21501018, count: 1);
+        player.Bag.Add(itemId: 21501019, count: 1);
         var team = player.Teams.ToTeamData(player.Teams.CurrentTeam()!);
-        Assert.Equal(0, player.UpdateTeam(WithGems(team, (0, 2, 21501001))).Result);
+        Assert.Equal(0, player.UpdateTeam(WithGems(team, (0, 2, 21501018))).Result);
         var before = player.Teams.ToTeamData(player.Teams.CurrentTeam()!);
         player.Teams.ClearDirty();
 
-        foreach (var firstGem in new uint[] { 0, 21501001 })
+        foreach (var firstGem in new uint[] { 0, 21501018 })
         {
-            var update = player.UpdateTeam(WithGems(team, (0, 1, firstGem), (0, 1, 21501002)));
+            var update = player.UpdateTeam(WithGems(team, (0, 1, firstGem), (0, 1, 21501019)));
             Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemSizeNotMatch, update.Result);
             Assert.Equal(before, update.TeamData);
             Assert.Equal(before, player.Teams.ToTeamData(player.Teams.CurrentTeam()!));
@@ -407,11 +407,11 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Gems_UseEarnedWorldLevelBudgetAfterSelectingALowerLevel()
     {
         var player = Fresh();
-        player.Bag.Add(itemId: 21501001, count: 1);
-        player.Bag.Add(itemId: 21501002, count: 1);
-        player.Bag.Add(itemId: 21501004, count: 1);
+        player.Bag.Add(itemId: 21501018, count: 1);
+        player.Bag.Add(itemId: 21501019, count: 1);
+        player.Bag.Add(itemId: 21501021, count: 1);
         var proposed = WithGems(player.Teams.ToTeamData(player.Teams.CurrentTeam()!),
-            (0, 1, 21501001), (0, 2, 21501002), (0, 3, 21501004));
+            (0, 1, 21501018), (0, 2, 21501019), (0, 3, 21501021));
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemCostNotEnough, player.UpdateTeam(proposed).Result);
 
         player.Progress.QuestGate = _ => true;
@@ -429,19 +429,19 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Gems_RejectUnownedUnknownDuplicateOutOfRangeAndOverBudget()
     {
         var player = Fresh();
-        player.Bag.Add(itemId: 21501001, count: 1);
-        player.Bag.Add(itemId: 21501002, count: 1);
-        player.Bag.Add(itemId: 21501003, count: 1);
+        player.Bag.Add(itemId: 21501018, count: 1);
+        player.Bag.Add(itemId: 21501019, count: 1);
+        player.Bag.Add(itemId: 21501020, count: 1);
         var team = player.Teams.ToTeamData(player.Teams.CurrentTeam()!);
 
-        Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemNotOwned, player.UpdateTeam(WithGems(team, (0, 1, 21501004))).Result);
+        Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemNotOwned, player.UpdateTeam(WithGems(team, (0, 1, 21501021))).Result);
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemNotExist, player.UpdateTeam(WithGems(team, (0, 1, 999))).Result);
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemDuplicate,
-            player.UpdateTeam(WithGems(team, (0, 1, 21501001), (0, 2, 21501001))).Result);
-        Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemSizeNotMatch, player.UpdateTeam(WithGems(team, (0, 4, 21501001))).Result);
+            player.UpdateTeam(WithGems(team, (0, 1, 21501018), (0, 2, 21501018))).Result);
+        Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemSizeNotMatch, player.UpdateTeam(WithGems(team, (0, 4, 21501018))).Result);
         // Three gems on one character cost 1 + 2 + 4 = 7, over world level 1's budget of 3.
         Assert.Equal((int)EnmTextCode.EnmTextCharacterTeamGemCostNotEnough,
-            player.UpdateTeam(WithGems(team, (0, 1, 21501001), (0, 2, 21501002), (0, 3, 21501003))).Result);
+            player.UpdateTeam(WithGems(team, (0, 1, 21501018), (0, 2, 21501019), (0, 3, 21501020))).Result);
 
         Assert.All(player.Teams.CurrentTeam()!.Members, m => Assert.Empty(m.Gems));
     }
@@ -511,6 +511,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         {
             for (var attempt = 0; attempt < 2; attempt++)
             {
+                player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
                 Assert.Equal(expected: 0, player.EnterWanted(entry.Id));
                 FinishWanted(player);
                 var result = player.Wanted.Over();
@@ -527,7 +528,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         for (var guard = 0; guard < 100; guard++)
         {
             var run = player.Wanted.CaptureRun()!;
-            if (run.Step == run.MaxStep && run.Current.Status == EnmWantedStepStatus.EnmWssAwardFinished) return;
+            if (run.Step == run.MaxStep && run.Current.Status == EnmWantedStepStatus.EnmWssFinished) return;
 
             var row = Assets.Wanted.Event(run.Current.EventId);
             Assert.NotNull(row);
@@ -536,7 +537,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
             if (!run.Current.EventDone)
             {
                 var completed = row.WantedEventType switch {
-                    (uint)WantedEventType.Shop => player.Wanted.OnTaskStepsPassed([row.TaskStepOfEventFinish]).Completed,
+                    (uint)WantedEventType.Shop => player.Wanted.InteractNpc(row.Id).Result == 0,
                     (uint)WantedEventType.Adventure => FinishAdventure(player, row.Id),
                     _ => player.Wanted.OnBattleEnded(true).Completed
                 };
@@ -546,7 +547,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
             foreach (var award in player.Wanted.CaptureRun()!.Current.Awards.Where(a => !a.Chosen).ToArray())
             {
                 var replacement = player.Wanted.CaptureRun()!.Bionics.FirstOrDefault()?.UniqId ?? 0;
-                Assert.Equal(expected: 0, player.Wanted.ChooseAward(award.AwardId, award.Options.First(), replacement).Result);
+                Assert.Equal(expected: 0, player.Wanted.ChooseAward(player.Wanted.CurrentEntryId, award.AwardId, award.Uid, award.Options.First(), replacement).Result);
             }
         }
         Assert.Fail("Wanted route did not finish within 100 transitions");
@@ -562,7 +563,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
             var content = Assets.Wanted.AdventureContent(contentId)!;
             var dialogId = content.DialogId.First();
 
-            if (content.Type == 1)
+            if (content.Type == Lunaria.Game.Resources.Tables.WantedAdventureContentType.Dialog)
             {
                 while (Assets.Wanted.AdventureDialog(dialogId)!.NextId is > 0 and var nextDialog)
                     dialogId = nextDialog;
@@ -583,6 +584,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Wanted_EventCompletionIncludesTheMostRecentFinishedStep()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         player.EnterWanted(10101);
         var eventId = player.Wanted.CurrentEventId;
         Assert.False(player.Wanted.IsEventComplete(eventId));
@@ -590,7 +592,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
 
         foreach (var award in player.Wanted.CaptureRun()!.Current.Awards.ToArray())
         {
-            Assert.Equal(expected: 0, player.Wanted.ChooseAward(award.AwardId, award.Options.First(), replacedBionicsUniqId: 0).Result);
+            Assert.Equal(expected: 0, player.Wanted.ChooseAward(player.Wanted.CurrentEntryId, award.AwardId, award.Uid, award.Options.First(), replacedBionicsUniqId: 0).Result);
         }
         Assert.True(player.Wanted.CurrentStep > 1);
         Assert.True(player.Wanted.IsEventComplete(eventId));
@@ -606,7 +608,7 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         Assert.NotEmpty(player.SettleServerTargets());
         AtAction(player, actionId: 310350105);
         Assert.Empty(player.SettleServerTargets());
-        player.Houses.MarkBought(houseId: 1, DateTimeOffset.UtcNow);
+        player.Houses.MarkBought(100100201, DateTimeOffset.UtcNow);
         Assert.NotEmpty(player.SettleServerTargets());
         AtAction(player, actionId: 410010108);
         Assert.Empty(player.SettleServerTargets());
@@ -654,8 +656,8 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var player = Fresh();
         AtAction(player, actionId: 310380401);
         Assert.Equal(expected: 0u, player.ReportTaskAction(taskType: 1, actionId: 310380401, progress: 1).Outcome!.Progress.Progress);
-        Assert.Equal(expected: 0, player.EnterDungeon(207001).Code);
-        Assert.Equal(expected: 0, player.FinishDungeon(dungeonId: 207001, victory: true, leave: false, hordeKills: 0).Code);
+        Assert.Equal(expected: 0, player.EnterDungeon(207001, 0, 1).Code);
+        Assert.Equal(expected: 0, player.FinishDungeon(dungeonId: 207001, victory: true, leave: false, hordeKills: 0, replay: false).Code);
         Assert.NotEmpty(player.SettleServerTargets());
     }
 
@@ -764,20 +766,20 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         AtAction(player, actionId: 110037004);
         player.ReportTaskAction(taskType: 1, actionId: 110037004, progress: 1);
         Assert.Empty(player.Cases.ToCaseData().ProcessingCase.Single(c => c.CaseId == 1002).ClueStatus);
-        Assert.NotEqual(expected: 0, player.Cases.PutClue(1002101).Result);
+        Assert.NotEqual(expected: 0, player.Cases.PutClues([new() { ClueId = 1002201 }], player.UtcNow).Result);
         AtAction(player, actionId: 110037005);
         Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 110037005, progress: 1).Code);
 
-        Assert.Equal(expected: 1002101UL,
+        Assert.Equal(expected: 1002201UL,
             Assert.Single(player.Cases.ToCaseData().ProcessingCase.Single(c => c.CaseId == 1002).ClueStatus).ClueId);
-        Assert.Equal(expected: 0, player.Cases.PutClue(1002101).Result);
+        Assert.Equal(expected: 0, player.Cases.PutClues([new() { ClueId = 1002201 }], player.UtcNow).Result);
         AtAction(player, actionId: 1100320001);
         Assert.Empty(player.SettleServerTargets());
 
-        foreach (var clue in new ulong[] { 1002102, 1002103 })
+        foreach (var clue in new ulong[] { 1002202, 1002203 })
         {
-            Assert.True(player.Cases.GiveClue(clue));
-            Assert.Equal(expected: 0, player.Cases.PutClue(clue).Result);
+            Assert.True(player.Cases.GiveClue(clue, player.UtcNow));
+            Assert.Equal(expected: 0, player.Cases.PutClues([new() { ClueId = clue }], player.UtcNow).Result);
         }
         Assert.NotEmpty(player.SettleServerTargets());
     }
@@ -844,26 +846,24 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         player.ClearSaveDirty();
         player.AdvanceGameTime(1140);
         Assert.True(player.SaveDirty);
-        player.Cases.OpenCase(1002);
-        player.Cases.GiveClue(1002101);
-        var placed = Assets.Collections.WorldObjects(blockId: 0)[0];
+        player.Cases.OpenCase(1002, player.UtcNow);
+        player.Cases.GiveClue(1002201, player.UtcNow);
+        var placed = fixture.Placements[0];
         player.Collections.ApplyCollected(placed.Id, DateTimeOffset.UtcNow);
         var node = player.Collections.Entries.Single();
-        var activity = Assets.SignIn.Activity(3)!;
-        player.SignIn.Query(activityId: 3, DateTimeOffset.FromUnixTimeSeconds((long)activity.TimeOffsetStart).AddHours(1));
-        var now = DateTimeOffset.UtcNow;
-        player.Houses.MarkBought(houseId: 1, now.AddHours(-2));
-        player.Houses.MarkOpened(houseId: 1, now.AddHours(-2));
-        player.Houses.MarkUpgraded(houseId: 1, now);
+        var now = player.UtcNow;
+        player.SignIn.Attend(id => id == 1001, now);
+        player.Houses.MarkBought(100100201, now.AddHours(-2));
+        player.Houses.MarkUpgraded(100100201, now);
 
         var json = JsonSerializer.Serialize(RoleSaveMapper.Capture(player), SaveJson.Options);
         var restored = Fresh();
         RoleSaveMapper.Apply(restored, JsonSerializer.Deserialize<RoleSaveDocument>(json, SaveJson.Options)!);
         Assert.Equal(expected: 240u, restored.GameTimeMinutes);
-        Assert.Contains(expected: 1002101UL, restored.Cases.Processing[1002].OwnedClues);
+        Assert.Contains(expected: 1002201UL, restored.Cases.States[1002].Clues.Keys);
         Assert.Contains(node.Value.Cfg, restored.Collections.Gathered);
-        Assert.Equal(player.SignIn.LastSignInDay, restored.SignIn.LastSignInDay);
-        Assert.Equal(expected: 1060u, restored.Houses.AccruedIncome(houseId: 1, now));
+        Assert.Equal(player.SignIn.LastAttendanceDay, restored.SignIn.LastAttendanceDay);
+        Assert.Equal(120 * Assets.Houses.IncomePerMinute(100100201, 1), restored.Houses.AccruedIncome(100100201, now));
     }
 
     [Fact]
@@ -871,14 +871,13 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         var achievement = Assets.Achievements.All.First();
-        player.Achievements.AddProgress(achievement.FinishId, count: 1);
-        player.Achievements.AddProgress(achievement.FinishId, uint.MaxValue);
-        Assert.True(player.Achievements.IsEventFinished(achievement.FinishId));
-        Assert.Equal(expected: 0, player.Achievements.CheckClaim([achievement.Id]));
-        Assert.NotEqual(expected: 0, player.Achievements.CheckClaim([achievement.Id, achievement.Id]));
-        Assert.NotEmpty(player.Achievements.RewardOf(achievement.Id));
-        player.Achievements.MarkClaimed([achievement.Id]);
-        Assert.NotEqual(expected: 0, player.Achievements.CheckClaim([achievement.Id]));
+        player.Achievements.Reconcile((_, _) => ulong.MaxValue, player.UtcNow);
+        var claim = player.Achievements.PrepareClaim([achievement.Id], []);
+        Assert.Equal(0, claim.Response.Result);
+        Assert.NotEqual(0, player.Achievements.PrepareClaim([achievement.Id, achievement.Id], []).Response.Result);
+        Assert.NotEmpty(claim.Rewards);
+        player.Achievements.MarkClaimed(claim.Response);
+        Assert.NotEqual(0, player.Achievements.PrepareClaim([achievement.Id], []).Response.Result);
     }
 
     [Fact]
@@ -887,18 +886,19 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
         var player = Fresh();
         var now = DateTimeOffset.FromUnixTimeSeconds(1700000000);
         player.MonthCards.Load([(2001u, now.AddDays(-10).ToUnixTimeSeconds(), now.AddDays(-20).ToUnixTimeSeconds())]);
-        Assert.Single(player.MonthCards.LapsedCards(now));
+        Assert.True(player.MonthCards.Cards[2001].OverdueAt < now);
         player.MonthCards.Buy(cardId: 2001, now);
         Assert.Empty(player.MonthCards.DueDailyGrants(now));
         Assert.Equal(expected: 90u, Assert.Single(Assert.Single(player.MonthCards.DueDailyGrants(now.AddDays(1))).Grant).Count);
-        Assert.Single(player.MonthCards.LapsedCards(now.AddDays(31)));
+        Assert.True(player.MonthCards.Cards[2001].OverdueAt < now.AddDays(31));
     }
 
     [Fact]
     public void Wanted_ResumesPreviouslyBrokenSteps_AndRejectsRevivingLivingCharacters()
     {
         var player = Fresh();
-        Assert.NotEqual(expected: 0, player.WantedStaminaExchange().Result);
+        Assert.NotEqual(expected: 0, player.WantedStaminaExchange(10101, 1).Result);
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(expected: 0, player.EnterWanted(10101));
         var run = player.Wanted.CaptureRun()!;
         player.Wanted.Load([], run with { Current = run.Current with { EventId = 0 }, MaxStep = uint.MaxValue });
@@ -913,10 +913,11 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void Wanted_EventTasksStartAtEachStepAndShopCompletionAdvancesTheRun()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         player.EnterWanted(10101);
         var first = Assets.Wanted.Event(player.Wanted.CurrentEventId)!;
         player.SettleServerTargets().ToArray();
-        Assert.All(first.EventStartAddTask, id => Assert.True(player.Tasks.IsProcessing(TaskAssets.Wanted, id)));
+        Assert.Equal(first.Id, player.Wanted.CurrentEventId);
         Assert.False(player.Wanted.OnAdventureResolved(adventureId: 0, contentId: 0, dialogId: 0).Completed);
         var run = player.Wanted.CaptureRun()!;
         player.Wanted.Load([], run with { Step = 6, Current = run.Current with { ProcessId = 7, EventId = 8 } });

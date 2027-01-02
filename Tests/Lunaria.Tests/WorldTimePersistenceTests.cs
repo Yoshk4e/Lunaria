@@ -86,7 +86,7 @@ public sealed partial class RoleSessionTests
         var ctx = Context(outbound);
         var before = ctx.Player.GameTimeMinutes;
         var reply = await DispatchReplyAsync(ctx, outbound, new CSGameTimeSetupReq {
-            PassTime = 100, Weather = (uint)WeatherType.Foggy
+            SlipToTime = 100, Weather = (uint)WeatherType.Foggy
         }, SCGameTimeSetupRes.Parser);
         Assert.NotEqual(0, reply.Result);
         Assert.Equal(before, ctx.Player.GameTimeMinutes);

@@ -6,19 +6,19 @@ namespace Lunaria.Tests;
 public sealed partial class RoleSessionTests
 {
     [Fact]
-    public async Task RedPointRead_AloneTriggersPersistenceAndRemainsRoleScoped()
+    public async Task RedPointChange_AloneTriggersPersistenceAndRemainsRoleScoped()
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         await _store.SaveAsync(ctx.Player);
-        ctx.Player.RedPoints.MarkExchangeActivityRead();
+        ctx.Player.RedPoints.Add(42);
         Assert.True(ctx.Player.SaveDirty);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
-        Assert.False(ctx.Player.RedPoints.ExchangeActivityRead);
+        Assert.DoesNotContain(42u, ctx.Player.RedPoints.Static);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.True(ctx.Player.RedPoints.ExchangeActivityRead);
+        Assert.Contains(42u, ctx.Player.RedPoints.Static);
         ctx.Player.RedPoints.ClearDirty();
-        ctx.Player.RedPoints.MarkExchangeActivityRead();
+        ctx.Player.RedPoints.Add(42);
         Assert.False(ctx.Player.RedPoints.IsDirty);
     }
 
@@ -28,12 +28,12 @@ public sealed partial class RoleSessionTests
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var now = DateTimeOffset.UtcNow;
-        var guide = _assets.Guides.All.First();
-        Assert.True(ctx.Player.Guides.Unlock(guide, now.ToUnixTimeSeconds()));
+        var guide = _assets.Guides.All.First(id => _assets.Guides.ConditionOf(id) == 0);
+        Assert.False(ctx.Player.Guides.IsRead(guide));
         Assert.Equal(guide, Assert.Single(ctx.Player.ReadGuides([guide]).Changed));
         var deadline = ctx.Player.Cooldowns.Start(1, 3600, now);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
-        Assert.False(ctx.Player.Guides.IsUnlocked(guide));
+        Assert.False(ctx.Player.Guides.IsRead(guide));
         Assert.Equal(DateTimeOffset.UnixEpoch, ctx.Player.Cooldowns.ReadyAt(1));
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         Assert.Equal(EnmGuideState.Readed, Assert.Single(ctx.Player.Guides.InfosOf([guide])).State);

@@ -23,34 +23,29 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         player.GrantRewards([new ItemGrant(12031001, 2)], EnmItemReason.EnmItemChangeNormal);
-        var inventory = player.InventoryItems().Where(i => i.MotiveData is not null).ToArray();
-        Assert.Equal(2, inventory.Length);
-        Assert.Equal(2, inventory.Select(i => i.BindId).Distinct().Count());
-        Assert.All(inventory, item => {
-            Assert.Equal(item.BindId, item.MotiveData.MotiveUniqId);
-            Assert.Equal(1u, item.ItemNum);
-        });
-        var acquired = player.DrainGameplayChanges().OfType<SCItemBagChangeNtf>().SelectMany(n => n.Items).ToArray();
-        Assert.Equal(inventory.Select(i => i.BindId).Order(), acquired.Select(i => i.BindId).Order());
+        var inventory = player.Motives.ListData();
+        Assert.Equal(2, inventory.Count);
+        var ids = inventory.Select(i => i.MotiveUniqId).ToArray();
+        Assert.Equal(2, ids.Distinct().Count());
+        var acquired = player.DrainGameplayChanges().OfType<SCMotiveAddNtf>().SelectMany(n => n.MotiveElems);
+        Assert.Equal(ids.Order(), acquired.Select(i => i.MotiveUniqId).Order());
 
-        var first = inventory[0].BindId;
-        var second = inventory[1].BindId;
+        var first = ids[0];
+        var second = ids[1];
         var character = player.Characters.All.First().InstId;
         Assert.Equal(0, player.EquipMotive(first, character));
-        Assert.Equal(first, Assert.Single(player.DrainGameplayChanges().OfType<SCItemBagChangeNtf>()).Items.Single().BindId);
+        Assert.Equal(first, Assert.Single(player.DrainGameplayChanges().OfType<SCMotiveAddNtf>()).MotiveElems.Single().MotiveUniqId);
         Assert.Equal(0, player.SetMotiveLock(first, true));
-        Assert.Single(player.DrainGameplayChanges().OfType<SCItemBagChangeNtf>());
+        Assert.Single(player.DrainGameplayChanges().OfType<SCMotiveAddNtf>());
         Assert.NotEqual(0, player.DecomposeMotives([first]).Code);
         Assert.Empty(player.DrainGameplayChanges());
 
         Assert.Equal(0, player.DecomposeMotives([second]).Code);
-        var removed = Assert.Single(player.DrainGameplayChanges().OfType<SCItemBagChangeNtf>()
-            .SelectMany(n => n.Items), i => i.BindId == second);
-        Assert.Equal(0u, removed.ItemNum);
-        Assert.Equal(second, removed.MotiveData.MotiveUniqId);
-        Assert.Equal(first, Assert.Single(player.InventoryItems(), i => i.MotiveData is not null).BindId);
+        var removed = Assert.Single(player.DrainGameplayChanges().OfType<SCMotiveRemoveNtf>());
+        Assert.Equal(second, Assert.Single(removed.MotiveUniqIds));
+        Assert.Equal(first, Assert.Single(player.Motives.ListData()).MotiveUniqId);
         Assert.Equal(0, player.UnequipMotive(first, character));
-        Assert.Single(player.DrainGameplayChanges().OfType<SCItemBagChangeNtf>());
+        Assert.Single(player.DrainGameplayChanges().OfType<SCMotiveAddNtf>());
     }
 
     [Fact]
@@ -61,9 +56,9 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
         var ids = player.Motives.All.Select(m => m.UniqId).ToArray();
         player.DrainGameplayChanges();
         Assert.Equal(0, player.RefineMotive(ids[0], [ids[1]]).Code);
-        var changes = player.DrainGameplayChanges().OfType<SCItemBagChangeNtf>().SelectMany(n => n.Items).ToArray();
-        Assert.Equal(1u, Assert.Single(changes, i => i.BindId == ids[0]).ItemNum);
-        Assert.Equal(0u, Assert.Single(changes, i => i.BindId == ids[1]).ItemNum);
+        var changes = player.DrainGameplayChanges();
+        Assert.Equal(ids[0], Assert.Single(changes.OfType<SCMotiveAddNtf>()).MotiveElems.Single().MotiveUniqId);
+        Assert.Equal(ids[1], Assert.Single(changes.OfType<SCMotiveRemoveNtf>()).MotiveUniqIds.Single());
         Assert.Single(player.Motives.All);
     }
 
@@ -77,15 +72,15 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
         var player = Fresh();
         player.Progress.Load(1, 0, 0, 240, DateTimeOffset.UtcNow);
         const uint dungeonId = 201001;
-        Assert.Equal(0, player.EnterDungeon(dungeonId).Code);
-        var eventId = fixture.Data.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, dungeonId).First();
-        var result = player.FinishDungeon(dungeonId, victory, leave, 0);
+        Assert.Equal(0, player.EnterDungeon(dungeonId, 0, 1).Code);
+        var requirement = fixture.Data.Unlocks.ArgEvents(GlobalEventSub.DungeonCount, dungeonId).First();
+        var result = player.FinishDungeon(dungeonId, victory, leave, 0, replay: false);
         Assert.Equal(0, result.Code);
         Assert.Equal(expectedClears, player.Dungeons.Finishes.GetValueOrDefault(dungeonId));
-        Assert.Equal(expectedClears, player.Achievements.ProgressOf(eventId));
+        Assert.Equal(expectedClears, player.GlobalEvents.Value(requirement.SubType, requirement.Args));
         if (leave) Assert.Null(result.Delivery);
-        Assert.NotEqual(0, player.FinishDungeon(dungeonId, victory, leave, 0).Code);
-        Assert.Equal(expectedClears, player.Achievements.ProgressOf(eventId));
+        Assert.NotEqual(0, player.FinishDungeon(dungeonId, victory, leave, 0, replay: false).Code);
+        Assert.Equal(expectedClears, player.GlobalEvents.Value(requirement.SubType, requirement.Args));
     }
 
     [Fact]
@@ -102,11 +97,11 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
         Assert.Equal(0, player.LeaveBattle(report).Result);
         Assert.Equal(hp, player.Characters.Hp(character));
         Assert.Empty(player.DrainGameplayChanges());
-        Assert.Equal(0, player.Battles.Enter(report.BattleType, 1, 0, default));
+        Assert.Equal(0, player.Battles.Enter(new(report.BattleType, 1, 0, default, false, false)));
         Assert.Equal(0, player.LeaveBattle(report).Result);
         Assert.Equal(hp, player.Characters.Hp(character));
-        Assert.Equal(0, player.Battles.Enter(report.BattleType, 1, 0, default));
-        Assert.Equal(0, player.Battles.Start(report.BattleType, 1));
+        Assert.Equal(0, player.Battles.Enter(new(report.BattleType, 1, 0, default, false, false)));
+        Assert.Equal(0, player.Battles.Start(report.BattleType, 1, 0));
         var wrong = report.Clone();
         wrong.BattleFieldId = 2;
         Assert.NotEqual(0, player.LeaveBattle(wrong).Result);
@@ -125,8 +120,8 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
     public void BattleReports_PatrolLeaveMayCarryIdentifiersTheEntryOmitted()
     {
         var player = Fresh();
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypePatrol, 109100101, 0, default));
-        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypePatrol, 109100101));
+        Assert.Equal(0, player.Battles.Enter(new(EBattleType.EnmBattleTypePatrol, 109100101, 0, default, false, false)));
+        Assert.Equal(0, player.Battles.Start(EBattleType.EnmBattleTypePatrol, 109100101, 0));
         var report = new CSLeaveBattle {
             BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = 109100101,
             BattleInstId = 3700101, MonsterFromType = EnmMonsterFromType.EmonsterFromTable,
@@ -134,10 +129,10 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
         };
         Assert.Equal(0, player.LeaveBattle(report).Result);
         Assert.Null(player.Battles.Current);
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypePatrol, 109101201, 0, default));
+        Assert.Equal(0, player.Battles.Enter(new(EBattleType.EnmBattleTypePatrol, 109101201, 0, default, false, false)));
 
         player.Battles.Leave(EBattleType.EnmBattleTypePatrol, 109101201, false);
-        Assert.Equal(0, player.Battles.Enter(EBattleType.EnmBattleTypePatrol, 109101201, 7, EnmMonsterFromType.EmonsterFromTask));
+        Assert.Equal(0, player.Battles.Enter(new(EBattleType.EnmBattleTypePatrol, 109101201, 7, EnmMonsterFromType.EmonsterFromTask, false, false)));
         var mismatched = report.Clone();
         mismatched.BattleFieldId = 109101201;
         Assert.NotEqual(0, player.LeaveBattle(mismatched).Result);
@@ -207,8 +202,8 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
     {
         var player = Fresh();
         const uint field = 109100101;
-        Assert.Equal(0, player.EnterBattle(EBattleType.EnmBattleTypePatrol, field, enteredInstance, enteredSource));
-        Assert.Equal(0, player.StartBattle(EBattleType.EnmBattleTypePatrol, field));
+        Assert.Equal(0, player.EnterBattle(new() { BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field, BattleInstId = enteredInstance, MonsterFromType = enteredSource }));
+        Assert.Equal(0, player.StartBattle(new() { BattleUid = player.CurrentBattle!.Uid, BattleType = EBattleType.EnmBattleTypePatrol, BattleFieldId = field }));
         var battle = player.CurrentBattle;
 
         var result = player.LeaveBattle(new CSLeaveBattle {
@@ -242,21 +237,22 @@ public sealed class ServerCorrectnessTests(BundledGameplayFixture fixture)
     public void WantedRedemption_UsesFixedTableCost_AndPreservesUnspentStamina()
     {
         var player = Fresh();
+        player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
         Assert.Equal(0, player.EnterWanted(10101));
         var entry = fixture.Data.Wanted.Entry(10101)!;
         var price = fixture.Data.Wanted.Poster(entry.WantedPosterId)!.OptionalAwardCost;
         Assert.Equal(60u, price);
         player.Progress.Load(1, 0, 0, (int)price + 17, DateTimeOffset.UtcNow);
-        Assert.NotEqual(0, player.WantedStaminaExchange().Result);
+        Assert.NotEqual(0, player.WantedStaminaExchange(10101, 1).Result);
         Assert.True(player.Wanted.OnBattleEnded(true).Completed);
-        var bought = player.WantedStaminaExchange();
+        var bought = player.WantedStaminaExchange(10101, 1);
         Assert.Equal(0, bought.Result);
         Assert.Equal(price, bought.SpentStamina);
         Assert.Equal(17, player.Progress.Stamina);
         Assert.True(bought.Delivery.HasChanges);
         Assert.DoesNotContain(bought.Delivery.Credited, grant => grant.ItemId == fixture.Data.Items.CurrencyItemFor(13));
         player.DrainGameplayChanges();
-        Assert.NotEqual(0, player.WantedStaminaExchange().Result);
+        Assert.NotEqual(0, player.WantedStaminaExchange(10101, 1).Result);
         Assert.Equal(17, player.Progress.Stamina);
         Assert.Empty(player.DrainGameplayChanges());
     }

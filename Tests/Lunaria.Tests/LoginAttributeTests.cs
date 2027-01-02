@@ -184,7 +184,7 @@ public sealed partial class RoleSessionTests
         var balance = ctx.Player.Wallet.Balance(1);
         // A persistence attempt would open a new empty in-memory database and fail.
         _connection.Close();
-        var reply = await DispatchReplyAsync(ctx, outbound, new CSGameTimeSetupReq { PassTime = 100 }, SCGameTimeSetupRes.Parser);
+        var reply = await DispatchReplyAsync(ctx, outbound, new CSGameTimeSetupReq { SlipToTime = 100 }, SCGameTimeSetupRes.Parser);
         Assert.Equal(LoginRequired, reply.Result);
         Assert.Equal(balance, ctx.Player.Wallet.Balance(1));
         Assert.False(ctx.PersistenceFaulted);

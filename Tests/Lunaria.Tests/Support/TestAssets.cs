@@ -7,7 +7,7 @@ public sealed partial class TestAssets : IDisposable
 {
     public const uint CharacterId = 1001;
     public const uint UnknownCharacterId = 4004;
-    public const uint PricedGroup = 11;
+    public const uint PricedGroup = 10011;
     public const uint LockedGroup = 15;
     public const uint MaterialItem = 900;
     public const uint BreakItem = 901;
@@ -16,7 +16,7 @@ public sealed partial class TestAssets : IDisposable
     public const uint UnknownItem = 999;
     public const uint CurrencyItem = 1;
     public const int CoinMoneyType = 1;
-    public const int UnknownMoneyType = 7;
+    public const int UnknownMoneyType = int.MaxValue;
     public const ulong StarterMap = 100;
     public const ulong SecondMap = 200;
     public const ulong ClientOnlyMap = 300;
@@ -28,11 +28,11 @@ public sealed partial class TestAssets : IDisposable
     public const uint SecondGuide = 20002;
     public const uint UnknownGuide = 39999;
 
-    public const uint CapAtBreakZero = 3;
+    public const uint CapAtBreakZero = 20;
 
-    public const uint CapAtBreakOne = 5;
+    public const uint CapAtBreakOne = 30;
 
-    public const uint BreakWorldLevel = 2;
+    public const uint BreakWorldLevel = 1;
 
     private readonly string _root = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
 
@@ -46,15 +46,20 @@ public sealed partial class TestAssets : IDisposable
 
         var bundled = Path.Combine(directory?.FullName ?? throw new DirectoryNotFoundException("Bundled tables not found"), "assets",
             "tables");
-        var policy = JsonNode.Parse(File.ReadAllText(Path.Combine(directory.FullName, "assets", "gameplay-policy.json")))!;
-        foreach (var (_, rule) in policy["wanted"]!["awards"]!.AsObject())
-            if (rule?["currency"] is not null) rule["currency"] = nameof(MoneyType.Coins);
-        File.WriteAllText(Path.Combine(_root, "gameplay-policy.json"), policy.ToJsonString());
+        var assets = Path.Combine(directory.FullName, "assets");
+        foreach (var file in Directory.EnumerateFiles(assets, "*.json"))
+            File.Copy(file, Path.Combine(_root, Path.GetFileName(file)));
 
         foreach (var file in Directory.EnumerateFiles(bundled, "*.json"))
         {
             File.Copy(file, Path.Combine(tables.FullName, Path.GetFileName(file)));
         }
+        var banners = JsonNode.Parse(File.ReadAllText(Path.Combine(_root, "banners.json")))!;
+        banners["rules"]!["StandardCharacter"]!["dailyDrawLimit"] = 100;
+        File.WriteAllText(Path.Combine(_root, "banners.json"), banners.ToJsonString());
+        var pools = JsonNode.Parse(File.ReadAllText(Path.Combine(tables.FullName, "C_GachaTable.json")))!;
+        pools["C_GachaTable"]!["1001"]!["rebateGroupId"] = 1001;
+        File.WriteAllText(Path.Combine(tables.FullName, "C_GachaTable.json"), pools.ToJsonString());
         WriteTables(tables);
         WriteSystemTables(tables);
 
@@ -77,7 +82,7 @@ public sealed partial class TestAssets : IDisposable
     }
 
     /// <summary>Use mergeOverBundled when other tables still reference bundled rows.</summary>
-    private static void Write(DirectoryInfo dir, string file, string json, bool mergeOverBundled = false)
+    private static void Write(DirectoryInfo dir, string file, string json, bool mergeOverBundled = true)
     {
         var path = Path.Combine(dir.FullName, file);
 

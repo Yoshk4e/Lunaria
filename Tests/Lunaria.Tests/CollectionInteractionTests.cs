@@ -18,7 +18,7 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     private static readonly DateTimeOffset Now = new(2026, 10, 2, 12, 0, 0, TimeSpan.Zero);
     private GameData Assets => fixture.Data;
 
-    private PWorldCollectObjTable Herb => Assets.Collections.WorldObjects(0)
+    private PWorldCollectObjTable Herb => fixture.Placements
         .First(row => row.TemplateId == 1010101 && row.CollectUnlockType == 0);
 
     private Player At(PWorldCollectObjTable placed, ulong? map = null)
@@ -47,11 +47,11 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
             player.Tasks.Load([(TaskAssets.QuestMain, 41001u, step, Array.Empty<(ulong, uint, uint)>().AsEnumerable())], []);
 
         AtStep(4100107);
-        Assert.DoesNotContain(player.GetCollections(block, Now), item => item.UniqId == uniq);
-        Assert.Equal((int)EnmTextCode.EnmTextCollectionCondUnmeet, player.Collect(uniq, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.DoesNotContain(player.GetCollections([block], false, Now), item => item.UniqId == uniq);
+        Assert.Equal((int)EnmTextCode.EnmTextCollectionCondUnmeet, player.Collect(uniq, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
 
         AtStep(4100108);
-        var sent = Assert.Single(player.GetCollections(block, Now), item => item.UniqId == uniq);
+        var sent = Assert.Single(player.GetCollections([block], false, Now), item => item.UniqId == uniq);
         Assert.Equal(EnmCollectionFromType.EcollectFromTask, sent.FromType);
         Assert.Equal((30000u, EnmCollectionStatus.EcsCanCollect), (sent.CfgId, sent.Status));
         Assert.Equal((129459, 29502, 32317), (sent.Location.X, sent.Location.Y, sent.Location.Z));
@@ -59,15 +59,15 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
         Assert.NotNull(sent.FromLocation);
         Assert.Single(player.TaskCollectionChanges([(TaskAssets.QuestMain, 41001u)])!.NtfList);
 
-        Assert.Equal(0, player.Collect(uniq, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.Equal(0, player.Collect(uniq, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
         player.SettleServerTargets();
         Assert.NotEqual(4100108ul, player.Tasks.Processing[(TaskAssets.QuestMain, 41001u)].CurrentStep.StepId);
     }
 
     [Theory]
-    [InlineData(EnmCollectionOp.EnCollectionOpCollect)]
-    [InlineData(EnmCollectionOp.EnCollectionOpDestroy)]
-    public void DistantPlacement_CannotBeCollectedOrDestroyed(EnmCollectionOp op)
+    [InlineData(ENU_COLLECTION_OP.EnCollectionOpCollect)]
+    [InlineData(ENU_COLLECTION_OP.EnCollectionOpDestroy)]
+    public void DistantPlacement_CannotBeCollectedOrDestroyed(ENU_COLLECTION_OP op)
     {
         var placed = Herb;
         var player = At(placed);
@@ -83,7 +83,7 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     [Fact]
     public void SmallInteractionRadius_StillAcceptsAnAbsorbWithinTheUnlockRange()
     {
-        var placed = Assets.Collections.WorldObjects(0).First(row =>
+        var placed = fixture.Placements.First(row =>
             Assets.Collections.Get(row.TemplateId) is { Radius: > 0 } template
             && template.Radius < Assets.GlobalConfig.UnlockCollectionRange
             && row.CollectUnlockType == 0 && Assets.Collections.CanResolveRewards(row.TemplateId));
@@ -92,16 +92,16 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
         player.Map.Load(placed.BlockId, Assets.Starter.Savepoint, [], [],
             (position.X + Assets.GlobalConfig.UnlockCollectionRange - 1, position.Y, position.Z));
 
-        Assert.Equal(0, player.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.Equal(0, player.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
     }
 
     [Theory]
-    [InlineData(EnmCollectionOp.EnCollectionOpCollect)]
-    [InlineData(EnmCollectionOp.EnCollectionOpDestroy)]
-    public void MatchingCoordinatesOnAnotherLevel_DoNotAllowInteraction(EnmCollectionOp op)
+    [InlineData(ENU_COLLECTION_OP.EnCollectionOpCollect)]
+    [InlineData(ENU_COLLECTION_OP.EnCollectionOpDestroy)]
+    public void MatchingCoordinatesOnAnotherLevel_DoNotAllowInteraction(ENU_COLLECTION_OP op)
     {
         var placed = Herb;
-        var foreignMap = Assets.Collections.WorldObjects(0)
+        var foreignMap = fixture.Placements
             .First(row => Assets.Maps.Map(row.BlockId)?.LevelPath != Assets.Maps.Map(placed.BlockId)?.LevelPath).BlockId;
         var player = At(placed, foreignMap);
 
@@ -111,14 +111,14 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(EnmCollectionOp.EnCollectionOpCollect)]
-    [InlineData(EnmCollectionOp.EnCollectionOpDestroy)]
-    public void LockedPlacement_RemainsLockedAfterListingAndLoading(EnmCollectionOp op)
+    [InlineData(ENU_COLLECTION_OP.EnCollectionOpCollect)]
+    [InlineData(ENU_COLLECTION_OP.EnCollectionOpDestroy)]
+    public void LockedPlacement_RemainsLockedAfterListingAndLoading(ENU_COLLECTION_OP op)
     {
-        var placed = Assets.Collections.WorldObjects(0).First(row => row.CollectUnlockType == CollectUnlockType.BattleWin);
+        var placed = fixture.Placements.First(row => row.CollectUnlockType == CollectUnlockType.BattleWin);
         var player = At(placed);
         Assert.Equal(EnmCollectionStatus.EcsLock,
-            player.GetCollections(placed.BlockId, Now).Single(row => row.UniqId == placed.Id).Status);
+            player.GetCollections([placed.BlockId], false, Now).Single(row => row.UniqId == placed.Id).Status);
         Assert.NotEqual(0, player.Collect(placed.Id, op, Now).Code);
         Assert.Empty(player.Collections.Entries);
 
@@ -132,11 +132,11 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     public void NearbyPlacement_InAnotherSubregionOnTheSameLevel_CanBeCollected()
     {
         var placed = Herb;
-        var otherBlock = Assets.Collections.WorldObjects(0).First(row => row.BlockId != placed.BlockId
+        var otherBlock = fixture.Placements.First(row => row.BlockId != placed.BlockId
             && Assets.Maps.Map(row.BlockId)?.LevelPath == Assets.Maps.Map(placed.BlockId)?.LevelPath).BlockId;
         var player = At(placed, otherBlock);
 
-        var result = player.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, Now);
+        var result = player.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now);
 
         Assert.Equal(0, result.Code);
         Assert.Equal(1u, player.OwnedItemCount(41030001));
@@ -146,7 +146,7 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     /// <summary>A placed object of this template whose sub-region has a gather objective listing it.</summary>
     private (PWorldCollectObjTable Placed, ulong SubRegion, uint Sequence) GatherObjective(uint template, uint minimum)
     {
-        foreach (var row in Assets.Collections.WorldObjects(0).Where(row => row.TemplateId == template && row.CollectUnlockType == 0))
+        foreach (var row in fixture.Placements.Where(row => row.TemplateId == template && row.CollectUnlockType == 0))
         foreach (var subRegion in Assets.RegionProgress.SubRegionsOfBlock(row.BlockId))
         foreach (var id in Assets.RegionProgress.Sequences(subRegion))
         {
@@ -162,10 +162,10 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     {
         var (placed, subRegion, sequence) = GatherObjective(1010101, minimum: 2);
         var player = At(placed);
-        Assert.Equal(0, player.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.Equal(0, player.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
         var later = Now.AddDays(8);
         Assert.True(player.Collections.TryRefreshOne(placed.Id, later));
-        Assert.Equal(0, player.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, later).Code);
+        Assert.Equal(0, player.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, later).Code);
 
         Assert.Equal(2u, player.RegionProgress.Subregions[subRegion].Sequences[sequence]);
         Assert.All(player.RegionProgress.Subregions.Where(pair => pair.Key != subRegion), pair =>
@@ -178,7 +178,7 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     {
         var (placed, subRegion, sequence) = GatherObjective(200, minimum: 2);
         var player = At(placed);
-        Assert.Equal(0, player.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.Equal(0, player.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
         var saved = RoleSaveMapper.Capture(player);
         // Older saves counted distinct templates gathered anywhere and had no gather_counts flag.
         var old = saved with { RegionProgress = new RoleSaveDocument.RegionProgressSave {
@@ -197,14 +197,14 @@ public sealed class CollectionInteractionTests(BundledGameplayFixture fixture)
     [Fact]
     public void OpenedChest_CannotGrantAgainAfterSaveReload()
     {
-        var placed = Assets.Collections.WorldObjects(0).First(row => row.TemplateId == 202 && row.CollectUnlockType == 0);
+        var placed = fixture.Placements.First(row => row.TemplateId == 202 && row.CollectUnlockType == 0);
         var player = At(placed);
-        Assert.Equal(0, player.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.Equal(0, player.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
         var saved = RoleSaveMapper.Capture(player);
         var restored = At(placed);
         RoleSaveMapper.Apply(restored, saved);
 
-        Assert.NotEqual(0, restored.Collect(placed.Id, EnmCollectionOp.EnCollectionOpCollect, Now.AddDays(8)).Code);
+        Assert.NotEqual(0, restored.Collect(placed.Id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now.AddDays(8)).Code);
         Assert.Equal(EnmCollectionStatus.EcsDestroyed, restored.CollectionData(placed.Id)!.Status);
         Assert.Empty(restored.DrainGameplayChanges());
     }
@@ -232,7 +232,7 @@ public sealed class CollectionRewardValidationTests(TestAssets fixture)
         var player = Fresh();
         var before = player.InventoryItems();
 
-        var result = player.Collect(id, EnmCollectionOp.EnCollectionOpCollect, Now);
+        var result = player.Collect(id, ENU_COLLECTION_OP.EnCollectionOpCollect, Now);
 
         Assert.NotEqual(0, result.Code);
         Assert.Null(result.Outcome);
@@ -249,7 +249,7 @@ public sealed class CollectionRewardValidationTests(TestAssets fixture)
     {
         var player = Fresh();
 
-        Assert.Equal(0, player.Collect(7000, EnmCollectionOp.EnCollectionOpCollect, Now).Code);
+        Assert.Equal(0, player.Collect(7000, ENU_COLLECTION_OP.EnCollectionOpCollect, Now).Code);
         Assert.Equal(3u, player.OwnedItemCount(TestAssets.MaterialItem));
         Assert.Equal(50u, player.OwnedItemCount(TestAssets.CurrencyItem));
         Assert.Equal(1u, player.Limits.Entries[TestAssets.DailyGroup].Count);
@@ -272,10 +272,10 @@ public sealed partial class RoleSessionTests
     {
         var ctx = Context();
         if (activeRole) Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        var id = knownObject ? _assets.Collections.WorldObjects(0)[0].Id : ulong.MaxValue;
+        var id = knownObject ? _fixture.Placements[0].Id : ulong.MaxValue;
 
         var response = await new HandleCollectionOperate(NullLogger<HandleCollectionOperate>.Instance)
-            .OnPacket(ctx, new CSCollectionOperate { UniqId = id, Op = EnmCollectionOp.EnCollectionOpCollect });
+            .OnPacket(ctx, new CSCollectionOperate { UniqId = id, Op = ENU_COLLECTION_OP.EnCollectionOpCollect });
 
         Assert.NotEqual(0, response.Result);
         Assert.NotNull(response.CollectionItem);

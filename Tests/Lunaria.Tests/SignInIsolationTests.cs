@@ -1,111 +1,86 @@
 using Lunaria.Game.Player.Managers;
 using Lunaria.Game.Resources;
-using Lunaria.Game.Resources.Tables;
 using Xunit;
 
 namespace Lunaria.Tests;
 
-public sealed class SignInIsolationTests
+[Collection("bundled-gameplay")]
+public sealed class SignInIsolationTests(BundledGameplayFixture fixture)
 {
     private static readonly DateTimeOffset Now = new(2026, 9, 28, 12, 0, 0, TimeSpan.Zero);
-
-    private static SignInManager Create()
-    {
-        var activities = new uint[] { 3, 4 }.ToDictionary(id => id.ToString(), id => new PActivityTable {
-            Id = id, TimeOffsetStart = (ulong)Now.AddDays(-1).ToUnixTimeSeconds(),
-            TimeOffsetStop = (ulong)Now.AddDays(10).ToUnixTimeSeconds()
-        });
-        var rewards = activities.Values.SelectMany(a => new uint[] { 1, 2 }.Select(day => new PSignInActivityRewardTable {
-            Id = a.Id * 10 + day, ActivityId = a.Id, Day = day, Items = ["1=10"]
-        })).ToDictionary(r => r.Id.ToString());
-        return new SignInManager(new SignInAssets(activities, rewards));
-    }
+    private SignInManager Create() => new(fixture.Data.SignIn);
 
     [Fact]
     public void MovedWindow_ReopensAnEndedActivityWithTheSameLength()
     {
-        var activities = new Dictionary<string, PActivityTable> {
-            ["3"] = new() { Id = 3, TimeOffsetStart = (ulong)Now.AddDays(-100).ToUnixTimeSeconds(),
-                TimeOffsetStop = (ulong)Now.AddDays(-90).ToUnixTimeSeconds() }
-        };
-        var rewards = new Dictionary<string, PSignInActivityRewardTable> {
-            ["31"] = new() { Id = 31, ActivityId = 3, Day = 1, Items = ["1=10"] }
-        };
-        Assert.False(new SignInManager(new SignInAssets(activities, rewards)).Query(3, Now).Data!.SigninDatas[0].IsSignedIn);
-
-        var moved = new SignInAssets(activities, rewards,
-            new Dictionary<uint, ActivityWindowPolicy> { [3] = new() { Start = Now.AddHours(-1) } });
-
-        Assert.Equal((ulong)Now.AddHours(-1).ToUnixTimeSeconds(), moved.Activity(3)!.TimeOffsetStart);
-        Assert.Equal((ulong)Now.AddHours(-1).AddDays(10).ToUnixTimeSeconds(), moved.Activity(3)!.TimeOffsetStop);
-        Assert.True(new SignInManager(moved).Query(3, Now).Data!.SigninDatas[0].IsSignedIn);
+        var manager = Create();
+        var window = new ActivityWindow(Now.AddDays(-11), Now.AddDays(-1));
+        manager.Attend(id => id == 1001 && window.Contains(Now), Now);
+        Assert.False(manager.HasClaimableDay(1001));
+        window = new ActivityWindow(Now, Now.AddDays(10));
+        manager.Attend(id => id == 1001 && window.Contains(Now), Now);
+        Assert.True(manager.HasClaimableDay(1001));
     }
 
     [Fact]
     public void Activities_DoNotShareAttendanceClaimsOrDailyClock()
     {
         var manager = Create();
-        manager.Query(3, Now);
-        Assert.False(manager.HasClaimableDay(4));
-        Assert.NotEqual(0, manager.Claim(4, 1).Result);
-        Assert.Equal(0, manager.Claim(3, 1).Result);
-        var second = manager.Query(4, Now).Data!;
-        Assert.True(second.SigninDatas[0].IsSignedIn);
-        Assert.False(second.SigninDatas[0].HasClaimed);
-        Assert.Equal(0, manager.Claim(4, 1).Result);
-        manager.Query(3, Now.AddDays(1));
-        Assert.False(manager.HasClaimableDay(4));
-        Assert.False(manager.Query(4, Now).Data!.SigninDatas[1].IsSignedIn);
-        Assert.True(manager.Query(4, Now.AddDays(1)).Data!.SigninDatas[1].IsSignedIn);
+        manager.Attend(id => id == 1001, Now);
+        Assert.NotEqual(0, manager.Claim(1019).Response.Result);
+        Assert.Equal(0, manager.Claim(1001).Response.Result);
+        manager.Attend(id => id == 1019, Now);
+        Assert.False(manager.Data(1019).SigninDatas[0].HasClaimed);
+        Assert.Equal(0, manager.Claim(1019).Response.Result);
+        manager.Attend(id => id == 1001, Now.AddDays(1));
+        Assert.False(manager.Data(1019).SigninDatas[1].IsSignedIn);
+        manager.Attend(id => id == 1019, Now.AddDays(1));
+        Assert.True(manager.Data(1019).SigninDatas[1].IsSignedIn);
+        Assert.Equal(2u, manager.AttendanceDays);
     }
 
     [Fact]
     public void Reload_ReplacesAllCalendarsAndKeepsTheirOwnClock()
     {
         var source = Create();
-        source.Query(3, Now);
-        source.Claim(3, 1);
-        source.Query(4, Now.AddDays(1));
+        source.Attend(id => id == 1001, Now);
+        Assert.Equal(0, source.Claim(1001).Response.Result);
+        source.Attend(id => id == 1019, Now.AddDays(1));
         var restored = Create();
-        restored.Query(4, Now.AddDays(8));
-        restored.LoadActivities(source.Activities);
-        Assert.False(restored.IsDirty);
-        Assert.True(restored.Query(3, Now).Data!.SigninDatas[0].HasClaimed);
-        Assert.False(restored.Query(4, Now).Data!.SigninDatas[0].HasClaimed);
-        Assert.False(restored.Query(4, Now.AddDays(1)).Data!.SigninDatas[1].IsSignedIn);
-        Assert.True(restored.Query(3, Now.AddDays(1)).Data!.SigninDatas[1].IsSignedIn);
-        Assert.True(restored.Query(4, Now.AddDays(2)).Data!.SigninDatas[1].IsSignedIn);
-        restored.LoadActivities([]);
-        Assert.Empty(restored.Activities);
+        restored.Attend(_ => true, Now.AddDays(8));
+        restored.Load(source.Save);
+        Assert.True(restored.Data(1001).SigninDatas[0].HasClaimed);
+        Assert.False(restored.Data(1019).SigninDatas[0].HasClaimed);
+        restored.Attend(_ => true, Now.AddDays(1));
+        Assert.False(restored.Data(1019).SigninDatas[1].IsSignedIn);
+        Assert.True(restored.Data(1001).SigninDatas[1].IsSignedIn);
+        restored.Attend(_ => true, Now.AddDays(2));
+        Assert.True(restored.Data(1019).SigninDatas[1].IsSignedIn);
+        restored.Load(null);
+        Assert.Empty(restored.Save.Calendars);
     }
 
     [Fact]
-    public void LegacySave_BelongsToOriginalCalendarRegardlessOfFirstQuery()
+    public void SavedClaims_BelongToOriginalCalendarRegardlessOfFirstQuery()
     {
         var manager = Create();
-        manager.Load([1], [1], Now.ToUnixTimeSeconds() / 86400);
-        Assert.False(manager.HasClaimableDay(4));
-        var other = manager.Query(4, Now).Data!;
-        Assert.True(other.SigninDatas[0].IsSignedIn);
-        Assert.False(other.SigninDatas[0].HasClaimed);
-        var original = manager.Query(3, Now).Data!;
-        Assert.True(original.SigninDatas[0].HasClaimed);
-        Assert.False(original.SigninDatas[1].IsSignedIn);
-        Assert.NotEqual(0, manager.Claim(3, 1).Result);
+        manager.Load(new([new(1001, 1, 1, 0)], 1, 0));
+        Assert.False(manager.Data(1019).SigninDatas[0].IsSignedIn);
+        Assert.True(manager.Data(1001).SigninDatas[0].HasClaimed);
+        Assert.NotEqual(0, manager.Claim(1001).Response.Result);
     }
 
     [Fact]
     public void Load_DropsUnknownDaysAndActivitiesAndUnsignedClaims()
     {
         var manager = Create();
-        manager.LoadActivities([new(3, [1, 999], [1, 2, 999], Now.ToUnixTimeSeconds() / 86400),
-            new(999, [1], [1], null)]);
-        var state = Assert.Single(manager.Activities);
-        Assert.Equal(new uint[] { 1 }, state.SignedDays);
-        Assert.Equal(new uint[] { 1 }, state.ClaimedDays);
-        manager.ClearDirty();
-        Assert.NotEqual(0, manager.Claim(4, 1).Result);
-        Assert.NotEqual(0, manager.Query(999, Now).Result);
-        Assert.False(manager.IsDirty);
+        manager.Load(new([new(1001, 999, 1, 0), new(999, 1, 1, 0)], 1, 0));
+        var state = Assert.Single(manager.Save.Calendars);
+        Assert.Equal(1001u, state.ActivityId);
+        Assert.Equal((uint)fixture.Data.SignIn.Days(1001).Count, state.SignedDays);
+        manager.Load(new([new(1001, 1, 999, 0)], 1, 0));
+        Assert.Equal(1u, Assert.Single(manager.Save.Calendars).ClaimedThrough);
+        Assert.NotEqual(0, manager.Claim(1019).Response.Result);
+        Assert.NotEqual(0, manager.Claim(999).Response.Result);
     }
 }

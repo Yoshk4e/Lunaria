@@ -91,32 +91,27 @@ public sealed partial class RoleSessionTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task SignIn_ClaimAndAttendanceSurviveSQLiteIncludingLegacySave(bool legacy)
+    public async Task SignIn_ClaimAndAttendanceSurviveSQLiteWithAndWithoutPriorClaim(bool priorClaim)
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        var now = DateTimeOffset.FromUnixTimeSeconds((long)_assets.SignIn.Activity(3)!.TimeOffsetStart).AddHours(1);
-        if (legacy)
+        var now = ctx.Player.UtcNow;
+        var signIn = ctx.Player.SignIn;
+        if (priorClaim)
         {
-            var document = RoleSaveMapper.Capture(ctx.Player) with {
-                SignIn = new RoleSaveDocument.SignInSave {
-                    SignedDays = [1], ClaimedDays = [1], LastSignInDay = now.ToUnixTimeSeconds() / 86400
-                }
-            };
-            RoleSaveMapper.Apply(ctx.Player, document);
-            Assert.NotEqual(0, ctx.Player.SignIn.Claim(3, 1).Result);
-            now = now.AddDays(1);
+            signIn.Load(new([new(1001, 1, 1, 0)], 1, 0));
+            Assert.NotEqual(0, signIn.Claim(1001).Response.Result);
         }
-        ctx.Player.SignIn.Query(3, now);
-        var day = legacy ? 2u : 1u;
-        Assert.Equal(0, ctx.Player.ClaimSignInReward(3, day).Code);
-        var calendar = ctx.Player.SignIn.Query(3, now).Data!;
+        signIn.Attend(id => id == 1001, now);
+        var claim = signIn.Claim(1001);
+        Assert.Equal(0, claim.Response.Result);
+        Assert.Equal(priorClaim ? 2u : 1u, claim.Response.Day);
+        var calendar = signIn.Data(1001);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
-        Assert.False(ctx.Player.SignIn.HasClaimableDay(3));
-        Assert.Empty(ctx.Player.SignIn.ClaimedDays);
+        Assert.DoesNotContain(ctx.Player.SignIn.Data(1001).SigninDatas, day => day.HasClaimed);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.Equal(calendar, ctx.Player.SignIn.Query(3, now).Data);
-        Assert.NotEqual(0, ctx.Player.ClaimSignInReward(3, day).Code);
+        Assert.Equal(calendar, ctx.Player.SignIn.Data(1001));
+        Assert.NotEqual(0, ctx.Player.SignIn.Claim(1001).Response.Result);
         Assert.False(ctx.Player.SignIn.IsDirty);
     }
 }

@@ -21,13 +21,13 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
         Assert.True(item.AutoUse);
         Assert.Equal((int)ItemUseType.AddMotive, item.UseType);
         Assert.True(fixture.Data.Motives.Rarity(itemId) < 5);
-        for (var i = 0; i < MotiveManager.MaxMotives; i++)
+        for (var i = 0; i < player.Motives.Capacity; i++)
             Assert.True(player.Motives.Add(player.Guid, itemId, 1).Ok);
         player.DrainGameplayChanges();
 
         var delivery = player.GrantRewards([new ItemGrant(itemId, 1)], EnmItemReason.EnmItemChangeNormal);
 
-        Assert.Equal(MotiveManager.MaxMotives, player.Motives.Count);
+        Assert.Equal(player.Motives.Capacity, player.Motives.Count);
         Assert.Equal(new ItemGrant(itemId, 1), Assert.Single(delivery.Stored));
         Assert.Equal(1u, player.Bag.CountOf(itemId));
         Assert.Empty(delivery.Undelivered);
@@ -36,9 +36,9 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
         var manualUse = player.UseItem(itemId, 1, []);
         player.InitializeRoleState(DateTimeOffset.UtcNow, hasSave: true);
 
-        output.WriteLine($"Capacity {MotiveManager.MaxMotives}; after decomposing, time settlement, item use and login: " +
+        output.WriteLine($"Capacity {player.Motives.Capacity}; after decomposing, time settlement, item use and login: " +
             $"owned motives={player.Motives.Count}, bag token={player.Bag.CountOf(itemId)}, item-use code={manualUse.Code}.");
-        Assert.Equal(MotiveManager.MaxMotives, player.Motives.Count);
+        Assert.Equal(player.Motives.Capacity, player.Motives.Count);
         Assert.Equal(0u, player.Bag.CountOf(itemId));
     }
 
@@ -95,7 +95,7 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
     {
         const uint itemId = 12031001;
         var player = new Player(1, fixture.Data);
-        for (var i = 0; i < MotiveManager.MaxMotives - 1; i++)
+        for (var i = 0; i < player.Motives.Capacity - 1; i++)
             Assert.True(player.Motives.Add(player.Guid, itemId, 1).Ok);
         var grant = player.GrantRewards([new ItemGrant(itemId, 3)], EnmItemReason.EnmItemChangeNormal);
         Assert.Single(grant.NewMotives);
@@ -110,10 +110,10 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
         var now = DateTimeOffset.UtcNow;
         if (onLogin) restored.InitializeRoleState(now, hasSave: true);
         else restored.AdvanceTime(now);
-        Assert.Equal(MotiveManager.MaxMotives, restored.Motives.Count);
+        Assert.Equal(player.Motives.Capacity, restored.Motives.Count);
         Assert.Equal(1u, restored.Bag.CountOf(itemId));
         restored.AdvanceTime(now.AddSeconds(1));
-        Assert.Equal(MotiveManager.MaxMotives, restored.Motives.Count);
+        Assert.Equal(player.Motives.Capacity, restored.Motives.Count);
         Assert.Equal(1u, restored.Bag.CountOf(itemId));
     }
 }

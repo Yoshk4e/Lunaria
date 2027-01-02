@@ -20,15 +20,15 @@ public sealed class AuditEconomyTests(BundledGameplayFixture fixture)
             .SelectMany(id => assets.Shops.Goods(id).Select(good => (id, good)))
             .First(pair => pair.good.LimitType == 2 && pair.good.LimitNum > 1);
         var now = new DateTimeOffset(2026, 10, 12, 12, 0, 0, TimeSpan.Zero);
-        player.Wallet.Credit(good.MoneyType, (long)good.CostNum * (good.LimitNum + 2));
+        player.Wallet.Credit(assets.Items.MoneyTypeOf(good.CostId)!.Value, (long)good.CostNum * (good.LimitNum + 2));
         Assert.Equal(0, player.BuyFromShop(shopId, [(good.Id, 1)], now).Code);
         Assert.Equal(0, player.BuyFromShop(shopId, [(good.Id, good.LimitNum - 1)], now.AddMonths(-1)).Code);
-        var balance = player.Wallet.Balance(good.MoneyType);
+        var balance = player.Wallet.Balance(assets.Items.MoneyTypeOf(good.CostId)!.Value);
 
         var extra = player.BuyFromShop(shopId, [(good.Id, 1)], now);
 
         Assert.Equal((int)EnmTextCode.EnmTextShopGoodsNotEnough, extra.Code);
-        Assert.Equal(balance, player.Wallet.Balance(good.MoneyType));
+        Assert.Equal(balance, player.Wallet.Balance(assets.Items.MoneyTypeOf(good.CostId)!.Value));
         Assert.Equal(good.LimitNum, player.Shop.BoughtOf(good, now));
         Assert.Equal(0, player.BuyFromShop(shopId, [(good.Id, 1)], now.AddMonths(1)).Code);
     }
@@ -44,10 +44,10 @@ public sealed class AuditEconomyTests(BundledGameplayFixture fixture)
 
         var player = new Player(1, assets);
         var good = goods[0];
-        player.Wallet.Credit(good.MoneyType, good.CostNum);
+        player.Wallet.Credit(assets.Items.MoneyTypeOf(good.CostId)!.Value, good.CostNum);
         var bought = player.BuyFromShop(voicepipeCafe, [(good.Id, 1)], DateTimeOffset.UtcNow);
         Assert.Equal(0, bought.Code);
-        Assert.Equal(0, player.Wallet.Balance(good.MoneyType));
+        Assert.Equal(0, player.Wallet.Balance(assets.Items.MoneyTypeOf(good.CostId)!.Value));
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class AuditEconomyTests(BundledGameplayFixture fixture)
         uint Left() => player.Shop.GoodsInfo(shopId, now).Single(info => info.Id == good.Id).PeriodNum;
 
         Assert.Equal(good.LimitNum, Left());
-        player.Wallet.Credit(good.MoneyType, good.CostNum);
+        player.Wallet.Credit(assets.Items.MoneyTypeOf(good.CostId)!.Value, good.CostNum);
         Assert.Equal(0, player.BuyFromShop(shopId, [(good.Id, 1)], now).Code);
 
         Assert.Equal(good.LimitNum - 1, Left());
@@ -75,24 +75,23 @@ public sealed class AuditEconomyTests(BundledGameplayFixture fixture)
         var assets = fixture.Data;
         var player = new Player(1, assets);
         var house = assets.Houses.All.First(h => assets.Houses.MaxLevel(h.LevelGroup) > 1
-            && assets.Houses.IncomePerInterval(h.Id, 1) > 0);
-        var upgradeAt = DateTimeOffset.UtcNow.AddDays(1);
-        var openedAt = upgradeAt.AddSeconds(-(long)assets.Policy.HouseRent.IntervalSeconds);
+            && assets.Houses.IncomePerMinute(h.Id, 1) > 0);
+        var upgradeAt = DateTimeOffset.UtcNow.AddMinutes(1);
+        var openedAt = upgradeAt.AddHours(-2);
         player.Houses.MarkBought(house.Id, openedAt);
-        player.Houses.MarkOpened(house.Id, openedAt);
         Assert.NotNull(player.Houses.MarkUpgraded(house.Id, upgradeAt));
-        Assert.True(player.Houses.Houses[house.Id].BankedIncome > 0);
+        Assert.True(player.Houses.Houses[house.Id].IncomeUnits > 0);
 
         // The clock has moved backward since the upgrade banked the old rent.
         var first = player.ClaimHouseIncome();
-        Assert.NotEmpty(first.Credited);
+        Assert.NotEmpty(first.Delivery.Credited);
         var balance = player.Wallet.Balance((int)HouseManager.HouseCurrency);
         var second = player.ClaimHouseIncome();
 
-        Assert.False(second.HasChanges, "Banked rent must not remain claimable after it has been paid.");
+        Assert.False(second.Delivery.HasChanges, "Banked rent must not remain claimable after it has been paid.");
         Assert.Equal(balance, player.Wallet.Balance((int)HouseManager.HouseCurrency));
-        Assert.Equal(upgradeAt, player.Houses.Houses[house.Id].IncomeAnchor);
-        Assert.Equal(0u, player.Houses.Houses[house.Id].BankedIncome);
+        Assert.Equal(upgradeAt.ToUnixTimeSeconds(), player.Houses.Houses[house.Id].IncomeAnchor);
+        Assert.Equal(0ul, player.Houses.Houses[house.Id].IncomeUnits);
     }
 
     [Fact]

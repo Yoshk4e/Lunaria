@@ -79,11 +79,11 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
                 case ServerTarget.CompleteCaseStage:
                     var clues = Assets.Cases.StageClues(id);
                     Assert.NotEmpty(clues);
-                    player.Cases.OpenCase(Assets.Cases.Clue(clues[0])!.CaseId);
-                    foreach (var clue in clues) Assert.True(player.Cases.GiveClue(clue));
+                    player.Cases.OpenCase(Assets.Cases.Clue(clues[0])!.CaseId, player.UtcNow);
+                    foreach (var clue in clues) Assert.True(player.Cases.GiveClue(clue, player.UtcNow));
                     player.ReportTaskAction(action.TaskType, action.Id, 1);
                     Assert.Equal(before, player.Tasks.ToPlayerTaskData());
-                    foreach (var clue in clues) Assert.Equal(0, player.Cases.PutClue(clue).Result);
+                    foreach (var clue in clues) Assert.Equal(0, player.Cases.PutClues([new() { ClueId = clue }], player.UtcNow).Result);
                     break;
                 case ServerTarget.CompleteTask:
                     var type = TargetParameter.TryCount(action.ServerParam2, out var configured) && configured != 0
@@ -97,7 +97,7 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
                     Assert.Equal(1ul, player.OwnedItemCount((uint)id));
                     break;
                 case ServerTarget.CompleteDungeon:
-                    player.Dungeons.Load([(id, 1u)], [], [], null, DateTimeOffset.UtcNow);
+                    player.Dungeons.Load([(id, 1u)], [], [], null, [], [], DateTimeOffset.UtcNow);
                     break;
             }
             Completed(player, action);
@@ -129,7 +129,7 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             if (target == ServerTarget.GiveClue)
             {
                 TargetParameter.TryId(action.ServerParam1, out var clue);
-                Assert.Contains(clue, player.Cases.Processing[Assets.Cases.Clue(clue)!.CaseId].OwnedClues);
+                Assert.Contains(clue, player.Cases.States[Assets.Cases.Clue(clue)!.CaseId].Clues.Keys);
             }
             if (target == ServerTarget.SetSavepoint)
                 Assert.Equal(ulong.Parse(action.ServerParam2), player.Map.Savepoint);
@@ -242,13 +242,13 @@ public sealed class TaskServerTargetTests(BundledGameplayFixture fixture)
             AtAction(player, action);
             Assert.True(TargetParameter.TryCount(action.ServerParam1, out var eventId));
             Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
-            player.Wanted.Enter(10101);
+            player.Wanted.Enter(10101, []);
             var run = player.Wanted.CaptureRun()!;
-            player.Wanted.Load([], run with { History = [(run.Current.ProcessId, uint.MaxValue)] });
+            player.Wanted.Load([], run with { History = [uint.MaxValue] });
             Assert.False(player.ReportTaskAction(action.TaskType, action.Id, 1).Outcome!.Progress.Recorded);
             var completed = run.Current.EventId == eventId
                 ? run with { Current = run.Current with { EventDone = true } }
-                : run with { History = [(run.Current.ProcessId, eventId)] };
+                : run with { History = [eventId] };
             player.Wanted.Load([], completed);
             Completed(player, action);
             player.Wanted.Leave();

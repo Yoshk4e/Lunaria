@@ -76,7 +76,7 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
                 var slip = Assert.Single(slips);
                 Assert.Equal(expectedMinute, slip.SlipToTime);
                 Assert.Equal((uint)expectedWeather, slip.CurWeather);
-                Assert.Equal((expectedMinute + 1440 - before) % 1440, slip.PassTime);
+                Assert.Equal(player.GameTimeMinutes, slip.SlipToTime);
             }
             else Assert.Empty(slips);
             Assert.Empty(player.ReportTaskAction(TaskAssets.QuestMain, actionId, 1).Outcome!.AllNotifications);
@@ -95,7 +95,7 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
         var outcome = player.ReportTaskAction(TaskAssets.QuestMain, 110010001, 1).Outcome!;
         var slip = Assert.Single(outcome.AllNotifications.OfType<SCGameTimeSlipNtf>());
         Assert.Equal(330u, slip.SlipToTime);
-        Assert.Equal(0u, slip.PassTime);
+        Assert.Equal(330u, player.GameTimeMinutes);
         Assert.Equal((uint)WeatherType.AfterRain, slip.CurWeather);
         Assert.Equal(WeatherType.AfterRain, player.CurrentWeather);
     }
@@ -130,7 +130,7 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
         Assert.True(arrivalIndex >= 0 && timeIndex > arrivalIndex);
         var slip = Assert.Single(outcomes.SelectMany(o => o.AllNotifications).OfType<SCGameTimeSlipNtf>());
         Assert.Equal(1020u, slip.SlipToTime);
-        Assert.Equal(1080u, slip.PassTime);
+        Assert.Equal(1020u, player.GameTimeMinutes);
         Assert.Equal((uint)WeatherType.AfterRain, slip.CurWeather);
         Assert.Empty(player.SettleServerTargets());
     }
@@ -159,7 +159,7 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
         Assert.Equal(new ulong[] { 1100304, 11003040 }, result.Progress.PassedSteps);
         var slip = Assert.Single(result.AllNotifications.OfType<SCGameTimeSlipNtf>());
         Assert.Equal(720u, slip.SlipToTime);
-        Assert.Equal(120u, slip.PassTime);
+        Assert.Equal(720u, player.GameTimeMinutes);
         Assert.Equal((uint)WeatherType.Sunny, slip.CurWeather);
     }
 
@@ -170,7 +170,7 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
         player.LoadGameTime(600);
         player.LoadWeather((uint)WeatherType.Foggy);
         player.ClearSaveDirty();
-        Assert.NotEqual(0, player.SetupGameTime(300, uint.MaxValue).Result);
+        Assert.NotEqual(0, player.SetupGameTime(new() { SlipToTime = 300, Weather = uint.MaxValue }).Result);
         Assert.Equal(600u, player.GameTimeMinutes);
         Assert.Equal(WeatherType.Foggy, player.CurrentWeather);
         Assert.False(player.SaveDirty);
@@ -194,14 +194,12 @@ public sealed class TaskEnvironmentTests(BundledGameplayFixture fixture)
     {
         foreach (var minute in new uint[] { 0, 359, 360, 599, 600, 1019, 1020, 1139, 1140, 1439 })
         {
-            var player = new Player(1, Assets);
-            var start = player.GameTimeMinutes;
-            var reply = player.SetupGameTime(minute, 0, new FixedWeatherRoll(roll));
+            var player = new Player(1, Assets, random: new Game.Player.Gameplay.GameplayRandom(weather: new FixedWeatherRoll(roll)));
+            var reply = player.SetupGameTime(new() { SlipToTime = minute });
             Assert.Equal(0, reply.Result);
             Assert.Equal((uint)expected, reply.Weather);
             Assert.Equal(expected, player.CurrentWeather);
-            // This is elapsed time added to the role's initial Tod, not an absolute clock.
-            Assert.Equal((start + minute) % 1440, player.GameTimeMinutes);
+            Assert.Equal(minute, player.GameTimeMinutes);
         }
     }
 

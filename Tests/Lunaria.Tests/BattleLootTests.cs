@@ -10,7 +10,7 @@ namespace Lunaria.Tests;
 [Collection("bundled-gameplay")]
 public sealed class BattleLootTests(BundledGameplayFixture fixture)
 {
-    // Patrol battlefield 109101201 (harpy) belongs to reward group 2: packs 320041, 320042 and 320043.
+    // Patrol battlefield 109101201 (harpy) belongs to reward group 2: packs 320601, 320602 and 320603.
     private const uint HarpyField = 109101201;
     private const uint HarpyCluster = 11210799;
     private static readonly DateTimeOffset Start = new(2026, 10, 3, 12, 0, 0, TimeSpan.Zero);
@@ -35,19 +35,19 @@ public sealed class BattleLootTests(BundledGameplayFixture fixture)
         EBattleType type = EBattleType.EnmBattleTypePatrol, uint field = HarpyField, uint cluster = HarpyCluster)
     {
         // CBT1 patrol entries carry no identifiers; the leave report names the cluster.
-        Assert.Equal(0, player.EnterBattle(type, field, 0, default));
-        Assert.Equal(0, player.StartBattle(type, field));
+        Assert.Equal(0, player.EnterBattle(new() { BattleType = type, BattleFieldId = field, BattlePlayId = field }));
+        Assert.Equal(0, player.StartBattle(new() { BattleUid = player.CurrentBattle!.Uid, BattleType = type, BattleFieldId = field }));
         return player.LeaveBattle(new CSLeaveBattle {
-            BattleType = type, BattleFieldId = field, BattleResult = result,
+            BattleUid = player.CurrentBattle!.Uid, BattlePlayId = field, BattleType = type, BattleFieldId = field, BattleResult = result,
             BattleInstId = cluster, MonsterFromType = from
         });
     }
 
     [Theory]
-    [InlineData(1u, 320041u)]
-    [InlineData(2u, 320042u)]
-    [InlineData(3u, 320043u)]
-    [InlineData(9u, 320043u)]
+    [InlineData(1u, 320601u)]
+    [InlineData(2u, 320602u)]
+    [InlineData(3u, 320603u)]
+    [InlineData(9u, 320607u)]
     public void RewardTier_IsTheHighestLowerLimitNotAboveTheWorldLevel(uint worldLevel, uint drop) =>
         Assert.Equal(drop, fixture.Data.BattleRewards.DropFor(HarpyField, worldLevel));
 
@@ -95,11 +95,11 @@ public sealed class BattleLootTests(BundledGameplayFixture fixture)
         RoleSaveMapper.Apply(restored, JsonSerializer.Deserialize<RoleSaveDocument>(json, SaveJson.Options)!);
         Assert.Equal([(long)HarpyCluster], restored.PatrolCooldowns);
 
-        clock.Now = Start + BattleManager.PatrolRespawnDelay - TimeSpan.FromSeconds(1);
+        clock.Now = fixture.Data.Patrols.CooldownUntil(HarpyCluster, Start) - TimeSpan.FromSeconds(1);
         Assert.Empty(restored.AdvanceTime(clock.Now).OfType<SCPatrolMonsterNtf>());
         Assert.Equal([(long)HarpyCluster], restored.PatrolCooldowns);
 
-        clock.Now = Start + BattleManager.PatrolRespawnDelay;
+        clock.Now = fixture.Data.Patrols.CooldownUntil(HarpyCluster, Start);
         var up = Assert.Single(restored.AdvanceTime(clock.Now).OfType<SCPatrolMonsterNtf>());
         Assert.Equal((HarpyCluster, true), (up.MonsterId, up.CdIsOk));
         Assert.Empty(restored.PatrolCooldowns);
