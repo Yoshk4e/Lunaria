@@ -31,6 +31,9 @@ public sealed partial class HorseRaceManager(HorseRaceAssets assets) : TrackedOb
         (ulong)_tracks.Values.Count(row => row.PersonalBest != 0 && assets.Track(row.Id)!.TrackType == HorseTrackType.Normal);
     public const uint MaxReplayClaims = 2;
 
+    // The client times the race by its own frames, which can run slightly ahead of the server clock.
+    private const long ClockToleranceMilliseconds = 1000;
+
     public HorseTrackInfo Info(ulong id)
     {
         var state = _tracks[id];
@@ -60,13 +63,12 @@ public sealed partial class HorseRaceManager(HorseRaceAssets assets) : TrackedOb
         return 0;
     }
 
-    public int Start(ulong id, uint character, DateTimeOffset now)
+    public int Start(ulong id, DateTimeOffset now)
     {
-        if (_session is not {} session || session.Track != id || session.Character != character)
-            return (int)EnmTextCode.EnmTextHorseTrackNotJoined;
-        if (session.Started is not null && session.SubmittedTime is null) return 0;
+        if (_session is not {} session || session.Track != id) return (int)EnmTextCode.EnmTextHorseTrackNotJoined;
 
-        _session = new(id, character, now.ToUnixTimeMilliseconds());
+        // A restart from the pause menu sends only another start, so it must drop the abandoned run.
+        _session = new(id, session.Character, now.ToUnixTimeMilliseconds());
         return 0;
     }
 
@@ -87,7 +89,8 @@ public sealed partial class HorseRaceManager(HorseRaceAssets assets) : TrackedOb
                                                                                        && time <= Math.Max(0,
                                                                                            now.ToUnixTimeMilliseconds() -
                                                                                            session.Started!.Value -
-                                                                                           session.PausedMilliseconds);
+                                                                                           session.PausedMilliseconds +
+                                                                                           ClockToleranceMilliseconds);
 
     public int NpcFinish(ulong id, uint npc, uint time, DateTimeOffset now)
     {

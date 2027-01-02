@@ -24,10 +24,11 @@ public sealed class HandleHorseRacing
     public Task<SCResHorseTrackLoadingInfo> Loading(NetContext ctx, CSReqHorseTrackLoadingInfo req) =>
         Task.FromResult(ctx.Player.HorseTrackLoading());
 
+    // The client leaves CharacterId empty here, the rider is the one it joined with.
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqStartHorseRace)]
     public Task<SCResStartHorseRace> Start(NetContext ctx, CSReqStartHorseRace req) =>
-        Task.FromResult(ctx.Player.StartHorseRace(req.TrackId, req.CharacterId));
+        Task.FromResult(ctx.Player.StartHorseRace(req.TrackId));
 
     [RequireLogin]
     [GameHandler(EClientServerCmds.CsReqPauseHorseRace)]
