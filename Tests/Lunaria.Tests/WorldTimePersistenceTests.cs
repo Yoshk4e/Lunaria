@@ -17,11 +17,11 @@ public sealed partial class RoleSessionTests
         var outbound = Channel.CreateUnbounded<byte[]>();
         var ctx = Context(outbound);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        LoadTaskAction(ctx.Player, 110030401);
+        LoadTaskAction(ctx.Player, 110030400);
         ctx.Player.LoadGameTime(600);
         ctx.Player.LoadWeather((uint)WeatherType.Foggy);
         await ctx.RunCommittedAsync(() => new HandleTaskActionUpdate(NullLogger<HandleTaskActionUpdate>.Instance)
-            .OnPacket(ctx, new CSTaskActionUpdate { TaskType = TaskAssets.QuestMain, ActionId = 110030401, Progress = 1 }),
+            .OnPacket(ctx, new CSTaskActionUpdate { TaskType = TaskAssets.QuestMain, ActionId = 110030400, Progress = 1 }),
             player => _store.SaveAsync(player));
         Assert.True(outbound.Reader.TryPeek(out _));
         Assert.Equal(720u, ctx.Player.GameTimeMinutes);
@@ -36,7 +36,7 @@ public sealed partial class RoleSessionTests
         var mapInfo = ctx.Player.RoleInfo(ctx.Player.Roles.Active()!).MapInfo;
         Assert.Equal(720u, mapInfo.CurrentGametime);
         Assert.Equal((uint)WeatherType.Sunny, mapInfo.CurrentWeather);
-        Assert.Empty(ctx.Player.ReportTaskAction(TaskAssets.QuestMain, 110030401, 1).Outcome!.AllNotifications);
+        Assert.Empty(ctx.Player.ReportTaskAction(TaskAssets.QuestMain, 110030400, 1).Outcome!.AllNotifications);
     }
 
     [Fact]

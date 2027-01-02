@@ -626,10 +626,10 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerTaskTargets_StartNamedTask_AndWaitForCompletion()
     {
         var player = Fresh();
-        AtAction(player, actionId: 1100322101);
-        Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 1100322101, progress: 1).Code);
-        Assert.True(player.Tasks.IsProcessing(type: 1, taskId: 99970));
-        var action = AtAction(player, actionId: 1100900701);
+        AtAction(player, actionId: 7010005200);
+        Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 7010005200, progress: 1).Code);
+        Assert.True(player.Tasks.IsProcessing(type: 1, taskId: 70127));
+        AtAction(player, actionId: 1100901000);
         Assert.Empty(player.SettleServerTargets());
         var state = player.Tasks.Processing.Values.Single();
 
@@ -639,19 +639,18 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     }
 
     [Fact]
-    public void ServerArrivalAndResetTargets_RequireALoadedMatchingMap()
+    public void ServerArrivalAndSavepointTargets_RequireALoadedMatchingMap()
     {
         var player = Fresh();
-        var action = AtAction(player, actionId: 110012102);
+        AtAction(player, actionId: 4100800300);
         Assert.Empty(player.SettleServerTargets());
         player.Map.BeginEnter(mapId: 100001001001, teleportId: 0);
         Assert.Empty(player.SettleServerTargets());
         Assert.Equal(expected: 0, player.Map.FinishEnter());
         Assert.NotEmpty(player.SettleServerTargets());
-        AtAction(player, actionId: 1100900301);
-        player.Battles.StartPatrolCooldown(12020016, DateTimeOffset.MaxValue);
-        player.ReportTaskAction(taskType: 1, actionId: 1100900301, progress: 1);
-        Assert.DoesNotContain(expected: 12020016L, player.Battles.PatrolCooldown);
+        AtAction(player, actionId: 1100900600);
+        Assert.Equal(0, player.ReportTaskAction(taskType: 1, actionId: 1100900600, progress: 1).Code);
+        Assert.Equal(12020016ul, player.Map.Savepoint);
         Assert.True(TaskManager.MatchesMap("100.0", player.Map.MapId));
         Assert.False(TaskManager.MatchesMap("206", player.Map.MapId));
     }
@@ -671,12 +670,12 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerTargets_SaveRestoresEventProgressAndCommandReplayProtection()
     {
         var player = Fresh();
-        AtAction(player, actionId: 1100112201);
-        player.ReportTaskAction(taskType: 1, actionId: 1100112201, progress: 1);
+        AtAction(player, actionId: 1100100100);
+        player.ReportTaskAction(taskType: 1, actionId: 1100100100, progress: 1);
         var applied = player.Tasks.AppliedEffects.ToArray();
-        AtAction(player, actionId: 1100112201);
+        AtAction(player, actionId: 1100100100);
         player.Tasks.LoadAppliedEffects(applied);
-        player.ReportTaskAction(taskType: 1, actionId: 1100112201, progress: 1);
+        player.ReportTaskAction(taskType: 1, actionId: 1100100100, progress: 1);
         Assert.Equal(expected: 0u, player.Bag.CountOf(11041006));
         Assert.Single(player.Characters.All, c => c.CharacterId == 1006);
     }
@@ -689,10 +688,10 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     }
 
     [Theory]
-    [InlineData(1100228101UL, 1139u, 1u)]
-    [InlineData(310030111UL, 479u, 1u)]
-    [InlineData(310141101UL, 1439u, 1u)]
-    [InlineData(310290801UL, 1019u, 1u)]
+    [InlineData(1100203400UL, 1139u, 1u)]
+    [InlineData(1102005400UL, 359u, 1u)]
+    [InlineData(3111600500UL, 1439u, 61u)]
+    [InlineData(1100900100UL, 1019u, 1u)]
     public void ServerTimeTargets_UseTimeOfDay(ulong actionId, uint start, uint elapsed)
     {
         var player = Fresh();
@@ -710,9 +709,9 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerTimeTargets_DoNotCountElapsedMinutesAsClockTime()
     {
         var player = Fresh();
-        AtAction(player, actionId: 310030111);
+        AtAction(player, actionId: 1102005400);
         player.LoadGameTime(540);
-        player.AdvanceGameTime(480);
+        player.AdvanceGameTime(360);
         Assert.Empty(player.SettleServerTargets());
         player.AdvanceGameTime(900);
         Assert.NotEmpty(player.SettleServerTargets());
@@ -735,12 +734,12 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerGiveItems_WaitsForClientSignal_AndCannotReplay()
     {
         var player = Fresh();
-        AtAction(player, actionId: 1100112201);
+        AtAction(player, actionId: 1100100100);
         Assert.Empty(player.SettleServerTargets());
         Assert.Equal(expected: 0u, player.Bag.CountOf(11041006));
-        Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 1100112201, progress: 1).Code);
+        Assert.Equal(expected: 0, player.ReportTaskAction(taskType: 1, actionId: 1100100100, progress: 1).Code);
         Assert.NotNull(player.Characters.InstanceOf(1006));
-        player.ReportTaskAction(taskType: 1, actionId: 1100112201, uint.MaxValue);
+        player.ReportTaskAction(taskType: 1, actionId: 1100100100, uint.MaxValue);
         Assert.Equal(expected: 0u, player.Bag.CountOf(11041006));
     }
 
@@ -748,9 +747,9 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerTakeItems_IsAtomic_AndRetriesWhenInventoryArrives()
     {
         var player = Fresh();
-        AtAction(player, actionId: 310152001);
+        AtAction(player, actionId: 310152000);
         player.Bag.Add(itemId: 21400001, count: 1);
-        player.ReportTaskAction(taskType: 1, actionId: 310152001, progress: 1);
+        player.ReportTaskAction(taskType: 1, actionId: 310152000, progress: 1);
         Assert.Equal(expected: 1u, player.Bag.CountOf(21400001));
 
         foreach (var id in new uint[] { 21400002, 21400003, 21400004 })
@@ -794,14 +793,14 @@ public sealed class GameplayRegressionTests(BundledGameplayFixture fixture)
     public void ServerEventTargets_IgnoreClientProgress_AndCountOnlyMatchingEvents()
     {
         var player = Fresh();
-        AtAction(player, actionId: 310010117);
-        var report = player.ReportTaskAction(taskType: 1, actionId: 310010117, uint.MaxValue);
+        AtAction(player, actionId: 1100206101);
+        var report = player.ReportTaskAction(taskType: 1, actionId: 1100206101, uint.MaxValue);
         Assert.Equal(expected: 0u, report.Outcome!.Progress.Progress);
         player.RecordTaskEvent(ServerTarget.BuyItem, id: 21206002);
         Assert.Empty(player.SettleServerTargets());
-        player.RecordTaskEvent(ServerTarget.BuyItem, id: 21206013);
+        player.RecordTaskEvent(ServerTarget.BuyItem, id: 11041004);
         Assert.NotEmpty(player.SettleServerTargets());
-        AtAction(player, actionId: 310360601);
+        AtAction(player, actionId: 4100600100);
         player.RecordTaskEvent(ServerTarget.CompleteBattle, id: 123);
         Assert.NotEmpty(player.SettleServerTargets());
     }
