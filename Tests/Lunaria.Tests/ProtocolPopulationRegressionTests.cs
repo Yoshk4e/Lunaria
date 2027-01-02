@@ -17,16 +17,16 @@ namespace Lunaria.Tests;
 public sealed partial class RoleSessionTests
 {
     [Theory]
-    [InlineData(EnmTmpTeamType.Dungeon, 1u)] // dungeon type of 201001
+    [InlineData(EnmTmpTeamType.Dungeon, 1u)]
     [InlineData(EnmTmpTeamType.Wanted, 10101u)]
-    [InlineData(EnmTmpTeamType.World, 5u)]
     public async Task TemporaryGems_SurviveSelectionActivationAndRoleReload(EnmTmpTeamType type, uint source)
     {
         var ctx = Context();
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         var player = ctx.Player;
-        player.Tasks.Load([], []);
+        player.Tasks.Load([], [(TaskAssets.QuestMain, 31100u)]);
         player.ReconcileTemporaryTeam();
+        player.Progress.Load(20, 0, 0, 240, player.UtcNow);
         player.Bag.Add(21501018, 1);
         player.Bag.Add(21501019, 1);
         var permanent = player.Teams.CurTeamData(player.Characters);
@@ -36,8 +36,13 @@ public sealed partial class RoleSessionTests
         var result = player.UpdateTemporaryTeam((int)type, source, proposed);
         Assert.Equal(0, result.Result);
         var expected = result.Team!.MemberData[0].GemSlots.Clone();
-        Assert.Equal(new[] { (1u, 21501018u), (3u, 21501019u) }, expected.Select(g => (g.GemSlotId, g.GemItemid)));
-        Assert.All(expected, g => Assert.Equal(EnmGemStatus.Valid, g.GemState));
+        if (type == EnmTmpTeamType.Wanted)
+            Assert.Empty(expected); // Catalysts come from the run, never the permanent bag.
+        else
+        {
+            Assert.Equal(new[] { (1u, 21501018u), (3u, 21501019u) }, expected.Select(g => (g.GemSlotId, g.GemItemid)));
+            Assert.All(expected, g => Assert.Equal(EnmGemStatus.Valid, g.GemState));
+        }
         Assert.Equal(permanent, player.Teams.CurTeamData(player.Characters));
 
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
@@ -47,26 +52,43 @@ public sealed partial class RoleSessionTests
         switch (type)
         {
             case EnmTmpTeamType.Wanted:
-                // The entry packet carries only instance IDs, so keep the saved gems.
+                // The entry packet carries only character IDs, so keep the saved gems.
                 player.GlobalEvents.SetAtLeast(Lunaria.Game.Resources.GlobalEventSub.Task, ["41002"], 1);
-                Assert.Equal(0, player.EnterWanted(source, proposed.MemberData.Select(m => (uint)m.InstId).ToArray()));
+                Assert.Equal(0, player.EnterWanted(source, proposed.MemberData.Select(m => m.CharacterId).ToArray()));
                 break;
             case EnmTmpTeamType.Dungeon:
-                player.Progress.Load(1, 0, 0, 240, player.UtcNow);
-                Assert.Equal(0, player.EnterDungeon(201001, 0, 1).Code); // a stage of dungeon type 1
-                break;
-            default:
-                EnterStoryTeam(player, source);
+                Assert.Equal(0, player.EnterDungeon(50000101, 0, 1).Code);
                 break;
         }
         Assert.Equal(expected, player.CurrentTeamData()!.TeamData.MemberData[0].GemSlots);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
-        Assert.Equal(expected, ctx.Player.CurrentTeamData()!.TeamData.MemberData[0].GemSlots);
+        Assert.Equal(expected, ctx.Player.QueryTemporaryTeam((int)type, source)!.MemberData[0].GemSlots);
+        Assert.Equal(permanent, ctx.Player.Teams.CurTeamData(ctx.Player.Characters));
+    }
+
+    [Fact]
+    public async Task FixedStoryTeam_RejectsGemEditsAndRetainsConfiguredLoadoutOnReload()
+    {
+        var ctx = Context();
+        Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+        var player = ctx.Player;
+        const int type = (int)EnmTmpTeamType.World;
+        var extension = _assets.TmpTeams.GetBySrc(5)!.TaskType;
+        var original = player.QueryTemporaryTeam(type, 5, extension)!;
+        var proposed = original.Clone();
+        player.Bag.Add(21501018, 1);
+        proposed.MemberData[0].GemSlots.Add(new GemSlotData { GemSlotId = 1, GemItemid = 21501018 });
+        Assert.NotEqual(0, player.UpdateTemporaryTeam(type, 5, proposed, extension).Result);
+        EnterStoryTeam(player);
+        Assert.Equal(original.MemberData, player.CurrentTeamData()!.TeamData.MemberData);
+        Assert.Equal(0, await _sessions.ActivateAsync(ctx, 2));
+        Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
+        Assert.Equal(original.MemberData, ctx.Player.QueryTemporaryTeam(type, 5, extension)!.MemberData);
     }
 
     [Theory]
-    [InlineData(EnmTmpTeamType.Dungeon, 1u)] // dungeon type of 201001
+    [InlineData(EnmTmpTeamType.Dungeon, 1u)]
     [InlineData(EnmTmpTeamType.Wanted, 10101u)]
     [InlineData(EnmTmpTeamType.World, 5u)]
     public async Task TemporaryGems_RejectInvalidSelectionsWithoutMutation(EnmTmpTeamType type, uint source)
@@ -77,7 +99,8 @@ public sealed partial class RoleSessionTests
         player.Tasks.Load([], []);
         player.ReconcileTemporaryTeam();
         foreach (var id in new uint[] { 21501018, 21501019, 21501020 }) player.Bag.Add(id, 1);
-        var original = player.QueryTemporaryTeam((int)type, source)!;
+        var extension = type == EnmTmpTeamType.World ? _assets.TmpTeams.GetBySrc(source)!.TaskType : 0u;
+        var original = player.QueryTemporaryTeam((int)type, source, extension)!;
         foreach (var fault in new[] { "unknown", "unowned", "slot", "duplicate", "budget" })
         {
             var proposed = original.Clone();
@@ -90,8 +113,8 @@ public sealed partial class RoleSessionTests
                 slots.Add(new GemSlotData { GemSlotId = 2, GemItemid = 21501019 });
                 slots.Add(new GemSlotData { GemSlotId = 3, GemItemid = 21501020 });
             }
-            Assert.NotEqual(0, player.UpdateTemporaryTeam((int)type, source, proposed).Result);
-            Assert.Equal(original, player.QueryTemporaryTeam((int)type, source));
+            Assert.NotEqual(0, player.UpdateTemporaryTeam((int)type, source, proposed, extension).Result);
+            Assert.Equal(original, player.QueryTemporaryTeam((int)type, source, extension));
         }
     }
 
@@ -138,7 +161,7 @@ public sealed partial class RoleSessionTests
     public async Task DungeonRewards_IncludeInventoryMarkersAndRewardQuantities()
     {
         var outbound = Channel.CreateUnbounded<byte[]>();
-        var ctx = Context(outbound, _fixture.DungeonScenarios);
+        var ctx = Context(outbound, _fixture.LegacyScenarios);
         Assert.Equal(0, await _sessions.ActivateAsync(ctx, 1));
         ctx.Player.Progress.Load(1, 0, 0, 240, ctx.Player.UtcNow);
         Assert.Equal(0, ctx.Player.EnterDungeon(203001, 0, 1).Code);

@@ -84,23 +84,31 @@ public sealed partial class RoleSessionTests
         ctx.Player.GrantRewards([new(12031001, (uint)ctx.Player.Motives.Capacity - 1)], EnmItemReason.EnmItemChangeNormal);
         ctx.Player.GrantRewards([new(itemId, 3)], EnmItemReason.EnmItemChangeNormal);
         var expectedExperience = ctx.Player.LevelData();
-        Assert.Equal(2u, ctx.Player.InventoryCount(itemId));
+        var mail = Assert.Single(ctx.Player.Mails.Entries, m => m.Items.Any(i => i.ItemId == itemId));
+        Assert.Equal(2u, Assert.Single(mail.Items).Count);
+        Assert.Equal(0, ctx.Player.ReadMail(mail.MailId));
         await _store.SaveAsync(ctx.Player);
         var loaded = await _store.LoadAsync(ctx.Player, 1, ctx.Player.UtcNow);
-        Assert.Equal(3UL, loaded.OwnedItemCount(itemId));
+        ulong Total() => loaded.OwnedItemCount(itemId) + Assert.Single(loaded.Mails.Entries.Single(m => m.MailId == mail.MailId).Items).Count;
+        Assert.Equal(3ul, Total());
         var removed = loaded.Motives.All.First(m => m.ItemId == 12031001).UniqId;
         Assert.Equal(0, loaded.DecomposeMotives([removed]).Code);
+        Assert.Equal((int)EnmTextCode.EnmTextMailPartialClaimed, loaded.ClaimMailAttachments(mail.MailId).Code);
         Assert.Equal(ctx.Player.Motives.Capacity, loaded.Motives.Count);
+        Assert.Equal(expectedExperience, loaded.LevelData());
         var acquisition = loaded.GlobalEvents.Save;
-        Assert.Equal(3ul, loaded.OwnedItemCount(itemId));
+        Assert.Equal(3ul, Total());
         Assert.NotEmpty(acquisition.Counters);
         await _store.SaveAsync(loaded);
         loaded = await _store.LoadAsync(loaded, 1, loaded.UtcNow);
         Assert.NotEqual(0, loaded.DecomposeMotives([removed]).Code);
         loaded.AdvanceTime(loaded.UtcNow.AddSeconds(1));
-        Assert.Equal((ulong)ctx.Player.Motives.Capacity + 1, (ulong)loaded.Motives.Count + loaded.InventoryCount(itemId));
-        Assert.Equal(3UL, loaded.OwnedItemCount(itemId));
-        Assert.Equal(acquisition.Counters, loaded.GlobalEvents.Save.Counters);
+        Assert.NotEqual(0, loaded.ClaimMailAttachments(mail.MailId).Code);
+        Assert.Equal(ctx.Player.Motives.Capacity, loaded.Motives.Count);
+        Assert.Equal(3ul, Total());
+        Assert.Equal(
+            JsonSerializer.Serialize(acquisition.Counters.Where(c => c.SubType != GlobalEventSub.PlayerLogin)),
+            JsonSerializer.Serialize(loaded.GlobalEvents.Save.Counters.Where(c => c.SubType != GlobalEventSub.PlayerLogin)));
     }
 
     [Fact]

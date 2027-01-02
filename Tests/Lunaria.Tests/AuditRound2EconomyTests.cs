@@ -12,6 +12,12 @@ namespace Lunaria.Tests;
 [Trait("Category", "AuditRound2")]
 public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITestOutputHelper output)
 {
+    private static void ActivateRole(Player player)
+    {
+        player.Roles.Load([new(1, 1, 0, "tester", "", (int)EnmGender.Female, true, 0, 0, 0, null)]);
+        Assert.True(player.Roles.SetActive(1));
+    }
+
     [Fact]
     public void MotiveReward_AtCapacity_CanBeCollectedAfterDecomposingOne()
     {
@@ -28,16 +34,18 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
         var delivery = player.GrantRewards([new ItemGrant(itemId, 1)], EnmItemReason.EnmItemChangeNormal);
 
         Assert.Equal(player.Motives.Capacity, player.Motives.Count);
-        Assert.Equal(new ItemGrant(itemId, 1), Assert.Single(delivery.Stored));
-        Assert.Equal(1u, player.Bag.CountOf(itemId));
+        Assert.Equal(new ItemGrant(itemId, 1), Assert.Single(delivery.Mailed));
+        Assert.Equal(0u, player.Bag.CountOf(itemId));
+        var mail = Assert.Single(player.Mails.Entries);
+        Assert.Equal(0, player.ReadMail(mail.MailId));
         Assert.Empty(delivery.Undelivered);
         Assert.Equal(0, player.DecomposeMotives([player.Motives.All[0].UniqId]).Code);
         player.AdvanceTime(DateTimeOffset.UtcNow);
-        var manualUse = player.UseItem(itemId, 1, []);
+        Assert.Equal(0, player.ClaimMailAttachments(mail.MailId).Code);
+        Assert.NotEqual(0, player.ClaimMailAttachments(mail.MailId).Code);
+        ActivateRole(player);
         player.InitializeRoleState(DateTimeOffset.UtcNow, hasSave: true);
 
-        output.WriteLine($"Capacity {player.Motives.Capacity}; after decomposing, time settlement, item use and login: " +
-            $"owned motives={player.Motives.Count}, bag token={player.Bag.CountOf(itemId)}, item-use code={manualUse.Code}.");
         Assert.Equal(player.Motives.Capacity, player.Motives.Count);
         Assert.Equal(0u, player.Bag.CountOf(itemId));
     }
@@ -91,7 +99,7 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void StoredMotiveRewards_RetryOnlyAvailableSpaceAfterReload(bool onLogin)
+    public void MailedMotiveRewards_ClaimOnlyAvailableSpaceAfterReload(bool onLogin)
     {
         const uint itemId = 12031001;
         var player = new Player(1, fixture.Data);
@@ -99,21 +107,25 @@ public sealed class AuditRound2EconomyTests(BundledGameplayFixture fixture, ITes
             Assert.True(player.Motives.Add(player.Guid, itemId, 1).Ok);
         var grant = player.GrantRewards([new ItemGrant(itemId, 3)], EnmItemReason.EnmItemChangeNormal);
         Assert.Single(grant.NewMotives);
-        Assert.Equal(2u, player.Bag.CountOf(itemId));
+        Assert.Equal(new ItemGrant(itemId, 2), Assert.Single(grant.Mailed));
         var restored = new Player(2, fixture.Data);
         // Equipment rows are persisted separately from the role JSON, as in RoleStateStore.
         restored.Motives.Load(player.Motives.All);
         restored.Guid.Adopt(player.Guid.LastMinted);
         RoleSaveMapper.Apply(restored, RoleSaveMapper.Capture(player));
-        // Use the storage manager to leave the retry specifically to login or the timer.
+        restored.Mails.Load(player.Mails.Entries);
         Assert.Equal(0, restored.Motives.Decompose([restored.Motives.All[0].UniqId]).Code);
         var now = DateTimeOffset.UtcNow;
+        ActivateRole(restored);
         if (onLogin) restored.InitializeRoleState(now, hasSave: true);
         else restored.AdvanceTime(now);
+        var mail = Assert.Single(restored.Mails.Entries);
+        Assert.Equal(0, restored.ReadMail(mail.MailId));
+        Assert.Equal((int)EnmTextCode.EnmTextMailPartialClaimed, restored.ClaimMailAttachments(mail.MailId).Code);
         Assert.Equal(player.Motives.Capacity, restored.Motives.Count);
-        Assert.Equal(1u, restored.Bag.CountOf(itemId));
+        Assert.Equal(new ItemGrant(itemId, 1), Assert.Single(Assert.Single(restored.Mails.Entries).Items));
         restored.AdvanceTime(now.AddSeconds(1));
         Assert.Equal(player.Motives.Capacity, restored.Motives.Count);
-        Assert.Equal(1u, restored.Bag.CountOf(itemId));
+        Assert.Equal(new ItemGrant(itemId, 1), Assert.Single(Assert.Single(restored.Mails.Entries).Items));
     }
 }

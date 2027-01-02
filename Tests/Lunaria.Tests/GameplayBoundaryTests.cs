@@ -215,9 +215,13 @@ public sealed class GameplayBoundaryTests(BundledGameplayFixture fixture)
         var player = Fresh();
         player.InstallQuestGates();
         player.Progress.Load(20, 0, 0, 0, DateTimeOffset.UtcNow);
-        player.Tasks.Load([(TaskAssets.QuestMain, 31039u, 3103912UL, Array.Empty<(ulong, uint, uint)>())], []);
+        player.Tasks.Load([(TaskAssets.QuestMain, 31100u, 31100007UL, Array.Empty<(ulong, uint, uint)>())], []);
+        Assert.Equal(0, player.EnterDungeon(207004, 606001, 1).Code);
+        player.Dungeons.OnBattleEnded(240111351, victory: true);
+        Assert.Equal(0, player.FinishDungeon(207004, true, false, 0, replay: false).Code);
+        player.DrainGameplayChanges();
         var before = player.LevelData();
-        var result = player.ReportTaskAction(TaskAssets.QuestMain, 310391201, 1);
+        var result = player.ReportTaskAction(TaskAssets.QuestMain, 3110000700, 1);
         Assert.Equal(0, result.Code);
         Assert.True(result.Outcome!.Progress.TaskCompleted);
         var changes = player.DrainGameplayChanges();
